@@ -6,6 +6,9 @@ namespace TheFog.Entorno
     /// Copia en ejecución de las medidas del constructor del bosque (el juego no ve el código del editor).
     /// Coordenadas de mundo en planta: Vector2(x, z). Coordenadas «locales» = del objeto CASA DE DANIEL (x hacia la puerta)
     /// o TORRE DE DANIEL. Si el constructor cambia una posición, hay que cambiarla también aquí.
+    ///
+    /// La casa es el cuartel ampliado: la cabaña del pack alargada «Fondo» metros por detrás (tools/bosque_cuartel.py).
+    /// El frente no se ha movido; lo que estaba contra la pared del fondo (cama, mesilla) queda «Fondo» metros más atrás.
     /// </summary>
     public static class MundoBosque
     {
@@ -14,6 +17,12 @@ namespace TheFog.Entorno
         public static readonly Vector2 Generador = new Vector2(12.62f, -3.74f);   // costado de la leñera
         public static readonly Vector2 Bidon = new Vector2(6.34f, 0.21f);         // junto a la furgoneta
         public static readonly Vector2 Furgoneta = new Vector2(7.14f, 2.84f);
+
+        /// <summary>
+        /// Metros que se ha alargado la cabaña por detrás: 4 en el cuartel ampliado, 0 en la cabaña del pack.
+        /// BosqueJuego lo mide en la escena al empezar (una escena sin reconstruir sigue teniendo la cabaña corta).
+        /// </summary>
+        public static float Fondo = 4f;
 
         public static readonly Vector2[][] Senderos =
         {
@@ -30,21 +39,28 @@ namespace TheFog.Entorno
         };
 
         // Puntos en coordenadas locales de la casa.
-        public static readonly Vector3 LocalDespertar = new Vector3(-1.7f, 0.15f, 1.1f);    // de pie junto a la cama
+        public static Vector3 LocalDespertar { get { return new Vector3(-1.7f - Fondo, 0.15f, 1.1f); } }   // de pie junto a la cama
         public static readonly Vector3 LocalTele = new Vector3(-1.60f, 1.10f, -1.95f);      // sobre la encimera (no en el fregadero)
-        public static readonly Vector3 LocalMesilla = new Vector3(-1.93f, 0.70f, 2.11f);    // el despertador
+        public static Vector3 LocalMesilla { get { return new Vector3(-1.93f - Fondo, 0.70f, 2.11f); } }   // el despertador
         public static readonly Vector3 LocalBrasas = new Vector3(0.48f, 0.5f, 1.2f);
         public static readonly Vector3 LocalPuerta = new Vector3(1.96f, 1.1f, 0.06f);
-        public static readonly Vector3 LocalBombilla = new Vector3(0f, 2.3f, 0f);
+        public static Vector3 LocalBombilla { get { return new Vector3(Fondo > 0.5f ? -2.2f : 0f, 2.3f, 0f); } }
         // Punto en coordenadas locales de la torre.
         public static readonly Vector3 LocalEmisora = new Vector3(0.58f, 18.65f, -2.85f);
 
-        /// <summary>¿Está el punto dentro de la cabaña (de paredes adentro)? Sin casa: a menos de 3,5 m de su centro.</summary>
+        /// <summary>¿Está el punto dentro de la casa (de paredes adentro)? Sin casa: a menos de 3,5 m de su centro.</summary>
         public static bool DentroDeCasa(Transform casa, Vector3 p)
         {
             if (casa == null) return Vector2.Distance(new Vector2(p.x, p.z), Casa) < 3.5f;
             Vector3 l = casa.InverseTransformPoint(p);
-            return l.x > -3.7f && l.x < 2.05f && l.z > -2.5f && l.z < 2.5f && l.y > -0.5f && l.y < 3.6f;
+            return l.x > -3.7f - Fondo && l.x < 2.05f && l.z > -2.5f && l.z < 2.5f && l.y > -0.5f && l.y < 3.6f;
+        }
+
+        /// <summary>¿Está dentro de la casa y a más de un paso largo de la puerta? (Para cerrarla sin pillar a Daniel en el vano.)</summary>
+        public static bool BienDentroDeCasa(Transform casa, Vector3 p)
+        {
+            if (casa == null) return DentroDeCasa(casa, p);
+            return DentroDeCasa(casa, p) && casa.InverseTransformPoint(p).x < 0.75f;
         }
 
         /// <summary>¿Está el punto dentro de la cabina de la torre (arriba)? Sin torre: nunca.</summary>

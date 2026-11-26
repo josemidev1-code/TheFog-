@@ -5,7 +5,7 @@ namespace TheFog.Entorno
 {
     /// <summary>
     /// Las secuencias de BosqueJuego, en el orden de la noche: entrada, informativo, dormir, apagón, salida, vuelta de la luz,
-    /// llamada y final. Norma de todas: dentro de una corrutina, lo que toca objetos de la escena va en un método sin yield
+    /// llamada, cámaras, vuelta al cuartel, llegada de Fred y final. Norma de todas: dentro de una corrutina, lo que toca objetos de la escena va en un método sin yield
     /// llamado con Seguro(...), y los cambios de estado van en sentencias propias, antes del efecto que los acompaña.
     /// Una excepción dentro de una corrutina la mata en silencio: es el peor fallo posible.
     /// </summary>
@@ -72,6 +72,7 @@ namespace TheFog.Entorno
             sonido.Musica(BosqueSonido.Pista.Calma, 0.30f, 6f);
             yield return Fundido(1f, 0f, 3f);
             bloqueado = false;
+            tInicio = Time.time;
             yield return Espera(1f);
             if (fase == Fase.Inicio) Decir(BosqueGuion.Inicio1, 4f);
             yield return Espera(4.4f);
@@ -164,7 +165,11 @@ namespace TheFog.Entorno
                 bool cerca = CercaDeLaTele();
                 if (cerca) ui.Subtitulo(l.hablante, l.texto, l.segundos, BosqueGuion.OrigenTele);
                 yield return Espera(l.segundos + 0.35f);
-                if (i == BosqueGuion.NoticiaValdara && cerca && !durmiendo) Decir(BosqueGuion.PiensaValdara, 4f);
+                if (i == BosqueGuion.NoticiaValdara)
+                {
+                    sabeExplosion = true;     // la explosión de la mina: ya ha ocurrido cuando sale la noticia
+                    if (cerca && !durmiendo) Decir(BosqueGuion.PiensaValdara, 4f);
+                }
             }
 
             if (!hayCorriente) yield break;
@@ -215,6 +220,7 @@ namespace TheFog.Entorno
             if (informativo != null) StopCoroutine(informativo);
             informativo = null;
             noticiaAcabada = true; puedeDormir = true;
+            sabeExplosion = true;           // lo oyó, despierto o ya medio dormido
             Seguro(() => VideoHueco.Parar(video));
             sonido.Apagar("voz", 0.2f);
             ui.QuitarSubtitulo();
@@ -226,9 +232,9 @@ namespace TheFog.Entorno
             sonido.Escena(BosqueSonido.Momento.Silencio, 3f);
             sonido.EmisorVolumen("tele", 0.12f, 3f);
             sonido.EmisorVolumen("brasas", 0.1f, 3f);
-            yield return Espera(3.5f);
-            sonido.Sonar(BosqueSonido.Efecto.Explosion, 0.9f);
-            yield return Espera(0.6f);
+            yield return Espera(4f);
+            // Sobre las cuatro se va la luz. Nada lo anuncia: la tele se calla de golpe y eso es lo que le despierta.
+            // (La explosión de la mina fue por la tarde; si tiene que ver con el apagón se investiga más adelante.)
             hayCorriente = false;
             Seguro(() => Corriente(false, true));
             yield return Espera(4.5f);      // solo queda el despertador
@@ -257,7 +263,8 @@ namespace TheFog.Entorno
             if (puertaCasa != null) puertaCasa.abierta = false;
             if (tele != null) tele.rotulo = BosqueGuion.RotTeleEncender;
             if (radioCasa != null) radioCasa.rotulo = BosqueGuion.RotRadioEncender;
-            if (walker != null && casa != null) { walker.Teleport(casa.TransformPoint(MundoBosque.LocalDespertar)); walker.LookAtPoint(posTele); }
+            if (walker != null && casa != null) { walker.Teleport(casa.TransformPoint(MundoBosque.LocalDespertar)); walker.LookAtPoint(posPuerta); }
+            if (nieblaPista != null) nieblaPista.SetActive(true);     // de madrugada la niebla ya cruza la pista de la mina
         }
 
         // ------------------------------------------------------------ MADRUGADA
@@ -430,7 +437,8 @@ namespace TheFog.Entorno
             for (int i = 0; i < BosqueGuion.Llamada.Length; i++)
             {
                 var l = BosqueGuion.Llamada[i];
-                if (i == BosqueGuion.LlamadaNiebla) StartCoroutine(Niebla(d0 * 3.2f, 40f));
+                // La niebla espesa durante la llamada, pero menos que antes: hay que volver andando al cuartel por las luces.
+                if (i == BosqueGuion.LlamadaNiebla) StartCoroutine(Niebla(d0 * 2.3f, 40f));
                 if (l.hablante == BosqueGuion.Daniel)
                 {
                     // Daniel no tiene voz: solo subtítulo.
@@ -469,37 +477,103 @@ namespace TheFog.Entorno
             }
 
             yield return Espera(3f);        // estática sola
+            TrasLaLlamada();                // si la red por tiempo ya lo hizo, no repite nada
+        }
+
+        /// <summary>Fin de la llamada: Daniel recupera el paso y le queda el encargo del cabo. Sin yield; solo cuenta la primera vez.</summary>
+        void TrasLaLlamada()
+        {
             if (walker != null) walker.sinMover = false;
-            if (llamadaHecha) yield break;  // la red por tiempo ya ha pasado al final
+            if (llamadaHecha) return;
             tLlamadaHecha = Time.time;
             llamadaHecha = true;
+            fase = Fase.Vigilancia;
+            tVigilancia = 0f;
             ui.QuitarSubtitulo();
             sonido.Apagar("voz", 0.1f);
             sonido.EmisorVolumen("emisora", 0.12f, 2f);
             Seguro(() => { if (radioTorre != null) radioTorre.rotulo = BosqueGuion.RotEmisoraUsar; });
             Decir(BosqueGuion.TrasLlamada, 4.5f);
-            Mision(BosqueGuion.MCorriente);
+            Mision(BosqueGuion.MCamaras);
             NuevaEntrada(BosqueGuion.DiarioLlamada);
+        }
 
-            // Tiempo para abrir el diario: la última entrada es el remate del guion.
-            yield return Espera(20f);
-            for (float t = 0f; t < 90f && (ui.Abierto != BosqueInterfaz.Modal.Ninguno || monitor != null); t += Time.deltaTime) yield return null;
-            yield return Final();
+        // ------------------------------------------------------------ CÁMARAS Y VUELTA
+
+        /// <summary>Deja el monitor con el camino de Valdara ya visto: toca volver al cuartel.</summary>
+        IEnumerator TrasLasCamaras()
+        {
+            if (pasandoAVuelta || fase != Fase.Vigilancia) yield break;
+            pasandoAVuelta = true;
+            fase = Fase.Vuelta;
+            Mision(BosqueGuion.MVolver);
+            yield return Espera(1.2f);
+            Decir(observoPista ? BosqueGuion.TrasCamarasFigura : BosqueGuion.TrasCamaras, 4.5f);
+            NuevaEntrada(new[]
+            {
+                BosqueGuion.DiarioCamaras[0],
+                BosqueGuion.DiarioCamaras[1] + (observoPista ? BosqueGuion.DiarioCamarasFigura : "") + BosqueGuion.DiarioCamarasFin
+            });
+        }
+
+        void CerrarPorDentro()   // sin yield
+        {
+            if (puertaCasa == null) return;
+            if (puertaCasa.abierta)
+            {
+                puertaCasa.abierta = false;
+                sonido.SonarEn(BosqueSonido.Efecto.PuertaAbrir, posPuerta, 0.7f, 20f);
+            }
+            puertaCasa.bloqueada = true;
+        }
+
+        // ------------------------------------------------------------ FRED
+
+        /// <summary>
+        /// Daniel ha vuelto al cuartel. Cierra por dentro y, al poco, Fred llega por el sendero, se para ante la puerta,
+        /// da dos golpes y espera. La llegada se lanza una sola vez; lo que Daniel oye lo ponen los eventos de FredLlegada.
+        /// </summary>
+        IEnumerator LlegaFred()
+        {
+            // 1. La puerta no se cierra con Daniel en el vano: se espera a que esté un par de pasos dentro.
+            for (float t = 0f; t < 900f && !MundoBosque.BienDentroDeCasa(casa, transform.position); t += Time.deltaTime) yield return null;
+            fase = Fase.Fred;
+            tFred = Time.time;
+            Seguro(CerrarPorDentro);
+            QuitarMision();
+            Decir(BosqueGuion.VueltaCerrar, 4f);
+            yield return Espera(6f);
+            Decir(BosqueGuion.VueltaEspera, 4f);
+            yield return Espera(5f);
+
+            // 2. Fred, andando desde el inicio del sendero.
+            bool viene = false;
+            Seguro(() => viene = fred != null && fred.Llegar());
+            if (viene) yield break;
+
+            // Escena sin Fred (sin reconstruir): los dos golpes suenan igual en la hoja.
+            yield return Espera(10f);
+            sonido.SonarEn(BosqueSonido.Efecto.GolpePuerta, posPuerta, 1f, 40f);
+            yield return Espera(0.45f);
+            sonido.SonarEn(BosqueSonido.Efecto.GolpePuerta, posPuerta, 1f, 40f);
+            yield return Espera(0.8f);
+            AlLlamarFred();
+        }
+
+        /// <summary>Fred ya ha dado los dos golpes y espera.</summary>
+        IEnumerator TrasLosGolpes()
+        {
+            yield return Espera(0.9f);
+            if (finalizando) yield break;
+            Decir(BosqueGuion.FredGolpes, 4f);
+            Mision(BosqueGuion.MPuerta);
+            yield return Espera(10f);
+            if (!finalizando) Decir(BosqueGuion.FredSigue, 4f);
         }
 
         // ------------------------------------------------------------ FINAL
 
-        void ApagonFinal()   // sin yield
-        {
-            foreach (var l in luces)
-            {
-                if (l == null) continue;
-                if (l.name != "Luz cabina") l.enabled = false;
-            }
-            Cristales(false, casa);
-            if (luzTele != null) luzTele.enabled = false;
-        }
-
+        /// <summary>Fin de la primera entrega: Fred espera en el porche y Daniel va a la puerta. Corte a negro y tarjeta.</summary>
         IEnumerator Final()
         {
             if (finalizando) yield break;
@@ -508,38 +582,14 @@ namespace TheFog.Entorno
             if (walker != null) walker.sinMover = false;
             if (monitor != null) CerrarMonitor();
             if (ui.Abierto != BosqueInterfaz.Modal.Ninguno) ui.Cerrar();
-
-            if (BosqueGuion.FinalConApagon)
-            {
-                Seguro(ApagonFinal);
-                sonido.Apagar("generador", 2.5f);
-                sonido.Apagar("subsuelo", 2.5f);
-                sonido.Apagar("tele", 0.05f);
-                sonido.Apagar("zumbido", 0.05f);
-                yield return Espera(1.5f);
-                Light luzCabina = null;
-                Seguro(() => luzCabina = LuzPorNombre("Luz cabina"));
-                if (luzCabina != null)
-                {
-                    for (int i = 0; i < 6; i++)
-                    {
-                        Seguro(() => AlternarLuz(luzCabina));
-                        yield return Espera(Random.Range(0.05f, 0.14f));
-                    }
-                    Seguro(() => EncenderLuz(luzCabina, false));
-                }
-                hayCorriente = false;
-                Seguro(() => Cristales(false));
-                sonido.Sonar(BosqueSonido.Efecto.Apagon, 0.8f);
-                sonido.Apagar("emisora", 0.05f);
-                sonido.Musica(BosqueSonido.Pista.Ninguna, 0f, 0.5f);
-                yield return Espera(1.8f);  // a oscuras
-            }
+            string hora = HoraTexto();
+            sonido.Sonar(BosqueSonido.Efecto.Interruptor, 0.6f);    // la mano en el cerrojo
+            yield return Espera(0.4f);
 
             fase = Fase.Fin;
             ui.negro = 1f;                  // corte seco
-            sonido.Sonar(BosqueSonido.Efecto.Susto2, 0.7f);
-            ui.aviso = null; ui.teclas = null;
+            sonido.Sonar(BosqueSonido.Efecto.Susto2, 0.6f);
+            ui.aviso = null; ui.accesos = false; ui.hora = null;
             ultimaMision = null; ultimoDetalle = null;
             ui.Mision(null, null);
             ui.QuitarSubtitulo();
@@ -547,7 +597,7 @@ namespace TheFog.Entorno
             sonido.Escena(BosqueSonido.Momento.Silencio, 2f);
             yield return Espera(2.5f);
             sonido.Musica(BosqueSonido.Pista.Torre, 0.50f, 4f);
-            ui.Tarjeta(BosqueGuion.FinTitulo, BosqueGuion.FinCuerpo, BosqueGuion.FinPie);
+            ui.Tarjeta(BosqueGuion.FinTitulo, string.Format(BosqueGuion.FinCuerpo, hora), BosqueGuion.FinPie);
         }
     }
 }

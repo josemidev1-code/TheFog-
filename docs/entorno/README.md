@@ -4,6 +4,47 @@ Escena: `Assets/Scenes/TorreDaniel.unity`. Objetivo: la torre de vigilancia, la 
 
 Las entradas van de la más reciente a la más antigua.
 
+## 26/11/2026 — Fred: llega el modelo; malla ligera y esqueleto ajustado, a medias
+
+Josemi pasa el modelo de Fred (Tripo: 4.906.418 triángulos, 141 MB, texturas de 4096 px). Guía con todo el detalle:
+[ArtSource/Blender/Fred/en_curso/LEEME.md](../../ArtSource/Blender/Fred/en_curso/LEEME.md).
+
+- **Malla de juego:** de 4,9 millones a 8.868 triángulos, cerrada y de una pieza, con UV nuevas y el color y el
+  relieve del original horneados a 1024 px. Desviación media respecto al original, 0,6 mm. A 180 px de alto la
+  vista del juego es casi indistinguible de la del original (cambian 62 de 7.036 píxeles).
+- **Dos revisiones independientes:** aspecto, apta; geometría, apta con un arreglo de gravedad media (rodillas,
+  caderas y detrás del hombro, con pocos triángulos). La corrección se cortó a medias.
+- **Esqueleto:** los 20 huesos llevados al cuerpo del modelo; un segundo agente lo midió por su cuenta y solo
+  movió 1,7 cm la unión del cráneo con el cuello.
+- **Animaciones rehechas** (`tools/fred_animaciones.py`): al medirlas, el pie de apoyo patinaba y la mano
+  atravesaba 3 cm la puerta al bajar el brazo. Ahora las piernas van por cinemática inversa con los pies plantados
+  y la llamada se resuelve contra la hoja, que Fred tiene en diagonal (55,7° de su frente): llama con el dorso.
+- **Unity:** material, medida de las tomas y medidas del personaje en la prueba de Play. Compila; sin ejecutar.
+- **Sin hacer:** pesos, exportación, prefab, escena y prueba en Play. **En el juego sigue la silueta.**
+- **Commit** de esta tanda y de la del 25/11, autorizado por Josemi. Sin subir a GitHub.
+
+## 25/11/2026 — Bosque: primera entrega, del diario a Fred en el porche (construida y probada en Play)
+
+Relevo de diseño y producción de Josemi (manda sobre la biblia antigua y el prólogo de Twine). Detalle en
+[PRIMERA_ENTREGA.md](PRIMERA_ENTREGA.md); estado y registro de pruebas en [RELEVO.md](../../RELEVO.md).
+
+- **Qué hay:** la noche del 11 (diario, informativo con la explosión de la mina, a dormir), el apagón de las
+  cuatro (interruptor o ventana, linterna, gasolina, generador), la torre a pie, la llamada de Salcedo, las cuatro
+  cámaras (camino de Valdara y alguien parado en la pista de la mina), la vuelta al cuartel y Fred, que llega, da
+  dos golpes y espera en el porche. Ahí acaba.
+- **Cuartel ampliado:** la cabaña del pack alargada 4 m por detrás con `tools/bosque_cuartel.py` (mismas texturas,
+  UV prolongadas). Mesa y sillas, rincón de dormir al fondo, sitio libre para refugiados. El bosque no se mueve.
+- **Torre:** hueco de la escalera alargado 0,8 m; sin eso no se podía bajar.
+- **Código nuevo:** `FredLlegada`, `FredEventos`; fases `Vigilancia`, `Vuelta` y `Fred` en `BosqueJuego`;
+  `PuertaAbatible.bloqueada`; brújula, hora y accesos en `BosqueInterfaz`; `FredPersonaje` (editor).
+  Herramientas: `bosque_cuartel.py`, `bosque_interruptor.py`, `prepara_golpe_puerta.py`, `fred_animaciones.py`,
+  `fred_exportar.py`.
+- **Fred:** en la escena, la silueta estática. Esqueleto, cuatro animaciones y montaje en Unity, hechos y ensayados.
+  Falta la malla (la pasa Josemi).
+- **Probado:** prueba automática sin atajos, partida entera andando: superada, 45 comprobaciones, 0 fallos.
+  Encontró y se corrigieron la bajada de la torre y la figura de la cámara 03, que no se distinguía.
+- **Sin probar:** el sonido (nadie lo ha oído), una partida a mano, Fred con su malla.
+
 ## 20/11/2026 (madrugada) — Bosque: primera versión jugable, construida y probada en Unity
 
 Encargo de Josemi (19/11 noche): el prólogo completo. Detalle en [PRIMERA_VERSION.md](PRIMERA_VERSION.md).

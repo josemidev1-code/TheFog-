@@ -23,6 +23,8 @@ namespace TheFog.Entorno
         Recogible[] recogibles = new Recogible[0];
         MonitorCamaras[] monitores = new MonitorCamaras[0];
         readonly List<Light> luces = new List<Light>();
+        FredLlegada fred;               // null si la escena no tiene a Fred (sin reconstruir)
+        GameObject nieblaPista;         // el banco de niebla que cruza la pista de la mina desde la madrugada
 
         class Cristal { public Renderer r; public Material m; public bool on; }
         bool cristalesDentroCasa, cristalesEnCabina;   // dónde estaba Daniel la última vez que se pintaron
@@ -73,6 +75,19 @@ namespace TheFog.Entorno
             if (c != null) casa = c.transform;
             var t = GameObject.Find("TORRE DE DANIEL");
             if (t != null) torre = t.transform;
+            // ¿Cabaña del pack o cuartel ampliado? Se mide el fondo de la estructura en la propia escena.
+            MundoBosque.Fondo = 0f;
+            if (casa != null)
+            {
+                var hut = BuscarHijo(casa, "hut");
+                var mf = hut != null ? hut.GetComponent<MeshFilter>() : null;
+                if (mf != null && mf.sharedMesh != null)
+                {
+                    float atras = 0f;
+                    foreach (var v in mf.sharedMesh.vertices) atras = Mathf.Min(atras, casa.InverseTransformPoint(hut.TransformPoint(v)).x);
+                    MundoBosque.Fondo = Mathf.Max(0f, Mathf.Round((-atras - 3.89f) * 10f) / 10f);
+                }
+            }
         }
 
         void BuscarRadios()
@@ -199,6 +214,17 @@ namespace TheFog.Entorno
             if (l != null) luna = l.GetComponent<Light>();
             recogibles = Object.FindObjectsByType<Recogible>(FindObjectsInactive.Include);
             monitores = Object.FindObjectsByType<MonitorCamaras>(FindObjectsInactive.Include);
+            foreach (var f in Object.FindObjectsByType<FredLlegada>(FindObjectsInactive.Include))
+                if (f != null && f.gameObject.activeInHierarchy) { fred = f; break; }
+            if (fred != null)
+            {
+                fred.AlGolpe += AlGolpeDeFred;
+                fred.AlPaso += AlPasoDeFred;
+                fred.AlTerminarLlamada += AlLlamarFred;
+            }
+            else Debug.LogWarning("[Bosque] No hay Fred en la escena: los golpes sonarán en la puerta sin nadie. Reconstruye la escena (menú 2).");
+            nieblaPista = GameObject.Find("Niebla de la pista");
+            if (nieblaPista != null) nieblaPista.SetActive(false);     // por la tarde no hay niebla
             if (casa != null)
             {
                 var b = BuscarHijo(casa, "Brasas");
@@ -510,7 +536,7 @@ namespace TheFog.Entorno
             bool fuera = !MundoBosque.DentroDeCasa(casa, pos);
 
             // Ramas que crujen, lejos, sin que se vea nada.
-            if (fase == Fase.Madrugada && !bajoTecho && Time.time > proximaRama)
+            if (fase >= Fase.Madrugada && fase < Fase.Fred && !bajoTecho && Time.time > proximaRama)
             {
                 proximaRama = Time.time + Random.Range(18f, 45f);
                 Vector2 d = Random.insideUnitCircle.normalized * Random.Range(14f, 26f);

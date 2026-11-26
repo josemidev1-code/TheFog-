@@ -181,6 +181,7 @@ namespace TheFog.Entorno
             if ((mapaNotas & NotaMapa.ValdaraSinLuz) != 0)
                 Texto(R(m.x + (5 + 139) * e, m.y + (18 + 171) * e, 56 * e, 16 * e), BosqueGuion.MapaNotaValdara, sMapa, cLapiz, 1f, TextAnchor.UpperLeft, true, false);
             if ((mapaNotas & NotaMapa.Explosion) != 0) Rotulo(m, 140, 17, BosqueGuion.MapaNotaExplosion, cLapiz);
+            if ((mapaNotas & NotaMapa.CaminoCerrado) != 0) Rotulo(m, 62, 150, BosqueGuion.MapaNotaCamino, cLapiz);
 
             // Objetivo de la misión: marca que parpadea a 2 Hz.
             if (mapaHayObjetivo && Mathf.Repeat(ahora * 2f, 1f) < 0.5f)

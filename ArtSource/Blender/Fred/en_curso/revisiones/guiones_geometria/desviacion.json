@@ -1,0 +1,477 @@
+{
+ "volumen_ligera_m3": 0.1425,
+ "volumen_media_m3": 0.14309,
+ "volumen_diferencia_pct": -0.408,
+ "area_ligera_m2": 2.7813,
+ "area_media_m2": 2.9185,
+ "ligera_a_media": {
+  "media_mm": 0.663,
+  "p95_mm": 2.05,
+  "p99_mm": 3.18,
+  "maxima_mm": 7.22,
+  "puntos": 64436
+ },
+ "ligera_a_media_peores(mm,sitio,zona)": [
+  [
+   7.22,
+   [
+    -0.15,
+    -0.031,
+    0.165
+   ],
+   "pierna_d"
+  ],
+  [
+   6.91,
+   [
+    0.091,
+    0.082,
+    0.109
+   ],
+   "pierna_i"
+  ],
+  [
+   6.89,
+   [
+    -0.066,
+    -0.136,
+    0.921
+   ],
+   "tronco"
+  ],
+  [
+   6.48,
+   [
+    0.161,
+    -0.121,
+    0.898
+   ],
+   "tronco"
+  ],
+  [
+   6.05,
+   [
+    0.001,
+    -0.155,
+    1.009
+   ],
+   "tronco"
+  ],
+  [
+   5.97,
+   [
+    0.164,
+    -0.09,
+    1.1
+   ],
+   "tronco"
+  ],
+  [
+   5.76,
+   [
+    0.19,
+    -0.035,
+    1.268
+   ],
+   "brazo_i"
+  ],
+  [
+   5.75,
+   [
+    -0.202,
+    -0.06,
+    0.848
+   ],
+   "tronco"
+  ],
+  [
+   5.65,
+   [
+    0.209,
+    -0.052,
+    1.059
+   ],
+   "tronco"
+  ],
+  [
+   5.63,
+   [
+    0.205,
+    0.15,
+    1.295
+   ],
+   "tronco"
+  ],
+  [
+   5.42,
+   [
+    0.212,
+    -0.006,
+    0.208
+   ],
+   "pierna_i"
+  ],
+  [
+   5.27,
+   [
+    0.179,
+    0.136,
+    1.195
+   ],
+   "tronco"
+  ]
+ ],
+ "ligera_a_media_brazo_d": {
+  "media_mm": 0.577,
+  "p95_mm": 1.82,
+  "p99_mm": 2.89,
+  "maxima_mm": 4.42,
+  "puntos": 2243
+ },
+ "ligera_a_media_brazo_i": {
+  "media_mm": 0.684,
+  "p95_mm": 2.18,
+  "p99_mm": 3.73,
+  "maxima_mm": 5.76,
+  "puntos": 2401
+ },
+ "ligera_a_media_cabeza": {
+  "media_mm": 0.558,
+  "p95_mm": 1.67,
+  "p99_mm": 2.37,
+  "maxima_mm": 3.5,
+  "puntos": 4483
+ },
+ "ligera_a_media_mano_d": {
+  "media_mm": 0.402,
+  "p95_mm": 1.17,
+  "p99_mm": 2.01,
+  "maxima_mm": 2.73,
+  "puntos": 1881
+ },
+ "ligera_a_media_mano_i": {
+  "media_mm": 0.454,
+  "p95_mm": 1.2,
+  "p99_mm": 2.1,
+  "maxima_mm": 3.29,
+  "puntos": 1871
+ },
+ "ligera_a_media_pie_d": {
+  "media_mm": 0.619,
+  "p95_mm": 1.93,
+  "p99_mm": 2.73,
+  "maxima_mm": 4.08,
+  "puntos": 2527
+ },
+ "ligera_a_media_pie_i": {
+  "media_mm": 0.626,
+  "p95_mm": 1.94,
+  "p99_mm": 2.62,
+  "maxima_mm": 3.62,
+  "puntos": 2537
+ },
+ "ligera_a_media_pierna_d": {
+  "media_mm": 0.748,
+  "p95_mm": 2.23,
+  "p99_mm": 3.52,
+  "maxima_mm": 7.22,
+  "puntos": 9269
+ },
+ "ligera_a_media_pierna_i": {
+  "media_mm": 0.71,
+  "p95_mm": 2.19,
+  "p99_mm": 3.12,
+  "maxima_mm": 6.91,
+  "puntos": 9207
+ },
+ "ligera_a_media_tronco": {
+  "media_mm": 0.68,
+  "p95_mm": 2.1,
+  "p99_mm": 3.33,
+  "maxima_mm": 6.89,
+  "puntos": 28017
+ },
+ "ligera_a_media_puntos_a_mas_de_2mm": 3458,
+ "de_ellos_por_dentro_del_original": 2491,
+ "ligera_a_media_puntos_a_mas_de_5mm": 43,
+ "media_a_ligera": {
+  "media_mm": 1.243,
+  "p95_mm": 4.0,
+  "p99_mm": 7.43,
+  "maxima_mm": 17.21,
+  "puntos": 124769
+ },
+ "media_a_ligera_peores(mm,sitio,zona)": [
+  [
+   17.21,
+   [
+    0.187,
+    0.112,
+    1.216
+   ],
+   "tronco"
+  ],
+  [
+   15.75,
+   [
+    0.182,
+    -0.023,
+    0.114
+   ],
+   "pierna_i"
+  ],
+  [
+   14.83,
+   [
+    -0.112,
+    -0.115,
+    0.929
+   ],
+   "tronco"
+  ],
+  [
+   14.01,
+   [
+    0.032,
+    -0.053,
+    1.729
+   ],
+   "cabeza"
+  ],
+  [
+   14.01,
+   [
+    -0.191,
+    -0.007,
+    1.26
+   ],
+   "brazo_d"
+  ],
+  [
+   13.76,
+   [
+    0.2,
+    0.017,
+    1.212
+   ],
+   "brazo_i"
+  ],
+  [
+   13.34,
+   [
+    -0.177,
+    -0.024,
+    0.114
+   ],
+   "pierna_d"
+  ],
+  [
+   13.29,
+   [
+    -0.185,
+    0.114,
+    1.219
+   ],
+   "tronco"
+  ],
+  [
+   13.28,
+   [
+    0.002,
+    -0.066,
+    1.728
+   ],
+   "cabeza"
+  ],
+  [
+   12.91,
+   [
+    -0.199,
+    0.017,
+    1.212
+   ],
+   "brazo_d"
+  ],
+  [
+   12.41,
+   [
+    0.077,
+    0.015,
+    1.474
+   ],
+   "tronco"
+  ],
+  [
+   12.3,
+   [
+    -0.051,
+    -0.147,
+    1.071
+   ],
+   "tronco"
+  ],
+  [
+   12.19,
+   [
+    0.192,
+    -0.007,
+    1.257
+   ],
+   "brazo_i"
+  ],
+  [
+   11.62,
+   [
+    -0.195,
+    0.082,
+    1.172
+   ],
+   "tronco"
+  ],
+  [
+   11.19,
+   [
+    0.118,
+    -0.113,
+    0.929
+   ],
+   "tronco"
+  ],
+  [
+   11.18,
+   [
+    0.194,
+    -0.065,
+    0.106
+   ],
+   "pierna_i"
+  ],
+  [
+   10.87,
+   [
+    0.041,
+    0.019,
+    1.718
+   ],
+   "cabeza"
+  ],
+  [
+   10.05,
+   [
+    -0.15,
+    -0.085,
+    0.898
+   ],
+   "tronco"
+  ],
+  [
+   9.75,
+   [
+    -0.037,
+    0.015,
+    1.717
+   ],
+   "cabeza"
+  ],
+  [
+   9.7,
+   [
+    -0.07,
+    -0.128,
+    0.927
+   ],
+   "tronco"
+  ]
+ ],
+ "media_a_ligera_brazo_d": {
+  "media_mm": 1.067,
+  "p95_mm": 3.79,
+  "p99_mm": 10.19,
+  "maxima_mm": 14.01,
+  "puntos": 3797
+ },
+ "media_a_ligera_brazo_i": {
+  "media_mm": 1.14,
+  "p95_mm": 4.0,
+  "p99_mm": 9.95,
+  "maxima_mm": 13.76,
+  "puntos": 3837
+ },
+ "media_a_ligera_cabeza": {
+  "media_mm": 1.618,
+  "p95_mm": 5.45,
+  "p99_mm": 8.86,
+  "maxima_mm": 14.01,
+  "puntos": 26852
+ },
+ "media_a_ligera_mano_d": {
+  "media_mm": 0.643,
+  "p95_mm": 1.77,
+  "p99_mm": 2.86,
+  "maxima_mm": 4.16,
+  "puntos": 5845
+ },
+ "media_a_ligera_mano_i": {
+  "media_mm": 0.757,
+  "p95_mm": 2.16,
+  "p99_mm": 3.13,
+  "maxima_mm": 5.08,
+  "puntos": 6024
+ },
+ "media_a_ligera_pie_d": {
+  "media_mm": 1.107,
+  "p95_mm": 2.99,
+  "p99_mm": 3.99,
+  "maxima_mm": 5.47,
+  "puntos": 5555
+ },
+ "media_a_ligera_pie_i": {
+  "media_mm": 1.118,
+  "p95_mm": 2.97,
+  "p99_mm": 3.82,
+  "maxima_mm": 5.98,
+  "puntos": 5728
+ },
+ "media_a_ligera_pierna_d": {
+  "media_mm": 1.083,
+  "p95_mm": 3.17,
+  "p99_mm": 5.15,
+  "maxima_mm": 13.34,
+  "puntos": 11033
+ },
+ "media_a_ligera_pierna_i": {
+  "media_mm": 1.058,
+  "p95_mm": 3.21,
+  "p99_mm": 6.16,
+  "maxima_mm": 15.75,
+  "puntos": 10814
+ },
+ "media_a_ligera_tronco": {
+  "media_mm": 1.302,
+  "p95_mm": 4.24,
+  "p99_mm": 7.42,
+  "maxima_mm": 17.21,
+  "puntos": 45284
+ },
+ "media_a_ligera_vertices_a_mas_de_5mm": 3763,
+ "media_a_ligera_vertices_a_mas_de_10mm": 393,
+ "media_a_ligera_mas_de_5mm_por_zona": {
+  "brazo_d": 133,
+  "brazo_i": 138,
+  "cabeza": 1676,
+  "mano_i": 1,
+  "pie_d": 4,
+  "pie_i": 5,
+  "pierna_d": 122,
+  "pierna_i": 159,
+  "tronco": 1525
+ },
+ "media_a_ligera_mas_de_10mm_por_zona": {
+  "brazo_d": 42,
+  "brazo_i": 38,
+  "cabeza": 160,
+  "pierna_d": 22,
+  "pierna_i": 33,
+  "tronco": 98
+ }
+}

@@ -1,12 +1,154 @@
 # RELEVO — dónde está THE FOG ahora mismo
 
-**Última actualización:** 20/11/2026. Escrito por Claude (sesión con Josemi).
+**Última actualización:** 26/11/2026. Escrito por Claude (sesión con Josemi).
 
 Este archivo es lo primero que tiene que leer quien continúe el proyecto, sea una persona o una IA.
 Se actualiza **al final de cada tanda de trabajo** y se sube a GitHub con el resto de cambios.
 El detalle de cada día está en el diario: [docs/entorno/README.md](docs/entorno/README.md).
 
-## 0. LO PRIMERO (estado a 20/11)
+## 0. LO PRIMERO (estado a 26/11): Fred tiene modelo y está a medio montar
+
+Josemi pasó el modelo de Fred el 25/11 (Tripo, 4,9 millones de triángulos). **Se ha quedado a medias: en la escena
+Fred sigue siendo la silueta estática.** Todo lo hecho, lo que dijeron las revisiones y los pasos que faltan, por
+orden, están en [ArtSource/Blender/Fred/en_curso/LEEME.md](ArtSource/Blender/Fred/en_curso/LEEME.md). **Quien siga,
+que empiece por ahí.**
+
+**Implementado (25 y 26/11), nada de ello probado en Unity:**
+
+- **Malla de juego:** 8.868 triángulos, UV nuevas, color y relieve horneados a 1024 px (`en_curso/malla_v1/`). Dos
+  revisiones independientes: aspecto apta, geometría apta con un arreglo (pocos triángulos en rodillas, caderas y
+  detrás del hombro). Hay una variante con ese reparto corregido en parte (`malla_v1_rodillas/`) y una corrección
+  completa que se cortó (`malla_v2_a_medias/`, sin comprobar). **Falta elegir malla antes de poner los pesos.**
+- **Esqueleto ajustado al cuerpo** (`en_curso/esqueleto/Fred_Rig_Ajustado.blend`), revisado por un segundo agente.
+- **Animaciones** (`tools/fred_animaciones.py`, rehecho): piernas por cinemática inversa con los pies plantados y
+  la llamada medida contra la hoja, que Fred tiene en diagonal: **llama con el dorso de la mano**. Probado en
+  Blender solo sobre el esqueleto sin malla.
+- **Unity:** `FredPersonaje.cs` hace el material, mide las cuatro tomas sin entrar en Play y usa la carpeta
+  `Assets/Models/Retro/Personajes/Fred` (antes `Assets/Models/Personajes/Fred`); `FredLlegada.ContactoPrevisto` y
+  `HojaPrevista`; una comprobación más en el menú 3; la prueba de Play mide al personaje (mano en cada golpe, que no
+  atraviese la puerta, que pise el porche) y saca las capturas 27b, 27c y 28b. **Compila
+  (`bash tools/compilar_sin_unity.sh`: 0 errores). No se ha abierto Unity desde estos cambios:** ni el menú 3 ni la
+  prueba de Play se han vuelto a pasar. La pasada de 45 comprobaciones de abajo es anterior.
+
+**Sin hacer:** pesos, afinar las animaciones con la malla, exportar el FBX, montar el prefab, reconstruir la escena
+y probar en Play.
+
+**Commit:** la primera entrega (25/11) y este trabajo de Fred van en el commit del 26/11, autorizado por Josemi.
+**No está subido a GitHub** (falta que Josemi lo autorice).
+
+## 0 ter. Estado a 25/11: la primera entrega, del diario a Fred en el porche
+
+**Manda el relevo de diseño y producción de Josemi del 25/11/2026** sobre la biblia antigua y sobre el prólogo del
+archivo de Twine. El detalle está en [docs/entorno/PRIMERA_ENTREGA.md](docs/entorno/PRIMERA_ENTREGA.md). Aquí, el
+resumen, con **lo implementado** y **lo probado en Play** por separado.
+
+### Implementado (25/11)
+
+- **Recorrido:** noche del 11/11/1987 en el cuartel (diario, informativo con la explosión de la mina, a dormir) →
+  sobre las cuatro, apagón (interruptor o ventana, linterna, gasolina, generador) → a pie a la torre grande →
+  emisora y cámaras (comprobar el camino de Valdara; alguien parado en la pista de la mina) → vuelta al cuartel →
+  **Fred llega, da dos golpes y espera en el porche. Ahí acaba la entrega.** Siguiente tanda: la conversación, las
+  tres decisiones (abrir, manta sin abrir, cerrar) y la anotación del diario.
+- **Cronología:** la explosión ya ha ocurrido cuando sale la noticia; el apagón se descubre al despertar; la causa y
+  el vínculo se investigan después. Fuera los temblores del informativo y la explosión «de madrugada» de Salcedo.
+  Ya no suena ninguna explosión a las cuatro. El detector del abuelo ya no está en el escritorio.
+- **Caseta y cuartel son el mismo edificio** (`CASA DE DANIEL`): la cabaña del pack alargada 4 m por detrás
+  (`Edificios/Cabana_Ampliada.fbx`, `tools/bosque_cuartel.py`), con entrada, cocina, estancia con mesa y sillas,
+  rincón de dormir al fondo y sitio libre para Elena y un par de refugiados. La torre grande (`TORRE DE DANIEL`)
+  sigue a 110 m. El bosque no se ha movido (mismos recuentos que el 20/11).
+- **Torre:** el hueco de la plataforma por el que sale la escalera se ha alargado 0,8 m. Como venía en el pack se
+  podía subir pero no bajar (Daniel se daba con la cabeza); ahora hay que bajar para volver.
+- **Cámaras:** 01 sendero, 02 camino de Valdara (el encargo), 03 pista de la mina (niebla que cruza y Fred parado),
+  04 cuartel.
+- **Fred:** objeto `FRED`, componente `FredLlegada`, con las tres referencias acordadas («Fred inicio», «Fred
+  espera», «Fred contacto»). Llega una sola vez y queda esperando; avisa por eventos (`AlGolpe`, `AlPaso`,
+  `AlTerminarLlamada`). **En la escena es todavía la silueta estática del pack.** Su esqueleto, sus cuatro
+  animaciones (`tools/fred_animaciones.py`), la exportación (`tools/fred_exportar.py`) y el montaje en Unity
+  (`THE FOG → Fred → 1`, `FredPersonaje.cs`) están hechos. La malla llegó el 25/11: ver arriba, estado a 26/11.
+- **Interfaz:** brújula y hora arriba; accesos de Mapa `M`, Diario `J` y Walkie `T` abajo a la derecha;
+  indicaciones breves durante el apagón. Referencia: `interfaz.jpeg`.
+- **Modelos provisionales nuevos:** interruptor de baquelita hecho en Blender (`tools/bosque_interruptor.py`),
+  aplique del porche y mesa de comer de Poly Haven (ya estaban en el proyecto). Los de Josemi los sustituyen solos.
+- Esta tanda entró en el commit del 26/11 (ver arriba). Commits y publicaciones, solo cuando Josemi lo autorice.
+
+### Probado en Play (25/11)
+
+Con la **prueba automática sin atajos** (`THE FOG → Bosque → 4`, `Assets/Tests/BosquePruebaDriver.cs`): entra en Play
+y hace la partida entera como un jugador, con un teclado simulado. Daniel anda con la W (choca con todo), gira la
+vista hacia donde va y usa las cosas con la E solo cuando el juego ofrece el rótulo. **No pulsa F9, F10, F11 ni F12
+y no teletransporta.** Informe: [docs/entorno/primera_entrega_prueba.json](docs/entorno/primera_entrega_prueba.json)
+(pasos con la hora de la partida, todos los subtítulos que salen, medidas de Fred). Capturas:
+[docs/capturas/primera_entrega/](docs/capturas/primera_entrega/).
+
+**Resultado de la pasada definitiva: superada, 45 comprobaciones, 0 fallos, 0 avisos; 8 min 22 s de partida.**
+
+- **Cronología.** El informativo da la explosión a las 22:36 de la partida («Esta tarde se ha registrado una
+  explosión en la mina de Valdara», «Se investigan las causas», «La mina queda cerrada temporalmente») y no habla
+  de temblores. Daniel se duerme a las 22:39. Despierta a las 04:17 con las diez luces apagadas. Salcedo no sitúa la
+  explosión de madrugada y pide comprobar el camino de Valdara.
+- **Apagón.** Interruptor («Clic. Nada.») y ventana dan el apagón por comprobado; coge la linterna de la mesilla,
+  abre la puerta, sale, coge el bidón junto a la furgoneta, reposta (el bidón se gasta) y el generador arranca al
+  tercer tirón. Vuelven **10 de 10 luces**: generador, interior, porche, postes 0 a 4, pie de torre y cabina.
+- **`M`.** Abre el mapa (Daniel quieto), lo cierra y el control vuelve: Daniel anda 0,6 m con la W acto seguido.
+  `J` abre y cierra el diario; `T`, el walkie.
+- **A la torre, a pie.** Del cuartel al pie de la torre, 24 s corriendo (101 m en línea recta). Sube los tres
+  tramos de escalera, recorre la pasarela, abre la puerta de la cabina y entra (17,8 m sobre el suelo).
+- **Emisora y cámaras.** Contesta a la emisora, acaba la llamada, abre el monitor y pasa las cuatro cámaras. La 02
+  cumple el encargo. En la 03 se ve la niebla cruzar la pista y, aguantando, la figura parada. Al cerrar el
+  monitor la figura deja de estar en la pista.
+- **Vuelta.** Baja los tres tramos y vuelve por el sendero: 49 s de la cabina a la puerta del cuartel.
+- **Fred.** Daniel entra y la puerta queda cerrada por dentro. Fred sale a 42 m de la puerta y tarda 40 s. Da
+  **exactamente dos golpes**, separados 0,45 s, con Daniel dentro a 3 m (volumen que le llega ≈ 0,96 sobre 1).
+  Se queda esperando a 0,00 m del punto acordado, con la hoja a 0,45 m. **No atraviesa la puerta:** lo más dentro
+  que llega es x = 2,34 en coordenadas de la casa, y la cara de fuera de la hoja está en 1,99. Pedir la llegada
+  otra vez no hace nada. Pasados unos segundos sigue en el porche. Al ir Daniel a abrir, tarjeta final.
+
+**Fallos que la prueba encontró y que están corregidos:**
+
+1. **No se podía bajar de la torre.** Daniel se quedaba clavado a mitad del último tramo, con la cabeza contra el
+   canto del hueco de la plataforma. Corregido alargando el hueco 0,8 m; en las pasadas siguientes baja.
+2. **A Fred no se le distinguía por la cámara 03:** a 15 m, con la niebla de después de la llamada, era una mancha.
+   Ahora se para a 8 m de la cámara y se recorta contra el banco de niebla.
+3. El punto de espera de Fred salía a la altura del dintel (el constructor medía el suelo desde la bisagra).
+
+Las pasadas anteriores, con sus fallos, están en `docs/entorno/pasadas/`. Otra prueba, corta, repite solo el final
+con el atajo F12 (`THE FOG → Bosque → 5`): [informe](docs/entorno/primera_entrega_prueba_final.json), superada.
+
+También comprobado, fuera de Play: todo compila (`bash tools/compilar_sin_unity.sh`); la escena se reconstruye en
+modo batch y el menú 3 da «todo lo necesario está»; el ensayo del montaje de Fred en Unity da Avatar válido y humano.
+
+### Sin probar
+
+- **Nadie ha oído el sonido.** Los dos golpes están medidos (dónde suenan, a qué distancia de Daniel y con qué
+  volumen), no escuchados. Tampoco las pisadas de Fred en la grava y en las tablas.
+- **Una partida a mano:** el ritmo, si la niebla de la vuelta deja orientarse por los postes y la luz del porche,
+  y si la figura de la cámara 03 se percibe «si el jugador se fija».
+- **El personaje real de Fred.** Las animaciones solo se han visto en Blender, con el esqueleto vestido de cajas; el
+  montaje en Unity se ensayó con ese mismo muñeco (Avatar humanoide válido, cuatro tomas, dos eventos) y se retiró.
+- Lo que la prueba no recorre: quedarse fuera del cuartel sin entrar, no mirar las cámaras (hay una red a los ocho
+  minutos), dejar a Fred esperando (la entrega acaba sola a los 75 s) y el orden libre de la madrugada.
+- Con mando. En una compilación del juego (solo se ha probado en el editor).
+
+### Decisiones de esta tanda que Josemi tiene que revisar
+
+1. Caseta y cuartel, el mismo edificio; se llama «el cuartel» en los textos nuevos y «CUARTEL DEL GUARDA» en el mapa.
+2. Interruptor hecho en Blender y aplique y mesa de Poly Haven, como provisionales (la norma 2 pide modelos de Josemi).
+3. Diario reescrito con la historia actual (primer trabajo, Manuel muerto sin causa clara, la llave, Sofía). Los
+   papeles del escritorio son la carta de incorporación, no el cuaderno del abuelo.
+4. Se retira la figura del porche que solo se veía por la cámara de la casa (ahí llega Fred). La silueta del
+   sendero del tendido sigue.
+5. Fred espera al lado del pomo, fuera del arco de la hoja, porque la puerta abre hacia fuera. Si al abrir se le
+   quiere de frente, habrá que abrir hacia dentro o hacerle dar un paso atrás.
+6. La entrega acaba cuando Daniel va a abrir (o a los 75 s de los golpes).
+7. Se conserva la voz que se mete en la llamada («mantenga la corriente»). El prólogo de Twine dice que esa voz
+   pronuncia el nombre de Daniel: a decidir.
+8. Durante la llamada la niebla espesa hasta 2,3 veces la de la tarde (antes 3,2), para poder volver andando.
+9. La hora del HUD: 6 minutos de juego por minuto real de noche y 4 de madrugada (la entrega acaba hacia las 04:40).
+10. Hueco de la escalera de la torre alargado 0,8 m.
+
+Lo que sigue (estado a 20/11 y anterior) se conserva como historia: donde contradiga a lo de arriba, manda lo de arriba.
+
+## 0 bis. Estado a 20/11
 
 **ACTUALIZACIÓN 20/11, madrugada — YA SE HA PROBADO EN UNITY.** Josemi instaló Unity Hub y la licencia funciona.
 Con eso se hizo, de verdad:
@@ -74,6 +216,10 @@ del proyecto y de git).
 
 ## 1. En qué se está trabajando
 
+**A 25/11:** la primera entrega jugable (sección 0), que alarga el prólogo del 20/11 con las cámaras, la vuelta al
+cuartel y la llegada de Fred. Para jugarla, igual que antes: construir la escena, abrir `Assets/Scenes/Bosque.unity`
+y pulsar Play. Atajo nuevo en el editor: F12, ante el cuartel con el encargo de las cámaras hecho.
+
 La escena del **bosque**: `Assets/Scenes/Bosque.unity`, aparte de Valdara. Sobre ella va la **primera versión jugable**
 que pidió Josemi el 19/11 por la noche, el prólogo:
 
@@ -131,7 +277,8 @@ La versión anterior de la escena (despertar sin luz → garrafa junto a la puer
   - `THE FOG → Bosque → 2. Construir escena del bosque` — rehace y guarda la escena (semilla fija).
     Si la escena abierta tiene cambios sin guardar, no hace nada: reabrirla antes.
   - `THE FOG → Bosque → 3. Comprobar primera versión` — comprueba escena, recursos, vídeo y modelos opcionales.
-- Scripts del juego, en `Assets/Scripts/Entorno/`: `BosqueJuego` (va en Daniel: fases, misiones, mundo),
+- Scripts del juego, en `Assets/Scripts/Entorno/`: `FredLlegada` (va en `FRED`: llegada, dos golpes y espera; avisa
+  por eventos), `FredEventos` (puente con los eventos de animación), `BosqueJuego` (va en Daniel: fases, misiones, mundo),
   `BosqueInterfaz` (toda la pantalla), `BosqueSonido` (todo el sonido), `BosqueGuion` (**todos los textos**),
   `MundoBosque` (medidas del constructor repetidas para el juego: **si se mueve algo en el constructor, cambiarlo
   también ahí**), `Accionable`, `VideoHueco`, `Interactuable`, `Examinable`, `Recogible`, `GeneradorBosque`,
@@ -164,6 +311,23 @@ La versión anterior de la escena (despertar sin luz → garrafa junto a la puer
 6. Los créditos de Tripo son pocos (quedaban 70 el 19/11) y no puede comprar más.
 
 ## 5. Pendiente
+
+**A 25/11, por este orden:**
+
+1. **Fred con su malla (a medias, 26/11).** Hechos la malla ligera y el esqueleto ajustado. Falta, por orden:
+   elegir malla, pesos, afinar `tools/fred_animaciones.py` con la malla, `tools/fred_exportar.py` a
+   `Assets/Models/Retro/Personajes/Fred/Fred.fbx`, menú `THE FOG → Fred → 1` (Avatar, tomas, material, `Fred.prefab`
+   y medida de las tomas) y reconstruir la escena (menú 2). Comprobar en Play que la mano toca la hoja en los dos
+   golpes (0,667 s y 1,100 s del gesto), que no se hunde el pie al subir al porche y cómo se le ve desde dentro y
+   por la cámara 03. **Antes de nada, volver a pasar en Unity el menú 3 y la prueba de Play**, que no se han
+   ejecutado desde los últimos cambios de código. Guía: `ArtSource/Blender/Fred/en_curso/LEEME.md`.
+2. **La conversación con Fred, las tres decisiones y la anotación del diario** (Twine: «Fred llama», «Fred dentro»,
+   «Fred fuera», «Fred se marcha»). `FredLlegada.AlTerminarLlamada` y `BosqueJuego.ObservoLaPista` ya están para eso.
+3. **Una partida a mano y con sonido** de la primera entrega (ver «Sin probar» en la sección 0).
+4. Modelos de Josemi que siguen sin hacer (tabla de abajo): bombilla del techo, farola del sendero, diario, walkie,
+   mapa de pared, cuadro eléctrico, televisor y emisora definitivos, y los definitivos de interruptor y aplique.
+
+Lo que sigue es la lista del 20/11:
 
 **Lo primero: probar la primera versión en Unity** (sección 0) y corregir lo que salga. Qué mirar con más cuidado:
 [docs/entorno/PRIMERA_VERSION.md](docs/entorno/PRIMERA_VERSION.md), apartados 8 (limitaciones) y 9 (colocaciones a ciegas).
@@ -242,6 +406,11 @@ repitió la prueba completa en Play tras el retoque anterior de la mesa.
 
 ## 6. Avisos para quien use una IA con Unity (MCP)
 
+- **Unity en modo batch necesita Unity Hub abierto.** Sin él, `Unity.exe -batchmode …` acaba con «No valid Unity
+  Editor license found» y código 198. Abrir el Hub (no hace falta tocar nada en él) y repetir.
+- La prueba automática se lanza **con ventana** (sin `-batchmode`): `-executeMethod TheFog.EditorTools.BosquePrueba.Ejecutar`
+  (entera, sin atajos, unos 9 minutos) o `…BosquePrueba.EjecutarFinal` (solo el final, con el atajo F12). Mientras
+  corre no hay que guardar scripts: Unity recompilaría a media partida.
 - Al entrar en Play desde la IA, poner `Application.runInBackground = true`; si no, con Unity sin foco los fotogramas no
   avanzan y las capturas salen con el rótulo de inicio atascado.
 - Las capturas de comprobación van a `docs/capturas/` con el nombre `bosque_NN_descripcion.png`.

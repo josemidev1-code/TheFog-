@@ -1,0 +1,491 @@
+{
+ "brazo_d_triangulos(bajo la axila, con la mano)": 1143,
+ "pierna_d_triangulos(bajo la entrepierna, con el pie)": 1141,
+ "BRAZO_d codo": {
+  "triangulos": 158,
+  "area_dm2": 3.66,
+  "tri_por_dm2": 43.2,
+  "arista_media_mm": 24.6,
+  "perimetro_mm": 367,
+  "vertices_por_vuelta": 21.0,
+  "vertices_en_10_cm": 87,
+  "anillos_en_10_cm": 4.1,
+  "arista_alrededor_mm": 17.5
+ },
+ "BRAZO_d antebrazo_medio": {
+  "triangulos": 93,
+  "area_dm2": 4.12,
+  "tri_por_dm2": 22.6,
+  "arista_media_mm": 33.6,
+  "perimetro_mm": 411,
+  "vertices_por_vuelta": 14.0,
+  "vertices_en_10_cm": 49,
+  "anillos_en_10_cm": 3.5,
+  "arista_alrededor_mm": 29.4
+ },
+ "BRAZO_d muneca": {
+  "triangulos": 316,
+  "area_dm2": 4.02,
+  "tri_por_dm2": 78.7,
+  "arista_media_mm": 17.9,
+  "perimetro_mm": 313,
+  "vertices_por_vuelta": 22.5,
+  "vertices_en_10_cm": 157,
+  "anillos_en_10_cm": 7.0,
+  "arista_alrededor_mm": 13.9
+ },
+ "PIERNA_d muslo_medio(z~0.66)": {
+  "triangulos": 109,
+  "area_dm2": 7.52,
+  "tri_por_dm2": 14.5,
+  "arista_media_mm": 42.1,
+  "perimetro_mm": 718,
+  "vertices_por_vuelta": 21.0,
+  "vertices_en_10_cm": 52,
+  "anillos_en_10_cm": 2.5,
+  "arista_alrededor_mm": 34.2
+ },
+ "PIERNA_d rodilla": {
+  "triangulos": 191,
+  "area_dm2": 6.51,
+  "tri_por_dm2": 29.3,
+  "arista_media_mm": 30.2,
+  "perimetro_mm": 628,
+  "vertices_por_vuelta": 30.0,
+  "vertices_en_10_cm": 95,
+  "anillos_en_10_cm": 3.2,
+  "arista_alrededor_mm": 20.9
+ },
+ "PIERNA_d espinilla_media": {
+  "triangulos": 75,
+  "area_dm2": 6.0,
+  "tri_por_dm2": 12.5,
+  "arista_media_mm": 45.2,
+  "perimetro_mm": 564,
+  "vertices_por_vuelta": 17.0,
+  "vertices_en_10_cm": 38,
+  "anillos_en_10_cm": 2.2,
+  "arista_alrededor_mm": 33.2
+ },
+ "PIERNA_d tobillo(z 0.09)": {
+  "triangulos": 167,
+  "area_dm2": 6.72,
+  "tri_por_dm2": 24.9,
+  "arista_media_mm": 31.5,
+  "perimetro_mm": 540,
+  "vertices_por_vuelta": 14.5,
+  "vertices_en_10_cm": 82,
+  "anillos_en_10_cm": 5.7,
+  "arista_alrededor_mm": 37.2
+ },
+ "PIERNA_d rodilla_delante": {
+  "triangulos": 74,
+  "area_dm2": 2.34,
+  "tri_por_dm2": 31.6
+ },
+ "PIERNA_d rodilla_detras": {
+  "triangulos": 68,
+  "area_dm2": 2.48,
+  "tri_por_dm2": 27.4
+ },
+ "BRAZO_d codo_pliegue(delante)": {
+  "triangulos": 75,
+  "area_dm2": 1.48,
+  "tri_por_dm2": 50.7
+ },
+ "BRAZO_d codo_punta(detras)": {
+  "triangulos": 34,
+  "area_dm2": 1.22,
+  "tri_por_dm2": 27.9
+ },
+ "brazo_i_triangulos(bajo la axila, con la mano)": 1006,
+ "pierna_i_triangulos(bajo la entrepierna, con el pie)": 1132,
+ "BRAZO_i codo": {
+  "triangulos": 150,
+  "area_dm2": 3.62,
+  "tri_por_dm2": 41.4,
+  "arista_media_mm": 24.9,
+  "perimetro_mm": 401,
+  "vertices_por_vuelta": 19.0,
+  "vertices_en_10_cm": 81,
+  "anillos_en_10_cm": 4.3,
+  "arista_alrededor_mm": 21.1
+ },
+ "BRAZO_i antebrazo_medio": {
+  "triangulos": 86,
+  "area_dm2": 4.43,
+  "tri_por_dm2": 19.4,
+  "arista_media_mm": 36.6,
+  "perimetro_mm": 414,
+  "vertices_por_vuelta": 13.5,
+  "vertices_en_10_cm": 40,
+  "anillos_en_10_cm": 3.0,
+  "arista_alrededor_mm": 30.6
+ },
+ "BRAZO_i muneca": {
+  "triangulos": 271,
+  "area_dm2": 4.09,
+  "tri_por_dm2": 66.2,
+  "arista_media_mm": 19.4,
+  "perimetro_mm": 334,
+  "vertices_por_vuelta": 23.5,
+  "vertices_en_10_cm": 134,
+  "anillos_en_10_cm": 5.7,
+  "arista_alrededor_mm": 14.2
+ },
+ "PIERNA_i muslo_medio(z~0.66)": {
+  "triangulos": 99,
+  "area_dm2": 7.08,
+  "tri_por_dm2": 14.0,
+  "arista_media_mm": 42.4,
+  "perimetro_mm": 707,
+  "vertices_por_vuelta": 21.0,
+  "vertices_en_10_cm": 47,
+  "anillos_en_10_cm": 2.2,
+  "arista_alrededor_mm": 33.7
+ },
+ "PIERNA_i rodilla": {
+  "triangulos": 173,
+  "area_dm2": 6.28,
+  "tri_por_dm2": 27.6,
+  "arista_media_mm": 30.9,
+  "perimetro_mm": 628,
+  "vertices_por_vuelta": 24.5,
+  "vertices_en_10_cm": 87,
+  "anillos_en_10_cm": 3.6,
+  "arista_alrededor_mm": 25.6
+ },
+ "PIERNA_i espinilla_media": {
+  "triangulos": 70,
+  "area_dm2": 5.79,
+  "tri_por_dm2": 12.1,
+  "arista_media_mm": 45.9,
+  "perimetro_mm": 574,
+  "vertices_por_vuelta": 17.0,
+  "vertices_en_10_cm": 36,
+  "anillos_en_10_cm": 2.1,
+  "arista_alrededor_mm": 33.7
+ },
+ "PIERNA_i tobillo(z 0.09)": {
+  "triangulos": 173,
+  "area_dm2": 7.08,
+  "tri_por_dm2": 24.4,
+  "arista_media_mm": 31.3,
+  "perimetro_mm": 547,
+  "vertices_por_vuelta": 15.0,
+  "vertices_en_10_cm": 82,
+  "anillos_en_10_cm": 5.5,
+  "arista_alrededor_mm": 36.5
+ },
+ "PIERNA_i rodilla_delante": {
+  "triangulos": 62,
+  "area_dm2": 2.27,
+  "tri_por_dm2": 27.3
+ },
+ "PIERNA_i rodilla_detras": {
+  "triangulos": 60,
+  "area_dm2": 2.31,
+  "tri_por_dm2": 26.0
+ },
+ "BRAZO_i codo_pliegue(delante)": {
+  "triangulos": 70,
+  "area_dm2": 1.45,
+  "tri_por_dm2": 48.3
+ },
+ "BRAZO_i codo_punta(detras)": {
+  "triangulos": 33,
+  "area_dm2": 1.21,
+  "tri_por_dm2": 27.2
+ },
+ "PARCHE ingle_d (pantalon, bajo el faldon)": {
+  "centro": [
+   -0.1,
+   -0.123,
+   0.84
+  ],
+  "triangulos": 65,
+  "area_dm2": 2.85,
+  "tri_por_dm2": 22.8,
+  "arista_media_mm": 34.2
+ },
+ "PARCHE ingle_i": {
+  "centro": [
+   0.1,
+   -0.122,
+   0.84
+  ],
+  "triangulos": 63,
+  "area_dm2": 2.89,
+  "tri_por_dm2": 21.8,
+  "arista_media_mm": 34.3
+ },
+ "PARCHE faldon_sobre_cadera_d (chaqueta, z 0.93)": {
+  "centro": [
+   -0.12,
+   -0.143,
+   0.93
+  ],
+  "triangulos": 62,
+  "area_dm2": 2.74,
+  "tri_por_dm2": 22.6,
+  "arista_media_mm": 33.0
+ },
+ "PARCHE costado_cadera_d (z 0.90)": {
+  "centro": [
+   -0.221,
+   0.02,
+   0.9
+  ],
+  "triangulos": 37,
+  "area_dm2": 1.59,
+  "tri_por_dm2": 23.3,
+  "arista_media_mm": 33.1
+ },
+ "PARCHE gluteo_d (z 0.84)": {
+  "centro": [
+   -0.1,
+   0.16,
+   0.84
+  ],
+  "triangulos": 27,
+  "area_dm2": 1.54,
+  "tri_por_dm2": 17.5,
+  "arista_media_mm": 39.2
+ },
+ "PARCHE gluteo_i": {
+  "centro": [
+   0.1,
+   0.158,
+   0.84
+  ],
+  "triangulos": 31,
+  "area_dm2": 1.67,
+  "tri_por_dm2": 18.6,
+  "arista_media_mm": 38.1
+ },
+ "PARCHE pliegue_gluteo_d (z 0.78)": {
+  "centro": [
+   -0.1,
+   0.156,
+   0.78
+  ],
+  "triangulos": 23,
+  "area_dm2": 1.77,
+  "tri_por_dm2": 13.0,
+  "arista_media_mm": 43.4
+ },
+ "PARCHE muslo_delante_d (z 0.65)": {
+  "centro": [
+   -0.115,
+   -0.097,
+   0.65
+  ],
+  "triangulos": 22,
+  "area_dm2": 1.55,
+  "tri_por_dm2": 14.2,
+  "arista_media_mm": 42.7
+ },
+ "PARCHE muslo_detras_d (z 0.65)": {
+  "centro": [
+   -0.115,
+   0.152,
+   0.65
+  ],
+  "triangulos": 25,
+  "area_dm2": 1.77,
+  "tri_por_dm2": 14.1,
+  "arista_media_mm": 42.2
+ },
+ "PARCHE hombro_d_arriba": {
+  "centro": [
+   -0.19,
+   0.02,
+   1.439
+  ],
+  "triangulos": 70,
+  "area_dm2": 1.72,
+  "tri_por_dm2": 40.7,
+  "arista_media_mm": 25.2
+ },
+ "PARCHE hombro_d_delante": {
+  "centro": [
+   -0.19,
+   -0.026,
+   1.36
+  ],
+  "triangulos": 70,
+  "area_dm2": 1.67,
+  "tri_por_dm2": 41.8,
+  "arista_media_mm": 25.7
+ },
+ "PARCHE hombro_d_detras": {
+  "centro": [
+   -0.19,
+   0.156,
+   1.36
+  ],
+  "triangulos": 40,
+  "area_dm2": 1.7,
+  "tri_por_dm2": 23.5,
+  "arista_media_mm": 31.9
+ },
+ "PARCHE hombro_d_fuera": {
+  "centro": [
+   -0.27,
+   0.02,
+   1.34
+  ],
+  "triangulos": 63,
+  "area_dm2": 1.54,
+  "tri_por_dm2": 41.0,
+  "arista_media_mm": 25.3
+ },
+ "PARCHE axila_d_delante (z 1.20)": {
+  "centro": [
+   -0.205,
+   0.006,
+   1.2
+  ],
+  "triangulos": 42,
+  "area_dm2": 1.89,
+  "tri_por_dm2": 22.3,
+  "arista_media_mm": 32.1
+ },
+ "PARCHE axila_d_detras (z 1.20)": {
+  "centro": [
+   -0.205,
+   0.133,
+   1.2
+  ],
+  "triangulos": 27,
+  "area_dm2": 2.08,
+  "tri_por_dm2": 13.0,
+  "arista_media_mm": 44.7
+ },
+ "PARCHE espalda (z 1.20)": {
+  "centro": [
+   0.0,
+   0.175,
+   1.2
+  ],
+  "triangulos": 13,
+  "area_dm2": 1.56,
+  "tri_por_dm2": 8.3,
+  "arista_media_mm": 53.9
+ },
+ "PARCHE pecho_d (z 1.25)": {
+  "centro": [
+   -0.11,
+   -0.103,
+   1.25
+  ],
+  "triangulos": 43,
+  "area_dm2": 1.61,
+  "tri_por_dm2": 26.6,
+  "arista_media_mm": 31.3
+ },
+ "REPARTO cabeza (z>1.50)": {
+  "triangulos": 1676,
+  "pct_triangulos": 18.9,
+  "pct_superficie": 6.1,
+  "tri_por_dm2": 98.4
+ },
+ "REPARTO manos (|x|>0.30, z<0.885)": {
+  "triangulos": 1252,
+  "pct_triangulos": 14.1,
+  "pct_superficie": 4.2,
+  "tri_por_dm2": 105.9
+ },
+ "REPARTO pies (z<0.10)": {
+  "triangulos": 756,
+  "pct_triangulos": 8.5,
+  "pct_superficie": 7.7,
+  "tri_por_dm2": 35.1
+ },
+ "REPARTO piernas (0.10<z<0.75)": {
+  "triangulos": 1569,
+  "pct_triangulos": 17.7,
+  "pct_superficie": 30.1,
+  "tri_por_dm2": 18.7
+ },
+ "UV rostro (y<-0.05, 1.52<z<1.69, |x|<0.075)": {
+  "triangulos": 542,
+  "area_dm2": 3.69,
+  "anis_media": 1.3,
+  "anis_p95": 1.78,
+  "pct_area_con_anis>1.5": 14.5,
+  "pct_area_con_anis>2": 2.8,
+  "px_por_cm_medio": 9.14,
+  "px_por_cm_en_la_peor_direccion_p5": 6.13
+ },
+ "UV orejas y sienes (|x|>0.075, z<1.69)": {
+  "triangulos": 486,
+  "area_dm2": 3.75,
+  "anis_media": 3.66,
+  "anis_p95": 6.17,
+  "pct_area_con_anis>1.5": 39.0,
+  "pct_area_con_anis>2": 22.2,
+  "px_por_cm_medio": 10.43,
+  "px_por_cm_en_la_peor_direccion_p5": 1.41
+ },
+ "UV pelo de arriba (z>1.69)": {
+  "triangulos": 171,
+  "area_dm2": 3.08,
+  "anis_media": 1.68,
+  "anis_p95": 4.63,
+  "pct_area_con_anis>1.5": 23.2,
+  "pct_area_con_anis>2": 10.5,
+  "px_por_cm_medio": 10.82,
+  "px_por_cm_en_la_peor_direccion_p5": 3.41
+ },
+ "UV nuca (y>0.05, z<1.69)": {
+  "triangulos": 167,
+  "area_dm2": 3.71,
+  "anis_media": 1.08,
+  "anis_p95": 1.22,
+  "pct_area_con_anis>1.5": 0.0,
+  "pct_area_con_anis>2": 0.0,
+  "px_por_cm_medio": 9.55,
+  "px_por_cm_en_la_peor_direccion_p5": 8.27
+ },
+ "UV cuello y barbilla (1.50<z<1.52)": {
+  "triangulos": 214,
+  "area_dm2": 3.07,
+  "anis_media": 1.9,
+  "anis_p95": 4.37,
+  "pct_area_con_anis>1.5": 48.3,
+  "pct_area_con_anis>2": 22.0,
+  "px_por_cm_medio": 6.61,
+  "px_por_cm_en_la_peor_direccion_p5": 1.38
+ },
+ "UV mano_d": {
+  "triangulos": 677,
+  "area_dm2": 5.95,
+  "anis_media": 1.13,
+  "anis_p95": 1.42,
+  "pct_area_con_anis>1.5": 3.4,
+  "pct_area_con_anis>2": 0.4,
+  "px_por_cm_medio": 7.17,
+  "px_por_cm_en_la_peor_direccion_p5": 5.71
+ },
+ "UV mano_i": {
+  "triangulos": 575,
+  "area_dm2": 5.87,
+  "anis_media": 1.14,
+  "anis_p95": 1.45,
+  "pct_area_con_anis>1.5": 3.8,
+  "pct_area_con_anis>2": 1.0,
+  "px_por_cm_medio": 7.16,
+  "px_por_cm_en_la_peor_direccion_p5": 5.08
+ },
+ "UV todo": {
+  "triangulos": 8872,
+  "area_dm2": 278.33,
+  "anis_media": 1.17,
+  "anis_p95": 1.49,
+  "pct_area_con_anis>1.5": 4.9,
+  "pct_area_con_anis>2": 1.6,
+  "px_por_cm_medio": 4.52,
+  "px_por_cm_en_la_peor_direccion_p5": 3.18
+ }
+}

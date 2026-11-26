@@ -1,0 +1,1018 @@
+{
+ "triangulos": 8868,
+ "vertices": 4436,
+ "aristas_de_borde": 0,
+ "aristas_no_variedad": 0,
+ "piezas_sueltas": 1,
+ "islas_uv": 19,
+ "solapes_uv": 0,
+ "desviacion_media_mm": 0.608,
+ "desviacion_maxima_mm": 6.49,
+ "desviacion_nota": "distancia de la malla ligera (vertices, centros y tres puntos por cara) a la superficie del original entero; en «desviacion_mm» esta tambien contra la etapa A (250.000 triangulos, lo mismo que Fred_media) y en sentido contrario",
+ "triangulos_por_zona": {
+  "cabeza": 1766,
+  "mano_d": 819,
+  "mano_i": 718,
+  "brazo_d": 711,
+  "brazo_i": 652,
+  "tronco": 1982,
+  "pierna_d": 715,
+  "pierna_i": 682,
+  "pie_d": 404,
+  "pie_i": 419
+ },
+ "comprobaciones": {
+  "presupuesto_entre_8000_y_9000": true,
+  "todo_triangulos": true,
+  "cerrada_y_variedad": true,
+  "una_sola_pieza": true,
+  "sin_caras_nulas_ni_duplicadas": true,
+  "normales_hacia_fuera": true,
+  "sin_cruces_ni_caras_del_reves": true,
+  "huecos_abiertos": true,
+  "uv_sin_solapes": true,
+  "uv_margen_de_8_px": true,
+  "uv_cabeza_al_doble_de_la_media": true,
+  "horneado_sin_pixeles_vacios": true,
+  "desviacion_media_menor_de_2_mm": true,
+  "desviacion_maxima_menor_de_15_mm": true
+ },
+ "original": {
+  "triangulos": 4906418,
+  "vertices": 2452979,
+  "genero": 116
+ },
+ "pelo_alisado": {
+  "vertices_movidos": 436,
+  "desplazamiento_maximo_mm": 21.0,
+  "nota": "escamas de los mechones aplanadas a mitad de la reduccion (con el doble de triangulos que al final)"
+ },
+ "asas_cortadas": 116,
+ "triangulos_por_zona_segun_cupo": {
+  "cabeza": 1753,
+  "mano_d": 819,
+  "mano_i": 721,
+  "brazo_d": 718,
+  "brazo_i": 648,
+  "tronco": 2016,
+  "pierna_d": 718,
+  "pierna_i": 718,
+  "pie_d": 394,
+  "pie_i": 395
+ },
+ "limpieza": {
+  "triangulos": 8868,
+  "vertices": 4436,
+  "aristas": 13302,
+  "caras_no_triangulo": 0,
+  "aristas_de_borde": 0,
+  "aristas_no_variedad": 0,
+  "vertices_no_variedad": 0,
+  "caras_de_area_nula": 0,
+  "caras_duplicadas": 0,
+  "genero": 0,
+  "piezas_sueltas": 1,
+  "volumen_m3": 0.1425,
+  "aristas_con_orientacion_incoherente": 0,
+  "normales_hacia_fuera": true,
+  "cruces_consigo_misma": 0,
+  "caras_por_dentro": 0,
+  "aristas_colapsadas_para_deshacer_nudos": 4
+ },
+ "calidad_triangulos": {
+  "aspecto_mediana": 1.62,
+  "aspecto_p95": 3.32,
+  "aspecto_p99": 4.95,
+  "aspecto_max": 21.9,
+  "con_aspecto_mayor_de_10": 5,
+  "area_minima_mm2": 0.627
+ },
+ "arista_media_mm": {
+  "hombro_d": 24.8,
+  "hombro_i": 26.1,
+  "codo_d": 22.3,
+  "codo_i": 23.2,
+  "muneca_d": 16.9,
+  "muneca_i": 17.7,
+  "cadera_d": 38.1,
+  "cadera_i": 37.3,
+  "rodilla_d": 35.9,
+  "rodilla_i": 35.7,
+  "tobillo_d": 27.7,
+  "tobillo_i": 27.9,
+  "cuello": 20.6,
+  "entrepierna": 25.7,
+  "cara": 12.3,
+  "espalda": 53.7,
+  "muslo_d": 40.3,
+  "espinilla_d": 42.4,
+  "antebrazo_d": 32.5,
+  "brazo_d_alto": 32.2,
+  "faldon": 34.3
+ },
+ "desviacion_mm": {
+  "ligera_a_original": {
+   "media": 0.608,
+   "p99": 2.89,
+   "maxima": 6.49,
+   "puntos": 39908,
+   "maxima_sin_manos": 6.49,
+   "donde_la_maxima": [
+    0.165,
+    -0.118,
+    0.897
+   ]
+  },
+  "ligera_a_etapa_A": {
+   "media": 0.605,
+   "p99": 2.88,
+   "maxima": 6.47,
+   "puntos": 39908
+  },
+  "original_a_ligera": {
+   "media": 1.236,
+   "p99": 7.36,
+   "maxima": 16.66,
+   "puntos": 62385,
+   "donde_la_maxima": [
+    0.188,
+    0.112,
+    1.214
+   ]
+  },
+  "por_zona": {
+   "cabeza": {
+    "ligera_a_original_media": 0.509,
+    "ligera_a_original_maxima": 3.66,
+    "original_a_ligera_media": 1.607,
+    "original_a_ligera_maxima": 13.92
+   },
+   "mano_d": {
+    "ligera_a_original_media": 0.417,
+    "ligera_a_original_maxima": 2.97,
+    "original_a_ligera_media": 0.658,
+    "original_a_ligera_maxima": 4.16
+   },
+   "mano_i": {
+    "ligera_a_original_media": 0.496,
+    "ligera_a_original_maxima": 3.06,
+    "original_a_ligera_media": 0.747,
+    "original_a_ligera_maxima": 5.08
+   },
+   "brazo_d": {
+    "ligera_a_original_media": 0.507,
+    "ligera_a_original_maxima": 3.27,
+    "original_a_ligera_media": 0.87,
+    "original_a_ligera_maxima": 9.09
+   },
+   "brazo_i": {
+    "ligera_a_original_media": 0.52,
+    "ligera_a_original_maxima": 3.26,
+    "original_a_ligera_media": 0.936,
+    "original_a_ligera_maxima": 9.0
+   },
+   "tronco": {
+    "ligera_a_original_media": 0.761,
+    "ligera_a_original_maxima": 6.49,
+    "original_a_ligera_media": 1.462,
+    "original_a_ligera_maxima": 16.66
+   },
+   "pierna_d": {
+    "ligera_a_original_media": 0.739,
+    "ligera_a_original_maxima": 6.15,
+    "original_a_ligera_media": 1.047,
+    "original_a_ligera_maxima": 13.34
+   },
+   "pierna_i": {
+    "ligera_a_original_media": 0.679,
+    "ligera_a_original_maxima": 6.11,
+    "original_a_ligera_media": 0.975,
+    "original_a_ligera_maxima": 15.75
+   },
+   "pie_d": {
+    "ligera_a_original_media": 0.736,
+    "ligera_a_original_maxima": 4.32,
+    "original_a_ligera_media": 1.143,
+    "original_a_ligera_maxima": 6.39
+   },
+   "pie_i": {
+    "ligera_a_original_media": 0.726,
+    "ligera_a_original_maxima": 4.99,
+    "original_a_ligera_media": 1.155,
+    "original_a_ligera_maxima": 8.31
+   }
+  }
+ },
+ "huecos": {
+  "axila_y_costado": [
+   {
+    "z": 1.12,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     11.0,
+     13.2
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     12.3,
+     14.3
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 1.11,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     15.3,
+     18.0
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     16.3,
+     19.0
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 1.1,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     19.7,
+     20.7
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     19.9,
+     20.5
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 1.08,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     29.9,
+     32.2
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     29.3,
+     31.4
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 1.06,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     35.6,
+     38.7
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     37.2,
+     40.0
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 1.02,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     57.1,
+     58.5
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     59.5,
+     56.8
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.98,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     76.5,
+     76.0
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     76.4,
+     75.2
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.94,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     92.5,
+     92.3
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     92.1,
+     92.4
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.9,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     114.3,
+     112.4
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     115.8,
+     114.2
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   }
+  ],
+  "mano_y_muslo": [
+   {
+    "z": 0.86,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     131.0,
+     127.3
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     131.5,
+     128.4
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.84,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     139.0,
+     147.1
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     139.6,
+     146.4
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.82,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     184.8,
+     181.3
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     147.0,
+     144.3
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.8,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     191.5,
+     187.0
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     192.3,
+     187.0
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.78,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     189.6,
+     184.8
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     191.0,
+     186.8
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.76,
+    "trozos_original": 3,
+    "huecos_mm_original": [
+     183.8,
+     179.7
+    ],
+    "trozos_ligera": 3,
+    "huecos_mm_ligera": [
+     185.3,
+     182.0
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   }
+  ],
+  "entre_las_piernas": [
+   {
+    "z": 0.73,
+    "trozos_original": 2,
+    "huecos_mm_original": [
+     10.8
+    ],
+    "trozos_ligera": 2,
+    "huecos_mm_ligera": [
+     11.2
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.72,
+    "trozos_original": 2,
+    "huecos_mm_original": [
+     14.5
+    ],
+    "trozos_ligera": 2,
+    "huecos_mm_ligera": [
+     14.9
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.7,
+    "trozos_original": 2,
+    "huecos_mm_original": [
+     21.7
+    ],
+    "trozos_ligera": 2,
+    "huecos_mm_ligera": [
+     22.3
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.66,
+    "trozos_original": 2,
+    "huecos_mm_original": [
+     37.1
+    ],
+    "trozos_ligera": 2,
+    "huecos_mm_ligera": [
+     38.0
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.6,
+    "trozos_original": 2,
+    "huecos_mm_original": [
+     60.2
+    ],
+    "trozos_ligera": 2,
+    "huecos_mm_ligera": [
+     60.0
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.5,
+    "trozos_original": 2,
+    "huecos_mm_original": [
+     94.5
+    ],
+    "trozos_ligera": 2,
+    "huecos_mm_ligera": [
+     94.7
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.4,
+    "trozos_original": 2,
+    "huecos_mm_original": [
+     113.0
+    ],
+    "trozos_ligera": 2,
+    "huecos_mm_ligera": [
+     112.4
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.3,
+    "trozos_original": 2,
+    "huecos_mm_original": [
+     124.6
+    ],
+    "trozos_ligera": 2,
+    "huecos_mm_ligera": [
+     125.4
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.2,
+    "trozos_original": 2,
+    "huecos_mm_original": [
+     141.8
+    ],
+    "trozos_ligera": 2,
+    "huecos_mm_ligera": [
+     142.5
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   },
+   {
+    "z": 0.12,
+    "trozos_original": 2,
+    "huecos_mm_original": [
+     168.3
+    ],
+    "trozos_ligera": 2,
+    "huecos_mm_ligera": [
+     169.2
+    ],
+    "rayos_tapados": 0,
+    "bien": true
+   }
+  ],
+  "apices_m": {
+   "axila_derecha": {
+    "original": 1.1612,
+    "ligera": 1.1371
+   },
+   "axila_izquierda": {
+    "original": 1.158,
+    "ligera": 1.1463
+   },
+   "entrepierna": {
+    "original": 0.7549,
+    "ligera": 0.7404
+   }
+  },
+  "apices_nota": "altura a la que se cierra cada hueco. En la malla ligera la axila y la entrepierna se cierran uno o dos centimetros mas abajo: es el tramo en que el hueco del original mide menos de medio centimetro de ancho",
+  "todos_abiertos": true
+ },
+ "sombreado": {
+  "suave": true,
+  "aristas_vivas": 1006,
+  "angulo_grados": 60,
+  "normales_personalizadas": false
+ },
+ "uv": {
+  "mapa": "UVMap",
+  "islas": 19,
+  "islas_que_no_son_un_disco": 0,
+  "islas_detalle": [
+   {
+    "zona": "mano_d",
+    "triangulos": 359,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.05,
+    "deformacion_p99": 4.8
+   },
+   {
+    "zona": "palma_d",
+    "triangulos": 401,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.09,
+    "deformacion_p99": 4.9
+   },
+   {
+    "zona": "brazo_d",
+    "triangulos": 712,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.01,
+    "deformacion_p99": 4.3
+   },
+   {
+    "zona": "palma_d",
+    "triangulos": 5,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.01,
+    "deformacion_p99": 4.0
+   },
+   {
+    "zona": "pulgar_d",
+    "triangulos": 53,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.14,
+    "deformacion_p99": 5.1
+   },
+   {
+    "zona": "pierna_d",
+    "triangulos": 715,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.01,
+    "deformacion_p99": 4.1
+   },
+   {
+    "zona": "pierna_i",
+    "triangulos": 682,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.01,
+    "deformacion_p99": 4.1
+   },
+   {
+    "zona": "tronco",
+    "triangulos": 1339,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.33,
+    "deformacion_p99": 10.1
+   },
+   {
+    "zona": "tronco",
+    "triangulos": 643,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.04,
+    "deformacion_p99": 4.9
+   },
+   {
+    "zona": "pie_d",
+    "triangulos": 333,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.23,
+    "deformacion_p99": 9.0
+   },
+   {
+    "zona": "suela_d",
+    "triangulos": 71,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.0,
+    "deformacion_p99": 4.0
+   },
+   {
+    "zona": "cabeza",
+    "triangulos": 1467,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 5.05,
+    "deformacion_p99": 36.8
+   },
+   {
+    "zona": "nuca",
+    "triangulos": 299,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.13,
+    "deformacion_p99": 8.2
+   },
+   {
+    "zona": "brazo_i",
+    "triangulos": 653,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.02,
+    "deformacion_p99": 4.3
+   },
+   {
+    "zona": "pie_i",
+    "triangulos": 355,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.17,
+    "deformacion_p99": 5.5
+   },
+   {
+    "zona": "suela_i",
+    "triangulos": 64,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.0,
+    "deformacion_p99": 4.0
+   },
+   {
+    "zona": "palma_i",
+    "triangulos": 355,
+    "euler": 1,
+    "metodo": "ANGLE_BASED sobre alisada",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 5.49,
+    "deformacion_p99": 13.7
+   },
+   {
+    "zona": "pulgar_i",
+    "triangulos": 50,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.11,
+    "deformacion_p99": 4.7
+   },
+   {
+    "zona": "mano_i",
+    "triangulos": 312,
+    "euler": 1,
+    "metodo": "MINIMUM_STRETCH",
+    "solapes_px_a_512": 0,
+    "deformacion_media": 4.06,
+    "deformacion_p99": 5.1
+   }
+  ],
+  "deformacion_nota": "energia de Dirichlet simetrica: 4 = sin deformar",
+  "cortes": [
+   {
+    "corte": "tronco: hombro_d",
+    "aristas": 5,
+    "largo_cm": 13.5
+   },
+   {
+    "corte": "tronco: costado_d",
+    "aristas": 13,
+    "largo_cm": 52.9
+   },
+   {
+    "corte": "brazo_d: cara interior",
+    "aristas": 10,
+    "largo_cm": 27.2
+   },
+   {
+    "corte": "pierna_d: cara interior",
+    "aristas": 17,
+    "largo_cm": 67.0
+   },
+   {
+    "corte": "bota_d: talon",
+    "aristas": 4,
+    "largo_cm": 9.1
+   },
+   {
+    "corte": "pulgar_d: de donde nace a la punta",
+    "aristas": 4,
+    "largo_cm": 5.4
+   },
+   {
+    "corte": "tronco: hombro_i",
+    "aristas": 4,
+    "largo_cm": 10.3
+   },
+   {
+    "corte": "tronco: costado_i",
+    "aristas": 12,
+    "largo_cm": 47.9
+   },
+   {
+    "corte": "brazo_i: cara interior",
+    "aristas": 10,
+    "largo_cm": 27.9
+   },
+   {
+    "corte": "pierna_i: cara interior",
+    "aristas": 14,
+    "largo_cm": 63.9
+   },
+   {
+    "corte": "bota_i: talon",
+    "aristas": 6,
+    "largo_cm": 11.2
+   },
+   {
+    "corte": "pulgar_i: de donde nace a la punta",
+    "aristas": 4,
+    "largo_cm": 6.0
+   },
+   {
+    "corte": "trozo de palma_d separado como isla aparte (5 triangulos)",
+    "aristas": 0,
+    "largo_cm": 0.0
+   }
+  ],
+  "costuras_m": 13.34,
+  "solapes_px": 0,
+  "solapes_nota": "pixeles pintados mas de una vez al rasterizar las UV a 2048 px",
+  "triangulos_del_reves": 0,
+  "fuera_del_cuadro": false,
+  "separacion_minima_entre_islas_px": 12.0,
+  "distancia_minima_al_borde_px": 6,
+  "ocupacion": 0.573,
+  "densidad_px_por_cm": {
+   "cabeza": 10.01,
+   "mano_d": 6.93,
+   "mano_i": 6.93,
+   "brazo_d": 3.85,
+   "brazo_i": 3.85,
+   "tronco": 3.85,
+   "pierna_d": 3.85,
+   "pierna_i": 3.85,
+   "pie_d": 3.85,
+   "pie_i": 3.85
+  },
+  "densidad_media_px_por_cm": 4.65,
+  "densidad_cabeza_sobre_media": 2.15,
+  "densidad_manos_sobre_media": 1.49
+ },
+ "horneado": {
+  "motor": "Cycles, CPU, 1 muestra, selected to active, con jaula a medida (un objeto con la misma malla y cada vértice separado lo suyo)",
+  "jaula_mm": {
+   "minima": 1.16,
+   "media": 4.49,
+   "maxima": 17.38,
+   "vertices_recortados_por_superficie_cercana": 521
+  },
+  "rayo_maximo_mm": 25.0,
+  "sangrado_px": 16,
+  "ensayo_de_rayos": {
+   "rayos": 53208,
+   "sin_dato": 27,
+   "otra_superficie": 504,
+   "por_zona": {
+    "cabeza": {
+     "rayos": 10596,
+     "sin_dato": 1,
+     "otra_superficie": 208
+    },
+    "mano_d": {
+     "rayos": 4914,
+     "sin_dato": 4,
+     "otra_superficie": 50
+    },
+    "mano_i": {
+     "rayos": 4308,
+     "sin_dato": 0,
+     "otra_superficie": 44
+    },
+    "brazo_d": {
+     "rayos": 4266,
+     "sin_dato": 0,
+     "otra_superficie": 9
+    },
+    "brazo_i": {
+     "rayos": 3912,
+     "sin_dato": 0,
+     "otra_superficie": 1
+    },
+    "tronco": {
+     "rayos": 11892,
+     "sin_dato": 22,
+     "otra_superficie": 146
+    },
+    "pierna_d": {
+     "rayos": 4290,
+     "sin_dato": 0,
+     "otra_superficie": 17
+    },
+    "pierna_i": {
+     "rayos": 4092,
+     "sin_dato": 0,
+     "otra_superficie": 15
+    },
+    "pie_d": {
+     "rayos": 2424,
+     "sin_dato": 0,
+     "otra_superficie": 12
+    },
+    "pie_i": {
+     "rayos": 2514,
+     "sin_dato": 0,
+     "otra_superficie": 2
+    }
+   }
+  },
+  "pixeles_dentro_de_las_uv": 600615,
+  "color_pixeles_sin_dato": 234,
+  "relieve_pixeles_sin_dato": 8576,
+  "relieve_pixeles_con_la_normal_tumbada_o_al_reves": 8342,
+  "pixeles_horneados_por_blender": 600395,
+  "color_pixeles_sin_dato_tras_el_sangrado": 0,
+  "relieve_pixeles_sin_dato_tras_el_sangrado": 0,
+  "color_pixeles_negros_dentro_de_las_uv": 0,
+  "relieve_azul_medio": 0.977,
+  "relieve_azul_minimo": 0.623,
+  "relieve_nota": "azul = componente Z de la normal en espacio tangente (1 = plano). Los pixeles con la normal tumbada (azul < 0,62: el rayo dio en un canto o en el reves de algo) y los que se quedaron sin dato se han rellenado con lo de al lado"
+ },
+ "archivo": {
+  "blend": "C:\\Users\\josem\\AppData\\Local\\Temp\\claude\\072d44f7432aa2db\\069abe8e-792a-4fee-be7c-871767e42e0d\\scratchpad\\fred_malla\\Fred_Malla.blend",
+  "objetos": [
+   "Fred"
+  ],
+  "mallas": [
+   "Fred"
+  ],
+  "materiales": [
+   "Fred"
+  ],
+  "imagenes": {
+   "Fred_Color": {
+    "ruta": "//Fred_Color.png",
+    "empaquetada": false,
+    "tamano": [
+     1024,
+     1024
+    ],
+    "espacio_de_color": "sRGB"
+   },
+   "Fred_Normal": {
+    "ruta": "//Fred_Normal.png",
+    "empaquetada": false,
+    "tamano": [
+     1024,
+     1024
+    ],
+    "espacio_de_color": "Non-Color"
+   }
+  },
+  "luces": 0,
+  "camaras": 0,
+  "mapas_uv": [
+   "UVMap"
+  ],
+  "normales_personalizadas": false,
+  "posicion": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "giro": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "escala": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "caja_m": {
+   "min": [
+    -0.4588,
+    -0.1844,
+    0.0002
+   ],
+   "max": [
+    0.4588,
+    0.1856,
+    1.7379
+   ]
+  },
+  "material": {
+   "nombre": "Fred",
+   "rugosidad": 0.85,
+   "metal": 0.0,
+   "opaco": true,
+   "nodos": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL",
+    "TEX_IMAGE",
+    "TEX_IMAGE"
+   ]
+  }
+ },
+ "segundos": 81
+}

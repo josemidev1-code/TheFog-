@@ -18,8 +18,9 @@ namespace TheFog.Entorno
     }
 
     /// <summary>
-    /// Toda la pantalla del bosque, en IMGUI: misión, aviso de interacción, pensamientos, subtítulos con hablante,
-    /// fundidos y tarjetas, y las pantallas modales (nota, diario, mapa, walkie, tele, monitor de cámaras).
+    /// Toda la pantalla del bosque, en IMGUI: brújula y hora arriba, misión, aviso de interacción, accesos de mapa, diario
+    /// y walkie abajo, pensamientos, subtítulos con hablante, fundidos y tarjetas, y las pantallas modales (nota, diario,
+    /// mapa, walkie, tele, monitor de cámaras). La referencia visual del HUD es interfaz.jpeg (25/11/2026).
     /// No decide nada de la partida: BosqueJuego le dice qué enseñar. No reproduce sonido.
     /// Solo lee el teclado dentro de ProcesarEntrada().
     /// (Este archivo: API, estado, teclas, HUD, tarjeta, pensamientos y subtítulos. Las pantallas, en BosqueInterfazPantallas.cs.)
@@ -29,7 +30,7 @@ namespace TheFog.Entorno
         public enum Modal { Ninguno, Nota, Diario, Mapa, Walkie, Tele, Monitor }
 
         [System.Flags]
-        public enum NotaMapa { Nada = 0, SinLuz = 1, LucesFuncionan = 2, ValdaraSinLuz = 4, Explosion = 8 }
+        public enum NotaMapa { Nada = 0, SinLuz = 1, LucesFuncionan = 2, ValdaraSinLuz = 4, Explosion = 8, CaminoCerrado = 16 }
 
         /// <summary>Añade el componente al anfitrión (Daniel) o devuelve el que ya tenga. Nunca devuelve null.</summary>
         public static BosqueInterfaz Crear(GameObject anfitrion)
@@ -46,8 +47,14 @@ namespace TheFog.Entorno
         // ---- HUD
         /// <summary>Rótulo de lo que se tiene delante («abrir», «coger la linterna»); null o vacío = nada. Se pinta como «[E]  rótulo».</summary>
         public string aviso;
-        /// <summary>Línea fija de teclas, abajo a la derecha; null = nada.</summary>
-        public string teclas;
+        /// <summary>Rumbo de Daniel en grados (0 = norte = +z del mundo, 90 = este): mueve la brújula de arriba.</summary>
+        public float rumbo;
+        /// <summary>Hora de la partida («04:17»), bajo la brújula; null = sin hora.</summary>
+        public string hora;
+        /// <summary>Accesos de mapa [M], diario [J] y walkie [T], abajo a la derecha.</summary>
+        public bool accesos;
+        /// <summary>Resaltan su acceso: hay una entrada del diario sin leer; alguien llama por el walkie.</summary>
+        public bool diarioNuevo, walkieLlama;
         /// <summary>Fundido a negro, de 0 a 1. Tapa el mundo y el HUD; no tapa tarjeta, subtítulos ni pensamientos.</summary>
         public float negro;
         /// <summary>Rótulos de la pantalla de la tele cuando no hay vídeo; teleCabecera null = nieve sin señal.</summary>
@@ -328,7 +335,7 @@ namespace TheFog.Entorno
         {
             estilosHechos = false;
             UiFog.Vaciar();
-            barrido = null; ruido = null; flecha = null;
+            barrido = null; ruido = null; flecha = null; iconos = null;
         }
 
         // ------------------------------------------------------------ Estilos y medidas
@@ -348,7 +355,7 @@ namespace TheFog.Entorno
             if (estilosHechos && anchoHecho == Screen.width && altoHecho == Screen.height && sHud != null) return;
             anchoHecho = Screen.width; altoHecho = Screen.height;
             UiFog.Vaciar();
-            barrido = null; ruido = null; flecha = null;
+            barrido = null; ruido = null; flecha = null; iconos = null;
             float h = Screen.height;
             e = Mathf.Max(1, Mathf.FloorToInt(h / 240f));
 
@@ -566,12 +573,95 @@ namespace TheFog.Entorno
                 Texto(R(w * 0.3f, 6 * e, w * 0.7f - 6 * e, Renglon(sPeq)), pistaTexto, sPeq, cAmbar, a, TextAnchor.UpperRight, false, true);
             }
 
-            // ---- Teclas (con el walkie abierto no: el aparato ocupa esa esquina)
-            if (!string.IsNullOrEmpty(teclas) && abierto == Modal.Ninguno)
+            // ---- Brújula y hora, arriba en el centro
+            DibujaBrujula(w, ahora);
+
+            // ---- Accesos (con el walkie abierto no: el aparato ocupa esa esquina)
+            if (accesos && abierto == Modal.Ninguno) DibujaAccesos(w, h, ahora);
+        }
+
+        /// <summary>
+        /// Cinta de rumbos: se ven 150 grados, con una marca cada 15 y letra cada 45 (N, NE, E…). El norte es +z del mundo,
+        /// igual que en el mapa. Debajo, la hora. No señala objetivos: orientarse es cosa del sendero, los postes y las luces.
+        /// </summary>
+        void DibujaBrujula(float w, float ahora)
+        {
+            float ancho = Mathf.Round(Mathf.Min(140 * e, 0.34f * w));
+            float cx = Mathf.Round(w * 0.5f), x0 = cx - ancho * 0.5f;
+            float yLinea = 8 * e;
+            float fino = Mathf.Max(1f, Mathf.Round(e * 0.5f));
+            const float Vista = 75f;                               // grados a cada lado
+            float pxGrado = ancho * 0.5f / Vista;
+            float r = Mathf.Repeat(rumbo, 360f);
+
+            Caja(new Rect(x0, yLinea, ancho, fino), new Color(cTexto.r, cTexto.g, cTexto.b, 0.28f));
+            float hPeq = Renglon(sPeq), hHud = Renglon(sHud);
+            for (int k = Mathf.CeilToInt((r - Vista) / 15f); k * 15f <= r + Vista; k++)
             {
-                float th = Renglon(sPeq);
-                Texto(R(w * 0.3f, h - 10 * e - th, w * 0.7f - 6 * e, th), teclas, sPeq, cApagado, 0.5f, TextAnchor.LowerRight, false, true);
+                float g = k * 15f;
+                float x = Mathf.Round(cx + (g - r) * pxGrado);
+                float borde = Mathf.Clamp01((Vista - Mathf.Abs(g - r)) / 20f);   // se desvanece hacia los extremos
+                int i = ((k % 24) + 24) % 24;                      // 0…23, de 15 en 15 grados
+                bool letra = i % 3 == 0, cardinal = i % 6 == 0;
+                float alto = (cardinal ? 4 : letra ? 3 : 2) * fino;
+                Caja(new Rect(x - fino * 0.5f, yLinea - alto, fino, alto), new Color(cTexto.r, cTexto.g, cTexto.b, (cardinal ? 0.9f : 0.5f) * borde));
+                if (!letra) continue;
+                string t = BosqueGuion.Rumbos[i / 3];
+                if (cardinal) Texto(R(x - 20 * e, yLinea + e, 40 * e, hHud), t, sHud, cResaltado, borde, TextAnchor.UpperCenter, false, true);
+                else Texto(R(x - 20 * e, yLinea + e + (hHud - hPeq) * 0.5f, 40 * e, hPeq), t, sPeq, cApagado, borde, TextAnchor.UpperCenter, false, true);
             }
+            // El índice: una muesca fija en el centro, por encima de la cinta.
+            Caja(R(cx - e * 0.5f, yLinea - 5 * e, e, 3 * e), cResaltado);
+            if (!string.IsNullOrEmpty(hora))
+                Texto(R(cx - 40 * e, yLinea + e + hHud + e, 80 * e, hHud), hora, sHud, cTexto, 0.9f, TextAnchor.UpperCenter, false, true);
+        }
+
+        // Iconos de 11×11, dibujados por código (el kit no trae): mapa plegado, cuaderno y walkie de antena.
+        static readonly string[][] IconoFilas =
+        {
+            new[] { "###########", "#..#...#..#", "#..#...#..#", "#..#.#.#..#", "#..#...#..#", "#..#...#..#", "#.##...#..#", "#..#...##.#", "#..#...#..#", "#..#...#..#", "###########" },
+            new[] { "..########.", ".#########.", ".##......#.", ".##.####.#.", ".##......#.", ".##.####.#.", ".##......#.", ".##......#.", ".##......#.", ".#########.", ".########.." },
+            new[] { "...#.......", "...#.......", "...#.......", "..#######..", "..#.....#..", "..#.###.#..", "..#.....#..", "..#.###.#..", "..#.....#..", "..#######..", "..#######.." },
+        };
+        Texture2D[] iconos;
+
+        Texture2D Icono(int cual)
+        {
+            if (iconos == null) iconos = new Texture2D[IconoFilas.Length];
+            if (iconos[cual] != null) return iconos[cual];
+            var filas = IconoFilas[cual];
+            var px = new Color32[121];
+            Color32 tinta = new Color32(255, 255, 255, 255), nada = new Color32(0, 0, 0, 0);
+            for (int j = 0; j < 11; j++)
+                for (int i = 0; i < 11; i++)
+                    px[(10 - j) * 11 + i] = filas[j][i] == '#' ? tinta : nada;   // las texturas van de abajo arriba
+            iconos[cual] = UiFog.Nueva(11, 11, px, TextureWrapMode.Clamp);
+            return iconos[cual];
+        }
+
+        /// <summary>Tres accesos discretos abajo a la derecha: icono, tecla y nombre. Se avivan si hay algo nuevo que ver.</summary>
+        void DibujaAccesos(float w, float h, float ahora)
+        {
+            float paso = 26 * e, lado = 11 * e, hl = Renglon(sPeq);
+            // A 3e del borde inferior: así quedan por debajo de la caja de subtítulos (que acaba a 22e del borde) y no la pisan.
+            float x = w - 8 * e - 3 * paso, y = h - 3 * e - hl - e - lado;
+            bool late = Mathf.Repeat(ahora * 2f, 1f) < 0.5f;
+            Acceso(x, y, paso, lado, hl, 0, "M", BosqueGuion.HudMapa, false, late);
+            Acceso(x + paso, y, paso, lado, hl, 1, "J", BosqueGuion.HudDiario, diarioNuevo, late);
+            Acceso(x + 2 * paso, y, paso, lado, hl, 2, "T", BosqueGuion.HudWalkie, walkieLlama, late);
+        }
+
+        void Acceso(float x, float y, float paso, float lado, float hl, int icono, string tecla, string nombre, bool aviso, bool late)
+        {
+            Color c = aviso ? cAmbar : cTexto;
+            float alfa = aviso ? (late ? 1f : 0.6f) : 0.5f;
+            // Sombra de un píxel del kit y el icono encima.
+            GUI.color = new Color(cSombra.r, cSombra.g, cSombra.b, cSombra.a * alfa);
+            GUI.DrawTexture(R(x + (paso - lado) * 0.5f + e, y + e, lado, lado), Icono(icono), ScaleMode.StretchToFill, true);
+            GUI.color = new Color(c.r, c.g, c.b, alfa);
+            GUI.DrawTexture(R(x + (paso - lado) * 0.5f, y, lado, lado), Icono(icono), ScaleMode.StretchToFill, true);
+            GUI.color = Color.white;
+            Texto(R(x, y + lado + e, paso, hl), tecla + "  " + nombre, sPeq, c, alfa + 0.15f, TextAnchor.UpperCenter, false, true);
         }
 
         void DibujaMision(float w, string titulo, string detalle, string cabecera, Color colorCabecera, float alfa)

@@ -139,6 +139,7 @@ namespace TheFog.EditorTools.Entorno
             CopiarDeTorre(scene);
             SceneManager.SetActiveScene(scene);
 
+            fondoCasa = Hay(CuartelFbx) ? FondoCuartel : 0f;   // el cuartel ampliado necesita la explanada más larga
             Terreno();
             taken.Clear(); troncos.Clear();
             Random.InitState(1987);
@@ -149,6 +150,7 @@ namespace TheFog.EditorTools.Entorno
             int nTro = Troncos(Group(root, "Troncos y tocones"));
             int nMat = Matorral(Group(root, "Arbustos"));
             int nHie = Hierba(Group(root, "Hierba"));
+            int nQuitados = DespejarAmpliacion(root);
             Limites(Group(root, "Limites (invisibles)"));
 
             var daniel = GameObject.Find("Daniel");
@@ -185,8 +187,46 @@ namespace TheFog.EditorTools.Entorno
                 Debug.Log("[Bosque] Bosque.unity añadida a Build Settings como primera escena.");
             }
             Debug.Log("[Bosque] Escena construida: " + nArb + " árboles, " + nRoc + " rocas, " + nTro + " troncos/tocones/ramas, "
-                      + nMat + " arbustos, " + nHie + " matas de hierba.");
+                      + nMat + " arbustos, " + nHie + " matas de hierba. Retirados de la planta de la ampliación del cuartel: " + nQuitados + ".");
             BosqueComprobacion.Comprobar();
+        }
+
+        /// <summary>
+        /// Lo que el bosque había plantado donde ahora está la parte nueva del cuartel (y a su alrededor) se quita DESPUÉS
+        /// de plantarlo todo, igual que los árboles de la calle del tendido: así no cambia ni un número al azar y el resto
+        /// del bosque queda exactamente donde estaba. Los árboles se retiran con más margen, por la copa.
+        /// </summary>
+        static int DespejarAmpliacion(Transform root)
+        {
+            if (fondoCasa <= 0f || casaGo == null) return 0;
+            int n = 0;
+            foreach (Transform grupo in root)
+            {
+                float margen = grupo.name == "Arboles" ? 3.2f : grupo.name == "Hierba" ? 0.5f : 1.3f;
+                for (int i = grupo.childCount - 1; i >= 0; i--)
+                {
+                    Vector3 l = casaGo.transform.InverseTransformPoint(grupo.GetChild(i).position);
+                    // La planta nueva va de x = -3,9 - fondo a x = -3,9 (muros en z = ±2,8). Por delante ya estaba despejado.
+                    if (l.x > -3.9f - fondoCasa - margen && l.x < -2.5f && Mathf.Abs(l.z) < 2.8f + margen)
+                    {
+                        Object.DestroyImmediate(grupo.GetChild(i).gameObject);
+                        n++;
+                    }
+                }
+            }
+            return n;
+        }
+
+        /// <summary>
+        /// Distancia en planta de un punto al edificio i de «Edificios». La casa (0), con el cuartel ampliado, no es un
+        /// punto sino el tramo que va de su centro al centro de la parte nueva: la explanada se alarga con ella.
+        /// (EnEdificio y Free siguen usando el punto: cambiarlos recolocaría el bosque.)
+        /// </summary>
+        static float DistanciaAEdificio(Vector2 p, int i)
+        {
+            var c = new Vector2(Edificios[i].x, Edificios[i].y);
+            if (i == 0 && fondoCasa > 0f) return EntornoLayout.SegmentDistance(p, c, c - CasaFrente * fondoCasa);
+            return Vector2.Distance(p, c);
         }
 
         /// <summary>Daniel, la luna, el post-proceso, los sistemas y la niebla, iguales que en TorreDaniel.</summary>
@@ -286,7 +326,8 @@ namespace TheFog.EditorTools.Entorno
                 var p = new Vector2(x, z);
                 float jitter = (Mathf.PerlinNoise(x * 0.6f, z * 0.6f) - 0.5f) * 0.8f;
                 float path = 1f - Smooth(0.5f, 1.3f, PathDistance(p) + jitter);
-                foreach (var e in Edificios) path = Mathf.Max(path, 1f - Smooth(e.z - 1f, e.z + 2.5f, Vector2.Distance(p, new Vector2(e.x, e.y)) + jitter * 2f));
+                for (int ei = 0; ei < Edificios.Length; ei++)
+                    path = Mathf.Max(path, 1f - Smooth(Edificios[ei].z - 1f, Edificios[ei].z + 2.5f, DistanciaAEdificio(p, ei) + jitter * 2f));
                 float n = Mathf.PerlinNoise(x * 0.05f + 31f, z * 0.05f + 17f) * 0.8f + Mathf.PerlinNoise(x * 0.25f, z * 0.25f + 5f) * 0.2f;
                 float hierba = Mathf.Max(Smooth(0.55f, 0.7f, n) * 0.8f, 1f - Smooth(-2f, 3f, ClaroDistance(p) + jitter * 2f)) * (1f - path);
                 a[zi, xi, 0] = Mathf.Max(0f, 1f - path - hierba);
@@ -314,9 +355,10 @@ namespace TheFog.EditorTools.Entorno
         {
             float h = ElevacionLibre(x, z);
             // Explanadas: suelo llano bajo la casa y la torre.
-            foreach (var e in Edificios)
+            for (int i = 0; i < Edificios.Length; i++)
             {
-                float t = 1f - Smooth(e.z + 1.5f, e.z + 9f, Vector2.Distance(new Vector2(x, z), new Vector2(e.x, e.y)));
+                var e = Edificios[i];
+                float t = 1f - Smooth(e.z + 1.5f, e.z + 9f, DistanciaAEdificio(new Vector2(x, z), i));
                 if (t > 0f) h = Mathf.Lerp(h, ElevacionLibre(e.x, e.y), t);
             }
             return h;

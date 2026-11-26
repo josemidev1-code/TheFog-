@@ -14,7 +14,7 @@ namespace TheFog.Entorno
         {
             Clic, Boton, Interruptor, Papel, PuertaAbrir, PuertaChirrido, PuertaSola, Liquido, Tiron, Rama,
             Apagon, Explosion, LuzEnciende, WalkieAbrir, WalkiePitido, MisionNueva, MisionHecha,
-            Susto1, Susto2, Racha, Sintonia, VozLejana
+            Susto1, Susto2, Racha, Sintonia, VozLejana, GolpePuerta
         }
         public enum Bucle
         {
@@ -60,6 +60,22 @@ namespace TheFog.Entorno
             catch (System.Exception x) { Fallo("Sonar", x); }
         }
 
+        /// <summary>Una pisada de otro (Fred) en un punto del mundo: misma tabla de superficies que las de Daniel.</summary>
+        public void PasoEn(Superficie s, Vector3 donde, float volumen = 1f, float alcance = 22f)
+        {
+            try
+            {
+                Preparar();
+                CargarPasos();
+                int k = (int)s;
+                AudioClip clip = null;
+                if (k >= 0 && k < pisadas.Length && pisadas[k].Count > 0) clip = pisadas[k][Random.Range(0, pisadas[k].Count)];
+                if (clip == null) clip = Sintetico("pa_paso");
+                TocarEn(clip, Random.Range(0.9f, 1.02f), donde, volumen, alcance);
+            }
+            catch (System.Exception x) { Fallo("PasoEn", x); }
+        }
+
         /// <summary>Efecto en un punto del mundo, con caída lineal hasta «alcance» metros.</summary>
         public void SonarEn(Efecto e, Vector3 donde, float volumen = 1f, float alcance = 25f)
         {
@@ -68,6 +84,15 @@ namespace TheFog.Entorno
                 Preparar();
                 float tono;
                 var clip = ClipDe(e, out tono);
+                TocarEn(clip, tono, donde, volumen, alcance);
+            }
+            catch (System.Exception x) { Fallo("SonarEn", x); }
+        }
+
+        void TocarEn(AudioClip clip, float tono, Vector3 donde, float volumen, float alcance)
+        {
+            try
+            {
                 if (clip == null) return;
                 // La que no esté sonando; si suenan las ocho, la más antigua.
                 int k = -1;
@@ -633,6 +658,7 @@ namespace TheFog.Entorno
                 case Efecto.Racha: return AlAzar(RutasRacha, false);
                 case Efecto.Sintonia: return Con("Audio/Sint/sintonia_informativo", null);
                 case Efecto.VozLejana: return Sintetico("voz");
+                case Efecto.GolpePuerta: return Con("Audio/Sint/golpe_puerta", "puerta");
             }
             return null;
         }

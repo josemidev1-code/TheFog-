@@ -7,17 +7,19 @@ using UnityEngine.InputSystem;
 namespace TheFog.Entorno
 {
     /// <summary>
-    /// Director del prólogo, «la noche del incidente»: Daniel en la cabaña al caer la noche, el diario, el informativo,
-    /// se acuesta, la explosión y el apagón, comprueba que no hay luz, linterna, bidón, generador, luces del sendero,
-    /// torre y la llamada del cabo por la emisora. Lleva las fases, las misiones, la interacción (E), la linterna (F)
-    /// y las teclas del diario (J), el mapa (M) y el walkie (T). Va en Daniel.
+    /// Director del prólogo, «la noche del incidente»: Daniel en el cuartel al caer la noche, el diario, el informativo
+    /// (la explosión de la mina ya ha ocurrido), se acuesta, despierta con el apagón, comprueba que no hay luz, linterna,
+    /// bidón, generador, luces del sendero, torre, la llamada del cabo por la emisora, la primera vigilancia por las
+    /// cámaras (el camino de Valdara), la vuelta al cuartel y la llegada de Fred, que llama dos veces y espera en el porche.
+    /// Lleva las fases, las misiones, la interacción (E), la linterna (F) y las teclas del diario (J), el mapa (M) y el
+    /// walkie (T). Va en Daniel.
     /// La pantalla la dibuja BosqueInterfaz y el sonido lo pone BosqueSonido: aquí solo se decide qué pasa.
     /// El mundo (luces, niebla, pasos, sucesos) está en BosqueJuegoMundo.cs y las secuencias en BosqueJuegoFases.cs.
     /// </summary>
     public partial class BosqueJuego : MonoBehaviour
     {
         public enum Sonido { Clic, Puerta, Liquido, Tiron, Rama, Papel, Paso }
-        public enum Fase { Inicio, Diario, Noticia, Acostarse, Durmiendo, Madrugada, Llamada, Fin }
+        public enum Fase { Inicio, Diario, Noticia, Acostarse, Durmiendo, Madrugada, Llamada, Vigilancia, Vuelta, Fred, Fin }
 
         public Font fuenteHud, fuenteNota, fuenteMonitor;
         public float alcance = 2.6f;
@@ -31,6 +33,13 @@ namespace TheFog.Entorno
         public bool HayCorriente { get { return hayCorriente; } }
         /// <summary>Escena sin reconstruir: la garrafa sigue dentro de la cabaña.</summary>
         public bool BidonEnCasa { get { return bidonEnCasa; } }
+        /// <summary>El encargo del cabo: ¿ha mirado ya la cámara del camino de Valdara?</summary>
+        public bool CaminoComprobado { get { return caminoComprobado; } }
+        /// <summary>¿Se fijó en quien estaba parado en la pista de la mina? Abre una pregunta en la conversación con Fred.</summary>
+        public bool ObservoLaPista { get { return observoPista; } }
+        /// <summary>Fred ya ha llamado y espera en el porche.</summary>
+        public bool FredEspera { get { return fredLlamo; } }
+        public FredLlegada Fred { get { return fred; } }
 
         EntornoWalker walker;
         Camera cam;
@@ -57,6 +66,12 @@ namespace TheFog.Entorno
         bool bidonPerdido;                                // último recurso: el bidón no aparece y se reposta con la lata de reserva
         string ultimaMision, ultimoDetalle;
 
+        // ---- Tras la llamada: cámaras, vuelta y Fred
+        bool sabeExplosion, caminoComprobado, pistaDicha, observoPista, pasandoAVuelta;
+        bool fredLanzado, fredLlamo, pasosDichos, esperaDicha;
+        float tInicio, tCamValdara, tCamMina, tVigilancia, tJuntoACasa, tFred, tFredLlamo;
+        readonly HashSet<string> indicadas = new HashSet<string>();
+
         // ---- Diario
         readonly List<EntradaDiario> diario = new List<EntradaDiario>();
         readonly List<bool> vista = new List<bool>();
@@ -65,8 +80,6 @@ namespace TheFog.Entorno
         MonitorCamaras monitor;
         RenderTexture rtMonitor;
         int camActual;
-        float tiempoEnCasa;
-        bool figuraVista, figuraRetirada;
 
         // ---- Vídeo de la tele (hueco: normalmente no hay)
         Component video;
@@ -244,6 +257,48 @@ namespace TheFog.Entorno
             Decir(texto, 3.5f);
         }
 
+        /// <summary>Indicación breve, arriba a la derecha. Cada una sale una sola vez en la partida.</summary>
+        void Indicar(string texto)
+        {
+            if (string.IsNullOrEmpty(texto) || !indicadas.Add(texto)) return;
+            ui.Pista(texto, 8f);
+        }
+
+        /// <summary>La puerta del cuartel está cerrada por dentro (PuertaAbatible.bloqueada) y Daniel intenta abrirla.</summary>
+        public void PuertaBloqueada(PuertaAbatible p)
+        {
+            if (bloqueado || fase == Fase.Fin) return;
+            // La entrega acaba aquí: con Fred esperando, la mano de Daniel en la puerta. La conversación va después.
+            if (fredLlamo) { if (!finalizando) StartCoroutine(Final()); }
+            else Decir(BosqueGuion.PuertaAun, 4f);
+        }
+
+        void AlGolpeDeFred(Vector3 donde) { sonido.SonarEn(BosqueSonido.Efecto.GolpePuerta, donde, 1f, 40f); }
+
+        void AlPasoDeFred(Vector3 donde, bool tablas)
+        {
+            sonido.PasoEn(tablas ? BosqueSonido.Superficie.Madera : BosqueSonido.Superficie.Grava, donde, tablas ? 0.95f : 0.7f, tablas ? 26f : 18f);
+            if (tablas && !pasosDichos && fase == Fase.Fred && bajoTecho) { pasosDichos = true; Decir(BosqueGuion.FredPasos, 3.5f); }
+        }
+
+        /// <summary>Fin del gesto de llamar (lo avisa FredLlegada; sin Fred en la escena, LlegaFred). Solo cuenta la primera vez.</summary>
+        void AlLlamarFred()
+        {
+            if (fredLlamo) return;
+            fredLlamo = true; tFredLlamo = Time.time;
+            StartCoroutine(TrasLosGolpes());
+        }
+
+        /// <summary>La hora de la partida: 22:31 al empezar (6 min de juego por minuto real) y 04:17 al despertar (4 por minuto).</summary>
+        public string HoraTexto()
+        {
+            float minutos = fase < Fase.Madrugada
+                ? 22f * 60f + 31f + Mathf.Min(86f, Mathf.Max(0f, Time.time - tInicio) * 0.1f)
+                : 4f * 60f + 17f + Mathf.Min(160f, Mathf.Max(0f, Time.time - tMadrugada) / 15f);
+            int m = Mathf.FloorToInt(minutos) % 1440;
+            return (m / 60).ToString("00") + ":" + (m % 60).ToString("00");
+        }
+
         public void UsarRadio(RadioBosque r)
         {
             if (r == null || bloqueado || fase == Fase.Fin || (llamando && !llamadaHecha)) return;
@@ -256,7 +311,7 @@ namespace TheFog.Entorno
             }
             if (!hayCorriente) { Decir(BosqueGuion.EmisoraSinLuz, 4.5f); return; }
             if (fase < Fase.Durmiendo) { Decir(BosqueGuion.EmisoraCalla, 4f); return; }
-            if (llamadaHecha) { Decir(BosqueGuion.TrasLlamada, 4f); return; }
+            if (llamadaHecha) { Decir(BosqueGuion.EmisoraRuido, 4f); return; }
             if (!lucesHechas) { Decir(BosqueGuion.EmisoraCalla, 4f); return; }
             if (!llamando) StartCoroutine(Llamada());
         }
@@ -338,7 +393,9 @@ namespace TheFog.Entorno
             var notas = BosqueInterfaz.NotaMapa.Nada;
             if (fase >= Fase.Madrugada && !hayCorriente) notas |= BosqueInterfaz.NotaMapa.SinLuz;
             if (lucesHechas) notas |= BosqueInterfaz.NotaMapa.LucesFuncionan;
-            if (llamadaHecha) notas |= BosqueInterfaz.NotaMapa.ValdaraSinLuz | BosqueInterfaz.NotaMapa.Explosion;
+            if (sabeExplosion) notas |= BosqueInterfaz.NotaMapa.Explosion;
+            if (llamadaHecha) notas |= BosqueInterfaz.NotaMapa.ValdaraSinLuz;
+            if (caminoComprobado) notas |= BosqueInterfaz.NotaMapa.CaminoCerrado;
 
             bool hay = false; Vector3 objetivo = Vector3.zero;
             string m = ultimaMision;
@@ -352,8 +409,10 @@ namespace TheFog.Entorno
                 }
                 else if (m == BosqueGuion.MRepostar[0] || m == BosqueGuion.MRepostarLejos[0] || m == BosqueGuion.MArrancar[0])
                 { hay = true; objetivo = posGenerador; }
-                else if (m == BosqueGuion.MTorre[0] || m == BosqueGuion.MEmisora[0])
+                else if (m == BosqueGuion.MTorre[0] || m == BosqueGuion.MEmisora[0] || m == BosqueGuion.MCamaras[0])
                 { hay = true; objetivo = posPieTorre; }
+                else if (m == BosqueGuion.MVolver[0] || m == BosqueGuion.MPuerta[0])
+                { hay = true; objetivo = posPuerta; }
             }
             sonido.Sonar(BosqueSonido.Efecto.Papel, 0.6f);
             ui.AbrirMapa(notas, hay, objetivo, AlCerrarMapa);
@@ -431,8 +490,9 @@ namespace TheFog.Entorno
             int primera = -1;
             for (int i = 0; i < m.camaras.Length; i++) if (m.camaras[i] != null) { primera = i; break; }
             if (primera < 0) return;
-            monitor = m; camActual = primera; tiempoEnCasa = 0f;
-            if (lucesHechas && !figuraRetirada && m.figura != null) m.figura.SetActive(true);
+            monitor = m; camActual = primera;
+            // Durante la primera vigilancia hay alguien parado en la pista de la mina. Solo se le ve por la cámara.
+            if (fase == Fase.Vigilancia) Seguro(() => { if (fred != null) fred.MostrarEnCamara(true); });
             if (rtMonitor == null) rtMonitor = new RenderTexture(320, 180, 16) { filterMode = FilterMode.Point, name = "Monitor" };
             foreach (var c in m.camaras) if (c != null) { c.targetTexture = rtMonitor; c.enabled = false; }
             m.camaras[primera].enabled = true;
@@ -453,6 +513,12 @@ namespace TheFog.Entorno
             monitor = null;
             if (ui.Abierto == BosqueInterfaz.Modal.Monitor) ui.Cerrar();
             Seguro(() => { if (m.camaras != null) foreach (var c in m.camaras) if (c != null) c.enabled = false; });
+            Seguro(() => { if (fred != null) fred.MostrarEnCamara(false); });
+            if (fase == Fase.Vigilancia && !bloqueado)
+            {
+                if (caminoComprobado) StartCoroutine(TrasLasCamaras());
+                else Decir(BosqueGuion.CamSinMirar, 4f);
+            }
         }
 
         void ActualizarMonitor()
@@ -465,16 +531,29 @@ namespace TheFog.Entorno
             var k = Keyboard.current;
             if (PInput.Interact || (k != null && (k.dKey.wasPressedThisFrame || k.rightArrowKey.wasPressedThisFrame))) paso = 1;
             else if (k != null && (k.aKey.wasPressedThisFrame || k.leftArrowKey.wasPressedThisFrame)) paso = -1;
-            bool enCasa = camActual == n - 1;
-            if (enCasa) { tiempoEnCasa += Time.deltaTime; if (monitor.figura != null && monitor.figura.activeSelf) figuraVista = true; }
-            if (paso == 0) return;
-            // Al apartar la vista de la cámara de la casa, lo que había se va. Y deja la puerta abierta.
-            if (enCasa && figuraVista && !figuraRetirada && tiempoEnCasa > 1.2f)
+            // La primera vigilancia: el encargo se cumple mirando un rato la cámara del camino de Valdara. Quien se
+            // detenga en la de la pista de la mina ve la niebla cruzarla y, si aguanta, a alguien parado.
+            if (fase == Fase.Vigilancia)
             {
-                figuraRetirada = true;
-                if (monitor.figura != null) monitor.figura.SetActive(false);
-                if (monitor.puertaCasa != null) monitor.puertaCasa.abierta = true;
+                if (camActual == monitor.camValdara || monitor.camValdara < 0)
+                {
+                    tCamValdara += Time.deltaTime;
+                    if (!caminoComprobado && tCamValdara > (monitor.camValdara < 0 ? 6f : 2.5f))
+                    {
+                        caminoComprobado = true;
+                        Decir(BosqueGuion.CamValdara, 5f);
+                        sonido.Sonar(BosqueSonido.Efecto.MisionHecha, 0.5f);
+                    }
+                }
+                else if (camActual == monitor.camMina)
+                {
+                    tCamMina += Time.deltaTime;
+                    if (!pistaDicha && tCamMina > 2f) { pistaDicha = true; Decir(BosqueGuion.CamMina1, 4.5f); }
+                    if (!observoPista && tCamMina > 7f && fred != null && fred.estado == FredLlegada.Estado.EnCamara)
+                    { observoPista = true; Decir(BosqueGuion.CamMina2, 5f); }
+                }
             }
+            if (paso == 0) return;
             if (monitor.camaras[camActual] != null) monitor.camaras[camActual].enabled = false;
             for (int i = 0; i < n; i++)   // salta los huecos de la lista
             {
@@ -482,7 +561,6 @@ namespace TheFog.Entorno
                 if (monitor.camaras[camActual] != null) break;
             }
             if (monitor.camaras[camActual] != null) monitor.camaras[camActual].enabled = true;
-            if (camActual == n - 1) tiempoEnCasa = 0f;
             sonido.Sonar(BosqueSonido.Efecto.Clic, 0.6f);
             ui.MonitorNombre(NombreCamara());
         }
@@ -511,7 +589,14 @@ namespace TheFog.Entorno
             Ambiente();
             var k = Keyboard.current;
             if (k != null && k.f1Key.wasPressedThisFrame) tAyuda = Time.unscaledTime + 16f;
-            ui.teclas = Time.unscaledTime > tAyuda ? BosqueGuion.TeclasHud : null;
+            // Brújula y hora arriba; accesos de mapa, diario y walkie abajo (se quitan mientras se ve la ayuda de F1).
+            ui.rumbo = transform.eulerAngles.y;
+            ui.hora = fase == Fase.Durmiendo ? null : HoraTexto();
+            ui.accesos = Time.unscaledTime > tAyuda;
+            bool sinLeer = false;
+            for (int i = 0; i < vista.Count; i++) if (!vista[i]) { sinLeer = true; break; }
+            ui.diarioNuevo = sinLeer;
+            ui.walkieLlama = lucesHechas && !llamando && !llamadaHecha;
 
             // 4. Guardián de cinemáticas: ninguna dura más de 60 s.
             if (bloqueado) tBloqueo += Time.deltaTime; else tBloqueo = 0f;
@@ -521,10 +606,11 @@ namespace TheFog.Entorno
                 Debug.LogWarning("[Bosque] Cinemática atascada: se libera al jugador.");
                 if (llamadaHecha)
                 {
+                    string hora = HoraTexto();
                     fase = Fase.Fin;
                     finalizando = true;
-                    ui.negro = 1f; ui.aviso = null; ui.teclas = null;
-                    ui.Tarjeta(BosqueGuion.FinTitulo, BosqueGuion.FinCuerpo, BosqueGuion.FinPie);
+                    ui.negro = 1f; ui.aviso = null; ui.accesos = false; ui.hora = null;
+                    ui.Tarjeta(BosqueGuion.FinTitulo, string.Format(BosqueGuion.FinCuerpo, hora), BosqueGuion.FinPie);
                     return;
                 }
                 bool despierta = durmiendo && fase < Fase.Madrugada;
@@ -650,11 +736,24 @@ namespace TheFog.Entorno
                     bidonPerdido = true;
                     Debug.LogWarning("[Bosque] El bidón no aparece: el generador se podrá repostar sin él.");
                 }
-                if (!comprobado) Mision(BosqueGuion.MComprobar);
-                else if (!Tiene("linterna") && HayRecogible("linterna")) Mision(BosqueGuion.MLinterna);
-                else if (!repostado && !Tiene("garrafa") && HayRecogible("garrafa")) Mision(bidonEnCasa ? BosqueGuion.MBidonDentro : BosqueGuion.MBidon);
-                else if (!repostado) Mision(generadorEnTorre ? BosqueGuion.MRepostarLejos : BosqueGuion.MRepostar);
-                else if (!arrancando) Mision(BosqueGuion.MArrancar);
+                // Con cada misión del apagón, una indicación breve la primera vez (comprobar la luz, la gasolina, el generador).
+                if (!comprobado)
+                {
+                    Mision(BosqueGuion.MComprobar);
+                    if (Time.time - tMadrugada > 7f && Accionable_("interruptor") != null) Indicar(BosqueGuion.PistaLuz);
+                }
+                else if (!Tiene("linterna") && HayRecogible("linterna")) { Mision(BosqueGuion.MLinterna); Indicar(BosqueGuion.PistaLinterna); }
+                else if (!repostado && !Tiene("garrafa") && HayRecogible("garrafa"))
+                {
+                    Mision(bidonEnCasa ? BosqueGuion.MBidonDentro : BosqueGuion.MBidon);
+                    if (!bidonEnCasa && salio && Time.time - tSalio > 9f) Indicar(BosqueGuion.PistaGasolina);
+                }
+                else if (!repostado)
+                {
+                    Mision(generadorEnTorre ? BosqueGuion.MRepostarLejos : BosqueGuion.MRepostar);
+                    if (!generadorEnTorre) Indicar(BosqueGuion.PistaGenerador);
+                }
+                else if (!arrancando) { Mision(BosqueGuion.MArrancar); Indicar(BosqueGuion.PistaArranque); }
                 else if (!lucesHechas) { }   // la misión se retiró al arrancar; no hay ninguna mientras vuelven las luces
                 else if (!cabina) Mision(BosqueGuion.MTorre);
                 else Mision(BosqueGuion.MEmisora);
@@ -709,6 +808,39 @@ namespace TheFog.Entorno
                     StartCoroutine(Llamada());
                 }
             }
+
+            // ---- Primera vigilancia: el camino de Valdara, por las cámaras de la cabina
+            if (fase == Fase.Vigilancia)
+            {
+                Mision(BosqueGuion.MCamaras);
+                tVigilancia += Time.deltaTime;
+                // Red: sin monitor en la escena, o tras ocho minutos sin dar con la cámara, el camino se da por visto.
+                if (!pasandoAVuelta && ((monitores.Length == 0 && tVigilancia > 12f) || tVigilancia > 480f))
+                {
+                    if (!caminoComprobado) Debug.LogWarning("[Bosque] El camino de Valdara no se ha mirado por las cámaras: se da por visto.");
+                    caminoComprobado = true;
+                    StartCoroutine(TrasLasCamaras());
+                }
+            }
+            // ---- Vuelta al cuartel: al entrar, Daniel cierra y Fred se pone en camino
+            else if (fase == Fase.Vuelta)
+            {
+                Mision(BosqueGuion.MVolver);
+                if (enCasa)
+                {
+                    if (!fredLanzado) { fredLanzado = true; StartCoroutine(LlegaFred()); }
+                }
+                else if (Vector2.Distance(new Vector2(pos.x, pos.z), MundoBosque.Casa) < 11f)
+                {
+                    tJuntoACasa += Time.deltaTime;
+                    if (!esperaDicha && tJuntoACasa > 45f) { esperaDicha = true; Decir(BosqueGuion.EsperaDentro, 4.5f); }
+                }
+            }
+            // ---- Fred espera en el porche: la entrega acaba al ir a abrir, o sola al cabo de un rato
+            else if (fase == Fase.Fred)
+            {
+                if (fredLlamo && !finalizando && Time.time - tFredLlamo > 75f) StartCoroutine(Final());
+            }
         }
 
         /// <summary>Redes por tiempo, por si una corrutina muere: se miran también con una pantalla abierta.</summary>
@@ -726,20 +858,17 @@ namespace TheFog.Entorno
             }
             if (llamando && !llamadaHecha && Time.time - tLlamada > 150f)      // la llamada dura unos 95 s
             {
-                Debug.LogWarning("[Bosque] La llamada no ha terminado a tiempo: se pasa al final.");
-                if (walker != null) walker.sinMover = false;
-                tLlamadaHecha = Time.time;
-                llamadaHecha = true;
-                StartCoroutine(Final());
+                Debug.LogWarning("[Bosque] La llamada no ha terminado a tiempo: se pasa a las cámaras.");
+                TrasLaLlamada();
             }
-            if (llamadaHecha && !finalizando && Time.time - tLlamadaHecha > 130f)   // tras la llamada: 20 s + 90 s de tope
+            if (fase == Fase.Fred && !fredLlamo && Time.time - tFred > 200f)   // de cerrar la puerta a los golpes pasan unos 60 s
             {
-                Debug.LogWarning("[Bosque] El final no ha llegado a tiempo: se lanza.");
-                StartCoroutine(Final());
+                Debug.LogWarning("[Bosque] Fred no ha llamado a tiempo: se da la llamada por hecha.");
+                AlLlamarFred();
             }
         }
 
-        /// <summary>Atajos de prueba, solo en el editor: F9 dormir, F10 al generador con todo, F11 a la cabina.</summary>
+        /// <summary>Atajos de prueba, solo en el editor: F9 dormir, F10 al generador con todo, F11 a la cabina, F12 ante el cuartel con el encargo hecho.</summary>
         void Depuracion()
         {
             var k = Keyboard.current;
@@ -758,6 +887,19 @@ namespace TheFog.Entorno
             else if (k.f11Key.wasPressedThisFrame)
             {
                 if (walker != null && torre != null) walker.Teleport(torre.TransformPoint(new Vector3(0.3f, 17.9f, 0.3f)));
+            }
+            else if (k.f12Key.wasPressedThisFrame && fase >= Fase.Madrugada && fase < Fase.Vuelta && !llamando)
+            {
+                // Como si ya hubiera arrancado el generador, hablado con el cabo y mirado las cámaras: delante del porche.
+                comprobado = true; concluyendo = true; salio = true; arrancando = true;
+                hayCorriente = true;
+                Seguro(() => TodasLasLuces(true));
+                Seguro(VuelveLaCasa);
+                lucesHechas = true; sonando = true; cabina = true; llamando = true; llamadaHecha = true;
+                caminoComprobado = true; pasandoAVuelta = true;
+                inventario.Add("linterna");
+                fase = Fase.Vuelta;
+                if (walker != null && casa != null) walker.Teleport(casa.TransformPoint(new Vector3(7f, 0.6f, 0f)));
             }
         }
     }

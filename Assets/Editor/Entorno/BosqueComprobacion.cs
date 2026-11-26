@@ -67,6 +67,45 @@ namespace TheFog.EditorTools.Entorno
             Con<RadioBosque>(todos, "Emisora de la torre");
             for (int k = 0; k < 5; k++) Con<Light>(todos, "Luz poste " + k);
 
+            // El cuartel ampliado, las cámaras de la primera vigilancia y la llegada de Fred.
+            var hut = todos.FirstOrDefault(t => t.name == "hut" && t.parent != null && t.parent.name == "CASA DE DANIEL");
+            var mfHut = hut != null ? hut.GetComponent<MeshFilter>() : null;
+            float largo = mfHut != null && mfHut.sharedMesh != null ? Mathf.Max(mfHut.sharedMesh.bounds.size.x, mfHut.sharedMesh.bounds.size.z) : 0f;
+            Linea(largo > 10f, "Cuartel ampliado (la cabaña mide " + largo.ToString("0.0") + " m de fondo)", "es la cabaña corta: falta Edificios/Cabana_Ampliada.fbx (tools/bosque_cuartel.py) o reconstruir (menú 2)");
+            Objeto(todos, "Mesa");
+            ConAccionable(todos, "Interruptor", "interruptor");
+            var mon = todos.Select(t => t.GetComponent<MonitorCamaras>()).FirstOrDefault(m => m != null);
+            if (mon == null) Linea(false, "Monitor de cámaras", "no hay ninguno en la escena");
+            else
+            {
+                int n = mon.camaras != null ? mon.camaras.Count(c => c != null) : 0;
+                Linea(n >= 4 && mon.camValdara >= 0 && mon.camMina >= 0, "Monitor con 4 cámaras (camino de Valdara y pista de la mina señaladas)",
+                    "tiene " + n + " cámaras, camValdara = " + mon.camValdara + ", camMina = " + mon.camMina + " (escena sin reconstruir: menú 2)");
+            }
+            var fred = todos.Select(t => t.GetComponent<FredLlegada>()).FirstOrDefault(f => f != null);
+            if (fred == null) Linea(false, "FRED (FredLlegada)", "no está en la escena (escena sin reconstruir: menú 2)");
+            else
+            {
+                bool refs = fred.espera != null && fred.contacto != null && fred.enCamara != null && fred.camino != null && fred.camino.Length >= 2 && fred.camino.All(c => c != null);
+                Linea(refs, "Fred con sus referencias: inicio del sendero, espera y contacto en la hoja", "le falta alguna referencia");
+                Linea(fred.cuerpo != null, "Fred tiene cuerpo", "no tiene ningún modelo colgado");
+                bool personaje = fred.cuerpo != null && fred.cuerpo.GetComponentInChildren<Animator>(true) != null;
+                Opcional(personaje, "Personaje de Fred con Animator", "usa la silueta estática provisional: falta " + FredPersonaje.Carpeta + "/Fred.prefab");
+                if (refs)
+                {
+                    float brazo = Vector3.Distance(new Vector3(fred.espera.position.x, fred.contacto.position.y, fred.espera.position.z), fred.contacto.position);
+                    Linea(brazo > 0.35f && brazo < 0.6f, "La hoja queda a un brazo de donde espera Fred (" + brazo.ToString("0.00") + " m)", "queda a " + brazo.ToString("0.00") + " m");
+                    // La animación de llamar está hecha para un contacto y una hoja concretos, vistos desde Fred.
+                    var inv = Quaternion.Inverse(fred.espera.rotation);
+                    Vector3 c = inv * (fred.contacto.position - fred.espera.position);
+                    Vector3 n = inv * -fred.contacto.forward;
+                    float dc = Vector3.Distance(c, FredLlegada.ContactoPrevisto), dn = Vector3.Angle(n, FredLlegada.HojaPrevista);
+                    Linea(dc < 0.02f && dn < 3f, "El contacto y la hoja están donde los espera la animación de llamar (a " + (dc * 100f).ToString("0.0") + " cm y " + dn.ToString("0.0") + " grados)",
+                        "visto desde Fred, el contacto está en " + c.ToString("0.000") + " y la hoja mira a " + n.ToString("0.000") + ": hay que poner esos datos en tools/fred_animaciones.py (CONTACTO, HOJA_NORMAL) y en FredLlegada, y rehacer las animaciones");
+                }
+            }
+            Objeto(todos, "Niebla de la pista");
+
             var casa = Buscar(todos, "CASA DE DANIEL");
             var garrafa = Buscar(todos, "Garrafa de combustible");
             if (casa != null && garrafa != null && MundoBosque.DentroDeCasa(casa, garrafa.position))
@@ -100,7 +139,7 @@ namespace TheFog.EditorTools.Entorno
 
             // ---------------- Recursos
             sb.AppendLine("RECURSOS (Assets/Resources/)");
-            foreach (var r in new[] { "Audio/Sint/generador_bucle", "Audio/Pasos/madera_1", "Audio/Ambiente/viento_bucle", "Audio/Musica/tension" })
+            foreach (var r in new[] { "Audio/Sint/generador_bucle", "Audio/Sint/golpe_puerta", "Audio/Pasos/madera_1", "Audio/Ambiente/viento_bucle", "Audio/Musica/tension" })
                 Linea(Resources.Load<AudioClip>(r) != null, r, "no se carga como AudioClip");
             foreach (var r in new[] { "UI/fog/panel", "UI/papel", "UI/walkie", "UI/mapa" })
                 Linea(Resources.Load<TextAsset>(r) != null, r + ".bytes", "no se carga como TextAsset");
