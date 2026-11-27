@@ -10,6 +10,8 @@ Sale en metros, con la raíz en el suelo y Fred mirando a +Z de Unity (en Blende
 sin huesos de punta, una toma por acción. En Unity lo prepara THE FOG → Fred → 1. Preparar personaje
 (Assets/Editor/Entorno/FredPersonaje.cs): Avatar humanoide propio, bucles, los dos eventos «Golpe» y el prefab.
 """
+import os
+import shutil
 import sys
 
 import bpy
@@ -48,7 +50,14 @@ bpy.ops.export_scene.fbx(
     armature_nodetype="NULL", mesh_smooth_type="FACE", use_mesh_modifiers=True,
     bake_anim=True, bake_anim_use_all_bones=True, bake_anim_use_nla_strips=True, bake_anim_use_all_actions=False,
     bake_anim_force_startend_keying=True, bake_anim_step=1.0, bake_anim_simplify_factor=0.0,
-    path_mode="COPY", embed_textures=False)
+    path_mode="AUTO", embed_textures=False)
+# Las texturas, al lado del FBX y con su nombre: es donde las busca FredPersonaje.cs para hacer el material.
+for nombre in ("Fred_Color", "Fred_Normal"):
+    imagen = bpy.data.images.get(nombre)
+    if imagen is None:
+        print("[fred] AVISO: el archivo no trae la imagen %s" % nombre)
+        continue
+    shutil.copyfile(bpy.path.abspath(imagen.filepath), os.path.join(os.path.dirname(os.path.abspath(destino)), nombre + ".png"))
 print("[fred] exportado %s: %d huesos, %d mallas (%d triángulos), acciones: %s" % (
     destino, len(arm.data.bones), len(mallas),
     sum(sum(len(p.vertices) - 2 for p in m.data.polygons) for m in mallas),

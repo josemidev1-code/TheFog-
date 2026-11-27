@@ -182,7 +182,7 @@ Capturas: [HUD al empezar](../capturas/primera_entrega/01_inicio_hud.png) ·
 [rincón de dormir](../capturas/primera_entrega/edit_02_rincon_de_dormir.png),
 [entrada](../capturas/primera_entrega/edit_04_entrada_por_dentro.png).
 
-**Sin probar:** el sonido (nadie lo ha oído), una partida a mano, el personaje real de Fred, el mando y una
+**Sin probar:** el sonido (nadie lo ha oído), una partida a mano, el mando y una
 compilación. Detalle en RELEVO.md.
 
 ## 4. Para repetir

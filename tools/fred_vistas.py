@@ -1,6 +1,6 @@
 """Vistas de comprobación de Fred, siempre desde las mismas cámaras, para poder comparar un archivo con otro.
 
-  blender -b --factory-startup <archivo.blend> -P vistas.py -- <carpeta_salida> <prefijo> [opciones]
+  blender -b --factory-startup <archivo.blend> -P tools/fred_vistas.py -- <carpeta_salida> <prefijo> [opciones]
 
 Opciones:
   --objeto NOMBRE     solo esa malla (por defecto, todas las mallas visibles)

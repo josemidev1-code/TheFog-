@@ -179,8 +179,7 @@ namespace TheFog.Entorno
             {
                 case Sonido.Clic: sonido.SonarEn(BosqueSonido.Efecto.Clic, donde, volumen, 25f); break;
                 case Sonido.Puerta:
-                    sonido.SonarEn(BosqueSonido.Efecto.PuertaAbrir, donde, volumen, 25f);
-                    sonido.SonarEn(BosqueSonido.Efecto.PuertaChirrido, donde, volumen * 0.6f, 25f);
+                    sonido.SonarEn(BosqueSonido.Efecto.PuertaAbrir, donde, volumen, 25f);   // sin chirrido de bisagra
                     break;
                 case Sonido.Liquido: sonido.SonarEn(BosqueSonido.Efecto.Liquido, donde, volumen, 25f); break;
                 case Sonido.Tiron: sonido.SonarEn(BosqueSonido.Efecto.Tiron, donde, volumen, 25f); break;

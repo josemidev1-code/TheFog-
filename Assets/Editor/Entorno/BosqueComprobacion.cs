@@ -43,6 +43,13 @@ namespace TheFog.EditorTools.Entorno
         static StringBuilder sb;
         static int faltan;
 
+        /// <summary>El menú 3 para el modo sin ventana (-executeMethod), que arranca con una escena vacía: abre antes la del bosque.</summary>
+        public static void ComprobarBosque()
+        {
+            EditorSceneManager.OpenScene("Assets/Scenes/Bosque.unity");
+            Comprobar();
+        }
+
         [MenuItem("THE FOG/Bosque/3. Comprobar primera versión")]
         public static void Comprobar()
         {

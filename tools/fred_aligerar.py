@@ -1,13 +1,13 @@
 """Convierte el original de Fred (Tripo, 4,9 M de triángulos) en la malla de juego, con sus texturas horneadas.
 
-  blender -b --factory-startup -P aligerar.py -- <Fred_ref.blend> <carpeta_salida> [triangulos]
+  blender -b --factory-startup -P tools/fred_aligerar.py -- <Fred_ref.blend> <carpeta_salida> [triangulos]
 
 Parte siempre del original entero (objeto «Fred_original» de Fred_ref.blend) y deja en <carpeta_salida>:
   Fred_Malla.blend   un solo objeto, la malla «Fred», con el material «Fred» y el mapa UV «UVMap».
   Fred_Color.png     1024 x 1024, sRGB: el color del original horneado (como emisión, sin luz).
   Fred_Normal.png    1024 x 1024, Non-Color: relieve en espacio tangente (Blender/OpenGL, Y+).
   informe.json       recuento, limpieza, UV, desviación respecto al original, reparto por zonas, huecos, horneado.
-  vistas/            ligera_cuerpo.png, ligera_detalle.png y ligera_retro.png (si encuentra vistas.py) y ligera_uv.png
+  vistas/            ligera_cuerpo.png, ligera_detalle.png y ligera_retro.png (con tools/fred_vistas.py) y ligera_uv.png
                      (el despiece de las UV, cada isla de un color).
 
 No mueve, gira ni escala a Fred: la malla ligera ocupa el mismo sitio que el original (pies en z = 0, mira a -Y,
@@ -2481,7 +2481,7 @@ aviso("guardados Fred_Malla.blend, Fred_Color.png, Fred_Normal.png e informe.jso
 
 # Vistas de comprobación con la herramienta común (si está a mano).
 aqui = os.path.dirname(os.path.abspath(__file__))
-candidatas = [os.environ.get("FRED_VISTAS", ""), os.path.join(aqui, "vistas.py"), os.path.join(aqui, "..", "fred_util", "vistas.py"),
+candidatas = [os.environ.get("FRED_VISTAS", ""), os.path.join(aqui, "fred_vistas.py"), os.path.join(aqui, "vistas.py"),
               os.path.join(os.path.dirname(REF), "..", "fred_util", "vistas.py")]
 vistas_py = next((os.path.abspath(c) for c in candidatas if c and os.path.exists(c)), None)
 if vistas_py:

@@ -1,0 +1,201 @@
+[aligerar]      0 s  abriendo C:\Users\josem\Desktop\Proyectos\TheFogJuego\THE FOG\ProyectoUnity\ArtSource\Tripo\fred\tripo-out\Fred_ref.blend
+00:04.062  blend            | Read blend: "C:\Users\josem\Desktop\Proyectos\TheFogJuego\THE FOG\ProyectoUnity\ArtSource\Tripo\fred\tripo-out\Fred_ref.blend"
+[aligerar]      1 s  original: 4906418 triangulos, genero 116
+[aligerar]     31 s  etapa A: 249998 triangulos
+[aligerar]     32 s  etapa B: 100000 triangulos; por zonas: cabeza 27166 mano_d 5029 mano_i 5303 brazo_d 6529 brazo_i 6311 tronco 25196 pierna_d 7895 pierna_i 7832 pie_d 4249 pie_i 4490
+[aligerar]     52 s  nivel x4.0: 35826 triangulos, 113 asas cortadas, genero 3
+[aligerar]     54 s  nivel x2.0: 17806 triangulos, 3 asas cortadas, genero 0
+[aligerar]     54 s  pelo: 385 vertices de escamas alisados (hasta 22.6 mm)
+[aligerar]     54 s  nivel x1.4: 12460 triangulos, 0 asas cortadas, genero 0
+[aligerar]     54 s  nivel x1.0: 8900 triangulos, 0 asas cortadas, genero 0
+[aligerar]     54 s  malla ligera: 8900 triangulos, 4452 vertices, 116 asas cortadas en total
+[aligerar]     54 s  reparto (cupos): {"cabeza": 1684, "mano_d": 686, "mano_i": 590, "brazo_d": 718, "brazo_i": 648, "tronco": 2209, "pierna_d": 833, "pierna_i": 832, "pie_d": 350, "pie_i": 350}
+[aligerar]     54 s  triangulos largos y finos: 20 aristas cortas colapsadas, 34 aristas giradas; quedan 8860 triangulos
+[aligerar]     55 s  nudos: cruces de la superficie consigo misma 12 -> 0; caras por dentro 12 -> 0 (21 aristas colapsadas); quedan 8818 triangulos
+[aligerar]     55 s  limpieza: {"triangulos": 8818, "vertices": 4411, "aristas": 13227, "caras_no_triangulo": 0, "aristas_de_borde": 0, "aristas_no_variedad": 0, "vertices_no_variedad": 0, "caras_de_area_nula": 0, "caras_duplicadas": 0, "genero": 0, "piezas_sueltas": 1, "volumen_m3": 0.1424, "aristas_con_orientacion_incoherente": 0, "normales_hacia_fuera": true, "cruces_consigo_misma": 0, "caras_por_dentro": 0, "aristas_colapsadas_para_deshacer_nudos": 21}
+[aligerar]     55 s  reparto (por planos, en la malla final): {"cabeza": 1651, "mano_d": 684, "mano_i": 579, "brazo_d": 731, "brazo_i": 646, "tronco": 2199, "pierna_d": 803, "pierna_i": 794, "pie_d": 366, "pie_i": 365}
+[aligerar]     55 s  calidad: {"aspecto_mediana": 1.64, "aspecto_p95": 3.4, "aspecto_p99": 4.96, "aspecto_max": 19.6, "con_aspecto_mayor_de_10": 10, "area_minima_mm2": 1.757}
+[aligerar]     55 s     aguja: aspecto 19.6, lados [17.1, 26.2, 43.1] mm, en (-0.178, -0.035, 0.117)
+[aligerar]     55 s     aguja: aspecto 13.0, lados [19.5, 23.5, 42.6] mm, en (0.135, -0.106, 0.877)
+[aligerar]     55 s     aguja: aspecto 12.7, lados [13.0, 23.9, 36.5] mm, en (0.124, -0.112, 0.911)
+[aligerar]     55 s     aguja: aspecto 12.4, lados [17.9, 21.4, 38.9] mm, en (-0.263, 0.011, 1.108)
+[aligerar]     55 s     aguja: aspecto 12.0, lados [24.0, 27.6, 51.1] mm, en (-0.204, -0.051, 0.898)
+[aligerar]     55 s     aguja: aspecto 11.9, lados [12.1, 14.3, 26.1] mm, en (-0.441, 0.026, 0.789)
+[aligerar]     55 s     aguja: aspecto 11.2, lados [12.3, 17.3, 29.3] mm, en (-0.054, -0.012, 0.537)
+[aligerar]     55 s     aguja: aspecto 11.2, lados [4.3, 8.6, 12.8] mm, en (0.002, -0.019, 0.756)
+[aligerar]     55 s     aguja: aspecto 10.5, lados [10.1, 11.2, 21.0] mm, en (-0.084, -0.031, 1.659)
+[aligerar]     55 s     aguja: aspecto 10.2, lados [9.8, 12.1, 21.6] mm, en (-0.425, -0.022, 0.896)
+[aligerar]     55 s     aguja: aspecto 9.7, lados [13.0, 15.7, 28.3] mm, en (0.378, -0.007, 0.832)
+[aligerar]     55 s     aguja: aspecto 9.4, lados [3.4, 23.0, 25.4] mm, en (-0.092, -0.021, 1.650)
+[aligerar]     55 s  arista media (mm): {"hombro_d": 27.2, "hombro_i": 30.0, "codo_d": 22.2, "codo_i": 23.7, "muneca_d": 18.3, "muneca_i": 20.0, "cadera_d": 33.0, "cadera_i": 31.5, "rodilla_d": 27.5, "rodilla_i": 28.4, "tobillo_d": 30.0, "tobillo_i": 30.6, "cuello": 21.6, "entrepierna": 26.1, "cara": 12.6, "espalda": 59.2, "muslo_d": 63.2, "espinilla_d": 51.5, "antebrazo_d": 36.5, "brazo_d_alto": 32.3, "faldon": 33.2}
+[aligerar]     55 s     tramo  codo_d               {"triangulos": 245, "area_dm2": 4.5, "tri_por_dm2": 54.5, "arista_media_mm": 22.0, "vertices_por_vuelta": 24.0, "anillos_en_10_cm": 5.3}
+[aligerar]     55 s     tramo  codo_pliegue_d       {"triangulos": 96, "area_dm2": 1.84, "tri_por_dm2": 52.2}
+[aligerar]     55 s     tramo  codo_punta_d         {"triangulos": 92, "area_dm2": 1.57, "tri_por_dm2": 58.7}
+[aligerar]     55 s     tramo  antebrazo_d          {"triangulos": 90, "area_dm2": 4.17, "tri_por_dm2": 21.6, "arista_media_mm": 34.6, "vertices_por_vuelta": 13.0, "anillos_en_10_cm": 3.4}
+[aligerar]     55 s     tramo  muneca_d             {"triangulos": 268, "area_dm2": 3.99, "tri_por_dm2": 67.2, "arista_media_mm": 18.9, "vertices_por_vuelta": 17.5, "anillos_en_10_cm": 7.7}
+[aligerar]     55 s     tramo  muslo_d              {"triangulos": 80, "area_dm2": 7.78, "tri_por_dm2": 10.3, "arista_media_mm": 51.4, "vertices_por_vuelta": 21.0, "anillos_en_10_cm": 1.8}
+[aligerar]     55 s     tramo  rodilla_d            {"triangulos": 251, "area_dm2": 6.35, "tri_por_dm2": 39.5, "arista_media_mm": 26.2, "vertices_por_vuelta": 31.5, "anillos_en_10_cm": 4.2}
+[aligerar]     55 s     tramo  rodilla_delante_d    {"triangulos": 98, "area_dm2": 2.31, "tri_por_dm2": 42.5}
+[aligerar]     55 s     tramo  rodilla_detras_d     {"triangulos": 88, "area_dm2": 2.37, "tri_por_dm2": 37.1}
+[aligerar]     55 s     tramo  espinilla_d          {"triangulos": 55, "area_dm2": 5.69, "tri_por_dm2": 9.7, "arista_media_mm": 51.7, "vertices_por_vuelta": 15.0, "anillos_en_10_cm": 1.9}
+[aligerar]     55 s     tramo  tobillo_d            {"triangulos": 143, "area_dm2": 6.94, "tri_por_dm2": 20.6, "arista_media_mm": 34.3, "vertices_por_vuelta": 14.5, "anillos_en_10_cm": 5.0}
+[aligerar]     55 s     tramo  codo_i               {"triangulos": 218, "area_dm2": 4.58, "tri_por_dm2": 47.6, "arista_media_mm": 23.7, "vertices_por_vuelta": 22.5, "anillos_en_10_cm": 4.8}
+[aligerar]     55 s     tramo  codo_pliegue_i       {"triangulos": 83, "area_dm2": 1.88, "tri_por_dm2": 44.1}
+[aligerar]     55 s     tramo  codo_punta_i         {"triangulos": 82, "area_dm2": 1.7, "tri_por_dm2": 48.1}
+[aligerar]     55 s     tramo  antebrazo_i          {"triangulos": 83, "area_dm2": 4.2, "tri_por_dm2": 19.8, "arista_media_mm": 36.3, "vertices_por_vuelta": 13.0, "anillos_en_10_cm": 3.2}
+[aligerar]     55 s     tramo  muneca_i             {"triangulos": 221, "area_dm2": 4.04, "tri_por_dm2": 54.7, "arista_media_mm": 20.8, "vertices_por_vuelta": 16.5, "anillos_en_10_cm": 6.5}
+[aligerar]     55 s     tramo  muslo_i              {"triangulos": 72, "area_dm2": 7.11, "tri_por_dm2": 10.1, "arista_media_mm": 50.4, "vertices_por_vuelta": 17.5, "anillos_en_10_cm": 1.9}
+[aligerar]     55 s     tramo  rodilla_i            {"triangulos": 227, "area_dm2": 6.29, "tri_por_dm2": 36.1, "arista_media_mm": 27.7, "vertices_por_vuelta": 27.5, "anillos_en_10_cm": 4.3}
+[aligerar]     55 s     tramo  rodilla_delante_i    {"triangulos": 80, "area_dm2": 2.2, "tri_por_dm2": 36.4}
+[aligerar]     55 s     tramo  rodilla_detras_i     {"triangulos": 82, "area_dm2": 2.37, "tri_por_dm2": 34.6}
+[aligerar]     55 s     tramo  espinilla_i          {"triangulos": 57, "area_dm2": 5.89, "tri_por_dm2": 9.7, "arista_media_mm": 51.6, "vertices_por_vuelta": 15.0, "anillos_en_10_cm": 2.0}
+[aligerar]     55 s     tramo  tobillo_i            {"triangulos": 148, "area_dm2": 7.02, "tri_por_dm2": 21.1, "arista_media_mm": 33.5, "vertices_por_vuelta": 12.0, "anillos_en_10_cm": 6.3}
+[aligerar]     55 s     parche ingle_d                  {"centro": [-0.1, -0.123, 0.84], "triangulos": 84, "area_dm2": 2.93, "tri_por_dm2": 28.6, "arista_media_mm": 31.3}
+[aligerar]     55 s     parche faldon_sobre_cadera_d    {"centro": [-0.12, -0.144, 0.93], "triangulos": 70, "area_dm2": 2.73, "tri_por_dm2": 25.6, "arista_media_mm": 31.6}
+[aligerar]     55 s     parche costado_cadera_d         {"centro": [-0.222, 0.02, 0.9], "triangulos": 39, "area_dm2": 1.7, "tri_por_dm2": 22.9, "arista_media_mm": 33.7}
+[aligerar]     55 s     parche costado_muslo_alto_d     {"centro": [-0.208, 0.02, 0.8], "triangulos": 38, "area_dm2": 1.72, "tri_por_dm2": 22.1, "arista_media_mm": 34.1}
+[aligerar]     55 s     parche gluteo_d                 {"centro": [-0.1, 0.156, 0.84], "triangulos": 44, "area_dm2": 1.68, "tri_por_dm2": 26.2, "arista_media_mm": 32.1}
+[aligerar]     55 s     parche pliegue_gluteo_d         {"centro": [-0.1, 0.157, 0.78], "triangulos": 36, "area_dm2": 1.5, "tri_por_dm2": 24.1, "arista_media_mm": 33.1}
+[aligerar]     55 s     parche muslo_delante_d          {"centro": [-0.115, -0.096, 0.65], "triangulos": 18, "area_dm2": 1.65, "tri_por_dm2": 10.9, "arista_media_mm": 54.1}
+[aligerar]     55 s     parche muslo_detras_d           {"centro": [-0.115, 0.152, 0.65], "triangulos": 17, "area_dm2": 1.45, "tri_por_dm2": 11.7, "arista_media_mm": 46.9}
+[aligerar]     55 s     parche hombro_arriba_d          {"centro": [-0.19, 0.02, 1.439], "triangulos": 61, "area_dm2": 1.62, "tri_por_dm2": 37.6, "arista_media_mm": 26.2}
+[aligerar]     55 s     parche hombro_delante_d         {"centro": [-0.19, -0.026, 1.36], "triangulos": 58, "area_dm2": 1.71, "tri_por_dm2": 33.9, "arista_media_mm": 28.1}
+[aligerar]     55 s     parche hombro_detras_d          {"centro": [-0.19, 0.156, 1.36], "triangulos": 45, "area_dm2": 1.57, "tri_por_dm2": 28.6, "arista_media_mm": 29.5}
+[aligerar]     55 s     parche hombro_fuera_d           {"centro": [-0.269, 0.02, 1.34], "triangulos": 45, "area_dm2": 1.51, "tri_por_dm2": 29.8, "arista_media_mm": 29.2}
+[aligerar]     55 s     parche axila_delante_d          {"centro": [-0.205, 0.015, 1.2], "triangulos": 69, "area_dm2": 1.84, "tri_por_dm2": 37.4, "arista_media_mm": 26.9}
+[aligerar]     55 s     parche axila_detras_d           {"centro": [-0.205, 0.136, 1.2], "triangulos": 52, "area_dm2": 2.05, "tri_por_dm2": 25.3, "arista_media_mm": 31.0}
+[aligerar]     55 s     parche pecho_d                  {"centro": [-0.11, -0.103, 1.25], "triangulos": 42, "area_dm2": 1.62, "tri_por_dm2": 25.9, "arista_media_mm": 31.7}
+[aligerar]     55 s     parche ingle_i                  {"centro": [0.1, -0.123, 0.84], "triangulos": 77, "area_dm2": 2.99, "tri_por_dm2": 25.8, "arista_media_mm": 32.8}
+[aligerar]     55 s     parche faldon_sobre_cadera_i    {"centro": [0.12, -0.145, 0.93], "triangulos": 72, "area_dm2": 2.9, "tri_por_dm2": 24.8, "arista_media_mm": 32.7}
+[aligerar]     55 s     parche costado_cadera_i         {"centro": [0.228, 0.02, 0.9], "triangulos": 42, "area_dm2": 1.63, "tri_por_dm2": 25.8, "arista_media_mm": 32.7}
+[aligerar]     55 s     parche costado_muslo_alto_i     {"centro": [0.211, 0.02, 0.8], "triangulos": 42, "area_dm2": 1.7, "tri_por_dm2": 24.8, "arista_media_mm": 32.2}
+[aligerar]     55 s     parche gluteo_i                 {"centro": [0.1, 0.155, 0.84], "triangulos": 46, "area_dm2": 1.74, "tri_por_dm2": 26.4, "arista_media_mm": 31.9}
+[aligerar]     55 s     parche pliegue_gluteo_i         {"centro": [0.1, 0.157, 0.78], "triangulos": 39, "area_dm2": 1.65, "tri_por_dm2": 23.6, "arista_media_mm": 32.7}
+[aligerar]     55 s     parche muslo_delante_i          {"centro": [0.115, -0.095, 0.65], "triangulos": 18, "area_dm2": 1.74, "tri_por_dm2": 10.3, "arista_media_mm": 46.9}
+[aligerar]     55 s     parche muslo_detras_i           {"centro": [0.115, 0.152, 0.65], "triangulos": 19, "area_dm2": 1.64, "tri_por_dm2": 11.6, "arista_media_mm": 46.7}
+[aligerar]     55 s     parche hombro_arriba_i          {"centro": [0.19, 0.02, 1.439], "triangulos": 52, "area_dm2": 1.68, "tri_por_dm2": 31.0, "arista_media_mm": 28.6}
+[aligerar]     55 s     parche hombro_delante_i         {"centro": [0.19, -0.029, 1.36], "triangulos": 50, "area_dm2": 1.72, "tri_por_dm2": 29.0, "arista_media_mm": 29.8}
+[aligerar]     55 s     parche hombro_detras_i          {"centro": [0.19, 0.157, 1.36], "triangulos": 46, "area_dm2": 1.69, "tri_por_dm2": 27.2, "arista_media_mm": 30.8}
+[aligerar]     55 s     parche hombro_fuera_i           {"centro": [0.269, 0.02, 1.34], "triangulos": 43, "area_dm2": 1.72, "tri_por_dm2": 25.0, "arista_media_mm": 32.6}
+[aligerar]     55 s     parche axila_delante_i          {"centro": [0.205, 0.012, 1.2], "triangulos": 65, "area_dm2": 1.81, "tri_por_dm2": 35.9, "arista_media_mm": 26.9}
+[aligerar]     55 s     parche axila_detras_i           {"centro": [0.205, 0.132, 1.2], "triangulos": 47, "area_dm2": 1.98, "tri_por_dm2": 23.7, "arista_media_mm": 33.6}
+[aligerar]     55 s     parche pecho_i                  {"centro": [0.11, -0.104, 1.25], "triangulos": 46, "area_dm2": 1.65, "tri_por_dm2": 27.9, "arista_media_mm": 30.4}
+[aligerar]     55 s     parche espalda                  {"centro": [0.0, 0.175, 1.2], "triangulos": 13, "area_dm2": 1.72, "tri_por_dm2": 7.6, "arista_media_mm": 56.2}
+[aligerar]     55 s     parche espalda_baja             {"centro": [0.0, 0.182, 1.02], "triangulos": 7, "area_dm2": 1.38, "tri_por_dm2": 5.1, "arista_media_mm": 69.4}
+[aligerar]     55 s     reparto rodilla_d  {"tri_por_dm2": 39.5, "liso_de_la_pierna": 10.0, "veces_lo_liso": 3.95, "detras_sobre_delante": 0.87, "anillos_en_10_cm": 4.2}
+[aligerar]     55 s     reparto codo_d     {"tri_por_dm2": 54.5, "antebrazo": 21.6, "veces_lo_liso": 2.52, "punta_sobre_pliegue": 1.12, "anillos_en_10_cm": 5.3}
+[aligerar]     55 s     reparto cadera_d   {"minimo_tri_por_dm2": 22.1, "donde_el_minimo": "costado_muslo_alto", "liso_del_muslo": 11.3, "veces_lo_liso": 1.96}
+[aligerar]     55 s     reparto hombro_d   {"minimo_tri_por_dm2": 25.3, "donde_el_minimo": "axila_detras", "espalda": 7.6, "veces_lo_liso": 3.33}
+[aligerar]     55 s     reparto rodilla_i  {"tri_por_dm2": 36.1, "liso_de_la_pierna": 9.9, "veces_lo_liso": 3.65, "detras_sobre_delante": 0.95, "anillos_en_10_cm": 4.3}
+[aligerar]     55 s     reparto codo_i     {"tri_por_dm2": 47.6, "antebrazo": 19.8, "veces_lo_liso": 2.4, "punta_sobre_pliegue": 1.09, "anillos_en_10_cm": 4.8}
+[aligerar]     55 s     reparto cadera_i   {"minimo_tri_por_dm2": 23.6, "donde_el_minimo": "pliegue_gluteo", "liso_del_muslo": 10.9, "veces_lo_liso": 2.16}
+[aligerar]     55 s     reparto hombro_i   {"minimo_tri_por_dm2": 23.7, "donde_el_minimo": "axila_detras", "espalda": 7.6, "veces_lo_liso": 3.12}
+[aligerar]     55 s  reparto medido: las articulaciones, mas densas que lo liso
+[aligerar]     57 s  desviacion (mm): ligera->original media 0.63, p99 3.04, max 8.59 (sin manos 8.59) en [0.21, -0.015, 0.182]; ligera->etapa A media 0.63, max 8.59; original->ligera media 1.28, p99 7.00, max 16.53 en [-0.112, -0.115, 0.929]
+[aligerar]     57 s     cabeza    {"ligera_a_original_media": 0.546, "ligera_a_original_maxima": 3.81, "original_a_ligera_media": 1.621, "original_a_ligera_maxima": 14.12}
+[aligerar]     57 s     mano_d    {"ligera_a_original_media": 0.52, "ligera_a_original_maxima": 3.48, "original_a_ligera_media": 0.751, "original_a_ligera_maxima": 6.06}
+[aligerar]     57 s     mano_i    {"ligera_a_original_media": 0.58, "ligera_a_original_maxima": 4.17, "original_a_ligera_media": 0.907, "original_a_ligera_maxima": 4.98}
+[aligerar]     57 s     brazo_d   {"ligera_a_original_media": 0.565, "ligera_a_original_maxima": 4.76, "original_a_ligera_media": 0.968, "original_a_ligera_maxima": 7.13}
+[aligerar]     57 s     brazo_i   {"ligera_a_original_media": 0.599, "ligera_a_original_maxima": 4.77, "original_a_ligera_media": 1.028, "original_a_ligera_maxima": 8.36}
+[aligerar]     57 s     tronco    {"ligera_a_original_media": 0.71, "ligera_a_original_maxima": 6.44, "original_a_ligera_media": 1.391, "original_a_ligera_maxima": 16.53}
+[aligerar]     57 s     pierna_d  {"ligera_a_original_media": 0.69, "ligera_a_original_maxima": 6.76, "original_a_ligera_media": 1.209, "original_a_ligera_maxima": 10.44}
+[aligerar]     57 s     pierna_i  {"ligera_a_original_media": 0.622, "ligera_a_original_maxima": 8.59, "original_a_ligera_media": 1.107, "original_a_ligera_maxima": 14.19}
+[aligerar]     57 s     pie_d     {"ligera_a_original_media": 0.85, "ligera_a_original_maxima": 4.71, "original_a_ligera_media": 1.308, "original_a_ligera_maxima": 8.0}
+[aligerar]     57 s     pie_i     {"ligera_a_original_media": 0.773, "ligera_a_original_maxima": 6.48, "original_a_ligera_media": 1.217, "original_a_ligera_maxima": 7.4}
+[aligerar]     58 s     hueco axila_y_costado    z=1.12  original 3 trozos [11.0, 13.2] | ligera 3 trozos [11.1, 13.9] | rayos tapados 0 
+[aligerar]     58 s     hueco axila_y_costado    z=1.11  original 3 trozos [15.3, 18.0] | ligera 3 trozos [15.6, 18.7] | rayos tapados 0 
+[aligerar]     58 s     hueco axila_y_costado    z=1.10  original 3 trozos [19.7, 20.7] | ligera 3 trozos [20.2, 20.2] | rayos tapados 0 
+[aligerar]     58 s     hueco axila_y_costado    z=1.08  original 3 trozos [29.9, 32.2] | ligera 3 trozos [32.0, 31.5] | rayos tapados 0 
+[aligerar]     58 s     hueco axila_y_costado    z=1.06  original 3 trozos [35.6, 38.7] | ligera 3 trozos [39.2, 39.8] | rayos tapados 0 
+[aligerar]     58 s     hueco axila_y_costado    z=1.02  original 3 trozos [57.1, 58.5] | ligera 3 trozos [59.9, 57.6] | rayos tapados 0 
+[aligerar]     58 s     hueco axila_y_costado    z=0.98  original 3 trozos [76.5, 76.0] | ligera 3 trozos [77.6, 75.3] | rayos tapados 0 
+[aligerar]     58 s     hueco axila_y_costado    z=0.94  original 3 trozos [92.5, 92.3] | ligera 3 trozos [92.8, 92.5] | rayos tapados 0 
+[aligerar]     58 s     hueco axila_y_costado    z=0.90  original 3 trozos [114.3, 112.4] | ligera 3 trozos [115.6, 114.4] | rayos tapados 0 
+[aligerar]     58 s     hueco mano_y_muslo       z=0.86  original 3 trozos [131.0, 127.3] | ligera 3 trozos [131.7, 127.5] | rayos tapados 0 
+[aligerar]     58 s     hueco mano_y_muslo       z=0.84  original 3 trozos [139.0, 147.1] | ligera 3 trozos [140.2, 143.4] | rayos tapados 0 
+[aligerar]     58 s     hueco mano_y_muslo       z=0.82  original 3 trozos [184.8, 181.3] | ligera 3 trozos [147.8, 145.5] | rayos tapados 0 
+[aligerar]     58 s     hueco mano_y_muslo       z=0.80  original 3 trozos [191.5, 187.0] | ligera 3 trozos [191.9, 187.1] | rayos tapados 0 
+[aligerar]     58 s     hueco mano_y_muslo       z=0.78  original 3 trozos [189.6, 184.8] | ligera 3 trozos [190.8, 186.9] | rayos tapados 0 
+[aligerar]     58 s     hueco mano_y_muslo       z=0.76  original 3 trozos [183.8, 179.7] | ligera 3 trozos [185.3, 181.7] | rayos tapados 0 
+[aligerar]     58 s     hueco entre_las_piernas  z=0.73  original 2 trozos [10.8] | ligera 2 trozos [11.0] | rayos tapados 0 
+[aligerar]     58 s     hueco entre_las_piernas  z=0.72  original 2 trozos [14.5] | ligera 2 trozos [15.0] | rayos tapados 0 
+[aligerar]     58 s     hueco entre_las_piernas  z=0.70  original 2 trozos [21.7] | ligera 2 trozos [22.5] | rayos tapados 0 
+[aligerar]     58 s     hueco entre_las_piernas  z=0.66  original 2 trozos [37.1] | ligera 2 trozos [37.8] | rayos tapados 0 
+[aligerar]     58 s     hueco entre_las_piernas  z=0.60  original 2 trozos [60.2] | ligera 2 trozos [61.9] | rayos tapados 0 
+[aligerar]     58 s     hueco entre_las_piernas  z=0.50  original 2 trozos [94.5] | ligera 2 trozos [94.1] | rayos tapados 0 
+[aligerar]     58 s     hueco entre_las_piernas  z=0.40  original 2 trozos [113.0] | ligera 2 trozos [114.2] | rayos tapados 0 
+[aligerar]     58 s     hueco entre_las_piernas  z=0.30  original 2 trozos [124.6] | ligera 2 trozos [125.2] | rayos tapados 0 
+[aligerar]     58 s     hueco entre_las_piernas  z=0.20  original 2 trozos [141.8] | ligera 2 trozos [143.6] | rayos tapados 0 
+[aligerar]     58 s     hueco entre_las_piernas  z=0.12  original 2 trozos [168.3] | ligera 2 trozos [169.3] | rayos tapados 0 
+[aligerar]     58 s     altura a la que se cierran: {"axila_derecha": {"original": 1.1612, "ligera": 1.1477}, "axila_izquierda": {"original": 1.158, "ligera": 1.1465}, "entrepierna": {"original": 0.7549, "ligera": 0.7393}}
+[aligerar]     58 s  huecos: todos abiertos
+[aligerar]     58 s  sombreado suave con 958 aristas vivas (mas de 60 grados)
+[aligerar]     58 s     corte tronco: hombro_d                           5 aristas,  13.5 cm
+[aligerar]     58 s     corte tronco: costado_d                         19 aristas,  58.0 cm
+[aligerar]     58 s     corte brazo_d: cara interior                     8 aristas,  24.6 cm
+[aligerar]     58 s     corte pierna_d: cara interior                   16 aristas,  66.3 cm
+[aligerar]     58 s     corte bota_d: talon                              4 aristas,   9.9 cm
+[aligerar]     58 s     corte pulgar_d: de donde nace a la punta         4 aristas,   5.6 cm
+[aligerar]     58 s     corte tronco: hombro_i                           6 aristas,  16.6 cm
+[aligerar]     58 s     corte tronco: costado_i                         19 aristas,  50.9 cm
+[aligerar]     58 s     corte brazo_i: cara interior                     9 aristas,  24.6 cm
+[aligerar]     58 s     corte pierna_i: cara interior                   16 aristas,  64.5 cm
+[aligerar]     58 s     corte bota_i: talon                              5 aristas,  10.3 cm
+[aligerar]     58 s     corte pulgar_i: de donde nace a la punta         3 aristas,   4.5 cm
+[aligerar]     58 s  islas de UV: 18 (caracteristica de Euler de cada una: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+[aligerar]     58 s     isla de mano_d, 304 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.03 (p99 4.3) -> MINIMUM_STRETCH
+[aligerar]     59 s     isla de palma_d, 337 triangulos: MINIMUM_STRETCH: solapes 241, deformacion 4.10 (p99 5.1); ANGLE_BASED: solapes 225, deformacion 4.27 (p99 7.2); MINIMUM_STRETCH sobre alisada: solapes 736, deformacion 5.24 (p99 13.3); ANGLE_BASED sobre alisada: solapes 77, deformacion 5.26 (p99 13.2) -> MINIMUM_STRETCH
+[aligerar]     59 s        corte de alivio 1: solapes 241 -> 238
+[aligerar]     59 s        se separa un trozo de 4 triangulos de la isla de palma_d
+[aligerar]     60 s     isla de palma_d, 333 triangulos: MINIMUM_STRETCH: solapes 1, deformacion 4.09 (p99 5.0); ANGLE_BASED: solapes 0, deformacion 4.22 (p99 6.6); MINIMUM_STRETCH sobre alisada: solapes 794, deformacion 5.21 (p99 13.2); ANGLE_BASED sobre alisada: solapes 81, deformacion 5.23 (p99 13.3) -> ANGLE_BASED
+[aligerar]     60 s     isla de palma_d, 4 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.00 (p99 4.0) -> MINIMUM_STRETCH
+[aligerar]     61 s     isla de brazo_d, 733 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.01 (p99 4.3) -> MINIMUM_STRETCH
+[aligerar]     62 s     isla de cabeza, 1385 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 6.82 (p99 167.4) -> MINIMUM_STRETCH
+[aligerar]     62 s     isla de pulgar_d, 41 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.16 (p99 4.8) -> MINIMUM_STRETCH
+[aligerar]     63 s     isla de pierna_i, 794 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.00 (p99 4.1) -> MINIMUM_STRETCH
+[aligerar]     64 s     isla de tronco, 847 triangulos: MINIMUM_STRETCH: solapes 260, deformacion 4.03 (p99 5.0); ANGLE_BASED: solapes 0, deformacion 4.12 (p99 5.9); MINIMUM_STRETCH sobre alisada: solapes 0, deformacion 4.69 (p99 9.9); ANGLE_BASED sobre alisada: solapes 0, deformacion 4.76 (p99 9.9) -> ANGLE_BASED
+[aligerar]     65 s     isla de palma_i, 285 triangulos: MINIMUM_STRETCH: solapes 314, deformacion 4.11 (p99 5.5); ANGLE_BASED: solapes 128, deformacion 4.35 (p99 9.9); MINIMUM_STRETCH sobre alisada: solapes 754, deformacion 5.71 (p99 14.7); ANGLE_BASED sobre alisada: solapes 90, deformacion 5.55 (p99 16.2) -> MINIMUM_STRETCH
+[aligerar]     65 s        corte de alivio 1: solapes 314 -> 327
+[aligerar]     65 s        corte de alivio 2: solapes 314 -> 182
+[aligerar]     65 s        corte de alivio 3: solapes 182 -> 283
+[aligerar]     65 s        se separa un trozo de 3 triangulos de la isla de palma_i
+[aligerar]     66 s     isla de palma_i, 282 triangulos: MINIMUM_STRETCH: solapes 167, deformacion 4.10 (p99 5.5); ANGLE_BASED: solapes 77, deformacion 4.29 (p99 9.2); MINIMUM_STRETCH sobre alisada: solapes 2187, deformacion 5.68 (p99 14.6); ANGLE_BASED sobre alisada: solapes 381, deformacion 5.45 (p99 13.7) -> MINIMUM_STRETCH
+[aligerar]     66 s        corte de alivio 1: solapes 167 -> 559
+[aligerar]     66 s        corte de alivio 2: solapes 167 -> 613
+[aligerar]     66 s        corte de alivio 3: solapes 167 -> 1364
+[aligerar]     66 s        corte de alivio 4: solapes 167 -> 1333
+[aligerar]     66 s        se separa un trozo de 3 triangulos de la isla de palma_i
+[aligerar]     67 s     isla de palma_i, 279 triangulos: MINIMUM_STRETCH: solapes 81, deformacion 4.10 (p99 5.5); ANGLE_BASED: solapes 0, deformacion 4.28 (p99 9.3); MINIMUM_STRETCH sobre alisada: solapes 1107, deformacion 5.67 (p99 14.7); ANGLE_BASED sobre alisada: solapes 311, deformacion 5.44 (p99 13.8) -> ANGLE_BASED
+[aligerar]     67 s     isla de palma_i, 3 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.00 (p99 4.0) -> MINIMUM_STRETCH
+[aligerar]     67 s     isla de palma_i, 3 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.00 (p99 4.0) -> MINIMUM_STRETCH
+[aligerar]     67 s     isla de pie_d, 299 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.21 (p99 6.6) -> MINIMUM_STRETCH
+[aligerar]     67 s     isla de suela_d, 67 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.00 (p99 4.0) -> MINIMUM_STRETCH
+[aligerar]     68 s     isla de pierna_d, 803 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.00 (p99 4.0) -> MINIMUM_STRETCH
+[aligerar]     69 s     isla de tronco, 1355 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.33 (p99 10.0) -> MINIMUM_STRETCH
+[aligerar]     70 s     isla de brazo_i, 647 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.02 (p99 4.4) -> MINIMUM_STRETCH
+[aligerar]     70 s     isla de nuca, 263 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.38 (p99 16.6) -> MINIMUM_STRETCH
+[aligerar]     70 s     isla de pie_i, 310 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.20 (p99 8.1) -> MINIMUM_STRETCH
+[aligerar]     70 s     isla de suela_i, 55 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.00 (p99 4.0) -> MINIMUM_STRETCH
+[aligerar]     71 s     isla de mano_i, 260 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.06 (p99 5.1) -> MINIMUM_STRETCH
+[aligerar]     71 s     isla de pulgar_i, 33 triangulos: MINIMUM_STRETCH: solapes 0, deformacion 4.24 (p99 5.4) -> MINIMUM_STRETCH
+[aligerar]     71 s  islas tras desplegar: 21; caracteristica de Euler: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[aligerar]     79 s  empaquetado con margen 12.0 px: separacion minima entre islas 11.8 px
+[aligerar]     79 s  UV: {"mapa": "UVMap", "islas": 21, "islas_que_no_son_un_disco": 0, "deformacion_nota": "energia de Dirichlet simetrica: 4 = sin deformar", "costuras_m": 13.21, "solapes_px": 0, "solapes_nota": "pixeles pintados mas de una vez al rasterizar las UV a 2048 px", "triangulos_del_reves": 0, "fuera_del_cuadro": false, "separacion_minima_entre_islas_px": 11.8, "distancia_minima_al_borde_px": 6, "ocupacion": 0.613, "densidad_media_px_por_cm": 4.81, "densidad_cabeza_sobre_media": 2.16, "densidad_manos_sobre_media": 1.5}
+[aligerar]     79 s  UV, densidad (px/cm): {"cabeza": 10.41, "mano_d": 7.21, "mano_i": 7.21, "brazo_d": 4.01, "brazo_i": 4.01, "tronco": 4.01, "pierna_d": 4.01, "pierna_i": 4.01, "pie_d": 4.01, "pie_i": 4.01}
+[aligerar]     81 s  jaula: {"minima": 0.51, "media": 4.54, "maxima": 17.37, "vertices_recortados_por_superficie_cercana": 492}
+[aligerar]     81 s  ensayo de rayos: 52908 rayos, 41 sin dato, 464 en otra superficie; por zona cabeza 1/173 mano_d 3/30 mano_i 1/35 brazo_d 0/10 brazo_i 1/8 tronco 30/174 pierna_d 2/3 pierna_i 0/18 pie_d 3/1 pie_i 0/12
+C:\Users\josem\Desktop\Proyectos\TheFogJuego\THE FOG\ProyectoUnity\ArtSource\Blender\Fred\en_curso\malla_v2_a_medias\aligerar.py:2257: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+[aligerar]     81 s  horneando el color (EMIT)...
+Info: Baking map saved to internal image, save it externally or pack it
+[aligerar]     84 s  horneando el relieve (NORMAL, espacio tangente)...
+Info: Baking map saved to internal image, save it externally or pack it
+[aligerar]     90 s  horneado: {"pixeles_dentro_de_las_uv": 642539, "color_pixeles_sin_dato": 366, "relieve_pixeles_sin_dato": 10114, "relieve_pixeles_con_la_normal_tumbada_o_al_reves": 9748, "pixeles_horneados_por_blender": 642186, "color_pixeles_sin_dato_tras_el_sangrado": 0, "relieve_pixeles_sin_dato_tras_el_sangrado": 0, "color_pixeles_negros_dentro_de_las_uv": 0, "relieve_azul_medio": 0.977, "relieve_azul_minimo": 0.623}
+Info: Saved as "Fred_Malla.blend"
+Info: Saved as "Fred_Malla.blend"
+[aligerar]     90 s  guardados Fred_Malla.blend, Fred_Color.png, Fred_Normal.png e informe.json en C:\Users\josem\AppData\Local\Temp\claude\d0b7cf3c39ddd8a6\5a36fc06-8709-46e3-8ca6-b1cbd145027c\scratchpad\malla_v2
+[aligerar]     90 s  no encuentro vistas.py (se puede indicar con FRED_VISTAS): no hago las vistas
+[aligerar]     90 s  terminado: 8818 triangulos, 4411 vertices, 21 islas de UV
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

@@ -494,17 +494,18 @@ namespace TheFog.Entorno
 
         // ------------------------------------------------------------ Pasos
 
-        /// <summary>Un paso cada 80 cm andados; más seguidos al correr porque se recorre antes esa distancia.</summary>
+        /// <summary>Un paso por zancada: 80 cm andando (2 por segundo) y hasta 1,55 m corriendo (3 por segundo). Con la
+        /// zancada fija de antes, corriendo sonaban más de 5 pasos por segundo (Josemi, 26/11).</summary>
         void Pasos()
         {
             Vector3 d = transform.position - ultimaPos; d.y = 0f;
             ultimaPos = transform.position;
             if (cuerpo == null || !cuerpo.isGrounded || d.magnitude > 1f) return; // un salto de posición no es andar
             andado += d.magnitude;
-            if (andado < 0.8f) return;
+            float velocidad = d.magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
+            if (andado < Mathf.Lerp(0.8f, 1.55f, Mathf.InverseLerp(2.0f, 4.2f, velocidad))) return;
             andado = 0f;
-            float v = Random.Range(0.45f, 0.6f);
-            if (PInput.Sprint) v *= 1.2f;
+            float v = Random.Range(0.4f, 0.52f);
             sonido.Paso(Suelo(), v);
         }
 

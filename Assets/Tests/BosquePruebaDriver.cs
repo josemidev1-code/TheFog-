@@ -82,6 +82,7 @@ namespace TheFog.EditorTools
         const string Salida = "docs/entorno/primera_entrega_prueba.json";
         readonly Informe informe = new Informe();
         Keyboard teclado;
+        readonly List<InputDevice> apagados = new List<InputDevice>();   // los de verdad, apagados mientras dura la prueba
         BosqueJuego juego;
         BosqueInterfaz ui;
         EntornoWalker walker;
@@ -110,6 +111,10 @@ namespace TheFog.EditorTools
             informe.fecha = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
             Directory.CreateDirectory(Carpeta);
             teclado = InputSystem.AddDevice<Keyboard>("TecladoPruebaBosque");
+            // Mientras dura la prueba no cuentan el teclado, el ratón ni el mando de verdad: con ellos encendidos, usar
+            // el ordenador a la vez gira la cámara, suelta la W o abre el mapa, y Daniel se pierde (26/11).
+            foreach (var d in InputSystem.devices)
+                if (d != teclado && d.enabled) { InputSystem.DisableDevice(d); apagados.Add(d); }
             Application.logMessageReceived += AlRegistrar;
             Application.runInBackground = true;
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
@@ -671,6 +676,14 @@ namespace TheFog.EditorTools
             Paso("captura exterior " + nombre);
         }
 
+        void EncenderLosDeVerdad()
+        {
+            foreach (var d in apagados) if (d != null && d.added && !d.enabled) InputSystem.EnableDevice(d);
+            apagados.Clear();
+        }
+
+        void OnDestroy() { EncenderLosDeVerdad(); }   // por si la prueba se corta a medias
+
         void Terminar()
         {
             informe.segundos = Time.realtimeSinceStartup;
@@ -678,6 +691,7 @@ namespace TheFog.EditorTools
             File.WriteAllText(soloFinal ? Salida.Replace(".json", "_final.json") : Salida, JsonUtility.ToJson(informe, true));
             Application.logMessageReceived -= AlRegistrar;
             if (teclado != null) InputSystem.RemoveDevice(teclado);
+            EncenderLosDeVerdad();
             if (fredHorneada != null) Destroy(fredHorneada);
             if (SessionState.GetBool("TheFog.BosquePrueba.salir", false)) SessionState.SetInt("TheFog.BosquePrueba.codigo", informe.superada ? 0 : 1);
             EditorApplication.ExitPlaymode();

@@ -10,7 +10,7 @@
 - Guarda solo el armature (quita cualquier otro objeto o colección vacía que hubiera).
 
 Uso:
-  blender -b --factory-startup <Fred_Rig.blend> -P ajustar_rig.py -- <marcas.json> <salida.blend>
+  blender -b --factory-startup <Fred_Rig.blend> -P tools/fred_ajustar_rig.py -- <Fred_marcas.json> <Fred_Rig_Ajustado.blend>
 
 marcas.json:
   { "unidades": "...",

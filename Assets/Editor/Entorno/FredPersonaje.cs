@@ -169,13 +169,14 @@ namespace TheFog.EditorTools.Entorno
             var verts = new List<Vector3>();
             var madera = new Plane(FredLlegada.HojaPrevista.normalized, FredLlegada.ContactoPrevisto);
             bool bien = piel.Length > 0 && mano != null;
+            bool medible = bien;   // que una toma salga mal no impide medir las demás
             if (!bien) Debug.LogWarning("[Fred] No se pueden medir las tomas: " + (piel.Length == 0 ? "el modelo no trae malla con esqueleto" : "no encuentro el hueso hand.R"));
             try
             {
                 foreach (var nombre in new[] { "Fred_Andar", "Fred_Parado", "Fred_Llamar", "Fred_Esperar" })
                 {
                     AnimationClip clip;
-                    if (!bien || !clips.TryGetValue(nombre, out clip)) continue;
+                    if (!medible || !clips.TryGetValue(nombre, out clip)) continue;
                     int n = Mathf.Max(1, Mathf.RoundToInt(clip.length * 30f));
                     float bajoMin = float.MaxValue, bajoMax = float.MinValue, manoMin = float.MaxValue, cuerpoMin = float.MaxValue;
                     var enGolpe = new List<string>();
@@ -211,7 +212,8 @@ namespace TheFog.EditorTools.Entorno
                         }
                     }
                     bool pisa = bajoMin > -0.02f && bajoMax < 0.03f;
-                    bool noAtraviesa = cuerpoMin > -0.012f;
+                    // Andando no está ante la puerta: el braceo cruza ese plano y no es un fallo (el dato se escribe igual).
+                    bool noAtraviesa = nombre == "Fred_Andar" || cuerpoMin > -0.012f;
                     string linea = "[Fred] Toma " + nombre + " (" + clip.length.ToString("0.00") + " s): el punto más bajo va de " + (bajoMin * 100f).ToString("0.0") + " a " + (bajoMax * 100f).ToString("0.0")
                                    + " cm del suelo; lo más que se arrima a la madera: la mano " + (manoMin * 1000f).ToString("0") + " mm, el cuerpo " + (cuerpoMin * 1000f).ToString("0") + " mm";
                     if (nombre == "Fred_Llamar") linea += "; en los golpes la mano queda a " + string.Join(" y a ", enGolpe);

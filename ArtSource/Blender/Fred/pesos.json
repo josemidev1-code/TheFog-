@@ -1,0 +1,104 @@
+{
+ "vertices": 4411,
+ "pesos_automaticos_fallidos": 0,
+ "huesos_por_vertice_max": 4,
+ "huesos_por_vertice": {
+  "1": 2764,
+  "2": 1529,
+  "3": 117,
+  "4": 1
+ },
+ "vertices_sin_peso": 0,
+ "peso_sobre_root": 0.0,
+ "cruzados_de_lado": 0,
+ "piel_de_mano": {
+  "L": 276,
+  "R": 324
+ },
+ "manga_y_puno": {
+  "L": 357,
+  "R": 407
+ },
+ "por_hueso": {
+  "root": {
+   "vertices": 0,
+   "sobre_todo": 0
+  },
+  "hips": {
+   "vertices": 603,
+   "sobre_todo": 412
+  },
+  "spine": {
+   "vertices": 393,
+   "sobre_todo": 206
+  },
+  "chest": {
+   "vertices": 528,
+   "sobre_todo": 325
+  },
+  "neck": {
+   "vertices": 150,
+   "sobre_todo": 66
+  },
+  "head": {
+   "vertices": 889,
+   "sobre_todo": 860
+  },
+  "upper_arm.L": {
+   "vertices": 313,
+   "sobre_todo": 168
+  },
+  "forearm.L": {
+   "vertices": 238,
+   "sobre_todo": 187
+  },
+  "hand.L": {
+   "vertices": 276,
+   "sobre_todo": 276
+  },
+  "upper_arm.R": {
+   "vertices": 356,
+   "sobre_todo": 199
+  },
+  "forearm.R": {
+   "vertices": 259,
+   "sobre_todo": 203
+  },
+  "hand.R": {
+   "vertices": 324,
+   "sobre_todo": 324
+  },
+  "thigh.L": {
+   "vertices": 429,
+   "sobre_todo": 206
+  },
+  "shin.L": {
+   "vertices": 268,
+   "sobre_todo": 185
+  },
+  "foot.L": {
+   "vertices": 151,
+   "sobre_todo": 137
+  },
+  "toe.L": {
+   "vertices": 64,
+   "sobre_todo": 52
+  },
+  "thigh.R": {
+   "vertices": 440,
+   "sobre_todo": 219
+  },
+  "shin.R": {
+   "vertices": 277,
+   "sobre_todo": 184
+  },
+  "foot.R": {
+   "vertices": 159,
+   "sobre_todo": 139
+  },
+  "toe.R": {
+   "vertices": 60,
+   "sobre_todo": 52
+  }
+ }
+}

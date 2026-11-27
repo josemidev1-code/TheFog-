@@ -26,6 +26,8 @@ namespace TheFog.Entorno
         public enum Momento { Silencio, Tarde, Madrugada }
 
         /// <summary>Multiplicadores globales (1 = normal, 0 = mudo). VolumenVoces afecta a TeleVoz, VozRadio y VozIntrusa.</summary>
+        /// <summary>Lo que se sube la música sobre el volumen que pide cada fase. Con 1 apenas se oía bajo el viento (Josemi, 26/11).</summary>
+        public static float GananciaMusica = 1.8f;
         public static float VolumenVoces = 0f, VolumenMusica = 1f;   // voces de fondo apagadas: a Josemi no le gustan (20/11)
 
         /// <summary>
@@ -237,7 +239,7 @@ namespace TheFog.Entorno
             {
                 Preparar();
                 if (musica[0] == null || musica[1] == null) return;
-                volumen = Limpio(volumen);
+                volumen = Limpio(volumen * GananciaMusica);
                 if (p == pistaActual)
                 {
                     if (p != Pista.Ninguna && musicaSuena) DestinoMusica(musicaActiva, volumen, segundos);
@@ -640,9 +642,11 @@ namespace TheFog.Entorno
                 case Efecto.Boton: tono = 0.9f; return Con("Audio/Sint/boton_clic", "clic");
                 case Efecto.Interruptor: return Con("Audio/Sint/interruptor_clic", "clic");
                 case Efecto.Papel: return Con("Audio/Sint/papel", "papel");
-                case Efecto.PuertaAbrir: return Con("Audio/Puertas/puerta_abrir", "puerta");
+                // Las puertas ya no chirrían (Josemi, 26/11): un golpe sordo de madera, el mismo de los nudillos pero grave.
+                // Los cuatro chirridos de bisagra siguen en Audio/Puertas/ sin usar.
+                case Efecto.PuertaAbrir: tono = 0.62f; return Con("Audio/Sint/golpe_puerta", "puerta");
                 case Efecto.PuertaChirrido: return AlAzar(RutasChirrido, false);
-                case Efecto.PuertaSola: return Con("Audio/Puertas/chirrido_largo", "puerta");
+                case Efecto.PuertaSola: tono = 0.5f; return Con("Audio/Sint/golpe_puerta", "puerta");   // portazo
                 case Efecto.Liquido: return Con("Audio/Sint/gasolina", "liquido");
                 case Efecto.Tiron: return Con("Audio/Sint/generador_tiron", "tiron");
                 case Efecto.Rama: { var c = AlAzar(RutasRama, true); return c != null ? c : Sintetico("rama"); }

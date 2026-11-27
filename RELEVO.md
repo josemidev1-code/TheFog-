@@ -1,40 +1,66 @@
 # RELEVO — dónde está THE FOG ahora mismo
 
-**Última actualización:** 26/11/2026. Escrito por Claude (sesión con Josemi).
+**Última actualización:** 26/11/2026 (noche). Escrito por Claude (sesión con Josemi).
 
 Este archivo es lo primero que tiene que leer quien continúe el proyecto, sea una persona o una IA.
 Se actualiza **al final de cada tanda de trabajo** y se sube a GitHub con el resto de cambios.
 El detalle de cada día está en el diario: [docs/entorno/README.md](docs/entorno/README.md).
 
-## 0. LO PRIMERO (estado a 26/11): Fred tiene modelo y está a medio montar
+## 0. LO PRIMERO (estado a 26/11, noche): Fred ya está en el juego con su modelo, probado en Play
 
-Josemi pasó el modelo de Fred el 25/11 (Tripo, 4,9 millones de triángulos). **Se ha quedado a medias: en la escena
-Fred sigue siendo la silueta estática.** Todo lo hecho, lo que dijeron las revisiones y los pasos que faltan, por
-orden, están en [ArtSource/Blender/Fred/en_curso/LEEME.md](ArtSource/Blender/Fred/en_curso/LEEME.md). **Quien siga,
-que empiece por ahí.**
+Josemi pasó el modelo de Fred el 25/11 (Tripo, 4,9 millones de triángulos). **Ya no es la silueta: la escena lleva el
+personaje con su malla, su esqueleto y sus cuatro animaciones.** Guía con la cadena de guiones y las medidas:
+[ArtSource/Blender/Fred/LEEME.md](ArtSource/Blender/Fred/LEEME.md).
 
-**Implementado (25 y 26/11), nada de ello probado en Unity:**
+### Implementado (26/11)
 
-- **Malla de juego:** 8.868 triángulos, UV nuevas, color y relieve horneados a 1024 px (`en_curso/malla_v1/`). Dos
-  revisiones independientes: aspecto apta, geometría apta con un arreglo (pocos triángulos en rodillas, caderas y
-  detrás del hombro). Hay una variante con ese reparto corregido en parte (`malla_v1_rodillas/`) y una corrección
-  completa que se cortó (`malla_v2_a_medias/`, sin comprobar). **Falta elegir malla antes de poner los pesos.**
-- **Esqueleto ajustado al cuerpo** (`en_curso/esqueleto/Fred_Rig_Ajustado.blend`), revisado por un segundo agente.
-- **Animaciones** (`tools/fred_animaciones.py`, rehecho): piernas por cinemática inversa con los pies plantados y
-  la llamada medida contra la hoja, que Fred tiene en diagonal: **llama con el dorso de la mano**. Probado en
-  Blender solo sobre el esqueleto sin malla.
-- **Unity:** `FredPersonaje.cs` hace el material, mide las cuatro tomas sin entrar en Play y usa la carpeta
-  `Assets/Models/Retro/Personajes/Fred` (antes `Assets/Models/Personajes/Fred`); `FredLlegada.ContactoPrevisto` y
-  `HojaPrevista`; una comprobación más en el menú 3; la prueba de Play mide al personaje (mano en cada golpe, que no
-  atraviese la puerta, que pise el porche) y saca las capturas 27b, 27c y 28b. **Compila
-  (`bash tools/compilar_sin_unity.sh`: 0 errores). No se ha abierto Unity desde estos cambios:** ni el menú 3 ni la
-  prueba de Play se han vuelto a pasar. La pasada de 45 comprobaciones de abajo es anterior.
+- **Malla de juego: la `v2`**, 8.818 triángulos (`ArtSource/Blender/Fred/Fred_Malla.blend`, de
+  `tools/fred_aligerar.py`). Era la corrección que se había cortado: funcionó a la primera y arregla lo que pedía la
+  revisión de geometría. Medida con los guiones de los revisores; sin segunda revisión de aspecto.
+- **Pesos** (`tools/fred_montar.py` → `Fred.blend`): por reglas sobre las zonas del modelo, reproducibles. Sin
+  revisión independiente.
+- **Animaciones** (`tools/fred_animaciones.py`) sobre la malla real, sin tocar el guion.
+- **Exportación** (`tools/fred_exportar.py`) a `Assets/Models/Retro/Personajes/Fred/Fred.fbx`, con las dos texturas
+  al lado; `THE FOG → Fred → 1` hace Avatar, tomas, material y `Fred.prefab`; escena reconstruida (menú 2).
+- **Sonido, a petición de Josemi (26/11):** las puertas ya no chirrían (golpe sordo de madera; la que se cierra sola,
+  portazo grave); la música suena un 80 % más alta (`BosqueSonido.GananciaMusica = 1.8`); los pasos de Daniel van
+  por zancada (2 por segundo andando, 3 corriendo; antes, más de 5 corriendo) y algo más bajos.
+- **Prueba automática:** mientras dura apaga el teclado, el ratón y el mando de verdad. Con ellos encendidos, usar el
+  ordenador durante la prueba desviaba a Daniel y la hacía fallar. `BosqueComprobacion.ComprobarBosque` es el menú 3
+  para el modo sin ventana (abre antes la escena). `FredPersonaje.MedirTomas` ya mide las cuatro tomas aunque una
+  salga mal, y andando no cuenta el braceo contra el plano de la puerta.
 
-**Sin hacer:** pesos, afinar las animaciones con la malla, exportar el FBX, montar el prefab, reconstruir la escena
-y probar en Play.
+### Probado en Play (26/11, Unity 6000.6.8f1)
 
-**Commit:** la primera entrega (25/11) y este trabajo de Fred van en el commit del 26/11, autorizado por Josemi.
-**No está subido a GitHub** (falta que Josemi lo autorice).
+- **Antes de Fred** (silueta, con el código del 26/11 y los cambios de sonido): menú 3 con 42 líneas en OK y la
+  prueba entera sin atajos **superada** (45 comprobaciones, 0 fallos, 505 s).
+- **Con Fred:** `THE FOG → Fred → 1`: Avatar válido y humano; medidas las cuatro tomas por el Avatar, todas bien (al
+  llamar, la mano a 5 mm del plano del contacto en los dos golpes y a 1,5 cm del punto acordado). Menú 3: 43 líneas
+  en OK, «Personaje de Fred con Animator» incluida. Prueba entera sin atajos **superada**: 50 comprobaciones,
+  0 fallos, 104 pasos, 503 s (`docs/entorno/primera_entrega_prueba.json`).
+- **Lo que mide la prueba de Fred:** el Animator pasa por Parado → Andar → Parado → Llamar → Esperar; da exactamente
+  dos golpes, separados 0,43 s; **en los dos golpes la mano queda a 15 mm de la cara de fuera de la hoja** (el
+  primero, a 4,1 cm del punto acordado) y nunca la atraviesa; lo más que se arrima cualquier parte del cuerpo, 14 mm;
+  esperando, su punto más bajo queda entre 0,0 y 0,3 cm sobre las tablas del porche; se queda a 0,00 m de su punto.
+- **Capturas miradas** (`docs/capturas/primera_entrega/`): 27 (por el sendero, en la niebla), 27b y 27c (llamando,
+  por los dos lados), 28 y 28b (esperando en el porche) y 29 (desde dentro).
+
+### Sin probar, y lo que tiene que juzgar Josemi
+
+- **El sonido nuevo no lo ha oído nadie** (una IA no oye): puertas, volumen de la música y pasos. Si la música sigue
+  sin dar miedo, se puede poner la pista de tensión desde el principio o subir `GananciaMusica`.
+- **La mano se queda a 15 mm de la madera, no la toca.** A 180 px no se ve. Para cerrarlo: adelantar unos 12 mm el
+  punto de contacto en `tools/fred_animaciones.py` (`CONTACTO`, a lo largo de `HOJA_NORMAL`), exportar y repetir
+  `THE FOG → Fred → 1` y la prueba.
+- **La postura al llamar:** Fred se inclina bastante y la mano le queda delante de la cara.
+- Cómo se ve a Fred por la cámara 03 y a la resolución del juego; una partida a mano; el mando; una compilación.
+- Con los brazos caídos la manga se mete 2–3 cm en el costado de la chaqueta (no se ve: misma tela).
+
+### Commit
+
+La primera entrega (25/11) y el principio de Fred van en el commit `49ef381` (26/11). Todo lo de esta sección va en
+el commit siguiente, «Fred con su modelo en el juego…» (27/11). **Los dos están en GitHub**; el segundo se subió el
+27/11 con autorización de Josemi.
 
 ## 0 ter. Estado a 25/11: la primera entrega, del diario a Fred en el porche
 
@@ -314,13 +340,8 @@ La versión anterior de la escena (despertar sin luz → garrafa junto a la puer
 
 **A 25/11, por este orden:**
 
-1. **Fred con su malla (a medias, 26/11).** Hechos la malla ligera y el esqueleto ajustado. Falta, por orden:
-   elegir malla, pesos, afinar `tools/fred_animaciones.py` con la malla, `tools/fred_exportar.py` a
-   `Assets/Models/Retro/Personajes/Fred/Fred.fbx`, menú `THE FOG → Fred → 1` (Avatar, tomas, material, `Fred.prefab`
-   y medida de las tomas) y reconstruir la escena (menú 2). Comprobar en Play que la mano toca la hoja en los dos
-   golpes (0,667 s y 1,100 s del gesto), que no se hunde el pie al subir al porche y cómo se le ve desde dentro y
-   por la cámara 03. **Antes de nada, volver a pasar en Unity el menú 3 y la prueba de Play**, que no se han
-   ejecutado desde los últimos cambios de código. Guía: `ArtSource/Blender/Fred/en_curso/LEEME.md`.
+1. **Fred con su malla: hecho y probado en Play el 26/11** (sección 0). Quedan los ajustes de la sección 0: que
+   Josemi oiga el sonido nuevo, cerrar los 15 mm entre la mano y la hoja si se quiere, y la postura al llamar.
 2. **La conversación con Fred, las tres decisiones y la anotación del diario** (Twine: «Fred llama», «Fred dentro»,
    «Fred fuera», «Fred se marcha»). `FredLlegada.AlTerminarLlamada` y `BosqueJuego.ObservoLaPista` ya están para eso.
 3. **Una partida a mano y con sonido** de la primera entrega (ver «Sin probar» en la sección 0).

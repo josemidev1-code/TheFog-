@@ -4,6 +4,44 @@ Escena: `Assets/Scenes/TorreDaniel.unity`. Objetivo: la torre de vigilancia, la 
 
 Las entradas van de la más reciente a la más antigua.
 
+## 26/11/2026 (noche) — Fred, con su modelo, en el juego (probado en Play); sonido retocado
+
+Guía con el detalle y las medidas: [ArtSource/Blender/Fred/LEEME.md](../../ArtSource/Blender/Fred/LEEME.md).
+
+- **Malla: se elige la `v2`** (8.818 triángulos). La corrección que se había cortado funcionó a la primera y pasa sus
+  14 comprobaciones. Con los guiones del revisor: rodilla 36–39 triángulos por dm² y 4,1–4,4 anillos (la
+  `v1_rodillas`, 28–29 y 3,2–3,6), glúteo 26 (17–19), detrás de la axila 25 (13). Cerrada, de una pieza, sin cruces.
+- **Pesos:** `tools/fred_montar.py` une malla y esqueleto y deja `ArtSource/Blender/Fred/Fred.blend`. Reglas sobre
+  las zonas del modelo (piel de la mano con la mano y corte seco en el puño; tronco y brazo en una rampa de 12 cm
+  sobre el plano de la sisa; faldón de la chaqueta con la cadera; bota y cabeza rígidas) y rampas a lo largo de cada
+  hueso. De los pesos automáticos solo se usa el reparto entre cadera y piernas. Primer intento con una aleta de tela
+  en la axila derecha al llamar: parte de la manga contaba como costado; arreglado separando la manga suelta por
+  conexión con la mano.
+- **Animaciones:** `tools/fred_animaciones.py` sobre la malla real, sin cambios: la mano toca a 6,3 mm del contacto
+  acordado, no atraviesa la hoja y la manga no roza la madera al esperar.
+- **Exportado** `Assets/Models/Retro/Personajes/Fred/Fred.fbx` con sus dos texturas al lado. `tools/fred_exportar.py`
+  dejaba las texturas en una carpeta `Fred.fbm`; ahora las copia junto al FBX, donde las busca `FredPersonaje.cs`.
+- **Guiones nuevos:** `tools/fred_montar.py`, `tools/fred_comprobar.py` (cruces y estiramientos por fotograma) y
+  `tools/fred_foto.py` (fotos de cerca). Pasan a `tools/` `fred_aligerar.py`, `fred_ajustar_rig.py` y
+  `fred_vistas.py`, que estaban en `en_curso/`.
+- **Unity:** `THE FOG → Fred → 1` (Avatar humanoide válido, cuatro tomas, material, `Fred.prefab`), escena
+  reconstruida y menú 3 con 43 líneas en OK. `FredPersonaje.MedirTomas` dejaba de medir en cuanto una toma salía mal
+  y contaba como fallo el braceo al andar contra el plano de la puerta: corregido.
+- **Sonido (lo pide Josemi al oír la prueba):** fuera los chirridos de las puertas (los cuatro sonidos de puerta
+  eran chirridos de bisagra; ahora, un golpe sordo de madera); música un 80 % más alta
+  (`BosqueSonido.GananciaMusica`); pasos de Daniel por zancada: 2 por segundo andando y 3 corriendo (antes, un paso
+  cada 80 cm: más de 5 por segundo corriendo).
+- **La prueba automática ya no depende de que nadie toque el ordenador:** apaga teclado, ratón y mando de verdad
+  mientras dura. Dos pasadas se perdieron antes de verlo: una por actualizar los drivers de la gráfica (Unity se
+  cerró) y otra porque el ratón y el teclado de Josemi desviaban a Daniel. `BosqueComprobacion.ComprobarBosque`: el
+  menú 3 para el modo sin ventana.
+- **Probado en Play:** la prueba entera sin atajos, dos veces. Con la silueta (código del 26/11 y sonido nuevo):
+  superada, 45 comprobaciones. Con Fred: superada, 50 comprobaciones, 104 pasos, 503 s. Fred pasa por Parado →
+  Andar → Parado → Llamar → Esperar, da dos golpes separados 0,43 s con la mano a 15 mm de la hoja, sin atravesarla,
+  y espera con los pies entre 0,0 y 0,3 cm sobre las tablas. Capturas 27, 27b, 27c, 28, 28b y 29 miradas.
+- **Sin probar:** el sonido nuevo no lo ha oído nadie; la mano se queda a 15 mm de la madera (no la toca); cómo se
+  ve Fred por la cámara 03; una partida a mano.
+
 ## 26/11/2026 — Fred: llega el modelo; malla ligera y esqueleto ajustado, a medias
 
 Josemi pasa el modelo de Fred (Tripo: 4.906.418 triángulos, 141 MB, texturas de 4096 px). Guía con todo el detalle:
