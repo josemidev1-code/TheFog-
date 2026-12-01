@@ -9,6 +9,7 @@ namespace TheFog.Partida
     /// Carga los datos del motor desde Resources con JsonUtility y guarda / carga la partida en Application.persistentDataPath.
     ///   Assets/Resources/Cartas/*.json      una carta por archivo (los que empiezan por «_» no son cartas)
     ///   Assets/Resources/Cartas/_motor.json reglas, textos del motor y entradas de diario
+    ///   Assets/Resources/Cartas/_memoria.json rasgos de semilla, piezas, hechos con testigo y banderas derivadas (hilo caminos)
     ///   Assets/Resources/Vecinos/*.json     un vecino por archivo
     /// </summary>
     public static class CargadorPartida
@@ -16,6 +17,8 @@ namespace TheFog.Partida
         public const string CarpetaCartas = "Cartas";
         public const string CarpetaVecinos = "Vecinos";
         public const string ArchivoMotor = "_motor";
+        // Hilo caminos: Cartas/_memoria.json (rasgos de semilla, piezas, hechos con testigo y banderas derivadas).
+        public const string ArchivoMemoria = "_memoria";
         public const string RanuraPorDefecto = "partida";
 
         public class SerializadorUnity : ISerializadorJson
@@ -39,6 +42,7 @@ namespace TheFog.Partida
             foreach (var ta in cartas)
             {
                 if (ta.name == ArchivoMotor) { cat.PonerMotor(json.Leer<DatosMotor>(ta.text), ta.name); hayMotor = true; continue; }
+                if (ta.name == ArchivoMemoria) { cat.PonerMemoria(json.Leer<DatosMemoria>(ta.text), ta.name); continue; }   // Hilo caminos
                 if (ta.name.StartsWith("_")) continue;
                 cat.AgregarCarta(json.Leer<CartaDatos>(ta.text), CarpetaCartas + "/" + ta.name);
             }

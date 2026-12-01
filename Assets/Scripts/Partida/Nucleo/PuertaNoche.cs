@@ -145,6 +145,7 @@ namespace TheFog.Partida
             if (!PuedeAbrir(v)) return null;
             estado.Meter(v.estado);
             estado.AplicarTodos(v.datos.efectosAbrir);
+            Recuerda(v, "acogido", "c_abrio");   // Hilo caminos
             string t = Texto.Vacio(v.datos.textoAbrir) ? catalogo.T("puerta_abrir", v.datos.nombre) : v.datos.textoAbrir;
             if (v.estado.refugio == "torre") t += "\n\n" + catalogo.T("puerta_a_la_torre", v.datos.nombre);
             return Cierra(v, "abrir", t);
@@ -157,6 +158,7 @@ namespace TheFog.Partida
             estado.AplicarTodos(v.datos.efectosManta);
             v.estado.mantaDia = estado.dia;
             v.estado.rechazadoDia = estado.dia;
+            Recuerda(v, "manta", "c_manta");   // Hilo caminos
             string t = Texto.Vacio(v.datos.textoManta) ? catalogo.T("puerta_manta", v.datos.nombre) : v.datos.textoManta;
             return Cierra(v, "manta", t);
         }
@@ -166,8 +168,20 @@ namespace TheFog.Partida
             if (v == null || v.Resuelto) return null;
             estado.AplicarTodos(v.datos.efectosNoAbrir);
             v.estado.rechazadoDia = estado.dia;
+            Recuerda(v, "fuera", "c_fuera");   // Hilo caminos
             string t = Texto.Vacio(v.datos.textoNoAbrir) ? catalogo.T("puerta_no_abrir", v.datos.nombre) : v.datos.textoNoAbrir;
             return Cierra(v, "no_abrir", t);
+        }
+
+        /// <summary>
+        /// Hilo caminos: la puerta deja memoria por vecino (guion maestro, apartados 4 y 10.4): «&lt;vecino&gt;_acogido»,
+        /// «&lt;vecino&gt;_manta» o «&lt;vecino&gt;_fuera», y suma al contador de esa salida (c_abrio, c_manta, c_fuera).
+        /// Las banderas no se quitan: son recuerdos; si hace falta saber si está dentro ahora, es «vecino:&lt;id&gt;:dentro».
+        /// </summary>
+        void Recuerda(Visitante v, string que, string contador)
+        {
+            estado.Aplicar("bandera:" + v.datos.id + "_" + que);
+            estado.Aplicar("cuenta:" + contador + "+1");
         }
 
         string Cierra(Visitante v, string decision, string texto)

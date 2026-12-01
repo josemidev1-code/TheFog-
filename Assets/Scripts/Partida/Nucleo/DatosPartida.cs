@@ -37,6 +37,33 @@ namespace TheFog.Partida
         public string abre;
         /// <summary>Días de espera hasta que la carta abierta puede salir (0 = en la próxima fase válida, incluso hoy).</summary>
         public int retraso;
+        // Hilo caminos: opciones que aparecen o no según el pasado, y variantes por estado (guion maestro, apartado 10.8).
+        /// <summary>Si no se cumplen, la opción NO se enseña (no es lo mismo que «condiciones», que la enseña apagada).
+        /// «El jugador que no miró la cámara 03 no puede decir "te vi".»</summary>
+        public List<string> visibleSi = new List<string>();
+        /// <summary>La primera cuyas condiciones se cumplan cambia el texto, el resultado, los efectos o la carta que abre.</summary>
+        public List<VarianteOpcion> variantes = new List<VarianteOpcion>();
+
+        // Hilo caminos: copia superficial (para resolver variantes sin tocar los datos cargados).
+        public OpcionCarta Copia() { return (OpcionCarta)MemberwiseClone(); }
+    }
+
+    // Hilo caminos: variante de una opción según el estado.
+    /// <summary>Lo que cambia de una opción si se cumplen sus condiciones. Lo que va vacío se queda como en la opción.</summary>
+    [Serializable]
+    public class VarianteOpcion
+    {
+        public List<string> condiciones = new List<string>();
+        /// <summary>Vacío = el texto de la opción.</summary>
+        public string texto;
+        /// <summary>Vacío = el resultado de la opción.</summary>
+        public string resultado;
+        /// <summary>Se AÑADEN a los de la opción (o los sustituyen si sustituyeEfectos).</summary>
+        public List<string> efectos = new List<string>();
+        public bool sustituyeEfectos;
+        /// <summary>Vacío = la carta que abre la opción (con su retraso).</summary>
+        public string abre;
+        public int retraso;
     }
 
     /// <summary>Párrafo que se añade al texto de una carta si se cumplen sus condiciones (los personajes recuerdan, los detalles cambian).</summary>
@@ -87,6 +114,29 @@ namespace TheFog.Partida
         public bool alucinacion;
         /// <summary>Nota para el equipo (canon del que depende, etc.). No se enseña al jugador.</summary>
         public string nota;
+        // Hilo caminos: variantes de la carta entera según el estado (guion maestro, apartado 10.8).
+        /// <summary>Gana la PRIMERA cuyas condiciones se cumplan: cambia el título, el texto y, si trae opciones, las opciones.
+        /// Los matices se siguen añadiendo detrás. Sin variantes (o si ninguna cumple), la carta sale como está.</summary>
+        public List<VarianteCarta> variantes = new List<VarianteCarta>();
+
+        // Hilo caminos: copia superficial (la carta «efectiva» que se enseña no toca los datos cargados).
+        public CartaDatos Copia() { return (CartaDatos)MemberwiseClone(); }
+    }
+
+    // Hilo caminos: variante de una carta entera.
+    /// <summary>Otra versión de la carta para un estado concreto. Lo que va vacío se queda como en la carta.</summary>
+    [Serializable]
+    public class VarianteCarta
+    {
+        public List<string> condiciones = new List<string>();
+        public string titulo;
+        public string texto;
+        /// <summary>Si trae alguna, sustituyen a las opciones de la carta.</summary>
+        public List<OpcionCarta> opciones = new List<OpcionCarta>();
+        /// <summary>Opción por defecto (tiempo agotado) dentro de las opciones de la variante. Solo cuenta si la variante trae opciones.</summary>
+        public int opcionPorDefecto;
+        public string sonido;
+        public string ambiente;
     }
 
     /// <summary>Cómo se comprueba una señal en la puerta, cuánto cuesta y qué se descubre según el estado real del vecino.</summary>
@@ -225,6 +275,10 @@ namespace TheFog.Partida
         public int animoLuzYEstufa = 1;    // la torre con corriente y la estufa encendida toda la noche
         public int animoMuerte = 2;        // alguien se fue al monte desde dentro, o tras dejarlo fuera esa noche (resta)
         public int animoMuyBajo = 2;       // a partir de aquí (o menos), bandera animo_muy_bajo         // Daniel: a partir de aquí, bandera daniel_no_fiable (cartas con alucinacion)
+
+        // Hilo caminos: paradas de Valdara con luz (guion maestro, apartado 1). Al pasar de aquí el contador
+        // «paradas_hoy», el motor pone la bandera «noche_fuera». Cada mañana vuelve a cero.
+        public int paradasConLuz = 3;
     }
 
     /// <summary>Raíz de Cartas/_motor.json: reglas, textos del motor y entradas de diario.</summary>
@@ -235,6 +289,71 @@ namespace TheFog.Partida
         public ReglasPartida reglas = new ReglasPartida();
         public List<TextoClave> textos = new List<TextoClave>();
         public List<EntradaDiario> diario = new List<EntradaDiario>();
+    }
+
+    // ------------------------------------------------------------ Hilo caminos: el libro de memoria en datos
+    // Cartas/_memoria.json: rasgos de semilla, piezas de la verdad, hechos con testigo y banderas derivadas
+    // (equivalencias entre las banderas del diálogo de Fred, las del motor y las de finales). Guion maestro, apartados 3, 4 y 10.
+
+    /// <summary>Uno de los valores que puede tomar un rasgo de semilla.</summary>
+    [Serializable]
+    public class ValorRasgo
+    {
+        public string valor;
+        public float peso = 1f;
+        /// <summary>Si no se cumplen al empezar la partida (con los vecinos ya repartidos), este valor no entra en el sorteo.</summary>
+        public List<string> condiciones = new List<string>();
+        /// <summary>Efectos que se aplican al empezar si sale este valor (recursos, niebla, estado de un vecino…).</summary>
+        public List<string> efectos = new List<string>();
+        public string nota;
+    }
+
+    /// <summary>Rasgo de la partida que decide la semilla (qué noticia sigue la tele, qué día cae el primer muerto…).
+    /// Sale un valor, y solo uno, por partida. Se lee con la condición «rasgo:&lt;id&gt;==&lt;valor&gt;»; además queda la bandera
+    /// «rasgo_&lt;id&gt;_&lt;valor&gt;».</summary>
+    [Serializable]
+    public class RasgoDatos
+    {
+        public string id;
+        /// <summary>false = no se sortea (borrador). Si falta el campo, cuenta como activo.</summary>
+        public bool activo = true;
+        public List<ValorRasgo> valores = new List<ValorRasgo>();
+        public string nota;
+    }
+
+    /// <summary>Id reconocido (pieza de la verdad o hecho con testigo) con su nota. Sirve para que el validador cace erratas.</summary>
+    [Serializable]
+    public class IdConNota
+    {
+        public string id;
+        public string nota;
+    }
+
+    /// <summary>Bandera que el motor mantiene sola a partir del estado: equivalencias de nombres y hechos del estado
+    /// (quién está infectado, quién se fue) que los finales y los diálogos leen como bandera.</summary>
+    [Serializable]
+    public class BanderaDerivada
+    {
+        public string bandera;
+        /// <summary>Todas deben cumplirse (cada una admite «|»).</summary>
+        public List<string> condiciones = new List<string>();
+        /// <summary>true = una vez puesta ya no se quita (un recuerdo). false = sigue al estado: se pone y se quita con la condición.</summary>
+        public bool fija;
+        public string nota;
+    }
+
+    /// <summary>Raíz de Cartas/_memoria.json.</summary>
+    [Serializable]
+    public class DatosMemoria
+    {
+        public int version = 1;
+        public string nota;
+        public List<RasgoDatos> rasgos = new List<RasgoDatos>();
+        /// <summary>Las ocho piezas de la verdad (guion maestro, apartado 3). Si la lista va vacía, vale cualquier id.</summary>
+        public List<IdConNota> piezas = new List<IdConNota>();
+        /// <summary>Hechos que alguien puede haber visto desde dentro (apartado 5). Si va vacía, vale cualquier id.</summary>
+        public List<IdConNota> hechos = new List<IdConNota>();
+        public List<BanderaDerivada> derivadas = new List<BanderaDerivada>();
     }
 
     /// <summary>Ayudas para tratar igual un campo ausente con JsonUtility (vacío) y con System.Text.Json (null).</summary>

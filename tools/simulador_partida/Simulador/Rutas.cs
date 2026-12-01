@@ -32,6 +32,7 @@ public static class Rutas
 
         public void Efecto(string efecto, string quien)
         {
+            foreach (string c in CondicionesDeEfecto(efecto)) Condicion(c, quien + " (si)");
             foreach (var e in Desenvuelve(efecto))
             {
                 if (e.tipo == Gramatica.TipoEfecto.Bandera) Suma(e.quitar ? quitan : ponen, e.nombre, quien);
@@ -50,21 +51,53 @@ public static class Rutas
         public List<string> QuienSube(string medida) { List<string> l; return suben.TryGetValue(medida, out l) ? l : new List<string>(); }
     }
 
-    /// <summary>El efecto leído (y, si la gramática los tiene, lo que hay dentro de un efecto compuesto).</summary>
+    /// <summary>El efecto leído, traducido a lo que deja en el estado: un «si(…):…» da lo de dentro; una pieza, su
+    /// bandera sabe_… y un punto de verdad; un testigo, sus banderas.</summary>
     public static List<Gramatica.Efecto> Desenvuelve(string efecto)
     {
         var l = new List<Gramatica.Efecto>();
         Gramatica.Efecto e; string error;
-        if (Gramatica.LeerEfecto(efecto, out e, out error)) l.Add(e);
+        if (!Gramatica.LeerEfecto(efecto, out e, out error)) return l;
+        switch (e.tipo)
+        {
+            case Gramatica.TipoEfecto.Si: l.AddRange(Desenvuelve(e.valor)); break;
+            case Gramatica.TipoEfecto.Pieza:
+                l.Add(new Gramatica.Efecto { tipo = Gramatica.TipoEfecto.Bandera, nombre = "sabe_" + e.nombre });
+                l.Add(new Gramatica.Efecto { tipo = Gramatica.TipoEfecto.Medida, nombre = "verdad", signo = '+', numero = 1 });
+                break;
+            case Gramatica.TipoEfecto.Testigo:
+                foreach (string cola in new[] { "", "_alguien", "_infectado" })
+                    l.Add(new Gramatica.Efecto { tipo = Gramatica.TipoEfecto.Bandera, nombre = "testigo_" + e.nombre + cola });
+                break;
+            default: l.Add(e); break;
+        }
         return l;
     }
 
-    /// <summary>Banderas que mira una condición.</summary>
+    /// <summary>Condiciones que van dentro de un efecto («si(…):…»).</summary>
+    public static List<string> CondicionesDeEfecto(string efecto)
+    {
+        var l = new List<string>();
+        Gramatica.Efecto e; string error;
+        if (Gramatica.LeerEfecto(efecto, out e, out error) && e.tipo == Gramatica.TipoEfecto.Si) { l.Add(e.nombre); l.AddRange(CondicionesDeEfecto(e.valor)); }
+        return l;
+    }
+
+    /// <summary>Banderas que mira una condición (también las que hay detrás de pieza, testigo y rasgo).</summary>
     public static List<string> BanderasLeidas(string condicion)
     {
         var l = new List<string>();
-        Gramatica.Condicion c; string error;
-        if (Gramatica.LeerCondicion(condicion, out c, out error) && c.tipo == Gramatica.TipoCondicion.Bandera) l.Add(c.nombre);
+        List<Gramatica.Condicion[]> alternativas; string error;
+        if (!Gramatica.LeerExpresion(condicion, out alternativas, out error)) return l;
+        foreach (var juntas in alternativas)
+            foreach (var c in juntas)
+                switch (c.tipo)
+                {
+                    case Gramatica.TipoCondicion.Bandera: l.Add(c.nombre); break;
+                    case Gramatica.TipoCondicion.Pieza: l.Add("sabe_" + c.nombre); break;
+                    case Gramatica.TipoCondicion.Testigo: l.Add("testigo_" + c.nombre + (string.IsNullOrEmpty(c.valor) ? "" : "_" + c.valor)); break;
+                    case Gramatica.TipoCondicion.Rasgo: l.Add("rasgo_" + c.nombre + "_" + c.valor); break;
+                }
         return l;
     }
 
@@ -107,6 +140,8 @@ public static class Rutas
         foreach (string b in new[] { "torre_sin_corriente", "daniel_pierna" }) m.Condicion("bandera:" + b, "motor");
         foreach (var v in cat.vecinos) m.Condicion("bandera:no_viene_" + v.id, "motor (puerta)");
         if (!Texto.Vacio(cat.Reglas.banderaVisitanteExtra)) m.Condicion("bandera:" + cat.Reglas.banderaVisitanteExtra, "motor (puerta)");
+        foreach (var d in Lista.De(cat.memoria.derivadas))
+            if (d != null) foreach (string s in Lista.De(d.condiciones)) m.Condicion(s, "derivada " + d.bandera);
 
         // El resto de datos del juego: diálogos, integración, finales (umbral), y lo que traigan otros hilos.
         string recursos = Path.Combine(raiz, "Assets", "Resources");
@@ -123,15 +158,110 @@ public static class Rutas
         return m;
     }
 
-    /// <summary>Banderas que pone el motor con las extensiones del hilo caminos (se rellena al ampliar el motor).</summary>
+    /// <summary>Banderas que pone el motor con las extensiones del hilo caminos: la memoria de la puerta por vecino,
+    /// la cuarta parada, los rasgos de semilla y las banderas derivadas de Cartas/_memoria.json.</summary>
     static IEnumerable<KeyValuePair<string, string>> MotorPone(CatalogoPartida cat)
     {
-        yield break;
+        foreach (var v in cat.vecinos)
+        {
+            yield return new KeyValuePair<string, string>(v.id + "_acogido", "puerta: abrir a " + v.id);
+            yield return new KeyValuePair<string, string>(v.id + "_manta", "puerta: manta a " + v.id);
+            yield return new KeyValuePair<string, string>(v.id + "_fuera", "puerta: no abrir a " + v.id);
+        }
+        yield return new KeyValuePair<string, string>(EstadoPartida.BanderaNocheFuera, "motor (cuarta parada del día)");
+        foreach (var r in Lista.De(cat.memoria.rasgos))
+            if (r != null && r.activo)
+                foreach (var v in Lista.De(r.valores))
+                    if (v != null) yield return new KeyValuePair<string, string>("rasgo_" + r.id + "_" + v.valor, "semilla");
+        foreach (var d in Lista.De(cat.memoria.derivadas))
+            if (d != null && !Texto.Vacio(d.bandera))
+                yield return new KeyValuePair<string, string>(d.bandera, "derivada: " + string.Join(" y ", Lista.De(d.condiciones)));
     }
 
-    /// <summary>Campos de carta que añade el hilo caminos (variantes). Se rellena al ampliar el motor.</summary>
+    /// <summary>Campos de carta que añade el hilo caminos: variantes de carta, visibleSi y variantes de opción.</summary>
     static void RecorreExtras(Mapa m, CartaDatos c)
     {
+        Action<OpcionCarta, string> opcion = (o, quien) =>
+        {
+            foreach (string s in Lista.De(o.visibleSi)) m.Condicion(s, "carta " + c.id + " (opción visible)");
+            foreach (var v in Lista.De(o.variantes))
+            {
+                if (v == null) continue;
+                foreach (string s in Lista.De(v.condiciones)) m.Condicion(s, "carta " + c.id + " (variante de opción)");
+                foreach (string s in Lista.De(v.efectos)) m.Efecto(s, quien);
+            }
+        };
+        for (int i = 0; i < Lista.De(c.opciones).Count; i++) opcion(c.opciones[i], "carta " + c.id + ":" + i + " «" + c.opciones[i].texto + "»");
+        int n = 0;
+        foreach (var v in Lista.De(c.variantes))
+        {
+            n++;
+            if (v == null) continue;
+            foreach (string s in Lista.De(v.condiciones)) m.Condicion(s, "carta " + c.id + " (variante)");
+            for (int i = 0; i < Lista.De(v.opciones).Count; i++)
+            {
+                var o = v.opciones[i];
+                string quien = "carta " + c.id + " (variante " + n + "):" + i + " «" + o.texto + "»";
+                foreach (string s in Lista.De(o.condiciones)) m.Condicion(s, "carta " + c.id + " (opción)");
+                foreach (string s in Lista.De(o.efectos)) m.Efecto(s, quien);
+                opcion(o, quien);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Valida con el validador del motor las condiciones y los efectos de los demás datos del juego (diálogos,
+    /// integración, finales y lo que traigan otros hilos). No se da por error del simulador: son datos de otros hilos;
+    /// se listan para que nadie escriba contra una gramática que el motor no entiende.
+    /// No se miran «contexto:» (solo de los diálogos) ni «desenlace:» y «final:» (solo de los finales).
+    /// </summary>
+    public static void ValidaOtrosDatos(CatalogoPartida cat, string raiz)
+    {
+        string recursos = Path.Combine(raiz, "Assets", "Resources");
+        int leidas = 0;
+        var malas = new List<string>();
+        foreach (string f in Directory.GetFiles(recursos, "*.json", SearchOption.AllDirectories).OrderBy(x => x, StringComparer.Ordinal))
+        {
+            string rel = f.Substring(recursos.Length + 1).Replace('\\', '/');
+            if (rel.StartsWith("Cartas/") || rel.StartsWith("Vecinos/")) continue;
+            var cadenas = new List<KeyValuePair<bool, string>>();
+            try
+            {
+                using (var doc = JsonDocument.Parse(File.ReadAllText(f))) Recoge(doc.RootElement, "", cadenas);
+            }
+            catch (JsonException) { continue; }
+            foreach (var c in cadenas)
+            {
+                string s = (c.Value ?? "").Trim();
+                string cuerpo = s.StartsWith("!") ? s.Substring(1) : s;
+                if (s.Length == 0 || cuerpo.StartsWith("contexto:") || cuerpo.StartsWith("desenlace:") || cuerpo.StartsWith("final:")) continue;
+                leidas++;
+                string error = c.Key ? cat.ErrorDeEfecto(s) : cat.ErrorDeCondicion(s);
+                if (error != null) malas.Add(rel + ": " + (c.Key ? "efecto" : "condición") + " «" + s + "» → " + error);
+            }
+        }
+        Console.WriteLine($"== Otros datos (diálogos, integración, finales…): {leidas} condiciones y efectos leídos con la gramática del motor, {malas.Distinct().Count()} no válidos");
+        foreach (string x in malas.Distinct().Take(25)) Console.WriteLine("   AVISO " + x);
+    }
+
+    static void Recoge(JsonElement e, string clave, List<KeyValuePair<bool, string>> cadenas)
+    {
+        switch (e.ValueKind)
+        {
+            case JsonValueKind.Object:
+                foreach (var p in e.EnumerateObject()) Recoge(p.Value, p.Name, cadenas);
+                break;
+            case JsonValueKind.Array:
+                string k = clave.ToLowerInvariant();
+                bool efectos = k.Contains("efecto") || k.Contains("coste");
+                bool condiciones = k.Contains("condicion") || k == "todas";
+                foreach (var x in e.EnumerateArray())
+                {
+                    if (x.ValueKind == JsonValueKind.String) { if (efectos || condiciones) cadenas.Add(new KeyValuePair<bool, string>(efectos, x.GetString())); }
+                    else Recoge(x, clave, cadenas);
+                }
+                break;
+        }
     }
 
     static void Camina(JsonElement e, string clave, string archivo, Mapa m)
@@ -205,14 +335,20 @@ public static class Rutas
             var suyas = todas.Where(r => r.final == q.final).ToList();
             if (suyas.Count == 0) { sinNinguna++; Console.WriteLine($"   {q.final,-6} {0,8}       0              0  no se alcanza en la simulación"); continue; }
             var medidas = q.medidas.Select(x => x.Split(' ')[0]).ToList();
-            var estrictas = suyas.GroupBy(r => Ruta(r, decisivas, null)).OrderByDescending(g => g.Count()).ToList();
-            var amplias = suyas.Select(r => Ruta(r, decisivas, medidas)).Distinct().Count();
+            // Solo cuentan las banderas que ESTE final mira en positivo: las que exige, las de las alternativas de su
+            // desenlace y las de su variante. Lo demás (que Fred se fuera, en un final que no pregunta por Fred) no es ruta.
+            var suyasBanderas = new SortedSet<string>(q.siempreCiertas, StringComparer.Ordinal);
+            var desenlace = fin.DesenlaceDe(q.final);
+            foreach (var al in desenlace.alternativas ?? new AlternativaDatos[0]) foreach (string s in al.todas ?? new string[0]) if (!s.TrimStart().StartsWith("!")) foreach (string b in BanderasLeidas(s)) suyasBanderas.Add(b);
+            foreach (var f in desenlace.finales ?? new FinalDatos[0]) if (f.id == q.final) foreach (string s in f.condiciones ?? new string[0]) if (!s.TrimStart().StartsWith("!")) foreach (string b in BanderasLeidas(s)) suyasBanderas.Add(b);
+            var estrictas = suyas.GroupBy(r => Ruta(r, suyasBanderas, null)).OrderByDescending(g => g.Count()).ToList();
+            var amplias = suyas.Select(r => Ruta(r, suyasBanderas, medidas)).Distinct().Count();
             if (estrictas.Count >= 3) conTres++; else conUnaODos++;
             var unicas = new List<string>();
-            foreach (string b in decisivas)
+            foreach (string b in suyasBanderas)
             {
                 if (!suyas.All(r => r.banderasFin.Contains(b))) continue;
-                var fuentes = suyas.Select(r => r.origen.TryGetValue(b, out string o) ? o : "?").Distinct().ToList();
+                var fuentes = suyas.Select(r => r.origen.TryGetValue(b, out string o) ? o : "(derivada del estado)").Distinct().ToList();
                 if (fuentes.Count == 1) unicas.Add(b + " ← " + fuentes[0]);
             }
             string aviso = estrictas.Count == 1 && estrictas[0].Key.Length == 0
@@ -299,7 +435,7 @@ public static class Rutas
     {
         var partes = new List<string>();
         foreach (string b in decisivas)
-            if (r.banderasFin.Contains(b)) partes.Add(b + "←" + (r.origen.TryGetValue(b, out string o) ? o : "?"));
+            if (r.banderasFin.Contains(b)) partes.Add(b + "←" + (r.origen.TryGetValue(b, out string o) ? o : "(derivada del estado)"));
         if (medidas != null)
             foreach (string m in medidas)
                 if (r.aportes.TryGetValue(m, out var l)) partes.Add(m + "↑{" + string.Join(",", l.Distinct().OrderBy(x => x, StringComparer.Ordinal)) + "}");

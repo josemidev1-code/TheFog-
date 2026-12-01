@@ -59,6 +59,10 @@ public static class Programa
 
         finales = Finales.Cargar(raiz);
 
+        // Hilo caminos: pruebas de la gramática ampliada (piezas, contadores, si(…), testigos, paradas, rasgos, variantes…).
+        int fallosGramatica = PruebasGramatica.Ejecutar(cat, raiz);
+        Rutas.ValidaOtrosDatos(cat, raiz);
+
         var st = new Estadisticas(cat);
         for (int s = 1; s <= partidas; s++) st.Sumar(Jugar(cat, s, -1, null));
         st.Informe(partidas);
@@ -119,7 +123,7 @@ public static class Programa
         var unicos = avisos.Distinct().ToList();
         Console.WriteLine($"\n== Avisos de datos en juego: {unicos.Count}");
         foreach (var a in unicos.Take(20)) Console.WriteLine("   " + a);
-        return fallos == 0 && unicos.Count == 0 ? 0 : 2;
+        return fallos == 0 && unicos.Count == 0 && fallosGramatica == 0 ? 0 : 2;
     }
 
     static string BuscarRaiz()
@@ -130,7 +134,7 @@ public static class Programa
         return d.FullName;
     }
 
-    static CatalogoPartida Cargar(string raiz)
+    public static CatalogoPartida Cargar(string raiz)
     {
         var cat = new CatalogoPartida();
         string cartas = Path.Combine(raiz, "Assets", "Resources", "Cartas");
@@ -140,6 +144,7 @@ public static class Programa
             try
             {
                 if (nombre == "_motor") cat.PonerMotor(json.Leer<DatosMotor>(File.ReadAllText(f)), nombre);
+                else if (nombre == "_memoria") cat.PonerMemoria(json.Leer<DatosMemoria>(File.ReadAllText(f)), nombre);   // Hilo caminos
                 else if (!nombre.StartsWith("_")) cat.AgregarCarta(json.Leer<CartaDatos>(File.ReadAllText(f)), "Cartas/" + nombre);
             }
             catch (Exception ex) { cat.erroresCarga.Add(nombre + ": " + ex.Message); }
@@ -202,13 +207,26 @@ public static class Programa
                 if (e.quitar) origen.Remove(e.nombre);
                 else if (!origen.ContainsKey(e.nombre)) origen[e.nombre] = contexto;
             }
-            else if (e.tipo == Gramatica.TipoEfecto.Medida && e.signo == '+' && e.numero > 0)
+            else if (e.tipo == Gramatica.TipoEfecto.Medida && e.signo == '+' && e.numero > 0) Aporta(e.nombre);
+            else if (e.tipo == Gramatica.TipoEfecto.Pieza)
             {
-                List<string> l;
-                if (!aportes.TryGetValue(e.nombre, out l)) aportes[e.nombre] = l = new List<string>();
-                l.Add(contexto);
+                // Una pieza solo suma la primera vez: la ruta apunta quién la dio entonces.
+                if (!origen.ContainsKey("sabe_" + e.nombre)) { origen["sabe_" + e.nombre] = contexto; Aporta("verdad"); piezas.Add(e.nombre); }
+            }
+            else if (e.tipo == Gramatica.TipoEfecto.Testigo)
+            {
+                if (!origen.ContainsKey("testigo_" + e.nombre)) origen["testigo_" + e.nombre] = contexto;
             }
         }
+
+        void Aporta(string medida)
+        {
+            List<string> l;
+            if (!aportes.TryGetValue(medida, out l)) aportes[medida] = l = new List<string>();
+            l.Add(contexto);
+        }
+
+        public HashSet<string> piezas = new HashSet<string>();
     }
 
     /// <summary>Juega una partida. Cada decisión depende solo de (semillaDecisiones, paso): así se puede repetir tras cargar.
@@ -221,6 +239,7 @@ public static class Programa
         var r = new Resultado { semilla = semilla };
         var motor = new MotorPartida(cat, EstadoPartida.Nueva(cat.Reglas, cat.vecinos, semilla));
         r.repartoInicial = string.Join(",", motor.Estado.vecinos.Select(v => v.id + "=" + v.estado));
+        r.rasgos = motor.Estado.banderas.Where(b => b.StartsWith("rasgo_")).OrderBy(b => b, StringComparer.Ordinal).ToList();
         Conectar(motor, r);
         motor.Empezar();
         int paso = 0;

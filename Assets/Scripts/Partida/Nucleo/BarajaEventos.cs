@@ -79,6 +79,75 @@ namespace TheFog.Partida
             return t;
         }
 
+        // ------------------------------------------------------------ Hilo caminos: variantes
+
+        /// <summary>
+        /// La carta tal como hay que enseñarla AHORA: con la primera variante que cumple (título, texto y, si las trae,
+        /// opciones), sin las opciones cuyo «visibleSi» no se cumple y con la variante de cada opción ya aplicada.
+        /// Si la carta no usa nada de eso, devuelve la misma carta. Si no, una copia: los datos cargados no se tocan.
+        /// Los índices de opción que usan la interfaz y el guardado son los de esta carta efectiva.
+        /// </summary>
+        public CartaDatos Efectiva(CartaDatos c)
+        {
+            if (c == null) return null;
+            VarianteCarta v = null;
+            foreach (var x in Lista.De(c.variantes))
+                if (x != null && estado.CumpleTodas(x.condiciones)) { v = x; break; }
+            bool opcionesDeVariante = v != null && !Lista.Vacia(v.opciones);
+            var origen = opcionesDeVariante ? v.opciones : Lista.De(c.opciones);
+            bool tocaOpciones = false;
+            foreach (var o in origen)
+                if (o != null && (!Lista.Vacia(o.visibleSi) || !Lista.Vacia(o.variantes))) { tocaOpciones = true; break; }
+            if (v == null && !tocaOpciones) return c;
+
+            var e = c.Copia();
+            e.variantes = new List<VarianteCarta>();
+            int porDefecto = c.opcionPorDefecto;
+            if (v != null)
+            {
+                if (!Texto.Vacio(v.titulo)) e.titulo = v.titulo;
+                if (!Texto.Vacio(v.texto)) e.texto = v.texto;
+                if (!Texto.Vacio(v.sonido)) e.sonido = v.sonido;
+                if (!Texto.Vacio(v.ambiente)) e.ambiente = v.ambiente;
+                if (opcionesDeVariante) porDefecto = v.opcionPorDefecto;
+            }
+            var opciones = new List<OpcionCarta>();
+            int nuevoPorDefecto = -1;
+            for (int i = 0; i < origen.Count; i++)
+            {
+                var o = origen[i];
+                if (o == null || !estado.CumpleTodas(o.visibleSi)) continue;
+                if (i == porDefecto) nuevoPorDefecto = opciones.Count;
+                opciones.Add(OpcionEfectiva(o));
+            }
+            e.opciones = opciones;
+            e.opcionPorDefecto = nuevoPorDefecto >= 0 ? nuevoPorDefecto : Math.Max(0, opciones.Count - 1);
+            return e;
+        }
+
+        /// <summary>La opción con su primera variante que cumple ya aplicada (o la misma opción si no tiene ninguna).</summary>
+        OpcionCarta OpcionEfectiva(OpcionCarta o)
+        {
+            VarianteOpcion v = null;
+            foreach (var x in Lista.De(o.variantes))
+                if (x != null && estado.CumpleTodas(x.condiciones)) { v = x; break; }
+            if (v == null && Lista.Vacia(o.visibleSi) && Lista.Vacia(o.variantes)) return o;
+            var r = o.Copia();
+            r.visibleSi = new List<string>();
+            r.variantes = new List<VarianteOpcion>();
+            if (v == null) return r;
+            if (!Texto.Vacio(v.texto)) r.texto = v.texto;
+            if (!Texto.Vacio(v.resultado)) r.resultado = v.resultado;
+            if (v.sustituyeEfectos) r.efectos = new List<string>(Lista.De(v.efectos));
+            else if (!Lista.Vacia(v.efectos))
+            {
+                r.efectos = new List<string>(Lista.De(o.efectos));
+                r.efectos.AddRange(v.efectos);
+            }
+            if (!Texto.Vacio(v.abre)) { r.abre = v.abre; r.retraso = v.retraso; }
+            return r;
+        }
+
         // ------------------------------------------------------------ Elegir
 
         /// <summary>Carta forzada (pendiente de cadena u obligatoria) para esta fase, o null. La marca como vista.</summary>

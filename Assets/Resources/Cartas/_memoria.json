@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "nota": "El libro de memoria en datos (hilo caminos). Sale del guion maestro (docs/coordinacion/GUION_MAESTRO.md, apartados 3, 4, 5 y 10), que es una propuesta pendiente de aprobar por Josemi. Aquí solo hay nombres y reglas: ningún texto que vea el jugador. Lo lee el motor (CargadorPartida) y lo comprueba el validador: una pieza, un hecho o un rasgo que no esté en estas listas da error de datos.",
+  "rasgos": [
+    {
+      "id": "caso_tele",
+      "activo": true,
+      "nota": "La noticia pequeña que la tele sigue los tres días (EVENTOS.md, tele_dia). El bar cuenta el mismo caso de otra manera. Se lee con rasgo:caso_tele==ganado, etc.",
+      "valores": [
+        { "valor": "ganado", "peso": 1, "condiciones": [], "efectos": [], "nota": "Ganado muerto en Las Peñas." },
+        { "valor": "desaparecido", "peso": 1, "condiciones": [], "efectos": [], "nota": "Un vecino desaparecido." },
+        { "valor": "nube", "peso": 1, "condiciones": [], "efectos": [], "nota": "«Una nube tóxica, descartada.»" }
+      ]
+    },
+    {
+      "id": "primer_muerto",
+      "activo": true,
+      "nota": "Qué día aparece el primer cuerpo en Valdara (EVENTOS.md, valdara_cuerpo): viernes 13 (día 2) o sábado 14 (día 3).",
+      "valores": [
+        { "valor": "viernes", "peso": 1, "condiciones": [], "efectos": [], "nota": "Día 2." },
+        { "valor": "sabado", "peso": 1, "condiciones": [], "efectos": [], "nota": "Día 3." }
+      ]
+    },
+    {
+      "id": "bulto",
+      "activo": true,
+      "nota": "Lo que había en la carretera si Daniel frena (EVENTOS.md, furgo_bulto).",
+      "valores": [
+        { "valor": "oveja", "peso": 1, "condiciones": [], "efectos": [], "nota": "Una oveja de Tomás, con una pata mojada." },
+        { "valor": "hombre", "peso": 1, "condiciones": [], "efectos": [], "nota": "Un hombre de pie en la cuneta, de espaldas." },
+        { "valor": "nada", "peso": 1, "condiciones": [], "efectos": [], "nota": "Nada. Niebla." }
+      ]
+    },
+    {
+      "id": "copia_expediente",
+      "activo": true,
+      "nota": "Quién guarda la copia del expediente de Anselmo (DIALOGOS.md, D08 y D12). El guion solo nombra a Remedios; si hay más guardianes posibles, se añaden aquí como valores. PENDIENTE DEL COORDINADOR: confirmar los valores.",
+      "valores": [
+        { "valor": "remedios", "peso": 1, "condiciones": [], "efectos": [], "nota": "La guarda Remedios (camino a D12 con confianza en D08)." },
+        { "valor": "nadie", "peso": 1, "condiciones": [], "efectos": [], "nota": "No hay copia: quedan los otros tres caminos al expediente." }
+      ]
+    }
+  ],
+  "piezas": [
+    { "id": "p_grisu", "nota": "Lo de 1979 no fue grisú: dos hombres «se fueron al monte»." },
+    { "id": "p_pierna", "nota": "Hay una enfermedad que empieza por una pierna; el calor y la luz cálida la frenan." },
+    { "id": "p_niebla", "nota": "La niebla no es tiempo: es aire de la mina." },
+    { "id": "p_torre", "nota": "La torre no vigila: contiene. Debajo hay extractores." },
+    { "id": "p_firma", "nota": "El abuelo estuvo dentro: firmó «ventilación conforme» en 1979." },
+    { "id": "p_elegido", "nota": "Daniel no llegó por casualidad: el abuelo pidió la plaza para él." },
+    { "id": "p_fuga", "nota": "El abuelo se llevó un trozo de la veta, tuvo una fuga en 1984 y murió de esto." },
+    { "id": "p_voladura", "nota": "La explosión del miércoles fue para enterrar pruebas, y la voz de la emisora es Vértice." }
+  ],
+  "hechos": [
+    { "id": "t_dosis", "nota": "Lo que Daniel hizo con la ampolla." },
+    { "id": "t_cuaderno", "nota": "Abrir el cuaderno del abuelo en la cabaña." },
+    { "id": "t_cinta", "nota": "Enseñar o guardar una cinta de las cámaras." },
+    { "id": "t_trato_voz", "nota": "Aceptar el trato de la voz de Vértice." },
+    { "id": "t_echo_a_alguien", "nota": "Echar de la cabaña a alguien a quien ya se abrió." },
+    { "id": "t_fragmento", "nota": "Sacar o enseñar el fragmento de la veta." }
+  ],
+  "derivadas": [
+    {
+      "bandera": "fred_dentro",
+      "condiciones": ["bandera:fred_dentro_d1"],
+      "fija": true,
+      "nota": "Equivalencia. El diálogo del porche y los finales dicen fred_dentro; el motor y el guion, fred_dentro_d1. Son el mismo recuerdo: Daniel abrió a Fred la primera noche."
+    },
+    {
+      "bandera": "fred_dentro_d1",
+      "condiciones": ["bandera:fred_dentro"],
+      "fija": true,
+      "nota": "La misma equivalencia, en el otro sentido."
+    },
+    {
+      "bandera": "fred_rechazado",
+      "condiciones": ["bandera:dejo_fuera_fred&dia==1|bandera:fred_espero"],
+      "fija": true,
+      "nota": "Equivalencia. fred_rechazado (diálogo y finales) es no haberle abierto la primera noche. El motor lo apunta como dejo_fuera_fred, que además se borra a la mañana siguiente (carta de las huellas): por eso aquí queda fijo y solo cuenta el día 1."
+    },
+    {
+      "bandera": "fred_silencio",
+      "condiciones": ["bandera:fred_espero"],
+      "fija": true,
+      "nota": "Equivalencia. fred_espero (motor y guion: no fue a la puerta o se quedó callado detrás) es fred_silencio para el diálogo y los finales."
+    },
+    {
+      "bandera": "fred_acogido",
+      "condiciones": ["bandera:fred_dentro_d1"],
+      "fija": true,
+      "nota": "La memoria de la puerta por vecino (<vecino>_acogido) también vale para el porche de la primera noche, que no pasa por la puerta del motor."
+    },
+    {
+      "bandera": "fred_fuera",
+      "condiciones": ["bandera:fred_rechazado"],
+      "fija": true,
+      "nota": "Lo mismo para <vecino>_fuera."
+    },
+    {
+      "bandera": "fred_se_fue",
+      "condiciones": ["vecino:fred:ido"],
+      "fija": true,
+      "nota": "Para los finales. Fred ya no está: se fue al monte infectado (se_fue_fred, incidente_fred) o bajó solo por el pozo y no subió (fred_bajo_solo). PENDIENTE DEL COORDINADOR: confirmar que bajar solo cuenta como fred_se_fue y no como fred_muerto."
+    },
+    {
+      "bandera": "fred_infectado",
+      "condiciones": ["vecino:fred==infectado"],
+      "fija": false,
+      "nota": "Para los finales (tarjetas de epílogo). Sigue al estado real de Fred."
+    },
+    {
+      "bandera": "elena_infectada",
+      "condiciones": ["vecino:elena==infectado"],
+      "fija": false,
+      "nota": "Para los finales (tarjetas de epílogo). Sigue al estado real de Elena."
+    },
+    {
+      "bandera": "sotano_abierto",
+      "condiciones": ["carta:abuelo_sotano"],
+      "fija": true,
+      "nota": "Para los finales (qué cinta del abuelo suena). Mientras la casa del abuelo sea la carta abuelo_sotano; cuando sea el diálogo casa_abuelo (D15), la pondrá él."
+    },
+    {
+      "bandera": "daniel_solo",
+      "condiciones": ["ocupantes==0"],
+      "fija": false,
+      "nota": "Para la escena del umbral (hilo ánimo): no hay nadie en el cuartel ni en la torre."
+    }
+  ]
+}
