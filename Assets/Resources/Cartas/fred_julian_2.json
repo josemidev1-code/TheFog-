@@ -12,7 +12,8 @@
     4
   ],
   "condiciones": [
-    "!vecino:fred:ido"
+    "!vecino:fred:ido",
+    "!bandera:dlg_fred_plan"
   ],
   "peso": 10,
   "modificadores": [],
@@ -86,5 +87,5 @@
   "sonido": "Viento en los pinos, flojo. Un perro lejos, en el pueblo. Se calla de golpe.",
   "ambiente": "Sendero con niebla baja, luz plana de mediodía sin sol. Ocres y verdes enfermos.",
   "alucinacion": false,
-  "nota": "Propuesta: la lámpara con la J es invención de este hilo. No dice qué le pasó a Julián."
+  "nota": "Propuesta: la lámpara con la J es invención de este hilo. No dice qué le pasó a Julián. Hilo diálogos 2: sustituida por el diálogo fred_plan; no sale si existe (condición !bandera:dlg_fred_plan, la bandera la pone la escena al empezar los días). Se conserva para el simulador y por si se quita el diálogo."
 }

@@ -1,0 +1,468 @@
+{
+ "id": "fred_plan",
+ "_nota": "D03 del guion maestro: la lámpara de carburo. Amplía y sustituye a la carta fred_julian_2, que ya no sale si existe este diálogo (!bandera:dlg_fred_plan). Viernes por la mañana en la cabaña (carta dlg_fred_plan; no sale si Fred se ha ido al monte). Imagen fred_cocina si Fred está dentro, fred_escalon si sube de fuera (la ficha no dice dónde: interpretación de este hilo). Aperturas en el orden de la ficha; sin ninguna (el «te vi» de D02, que no pone fred_vio_cinta), la rica. Fondo: p_grisu con fred>=3 si no lo tiene; con p_pierna, «Esta pierna es del 79…». Lo que esconde (que subió anoche y no pasó de la valla) solo se ve: el barro fresco. Infectado: «Julián está arriba, bien…». Hoy: con «Mañana subo contigo» deja la lámpara en el porche (bandera lampara_porche: «cuenta como bombilla encendida aunque el generador falle»; eso lo tiene que leer la puerta del motor o el hilo infectados, PENDIENTE). Lee: vecino fred dentro/infectado/ido, fred_vio_cinta, conto_salcedo, matias_acogido, mintio_fred, callo_fred, fred_sabe_borrado, fred, p_grisu, p_pierna, pilas. Escribe: fred_valla, salcedo_sabe_lampara, tengo_lampara, fred_va_solo, lampara_porche, fred_plan_hecho, piezas p_grisu y p_niebla, c_callo. Las frases de «en3», «en4», «gr2» y la lámpara de la lampistería son de este hilo.",
+ "imagen": "fred_cocina",
+ "inicio": "ver",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "ver",
+   "desvios": [
+    {
+     "condiciones": [
+      "!vecino:fred:dentro"
+     ],
+     "siguiente": "fuera"
+    }
+   ],
+   "siguiente": "dentro"
+  },
+  {
+   "id": "dentro",
+   "texto": "Fred lleva desde las siete en la silla de la cocina, con las botas puestas. Las tiene manchadas de barro hasta el tobillo, y fresco.",
+   "pensamiento": true,
+   "imagen": "fred_cocina",
+   "siguiente": "ap"
+  },
+  {
+   "id": "fuera",
+   "texto": "Fred sube el sendero antes de que se levante la niebla. Se sienta en el escalón sin que le diga nada. Barro fresco en las botas, hasta el tobillo.",
+   "pensamiento": true,
+   "imagen": "fred_escalon",
+   "siguiente": "ap"
+  },
+  {
+   "id": "ap",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:fred_vio_cinta",
+      "bandera:conto_salcedo"
+     ],
+     "siguiente": "en1"
+    },
+    {
+     "condiciones": [
+      "bandera:fred_vio_cinta",
+      "bandera:matias_acogido"
+     ],
+     "siguiente": "tr1"
+    },
+    {
+     "condiciones": [
+      "bandera:fred_vio_cinta"
+     ],
+     "siguiente": "ri1"
+    },
+    {
+     "condiciones": [
+      "bandera:mintio_fred|bandera:callo_fred"
+     ],
+     "siguiente": "po1"
+    },
+    {
+     "condiciones": [
+      "bandera:fred_sabe_borrado"
+     ],
+     "siguiente": "bo1"
+    }
+   ],
+   "siguiente": "ri1"
+  },
+  {
+   "id": "en1",
+   "hablante": "FRED",
+   "texto": "Me ha venido el cabo a preguntar qué hacía yo en la pista.",
+   "siguiente": "en2"
+  },
+  {
+   "id": "en2",
+   "hablante": "FRED",
+   "texto": "Con su libreta. Delante de mi puerta, que la ven todos los de la calle.",
+   "opciones": [
+    {
+     "id": "en_conte",
+     "texto": "Le conté lo que vi.",
+     "siguiente": "en3"
+    },
+    {
+     "id": "en_nombre",
+     "texto": "Tu nombre no lo dije.",
+     "siguiente": "en4"
+    },
+    {
+     "id": "en_calla",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "medida:fred-1",
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "en5"
+    }
+   ]
+  },
+  {
+   "id": "en3",
+   "hablante": "FRED",
+   "texto": "Lo que viste. Un cojo en la niebla. Hay tres en Valdara y el cabo ha venido a por uno.",
+   "siguiente": "en6"
+  },
+  {
+   "id": "en4",
+   "hablante": "FRED",
+   "texto": "No hacía falta. Cojos con mi pierna, en la pista, a esas horas, hay uno.",
+   "siguiente": "en6"
+  },
+  {
+   "id": "en5",
+   "hablante": "FRED",
+   "texto": "Eso. Así se arreglan las cosas aquí: callando hasta que se pudren.",
+   "siguiente": "en6"
+  },
+  {
+   "id": "en6",
+   "hablante": "FRED",
+   "texto": "Bueno. Ya está dicho. Ahora escucha, que lo otro es más importante.",
+   "siguiente": "ri1"
+  },
+  {
+   "id": "tr1",
+   "texto": "Matías dibuja la valla con el dedo en el hule. Va y vuelve, siempre al mismo sitio.",
+   "pensamiento": true,
+   "siguiente": "tr2"
+  },
+  {
+   "id": "tr2",
+   "hablante": "MATÍAS",
+   "texto": "Aquí. Detrás del transformador viejo. La malla está cortada desde el verano y nadie la ha cosido.",
+   "siguiente": "tr3"
+  },
+  {
+   "id": "tr3",
+   "hablante": "FRED",
+   "texto": "¿Ves? Para algo sirve tener un forastero en casa.",
+   "siguiente": "ri1"
+  },
+  {
+   "id": "ri1",
+   "hablante": "FRED",
+   "texto": "Mañana subo. Con lámpara, que las pilas se mueren con esta humedad.",
+   "siguiente": "ri2"
+  },
+  {
+   "id": "ri2",
+   "texto": "Pone encima de la mesa una lámpara de carburo con el latón comido. La de la lampistería, con su chapa y su número.",
+   "pensamiento": true,
+   "siguiente": "ri3"
+  },
+  {
+   "id": "ri3",
+   "hablante": "FRED",
+   "texto": "Por el camino de pastores hasta la valla. Luego, a ver si lo encuentro.",
+   "variantes": [
+    {
+     "condiciones": [
+      "vecino:fred==infectado"
+     ],
+     "texto": "Por el camino de pastores. Julián está arriba, bien. Hay que subir de noche, que de día no se le ve."
+    }
+   ],
+   "siguiente": "fondo"
+  },
+  {
+   "id": "po1",
+   "hablante": "FRED",
+   "texto": "Tú no grabas. Ya.",
+   "siguiente": "po2"
+  },
+  {
+   "id": "po2",
+   "hablante": "FRED",
+   "texto": "Pues déjame pilas. Mañana subo, y no tengo para todo el camino.",
+   "variantes": [
+    {
+     "condiciones": [
+      "vecino:fred==infectado"
+     ],
+     "texto": "Pues déjame pilas. Mañana subo de noche: Julián está arriba, bien, y de día no se le ve."
+    }
+   ],
+   "siguiente": "fondo"
+  },
+  {
+   "id": "bo1",
+   "hablante": "FRED",
+   "texto": "Dime al menos a qué hora la borraste.",
+   "siguiente": "bo2"
+  },
+  {
+   "id": "bo2",
+   "opciones": [
+    {
+     "id": "bo_hora",
+     "texto": "A las cuatro y media.",
+     "siguiente": "bo3"
+    },
+    {
+     "id": "bo_nose",
+     "texto": "No miré el reloj.",
+     "siguiente": "bo4"
+    },
+    {
+     "id": "bo_calla",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "bo4"
+    }
+   ]
+  },
+  {
+   "id": "bo3",
+   "hablante": "FRED",
+   "texto": "Hora y media de cinta. En hora y media se baja y se sube la pista dos veces.",
+   "siguiente": "ri1"
+  },
+  {
+   "id": "bo4",
+   "hablante": "FRED",
+   "texto": "Ya. Entonces había lo que fuera.",
+   "siguiente": "ri1"
+  },
+  {
+   "id": "fondo",
+   "desvios": [
+    {
+     "condiciones": [
+      "medida:fred>=3",
+      "!pieza:p_grisu"
+     ],
+     "siguiente": "gr1"
+    }
+   ],
+   "siguiente": "pierna"
+  },
+  {
+   "id": "gr1",
+   "hablante": "FRED",
+   "texto": "En el 79 no fue grisú. Lo de la siete. Dos de mi relevo salieron andando de la galería y se fueron al monte.",
+   "efectos": [
+    "pieza:p_grisu"
+   ],
+   "siguiente": "gr2"
+  },
+  {
+   "id": "gr2",
+   "hablante": "FRED",
+   "texto": "Los enterraron en caja cerrada. Yo llevé una de las asas. Pesaba poco.",
+   "siguiente": "pierna"
+  },
+  {
+   "id": "pierna",
+   "condiciones": [
+    "pieza:p_pierna"
+   ],
+   "siguiente": "decide",
+   "opciones": [
+    {
+     "id": "pi_aviso",
+     "texto": "Con esa pierna no subas.",
+     "siguiente": "pi2"
+    },
+    {
+     "id": "pi_no",
+     "texto": "[No decir nada]",
+     "siguiente": "decide"
+    }
+   ]
+  },
+  {
+   "id": "pi2",
+   "hablante": "FRED",
+   "texto": "Esta pierna es del 79. La otra es la que me preocupa.",
+   "siguiente": "pi3"
+  },
+  {
+   "id": "pi3",
+   "texto": "No me deja mirarle la otra. Se la tapa con la mano, como quien se sacude el polvo.",
+   "pensamiento": true,
+   "siguiente": "decide"
+  },
+  {
+   "id": "decide",
+   "hablante": "FRED",
+   "texto": "No te pido que entres. Te pido que estés.",
+   "variantes": [
+    {
+     "condiciones": [
+      "bandera:mintio_fred|bandera:callo_fred",
+      "!bandera:fred_vio_cinta"
+     ],
+     "texto": "No te pido nada más. Las pilas, y ya."
+    }
+   ],
+   "opciones": [
+    {
+     "id": "contigo",
+     "texto": "Mañana subo contigo",
+     "efectos": [
+      "bandera:fred_valla",
+      "medida:fred+1"
+     ],
+     "siguiente": "co1"
+    },
+    {
+     "id": "salcedo",
+     "texto": "Esto lo tiene que saber Salcedo",
+     "efectos": [
+      "bandera:salcedo_sabe_lampara",
+      "medida:fred-1",
+      "medida:lealtad_pueblo+1"
+     ],
+     "siguiente": "sa1"
+    },
+    {
+     "id": "lampara",
+     "texto": "Déjame la lámpara. Subo yo",
+     "condiciones": [
+      "medida:fred>=2"
+     ],
+     "efectos": [
+      "bandera:tengo_lampara",
+      "medida:fred-2",
+      "pieza:p_niebla"
+     ],
+     "siguiente": "la1"
+    },
+    {
+     "id": "pilas",
+     "texto": "Toma. Pilas",
+     "condiciones": [
+      "bandera:mintio_fred|bandera:callo_fred",
+      "!bandera:fred_vio_cinta",
+      "recurso:pilas>=1"
+     ],
+     "efectos": [
+      "recurso:pilas-1",
+      "bandera:fred_va_solo"
+     ],
+     "siguiente": "pl1"
+    },
+    {
+     "id": "callar",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "bandera:fred_va_solo",
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "ca1"
+    }
+   ]
+  },
+  {
+   "id": "co1",
+   "hablante": "FRED",
+   "texto": "A las siete en el cruce. Si no estás, subo igual.",
+   "siguiente": "co2"
+  },
+  {
+   "id": "co2",
+   "texto": "Esta noche la lámpara se queda en el porche, encendida, colgada del clavo de la puerta. Por si acaso, dice.",
+   "pensamiento": true,
+   "efectos": [
+    "bandera:lampara_porche"
+   ],
+   "siguiente": "co3"
+  },
+  {
+   "id": "co3",
+   "texto": "Una luz más. Pequeña, amarilla, y no depende del generador.",
+   "pensamiento": true,
+   "final": "contigo",
+   "efectos": [
+    "bandera:fred_plan_hecho"
+   ],
+   "anotacion": {
+    "fecha": "Viernes, 13 de noviembre",
+    "texto": "Mañana subo con Fred a la valla de la mina, por el camino de pastores. Me ha dejado su lámpara de carburo colgada en el porche."
+   }
+  },
+  {
+   "id": "sa1",
+   "hablante": "FRED",
+   "texto": "El cabo.",
+   "siguiente": "sa2"
+  },
+  {
+   "id": "sa2",
+   "hablante": "FRED",
+   "texto": "El cabo me para en la carretera y me sube a casa en el Land Rover del ayuntamiento. Y Julián sigue abajo.",
+   "siguiente": "sa3"
+  },
+  {
+   "id": "sa3",
+   "texto": "Recoge la lámpara de la mesa. No me mira al salir: mira la emisora.",
+   "pensamiento": true,
+   "final": "salcedo",
+   "efectos": [
+    "bandera:fred_plan_hecho"
+   ]
+  },
+  {
+   "id": "la1",
+   "texto": "Me enseña a darle agua al carburo y a abrir la espita. La llama sale azul y luego amarilla.",
+   "pensamiento": true,
+   "siguiente": "la2"
+  },
+  {
+   "id": "la2",
+   "texto": "En la puerta, con el viento de cara, la llama se tumba hacia la mina. Contra el viento. Fred lo ve y no dice nada.",
+   "pensamiento": true,
+   "siguiente": "la3"
+  },
+  {
+   "id": "la3",
+   "hablante": "FRED",
+   "texto": "Si ves algo, no lo llames por su nombre. Ni aunque te conteste.",
+   "final": "lampara",
+   "efectos": [
+    "bandera:fred_plan_hecho"
+   ],
+   "anotacion": {
+    "fecha": "Viernes, 13 de noviembre",
+    "texto": "Fred me ha dejado su lámpara de carburo. Mañana subo yo a la valla. La llama se inclina hacia la mina aunque el viento venga de allí."
+   }
+  },
+  {
+   "id": "pl1",
+   "texto": "Le doy un paquete de pilas. Las cuenta, dos veces, y se las guarda en el bolsillo de dentro.",
+   "pensamiento": true,
+   "siguiente": "pl2"
+  },
+  {
+   "id": "pl2",
+   "hablante": "FRED",
+   "texto": "Con esto llego. Volver ya es otra cosa.",
+   "final": "pilas",
+   "efectos": [
+    "bandera:fred_plan_hecho"
+   ]
+  },
+  {
+   "id": "ca1",
+   "texto": "Espera un rato. Luego coge la lámpara y se la cuelga del cinturón, como si fuera a bajar al relevo.",
+   "pensamiento": true,
+   "siguiente": "ca2"
+  },
+  {
+   "id": "ca2",
+   "hablante": "FRED",
+   "texto": "Bueno. Solo se sube igual. Se baja peor.",
+   "final": "callo",
+   "efectos": [
+    "bandera:fred_plan_hecho"
+   ]
+  }
+ ]
+}
