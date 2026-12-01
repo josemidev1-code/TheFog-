@@ -1,0 +1,2621 @@
+{
+  "version": "1 (1/12/2026, hilo de finales)",
+  "vecinoPorDefecto": "el vecino de la puerta",
+  "desenlaces": [
+    {
+      "id": "A",
+      "nombre": "Aire limpio",
+      "prioridad": 1,
+      "tema": "Herencia",
+      "pregunta": "¿Se hereda la deuda además de la llave?",
+      "resumen": "La purga de Manuel sale bien: el tiro invertido de los extractores y el aire caliente de la caldera de la galería 2 barren las galerías viejas durante una noche entera. La niebla se retira. Para que salga bien hacen falta tres cosas, y las tres las ha puesto el jugador: saber lo bastante (verdad ≥ 6), el cuaderno del abuelo en manos de Daniel o de Elena (la válvula buena está en la página cuarenta) y otra persona viva para las dos llaves a la vez (Elena o Fred). El precio: lo que había dentro de las galerías también se quema, y el apellido de Daniel queda unido para siempre a los extractores.",
+      "alternativas": [
+        {
+          "todas": [
+            "bandera:final_purga",
+            "medida:verdad>=6",
+            "bandera:cuaderno_daniel",
+            "!bandera:elena_muerta"
+          ]
+        },
+        {
+          "todas": [
+            "bandera:final_purga",
+            "medida:verdad>=6",
+            "bandera:cuaderno_daniel",
+            "!bandera:fred_muerto",
+            "!bandera:fred_se_fue"
+          ]
+        },
+        {
+          "todas": [
+            "bandera:final_purga",
+            "medida:verdad>=6",
+            "bandera:cuaderno_elena",
+            "!bandera:elena_muerta"
+          ]
+        }
+      ],
+      "causas": [],
+      "finales": [
+        {
+          "id": "A1",
+          "nombre": "Amanecer",
+          "variante": "Daniel sano · la verdad sale",
+          "logline": "La niebla se va, la verdad sale y el nombre del abuelo sale con ella.",
+          "sombra": "La verdad no distingue: en la radio, entre los responsables, está Manuel. Daniel salva el valle y entierra la memoria de su abuelo con el mismo gesto.",
+          "resquicio": "Fred devuelve la manta. Alguien da la vuelta a las sillas del bar.",
+          "condiciones": [
+            "!bandera:daniel_infectado",
+            "bandera:verdad_sale",
+            "medida:verdad>=4"
+          ],
+          "planos": [
+            {
+              "ve": "Cabina de la torre, amanecer del martes 17. El monitor en la cámara 03: la pista de la mina sin niebla. Se ve el firme, las roderas, una bota sola en la cuneta.",
+              "oye": "Los extractores bajan de vueltas hasta pararse. El generador sigue."
+            },
+            {
+              "ve": "Desde la pasarela, el valle. La niebla se escurre hacia la boca de la mina como agua por un sumidero. En las tejas de Valdara queda un polvo gris, fino.",
+              "oye": "Un mirlo. Luego otro. En cinco días no había cantado nada."
+            },
+            {
+              "ve": "Plaza de Valdara. El dueño del bar da la vuelta a las sillas, una por una. Ya no miran a la puerta.",
+              "oye": "La campana de las ocho, con retraso."
+            },
+            {
+              "ve": "Dispensario. Elena en su mesa, el certificado de 1979 al lado de un folio en blanco. Escribe despacio. (Si Elena ha muerto: el folio en blanco y su pluma sin capuchón, secándose.)",
+              "oye": "Radio Nacional: «…la empresa Vértice Prospecciones… el Gobierno Civil… entre los responsables figura un capataz ya fallecido, Manuel…». El nombre del abuelo, bien pronunciado."
+            },
+            {
+              "ve": "Porche del cuartel. La manta doblada en el banco. (Si Fred vive: Fred sentado al lado, con un Ducados sin encender entre los dedos.)",
+              "oye": "Dos golpes en la madera. Es Fred, sacudiéndose el barro de la bota contra el escalón. (Si no: el viento mueve la contraventana, dos veces.)"
+            },
+            {
+              "ve": "Interior del cuartel. Daniel cuelga la llave del abuelo en el clavo de la puerta, al lado de la suya.",
+              "oye": "El despertador de cuerda."
+            },
+            {
+              "ve": "El generador. La mano de Daniel en el interruptor. Lo apaga. Plano fijo: a lo lejos la luz de la torre se apaga y no pasa nada.",
+              "oye": "Silencio. Un silencio limpio, que no es de nadie."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Daniel",
+            "texto": "Lo he apagado yo. Me quedo un rato con la mano encima, por si acaso.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_A1",
+          "diarioFecha": "Martes, 17 de noviembre",
+          "diario": "Han venido del Gobierno Civil con carpetas. Les he dado el cuaderno del abuelo entero, también las páginas donde firma él.\n\nEn el bar me miran como se mira a alguien que se parece a otro. Ahora ya saben a quién.\n\nHoy he apagado el generador. He dormido con la luz encendida.",
+          "ecos": [
+            "generador",
+            "dos_golpes",
+            "manta",
+            "camara_03",
+            "llave_abuelo"
+          ],
+          "variantes": [],
+          "notas": ""
+        },
+        {
+          "id": "A2",
+          "nombre": "El precio del silencio",
+          "variante": "Daniel sano · la verdad se entierra",
+          "logline": "El aire queda limpio y la palabra sigue siendo grisú. Vértice da las gracias.",
+          "sombra": "Valdara respira y no sabe por qué. Los muertos de 1979 y los de esta semana siguen siendo del grisú. Daniel cobra cinco años de contrato por callar.",
+          "resquicio": "Daniel guarda una página del cuaderno en la cartera. No sabe para quién.",
+          "condiciones": [
+            "!bandera:daniel_infectado"
+          ],
+          "planos": [
+            {
+              "ve": "Amanecer. Cámara 03: la pista limpia. Una cuadrilla de Vértice baja a pie por la pista, con las linternas encendidas en pleno día.",
+              "oye": "Los extractores se paran."
+            },
+            {
+              "ve": "Mesa de la cabina: un sobre con membrete de Vértice, abierto. Dentro, un contrato renovado por cinco años y una nota a máquina: «Gracias por su discreción en la incidencia.»",
+              "oye": "La emisora, limpia por primera vez, con una voz que sí da indicativo: «Puesto Tres, conforme. Buen trabajo.»"
+            },
+            {
+              "ve": "El cuartel. Daniel junto a la estufa con el cuaderno del abuelo en las rodillas. Arranca la página de las firmas. La acerca a la estufa. No la quema: la dobla y la mete en la cartera, con la foto de Sofía.",
+              "oye": "La leña."
+            },
+            {
+              "ve": "Iglesia de Valdara. Funeral por los muertos «del grisú». Cinco esquelas nuevas en la puerta.",
+              "oye": "El cura lee los nombres. Al fondo, una silla que se arrastra: alguien se va antes del último."
+            },
+            {
+              "ve": "El dispensario cerrado. En la puerta, una nota con la letra de Elena: «Vuelvo enseguida.» El papel ya está amarillo de humedad.",
+              "oye": "Una persiana mal cerrada, golpeando."
+            },
+            {
+              "ve": "Noche. Daniel en la torre. La cámara 03, vacía. La mira igual, mucho rato.",
+              "oye": "El generador. El aire limpio no hace ningún ruido."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Varela (en la nota)",
+            "texto": "Su abuelo habría hecho lo mismo.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_A2",
+          "diarioFecha": "Domingo, 22 de noviembre",
+          "diario": "Funeral por los del grisú. Cinco nombres.\n\nFred se fue antes de que acabara. Yo me quedé hasta el final, para que me vieran.\n\nVértice me renueva cinco años. He guardado una página del cuaderno en la cartera. No sé si es para un juez o para no olvidarme de lo que he hecho.",
+          "ecos": [
+            "generador",
+            "camara_03",
+            "voz_emisora"
+          ],
+          "variantes": [],
+          "notas": ""
+        },
+        {
+          "id": "A3",
+          "nombre": "Lo que respiré",
+          "variante": "Daniel infectado · la verdad sale",
+          "logline": "La mina queda limpia. Daniel no. Él es la prueba que se enseña en el juzgado.",
+          "sombra": "La verdad se sostiene sobre su pierna: tiene que enseñarla delante de todos. Es el último caso de algo que ya no existe.",
+          "resquicio": "Alguien echa leña a su estufa toda la noche sin que nadie se lo pida.",
+          "condiciones": [
+            "bandera:verdad_sale",
+            "medida:verdad>=4"
+          ],
+          "planos": [
+            {
+              "ve": "Amanecer, cámara 03: la pista limpia. Daniel se levanta de la silla y la pierna no le responde. Se agarra a la mesa.",
+              "oye": "Los extractores se paran. Cruje la silla."
+            },
+            {
+              "ve": "Dispensario. Daniel en la camilla, con la pernera remangada. Bajo la piel de la pantorrilla, algo como raíces finas y grises. Elena le acerca la estufa de butano. (Si Elena ha muerto: un médico de la Comisión, con guantes.)",
+              "oye": "El butano. «¿Desde cuándo?» Daniel no contesta."
+            },
+            {
+              "ve": "Pasillo del juzgado de la cabeza de partido. Daniel en un banco, con muleta, el cuaderno del abuelo en una bolsa de ultramarinos.",
+              "oye": "Una máquina de escribir detrás de una puerta."
+            },
+            {
+              "ve": "La sala. Daniel se remanga la pernera delante del juez. Nadie dice nada. El secretario deja de escribir.",
+              "oye": "Un fluorescente que zumba y parpadea."
+            },
+            {
+              "ve": "El cuartel de noche. Daniel duerme sentado junto a la estufa, con todas las luces encendidas y la manta sobre las piernas. (Si Fred vive: Fred, en la otra silla, echa un tronco.)",
+              "oye": "Dos golpes: un tronco que cae en la estufa, y otro."
+            },
+            {
+              "ve": "La radio del cuartel. Daniel la apaga antes de que hable nadie.",
+              "oye": "Medio segundo de estática con algo parecido a una voz: «…mantenga…». Corte."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Daniel",
+            "texto": "El aire ya está limpio. Lo que queda de aquello lo llevo yo, en la pierna.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_A3",
+          "diarioFecha": "Viernes, 4 de diciembre",
+          "diario": "Declaré. Me hicieron enseñar la pierna. El juez apartó la vista y luego volvió a mirar, como en el bar.\n\nDicen que el calor lo para. Duermo junto a la estufa con todas las luces.\n\nNo he vuelto a soñar con la mina. Sueño que oigo el generador y que estoy fuera, en la niebla, sin ninguna prisa por entrar.",
+          "ecos": [
+            "generador",
+            "dos_golpes",
+            "manta",
+            "camara_03",
+            "voz_emisora"
+          ],
+          "variantes": [],
+          "notas": ""
+        },
+        {
+          "id": "A4",
+          "nombre": "El último del turno",
+          "variante": "Daniel infectado · la verdad se entierra",
+          "logline": "El valle queda limpio y nadie sabe que lo último que queda de la niebla es Daniel.",
+          "sombra": "Daniel calla para que no le miren la pierna, y al callar entierra también la verdad. Es el último del turno de noche, y lo sabe.",
+          "resquicio": "Antes de irse deja el cuaderno donde alguien lo pueda encontrar, con la llave encima.",
+          "condiciones": [],
+          "planos": [
+            {
+              "ve": "Amanecer. Cámara 03: la pista limpia. Daniel, de pie delante del monitor, pasa el peso de una pierna a la otra.",
+              "oye": "Los extractores se paran."
+            },
+            {
+              "ve": "El cuartel. Daniel se venda la pantorrilla. Con el pantalón encima no se nota nada. Se pone las botas.",
+              "oye": "Por el walkie, la radio del bar: un partido. La vida de siempre."
+            },
+            {
+              "ve": "Valdara de día, sin niebla. Daniel baja por la calle Mayor; cojea poco. Una vieja le mira la pierna y luego la cara.",
+              "oye": "La campana. Un perro suelto, por fin."
+            },
+            {
+              "ve": "El sótano del abuelo. Daniel mete el cuaderno en una lata de galletas y la entierra en la carbonera. Encima, la llave del abuelo.",
+              "oye": "La pala en el carbón."
+            },
+            {
+              "ve": "Noche en la torre. La cámara 03, vacía y sin niebla. Daniel la mira. Se levanta. Sale.",
+              "oye": "El generador. La puerta de la cabina, que se cierra sola."
+            },
+            {
+              "ve": "Cámara 03, plano fijo del monitor: una figura cruza la pista cargando el peso en una pierna. Se para. Mira hacia la cámara. No se le ve la cara.",
+              "oye": "Nada. Ni siquiera el viento."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Daniel",
+            "texto": "Ya está todo limpio. Solo voy a mirar.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_A4",
+          "diarioFecha": "Jueves, 19 de noviembre",
+          "diario": "Nadie sabe lo de la pierna. Que siga así.\n\nEl aire está limpio. En el pueblo vuelven a tender la ropa, y se seca.\n\nHe guardado el cuaderno donde el abuelo guardaba lo que no quería tirar. Si alguien lo encuentra, que lo lea entero.\n\nEsta noche la cámara tres está vacía por primera vez. Me da pena. Es una tontería.",
+          "ecos": [
+            "generador",
+            "camara_03",
+            "llave_abuelo"
+          ],
+          "variantes": [],
+          "notas": ""
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "nombre": "Pueblo cerrado",
+      "prioridad": 3,
+      "tema": "Culpa",
+      "pregunta": "¿Qué habrías firmado tú?",
+      "resumen": "Daniel entrega la torre: a Vértice (bandera torre_vertice) o al Gobierno (torre_gobierno). Los extractores siguen y Valdara queda cerrada en cuarentena. Nadie se va y nadie se salva del todo. Daniel hace lo mismo que Elena en 1979: firma lo que le ponen delante para que el mal sea menor. Si la verdad sale, la cuarentena es oficial y tiene valla; si se entierra, se llama «riesgo geológico» y tiene toque de queda.",
+      "alternativas": [
+        {
+          "todas": [
+            "bandera:final_cuarentena"
+          ]
+        }
+      ],
+      "causas": [],
+      "finales": [
+        {
+          "id": "B5",
+          "nombre": "Cuarentena",
+          "variante": "Daniel sano · la verdad sale",
+          "logline": "La verdad es oficial y lo único que cambia es que ahora la valla tiene un cartel.",
+          "sombra": "Contarlo todo no ha abierto ninguna puerta: ha puesto una valla, y Daniel vive del lado bueno.",
+          "resquicio": "Salcedo, desde dentro, sigue llamándole por la emisora.",
+          "condiciones": [
+            "!bandera:daniel_infectado",
+            "bandera:verdad_sale",
+            "medida:verdad>=4"
+          ],
+          "planos": [
+            {
+              "ve": "La entrada de Valdara, en el camino del monte. Una valla de obra nueva y un cartel del Gobierno Civil: «ZONA DE CUARENTENA SANITARIA». Detrás, la niebla quieta.",
+              "oye": "Un generador de obra, nuevo, que suena distinto. Por debajo, los extractores."
+            },
+            {
+              "ve": "La torre. Dos técnicos con bata. Daniel les enseña el generador; uno apunta en una libreta. A Daniel le cuesta reconocer su propia voz.",
+              "oye": "Daniel: «Lo primero es el generador. Antes que avisar a nadie.»"
+            },
+            {
+              "ve": "Cámara 03, girada hacia el pueblo: la plaza, una fila con cartillas de racionamiento. Todos con mascarilla de papel.",
+              "oye": "Megafonía: «Por orden alfabético, por favor.»"
+            },
+            {
+              "ve": "El bar de Villar, fuera de la valla. En la barra, el periódico: «Vértice, procesada.» Foto de Varela saliendo del juzgado, educado, sin esposas.",
+              "oye": "Una cucharilla en un vaso de café."
+            },
+            {
+              "ve": "La valla de noche. Al otro lado, alguien con una manta sobre los hombros mira hacia aquí. No se distingue quién es.",
+              "oye": "Dos golpes en la chapa. Luego nada."
+            },
+            {
+              "ve": "Daniel apoya la mano en la chapa, del lado de fuera. La quita. Se va.",
+              "oye": "Los extractores."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Cabo Salcedo (por la emisora, desde dentro)",
+            "texto": "Aquí dentro, recibido. ¿Qué tal se está ahí fuera, Daniel? Cambio.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [
+            {
+              "quien": "Una voz de mujer (por la emisora, desde dentro)",
+              "texto": "Aquí dentro, recibido. El cabo ya no contesta. ¿Sigue usted ahí fuera?",
+              "condiciones": [
+                "bandera:salcedo_muerto"
+              ]
+            }
+          ],
+          "diarioId": "final_B5",
+          "diarioFecha": "Lunes, 30 de noviembre",
+          "diario": "Ya es oficial. Lo dicen en la tele con las mismas palabras que el cuaderno del abuelo, pero mejor escritas.\n\nHan puesto una valla. Yo vivo del lado de fuera y me pagan por explicar el generador.\n\nEsta tarde alguien ha llamado dos veces a la chapa desde dentro. He hecho como que no lo oía, igual que la primera noche.\n\nLo de la verdad era esto. Esperaba otra cosa.",
+          "ecos": [
+            "generador",
+            "dos_golpes",
+            "manta",
+            "camara_03",
+            "voz_emisora"
+          ],
+          "variantes": [],
+          "notas": ""
+        },
+        {
+          "id": "B6",
+          "nombre": "Valdara duerme",
+          "variante": "Daniel sano · la verdad se entierra",
+          "logline": "Vértice manda, el pueblo obedece a la sirena de las diez y nadie pregunta.",
+          "sombra": "Daniel lleva un mono con su nombre bordado y firma «sin incidencias». Es exactamente lo que el abuelo hizo en 1979.",
+          "resquicio": "Una caja de comida en cada escalón, todas las semanas. Alguien llama dos veces para avisar.",
+          "condiciones": [
+            "!bandera:daniel_infectado"
+          ],
+          "planos": [
+            {
+              "ve": "Valdara a las diez de la noche. Todas las ventanas se apagan a la vez.",
+              "oye": "Una sirena corta de Vértice. Después, los extractores."
+            },
+            {
+              "ve": "Un técnico de Vértice reparte bombonas y comida casa por casa con una carretilla. Deja la caja en el escalón y llama dos veces.",
+              "oye": "Dos golpes. La puerta no se abre hasta que la carretilla se ha alejado."
+            },
+            {
+              "ve": "La torre. Daniel con un mono de Vértice nuevo y su nombre bordado. Firma el parte: «Sin incidencias.»",
+              "oye": "La voz de la emisora, con nombre de turno ahora: «Puesto Tres, ¿mantiene la corriente?» Daniel: «Mantengo.»"
+            },
+            {
+              "ve": "El dispensario: un médico de Vértice. La bata de Elena sigue colgada en el perchero.",
+              "oye": "Alguien tose detrás de una cortina."
+            },
+            {
+              "ve": "Cámara 03: cuadrillas de Vértice suben a la mina de noche, con las linternas apagadas.",
+              "oye": "Pasos que la niebla deja sordos."
+            },
+            {
+              "ve": "El cuartel. Daniel no puede dormir. Enciende la tele, que solo da nieve, y se acuesta con ella puesta, como la primera noche.",
+              "oye": "La nieve de la tele. Fundido."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Varela (en la torre, sin sentarse)",
+            "texto": "Valdara está mejor que nunca, Daniel. Duerme del tirón.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_B6",
+          "diarioFecha": "Miércoles, 25 de noviembre",
+          "diario": "Riesgo geológico. Eso pone en los carteles. La gente ya lo dice sin pensar, como decían grisú.\n\nMe han dado un mono con mi nombre bordado.\n\nElena se fue un martes con los de la empresa, con dos maletas. No se despidió.\n\nHago lo que hacía el guarda viejo: no pregunto. Duermo con la tele encendida. Así no oigo si llaman.",
+          "ecos": [
+            "dos_golpes",
+            "voz_emisora",
+            "camara_03"
+          ],
+          "variantes": [],
+          "notas": ""
+        },
+        {
+          "id": "B7",
+          "nombre": "Desde dentro",
+          "variante": "Daniel infectado · la verdad sale",
+          "logline": "La verdad sale gracias a Daniel, y Daniel la ve salir desde una cama numerada.",
+          "sombra": "Su testimonio fue decisivo. Ahora es el número 31 del pabellón B y otro vigila su torre.",
+          "resquicio": "Cuando la luz de la torre parpadea, el pabellón entero aguanta la respiración a la vez. Nadie está solo en eso.",
+          "condiciones": [
+            "bandera:verdad_sale",
+            "medida:verdad>=4"
+          ],
+          "planos": [
+            {
+              "ve": "El pabellón de cuarentena: las escuelas de Valdara con camas en fila y estufas. Daniel en una de ellas, con una pulsera de papel: 31.",
+              "oye": "Toses. Un transistor."
+            },
+            {
+              "ve": "Por la ventana del pabellón, al fondo, en el monte, la luz de la torre.",
+              "oye": "El transistor: «…el testimonio del vigilante del Puesto Tres fue decisivo…»"
+            },
+            {
+              "ve": "Una enfermera con mascarilla le trae una carta del juzgado. Daniel firma sin leerla.",
+              "oye": "El bolígrafo."
+            },
+            {
+              "ve": "El patio, la valla. Al otro lado, alguien con la mano levantada (Elena si vive; si no, Salcedo; si no, nadie). Daniel no se acerca.",
+              "oye": "El viento."
+            },
+            {
+              "ve": "Noche. Daniel mira la luz de la torre. Se apaga un segundo. Vuelve.",
+              "oye": "Daniel contiene la respiración. En las otras camas, los demás se incorporan."
+            },
+            {
+              "ve": "La luz sigue encendida. Todos se vuelven a tumbar.",
+              "oye": "Alguien empieza a tararear, muy bajo. Otro le manda callar."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Daniel",
+            "texto": "Desde aquí se ve la torre. Cada vez que parpadea, contamos todos a la vez.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_B7",
+          "diarioFecha": "Sin fecha. Pabellón B",
+          "diario": "Me han dejado el diario. Dicen que conté la verdad y que sirvió. Aquí dentro no se nota.\n\nSomos cuarenta y dos. Por las noches miramos la luz de la torre como antes mirábamos la tele.\n\nEl de la cama de al lado me pregunta si sé quién está arriba ahora. Le digo que sí, que es buena gente. No lo sé.",
+          "ecos": [
+            "generador",
+            "camara_03"
+          ],
+          "variantes": [],
+          "notas": ""
+        },
+        {
+          "id": "B8",
+          "nombre": "Uno más en la niebla",
+          "variante": "Daniel infectado · la verdad se entierra",
+          "logline": "Vértice se lleva a Daniel «a que le vean». El camino que cogen sube hacia la mina.",
+          "sombra": "Nadie sabe nada y nadie sabrá nada. El nuevo vigilante escribe «sin incidencias» mientras Daniel cruza la pista en la fila.",
+          "resquicio": "Daniel deja su diario en el cajón para el siguiente, con la primera regla subrayada.",
+          "condiciones": [],
+          "planos": [
+            {
+              "ve": "El cuartel. Un técnico de Vértice mira la pierna de Daniel con una linterna. Asiente. Apunta algo en una tablilla.",
+              "oye": "El técnico: «Nada que no se arregle. Le llevamos a que le vean.»"
+            },
+            {
+              "ve": "Daniel sale del cuartel con dos técnicos. Uno le echa por los hombros una manta gris de Vértice.",
+              "oye": "La puerta del cuartel, que nadie cierra."
+            },
+            {
+              "ve": "El cruce del sendero. Los técnicos no cogen la bajada al pueblo: suben por la pista de la mina. Daniel los sigue sin preguntar.",
+              "oye": "El walkie de uno de ellos: «…mantenga la corriente…», muy tranquilo."
+            },
+            {
+              "ve": "La torre, otra noche. Otro vigilante, joven, con mono de Vértice. Mira la cámara 03.",
+              "oye": "El generador."
+            },
+            {
+              "ve": "Monitor, cámara 03: figuras en la niebla, en fila, despacio, hacia la mina. La última cojea de la otra pierna.",
+              "oye": "Un tarareo, lejos, muy bajo."
+            },
+            {
+              "ve": "El vigilante escribe en el parte: «Sin incidencias.» Apaga el flexo.",
+              "oye": "Silencio."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "El vigilante nuevo (por la emisora)",
+            "texto": "Puesto Tres. Sin incidencias. Cambio.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_B8",
+          "diarioFecha": "Sin fecha",
+          "diario": "Me llevan a que me vean. Dejo el diario en el cajón para el siguiente.\n\nLo primero es el generador. Antes que avisar a nadie.\n\nLo primero es el generador.\n\nLo primero es el generador.",
+          "ecos": [
+            "generador",
+            "manta",
+            "camara_03",
+            "voz_emisora"
+          ],
+          "variantes": [],
+          "notas": ""
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "nombre": "Los que se van",
+      "prioridad": 4,
+      "tema": "Comunidad",
+      "pregunta": "¿A quién le debías la verdad: a los tuyos o al pueblo del otro lado de la sierra?",
+      "resumen": "Daniel baja el seccionador de la torre (los extractores se paran) y saca al pueblo del valle a pie, de noche, por los caminos de pastores del monte, siguiendo los postes del tendido, ya sin corriente, hasta el otro lado de la sierra. La niebla los sigue sin que lo sepan. Salvar a los tuyos es llevarles el mal a otros. Lo que decide la variante es si se lo dicen a quien les abre la puerta.",
+      "alternativas": [
+        {
+          "todas": [
+            "bandera:final_se_van"
+          ]
+        }
+      ],
+      "causas": [],
+      "finales": [
+        {
+          "id": "C9",
+          "nombre": "Éxodo",
+          "variante": "Daniel sano · la verdad sale",
+          "logline": "Valdara cruza la sierra a pie y, antes de entrar en el primer pueblo, dice lo que lleva encima. Y aun así le abren.",
+          "sombra": "La niebla baja la ladera detrás de ellos. Decir la verdad no la para: el valle de al lado tendrá que vivir como vivía Valdara.",
+          "resquicio": "Un pueblo que sabe lo que viene y abre igual. Una niña de allí le da su manta a una vieja de Valdara.",
+          "condiciones": [
+            "!bandera:daniel_infectado",
+            "bandera:verdad_sale",
+            "medida:verdad>=4"
+          ],
+          "planos": [
+            {
+              "ve": "La torre a oscuras. La mano de Daniel en el seccionador, ya bajado.",
+              "oye": "El generador se para, por primera vez porque alguien lo ha decidido. Luego los extractores. Un silencio enorme."
+            },
+            {
+              "ve": "La plaza de Valdara a medianoche. Vecinos con fardos, mantas, faroles de carburo, una mula. Daniel extiende el mapa del monte sobre el pilón de la fuente.",
+              "oye": "Nadie habla. La mula resopla."
+            },
+            {
+              "ve": "La ladera. Una fila de faroles sube en zigzag por el camino de pastores, al lado de los postes del tendido, muertos.",
+              "oye": "Pasos. Piedras sueltas. Los cables, sin corriente, crujen con el frío."
+            },
+            {
+              "ve": "El collado, al alba. Salcedo se adelanta a la carrera hacia el primer pueblo del otro lado, Villar de Abajo, a avisar. (Si Salcedo ha muerto, baja Daniel.)",
+              "oye": "«¡Venimos con niebla! ¡Lo traemos encima! ¡Prepárennos la iglesia, pero no nos cierren!»"
+            },
+            {
+              "ve": "Desde el collado, mirando atrás: la niebla sube la ladera de Valdara por el mismo camino de pastores, poste a poste, a su paso.",
+              "oye": "Viento en contra. La niebla no le hace caso."
+            },
+            {
+              "ve": "La iglesia de Villar. Gente de Valdara en mantas por la nave; los de allí reparten sopa con un pañuelo atado a la boca. Una niña de allí le pone su manta a una vieja de Valdara.",
+              "oye": "Murmullo. Cucharas."
+            },
+            {
+              "ve": "Daniel en la puerta de la iglesia. Entre las casas de Villar empieza la niebla, fina, a la altura de los tobillos.",
+              "oye": "Un perro atado que deja de ladrar."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Una mujer de Villar de Abajo",
+            "texto": "Si viene, que venga. Aquí no se le cierra la puerta a nadie.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_C9",
+          "diarioFecha": "Martes, 17 de noviembre. Iglesia de Villar de Abajo",
+          "diario": "Somos trescientos en la iglesia. Les dijimos lo que llevábamos encima antes de entrar en el pueblo, y nos abrieron igual.\n\nHan encendido braseros por todas partes, como si supieran.\n\nEsta noche hay niebla en las calles. Fina, de momento.\n\nLa torre está a oscuras desde ayer. Me sigo despertando a las cuatro sin saber por qué.",
+          "ecos": [
+            "generador",
+            "manta"
+          ],
+          "variantes": [],
+          "notas": ""
+        },
+        {
+          "id": "C10",
+          "nombre": "Lo que llevamos",
+          "variante": "Daniel sano · la verdad se entierra",
+          "logline": "Valdara cruza la sierra a pie de noche, siguiendo los postes del tendido. Al amanecer alguien llama con dos golpes a la primera puerta del otro lado. Detrás, bajando la ladera, la niebla.",
+          "sombra": "Han salvado a los suyos y lo pagarán otros que no saben nada. La niebla ha salido de Valdara, y ha salido con ellos.",
+          "resquicio": "Un pueblo desconocido abre la puerta a trescientas personas al amanecer sin preguntar. Lo más humano y lo más terrible del juego caben en el mismo plano.",
+          "condiciones": [
+            "!bandera:daniel_infectado"
+          ],
+          "planos": [
+            {
+              "ve": "La plaza de Valdara a medianoche del lunes 16. Los vecinos salen de las casas con lo que pueden cargar: fardos, una jaula de gallinas, un colchón enrollado a la espalda. Una vieja lleva en brazos la Virgen de la iglesia, envuelta en una manta. Faroles de carburo.",
+              "oye": "Nadie habla. Alguien cierra su puerta con llave, por costumbre, aunque no va a volver nadie."
+            },
+            {
+              "ve": "Daniel al pie del primer poste del tendido. Mira atrás: la torre, apagada. Tiene en la mano la llave del abuelo. Se la guarda.",
+              "oye": "El zumbido de siempre no está. Los cables, sin corriente, crujen con el frío."
+            },
+            {
+              "ve": "La ladera. La fila de faroles sube en zigzag por el camino de pastores, poste a poste. Fred (si vive) con la manta sobre los hombros; Elena (si vive) con el maletín; una niña dormida a hombros de alguien que no es su padre.",
+              "oye": "Una tos. Alguien se tapa la boca con la mano. Nadie se vuelve a mirar."
+            },
+            {
+              "ve": "El collado, de noche. Descansan. Daniel cuenta los faroles: le sale uno más de los que salieron. Los vuelve a contar. Son los que eran.",
+              "oye": "El viento en los cables muertos, casi una canción."
+            },
+            {
+              "ve": "La bajada por la otra vertiente, al alba. Abajo, Villar de Abajo: tejados de pizarra, humo de chimeneas, un campanario.",
+              "oye": "Un gallo. Perros que empiezan a ladrar uno detrás de otro."
+            },
+            {
+              "ve": "Las eras, a la entrada de Villar. La fila se para. Nadie quiere ser el primero. Se miran.",
+              "oye": "Una vieja de Valdara, sin dirigirse a nadie: «Un escape. Diremos que un escape de gas.» Nadie le lleva la contraria."
+            },
+            {
+              "ve": "Daniel se mira las botas: barro gris. Se las limpia en la hierba antes de entrar en el pueblo. Varios hacen lo mismo sin habérselo dicho.",
+              "oye": "La campana de Villar llama a la primera misa."
+            },
+            {
+              "ve": "Último plano. La primera puerta de Villar, plano fijo desde la calle. Daniel llama. Se enciende un candil detrás del ventanuco. Por encima de los tejados, al fondo, la ladera por la que han bajado: la niebla baja despacio por el mismo camino de pastores, poste a poste.",
+              "oye": "Dos golpes. Un cerrojo que se descorre. Una voz de mujer: «Pasen, pasen, que hace un frío que pela.»"
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Daniel",
+            "texto": "No dijimos nada. Nos abrieron porque hacía frío.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_C10",
+          "diarioFecha": "Martes, 17 de noviembre. Villar de Abajo",
+          "diario": "Un escape de gas, les hemos dicho. Lo decimos todos igual, sin habernos puesto de acuerdo.\n\nNos han repartido por las casas. A mí me ha tocado una cocina con el calendario de la caja de ahorros y una Virgen, como la de la abuela.\n\nLa señora me ha preguntado si cojeaba de antes. Le he dicho que no cojeo. Es verdad. Creo que es verdad.\n\nDesde la ventana se ve el monte por el que hemos bajado. Esta mañana se veía entero.",
+          "ecos": [
+            "generador",
+            "dos_golpes",
+            "manta",
+            "llave_abuelo"
+          ],
+          "variantes": [
+            {
+              "condiciones": [
+                "bandera:fred_muerto"
+              ],
+              "texto": "Plano 3: en la fila hay un hueco donde iría Fred. Daniel lleva su manta doblada bajo el brazo y no se la pone."
+            },
+            {
+              "condiciones": [
+                "bandera:fred_dentro"
+              ],
+              "texto": "Plano 3: Fred camina al lado de Daniel. En la cuesta más dura le pasa la manta por los hombros sin decir nada."
+            },
+            {
+              "condiciones": [
+                "bandera:fred_rechazado"
+              ],
+              "texto": "Plano 3: Fred va el último de la fila, lejos de Daniel. En toda la noche no le mira."
+            },
+            {
+              "condiciones": [],
+              "texto": "Plano 3: Fred, con la manta sobre los hombros, se para a veces a mirar atrás."
+            }
+          ],
+          "notas": "El final más trabajado: es el que mejor abre una ampliación («la niebla ha salido de Valdara»). Dentro del juego no se marca como canon. Villar de Abajo es inventado; no usar un pueblo real. Nada de vehículos: todo a pie, por los caminos de pastores y siguiendo los postes del tendido (eco invertido de las luces del sendero que se encendían poste a poste la primera noche). La Virgen envuelta en una manta y la mentira repetida («un escape de gas») son la herencia del «grisú» de 1979: el pueblo entero hace ahora lo que hizo Elena. Los dos golpes del último plano son los de Fred en la primera noche: ahora son los de Valdara en la puerta de otros."
+        },
+        {
+          "id": "C11",
+          "nombre": "Paciente cero",
+          "variante": "Daniel infectado · la verdad sale",
+          "logline": "Daniel saca al pueblo por el monte, se entrega en el primer cuartel de la Guardia Civil y cuenta la verdad. Los periódicos se quedan con su cara.",
+          "sombra": "Dijo la verdad entera y la gente se ha quedado con lo más fácil: el vigilante que la trajo. Vértice desaparece detrás de él.",
+          "resquicio": "Alguien de Valdara viene cada jueves al hospital con una carpeta que no para de engordar.",
+          "condiciones": [
+            "bandera:verdad_sale",
+            "medida:verdad>=4"
+          ],
+          "planos": [
+            {
+              "ve": "La torre a oscuras. Daniel baja el seccionador; le tiembla la pierna.",
+              "oye": "El generador se para. Los extractores. Silencio."
+            },
+            {
+              "ve": "El cuartel de la Guardia Civil de Villar de Abajo, al amanecer. Daniel llega el primero, embarrado hasta las rodillas, y se remanga la pernera delante de un guardia joven.",
+              "oye": "El guardia, por teléfono: «Tenemos aquí a uno que dice que lo trae él.»"
+            },
+            {
+              "ve": "La portada de un periódico clavada en la puerta del casino de Villar: «EL VIGILANTE DE VALDARA, ¿PACIENTE CERO?» Su foto del carné de la academia.",
+              "oye": "La radio del casino: la tertulia de la mañana. Alguien se ríe."
+            },
+            {
+              "ve": "El hospital de la capital, una habitación aislada con plásticos. Daniel detrás del plástico. Al otro lado, Elena (si vive) le enseña a un médico los certificados de 1979. (Si no, Salcedo, con el cuaderno del abuelo.)",
+              "oye": "«¿Y a usted le parece que esto empezó con él?»"
+            },
+            {
+              "ve": "El pasillo del hospital de noche. Un reloj de pared marca las cuatro y diecisiete.",
+              "oye": "Nada."
+            },
+            {
+              "ve": "Daniel en la ventana del hospital: niebla fina en la ciudad, alrededor de las farolas.",
+              "oye": "Una sirena, muy lejos."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Daniel",
+            "texto": "Dije la verdad entera. Con lo que se ha quedado la gente es con mi cara.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_C11",
+          "diarioFecha": "Diciembre. Hospital Provincial",
+          "diario": "Me tratan bien. Me miran a través de un plástico.\n\nEn los periódicos soy el paciente cero. Varela ha dicho a la prensa que lamenta que un empleado de una subcontrata… No ha terminado la frase en ningún sitio.\n\nAlguien de Valdara viene los jueves con una carpeta. La carpeta engorda. Yo no.",
+          "ecos": [
+            "generador"
+          ],
+          "variantes": [],
+          "notas": ""
+        },
+        {
+          "id": "C12",
+          "nombre": "Cojeando monte arriba",
+          "variante": "Daniel infectado · la verdad se entierra",
+          "logline": "Daniel guía al pueblo hasta el collado y allí se separa: ellos bajan hacia el otro valle y él sube, solo, hacia las cumbres. Cree que así la niebla le sigue a él.",
+          "sombra": "No se sabe si se sacrifica o si el monte le llama. Él tampoco lo sabe.",
+          "resquicio": "Deja su farol encendido en el último poste, para los que vienen detrás.",
+          "condiciones": [],
+          "planos": [
+            {
+              "ve": "La torre a oscuras. Daniel cierra la cabina con la llave del abuelo y la deja puesta en la cerradura.",
+              "oye": "Silencio."
+            },
+            {
+              "ve": "La ladera de noche. La fila de faroles sube por el camino de pastores. Daniel va el último, cojeando, y se va quedando atrás.",
+              "oye": "Pasos. Su respiración, más fuerte que la de los demás."
+            },
+            {
+              "ve": "Alguien se para a esperarle: Fred (si vive) o un viejo de Valdara. Le da el brazo un trecho.",
+              "oye": "«Venga, hombre, que cojeas más que yo.»"
+            },
+            {
+              "ve": "El collado. Daniel se baja la pernera para que no se vea. Ve cómo la fila de faroles empieza a bajar hacia el otro valle.",
+              "oye": "Le llaman desde abajo, una vez."
+            },
+            {
+              "ve": "En el collado, la niebla se divide: una lengua baja detrás de los faroles y otra sube hacia las cumbres.",
+              "oye": "Viento."
+            },
+            {
+              "ve": "Daniel cuelga su farol encendido en el último poste del tendido y echa a andar monte arriba, solo, metiéndose en la niebla que sube. En la nieve quedan sus huellas, una más marcada que la otra.",
+              "oye": "Arriba, lejos, alguien tararea."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Daniel",
+            "texto": "Ellos, para abajo. Yo, monte arriba. A ver a quién sigue.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_C12",
+          "diarioFecha": "Sin fecha. Una majada de pastores",
+          "diario": "He dejado que bajaran sin mí. A Fred le he dicho que me dolía la pierna, y es verdad.\n\nLa niebla viene detrás. Mejor a mí que a ellos.\n\nEso me digo cuando subo. Cuando bajo a por agua, no sé quién va detrás de quién.",
+          "ecos": [
+            "manta",
+            "llave_abuelo"
+          ],
+          "variantes": [],
+          "notas": "La ambigüedad es el final: sacrificio o llamada del monte (la etapa 4 de los infectados es «irse al monte»). El tarareo del último plano no se subraya."
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "nombre": "Turno de noche",
+      "prioridad": 5,
+      "tema": "Sacrificio",
+      "pregunta": "¿Quién vigila al que se queda vigilando?",
+      "resumen": "Nadie toma la torre: ni Vértice, ni el Gobierno, ni el pueblo. Daniel se queda de vigilante, como quería el abuelo al pedir la plaza para él. Es también el desenlace de no decidir: si llega la última noche sin final_purga, final_cuarentena ni final_se_van, la torre sigue siendo de Daniel. No hacer nada también es quedarse.",
+      "alternativas": [
+        {
+          "todas": []
+        }
+      ],
+      "causas": [],
+      "finales": [
+        {
+          "id": "D13",
+          "nombre": "Guardián",
+          "variante": "Daniel sano · la verdad sale",
+          "logline": "Todo se sabe y aun así alguien tiene que mantener la corriente. Daniel se queda.",
+          "sombra": "La verdad no apaga los extractores. Daniel ha cambiado su vida por una torre, y el mundo, después de los titulares, se olvida.",
+          "resquicio": "Los domingos sube gente del pueblo con tortilla, y alguien contesta a sus buenas noches por la emisora.",
+          "condiciones": [
+            "!bandera:daniel_infectado",
+            "bandera:verdad_sale",
+            "medida:verdad>=4"
+          ],
+          "planos": [
+            {
+              "ve": "Invierno. La torre con nieve. Un generador nuevo, más grande, con un letrero del Gobierno Civil: «NO DESCONECTAR».",
+              "oye": "El generador. Por debajo, los extractores."
+            },
+            {
+              "ve": "Una carretilla con bidones sube por el sendero. La empujan dos chavales del pueblo. (Si Salcedo vive, Salcedo va delante, con el walkie.)",
+              "oye": "La rueda chirría."
+            },
+            {
+              "ve": "La torre. Daniel enseña a uno de los chavales a repostar. El chaval no puede dejar de mirar la cámara 03.",
+              "oye": "Daniel: «Si la miras mucho, te mira. Mírala lo justo.»"
+            },
+            {
+              "ve": "En el corcho, una carta del juzgado: «…Vértice Prospecciones… condena…». Al lado, la foto del abuelo con el casco de minero.",
+              "oye": "La radio da otra noticia, de otra cosa."
+            },
+            {
+              "ve": "Primavera. El monte verde. La niebla solo queda en el fondo de la galería, como un ojo entornado. Daniel toma café en la pasarela.",
+              "oye": "Pájaros. El generador."
+            },
+            {
+              "ve": "Noche. Daniel escribe el parte. En el cristal de la cabina se reflejan a la vez la luz de la torre y su cara.",
+              "oye": "Daniel por la emisora: «Puesto Tres. Mantengo la corriente. Buenas noches, Valdara.» Alguien contesta: «Buenas noches.»"
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Daniel",
+            "texto": "Mantengo la corriente. Buenas noches, Valdara.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_D13",
+          "diarioFecha": "Domingo, 6 de marzo de 1988",
+          "diario": "Ya se sabe todo. Salió en los periódicos de Madrid y luego se olvidaron, como es normal. Lo de debajo no se olvida.\n\nAlguien tiene que quedarse. El abuelo lo sabía cuando pidió la plaza para mí. Me fastidia que tuviera razón.\n\nLos domingos sube gente con tortilla. Se quedan un rato y miran la cámara tres, por si acaso.",
+          "ecos": [
+            "generador",
+            "camara_03",
+            "voz_emisora"
+          ],
+          "variantes": [],
+          "notas": ""
+        },
+        {
+          "id": "D14",
+          "nombre": "Como el abuelo",
+          "variante": "Daniel sano · la verdad se entierra",
+          "logline": "Daniel se queda, calla y baja al sótano todas las noches. Graba una cinta. Deja en blanco el nombre del siguiente.",
+          "sombra": "Daniel se convierte exactamente en lo que no entendía de su abuelo. El silencio pasa a la siguiente generación con instrucciones.",
+          "resquicio": "Por lo menos esta vez el que venga sabrá lo que sujeta: la cinta empieza explicándose.",
+          "condiciones": [
+            "!bandera:daniel_infectado"
+          ],
+          "planos": [
+            {
+              "ve": "El sótano del abuelo, ordenado de otra manera. Daniel lleva la bata del abuelo. La bombilla de cien vatios. El fragmento, en un frasco.",
+              "oye": "El zumbido de la bombilla."
+            },
+            {
+              "ve": "Daniel firma un parte para Vértice: «Sin incidencias.» Lo mete en el sobre de siempre.",
+              "oye": "Lame el sobre."
+            },
+            {
+              "ve": "El bar de Valdara. Daniel entra y las conversaciones bajan un poco. El dueño le pone un café sin preguntar y le mira como se mira a alguien que se parece a otro.",
+              "oye": "La tragaperras."
+            },
+            {
+              "ve": "La torre de noche. Daniel no mira la cámara 03. Ya sabe lo que hay.",
+              "oye": "El generador."
+            },
+            {
+              "ve": "El sótano. Una grabadora. Daniel mete una cinta TDK de 60 y pulsa REC.",
+              "oye": "Daniel carraspea, igual que carraspeaba el abuelo."
+            },
+            {
+              "ve": "En el escritorio, una instancia a máquina: «Solicito que la plaza de vigilante, a mi baja, se adjudique a…». El nombre, en blanco.",
+              "oye": "La máquina de escribir se para."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Daniel (en la cinta)",
+            "texto": "Si estás oyendo esto, es que has entrado en casa. Bien. Ya era hora.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_D14",
+          "diarioFecha": "Sábado, 30 de enero de 1988",
+          "diario": "He bajado al sótano todas las noches de esta semana. Entiendo cosas.\n\nNo se las cuento a nadie. Si las cuento se acaba la torre, y si se acaba la torre se acaba el valle. El abuelo hizo la misma cuenta.\n\nLa pierna no me duele. Lo apunto todos los días, por si un día dejo de apuntarlo.",
+          "ecos": [
+            "generador",
+            "camara_03",
+            "llave_abuelo"
+          ],
+          "variantes": [],
+          "notas": "La última frase repite palabra por palabra el principio de la cinta del abuelo; justo después suena la cinta del abuelo (la versión que toque). Dos voces, la misma frase."
+        },
+        {
+          "id": "D15",
+          "nombre": "La torre respira",
+          "variante": "Daniel infectado · la verdad sale",
+          "logline": "Daniel se queda porque nota la niebla en la pierna antes que los aparatos. Lo saben todos. Respira al ritmo de los extractores.",
+          "sombra": "Lo han dejado quedarse porque es útil, como a un canario de mina. Cada vez escribe menos.",
+          "resquicio": "Fred sube un termo, llama dos veces y se va sin entrar, todos los días.",
+          "condiciones": [
+            "bandera:verdad_sale",
+            "medida:verdad>=4"
+          ],
+          "planos": [
+            {
+              "ve": "Invierno. Cartel del Gobierno Civil y cinta de balizar en el sendero: «PERSONAL AUTORIZADO».",
+              "oye": "Los extractores, a un ritmo lento."
+            },
+            {
+              "ve": "La cabina llena de estufas eléctricas, todas al rojo. Daniel envuelto en mantas junto al monitor, con la pierna vendada sobre un taburete.",
+              "oye": "Las resistencias de las estufas."
+            },
+            {
+              "ve": "Un médico de la Comisión, de traje, toma notas. Daniel le contesta sin mirarle; mira la cámara 03.",
+              "oye": "Médico: «¿Y todavía nota usted cuándo va a subir?» Daniel: «Antes que ustedes.»"
+            },
+            {
+              "ve": "Monitor: la niebla de la pista sube y baja despacio.",
+              "oye": "Daniel respira. Los extractores giran. Van al mismo ritmo."
+            },
+            {
+              "ve": "Fred (si vive) sube con un termo, lo deja en la puerta, llama dos veces y se va sin entrar. (Si no: el termo ya está ahí, y nadie sabe quién lo sube.)",
+              "oye": "Dos golpes."
+            },
+            {
+              "ve": "Exterior de la torre, de noche, con la luz encendida. La niebla rodea la torre y se retira; la rodea y se retira.",
+              "oye": "Una respiración. Ya no se sabe de quién."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Daniel",
+            "texto": "El abuelo decía que la mina respiraba. Ahora respiramos los dos.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_D15",
+          "diarioFecha": "Febrero",
+          "diario": "Me han dejado quedarme porque sé cuándo va a subir antes que sus aparatos. Lo noto en la pierna. Lo han escrito todo, con mi nombre.\n\nYo ya no escribo tanto. Me cuesta acabar las frases, porque me distrae el ruido de abajo. No es un ruido malo. Es como cuando de crío el abuelo me subía al monte y",
+          "ecos": [
+            "generador",
+            "dos_golpes",
+            "manta",
+            "camara_03"
+          ],
+          "variantes": [],
+          "notas": ""
+        },
+        {
+          "id": "D16",
+          "nombre": "Mantenga la corriente",
+          "variante": "Daniel infectado · la verdad se entierra",
+          "logline": "Meses después, otro vigilante arranca el generador y oye por la emisora una voz cansada: «mantenga la corriente». Es Daniel.",
+          "sombra": "La voz que asustó a Daniel la primera noche era alguien como él. Ahora él es esa voz.",
+          "resquicio": "La voz no amenaza: avisa. Repite lo único que sabe que salva: lo primero es el generador.",
+          "condiciones": [],
+          "planos": [
+            {
+              "ve": "Meses después. Primavera fría. La torre, oxidada por la lluvia. Un vigilante nuevo, de veinte años, con el mono de una contrata, sube por el sendero con una mochila.",
+              "oye": "Pájaros que se callan a su paso."
+            },
+            {
+              "ve": "El generador seco. El vigilante echa gasolina del bidón. Tira del arranque: nada; tose y se cala; arranca al tercer tirón.",
+              "oye": "Los tres tirones, exactamente como la primera noche."
+            },
+            {
+              "ve": "Las luces del sendero se encienden una detrás de otra hasta la torre.",
+              "oye": "El zumbido. Debajo, algo más grave."
+            },
+            {
+              "ve": "La cabina. En la mesa, el diario de Daniel, cerrado, con polvo. La llave del abuelo encima. El vigilante no lo abre.",
+              "oye": "La emisora se enciende sola al volver la corriente."
+            },
+            {
+              "ve": "El monitor, cámara 03: la pista vacía, con niebla fina.",
+              "oye": "La emisora: estática."
+            },
+            {
+              "ve": "El vigilante coge el micrófono. Primer plano de la rejilla del altavoz.",
+              "oye": "Una voz cansada, sin indicativo: «…mantenga la corriente… no interrumpan…». Una pausa. «…lo primero es el generador.»"
+            },
+            {
+              "ve": "El vigilante mira la cámara 03. Hay alguien quieto en la pista, cargando el peso en una pierna.",
+              "oye": "El generador."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Daniel (la voz de la emisora)",
+            "texto": "…mantenga la corriente… lo primero es el generador.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_D16",
+          "diarioFecha": "Sin fecha (la encuentra el vigilante nuevo)",
+          "diario": "No sé qué día es. Ya no bajo al pueblo. Suben ellos, de noche, y se quedan en el sendero mirando las luces.\n\nLes hablo por la emisora para que no se acerquen. Les digo lo que me dijeron a mí. Funciona.\n\nSi alguien lee esto: lo primero es el generador. Antes que avisar a nadie.",
+          "ecos": [
+            "generador",
+            "camara_03",
+            "voz_emisora",
+            "llave_abuelo"
+          ],
+          "variantes": [],
+          "notas": ""
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "nombre": "Ceniza",
+      "prioridad": 2,
+      "tema": "Impunidad",
+      "pregunta": "¿Para qué sirve saber, si la palabra que queda escrita es otra?",
+      "resumen": "La purga se intenta (final_purga) y falla porque falta algo de lo que pide A: saber más, el cuaderno o la otra mano para las dos llaves. Un fogonazo en la galería, humo, muertos, y la versión oficial vuelve a ser «grisú». Es la familia de la muerte de todo el pueblo: E19 y E20 la contienen. La causa exacta la piensa Daniel en el primer plano, para que el jugador sepa qué faltó.",
+      "alternativas": [
+        {
+          "todas": [
+            "bandera:final_purga"
+          ]
+        }
+      ],
+      "causas": [
+        {
+          "condiciones": [
+            "!bandera:cuaderno_daniel",
+            "!bandera:cuaderno_elena"
+          ],
+          "texto": "Era la otra válvula. Lo ponía en el cuaderno, y el cuaderno no lo tenía yo."
+        },
+        {
+          "condiciones": [
+            "medida:verdad<=5"
+          ],
+          "texto": "Sabía lo bastante para bajar. No lo bastante para entender lo que estaba abriendo."
+        },
+        {
+          "condiciones": [],
+          "texto": "Hacían falta dos manos en las dos llaves a la vez. No quedaba nadie para la otra."
+        }
+      ],
+      "finales": [
+        {
+          "id": "E17",
+          "nombre": "Testigo",
+          "variante": "Daniel sano · la verdad sale",
+          "logline": "Daniel lo cuenta todo en el juzgado. Lo apuntan todo. La sentencia dice grisú.",
+          "sombra": "Peor que no ser creído: ser creído y que dé igual. Varela le da la mano.",
+          "resquicio": "En la plaza, Daniel escribe GALERÍA 7 en la ceniza de un banco. Alguien lo leerá antes de que lo borre el aire.",
+          "condiciones": [
+            "!bandera:daniel_infectado",
+            "bandera:verdad_sale",
+            "medida:verdad>=4"
+          ],
+          "planos": [
+            {
+              "ve": "Noche, la boca de la galería 2. Un fogonazo naranja dentro de la niebla; luego humo negro saliendo por la bocamina.",
+              "oye": "Un golpe sordo bajo tierra. Los extractores se paran de golpe."
+            },
+            {
+              "ve": "Amanecer gris. Cae ceniza fina sobre Valdara como nieve sucia. La gente en la plaza, con la mano abierta, mirándola caer.",
+              "oye": "Las campanas tocan a muerto."
+            },
+            {
+              "ve": "El juzgado. Daniel declara, leyendo del cuaderno o de memoria. La sala llena. Varela al fondo, educado, con las manos cruzadas.",
+              "oye": "Daniel: «…y la torre no podía quedarse sin corriente porque…»"
+            },
+            {
+              "ve": "Primer plano de la máquina del secretario. En el folio, la palabra «grisú».",
+              "oye": "El juez: «…explosión fortuita por acumulación de gas grisú…»"
+            },
+            {
+              "ve": "La escalinata del juzgado. Varela le da la mano a Daniel al pasar. Daniel no la retira a tiempo.",
+              "oye": "Varela: «Lo ha contado usted muy bien. Ha sido muy valiente.»"
+            },
+            {
+              "ve": "Daniel solo en el banco de la plaza de Valdara. Hay ceniza en el banco. Escribe con el dedo: GALERÍA 7. Sopla el aire y lo borra a medias.",
+              "oye": "Las campanas, que han dejado de tocar a muerto."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Varela",
+            "texto": "Lo ha contado usted muy bien. Ha sido muy valiente.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_E17",
+          "diarioFecha": "Jueves, 14 de enero de 1988",
+          "diario": "Lo conté todo. Lo apuntaron todo; lo vi escribir.\n\nLuego leyeron la sentencia y decía grisú, como en 1979. Me dieron las gracias por colaborar.\n\nHay una cosa peor que no te crean: que te crean y que dé igual.\n\nEsta noche he soñado con los dos golpes. Abría y era yo, pidiendo que me dejaran entrar a contar algo.",
+          "ecos": [
+            "generador",
+            "dos_golpes"
+          ],
+          "variantes": [],
+          "notas": ""
+        },
+        {
+          "id": "E18",
+          "nombre": "Grisú",
+          "variante": "Daniel sano · la verdad se entierra",
+          "logline": "Fogonazo, funeral, sobre en el cajón. Último plano: un certificado de defunción con la palabra «grisú», la misma que firmó Elena en 1979.",
+          "sombra": "Nada ha cambiado desde 1979 salvo los nombres de los ataúdes. Daniel no abre el sobre ni lo devuelve.",
+          "resquicio": "La mano que firma tiembla. Por lo menos a alguien le pesa.",
+          "condiciones": [
+            "!bandera:daniel_infectado"
+          ],
+          "planos": [
+            {
+              "ve": "Fogonazo en la niebla, galería 2.",
+              "oye": "Golpe sordo. Los extractores se paran."
+            },
+            {
+              "ve": "Varela en el cuartel, de pie, sin sentarse. Deja un sobre en la mesa.",
+              "oye": "Varela: «Ha habido una incidencia en la galería. Nadie tiene la culpa. Usted, el que menos.»"
+            },
+            {
+              "ve": "Daniel mete el sobre en el cajón, encima del diario, sin abrirlo.",
+              "oye": "El cajón."
+            },
+            {
+              "ve": "Funeral en Valdara, ataúdes cerrados. Una silla vacía con una manta doblada encima.",
+              "oye": "El responso."
+            },
+            {
+              "ve": "El dispensario. Una mano firma certificados de una pila. (Si Elena vive, es su mano, y tiembla. Si no, es la de un médico de Vértice, y no.)",
+              "oye": "La pluma."
+            },
+            {
+              "ve": "Último plano: un certificado de defunción en primer plano. Escrito a máquina, sellado. Causa de la muerte: «intoxicación por gas grisú». La palabra se queda en pantalla.",
+              "oye": "El sello. Silencio."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "El abuelo (en la cinta)",
+            "texto": "La palabra la eligieron ellos. Nosotros solo la firmamos.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_E18",
+          "diarioFecha": "Lunes, 23 de noviembre",
+          "diario": "Grisú. Lo he oído en el bar, en la iglesia y en la tele.\n\nEl sobre sigue en el cajón. No lo he abierto. No lo he devuelto. Las dos cosas son decir que sí.\n\nEl cuaderno del abuelo lo he dejado donde estaba. Que lo encuentre otro, más listo o con más ganas.",
+          "ecos": [
+            "manta"
+          ],
+          "variantes": [
+            {
+              "condiciones": [
+                "bandera:fred_muerto"
+              ],
+              "texto": "El certificado es el de Fred. En «profesión» pone «minero jubilado». Nadie ha escrito «padre»."
+            },
+            {
+              "condiciones": [
+                "bandera:julian_encontrado"
+              ],
+              "texto": "El certificado es el de Julián. Fecha de la muerte: 11 de noviembre. Lo encontraron el 18."
+            },
+            {
+              "condiciones": [],
+              "texto": "El certificado es el de un técnico del turno de noche de Vértice. Daniel no conoce el nombre. Nadie en Valdara lo conoce."
+            }
+          ],
+          "notas": ""
+        },
+        {
+          "id": "E19",
+          "nombre": "Niebla en el valle",
+          "variante": "Daniel infectado · la verdad sale",
+          "logline": "La purga falla, la niebla rebosa hacia el valle y Daniel, infectado, lo lee todo por la emisora hasta quedarse sin gasolina.",
+          "sombra": "La verdad sale, completa y en directo, cuando ya no sirve para nada salvo para que la oigan.",
+          "resquicio": "En las cocinas del valle alguien sube el volumen. Al final, alguien contesta.",
+          "condiciones": [
+            "bandera:verdad_sale",
+            "medida:verdad>=4"
+          ],
+          "planos": [
+            {
+              "ve": "Fogonazo; la galería escupe humo y la niebla se espesa en vez de irse.",
+              "oye": "Golpe sordo, los extractores se paran, un silbido largo, como un pulmón."
+            },
+            {
+              "ve": "Cámara 03: la niebla rebosa la pista y baja hacia el valle como la leche que se sale del cazo.",
+              "oye": "Estática."
+            },
+            {
+              "ve": "La cabina. Daniel, con la pierna vendada, abre la emisora en todos los canales y lee del cuaderno (o de sus notas).",
+              "oye": "«Aquí Puesto Forestal Tres, para quien escuche. No es grisú.»"
+            },
+            {
+              "ve": "Cocinas de los pueblos del valle con la radio encendida. Una mujer deja de fregar. Un viejo sube el volumen. Un niño mira por la ventana: niebla en la calle.",
+              "oye": "La voz de Daniel, cada vez más cansada."
+            },
+            {
+              "ve": "La cabina. El generador se para: se ha acabado la gasolina. La luz se apaga. Daniel sigue hablando a oscuras por el portátil de pilas.",
+              "oye": "«…lo primero es el generador… no, perdón… lo primero es…» Se le traban las frases."
+            },
+            {
+              "ve": "Exterior: la torre a oscuras en la niebla. Una sola luz pequeña, la del portátil.",
+              "oye": "Por la radio: «Te recibimos, Daniel. Te recibimos todos. Cambio.» Nadie contesta."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Cabo Salcedo (por la radio)",
+            "texto": "Te recibimos, Daniel. Te recibimos todos. Cambio.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [
+            {
+              "quien": "Una voz de mujer, desde un pueblo de abajo",
+              "texto": "Le hemos oído. Aquí le hemos oído todo. ¿Sigue ahí?",
+              "condiciones": [
+                "bandera:salcedo_muerto"
+              ]
+            }
+          ],
+          "diarioId": "final_E19",
+          "diarioFecha": "Madrugada",
+          "diario": "Lo he leído entero por la emisora, dos veces. No sé cuánta gente lo ha oído.\n\nMe tiemblan las manos y no tengo frío.\n\nYa no queda gasolina. No pasa nada: la niebla no es tan mala cuando estás dentro. Eso también lo he dicho por la radio. No sé si debería haberlo dicho.",
+          "ecos": [
+            "generador",
+            "camara_03",
+            "voz_emisora"
+          ],
+          "variantes": [],
+          "notas": ""
+        },
+        {
+          "id": "E20",
+          "nombre": "Nadie llama a la puerta",
+          "variante": "Daniel infectado · la verdad se entierra",
+          "logline": "La purga falla, la palabra es grisú, y Daniel espera en el cuartel a que llame alguien. No llama nadie. Hasta que llaman.",
+          "sombra": "Daniel decide por fin abrir a quien llame, cuando ya no queda nadie para llamar. El último plano es él mismo, desde fuera.",
+          "resquicio": "La decisión es buena aunque llegue tarde: si llaman, abre.",
+          "condiciones": [],
+          "planos": [
+            {
+              "ve": "Fogonazo en la galería; humo.",
+              "oye": "Golpe sordo. Los extractores se paran."
+            },
+            {
+              "ve": "El cuartel, de día. Daniel sella con cinta los marcos de la ventana. Tiene la pierna estirada.",
+              "oye": "La cinta adhesiva. La radio: «…grisú…»"
+            },
+            {
+              "ve": "Noche. Daniel sentado de cara a la puerta, con la linterna en las rodillas.",
+              "oye": "El despertador de cuerda. No llama nadie."
+            },
+            {
+              "ve": "Por la ventana, las luces del sendero se apagan una detrás de otra, de la torre hacia aquí.",
+              "oye": "Nada."
+            },
+            {
+              "ve": "Días después, otra luz. La manta doblada en el porche, cubierta de rocío. Nadie la recoge.",
+              "oye": "Gotas."
+            },
+            {
+              "ve": "El interior del cuartel, vacío. La silla de cara a la puerta, sin nadie. La linterna en el suelo, encendida y floja.",
+              "oye": "Dos golpes en la puerta, desde fuera. Lentos."
+            },
+            {
+              "ve": "Negro.",
+              "oye": "Esperamos. Nadie abre. Otros dos golpes."
+            }
+          ],
+          "ultimaFrase": {
+            "quien": "Daniel",
+            "texto": "Si llaman, abro. Esta vez abro.",
+            "condiciones": []
+          },
+          "ultimaFraseVariantes": [],
+          "diarioId": "final_E20",
+          "diarioFecha": "Sin fecha",
+          "diario": "Ya no sé qué día es. No ha llamado nadie. Ni Fred, ni Salcedo, ni los otros.\n\nSi llaman, abro. Lo he decidido. Me he pasado la vida sin abrir.\n\nEsta noche me ha parecido oír pasos en el porche, pero eran los míos, de cuando salí a mirar. No me acuerdo de haber salido.",
+          "ecos": [
+            "dos_golpes",
+            "manta",
+            "generador"
+          ],
+          "variantes": [],
+          "notas": ""
+        }
+      ]
+    }
+  ],
+  "perdiciones": [
+    {
+      "id": "P1",
+      "nombre": "Se va al monte",
+      "tema": "Transformación",
+      "disparo": "La infección de Daniel llega a la etapa 4 (bandera daniel_etapa4). Solo desde el día 4 y solo si es irreversible: exposición sostenida, ninguna dosis puesta a Daniel, noches sin luz ni estufa. Lo comprueba el motor en la madrugada.",
+      "alternativas": [
+        {
+          "todas": [
+            "dia>=4",
+            "bandera:daniel_etapa4"
+          ]
+        }
+      ],
+      "requiereAprobacion": false,
+      "enlaces": [
+        "E19",
+        "E20"
+      ],
+      "avisoDespues": "",
+      "sinCinta": false,
+      "escena": {
+        "id": "P1",
+        "nombre": "Se va al monte",
+        "variante": "Perdición · infección y transformación",
+        "logline": "Daniel, en etapa 4, sale del cuartel de madrugada y echa a andar con los demás hacia la mina. Como los dos de 1979.",
+        "sombra": "No hay monstruo ni pelea. Daniel se va como se fueron otros: despacio, sin prisa, como quien vuelve a casa.",
+        "resquicio": "Alguien lo llama por su nombre desde el sendero. Daniel se vuelve. Solo un momento.",
+        "condiciones": [],
+        "planos": [
+          {
+            "ve": "El cuartel de madrugada. La puerta, abierta de par en par. La estufa apagada. La linterna encendida en el suelo, alumbrando la pared.",
+            "oye": "El generador sigue. Fuera, un tarareo, muchas voces, la misma canción."
+          },
+          {
+            "ve": "El sendero en la niebla. Siluetas en fila, separadas unos metros, todas mirando hacia el norte. Una de ellas lleva el anorak de Daniel.",
+            "oye": "Pasos que no van al mismo ritmo y aun así coinciden."
+          },
+          {
+            "ve": "De cerca, solo los pies: botas, zapatillas, una alpargata. El último par cojea. Luego deja de cojear.",
+            "oye": "El tarareo, más cerca."
+          },
+          {
+            "ve": "El cruce del sendero. Alguien grita un nombre desde el talud (Fred si vive; si no, Salcedo; si no, nadie). Una de las siluetas se para y vuelve un poco la cabeza.",
+            "oye": "«¡Daniel!» Una vez. Luego no se oye nada más."
+          },
+          {
+            "ve": "La silueta sigue andando. La niebla la tapa.",
+            "oye": "El tarareo se aleja."
+          },
+          {
+            "ve": "Cámara 03, plano fijo del monitor de la torre: la pista de la mina con la fila cruzando. La cuenta: siete. Al rato, ninguna.",
+            "oye": "El generador, solo en la torre vacía."
+          }
+        ],
+        "ultimaFrase": {
+          "quien": "Fred",
+          "texto": "En el setenta y nueve fueron dos. Iban igual: sin prisa, como quien vuelve a casa.",
+          "condiciones": []
+        },
+        "ultimaFraseVariantes": [
+          {
+            "quien": "Cabo Salcedo (en su parte)",
+            "texto": "Se fueron siete hacia la mina. Uno se volvió cuando le llamé. Le llamé por su nombre.",
+            "condiciones": [
+              "bandera:fred_muerto"
+            ]
+          },
+          {
+            "quien": "Cabo Salcedo (en su parte)",
+            "texto": "Se fueron siete hacia la mina. Uno se volvió cuando le llamé. Le llamé por su nombre.",
+            "condiciones": [
+              "bandera:fred_se_fue"
+            ]
+          }
+        ],
+        "diarioId": "final_P1",
+        "diarioFecha": "Sin fecha",
+        "diario": "Ya no me duele la pierna.\n\nMe han llamado desde el sendero. Sabían cómo me llamaba el abuelo de crío.\n\nVoy a ver qué",
+        "ecos": [
+          "generador",
+          "camara_03",
+          "dos_golpes"
+        ],
+        "variantes": [],
+        "notas": "Enlaza con la familia E: si el pueblo entero se pierde, E19 y E20 ya lo cuentan. Aquí solo se va Daniel."
+      }
+    },
+    {
+      "id": "P2",
+      "nombre": "La fiebre",
+      "tema": "Enfermedad",
+      "disparo": "Daniel infectado con fiebre (bandera fiebre) desde el día 4, sin dosis y sin poder bajar al dispensario. Muere en la torre. La escena cambia según quién lo encuentra, y eso depende de a quién ayudó.",
+      "alternativas": [
+        {
+          "todas": [
+            "dia>=4",
+            "bandera:daniel_infectado",
+            "bandera:fiebre",
+            "recurso:dosis<=0"
+          ]
+        }
+      ],
+      "requiereAprobacion": false,
+      "enlaces": [
+        "D15"
+      ],
+      "avisoDespues": "",
+      "sinCinta": false,
+      "escena": {
+        "id": "P2",
+        "nombre": "La fiebre",
+        "variante": "Perdición · enfermedad",
+        "logline": "Daniel muere de fiebre en la torre con el generador todavía en marcha. Mantuvo la corriente hasta el final.",
+        "sombra": "Hizo lo único que le pidieron y ni eso le sirvió. Quien lo encuentra es la medida de lo que hizo por los demás.",
+        "resquicio": "Si ayudó a alguien, ese alguien sube. Y lo primero que hace es comprobar que el generador sigue en marcha, porque Daniel se lo enseñó.",
+        "condiciones": [],
+        "planos": [
+          {
+            "ve": "La cabina de noche. Daniel envuelto en todas las mantas, sentado frente al monitor. Suda. Las estufas al rojo.",
+            "oye": "El generador. La respiración de Daniel, rápida."
+          },
+          {
+            "ve": "Daniel escribe el parte con letra temblona: «04:00 — repostado.» Deja el bolígrafo.",
+            "oye": "El bolígrafo rueda por la mesa y cae."
+          },
+          {
+            "ve": "La cámara 03. La pista con niebla, vacía.",
+            "oye": "La respiración se hace más lenta."
+          },
+          {
+            "ve": "Amanecer. Las luces del sendero todavía encendidas. Alguien sube.",
+            "oye": "Pasos en la escalera de la torre."
+          },
+          {
+            "ve": "La puerta de la cabina se abre. (Quien sube depende de lo que hizo Daniel: ver «variantes».)",
+            "oye": "El generador, que no se ha parado en toda la noche."
+          },
+          {
+            "ve": "Quien ha subido le cierra los ojos a Daniel y le mira el parte. Después baja al generador y le echa gasolina.",
+            "oye": "El bidón. El generador, que sigue."
+          }
+        ],
+        "ultimaFrase": {
+          "quien": "Un técnico de Vértice (por radio)",
+          "texto": "Puesto Tres, sin vigilante. El generador, en marcha. Envíen relevo.",
+          "condiciones": []
+        },
+        "ultimaFraseVariantes": [
+          {
+            "quien": "Fred",
+            "texto": "Te dejé solo arriba. Te dejé solo y tú me abriste la puerta.",
+            "condiciones": [
+              "bandera:fred_dentro",
+              "!bandera:fred_muerto",
+              "!bandera:fred_se_fue"
+            ]
+          },
+          {
+            "quien": "Elena",
+            "texto": "¿Por qué no bajó? ¿Por qué no me avisó nadie?",
+            "condiciones": [
+              "!bandera:elena_muerta",
+              "medida:elena>=4"
+            ]
+          },
+          {
+            "quien": "Cabo Salcedo",
+            "texto": "Puesto Tres… Aquí la Municipal. Ya estoy arriba. Ya estoy aquí, Daniel.",
+            "condiciones": [
+              "!bandera:salcedo_muerto",
+              "medida:pueblo>=4"
+            ]
+          },
+          {
+            "quien": "{vecino}",
+            "texto": "Me diste tu cama cuatro noches. Y yo sin saber subir a darte las gracias.",
+            "condiciones": [
+              "bandera:vecino_dentro",
+              "!bandera:vecino_infectado"
+            ]
+          }
+        ],
+        "diarioId": "final_P2",
+        "diarioFecha": "Lunes, 16 de noviembre. 04:00",
+        "diario": "Repostado.\n\nTengo frío y calor a la vez. Elena diría que eso tiene un nombre.\n\nLas luces del sendero están encendidas. Si sube alguien, que vea por dónde pisa.",
+        "ecos": [
+          "generador",
+          "camara_03",
+          "manta"
+        ],
+        "variantes": [
+          {
+            "condiciones": [
+              "bandera:fred_dentro",
+              "!bandera:fred_muerto",
+              "!bandera:fred_se_fue"
+            ],
+            "texto": "Sube Fred, cojeando, con la manta que Daniel le dio. Se la echa encima."
+          },
+          {
+            "condiciones": [
+              "!bandera:elena_muerta",
+              "medida:elena>=4"
+            ],
+            "texto": "Sube Elena con el maletín. Lo abre. Lo vuelve a cerrar sin sacar nada."
+          },
+          {
+            "condiciones": [
+              "!bandera:salcedo_muerto",
+              "medida:pueblo>=4"
+            ],
+            "texto": "Sube Salcedo con el walkie todavía en la mano, el canal cinco abierto."
+          },
+          {
+            "condiciones": [
+              "bandera:vecino_dentro",
+              "!bandera:vecino_infectado"
+            ],
+            "texto": "Sube {vecino}, el que durmió en el cuartel. Se quita la gorra."
+          },
+          {
+            "condiciones": [],
+            "texto": "Nadie sube hasta dos días después. Lo encuentran dos técnicos de Vértice con mascarilla. Uno apunta la hora en una tablilla."
+          }
+        ],
+        "notas": "Si nadie lo encuentra hasta que llega Vértice, la última frase es la de reserva (el técnico)."
+      }
+    },
+    {
+      "id": "P3",
+      "nombre": "La puerta",
+      "tema": "Culpa",
+      "disparo": "Daniel abre a alguien en etapa 3 con las señales claras (bandera abrio_etapa3_senales_claras: tarareo, cabeza ladeada, rechazo a la luz cálida, sabe cosas que no debería) o deja la puerta abierta de noche después de que alguien le avisara (puerta_abierta_tras_aviso). Desde el día 4. Antes, o con señales ambiguas, es la pantalla de muerte «abrir_etapa3» (con reintento).",
+      "alternativas": [
+        {
+          "todas": [
+            "dia>=4",
+            "bandera:abrio_etapa3_senales_claras"
+          ]
+        },
+        {
+          "todas": [
+            "dia>=4",
+            "bandera:puerta_abierta_tras_aviso"
+          ]
+        }
+      ],
+      "requiereAprobacion": false,
+      "enlaces": [],
+      "avisoDespues": "",
+      "sinCinta": false,
+      "escena": {
+        "id": "P3",
+        "nombre": "La puerta",
+        "variante": "Perdición · asesinado por un infectado",
+        "logline": "Daniel abre la puerta sabiendo lo que había detrás. La escena repasa lo que vio antes de abrir. No enseña lo que pasa después.",
+        "sombra": "No es mala suerte. Cada plano es una señal que Daniel vio y decidió no creer.",
+        "resquicio": "Lo que hay al otro lado sigue siendo alguien. Antes de entrar, se limpia los pies.",
+        "condiciones": [],
+        "planos": [
+          {
+            "ve": "La puerta del cuartel, de noche, desde dentro. La mano de Daniel en el cerrojo.",
+            "oye": "Dos golpes. Los mismos de la primera noche."
+          },
+          {
+            "ve": "Por la rendija: una figura quieta en el porche, la cabeza ladeada, la ropa empapada. No se mueve con el frío.",
+            "oye": "Un tarareo, la misma canción, muy bajo."
+          },
+          {
+            "ve": "Daniel deja la linterna en la mesa. La luz cálida da en la rendija; la figura da un paso atrás, fuera del haz.",
+            "oye": "El tarareo se corta."
+          },
+          {
+            "ve": "Un recuerdo, sin color: alguien le avisa (Elena con el detector; o Fred: «Si tararea, no abras»; o la nota del cuaderno). Lo que Daniel no quiso oír.",
+            "oye": "La voz del aviso, sin eco."
+          },
+          {
+            "ve": "Daniel corre el cerrojo.",
+            "oye": "La voz desde fuera, demasiado tranquila: «Tu abuelo también nos abría.»"
+          },
+          {
+            "ve": "La puerta abierta. El porche vacío. En el felpudo, barro, y solo de un pie. La puerta se cierra sola, despacio.",
+            "oye": "Negro. El generador sigue en marcha."
+          }
+        ],
+        "ultimaFrase": {
+          "quien": "La voz del porche",
+          "texto": "Tu abuelo también nos abría.",
+          "condiciones": []
+        },
+        "ultimaFraseVariantes": [],
+        "diarioId": "final_P3",
+        "diarioFecha": "Sin fecha",
+        "diario": "Sé quién es. Sé lo que es. Elena me lo dijo y lo tengo apuntado dos páginas más atrás.\n\nPero ha dicho mi nombre como lo decía mi madre.",
+        "ecos": [
+          "dos_golpes",
+          "generador"
+        ],
+        "variantes": [],
+        "notas": "Nunca se muestra el ataque. La toma se queda en la puerta. La culpa se construye con las señales previas, que el jugador ha visto todas."
+      }
+    },
+    {
+      "id": "P4",
+      "nombre": "Sin relevo",
+      "tema": "Pérdida",
+      "disparo": "Solo a través de la escena del umbral (lista «umbral»): una decisión del jugador, de noche, a solas, con el ánimo de Daniel muy bajo (medida:animo), en uno de los momentos previstos; y después de dejar sin contestar la última llamada. No se dispara nunca por sí solo.",
+      "alternativas": [
+        {
+          "todas": [
+            "bandera:umbral_apagar",
+            "bandera:umbral_sin_contestar",
+            "medida:animo<=1"
+          ]
+        }
+      ],
+      "requiereAprobacion": true,
+      "enlaces": [],
+      "avisoDespues": "ayuda_024",
+      "sinCinta": true,
+      "escena": {
+        "id": "P4",
+        "nombre": "Sin relevo",
+        "variante": "Perdición · requiere aprobación de Josemi del tratamiento",
+        "logline": "Por la mañana, la luz de la torre está apagada. Alguien sube y encuentra el generador parado, con el depósito lleno, y la cabina vacía.",
+        "sombra": "No hay alivio ni castigo: hay un sitio vacío y alguien que tiene que subir a mirarlo. La pérdida es de los demás.",
+        "resquicio": "Quien sube vuelve a arrancar el generador. Las tarjetas dicen a quién deja Daniel y qué hacen con eso.",
+        "condiciones": [],
+        "planos": [
+          {
+            "ve": "Amanecer, desde Valdara: el monte, y la torre sin luz por primera vez desde la noche del apagón.",
+            "oye": "Nada. El silencio de aquella primera noche."
+          },
+          {
+            "ve": "El sendero. Alguien sube (quien llamó por la emisora: ver «variantes»).",
+            "oye": "Pasos. Una respiración cansada."
+          },
+          {
+            "ve": "El generador, parado. La mano de quien ha subido levanta el tapón del depósito: está lleno.",
+            "oye": "El tapón contra el metal."
+          },
+          {
+            "ve": "La cabina de la torre: ordenada. La silla vacía, metida bajo la mesa. La emisora encendida en el canal 5, con la luz piloto.",
+            "oye": "Estática, muy baja."
+          },
+          {
+            "ve": "En la mesa, el diario abierto en la última entrada, y la llave del abuelo encima.",
+            "oye": "Quien ha subido dice el nombre de Daniel una vez, no muy alto."
+          },
+          {
+            "ve": "El generador. Quien ha subido tira del arranque: nada; tose; arranca al tercer tirón. Las luces del sendero se encienden una detrás de otra.",
+            "oye": "El generador. Nadie dice nada más."
+          }
+        ],
+        "ultimaFrase": {
+          "quien": "Un técnico de Vértice (por radio)",
+          "texto": "Puesto Tres, sin servicio. Envíen relevo.",
+          "condiciones": []
+        },
+        "ultimaFraseVariantes": [
+          {
+            "quien": "Fred",
+            "texto": "Le llamé. Anoche le llamé por la emisora.",
+            "condiciones": [
+              "!bandera:fred_muerto",
+              "!bandera:fred_se_fue",
+              "medida:fred>=3"
+            ]
+          },
+          {
+            "quien": "Elena",
+            "texto": "¿Y a él quién le preguntaba cómo estaba?",
+            "condiciones": [
+              "!bandera:elena_muerta",
+              "medida:elena>=3"
+            ]
+          },
+          {
+            "quien": "Cabo Salcedo",
+            "texto": "Puesto Tres… Daniel. Contesta. Cambio.",
+            "condiciones": [
+              "!bandera:salcedo_muerto"
+            ]
+          }
+        ],
+        "diarioId": "final_P4",
+        "diarioFecha": "Lunes, 16 de noviembre",
+        "diario": "Repostado a las diez. Queda gasolina para dos días.",
+        "ecos": [
+          "generador",
+          "llave_abuelo",
+          "voz_emisora"
+        ],
+        "variantes": [
+          {
+            "condiciones": [
+              "!bandera:fred_muerto",
+              "!bandera:fred_se_fue",
+              "medida:fred>=3"
+            ],
+            "texto": "Sube Fred, sin parar a descansar, aunque la pierna no le deja."
+          },
+          {
+            "condiciones": [
+              "!bandera:elena_muerta",
+              "medida:elena>=3"
+            ],
+            "texto": "Sube Elena. Se ha dejado el maletín abajo."
+          },
+          {
+            "condiciones": [
+              "!bandera:salcedo_muerto"
+            ],
+            "texto": "Sube Salcedo, con el walkie en la mano y el canal cinco abierto."
+          },
+          {
+            "condiciones": [],
+            "texto": "No sube nadie hasta dos días después: un técnico de Vértice, con la tablilla."
+          }
+        ],
+        "notas": "REQUIERE APROBACIÓN DE JOSEMI DEL TRATAMIENTO. Nunca se muestra el método ni el acto, ni se nombra. Lo único que se ve es la ausencia: la torre a oscuras, el generador parado con el depósito lleno, la silla vacía. La entrada del diario es una línea corriente, la de cualquier noche: no hay nota ni despedida. Sin cinta del abuelo (no debe sonar como explicación). Después de las tarjetas, siempre la tarjeta de ayuda (ayuda_024). No pasa nunca por la pantalla de muerte ni tiene frase irónica ni reintento."
+      }
+    }
+  ],
+  "umbral": {
+    "id": "umbral",
+    "notas": "REQUIERE APROBACIÓN DE JOSEMI DEL TRATAMIENTO. La escena solo existe si se cumplen las condiciones comunes Y uno de los momentos. Nunca el primer día, nunca de día, nunca con alguien en el cuartel o en la torre. La primera opción es siempre hablar por radio. Elegir «apagar el generador» no lleva directamente al final: antes suena la emisora una vez, y contestar devuelve a la conversación. Aparece como mucho una vez por noche (umbral_visto_hoy, que el motor quita en la mañana).",
+    "condicionesComunes": [
+      "dia>=3",
+      "fase:noche",
+      "medida:animo<=1",
+      "bandera:daniel_solo",
+      "!bandera:umbral_visto_hoy"
+    ],
+    "momentos": [
+      {
+        "id": "noche_larga",
+        "cuando": "La noche larga en la torre, solo, sin nadie a quien haya abierto la puerta en los últimos dos días.",
+        "condiciones": [
+          "bandera:solo_en_torre",
+          "bandera:nadie_dentro_dos_noches"
+        ]
+      },
+      {
+        "id": "carta_abuelo",
+        "cuando": "La noche en que Daniel termina de oír la cinta del abuelo o de leer su carta: sabe lo que hizo el abuelo y lo que ha hecho él.",
+        "condiciones": [
+          "bandera:cinta_abuelo_oida",
+          "medida:verdad>=6"
+        ]
+      },
+      {
+        "id": "tras_perdida",
+        "cuando": "La noche después de que alguien muera por una decisión de Daniel (una puerta que no abrió, una dosis, la gasolina).",
+        "condiciones": [
+          "bandera:muerte_por_daniel_hoy"
+        ]
+      }
+    ],
+    "planos": [
+      {
+        "ve": "La cabina de la torre de noche. Daniel sentado frente al monitor apagado. Solo la luz del flexo. En el cristal negro de la pantalla se ve su cara.",
+        "oye": "El generador. Nada más."
+      },
+      {
+        "ve": "La emisora, al alcance de la mano. El micrófono colgado en su gancho. La luz piloto del canal 5.",
+        "oye": "Estática muy baja."
+      },
+      {
+        "ve": "Daniel mira el interruptor del generador, en el cuadro de la pared. Luego mira el micrófono.",
+        "oye": "El generador."
+      }
+    ],
+    "pensamientos": [
+      "Hace tres días que no hablo con nadie.",
+      "La última vez que llamaron a la puerta, no abrí.",
+      "El abuelo lo sabía todo y se lo calló. Ahora lo sé yo, y tampoco se lo he dicho a nadie.",
+      "Si se apaga el generador, se acaba el turno."
+    ],
+    "opciones": [
+      {
+        "id": "hablar",
+        "texto": "Coger la emisora",
+        "efectos": [
+          "medida:animo+2",
+          "bandera:umbral_hablo",
+          "bandera:umbral_visto_hoy"
+        ],
+        "siguiente": "conversacion"
+      },
+      {
+        "id": "quedarse",
+        "texto": "Quedarse sentado hasta que amanezca",
+        "efectos": [
+          "bandera:umbral_visto_hoy"
+        ],
+        "siguiente": "sigue"
+      },
+      {
+        "id": "apagar",
+        "texto": "Apagar el generador",
+        "efectos": [
+          "bandera:umbral_apagar",
+          "bandera:umbral_visto_hoy"
+        ],
+        "siguiente": "ultima_llamada"
+      }
+    ],
+    "conversaciones": [
+      {
+        "id": "fred",
+        "quien": "Fred",
+        "condiciones": [
+          "bandera:fred_dentro",
+          "!bandera:fred_muerto",
+          "!bandera:fred_se_fue"
+        ],
+        "lineas": [
+          {
+            "hablante": "DANIEL",
+            "texto": "Fred. ¿Estás despierto?"
+          },
+          {
+            "hablante": "FRED",
+            "texto": "Con esta pierna no duerme nadie. ¿Qué pasa en la torre?"
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "Nada. No pasa nada."
+          },
+          {
+            "hablante": "FRED",
+            "texto": "Ya. En el setenta y nueve me pasé tres meses sin salir de casa. Mi mujer me dejaba el plato en la puerta."
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "¿Y cómo saliste?"
+          },
+          {
+            "hablante": "FRED",
+            "texto": "Un día subió tu abuelo. Me dijo que bajara al bar, que no me iba a hablar de la mina."
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "¿Y de qué te habló?"
+          },
+          {
+            "hablante": "FRED",
+            "texto": "De nada. Del fútbol. Dos horas. Nunca me ha aburrido tanto un hombre."
+          },
+          {
+            "hablante": "",
+            "texto": "Una pausa larga. Se oye a Fred encender un cigarro, por primera vez en toda la partida."
+          },
+          {
+            "hablante": "FRED",
+            "texto": "Subo. No discutas, que con la pierna tardo una hora."
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "Fred…"
+          },
+          {
+            "hablante": "FRED",
+            "texto": "Tú pon café. Y no apagues nada, que a oscuras no encuentro el camino."
+          },
+          {
+            "hablante": "",
+            "texto": "Al amanecer, dos golpes en la puerta de la cabina."
+          }
+        ],
+        "efectos": [
+          "medida:animo+2",
+          "medida:fred+1"
+        ],
+        "diarioId": "umbral_fred",
+        "diarioFecha": "De madrugada",
+        "diario": "Ha subido Fred. Tardó una hora y cuarto, y llegó maldiciendo la escalera.\n\nNo hemos hablado de nada. Del fútbol, que no me importa nada.\n\nHa dado dos golpes antes de entrar. Esta vez he abierto enseguida."
+      },
+      {
+        "id": "elena",
+        "quien": "Elena",
+        "condiciones": [
+          "!bandera:elena_muerta",
+          "medida:elena>=4"
+        ],
+        "lineas": [
+          {
+            "hablante": "ELENA",
+            "texto": "Dispensario. ¿Quién es?"
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "Daniel. Perdone la hora."
+          },
+          {
+            "hablante": "ELENA",
+            "texto": "¿Estás herido? ¿Tienes fiebre?"
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "No. No es eso."
+          },
+          {
+            "hablante": "ELENA",
+            "texto": "¿Cuánto hace que no duermes? ¿Que no comes caliente?"
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "No sé. Desde el martes."
+          },
+          {
+            "hablante": "",
+            "texto": "Silencio en el canal."
+          },
+          {
+            "hablante": "ELENA",
+            "texto": "¿Sabes cuántas noches pasé yo despierta en el setenta y nueve? No las conté. Hice mal en no contarlas."
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "¿Por qué me cuenta eso?"
+          },
+          {
+            "hablante": "ELENA",
+            "texto": "Porque firmé, y luego me quedé sola con lo que había firmado. Eso no se hace solo. ¿Tienes la estufa encendida?"
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "Sí."
+          },
+          {
+            "hablante": "ELENA",
+            "texto": "Pues no te muevas de al lado. Voy para allá. ¿Me esperas?"
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "Le espero."
+          }
+        ],
+        "efectos": [
+          "medida:animo+2",
+          "medida:elena+1"
+        ],
+        "diarioId": "umbral_elena",
+        "diarioFecha": "De madrugada",
+        "diario": "Ha subido Elena con una tartera de lentejas frías. Me las he comido de pie.\n\nMe ha hecho preguntas toda la noche. Ninguna sobre la mina.\n\nAntes de irse me ha dicho que vuelve mañana, y que no es una pregunta."
+      },
+      {
+        "id": "salcedo",
+        "quien": "Cabo Salcedo",
+        "condiciones": [
+          "!bandera:salcedo_muerto"
+        ],
+        "lineas": [
+          {
+            "hablante": "SALCEDO",
+            "texto": "Municipal de Valdara. Le recibo, Puesto Tres. ¿Novedades? Cambio."
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "Ninguna. Solo quería oír a alguien."
+          },
+          {
+            "hablante": "",
+            "texto": "Pausa."
+          },
+          {
+            "hablante": "SALCEDO",
+            "texto": "Recibido. Daniel, déjate de cambio. ¿Qué pasa?"
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "Llevo días sin hablar con nadie. Lo de esta semana ha sido por mí, cabo."
+          },
+          {
+            "hablante": "SALCEDO",
+            "texto": "Yo llevo cinco días repartiendo agua y diciéndole a la gente que no pasa nada. Aquí culpa tenemos todos un poco. Y aquí seguimos."
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "¿Por qué sigue usted?"
+          },
+          {
+            "hablante": "SALCEDO",
+            "texto": "Porque si me voy, ¿quién contesta en este canal?"
+          },
+          {
+            "hablante": "SALCEDO",
+            "texto": "Mira, no corto. Deja el micro abierto. Yo me quedo aquí, en el ayuntamiento, hasta que amanezca."
+          },
+          {
+            "hablante": "SALCEDO",
+            "texto": "Si quieres hablar, hablas. Si no, me oyes respirar, que tampoco es tan mala compañía."
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "Recibido."
+          },
+          {
+            "hablante": "SALCEDO",
+            "texto": "Así me gusta. Cambio. No, cambio no. Aquí sigo."
+          }
+        ],
+        "efectos": [
+          "medida:animo+2",
+          "medida:pueblo+1"
+        ],
+        "diarioId": "umbral_salcedo",
+        "diarioFecha": "De madrugada",
+        "diario": "El cabo se ha quedado en el canal toda la noche. A ratos hablábamos. A ratos se le oía comer pipas.\n\nA las siete ha dicho: «Amanece, Puesto Tres.» Como si no lo viera yo."
+      },
+      {
+        "id": "voz",
+        "quien": "La voz del canal",
+        "condiciones": [
+          "!bandera:voz_callada"
+        ],
+        "lineas": [
+          {
+            "hablante": "VOZ",
+            "texto": "Puesto Tres. ¿Mantiene la corriente?"
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "¿Quién es usted? Dígame un nombre. Uno."
+          },
+          {
+            "hablante": "VOZ",
+            "texto": "Mantenga la corriente. No interrumpan."
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "No le pregunto eso. Le pregunto si hay alguien ahí. Alguien de verdad."
+          },
+          {
+            "hablante": "",
+            "texto": "Una pausa muy larga. La voz no cambia de tono, pero tarda."
+          },
+          {
+            "hablante": "VOZ",
+            "texto": "Turno de noche. Somos cuatro. Hace frío."
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "¿Desde cuándo están ahí abajo?"
+          },
+          {
+            "hablante": "VOZ",
+            "texto": "No interrumpan."
+          },
+          {
+            "hablante": "VOZ",
+            "texto": "Por favor."
+          },
+          {
+            "hablante": "",
+            "texto": "Es la primera vez que la voz dice «por favor». No vuelve a hablar, pero deja la portadora abierta hasta que amanece. Daniel no suelta el micrófono."
+          }
+        ],
+        "efectos": [
+          "medida:animo+1",
+          "medida:verdad+1"
+        ],
+        "diarioId": "umbral_voz",
+        "diarioFecha": "De madrugada",
+        "diario": "La voz ha dicho «por favor». Son cuatro. Tienen frío.\n\nNo sé qué son ya. Sé que alguien ahí abajo se acuerda de cómo se pide algo.\n\nHe dejado el canal abierto toda la noche. Ellos también."
+      },
+      {
+        "id": "nadie",
+        "quien": "",
+        "condiciones": [],
+        "lineas": [
+          {
+            "hablante": "DANIEL",
+            "texto": "Aquí Puesto Forestal Tres. ¿Me recibe alguien?"
+          },
+          {
+            "hablante": "",
+            "texto": "Estática."
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "Aquí Puesto Tres. Si alguien me oye, no hace falta que conteste."
+          },
+          {
+            "hablante": "",
+            "texto": "Estática."
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "Me llamo Daniel. Soy el nieto de Manuel. Llegué el día dos. El pueblo es más pequeño de lo que lo recordaba."
+          },
+          {
+            "hablante": "",
+            "texto": "Daniel sigue hablando: del abuelo, del monte de crío, de Sofía, de la matanza de San Martín. Nadie contesta. A las siete tocan en el valle las campanas de Valdara, que no han tocado en toda la semana."
+          },
+          {
+            "hablante": "DANIEL",
+            "texto": "Las campanas. A su hora."
+          }
+        ],
+        "efectos": [
+          "medida:animo+1"
+        ],
+        "diarioId": "umbral_nadie",
+        "diarioFecha": "De madrugada",
+        "diario": "He hablado toda la noche por la emisora. No me ha contestado nadie. Da igual: lo he dicho en voz alta.\n\nA las siete han tocado las campanas de Valdara. Alguien ha subido al campanario. Alguien sigue ahí abajo.\n\nHoy bajo al pueblo."
+      }
+    ],
+    "ultimaLlamada": [
+      {
+        "id": "fred",
+        "quien": "Fred",
+        "condiciones": [
+          "!bandera:fred_muerto",
+          "!bandera:fred_se_fue",
+          "medida:fred>=3"
+        ],
+        "lineas": [
+          {
+            "hablante": "FRED",
+            "texto": "Daniel. Se ha apagado la torre. ¿Estás ahí?"
+          },
+          {
+            "hablante": "FRED",
+            "texto": "Contesta, hombre, que estoy en el porche y no veo nada."
+          }
+        ],
+        "efectos": [],
+        "diarioId": "",
+        "diarioFecha": "",
+        "diario": ""
+      },
+      {
+        "id": "elena",
+        "quien": "Elena",
+        "condiciones": [
+          "!bandera:elena_muerta",
+          "medida:elena>=3"
+        ],
+        "lineas": [
+          {
+            "hablante": "ELENA",
+            "texto": "Puesto Tres, aquí el dispensario. Desde aquí se ve la torre a oscuras."
+          },
+          {
+            "hablante": "ELENA",
+            "texto": "¿Daniel? ¿Me oyes?"
+          }
+        ],
+        "efectos": [],
+        "diarioId": "",
+        "diarioFecha": "",
+        "diario": ""
+      },
+      {
+        "id": "salcedo",
+        "quien": "Cabo Salcedo",
+        "condiciones": [
+          "!bandera:salcedo_muerto"
+        ],
+        "lineas": [
+          {
+            "hablante": "SALCEDO",
+            "texto": "Puesto Tres, la torre no tiene luz. ¿Me recibe?"
+          },
+          {
+            "hablante": "SALCEDO",
+            "texto": "Daniel. Contesta."
+          }
+        ],
+        "efectos": [],
+        "diarioId": "",
+        "diarioFecha": "",
+        "diario": ""
+      },
+      {
+        "id": "voz",
+        "quien": "La voz del canal",
+        "condiciones": [],
+        "lineas": [
+          {
+            "hablante": "VOZ",
+            "texto": "Puesto Tres. La corriente. Mantenga la corriente."
+          },
+          {
+            "hablante": "VOZ",
+            "texto": "¿Puesto Tres?"
+          }
+        ],
+        "efectos": [],
+        "diarioId": "",
+        "diarioFecha": "",
+        "diario": ""
+      }
+    ],
+    "opcionesUltimaLlamada": [
+      {
+        "id": "contestar",
+        "texto": "Contestar",
+        "efectos": [
+          "bandera:!umbral_apagar",
+          "medida:animo+2",
+          "bandera:umbral_hablo"
+        ],
+        "siguiente": "conversacion"
+      },
+      {
+        "id": "dejar",
+        "texto": "Dejar que suene",
+        "efectos": [
+          "bandera:umbral_sin_contestar"
+        ],
+        "siguiente": "final:P4"
+      }
+    ]
+  },
+  "epilogo": [
+    {
+      "id": "fred",
+      "nombre": "Fred",
+      "tarjetas": [
+        {
+          "condiciones": [
+            "final:P4",
+            "!bandera:fred_muerto",
+            "!bandera:fred_se_fue"
+          ],
+          "texto": "Fred subió a repostar la torre todas las mañanas del invierno. Nadie se lo pidió. Dice que le pilla de camino. No le pilla de camino."
+        },
+        {
+          "condiciones": [
+            "final:P1",
+            "!bandera:fred_muerto",
+            "!bandera:fred_se_fue"
+          ],
+          "texto": "Fred fue el único que salió al sendero cuando pasó la fila. Dice que le llamó y que se volvió. Nadie más lo vio, y nadie le lleva la contraria."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_muerto",
+            "bandera:julian_encontrado"
+          ],
+          "texto": "A Fred lo enterraron en Valdara, al lado de Julián. Alguien dejó encima una lámpara de carburo, apagada."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_muerto",
+            "bandera:fred_dijo_nombre"
+          ],
+          "texto": "A Fred lo enterraron en Valdara. Pidió que en la lápida pusiera «padre de Julián». Fue lo único que pidió."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_muerto"
+          ],
+          "texto": "Fred está enterrado en Valdara. En la lápida queda sitio para otro nombre. Nadie se atreve a mandarlo grabar."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_se_fue",
+            "bandera:fred_rechazado"
+          ],
+          "texto": "A Fred lo vieron subir hacia Las Peñas la noche que no le abriste. Ya no cojeaba. Para los que lo conocían, eso fue lo peor."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_se_fue"
+          ],
+          "texto": "A Fred lo vieron subir hacia Las Peñas, sin cojear, detrás de los otros. Para los que lo conocían, eso fue lo peor."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_infectado",
+            "desenlace:A"
+          ],
+          "texto": "Fred pasó el invierno en el dispensario, al lado de la estufa. Cojea igual que antes. Dice que es la de siempre, la de 1979. No le lleva nadie la contraria."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_infectado",
+            "desenlace:B"
+          ],
+          "texto": "Fred vive en el pabellón de la cuarentena. Los martes le dejan asomarse a la valla. Mira hacia la mina."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_infectado",
+            "desenlace:C"
+          ],
+          "texto": "Fred no se fue con los demás. Dijo que alguien tenía que quedarse por si volvía el chaval. Le dejaron una estufa de butano y tres bombonas."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_infectado"
+          ],
+          "texto": "Fred vive con todas las luces de la casa encendidas. Paga la factura de la luz puntual, en la ventanilla de la caja de ahorros, cojeando de las dos piernas."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_conto_barrera",
+            "desenlace:C"
+          ],
+          "texto": "Fred llevó la fila por el camino de La Carbonera, el que la niebla no pisa. Fue el único que no miró atrás."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_encargo",
+            "bandera:julian_encontrado"
+          ],
+          "texto": "Hiciste lo que te pidió Fred. Te lo agradeció una sola vez, con un Ducados que no encendió. No ha vuelto a hablar del tema."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_encargo"
+          ],
+          "texto": "Fred todavía te pregunta, alguna vez, si miraste bien en la galería. Le dices que sí."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_sabe_sotano",
+            "desenlace:A"
+          ],
+          "texto": "Fred bajó contigo al sótano del abuelo la última noche. A nadie le ha contado lo que vio allí. A ti tampoco te lo ha vuelto a mencionar."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_dentro"
+          ],
+          "texto": "Fred no ha vuelto a dormir en tu cuartel, pero sabe dónde está la llave. Tú sabes que él lo sabe."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_manta"
+          ],
+          "texto": "Fred aún lleva tu manta los días de frío. Dice que abriga poco. No se la quita."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_silencio"
+          ],
+          "texto": "Fred te pregunta a veces qué ibas a decirle aquella noche, cuando te quedaste callado. Le dices que no te acuerdas. No se lo cree."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_rechazado"
+          ],
+          "texto": "Fred sigue en Valdara. Si os cruzáis, te saluda con la cabeza. No ha vuelto a llamar a tu puerta."
+        },
+        {
+          "condiciones": [],
+          "texto": "Fred sigue en Valdara. Cojea igual que en 1979. Ahora todo el mundo le mira la pierna, y él se deja."
+        }
+      ]
+    },
+    {
+      "id": "elena",
+      "nombre": "Elena",
+      "tarjetas": [
+        {
+          "condiciones": [
+            "final:P4",
+            "!bandera:elena_muerta"
+          ],
+          "texto": "Elena cerró el dispensario una semana. Al abrirlo colgó en la puerta un papel con el teléfono y una línea: «A cualquier hora.»"
+        },
+        {
+          "condiciones": [
+            "final:P2",
+            "!bandera:elena_muerta"
+          ],
+          "texto": "Elena firmó el certificado de Daniel. En la causa no puso grisú. Le costó tres borradores."
+        },
+        {
+          "condiciones": [
+            "bandera:elena_muerta",
+            "bandera:cuaderno_elena"
+          ],
+          "texto": "Elena murió en el dispensario con el cuaderno del abuelo bajo la almohada. Lo había leído entero. En el margen había corregido dos dosis."
+        },
+        {
+          "condiciones": [
+            "bandera:elena_muerta"
+          ],
+          "texto": "Elena murió en el dispensario. Dejó los certificados de 1979 encima de la mesa, a la vista, para que los encontrara el primero que entrara."
+        },
+        {
+          "condiciones": [
+            "bandera:elena_infectada"
+          ],
+          "texto": "Elena se trata ella misma, con una estufa de butano y un cuaderno de síntomas. Las entradas son cada vez más cortas."
+        },
+        {
+          "condiciones": [
+            "desenlace:C"
+          ],
+          "texto": "Elena fue la última en salir de Valdara. Llevaba un maletín y ni un solo certificado."
+        },
+        {
+          "condiciones": [
+            "bandera:verdad_sale",
+            "medida:verdad>=4"
+          ],
+          "texto": "Elena declaró en el juzgado. Le preguntaron por qué firmó grisú en 1979. Contestó con otra pregunta: «¿Y usted qué habría firmado?»"
+        },
+        {
+          "condiciones": [
+            "desenlace:B",
+            "bandera:torre_vertice"
+          ],
+          "texto": "Elena se fue un martes con los de Vértice, con dos maletas. Le han dado plaza en una clínica de la empresa. Escribe las recetas con muy buena letra."
+        },
+        {
+          "condiciones": [],
+          "texto": "Elena sigue en el dispensario. Firma pocas cosas. Las lee tres veces."
+        }
+      ]
+    },
+    {
+      "id": "julian",
+      "nombre": "Julián",
+      "tarjetas": [
+        {
+          "condiciones": [
+            "bandera:julian_encontrado",
+            "desenlace:A"
+          ],
+          "texto": "A Julián lo encontraron los de la Comisión en el cuarto de los extractores, junto a la radio del turno de noche. El canal estaba abierto."
+        },
+        {
+          "condiciones": [
+            "bandera:julian_encontrado",
+            "bandera:fred_muerto"
+          ],
+          "texto": "A Julián lo encontraron dos semanas tarde. Ya no quedaba nadie a quien dárselo. Lo enterraron con su padre."
+        },
+        {
+          "condiciones": [
+            "bandera:julian_encontrado"
+          ],
+          "texto": "Julián volvió a Valdara en una caja sellada de Vértice. Pone «galería 7». No se permite abrirla. Fred la abrió."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_muerto"
+          ],
+          "texto": "A Julián no lo ha encontrado nadie. Ya no queda quien lo busque."
+        },
+        {
+          "condiciones": [],
+          "texto": "A Julián no lo ha encontrado nadie. Algunas noches, por el canal cinco, alguien repite «mantenga la corriente». Fred dice que esa voz no es la de su hijo. Lo dice muy deprisa."
+        }
+      ]
+    },
+    {
+      "id": "salcedo",
+      "nombre": "Cabo Salcedo",
+      "tarjetas": [
+        {
+          "condiciones": [
+            "final:P4",
+            "!bandera:salcedo_muerto"
+          ],
+          "texto": "Salcedo sigue llamando al Puesto Tres todas las noches a las diez, aunque arriba ya hay otro. El nuevo ha aprendido a contestar «aquí sigo»."
+        },
+        {
+          "condiciones": [
+            "bandera:salcedo_muerto"
+          ],
+          "texto": "A Salcedo lo encontraron sentado en el pilón de la fuente, con el walkie encendido en el canal cinco. Seguía diciendo «cambio»."
+        },
+        {
+          "condiciones": [
+            "desenlace:C"
+          ],
+          "texto": "Salcedo cerró la fila por el monte, el último. En el collado se volvió a contar faroles. Le salió uno más."
+        },
+        {
+          "condiciones": [
+            "desenlace:B",
+            "bandera:torre_vertice"
+          ],
+          "texto": "Salcedo cobra ahora de Vértice, de guarda de la valla. Por la emisora sigue diciendo «cambio». Tu nombre ya no lo dice."
+        },
+        {
+          "condiciones": [
+            "desenlace:B"
+          ],
+          "texto": "Salcedo pidió el traslado. Se lo denegaron: es el único que se sabe todos los caminos de la cuarentena."
+        },
+        {
+          "condiciones": [
+            "bandera:verdad_sale",
+            "medida:verdad>=4"
+          ],
+          "texto": "Salcedo llevó el cuaderno en persona al Gobierno Civil. Lo tuvieron dos horas esperando en un banco. No lo soltó."
+        },
+        {
+          "condiciones": [],
+          "texto": "Salcedo sigue de cabo en Valdara. Todas las noches, a las diez, pregunta por la emisora si hay corriente en la torre. Siempre le contesta alguien que sí."
+        }
+      ]
+    },
+    {
+      "id": "vecino",
+      "nombre": "{vecino}",
+      "tarjetas": [
+        {
+          "condiciones": [
+            "final:P4"
+          ],
+          "texto": "{vecino} subió unas flores a la torre. Las dejó al lado del generador, porque no sabía dónde dejarlas."
+        },
+        {
+          "condiciones": [
+            "bandera:vecino_dentro",
+            "!bandera:vecino_infectado"
+          ],
+          "texto": "{vecino} durmió cuatro noches en tu cuartel. Ahora te deja una docena de huevos en el porche cada domingo. Llama dos veces antes de irse."
+        },
+        {
+          "condiciones": [
+            "bandera:vecino_dentro",
+            "bandera:vecino_infectado"
+          ],
+          "texto": "{vecino} pasó las noches junto a tu estufa. El día que se fue al monte, dobló la manta y te dejó la puerta cerrada por fuera, para que no te enfriaras."
+        },
+        {
+          "condiciones": [
+            "bandera:vecino_rechazado",
+            "!bandera:vecino_infectado"
+          ],
+          "texto": "{vecino} estaba sano. Lo encontraron por la mañana sentado en tu porche, con la espalda contra la puerta. No volvió a llamar."
+        },
+        {
+          "condiciones": [
+            "bandera:vecino_rechazado",
+            "bandera:vecino_infectado"
+          ],
+          "texto": "{vecino} no volvió a llamar. Su mujer dice que hiciste bien. Lo dice sin mirarte."
+        },
+        {
+          "condiciones": [],
+          "texto": "{vecino} no ha vuelto a subir al monte."
+        }
+      ]
+    }
+  ],
+  "cintas": [
+    {
+      "id": "cinta_entera",
+      "titulo": "TDK 60 · cara B, hasta el final",
+      "condiciones": [
+        "medida:verdad>=7",
+        "bandera:cuaderno_daniel",
+        "bandera:sotano_abierto"
+      ],
+      "lineas": [
+        "[Clic. Ruido de sala. La estufa.]",
+        "Si has bajado al sótano, ya has visto el frasco. No lo abras. Y no lo dejes a oscuras: con la bombilla encendida está quieto.",
+        "Lo saqué de la siete en el ochenta y uno, en el bolsillo del mono. Llevo seis años mirándolo. Sé lo que le gusta: el frío, la humedad, la gente quieta.",
+        "Con el tiro al revés y la caldera de la galería dos encendida, el aire caliente barre las galerías viejas hasta el fondo. Una noche entera. Hace falta corriente para todo, dos llaves a la vez y saber cuál es la válvula buena. Está en el cuaderno. Página cuarenta.",
+        "Yo no lo hice. Me faltó una mano. Me faltaron otras cosas.",
+        "Pedí la plaza para ti. No porque seas el mejor. Porque no le debes nada a nadie en Valdara, y porque si te lo pedía un muerto ibas a venir.",
+        "[Pausa.] Una cosa más, que no está en el cuaderno.",
+        "La pierna me duele desde agosto. La izquierda. Elena dice que es la ciática y me pone una inyección los martes. Elena sabe que no es la ciática. Y yo sé que ella lo sabe.",
+        "Así estamos todos aquí: sabiendo, y poniéndonos inyecciones.",
+        "No voy a llegar a Navidad. No te lo digo para que te dé pena. Te lo digo para que no te fíes de nada que oigas con mi voz después de octubre.",
+        "[Pausa larga.] Ni de esto.",
+        "[Clic.]"
+      ]
+    },
+    {
+      "id": "cinta_sotano",
+      "titulo": "TDK 60 · cara B",
+      "condiciones": [
+        "medida:verdad>=6",
+        "bandera:sotano_abierto"
+      ],
+      "lineas": [
+        "[Clic. Ruido de sala.]",
+        "Si has bajado al sótano, ya has visto el frasco. No lo abras. Y no lo dejes a oscuras: con la bombilla encendida está quieto.",
+        "Lo saqué de la siete en el ochenta y uno, en el bolsillo del mono. Sé lo que le gusta: el frío, la humedad, la gente quieta. Sé lo que no le gusta.",
+        "Hay una manera de limpiar las galerías. Está en el cuaderno. Hace falta corriente, dos llaves a la vez y no equivocarse de válvula.",
+        "Yo no lo hice. Me faltó una mano. Me faltaron otras cosas.",
+        "Pedí la plaza para ti. Porque no le debes nada a nadie en Valdara, y porque si te lo pedía un muerto ibas a venir.",
+        "[Pausa.] Has venido.",
+        "[Clic.]"
+      ]
+    },
+    {
+      "id": "cinta_mina",
+      "titulo": "TDK 60 · cara A",
+      "condiciones": [
+        "medida:verdad>=3"
+      ],
+      "lineas": [
+        "[Clic. Alguien carraspea.]",
+        "Si estás oyendo esto, ya sabes lo de la galería siete. O una parte. La que se cuenta.",
+        "Yo era capataz de ventilación. Mi trabajo era que el aire fuera de donde estaba la gente a donde no estaba. Treinta años lo hice bien.",
+        "En el setenta y nueve me pidieron otra cosa: que el aire de la siete no saliera nunca. Les hice el tiro. Los extractores de la torre son míos. Los dibujé en la mesa de la cocina.",
+        "Funcionan. Esa es la parte que no me deja dormir: que funcionan, y que mientras funcionen nadie tiene que contar nada.",
+        "Grisú, puso la médica. Yo estaba delante y no dije que no.",
+        "No te lo cuento para que me perdones. Te lo cuento porque ahora la torre es tuya, y tienes que saber lo que estás sujetando.",
+        "[Clic.]"
+      ]
+    },
+    {
+      "id": "cinta_principio",
+      "titulo": "TDK 60 · el principio de la cinta",
+      "condiciones": [],
+      "lineas": [
+        "[Clic. Ruido de sala. Alguien carraspea.]",
+        "Si estás oyendo esto, es que has entrado en casa. Bien. Ya era hora.",
+        "No te voy a contar mucho, que tú siempre te aburrías cuando hablaba de la mina.",
+        "Solo una cosa. La torre no se apaga. No es por los incendios. Es por lo de debajo.",
+        "Si se va la luz, lo primero es el generador. Antes que avisar a nadie.",
+        "Lo demás está en el sótano. La llave ya la tienes.",
+        "[Pausa larga. La cinta sigue grabando un rato. Se oye la estufa.]",
+        "Abrígate.",
+        "[Clic.]"
+      ]
+    }
+  ],
+  "avisos": [
+    {
+      "id": "aviso_contenido",
+      "titulo": "Antes de empezar",
+      "texto": "THE FOG es una historia de terror psicológico. Habla de enfermedad, de muerte, de culpa y de suicidio, y tiene imágenes que pueden resultar perturbadoras.\n\nSi en algún momento lo necesitas, en España el teléfono 024 te atiende a cualquier hora, gratis y de forma confidencial. En una emergencia, llama al 112.",
+      "pie": "Pulsa BARRA ESPACIADORA o A para continuar",
+      "segundosMinimos": 3
+    },
+    {
+      "id": "ayuda_024",
+      "titulo": "",
+      "texto": "Si te sientes como Daniel, o conoces a alguien que se siente así, no tienes que pasarlo solo.\n\nEn España, el 024 es la línea de atención a la conducta suicida: gratuita, confidencial y disponible las 24 horas.\n\nSi hay un peligro inmediato, llama al 112.",
+      "pie": "Pulsa BARRA ESPACIADORA o A para continuar",
+      "segundosMinimos": 5
+    }
+  ]
+}

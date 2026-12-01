@@ -69,6 +69,8 @@ namespace TheFog.Muerte
         public string[] enlaces;
         /// <summary>Id del aviso que se muestra después del final (p. ej. la tarjeta de ayuda), o vacío.</summary>
         public string avisoDespues;
+        /// <summary>Si es true, después de este final no suena la cinta del abuelo (P4: no debe sonar como una explicación).</summary>
+        public bool sinCinta;
     }
 
     [Serializable] public class LineaDialogo { public string hablante; public string texto; }
@@ -195,6 +197,7 @@ namespace TheFog.Muerte
             if (!AlgunaAlternativa(p.alternativas, cumple, "P", p.id)) return null;
             var r = Componer(c, "P", p.escena, cumple, vecino);
             r.avisoDespues = p.avisoDespues;
+            if (p.sinCinta) r.cinta = null;
             return r;
         }
 

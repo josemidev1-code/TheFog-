@@ -1,0 +1,425 @@
+{
+  "version": "1 (1/12/2026, hilo de finales)",
+  "nota": "Pantallas de muerte con reintento. El suicidio de Daniel NO está aquí ni puede estar: es el final P4, una decisión con tratamiento propio (sin frase irónica, sin «continuar», sin reintento). Ver docs/hilos/finales.md.",
+  "textos": {
+    "continuarTeclado": "Pulsa BARRA ESPACIADORA para continuar",
+    "continuarMando": "Pulsa A para continuar",
+    "desconocida": "Has muerto. Nadie apuntó cómo."
+  },
+  "ajustes": {
+    "aspecto": 2.2,
+    "letrasPorSegundo": 24,
+    "pausaPunto": 0.5,
+    "pausaComa": 0.18,
+    "esperaNegro": 0.8,
+    "fundido": 1.4,
+    "tiempoMinimo": 1.2,
+    "nieblaAlfa": 0.22,
+    "colorNiebla": [
+      0.55,
+      0.56,
+      0.45
+    ]
+  },
+  "muertes": [
+    {
+      "id": "niebla_sin_linterna",
+      "causa": "Perderse en la niebla sin linterna",
+      "condiciones": [
+        "fase:noche",
+        "niebla>=3",
+        "recurso:pilas<=0"
+      ],
+      "origen": "Salir de noche sin pilas. Se rastrea al reparto de pilas de la tarde (detector, linterna, la radio de Elena).",
+      "encuadre": {
+        "tipo": "lejos",
+        "punto": "",
+        "distancia": 16,
+        "altura": 1.6,
+        "giro": 20,
+        "inclinacion": 0.0,
+        "campo": 50.0
+      },
+      "sonido": "silencio",
+      "frase": "Te perdiste a doscientos metros de casa. Oíste el generador toda la noche, cada vez desde un sitio distinto."
+    },
+    {
+      "id": "abrir_etapa3",
+      "causa": "Abrir a un infectado en etapa 3 con señales ambiguas (días 1–3)",
+      "condiciones": [
+        "fase:noche",
+        "dia<=3",
+        "bandera:visitante_etapa3",
+        "bandera:puerta_abierta"
+      ],
+      "origen": "Abrir sin comprobar (o sin pilas para el detector). Con señales claras y a partir del día 4 no es una muerte: es el final P3.",
+      "encuadre": {
+        "tipo": "contra",
+        "punto": "PuntoMuerte_Puerta",
+        "distancia": 1.3,
+        "altura": 1.5,
+        "giro": 0,
+        "inclinacion": -4,
+        "campo": 55
+      },
+      "sonido": "golpes",
+      "frase": "Abriste porque sabía tu nombre. Tardaste en caer en que tú nunca se lo habías dicho."
+    },
+    {
+      "id": "torre_sin_gasolina",
+      "causa": "Quedarse sin gasolina en la torre la última noche",
+      "condiciones": [
+        "dia>=5",
+        "fase:madrugada",
+        "recurso:gasolina<=0"
+      ],
+      "origen": "Gasolina dada al dispensario o al vecino, o gastada en la casa. Eco de la primera noche (04:17).",
+      "encuadre": {
+        "tipo": "cenital",
+        "punto": "PuntoMuerte_Generador",
+        "distancia": 7,
+        "altura": 1.6,
+        "giro": 0.0,
+        "inclinacion": 0.0,
+        "campo": 50.0
+      },
+      "sonido": "corte",
+      "frase": "El generador se paró a las cuatro y diecisiete, como la primera noche. Esta vez no te despertó el silencio."
+    },
+    {
+      "id": "exposicion_noche",
+      "causa": "Salir de noche con la exposición alta",
+      "condiciones": [
+        "fase:noche",
+        "medida:exposicion>=7"
+      ],
+      "origen": "Noches fuera, ropa húmeda sin secar, dormir sin estufa. La cojera ya había empezado.",
+      "encuadre": {
+        "tipo": "lejos",
+        "punto": "",
+        "distancia": 20,
+        "altura": 1.7,
+        "giro": 160,
+        "inclinacion": 0.0,
+        "campo": 50.0
+      },
+      "sonido": "silencio",
+      "frase": "Saliste a por leña con la pierna dormida. Salcedo siguió tus huellas: dejabas de cojear al llegar al monte."
+    },
+    {
+      "id": "hueco_escalera",
+      "causa": "Caer por el hueco de la escalera de la torre",
+      "condiciones": [
+        "niebla>=4",
+        "medida:exposicion>=5"
+      ],
+      "origen": "Alucinación por exposición: un peldaño que no está. Bajar a oscuras porque se gastaron las pilas.",
+      "encuadre": {
+        "tipo": "cenital",
+        "punto": "PuntoMuerte_HuecoEscalera",
+        "distancia": 9,
+        "altura": 1.6,
+        "giro": 0,
+        "inclinacion": 6,
+        "campo": 45
+      },
+      "sonido": "corte",
+      "frase": "Subiendo contaste treinta y dos peldaños. Bajando te salió uno más, y lo pisaste."
+    },
+    {
+      "id": "tarareo_monte",
+      "causa": "Seguir el tarareo hasta el monte",
+      "condiciones": [
+        "fase:noche",
+        "niebla>=3",
+        "bandera:tarareo_oido"
+      ],
+      "origen": "Haber oído el tarareo y salir a buscarlo en vez de cerrar la ventana.",
+      "encuadre": {
+        "tipo": "lejos",
+        "punto": "PuntoMuerte_Penas",
+        "distancia": 24,
+        "altura": 1.6,
+        "giro": 180,
+        "inclinacion": 0.0,
+        "campo": 50.0
+      },
+      "sonido": "silencio",
+      "frase": "Seguiste el tarareo hasta Las Peñas para ver quién era. Ahora la canción tiene una voz más."
+    },
+    {
+      "id": "voz_abuelo",
+      "causa": "Fiarse de la voz del abuelo en la radio (alucinación)",
+      "condiciones": [
+        "medida:exposicion>=6",
+        "bandera:voz_abuelo_oida",
+        "bandera:corriente_cortada"
+      ],
+      "origen": "Exposición alta: la radio pone la voz del abuelo. La cinta del abuelo (versión completa) avisa de no fiarse de su voz.",
+      "encuadre": {
+        "tipo": "nuca",
+        "punto": "PuntoMuerte_Emisora",
+        "distancia": 1.6,
+        "altura": 1.8,
+        "giro": 0,
+        "inclinacion": 0,
+        "campo": 48
+      },
+      "sonido": "corte",
+      "frase": "Cortaste la corriente porque te lo pidió el abuelo por la emisora. El abuelo no te había hablado de usted en la vida."
+    },
+    {
+      "id": "puerta_abierta",
+      "causa": "Dormir con la puerta abierta",
+      "condiciones": [
+        "fase:madrugada",
+        "niebla>=2",
+        "bandera:puerta_abierta_noche"
+      ],
+      "origen": "Dejar la puerta abierta para oír el generador (o porque nadie la cerró al salir).",
+      "encuadre": {
+        "tipo": "suelo",
+        "punto": "PuntoMuerte_Cama",
+        "distancia": 2.2,
+        "altura": 0.3,
+        "giro": 140,
+        "inclinacion": 8,
+        "campo": 55
+      },
+      "sonido": "silencio",
+      "frase": "Dejaste la puerta abierta para oír el generador. Por la mañana había barro hasta tu cama, y solo de un pie."
+    },
+    {
+      "id": "sin_barrera",
+      "causa": "Perderse en La Carbonera sin saber el camino de Fred",
+      "condiciones": [
+        "dia>=3",
+        "niebla>=3",
+        "bandera:fred_rechazado",
+        "!bandera:fred_conto_barrera"
+      ],
+      "origen": "No abrirle a Fred la primera noche. Él sabía por dónde no baja la niebla y se lo cuenta a quien le abre.",
+      "encuadre": {
+        "tipo": "lejos",
+        "punto": "PuntoMuerte_Carbonera",
+        "distancia": 18,
+        "altura": 1.6,
+        "giro": 30,
+        "inclinacion": 0.0,
+        "campo": 50.0
+      },
+      "sonido": "silencio",
+      "frase": "La Carbonera tiene un camino que la niebla no pisa. Fred se lo cuenta a quien le abre la puerta."
+    },
+    {
+      "id": "manta_porche",
+      "causa": "Frío en el cuartel sin leña ni mantas",
+      "condiciones": [
+        "fase:madrugada",
+        "bandera:fred_manta",
+        "recurso:lena<=0",
+        "recurso:mantas<=0"
+      ],
+      "origen": "Pasarle la manta a Fred sin abrir. Él la devolvió doblada en el porche y Daniel no abrió para cogerla.",
+      "encuadre": {
+        "tipo": "suelo",
+        "punto": "PuntoMuerte_Estufa",
+        "distancia": 2.0,
+        "altura": 0.4,
+        "giro": 200,
+        "inclinacion": 0,
+        "campo": 55
+      },
+      "sonido": "silencio",
+      "frase": "Te quedaste sin leña la cuarta noche. Fred te había devuelto la manta, doblada en el porche. No abriste."
+    },
+    {
+      "id": "infectado_dentro",
+      "causa": "Meter en el cuartel a un infectado que parecía sano",
+      "condiciones": [
+        "dia>=3",
+        "bandera:vecino_dentro",
+        "bandera:vecino_infectado"
+      ],
+      "origen": "Abrir a un vecino con tos sin comprobar. La estufa llevaba dos días apagada por falta de leña.",
+      "encuadre": {
+        "tipo": "suelo",
+        "punto": "PuntoMuerte_Cama",
+        "distancia": 2.6,
+        "altura": 0.5,
+        "giro": 90,
+        "inclinacion": -6,
+        "campo": 55
+      },
+      "sonido": "silencio",
+      "frase": "Le dejaste la cama junto a la estufa. Tosía, y creíste que era el humo. La estufa llevaba dos días apagada."
+    },
+    {
+      "id": "galeria_sin_cuaderno",
+      "causa": "Bajar en persona a la galería 7 sin el cuaderno del abuelo",
+      "condiciones": [
+        "bandera:bajo_galeria",
+        "!bandera:cuaderno_daniel",
+        "!bandera:cuaderno_elena"
+      ],
+      "origen": "Intentar la purga a pie sin el cuaderno. Si se lanza desde la torre, no hay muerte: es el desenlace E (Ceniza).",
+      "encuadre": {
+        "tipo": "suelo",
+        "punto": "PuntoMuerte_Galeria",
+        "distancia": 3,
+        "altura": 0.4,
+        "giro": 0,
+        "inclinacion": 10,
+        "campo": 60
+      },
+      "sonido": "corte",
+      "frase": "Cerraste la válvula que parecía la buena. El abuelo dejó escrito cuál era, en la página cuarenta."
+    },
+    {
+      "id": "sotano_sin_pilas",
+      "causa": "Bajar al sótano del abuelo sin luz",
+      "condiciones": [
+        "bandera:sotano_abierto",
+        "recurso:pilas<=0"
+      ],
+      "origen": "Bajar con la linterna floja. El fragmento está quieto con luz cálida; a oscuras, no.",
+      "encuadre": {
+        "tipo": "cenital",
+        "punto": "PuntoMuerte_Sotano",
+        "distancia": 3.2,
+        "altura": 1.6,
+        "giro": 0,
+        "inclinacion": 0,
+        "campo": 60
+      },
+      "sonido": "silencio",
+      "frase": "Bajaste al sótano con la linterna floja. El abuelo tenía allí una bombilla de cien vatios, y no era para leer."
+    },
+    {
+      "id": "camara03",
+      "causa": "Salir a buscar a la figura de la cámara 03",
+      "condiciones": [
+        "fase:noche",
+        "medida:exposicion>=5",
+        "bandera:figura_cam03_vista"
+      ],
+      "origen": "Decisión silenciosa: mirar la cámara 03 cada noche hasta salir a buscar lo que se ve.",
+      "encuadre": {
+        "tipo": "lejos",
+        "punto": "PuntoMuerte_Cam03",
+        "distancia": 14,
+        "altura": 3.5,
+        "giro": 0,
+        "inclinacion": 0,
+        "campo": 40
+      },
+      "sonido": "silencio",
+      "frase": "Saliste a buscar al de la cámara tres. Ahora en la cámara tres hay alguien quieto, cargando el peso en una pierna."
+    },
+    {
+      "id": "mina_pista",
+      "causa": "Subir por la pista de la mina a pedir explicaciones",
+      "condiciones": [
+        "bandera:subir_mina",
+        "medida:lealtad_vertice<=1"
+      ],
+      "origen": "Enfrentarse a Vértice sin pruebas ni aliados. La radio municipal pedía que nadie subiera a la mina.",
+      "encuadre": {
+        "tipo": "lejos",
+        "punto": "PuntoMuerte_PistaMina",
+        "distancia": 30,
+        "altura": 1.6,
+        "giro": 0,
+        "inclinacion": 0,
+        "campo": 35
+      },
+      "sonido": "silencio",
+      "frase": "Subiste a la mina a pedir explicaciones. Te las dieron: «incidencia en zona de exclusión». Y tu nombre, mal escrito."
+    },
+    {
+      "id": "hablar_voz",
+      "causa": "Contestar a la voz del canal y decirle dónde estás",
+      "condiciones": [
+        "fase:noche",
+        "bandera:hablo_con_voz"
+      ],
+      "origen": "Contestar por educación a la voz sin indicativo. Ella nunca se presentó.",
+      "encuadre": {
+        "tipo": "nuca",
+        "punto": "PuntoMuerte_Emisora",
+        "distancia": 1.8,
+        "altura": 1.9,
+        "giro": 25,
+        "inclinacion": 0,
+        "campo": 50
+      },
+      "sonido": "silencio",
+      "frase": "Le dijiste a la voz del canal dónde estabas, por educación. Al rato alguien subió la escalera, despacio, tarareando."
+    },
+    {
+      "id": "ventana_niebla",
+      "causa": "Abrir la ventana para que salga el humo",
+      "condiciones": [
+        "fase:madrugada",
+        "niebla>=4",
+        "bandera:ventana_abierta"
+      ],
+      "origen": "Abrir la ventana de noche con niebla alta porque la estufa tira mal.",
+      "encuadre": {
+        "tipo": "suelo",
+        "punto": "PuntoMuerte_Ventana",
+        "distancia": 2.4,
+        "altura": 0.25,
+        "giro": 60,
+        "inclinacion": 0,
+        "campo": 55
+      },
+      "sonido": "silencio",
+      "frase": "Abriste la ventana para que saliera el humo de la estufa. Entró lo otro, que pesa más y va por el suelo."
+    },
+    {
+      "id": "golpes_fred",
+      "causa": "Abrir a Fred infectado (consecuencia de dar la dosis a otra persona)",
+      "condiciones": [
+        "fase:noche",
+        "dia>=4",
+        "bandera:fred_infectado",
+        "bandera:dosis_a_otro"
+      ],
+      "origen": "El dilema de la dosis: se la diste a la niña del vecino. Fred enfermó. Sus dos golpes eran suyos.",
+      "encuadre": {
+        "tipo": "contra",
+        "punto": "PuntoMuerte_Puerta",
+        "distancia": 1.2,
+        "altura": 1.5,
+        "giro": 0,
+        "inclinacion": 0,
+        "campo": 55
+      },
+      "sonido": "golpes",
+      "frase": "Abriste porque eran los dos golpes de Fred. Eran suyos, sí. La dosis se la habías puesto a otra."
+    },
+    {
+      "id": "luz_apagada",
+      "causa": "Apagar la luz para ahorrar gasolina con la pierna mala",
+      "condiciones": [
+        "fase:madrugada",
+        "medida:exposicion>=6",
+        "bandera:elena_aviso_luz",
+        "bandera:luz_apagada"
+      ],
+      "origen": "Elena avisó de que la luz y el calor frenan la infección; Daniel la apagó para que durase la gasolina.",
+      "encuadre": {
+        "tipo": "mirada",
+        "punto": "",
+        "distancia": 0,
+        "altura": 1.6,
+        "giro": 0,
+        "inclinacion": 3,
+        "campo": 50
+      },
+      "sonido": "corte",
+      "frase": "Apagaste la luz para que durase la gasolina. Elena te lo había dicho: la luz no era para ver."
+    }
+  ]
+}

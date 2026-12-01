@@ -329,9 +329,11 @@ namespace TheFog.Muerte
 
             // Medidas: la imagen ocupa el ancho; el recuadro monta un poco sobre su borde inferior (como la referencia).
             float imgW = W, imgH = W / Mathf.Max(1f, ajustes.aspecto);
-            float lineas = 2f;
             float altoLinea = Mathf.Ceil(sFrase.lineHeight);
-            float cajaW = Mathf.Min(imgW * 0.86f, altoLinea * 30f), cajaH = altoLinea * lineas + e * 14;
+            float cajaW = Mathf.Min(imgW * 0.86f, altoLinea * 36f);
+            // Dos líneas como mínimo; si la frase no cabe (pantalla estrecha), crece en vez de cortarse.
+            float altoTexto = Mathf.Max(altoLinea * 2f, sFrase.CalcHeight(new GUIContent(meca.Texto), cajaW - e * 12));
+            float cajaH = altoTexto + e * 14;
             float pieH = Mathf.Ceil(sPie.lineHeight) + e * 4;
             float total = imgH + cajaH * 0.7f + pieH + e * 6;
             if (total > H) { float k = H / total; imgH *= k; imgW = imgH * ajustes.aspecto; total = H; }
