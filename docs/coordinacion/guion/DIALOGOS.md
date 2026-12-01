@@ -17,6 +17,8 @@ coordinador para revisarlo. Todas están en estado `diseñado`, salvo `fred_porc
 
 Regla de todas: cada ficha lee al menos dos recuerdos y escribe al menos uno. Opciones de ocho palabras como mucho.
 
+Además, cada diálogo lleva las pistas del pasado de Daniel que le tocan: su manera de hablar con ese personaje y la opción que aparece si el jugador examinó el objeto correspondiente en la cabaña (`PASADO_DANIEL.md`, apartado 5).
+
 ---
 
 ## Fred
@@ -425,6 +427,7 @@ de la escuela, con una maleta. Se la ve a media distancia, de espaldas a la carr
 | «Espera al coche de línea» | Espera. Esa noche llama a la puerta; si no se le abre, el sábado está en la escuela, peor |
 | [No decir nada] | Igual que esperar · `cuenta:c_callo+1` |
 
+**Opción añadida** (si Daniel no ha quemado el sobre de Sofía y la saca del valle): «¿Me echas esto en un buzón?» → `bandera:carta_sale` · `medida:animo+1` (`CARTAS_SOFIA.md`).
 **Infectada:** «No se preocupe, Danielito. Si en el fondo aquí se está bien.» Ya no quiere irse.
 **Línea ancla:** «A las siete. Pone a las siete. Lo pone en el cartel.»
 
@@ -454,6 +457,7 @@ Con `no_freno`: «Tú eres el que no para.»
 | «Vete a León mientras puedas» | `bandera:matias_salio` · un visitante menos; el sábado, una noticia pequeña en la tele |
 | [No decir nada] | Sigue bombeando · `cuenta:c_callo+1` |
 
+**Opción añadida** (al mandarle a León, si Daniel no ha quemado el sobre de Sofía): «¿Me echas esto en un buzón?» → `bandera:carta_sale` · `medida:animo+1`.
 **Línea ancla:** «Firmé. No sé leer tan deprisa como ellos pasan las hojas.»
 
 ### D15 · `casa_abuelo` — La casa del abuelo
@@ -514,6 +518,8 @@ Se la ve a contraluz de los focos del convoy. Voz tranquila, carpetas.
 | `trato_vertice` o `sobre_vertice` | «Sé de quién son esos bidones. No me importa. Me importa que no vuelva a pasar.» |
 | `pilar_retenida` | «La maestra dice que tiene usted gente arriba.» |
 | `medida:exposicion>=3` | Le mira la pierna, y no dice nada |
+| `pilar_retenida` y `carta_sale` | Tiene la carta de Daniel a Sofía en la carpeta: «Sitio para dos hay. Qué bien escribe usted cuando quiere.» |
+| Siempre, en algún momento | Lee su ficha sin levantar la vista: «Servicio en transmisiones. Un despido por abandono de puesto. Curioso, para un vigilante.» (`PASADO_DANIEL.md`) |
 
 **Decisión**
 

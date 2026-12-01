@@ -56,6 +56,8 @@ namespace UnityEngine
         public static void print(object o) { }
     }
     public class Coroutine { }
+    // Hilo cabaña: operación de carga asíncrona de escena.
+    public class AsyncOperation : YieldInstruction { public bool isDone, allowSceneActivation; public float progress; public int priority; }
     public class YieldInstruction { }
     public class WaitForSeconds : YieldInstruction { public WaitForSeconds(float s) { } }
     public class WaitForSecondsRealtime : YieldInstruction { public WaitForSecondsRealtime(float s) { } }
@@ -189,7 +191,7 @@ namespace UnityEngine
         public override string ToString() { return ""; }
         public string ToString(string f) { return ""; }
     }
-    public struct Vector4 { public float x, y, z, w; public Vector4(float x, float y, float z, float w) { this.x = x; this.y = y; this.z = z; this.w = w; } }
+    public struct Vector4 { public float x, y, z, w; public Vector4(float x, float y, float z, float w) { this.x = x; this.y = y; this.z = z; this.w = w; } public static implicit operator Vector4(Vector3 v) { return new Vector4(v.x, v.y, v.z, 0f); } }   // Hilo cabaña: conversión implícita desde Vector3
     public struct Quaternion
     {
         public float x, y, z, w;
@@ -373,6 +375,8 @@ namespace UnityEngine
         public static bool isPlaying, isEditor, runInBackground, isFocused;
         public static int targetFrameRate;
         public static void Quit() { }
+        // Hilo cabaña: ¿está la escena en la compilación?
+        public static bool CanStreamedLevelBeLoaded(string n) { return false; }
         public delegate void LogCallback(string condition, string stackTrace, LogType type);
         public static event LogCallback logMessageReceived;
     }
@@ -457,22 +461,24 @@ namespace UnityEngine
     {
         public bool enabled; public Material material, sharedMaterial; public Material[] materials, sharedMaterials; public Bounds bounds;
         public Rendering.ShadowCastingMode shadowCastingMode; public Bounds localBounds; public bool receiveShadows; public bool isVisible;
+        public bool isPartOfStaticBatch; public Rendering.LightProbeUsage lightProbeUsage; public Rendering.ReflectionProbeUsage reflectionProbeUsage;   // Hilo cabaña: esbozo completado para el main del 1/12 (tablet, contorno, Fred, sonido).
         public void SetPropertyBlock(MaterialPropertyBlock b) { }
         public void GetPropertyBlock(MaterialPropertyBlock b) { }
     }
     public class MeshRenderer : Renderer { }
-    public class SkinnedMeshRenderer : Renderer { public Mesh sharedMesh; public Transform rootBone; public Transform[] bones; public void BakeMesh(Mesh m) { } public void BakeMesh(Mesh m, bool s) { } }
+    public class SkinnedMeshRenderer : Renderer { public void SetBlendShapeWeight(int i, float v) { } public float GetBlendShapeWeight(int i) { return 0f; } public Mesh sharedMesh; public Transform rootBone; public Transform[] bones; public void BakeMesh(Mesh m) { } public void BakeMesh(Mesh m, bool s) { } }
     public class LineRenderer : Renderer { public int positionCount; public float startWidth, endWidth; public void SetPosition(int i, Vector3 p) { } }
     public class MeshFilter : Component { public Mesh mesh, sharedMesh; }
     public class Mesh : Object
     {
         public Vector3[] vertices, normals; public int[] triangles; public Bounds bounds; public int vertexCount;
+        public int subMeshCount, blendShapeCount; public string GetBlendShapeName(int i) { return ""; }   // Hilo cabaña: esbozo completado para el main del 1/12 (tablet, contorno, Fred, sonido).
         public void GetVertices(List<Vector3> l) { }
         public void RecalculateBounds() { }
         public void RecalculateNormals() { }
     }
     public class MaterialPropertyBlock { public void SetColor(string n, Color c) { } public void SetFloat(string n, float f) { } }
-    public class Shader : Object { public static Shader Find(string n) { return null; } public static int PropertyToID(string n) { return 0; } }
+    public class Shader : Object { public bool isSupported; public static Shader Find(string n) { return null; } public static int PropertyToID(string n) { return 0; } }
     public class Material : Object
     {
         public Material(Shader s) { }
@@ -480,6 +486,7 @@ namespace UnityEngine
         public Color color; public Texture mainTexture; public Shader shader; public int renderQueue;
         public void SetColor(string n, Color c) { }
         public void SetColor(int n, Color c) { }
+        public void SetVector(string n, Vector4 v) { } public void SetVector(int n, Vector4 v) { }   // Hilo cabaña: esbozo completado para el main del 1/12 (tablet, contorno, Fred, sonido).
         public Color GetColor(string n) { return Color.white; }
         public void SetFloat(string n, float f) { }
         public float GetFloat(string n) { return 0; }
@@ -530,7 +537,7 @@ namespace UnityEngine
         public static void ReleaseTemporary(RenderTexture r) { }
     }
     public class Sprite : Object { }
-    public class Font : Object { }
+    public class Font : Object { public static Font CreateDynamicFontFromOSFont(string n, int t) { return null; } public static Font CreateDynamicFontFromOSFont(string[] n, int t) { return null; } }
     public class Camera : Behaviour
     {
         public static Camera main, current;
@@ -568,7 +575,7 @@ namespace UnityEngine
     public class AudioSource : Behaviour
     {
         public AudioClip clip; public float volume, pitch, spatialBlend, minDistance, maxDistance, time, dopplerLevel, spread, reverbZoneMix, panStereo;
-        public bool loop, playOnAwake, isPlaying, mute, bypassEffects, bypassReverbZones, ignoreListenerPause;
+        public bool loop, playOnAwake, isPlaying, mute, bypassEffects, bypassReverbZones, ignoreListenerPause, ignoreListenerVolume;   // Hilo cabaña: ignoreListenerVolume
         public int timeSamples, priority; public AudioRolloffMode rolloffMode;
         public Audio.AudioMixerGroup outputAudioMixerGroup;
         public void Play() { }
@@ -587,8 +594,12 @@ namespace UnityEngine
     public class AudioLowPassFilter : Behaviour { public float cutoffFrequency, lowpassResonanceQ; }
     public class AudioHighPassFilter : Behaviour { public float cutoffFrequency; }
     public class AudioReverbFilter : Behaviour { public AudioReverbPreset reverbPreset; public float room, decayTime, reverbLevel, dryLevel; }
-    public enum AudioReverbPreset { Off, Generic, Room, Forest, Hallway, Cave, Mountains }
-    public class AudioReverbZone : Behaviour { public float minDistance, maxDistance; public AudioReverbPreset reverbPreset; }
+    public enum AudioReverbPreset { Off, Generic, Room, Forest, Hallway, Cave, Mountains, User }
+    public class AudioReverbZone : Behaviour
+    {
+        public float minDistance, maxDistance; public AudioReverbPreset reverbPreset;
+        public int room, roomHF, roomLF, reflections, reverb; public float decayTime, decayHFRatio, reflectionsDelay, reverbDelay, HFReference, LFReference, diffusion, density;   // Hilo cabaña: esbozo completado para el main del 1/12 (tablet, contorno, Fred, sonido).
+    }
     public static class AudioSettings { public static int outputSampleRate; public static double dspTime; }
     public class AnimationCurve
     {
@@ -754,6 +765,8 @@ namespace UnityEngine.Audio { public class AudioMixerGroup : UnityEngine.Object 
 namespace UnityEngine.Rendering
 {
     public enum ShadowCastingMode { Off, On, TwoSided, ShadowsOnly }
+    public enum LightProbeUsage { Off, BlendProbes, UseProxyVolume, CustomProvided }   // Hilo cabaña: esbozo completado para el main del 1/12 (tablet, contorno, Fred, sonido).
+    public enum ReflectionProbeUsage { Off, BlendProbes, BlendProbesAndSkybox, Simple }
     public enum AmbientMode { Skybox, Trilight, Flat, Custom }
     public class Volume : UnityEngine.Behaviour { public float weight, priority; public bool isGlobal; public VolumeProfile profile, sharedProfile; }
     public class VolumeProfile : UnityEngine.Object { public bool TryGet<T>(out T c) { c = default(T); return false; } }
@@ -766,6 +779,9 @@ namespace UnityEngine.SceneManagement
         public static Scene GetActiveScene() { return default(Scene); }
         public static void LoadScene(string n) { }
         public static void LoadScene(int i) { }
+        // Hilo cabaña: carga asíncrona (el viaje en furgoneta carga Valdara con la pantalla en negro).
+        public static UnityEngine.AsyncOperation LoadSceneAsync(string n) { return null; }
+        public static UnityEngine.AsyncOperation LoadSceneAsync(string n, LoadSceneMode m) { return null; }
         public static int sceneCountInBuildSettings;
         public static event Action<Scene, LoadSceneMode> sceneLoaded;
     }

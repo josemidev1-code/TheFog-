@@ -23,6 +23,9 @@ Juego de terror psicológico en primera persona, Unity 6000.6.8f1 + URP. España
 - **Infectados: dos fases.** De día parecen personas normales; el parásito los maneja, conservan los recuerdos y pueden hablar con Daniel, pero hay algo que permite saber si alguien está infectado (señales del canon y el detector; la señal fija está por decidir). De noche, o en un interior a oscuras, pasan a **fase cazadora** (ver CALIDAD.md §3). La luz cálida los frena, como ya decía el canon.
 - **Encuentros con cazadores.** Hay un número máximo de infectados sueltos a la vez (unos cuantos, nunca decenas). La probabilidad de cruzarse con uno sube con los días. No aparecen de día al aire libre.
 
+- **Sofía es la ex de Daniel, y sus cartas están en el escritorio de la cabaña.** Discuten por carta; el jugador las lee y decide qué hace Daniel con la que no llegó a echar. Texto y enganches en `guion/CARTAS_SOFIA.md`.
+- **El pasado de Daniel se averigua por *easter eggs*:** frases sueltas, su forma de hablar con ciertos personajes y cosas repartidas por su casa. El juego nunca lo cuenta. Diseño en `guion/PASADO_DANIEL.md`.
+- **Los diálogos ocurren sobre una imagen 2D estática**, como en *No, I'm Not a Human* y *MOLDRISE*; no se modela a los personajes (`guion/IMAGENES.md`).
 - **Cada partida única (principio de diseño).** Millones de combinaciones y muchos caminos a cada final. Todo lo que se construya se decide por la semilla de partida y por el estado (medidas, recursos, banderas, niebla, día), nunca por una secuencia fija: quién está infectado, qué casas caen y cuándo, dónde aparecen cuerpos y cazadores, qué noticias salen, qué vecino llama y cómo, qué cartas y cadenas se abren. Ningún final tiene un único camino: cada uno se alcanza por al menos tres rutas distintas de decisiones. El simulador debe medir la variedad (partidas distintas entre sí, rutas por final).
 
 ## Estructura

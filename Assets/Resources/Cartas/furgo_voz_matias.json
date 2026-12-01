@@ -1,0 +1,56 @@
+{
+  "id": "furgo_voz_matias",
+  "tipo": "personaje",
+  "titulo": "A oscuras",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:viaja_matias"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Matías va a mi lado. Huele a mono de trabajo y a gasoil.",
+  "matices": [
+    {
+      "condiciones": [
+        "vecino:matias!=infectado"
+      ],
+      "texto": "Silba algo, bajito. Una copla de la radio. A la tercera curva se calla solo."
+    },
+    {
+      "condiciones": [
+        "vecino:matias==infectado"
+      ],
+      "texto": "Silba algo, bajito. Siempre las mismas cinco notas. No se calla en todo el camino."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Dentro del negro: el motor, y una voz muy cerca, del lado del acompañante.",
+  "ambiente": "Pantalla en negro. Solo sonido y una línea de texto.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md C · furgo_voz (Matías). No es una decisión. Sale si la bandera viaja_matias está puesta: la pone el diálogo que sube a alguien a la furgoneta y la quita el hilo cabaña al llegar. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

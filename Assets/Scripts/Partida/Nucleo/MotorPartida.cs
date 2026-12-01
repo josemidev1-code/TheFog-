@@ -66,6 +66,10 @@ namespace TheFog.Partida
         void PonerEstado(EstadoPartida e)
         {
             Estado = e;
+            // Hilo caminos: el libro de memoria en datos (banderas derivadas) y los rasgos de semilla, que se reparten
+            // una sola vez por partida (una partida cargada ya los trae en sus banderas).
+            e.PonerMemoria(Catalogo.memoria);
+            e.RepartirRasgos();
             Baraja = new BarajaEventos(Catalogo, e);
             Puerta = new PuertaNoche(Catalogo, e);
         }
@@ -166,6 +170,12 @@ namespace TheFog.Partida
 
             switch (Estado.fase)
             {
+                case "manana":
+                    // Hilo caminos: cada mañana, las paradas de Valdara vuelven a cero y se quita la marca de haber
+                    // vuelto de noche (guion maestro, apartado 10.6). Va después de la foto del guardado: al cargar se repite.
+                    if (Estado.Cuenta(EstadoPartida.ContadorParadas) != 0) Estado.Aplicar("cuenta:" + EstadoPartida.ContadorParadas + "=0");
+                    if (Estado.Bandera(EstadoPartida.BanderaNocheFuera)) Estado.Aplicar("bandera:!" + EstadoPartida.BanderaNocheFuera);
+                    break;
                 case "dia":
                     // Salir con la niebla alta expone (también si la salida la pinta una carta).
                     if (Estado.niebla >= R.nieblaSalidaPeligrosa) Estado.Aplicar("medida:exposicion+" + R.exposicionSalidaNiebla);
@@ -226,6 +236,7 @@ namespace TheFog.Partida
         void Mostrar(CartaDatos c)
         {
             salidasFase.Add(c.id);
+            c = Baraja.Efectiva(c);   // Hilo caminos: variantes de carta y de opciones según el estado de ahora
             CartaActual = c;
             CartaActualTexto = Baraja.TextoDe(c);
             Anota("k", false);
@@ -327,6 +338,8 @@ namespace TheFog.Partida
             foreach (var v in e.vecinos)
                 if (v.ultimaVisita == e.dia) { llamaronHoy++; if (v.Dentro) abiertosHoy++; }
             int muertes = 0;
+            // Hilo caminos: noches en que llamaron a la puerta y Daniel no abrió a nadie (libro de memoria: c_no_abrio).
+            if (llamaronHoy > 0 && abiertosHoy == 0) e.Aplicar("cuenta:c_no_abrio+1");
 
             // 1. La torre: el generador gasta gasolina. Sin gasolina se paran los extractores y la niebla baja (canon).
             if (e.Recurso("gasolina") >= R.gasolinaTorrePorNoche)
@@ -450,6 +463,7 @@ namespace TheFog.Partida
             if (e.Medida("exposicion") >= R.exposicionNoFiable) e.Aplicar("bandera:daniel_no_fiable");
 
             l.Add(cat.T("madrugada_niebla_" + e.niebla));
+            e.ActualizarDerivadas();   // Hilo caminos: los vecinos han cambiado sin pasar por Aplicar
             return l;
         }
 
@@ -483,6 +497,14 @@ namespace TheFog.Partida
             var banderas = new List<string>(e.banderas);
             banderas.Sort(StringComparer.Ordinal);
             sb.Append("\nBanderas: ").Append(string.Join(", ", banderas.ToArray()));
+            // Hilo caminos: contadores.
+            if (e.contadores.Count > 0)
+            {
+                var ids = new List<string>(e.contadores.Keys);
+                ids.Sort(StringComparer.Ordinal);
+                sb.Append("\nContadores:");
+                foreach (string id in ids) sb.Append(' ').Append(id).Append('=').Append(e.contadores[id]);
+            }
             if (e.pendientes.Count > 0)
             {
                 sb.Append("\nPendientes:");

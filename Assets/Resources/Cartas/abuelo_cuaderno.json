@@ -7,12 +7,14 @@
     "noche"
   ],
   "dias": [],
-  "condiciones": [],
+  "condiciones": [
+    "bandera:cuaderno_daniel"
+  ],
   "peso": 10,
   "modificadores": [],
   "unaVez": true,
-  "obligatoria": false,
-  "soloEncadenada": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
   "texto": "Leo el cuaderno junto a la estufa. Casi todo son números. En una página, sola, con la letra temblona: «Si paran los extractores, baja.» Debajo: «Que el chico no suba.»\n\nEntre las últimas hojas, envueltas en un pañuelo con una M bordada, dos ampollas de cristal. Una está rota.",
   "matices": [],
   "opciones": [
@@ -24,7 +26,8 @@
         "medida:elena+2",
         "medida:verdad+1",
         "medida:animo-1",
-        "bandera:elena_sabe_cuaderno"
+        "bandera:elena_sabe_cuaderno",
+        "testigo:t_cuaderno"
       ],
       "resultado": "Elena escucha sin interrumpir. Cuando acabo, tarda. «Guárdala. No la uses sin decírmelo.» No pregunta qué es. Ya lo sabe.",
       "abre": "",
@@ -36,7 +39,8 @@
       "efectos": [
         "recurso:dosis+1",
         "medida:animo-1",
-        "bandera:callo_cuaderno"
+        "bandera:callo_cuaderno",
+        "testigo:t_cuaderno"
       ],
       "resultado": "Meto el cuaderno debajo del colchón y la ampolla en la caja de las pilas. Esta noche duermo encima de lo que sé.",
       "abre": "",
@@ -49,7 +53,8 @@
         "recurso:dosis+1",
         "medida:lealtad_gobierno+2",
         "medida:animo-1",
-        "bandera:cuaderno_para_autoridades"
+        "bandera:cuaderno_para_autoridades",
+        "testigo:t_cuaderno"
       ],
       "resultado": "Lo envuelvo en papel de periódico y lo ato con cuerda. Le escribo encima: «Para entregar». No sé a quién.",
       "abre": "",
@@ -61,5 +66,5 @@
   "sonido": "La estufa crepitando. El generador, lejos, constante. Una página que se pega a otra por la humedad.",
   "ambiente": "Cocina cálida y diminuta, luz naranja de la estufa. Fuera, frío infinito contra el cristal.",
   "alucinacion": false,
-  "nota": "Canon: «el chico» es Daniel (Manuel pidió la plaza para él sin decírselo). Propuesta: las ampollas (biblia, regla 8: tratamiento experimental)."
+  "nota": "Canon: «el chico» es Daniel (Manuel pidió la plaza para él sin decírselo). Propuesta: las ampollas (biblia, regla 8: tratamiento experimental). Guion maestro (tabla A): sale la noche siguiente a traer el cuaderno, venga de la carta del sótano o del diálogo casa_abuelo (condición cuaderno_daniel). Abrirlo en la cabaña deja testigo:t_cuaderno."
 }

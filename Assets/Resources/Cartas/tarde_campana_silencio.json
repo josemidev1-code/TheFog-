@@ -1,0 +1,36 @@
+{
+  "id": "tarde_campana_silencio",
+  "tipo": "exterior",
+  "titulo": "La campana",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    3
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "A esta hora, ayer, sonaba la campana.\n\nHoy no. Me doy cuenta porque llevo un rato esperándola. La luz se va igual, sin que nadie avise.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada. El ambiente se calla un momento entero.",
+  "ambiente": "La misma caída de luz que ayer, sin sonido.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md E · tarde_campana, sábado: no suena, y ese silencio es el aviso. No es una decisión. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

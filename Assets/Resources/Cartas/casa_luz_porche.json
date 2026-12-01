@@ -31,6 +31,24 @@
         "niebla>=3"
       ],
       "texto": "Con esta niebla la luz no llega ni al primer escalón. Se queda en una bola."
+    },
+    {
+      "condiciones": [
+        "recurso:gasolina==2"
+      ],
+      "texto": "Dos bidones en el cobertizo. Sesenta vatios no son nada. Toda la noche, ya es otra cuenta."
+    },
+    {
+      "condiciones": [
+        "recurso:gasolina==1"
+      ],
+      "texto": "Queda un bidón. La bombilla y la torre beben del mismo."
+    },
+    {
+      "condiciones": [
+        "recurso:gasolina==0"
+      ],
+      "texto": "El bidón suena a hueco. Si el generador se para esta noche, dará igual cómo haya dejado el interruptor."
     }
   ],
   "opciones": [
@@ -60,5 +78,5 @@
   "sonido": "El zumbido fino de la bombilla. Una polilla golpeándola.",
   "ambiente": "Porche al anochecer, luz cálida diminuta contra el gris infinito.",
   "alucinacion": false,
-  "nota": "Silenciosa: con la luz encendida llama un visitante más esa noche (reglas.banderaVisitanteExtra)."
+  "nota": "Silenciosa: con la luz encendida llama un visitante más esa noche (reglas.banderaVisitanteExtra). Guion maestro (tabla A y apartado 5): pasa a ser la decisión silenciosa más importante; el texto cambia con la gasolina que queda y nunca explica lo que está en juego."
 }

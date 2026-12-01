@@ -1,0 +1,65 @@
+{
+  "id": "tarde_ultima_parada",
+  "tipo": "exterior",
+  "titulo": "Una más",
+  "tipoDecision": "recursos",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Queda un sitio por ver y queda luz para llegar a la furgoneta.\n\nPara las dos cosas, no.",
+  "matices": [
+    {
+      "condiciones": [
+        "cuenta:c_paradas_tarde>=1"
+      ],
+      "texto": "Ya apuré una vez. Sé lo que tarda aquí en hacerse de noche: nada."
+    },
+    {
+      "condiciones": [
+        "niebla>=3"
+      ],
+      "texto": "La niebla ya ha tapado el final de la calle."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "A la furgoneta",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Me vuelvo. Lo que no he visto hoy, mañana será otra cosa.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Una más",
+      "condiciones": [],
+      "efectos": [
+        "cuenta:c_paradas_tarde+1",
+        "medida:exposicion+1",
+        "bandera:noche_fuera"
+      ],
+      "resultado": "Una más. Me abrocho el chaquetón hasta arriba, como si eso contara.\n\nA mi espalda se apaga la última ventana.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El eco de la campana, o su falta. Los pasos propios en el empedrado.",
+  "ambiente": "Valdara con la luz yéndose; al fondo de la calle Real, la furgoneta.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md E · tarde_ultima_parada (si queda un sitio por ver cuando suena la campana). «Una más» pone noche_fuera: la vuelta es de noche y lo que pase lo decide el sistema de infectados. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

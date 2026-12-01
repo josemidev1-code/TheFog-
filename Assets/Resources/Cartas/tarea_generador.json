@@ -1,0 +1,114 @@
+{
+  "id": "tarea_generador",
+  "tipo": "casa",
+  "titulo": "El bidón",
+  "tipoDecision": "recursos",
+  "fases": [
+    "manana",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "El generador, en el costado de la leñera. Desenrosco el tapón y meto la varilla.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:torre_sin_corriente"
+      ],
+      "texto": "No zumba. Desde que no zumba oigo todo lo demás."
+    },
+    {
+      "condiciones": [
+        "bandera:generador_justo",
+        "fase:tarde"
+      ],
+      "texto": "Esta mañana dije que aguantaba. El zumbido ya no es redondo: da un tirón cada tanto, como quien traga."
+    },
+    {
+      "condiciones": [
+        "recurso:gasolina>=4"
+      ],
+      "texto": "Detrás, contra la pared, los bidones todavía hacen fila."
+    },
+    {
+      "condiciones": [
+        "recurso:gasolina==3"
+      ],
+      "texto": "Detrás, los bidones ya se cuentan de un vistazo."
+    },
+    {
+      "condiciones": [
+        "recurso:gasolina==2"
+      ],
+      "texto": "Detrás quedan el bidón de hoy y otro."
+    },
+    {
+      "condiciones": [
+        "recurso:gasolina==1"
+      ],
+      "texto": "Detrás queda el último bidón. Lo levanto para estar seguro."
+    },
+    {
+      "condiciones": [
+        "recurso:gasolina==0"
+      ],
+      "texto": "Detrás no queda nada. La varilla sale mojada dos dedos."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Echar un bidón ahora",
+      "condiciones": [
+        "recurso:gasolina>=1"
+      ],
+      "efectos": [
+        "recurso:gasolina-1",
+        "bandera:!generador_justo"
+      ],
+      "resultado": "Vacío el bidón entero, sin embudo, con el pulso de quien echa vino. El zumbido se asienta.\n\nEsta noche no tengo que acordarme.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Aguantar hasta la noche",
+      "condiciones": [],
+      "efectos": [
+        "bandera:generador_justo"
+      ],
+      "resultado": "Enrosco el tapón. Hasta la noche tira. Me lo repito dos veces, que es como se olvidan las cosas.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Bajar a mirar de dónde viene el zumbido",
+      "condiciones": [
+        "!bandera:vio_trampilla"
+      ],
+      "efectos": [
+        "cuenta:paradas_hoy+1",
+        "pieza:p_torre",
+        "bandera:vio_trampilla"
+      ],
+      "resultado": "No viene del generador. Viene de más abajo. Lo sigo hasta la torre, con la mano en cada poste.\n\nBajo la torre, entre las zapatas, hay una trampilla de chapa con candado y una placa remachada: VÉRTICE PROSPECCIONES S.A. Pongo la palma encima. Vibra.\n\nSe me ha ido media mañana.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El zumbido del generador, que es la seguridad. El tapón de rosca. La varilla contra el fondo del depósito.",
+  "ambiente": "El costado de la leñera; detrás, los bidones contra la pared de troncos.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md B · tarea_generador (mañana y tarde). El reloj de la gasolina se dice sin números. «Bajar a mirar…» sale una sola vez: para eso se añade la bandera de apoyo vio_trampilla (la ficha no la nombra) y, tras elegirla, la carta se puede volver a abrir el mismo día para decidir el bidón. «Echar un bidón ahora» quita generador_justo para que echarlo por la tarde deshaga el «aguanto» de la mañana; la condición recurso:gasolina>=1 es el requisito del coste. PENDIENTE DEL MOTOR: la madrugada gasta hoy un bidón cada noche por su cuenta; debe leer generador_justo para no cobrar dos veces. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

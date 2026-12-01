@@ -32,7 +32,8 @@
       "condiciones": [],
       "efectos": [
         "bandera:eco_salcedo_llamo",
-        "bandera:mintio_salcedo"
+        "bandera:mintio_salcedo",
+        "cuenta:c_mintio+1"
       ],
       "resultado": "«Recibido.» No pregunta más. Eso es peor.",
       "abre": "",
@@ -55,5 +56,5 @@
   "sonido": "La emisora, limpia por una vez. Se oye a Salcedo encender un cigarro.",
   "ambiente": "Cocina de mañana, la emisora en la repisa. Luz de bombilla todavía encendida.",
   "alucinacion": false,
-  "nota": "Eco de radio_noche (apagar la emisora). Consecuencia rastreable."
+  "nota": "Eco de radio_noche (apagar la emisora). Consecuencia rastreable. Libro de memoria: la mentira suma a c_mintio."
 }

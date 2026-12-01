@@ -198,6 +198,8 @@ namespace TheFog.Entorno
                     return;
                 }
             }
+            // Hilo cabaña: la mañana no se acaba sola (espera a la furgoneta) y lo del motor no pisa una carta de la cabaña.
+            if (CabanaRetiene(p)) { pasoRetenido = p; tSiguienteDias = Time.time + 0.4f; return; }
             pasoDias = p;
             ultimoTipo = p.tipo;
             Seguro(PasarDiario);
