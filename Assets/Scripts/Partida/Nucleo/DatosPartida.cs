@@ -114,6 +114,12 @@ namespace TheFog.Partida
         public bool alucinacion;
         /// <summary>Nota para el equipo (canon del que depende, etc.). No se enseña al jugador.</summary>
         public string nota;
+        // Hilo diálogos 2: imagen 2D de la carta y diálogo que la sustituye en la escena (guion maestro, apartado 6).
+        /// <summary>Id de Resources/Retratos/ que se enseña detrás de la hoja (vacío = sin imagen). El motor no lo usa.</summary>
+        public string imagen;
+        /// <summary>Id de Resources/Dialogos/: en la escena, la carta se juega como esa conversación (sus efectos los pone
+        /// el diálogo) y luego se resuelve con su opción 0. Fuera de la escena (simulador) es una carta normal. El motor no lo usa.</summary>
+        public string dialogo;
         // Hilo caminos: variantes de la carta entera según el estado (guion maestro, apartado 10.8).
         /// <summary>Gana la PRIMERA cuyas condiciones se cumplan: cambia el título, el texto y, si trae opciones, las opciones.
         /// Si la variante trae texto, lleva sus propios matices; si no, se siguen añadiendo los de la carta.

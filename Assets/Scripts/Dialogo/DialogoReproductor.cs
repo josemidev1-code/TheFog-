@@ -20,6 +20,19 @@ namespace TheFog.Dialogo
         void TiempoOpciones(float queda);
     }
 
+    /// <summary>
+    /// Hilo diálogos 2: una vista que además sabe enseñar la imagen 2D estática del diálogo (guion maestro, apartado 6).
+    /// Es aparte de IDialogoVista para no romper otras vistas: si la vista no la implementa, la imagen no se enseña.
+    /// </summary>
+    public interface IDialogoVistaImagen
+    {
+        /// <summary>Pone (o cambia) la imagen. id = Resources/Retratos/«id»; lugar = nombre del sitio para la tarjeta
+        /// oscura si falta el archivo. La primera vez entra desde negro; las siguientes, con fundido cruzado.</summary>
+        void PonerImagen(string id, string lugar);
+        /// <summary>Fin de la conversación: la imagen se va a negro y vuelve el mundo.</summary>
+        void QuitarImagen();
+    }
+
     /// <summary>Cómo acabó una conversación.</summary>
     public class DialogoResultado
     {
@@ -77,6 +90,10 @@ namespace TheFog.Dialogo
         readonly List<DialogoOpcion> visibles = new List<DialogoOpcion>();
         readonly List<string> textos = new List<string>();
         readonly HashSet<string> banderasLocales = new HashSet<string>();
+        string imagenActual;                 // Hilo diálogos 2: la imagen 2D que se ve ahora (null = ninguna)
+
+        /// <summary>Hilo diálogos 2: id de la imagen 2D que se está enseñando (null = ninguna).</summary>
+        public string ImagenActual { get { return imagenActual; } }
 
         public bool Activo { get { return paso != Paso.Parado; } }
         public bool EsperandoEleccion { get { return paso == Paso.Eligiendo; } }
@@ -102,6 +119,8 @@ namespace TheFog.Dialogo
             banderasLocales.Clear();
             resultado = new DialogoResultado { dialogo = d.id };
             frameInicio = Time.frameCount;     // la tecla que la abrió no cuenta
+            imagenActual = null;
+            CambiarImagen(d.imagen);           // Hilo diálogos 2: la imagen sale antes que la primera línea
             Entrar(primero);
             return true;
         }
@@ -181,15 +200,17 @@ namespace TheFog.Dialogo
                     Debug.LogWarning("[Dialogo] " + datos.id + "/" + n.id + ": ninguna opción cumple sus condiciones; se sigue por «siguiente».");
 
                 // Variante según medidas o banderas: la primera que se cumpla. Sin motor, las de medidas no cuentan.
-                string texto = n.texto, hablante = n.hablante;
+                string texto = n.texto, hablante = n.hablante, imagenNodo = n.imagen;
                 if (n.variantes != null)
                     foreach (var va in n.variantes)
                         if (va != null && !string.IsNullOrEmpty(va.texto) && CumpleTodas(va.condiciones, false))
                         {
                             texto = va.texto;
                             if (!string.IsNullOrEmpty(va.hablante)) hablante = va.hablante;
+                            if (!string.IsNullOrEmpty(va.imagen)) imagenNodo = va.imagen;
                             break;
                         }
+                CambiarImagen(imagenNodo);     // Hilo diálogos 2: la del nodo (o la de su variante) se queda puesta
 
                 bool hayTexto = !string.IsNullOrEmpty(texto);
                 tEntra = Time.time;
@@ -237,6 +258,7 @@ namespace TheFog.Dialogo
             visibles.Clear();
             Vista(v => v.QuitarOpciones());
             Vista(v => v.QuitarLinea());
+            if (imagenActual != null) { imagenActual = null; VistaImagen(v => v.QuitarImagen()); }
             var r = resultado ?? new DialogoResultado { dialogo = datos != null ? datos.id : null };
             r.cortado = cortado || string.IsNullOrEmpty(r.final);
             resultado = null; nodo = null; datos = null; contexto = null;
@@ -334,6 +356,23 @@ namespace TheFog.Dialogo
             if (a == null) return;
             try { a(clave); }
             catch (Exception ex) { Debug.LogWarning("[Dialogo] «" + clave + "» ha fallado: " + ex.Message); }
+        }
+
+        /// <summary>Hilo diálogos 2: cambia la imagen si el id trae algo y es otro; la tarjeta oscura lleva el «lugar».</summary>
+        void CambiarImagen(string id)
+        {
+            if (string.IsNullOrEmpty(id) || id == imagenActual) return;
+            imagenActual = id;
+            string lugar = datos != null && !string.IsNullOrEmpty(datos.lugar) ? datos.lugar : RetratosFog.Lugar(id);
+            VistaImagen(v => v.PonerImagen(id, lugar));
+        }
+
+        void VistaImagen(Action<IDialogoVistaImagen> hacer)
+        {
+            var vi = vista as IDialogoVistaImagen;
+            if (vi == null) return;
+            try { hacer(vi); }
+            catch (Exception ex) { Debug.LogWarning("[Dialogo] La imagen ha fallado: " + ex.Message); }
         }
 
         void Vista(Action<IDialogoVista> hacer)

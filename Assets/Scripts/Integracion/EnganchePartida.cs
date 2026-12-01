@@ -320,7 +320,7 @@ namespace TheFog.Entorno
             var libres = new List<bool>();
             for (int i = 0; i < c.opciones.Count; i++) { textos.Add(c.opciones[i].texto); libres.Add(flujo.OpcionDisponible(i)); }
             string origen = datosInt.TieneTexto("origen_" + c.tipo) ? datosInt.T("origen_" + c.tipo) : null;
-            pantalla.MostrarCarta(origen, c.titulo, p.texto, textos, libres, datosInt.T("pie_opciones"), c.alucinacion);
+            pantalla.MostrarCarta(origen, c.titulo, p.texto, textos, libres, datosInt.T("pie_opciones"), c.alucinacion, c.imagen);     // Hilo diálogos 2: imagen de la carta
             if (c.presionSegundos > 0f) pantalla.Tiempo(1f);
             Seguro(() => SonidoDeCarta(c));
             estadoDias = EstadoDias.Carta;
@@ -474,6 +474,7 @@ namespace TheFog.Entorno
                 mirilla = string.Join("\n\n", l.ToArray());
             }
             pantalla.MostrarPuerta(datosInt.T(miroMirilla ? "mirilla_cabecera" : "puerta_cabecera"), titulo, v.datos.llegada, mirilla, textos, libres, datosInt.T("pie_opciones"));
+            pantalla.ImagenMirilla(miroMirilla ? ImagenMirillaDe(v) : null);     // Hilo diálogos 2: el visitante, en el círculo
         }
 
         void AtenderPuerta()
