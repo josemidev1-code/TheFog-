@@ -267,8 +267,9 @@ namespace TheFog.Entorno
         public void PuertaBloqueada(PuertaAbatible p)
         {
             if (bloqueado || fase == Fase.Fin) return;
-            // La entrega acaba aquí: con Fred esperando, la mano de Daniel en la puerta. La conversación va después.
-            if (fredLlamo) { if (!finalizando) StartCoroutine(Final()); }
+            // Hilo diálogos: con Fred esperando, ir a abrir arranca la conversación (fred_porche.json); la tarjeta va al final
+            // de la conversación. Sin el JSON, la entrega acaba aquí como antes.
+            if (fredLlamo) { if (!finalizando && !conversando && !HablarConFred()) StartCoroutine(Final()); }
             else Decir(BosqueGuion.PuertaAun, 4f);
         }
 
@@ -581,7 +582,8 @@ namespace TheFog.Entorno
             if (monitor == null && ui.Abierto == BosqueInterfaz.Modal.Monitor) ui.Cerrar();
 
             // 2. Con pantalla abierta o en una cinemática, Daniel ni anda ni mira.
-            if (walker != null) walker.congelado = bloqueado || monitor != null || ui.Abierto != BosqueInterfaz.Modal.Ninguno;
+            // Hilo diálogos: también mientras dura una conversación.
+            if (walker != null) walker.congelado = bloqueado || conversando || monitor != null || ui.Abierto != BosqueInterfaz.Modal.Ninguno;
 
             // 3. Mundo que se mueve solo y línea de teclas.
             TeleLuz();
@@ -628,6 +630,8 @@ namespace TheFog.Entorno
             if (monitor != null) { Redes(); ActualizarMonitor(); return; }
             // 6. Pantalla abierta: la interfaz atiende sus teclas y se corta el frame.
             if (ui.ProcesarEntrada()) { ui.aviso = null; Redes(); return; }
+            // Hilo diálogos: en conversación las teclas son del DialogoReproductor; aquí no se usa ni se abre nada.
+            if (conversando) { mirando = null; ui.aviso = null; VigilarConversacion(); return; }
             // 7. Cinemática.
             if (bloqueado) { ui.aviso = null; return; }
 
