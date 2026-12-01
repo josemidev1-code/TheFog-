@@ -52,3 +52,7 @@ mono_crash.*.json
 
 # Pack original comprimido: ya está descomprimido al lado
 /ArtSource/Elbolilloduro/*.zip
+
+# Hilo coordinación: cachés de Python
+__pycache__/
+*.pyc
