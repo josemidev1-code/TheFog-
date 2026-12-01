@@ -135,7 +135,8 @@
     "furgo_voz_fred",
     "furgo_voz_pilar",
     "furgo_voz_matias",
-    "furgo_voz_elena"
+    "furgo_voz_elena",
+    "furgo_voz_solo"
    ],
    "momentos": [
     "ida",
@@ -145,7 +146,8 @@
     "furgo_voz_fred",
     "furgo_voz_pilar",
     "furgo_voz_matias",
-    "furgo_voz_elena"
+    "furgo_voz_elena",
+    "furgo_voz_solo"
    ],
    "sigue": [
     {
@@ -199,6 +201,7 @@
    "dias": [
     3
    ],
+   "siempre": true,
    "sonido": "control"
   },
   {
@@ -249,6 +252,17 @@
    ],
    "auto": "tras_campana",
    "sonido": "papel"
+  }
+ ],
+ "frases": [
+  {
+   "id": "puesto",
+   "carta": "tarea_generador",
+   "opcion": 1,
+   "texto": "He dejado un puesto una vez. Una.",
+   "efectos": [
+    "bandera:d_puesto"
+   ]
   }
  ],
  "rasgosRespaldo": [

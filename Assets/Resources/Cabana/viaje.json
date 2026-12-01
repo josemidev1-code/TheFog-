@@ -219,10 +219,40 @@
       "max": 4
      },
      "cada": {
-      "min": 0.78,
-      "max": 0.98
+      "min": 0.62,
+      "max": 0.76
      },
-     "dura": 0.6
+     "dura": 0.5
+    },
+    {
+     "id": "arranque_sabado",
+     "clips": [
+      "Audio/Sint/generador_tiron"
+     ],
+     "inicio": {
+      "min": 0.34,
+      "max": 0.44
+     },
+     "volumen": {
+      "min": 0.7,
+      "max": 0.8
+     },
+     "tono": {
+      "min": 1.15,
+      "max": 1.3
+     },
+     "dias": [
+      3
+     ],
+     "veces": {
+      "min": 2,
+      "max": 2
+     },
+     "cada": {
+      "min": 0.68,
+      "max": 0.84
+     },
+     "dura": 0.55
     },
     {
      "id": "arranque",
@@ -242,7 +272,6 @@
       "max": 1.3
      },
      "dias": [
-      3,
       4,
       5
      ],
@@ -261,8 +290,8 @@
   {
    "id": "ralenti",
    "segundos": {
-    "min": 0.6,
-    "max": 0.8
+    "min": 0.5,
+    "max": 0.65
    },
    "sonidos": [
     {
@@ -295,8 +324,8 @@
   {
    "id": "carretera",
    "segundos": {
-    "min": 2.2,
-    "max": 3.4
+    "min": 1.4,
+    "max": 2.4
    },
    "espera": true,
    "eventos": true,
@@ -406,7 +435,7 @@
     "min": 1.0,
     "max": 1.4
    },
-   "segundosPorNiebla": 0.1,
+   "segundosPorNiebla": 0.06,
    "sonidos": [
     {
      "id": "racha",
@@ -503,8 +532,8 @@
       "Audio/Inquietante/Crujidos/metal_6"
      ],
      "inicio": {
-      "min": 1.7,
-      "max": 1.9
+      "min": 1.5,
+      "max": 1.7
      },
      "volumen": {
       "min": 0.3,
@@ -518,7 +547,7 @@
       3
      ],
      "sentido": "ida",
-     "dura": 0.5
+     "dura": 0.4
     }
    ]
   },
@@ -621,8 +650,8 @@
   {
    "id": "baja",
    "segundos": {
-    "min": 1.0,
-    "max": 1.25
+    "min": 0.98,
+    "max": 1.15
    },
    "sonidos": [
     {

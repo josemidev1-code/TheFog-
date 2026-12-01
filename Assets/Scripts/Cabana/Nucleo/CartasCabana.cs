@@ -14,6 +14,8 @@ namespace TheFog.Cabana
         public CartaDatos continuacion;
         /// <summary>Evento que va detrás (furgo_voz de Elena → furgo_bulto). null = ninguno.</summary>
         public FamiliaCabana familiaSiguiente;
+        /// <summary>Frases sueltas de Daniel que tocan ahora (PASADO_DANIEL.md): se dicen como pensamiento al cerrar la carta.</summary>
+        public readonly List<string> frases = new List<string>();
     }
 
     /// <summary>
@@ -233,10 +235,16 @@ namespace TheFog.Cabana
         {
             var l = new List<FamiliaCabana>();
             foreach (var f in Lista.De(datos.familias))
-            {
-                if (l.Count >= Math.Max(0, datos.maxEventosViaje)) break;
                 if (f != null && !Lista.Vacia(f.momentos) && f.momentos.Contains(sentido) && Pendiente(f, sentido)) l.Add(f);
-            }
+            // Si no caben todos, se caen primero los que dependen de la suerte y luego los últimos; los «siempre», nunca.
+            int tope = Math.Max(0, datos.maxEventosViaje);
+            for (int pasada = 0; pasada < 2 && l.Count > tope; pasada++)
+                for (int i = l.Count - 1; i >= 0 && l.Count > tope; i--)
+                {
+                    var f = l[i];
+                    bool suerte = f.probabilidad > 0f || f.porNiebla > 0f || f.porDia > 0f;
+                    if (!f.siempre && (pasada == 1 || suerte)) l.RemoveAt(i);
+                }
             return l;
         }
 
@@ -273,6 +281,14 @@ namespace TheFog.Cabana
             e.cartasVistas.Add(c.id);
             if (f != null && f.id != c.id && !e.CartaVista(f.id)) e.cartasVistas.Add(f.id);     // «carta:<evento>» vale para cualquier variante
             if (f != null && !f.Reabre(c.id, opcion)) e.Aplicar("bandera:" + Hecho(f, momento));
+
+            foreach (var fr in Lista.De(datos.frases))
+            {
+                if (fr == null || fr.carta != c.id || (fr.opcion >= 0 && fr.opcion != opcion) || e.Bandera("frase_" + fr.id)) continue;
+                e.Aplicar("bandera:frase_" + fr.id);
+                PuenteGramatica.AplicarTodos(e, fr.efectos, datos);
+                r.frases.Add(Texto.De(fr.texto));
+            }
 
             if (!Texto.Vacio(o.abre))
             {

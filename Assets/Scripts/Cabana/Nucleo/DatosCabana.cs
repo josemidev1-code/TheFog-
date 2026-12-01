@@ -70,6 +70,8 @@ namespace TheFog.Cabana
         public float probabilidad, porNiebla, porDia;
         /// <summary>Veces por día y momento. 0 = una.</summary>
         public int vecesPorDia;
+        /// <summary>true = si toca, sale aunque el negro del viaje vaya lleno (el control del sábado).</summary>
+        public bool siempre;
         /// <summary>true = una sola vez en toda la partida (cualquiera de sus variantes).</summary>
         public bool unaVezPartida;
         /// <summary>true = una vez al día aunque valga para varios momentos (la estufa: por la mañana o por la tarde, no las dos).</summary>
@@ -98,6 +100,21 @@ namespace TheFog.Cabana
             foreach (var s in Lista.De(sigue)) if (s != null && s.variante == variante) return s.familia;
             return null;
         }
+    }
+
+    /// <summary>
+    /// Una frase suelta de Daniel dentro de un evento (PASADO_DANIEL.md, apartado 4): sale una sola vez en la partida, como
+    /// pensamiento, al elegir esa opción de esa carta. El juego no explica nada: solo enseña la pieza.
+    /// </summary>
+    [Serializable]
+    public class FraseSuelta
+    {
+        public string id;
+        public string carta;
+        /// <summary>Índice de la opción; -1 = cualquiera.</summary>
+        public int opcion = -1;
+        public string texto;
+        public List<string> efectos = new List<string>();
     }
 
     /// <summary>Valores de un rasgo de semilla mientras el motor no los ponga (rasgo:&lt;id&gt;==&lt;valor&gt;).</summary>
@@ -140,6 +157,7 @@ namespace TheFog.Cabana
         /// <summary>Objetos de la escena del bosque que hacen de ancla y no son usables de serie (la estufa).</summary>
         public List<AnclaCabana> anclas = new List<AnclaCabana>();
         public List<FamiliaCabana> familias = new List<FamiliaCabana>();
+        public List<FraseSuelta> frases = new List<FraseSuelta>();
         public List<RasgoRespaldo> rasgosRespaldo = new List<RasgoRespaldo>();
         public List<TextoClave> textos = new List<TextoClave>();
 
@@ -221,6 +239,13 @@ namespace TheFog.Cabana
                 ValidaCondiciones(f.ninguna, p + "ninguna: ", err, pendientes);
                 foreach (var g in Lista.De(f.alguna)) ValidaCondiciones(g != null ? g.condiciones : null, p + "alguna: ", err, pendientes);
                 if (!Texto.Vacio(f.rotulo) && !TieneTexto(f.rotulo)) err.Add(p + "falta el texto «" + f.rotulo + "»");
+            }
+            foreach (var fr in Lista.De(frases))
+            {
+                if (fr == null || Texto.Vacio(fr.id) || Texto.Vacio(fr.texto)) { err.Add("frase suelta sin id o sin texto"); continue; }
+                if (cat != null && cat.Carta(fr.carta) == null) err.Add("frase " + fr.id + ": no existe la carta " + fr.carta);
+                foreach (string e in Lista.De(fr.efectos))
+                    if (!PuenteGramatica.MotorEntiendeEfecto(e) && !PuenteGramatica.PuenteEntiendeEfecto(e)) err.Add("frase " + fr.id + ": efecto que no entiende nadie: " + e);
             }
             if (paradasConLuz < 1) err.Add("paradasConLuz debe ser 1 o más");
             return err;
