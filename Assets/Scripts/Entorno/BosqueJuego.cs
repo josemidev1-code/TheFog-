@@ -19,7 +19,8 @@ namespace TheFog.Entorno
     public partial class BosqueJuego : MonoBehaviour
     {
         public enum Sonido { Clic, Puerta, Liquido, Tiron, Rama, Papel, Paso }
-        public enum Fase { Inicio, Diario, Noticia, Acostarse, Durmiendo, Madrugada, Llamada, Vigilancia, Vuelta, Fred, Fin }
+        // Hilo integración: Dias = la partida por días tras la tarjeta de Fred (EnganchePartida.cs); va después de Fin.
+        public enum Fase { Inicio, Diario, Noticia, Acostarse, Durmiendo, Madrugada, Llamada, Vigilancia, Vuelta, Fred, Fin, Dias }
 
         public Font fuenteHud, fuenteNota, fuenteMonitor;
         public float alcance = 2.6f;
@@ -267,6 +268,7 @@ namespace TheFog.Entorno
         public void PuertaBloqueada(PuertaAbatible p)
         {
             if (bloqueado || fase == Fase.Fin) return;
+            if (fase == Fase.Dias) { PuertaDias(); return; }   // Hilo integración: la puerta de noche la lleva el motor
             // Hilo diálogos: con Fred esperando, ir a abrir arranca la conversación (fred_porche.json); la tarjeta va al final
             // de la conversación. Sin el JSON, la entrega acaba aquí como antes.
             if (fredLlamo) { if (!finalizando && !conversando && !HablarConFred()) StartCoroutine(Final()); }
@@ -292,6 +294,7 @@ namespace TheFog.Entorno
         /// <summary>La hora de la partida: 22:31 al empezar (6 min de juego por minuto real) y 04:17 al despertar (4 por minuto).</summary>
         public string HoraTexto()
         {
+            if (fase == Fase.Dias) return HoraDias();   // Hilo integración: la hora de la fase del motor
             float minutos = fase < Fase.Madrugada
                 ? 22f * 60f + 31f + Mathf.Min(86f, Mathf.Max(0f, Time.time - tInicio) * 0.1f)
                 : 4f * 60f + 17f + Mathf.Min(160f, Mathf.Max(0f, Time.time - tMadrugada) / 15f);
@@ -583,7 +586,8 @@ namespace TheFog.Entorno
 
             // 2. Con pantalla abierta o en una cinemática, Daniel ni anda ni mira.
             // Hilo diálogos: también mientras dura una conversación.
-            if (walker != null) walker.congelado = bloqueado || conversando || monitor != null || ui.Abierto != BosqueInterfaz.Modal.Ninguno;
+            // Hilo integración: y con una carta, la puerta o la madrugada en pantalla.
+            if (walker != null) walker.congelado = bloqueado || conversando || PantallaDiasAbierta || monitor != null || ui.Abierto != BosqueInterfaz.Modal.Ninguno;
 
             // 3. Mundo que se mueve solo y línea de teclas.
             TeleLuz();
@@ -605,7 +609,7 @@ namespace TheFog.Entorno
             {
                 tBloqueo = 0f;
                 Debug.LogWarning("[Bosque] Cinemática atascada: se libera al jugador.");
-                if (llamadaHecha)
+                if (llamadaHecha && fase != Fase.Dias)   // Hilo integración: en los días solo se libera al jugador
                 {
                     string hora = HoraTexto();
                     fase = Fase.Fin;
@@ -632,6 +636,8 @@ namespace TheFog.Entorno
             if (ui.ProcesarEntrada()) { ui.aviso = null; Redes(); return; }
             // Hilo diálogos: en conversación las teclas son del DialogoReproductor; aquí no se usa ni se abre nada.
             if (conversando) { mirando = null; ui.aviso = null; VigilarConversacion(); return; }
+            // Hilo integración: la partida por días (cartas, puerta, madrugada); con su pantalla abierta no se usa nada más.
+            if (ActualizarDias()) { mirando = null; ui.aviso = null; return; }
             // 7. Cinemática.
             if (bloqueado) { ui.aviso = null; return; }
 

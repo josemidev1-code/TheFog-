@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hilo integración: prueba del bucle de días SIN Unity. Compila el mismo núcleo que Unity (motor, contrato y
+       Assets/Scripts/Integracion/Nucleo) y lee los mismos JSON de Assets/Resources.
+       Uso (desde tools/integracion):  dotnet run -c Release (proyecto PruebaFlujo), con el número de partidas como argumento -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/Nucleo/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/Contrato/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Integracion/Nucleo/**/*.cs" />
+  </ItemGroup>
+</Project>

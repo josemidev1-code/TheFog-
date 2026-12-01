@@ -47,6 +47,7 @@ namespace TheFog.Entorno
         IEnumerator Start()
         {
             bloqueado = true;
+            Seguro(PrepararPartida);   // Hilo integración: el motor de partida, antes de que la conversación con Fred aplique efectos
             tAyuda = Time.unscaledTime + 16f;
             proximaRama = Time.time + 25f;
             Seguro(() => Corriente(true, false));
@@ -603,7 +604,9 @@ namespace TheFog.Entorno
             yield return Espera(2.5f);
             sonido.Musica(BosqueSonido.Pista.Torre, 0.50f, 4f);
             // Hilo diálogos: la tarjeta de la rama (EngancheFred.cs); sin rama, la de siempre.
-            ui.Tarjeta(TituloFinal(rama), CuerpoFinal(rama, hora), PieFinal(rama));
+            // Hilo integración: si la partida sigue por días, otro pie, y tras la tarjeta empieza el jueves 12.
+            ui.Tarjeta(TituloFinal(rama), CuerpoFinal(rama, hora), PieSiSigue() ?? PieFinal(rama));
+            SeguirConLosDias(rama != null ? rama.final : null);
         }
     }
 }
