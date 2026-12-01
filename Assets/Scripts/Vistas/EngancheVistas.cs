@@ -1,4 +1,5 @@
 using System.Collections;
+using TheFog.Dialogo;
 using TheFog.Integracion;
 using TheFog.Vistas;
 using UnityEngine;
@@ -59,6 +60,7 @@ namespace TheFog.Entorno
             if (i == null || fase != Fase.Dias) return null;
             PrepararVistas();
             if (i == ventana) { var d = CargadorVistas.Ventana; return d != null ? d.rotulo : null; }
+            if (i == tele) { var d = CargadorVistas.Tele; return d != null ? d.rotulo : null; }
             return null;
         }
 
@@ -72,6 +74,7 @@ namespace TheFog.Entorno
             if (VistaFog.Abierta) return true;
             if (i == ventana && CargadorVistas.Ventana != null) { MirarPorLaVentana(); return true; }
             if (calendarioPunto != null && i == calendarioPunto) { MirarElCalendario(); return true; }
+            if (i == tele && CargadorVistas.Tele != null) { VerLaTele(); return true; }
             return false;
         }
 
@@ -92,6 +95,60 @@ namespace TheFog.Entorno
         static int vtnMiradas;
         static bool? vtnFigura;
         static string vtnLinea;
+
+        // ---- La tele (apartado 2.3). El canal se queda donde lo dejó (también tras volver del pueblo).
+        static int teleRuleta;
+
+        void VerLaTele()
+        {
+            var d = CargadorVistas.Tele;
+            if (d.ruleta == null || d.ruleta.Count == 0) return;
+            teleRuleta = Mathf.Clamp(teleRuleta, 0, d.ruleta.Count - 1);
+            var p = Tele(d, false);
+            AbrirVista(p, paso =>
+            {
+                int n = d.ruleta.Count;
+                teleRuleta = ((teleRuleta + paso) % n + n) % n;
+                return Tele(d, true);
+            });
+        }
+
+        PeticionVista Tele(DatosTele d, bool girando)
+        {
+            var ctx = ContextoJuego.Ahora();
+            string canal = d.ruleta[teleRuleta];
+            var prog = ProgramacionTele.Elegir(d, canal, ctx);
+            var p = new PeticionVista { titulo = d.titulo, pie = d.pie, tubo = true };
+            if (prog == null) { p.fondo = d.nieve; return p; }
+            string img = ctx.Rellenar(prog.imagen);
+            if (!RetratosFog.Existe(img) && !string.IsNullOrEmpty(prog.respaldo)) img = ctx.Rellenar(prog.respaldo);
+            p.fondo = img;
+            p.tubo = !prog.apagada;
+            p.pie = prog.apagada && !string.IsNullOrEmpty(d.pieApagada) ? d.pieApagada : d.pie;
+            p.canal = prog.apagada ? null : d.Nombre(canal);
+            float nieve = ProgramacionTele.Nieve(d, prog, ctx);
+            if (nieve > 0f) { p.capas.Add(d.nieve); p.alfas.Add(nieve); }
+            p.rotulo = prog.rotuloDeCartas ? ProgramacionTele.Rotulo(d, ctx, MaticesCarta) : prog.rotulo;
+            p.linea = prog.linea;
+            p.bucle = prog.apagada ? null : prog.bucle;
+            p.volumenBucle = prog.volumen;
+            if (girando) { p.golpe = d.golpeRuleta; p.volumenGolpe = 0.45f; }
+            foreach (string e in prog.efectos) TheFog.Partida.ServicioPartida.Aplicar(e);
+            Debug.Log("[Vistas] Tele: canal «" + canal + "», " + prog.id + " (" + img + ")" + (p.rotulo != null ? " · «" + p.rotulo + "»" : ""));
+            return p;
+        }
+
+        /// <summary>Los matices de una carta del motor (para el rótulo de la noticia).</summary>
+        System.Collections.Generic.IList<System.Collections.Generic.KeyValuePair<System.Collections.Generic.IList<string>, string>> MaticesCarta(string id)
+        {
+            var l = new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<System.Collections.Generic.IList<string>, string>>();
+            var cat = arranque != null ? arranque.Catalogo : null;
+            var c = cat != null ? cat.Carta(id) : null;
+            if (c == null || c.matices == null) return l;
+            foreach (var m in c.matices)
+                if (m != null) l.Add(new System.Collections.Generic.KeyValuePair<System.Collections.Generic.IList<string>, string>(m.condiciones, m.texto));
+            return l;
+        }
 
         // ---- El calendario (apartado 2.2)
         static string calLinea;

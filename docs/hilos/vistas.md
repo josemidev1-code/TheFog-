@@ -12,7 +12,7 @@ UnityEngine (`tools/vistas/comprobar.sh`), y el núcleo puro está probado con .
 | 1 · Transiciones en negro con sonido | sí | sí | composición de miles de negros | **no** |
 | 3 · La ventana | sí | sí | 500 partidas: ninguna vista repetida entre días | **no** |
 | 4 · El calendario | sí | sí | 1.800 calendarios escritos | **no** |
-| 5 · La tele | pendiente | — | — | no |
+| 5 · La tele | sí | sí | todas las horas, canales, días y nieblas | **no** |
 | 6 · Espejo y bidón | pendiente | — | — | no |
 
 ## 1. Transiciones en negro con sonido
@@ -147,6 +147,42 @@ vacías en el rectángulo x 0,08–0,92, y 0,27–0,93 de la imagen, sitio libre
 manuscrita** de licencia libre en `Assets/Resources/Fuentes/Manuscrita.ttf` (letra de lápiz pequeña y recta; ahora sale
 con `SpecialElite`, de máquina de escribir); el **modelo** del calendario colgado (unos 30 × 42 cm, de papel, con una
 chincheta).
+
+## 5. La tele
+
+**Cómo estaba.** Durante los días, la tele solo enseñaba el informativo de la mañana como hoja (`tele_dia`, hilo
+cabaña); después, E sobre ella decía «la tele vuelve…» y nada más.
+
+**Qué cambia para quien juega.** «ver la tele»: pantalla de tubo con rayas de barrido, el número del canal en la
+esquina y el sonido del programa. A y D (o las flechas) giran la ruleta: Primera → nieve → Segunda → nieve. Cada canal
+tiene su programación por hora (las fases del motor):
+
+| Hora | Primera | Segunda |
+|---|---|---|
+| Mañana | Telediario matinal con la noticia del día escrita encima como rótulo | Carta de ajuste |
+| Día | Concurso (la niebla se lo come: nieve encima, más con cada punto) | Documental: el rebaño en el puerto |
+| Tarde | Dibujos | Curso de inglés: rótulo «Lesson twelve» |
+| Noche | Telediario de la noche con la noticia | La película en blanco y negro (`tele_segunda_pelicula_{dia}`: avanza cada noche) |
+| Madrugada | Fin de la emisión | Nieve |
+
+Con niebla 3 o más, nieve en los dos canales; en la Segunda, una vez por partida, la voz del canal 5 cortada
+(`bandera:tele_voz_canal5`, que queda puesta). El sábado, la Primera da deportes por la mañana (con el eco de Pilar o
+Matías si salieron del valle, o el breve del caso de la semilla) y carta de ajuste a deshora. Sin corriente, la tele
+apagada: «Sin corriente, la pantalla solo me devuelve la cocina.» E vuelve. El canal se queda donde se dejó.
+
+**Cómo está hecho.** `Vistas/Nucleo/ProgramacionTele.cs` (puro) con `Resources/Vistas/tele.json`: programas en orden
+(vale el primero que cumpla para el canal sintonizado), con imagen y respaldo, rótulo fijo o de las cartas, nieve con la
+niebla, bucle de sonido y efectos. El rótulo sale de las cartas `tele_dia` y `tele_dia_resto`: lo que hay entre comillas
+«…» en el matiz de hoy (los ecos de `pilar_salio` y `matias_salio` mandan el sábado). Así no hay que hacer una imagen por
+cada noticia. El informativo de la mañana del hilo cabaña sigue saliendo igual, como hoja; la vista es lo de después.
+Nombres de programas inventados: los ids describen lo que se ve, sin programas, presentadores ni marcas.
+
+**Pide.** Imágenes (`Resources/Retratos/`, 960 × 540): `tele_primera_telediario`, `tele_primera_noche` (o se usa la
+matinal), `tele_primera_deportes` (opcional), `tele_primera_concurso`, `tele_primera_dibujos`,
+`tele_segunda_documental`, `tele_segunda_ingles`, `tele_segunda_pelicula` (y, si se quiere que avance,
+`tele_segunda_pelicula_1`…`_3`), `tele_carta`, `tele_nieve`, `tele_fin`, `tele_apagada` (el cristal negro con la cocina
+reflejada). Sonidos (en `faltan` del JSON): la ruleta, el tubo al encender, el tono de la carta de ajuste, un himno
+instrumental propio sin letra y voces de programa sin palabras reconocibles (ahora todos usan `voz_tele_bucle`).
 
 ## Comprobaciones sin Unity
 

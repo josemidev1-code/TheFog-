@@ -37,6 +37,17 @@ namespace TheFog.Vistas
             }
         }
 
+        public static DatosTele Tele
+        {
+            get
+            {
+                bool nuevo = !leidos.ContainsKey("tele");
+                var d = Cargar<DatosTele>("tele");
+                if (nuevo && d != null) foreach (string e in d.Validar()) Debug.LogWarning("[Vistas] tele.json: " + e);
+                return d;
+            }
+        }
+
         public static DatosVentana Ventana
         {
             get
