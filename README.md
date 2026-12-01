@@ -6,17 +6,20 @@ Proyecto Unity 6000.6.8f1 (URP), preparado para compartir los modelos de OneDriv
 
 Guía para otro ordenador: [ABRIR EN CLASE](docs/ABRIR_EN_CLASE.md). Rama actual: `main`.
 
-## Primera versión jugable: Puesto de Daniel
+## Jugar la demo actual
 
-Abre `Assets/Scenes/PuestoDaniel.unity` y pulsa Play. Es la primera escena de Build Settings: turno de noche en la torre de vigilancia, con cámaras, anomalías, apagones, linterna con pilas y niebla. Usa modelos de la carpeta del equipo, modelos generados con Higgsfield y modelos CC0 de Poly Haven. Controles, sistemas, pruebas y pendientes en [docs/puesto-daniel.md](docs/puesto-daniel.md).
+Abre `Assets/Scenes/Bosque.unity` y pulsa Play. Empiezas en el cuartel de Daniel y el prólogo continúa con Fred y la partida por días.
+
+## Prototipo anterior del Puesto de Daniel
+
+Para probar `Assets/Scenes/PuestoDaniel.unity`, desactiva **THE FOG → Play arranca el juego** y pulsa Play. Este prototipo contiene el turno de noche en la torre de vigilancia, con cámaras, anomalías, apagones, linterna con pilas y niebla. Usa modelos de la carpeta del equipo, modelos generados con Higgsfield y modelos CC0 de Poly Haven. Controles, sistemas, pruebas y pendientes en [docs/puesto-daniel.md](docs/puesto-daniel.md).
 
 ## Abrir en este equipo
 
 1. En Unity Hub, entra en **Projects → Add → Add project from disk**.
 2. Selecciona la carpeta `ProyectoUnity` del escritorio (o la raíz del repositorio clonado), la que contiene `Assets`, `Packages` y `ProjectSettings`.
 3. Usa **Unity 6000.6.8f1**, ya instalado en este equipo. Espera a que termine la importación de paquetes y modelos.
-4. Abre `Assets/Scenes/DanielRoom.unity` y pulsa Play: menú dentro del PC y habitación de Daniel.
-5. Nueva partida entra a la habitación. WASD y ratón para moverte; E junto al PC o Esc para volver al terminal. Detalles y límites en `docs/daniel-room-notes.md`.
+4. Abre `Assets/Scenes/Bosque.unity` y pulsa Play. Usa WASD y ratón para moverte y E para interactuar.
 
 Los GLB se importan con el paquete oficial Unity glTFast, fijado a 6.20.0. Sus materiales y texturas permanecen dentro de los originales. Documentación: https://github.com/Unity-Technologies/com.unity.cloud.gltfast/blob/main/Packages/com.unity.cloud.gltfast/Documentation~/ImportEditor.md
 
@@ -36,7 +39,7 @@ Añade esa carpeta desde Unity Hub (**Projects → Add → Add project from disk
 
 Para seguir con el Puesto de Daniel:
 
-1. Abre `Assets/Scenes/PuestoDaniel.unity` (es la primera escena de Build Settings) y pulsa Play.
+1. Abre `Assets/Scenes/PuestoDaniel.unity` con **THE FOG → Play arranca el juego** desactivado y pulsa Play.
 2. Para regenerar la escena desde el menú **THE FOG → Construir Puesto de Daniel**. Sobrescribe la escena: los cambios a mano se pierden.
 3. Para el ejecutable de prueba: **THE FOG → Construir Puesto de Daniel** genera `Builds/PuestoDaniel/TheFog.exe`. La prueba automática es `TheFog.exe -puestoAutotest -puestoOut "<ruta absoluta>/autotest"`; con ruta relativa no se guardan las capturas.
 

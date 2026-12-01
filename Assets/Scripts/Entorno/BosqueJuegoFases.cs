@@ -683,7 +683,7 @@ namespace TheFog.Entorno
 
         Vector3 CaraDeFred() { return fred != null ? fred.transform.position + Vector3.up * 1.58f : posPuerta + Vector3.up * 0.4f; }
 
-        void AbrirAFred()   // sin yield
+        void AbrirPuertaCasa()   // sin yield
         {
             if (puertaCasa == null) return;
             puertaCasa.bloqueada = false;
@@ -736,7 +736,7 @@ namespace TheFog.Entorno
             sonido.SonarEn(BosqueSonido.Efecto.Cerrojo, posPuerta, 0.5f, 12f);
             Seguro(() => { if (fred != null) fred.Apartarse(0.95f); });
             yield return Espera(1.7f);
-            Seguro(AbrirAFred);
+            Seguro(AbrirPuertaCasa);
             yield return Espera(0.9f);
             yield return MirarHacia(CaraDeFred, 0.8f);
             yield return Frases(new[] { BosqueGuion.FredAbrirFuera[1] }, null);

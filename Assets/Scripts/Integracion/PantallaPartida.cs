@@ -26,11 +26,14 @@ namespace TheFog.Integracion
         public static PantallaPartida Crear(GameObject anfitrion)
         {
             var p = anfitrion.GetComponent<PantallaPartida>();
-            return p != null ? p : anfitrion.AddComponent<PantallaPartida>();
+            if (p == null) p = anfitrion.AddComponent<PantallaPartida>();
+            p.juego = anfitrion.GetComponent<BosqueJuego>();
+            return p;
         }
 
         const float PausaTeclas = 0.35f;
 
+        BosqueJuego juego;
         Modo modo = Modo.Nada;
         string origen, titulo, cuerpo, resultado, mirilla, pie, fecha;
         readonly List<string> opciones = new List<string>();
@@ -153,7 +156,7 @@ namespace TheFog.Integracion
             return -1;
         }
 
-        void Update()
+        public void LeerEntrada()
         {
             if (modo == Modo.Nada || Time.frameCount <= frameAbierta + 1) return;
             bool listo = Time.time - tAbierta > PausaTeclas;
@@ -390,7 +393,7 @@ namespace TheFog.Integracion
 
         void OnGUI()
         {
-            if (modo == Modo.Nada) return;
+            if (modo == Modo.Nada || (juego != null && juego.EnPausa)) return;
             if (Event.current == null || Event.current.type != EventType.Repaint) return;
             GUI.depth = -12;                  // encima de BosqueInterfaz (0) y de DialogoPantalla (-10)
             Preparar();

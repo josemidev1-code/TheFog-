@@ -83,9 +83,9 @@
     { "clave": "reaccion_no_abrir", "texto": "Me quedo con la mano en el pestillo un rato largo." },
     { "clave": "madrugada_titulo", "texto": "De madrugada" },
     { "clave": "fin_titulo", "texto": "THE FOG" },
-    { "clave": "fin_cuerpo", "texto": "Sábado, 14 de noviembre de 1987 · {0}" },
-    { "clave": "fin_partida_cuerpo", "texto": "Lunes, 16 de noviembre de 1987 · {0}" },
-    { "clave": "fin_pie", "texto": "Fin de la demo · Continuará\n\nInterfaz: PSX Horror UI Free, heyheythere (CC BY 4.0) · Música: Distant Screams, Rest! (CC BY-SA 4.0)\n\n[ESC] soltar el ratón     [Q] salir" }
+    { "clave": "fin_cuerpo", "texto": "{1} · {0}" },
+    { "clave": "fin_partida_cuerpo", "texto": "{1} · {0}" },
+    { "clave": "fin_pie", "texto": "Fin de la demo · Continuará\n\nInterfaz: PSX Horror UI Free, heyheythere (CC BY 4.0) · Música: Distant Screams, Rest! (CC BY-SA 4.0)\n\n[Esc] o [Q] salir del juego" }
   ],
   "finMatices": [
     { "condiciones": ["vecino:fred:dentro"], "texto": "Fred duerme junto a la estufa, con la gorra puesta." },

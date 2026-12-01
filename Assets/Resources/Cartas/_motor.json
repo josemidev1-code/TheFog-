@@ -75,6 +75,10 @@
       "texto": "Lunes, 16 de noviembre"
     },
     {
+      "clave": "dia_6",
+      "texto": "Martes, 17 de noviembre"
+    },
+    {
       "clave": "fase_manana",
       "texto": "Mañana"
     },

@@ -303,13 +303,17 @@ Antes de empezar:
   No lo he incluido en mis commits porque no es mío. Mi código lo usa, así que al fusionar debe estar (el hilo de
   diálogos lo sube tal cual).
 
-## Audios de esta rama (importante)
+## Audios en main
+
+El 1/12/2026 se generaron los 82 WAV en `Assets/Resources/Audio/Inquietante/`. El generador comprobó niveles y bucles. Queda la escucha en Play.
+
+### Nota histórica de la rama
 
 Los 82 `.wav` de `Assets/Resources/Audio/Inquietante/` no están en esta rama: van por Git LFS y desde la nube no se pudieron subir. El script los genera idénticos en cada ejecución. En un PC con el repositorio:
 
 ```bash
 pip install numpy
-python tools/prepara_audio_inquietante.py
+python tools/prepara_audio_inquietante.py Assets/Resources/Audio
 git add Assets/Resources/Audio/Inquietante
 git commit -m "Hilo sonido: audios generados"
 git push

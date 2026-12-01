@@ -372,6 +372,8 @@ namespace TheFog.EditorTools
             yield return new WaitForSecondsRealtime(1f);
             juego = FindAnyObjectByType<BosqueJuego>();
             if (juego == null) { informe.fallos.Add("No hay BosqueJuego en la escena"); yield break; }
+            var arranque = TheFog.Partida.ArranquePartida.Instancia;
+            if (arranque != null) arranque.ranura = "prueba_automatica_bosque";
             ui = juego.GetComponent<BosqueInterfaz>();
             walker = juego.GetComponent<EntornoWalker>();
             var c = GameObject.Find("CASA DE DANIEL"); var t = GameObject.Find("TORRE DE DANIEL");

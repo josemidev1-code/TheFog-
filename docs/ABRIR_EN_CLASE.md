@@ -13,7 +13,7 @@ git lfs fsck
 
 5. Unity Hub → Añadir → Añadir proyecto desde el disco → selecciona la raíz del clon, la carpeta que contiene Assets, Packages y ProjectSettings. No selecciones solo Assets.
 6. Abre con Unity 6000.6.8f1 y espera la importación. Library se genera de nuevo en cada ordenador y no se descarga de GitHub.
-7. En Unity: Assets → Scenes → DanielRoom.unity, doble clic. Pulsa Play → Nueva partida. WASD y ratón; E para examinar objetos o usar el PC, Esc para volver al terminal. Ajustes está en el monitor.
+7. En Unity: abre Assets → Scenes → Bosque.unity y pulsa Play. WASD y ratón para moverte, E para interactuar y Esc para la pausa.
 
 ## Compartir el trabajo
 Antes de empezar, Unity cerrado: Fetch origin → Pull origin en GitHub Desktop.

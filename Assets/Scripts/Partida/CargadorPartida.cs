@@ -62,10 +62,14 @@ namespace TheFog.Partida
             try
             {
                 string ruta = RutaGuardado(ranura);
-                string tmp = ruta + ".tmp";
-                File.WriteAllText(tmp, json.Escribir(g));
-                if (File.Exists(ruta)) File.Delete(ruta);
-                File.Move(tmp, ruta);
+                string tmp = ruta + "." + Guid.NewGuid().ToString("N") + ".tmp";
+                try
+                {
+                    File.WriteAllText(tmp, json.Escribir(g));
+                    try { File.Move(tmp, ruta); }
+                    catch (IOException) when (File.Exists(ruta)) { File.Replace(tmp, ruta, null); }
+                }
+                finally { if (File.Exists(tmp)) File.Delete(tmp); }
                 return true;
             }
             catch (Exception ex) { error = ex.Message; return false; }

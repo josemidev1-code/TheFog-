@@ -169,7 +169,7 @@ namespace TheFog.Integracion
         public string NoAbrir() { return motor.NoAbrir(); }
 
         // ---- Textos del motor
-        public string TituloDia(int dia) { return motor.Catalogo.T("dia_" + dia); }
+        public string TituloDia(int dia, string fase = null) { return motor.Catalogo.T("dia_" + (fase == "madrugada" ? dia + 1 : dia)); }
         public string TituloFase(string fase) { return motor.Catalogo.T("fase_" + fase); }
     }
 }

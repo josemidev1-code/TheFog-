@@ -155,6 +155,7 @@ namespace TheFog.Entorno
             // Si la pantalla estaba abierta al entrar, el frame es suyo aunque se cierre ahora: la E que la cierra no
             // debe usar también lo que Daniel tenga delante (la puerta, otra vez).
             bool abierta = PantallaDiasAbierta;
+            if (abierta) pantalla.LeerEntrada();
             switch (estadoDias)
             {
                 case EstadoDias.Pausa:
@@ -229,7 +230,7 @@ namespace TheFog.Entorno
             tFaseDias = Time.time;
             Seguro(() => ColocarParaFase(amb));
             Seguro(() => AmbientarDias(amb));
-            ui.Tarjeta(flujo.TituloDia(p.dia), flujo.TituloFase(p.fase) + " · " + horaFase, null);
+            ui.Tarjeta(flujo.TituloDia(p.dia, p.fase), flujo.TituloFase(p.fase) + " · " + horaFase, null);
             yield return Espera(2.8f);
             ui.QuitarTarjeta();
             yield return Espera(0.6f);
@@ -501,7 +502,7 @@ namespace TheFog.Entorno
                     return;
             }
             if (r == null) { RefrescarPuerta(); return; }
-            if (decisionPuerta == "abrir") Seguro(() => { if (puertaCasa != null) { puertaCasa.bloqueada = false; puertaCasa.Abrir(); } sonido.SonarEn(BosqueSonido.Efecto.PuertaAbrir, posPuerta, 0.8f, 20f); });
+            if (decisionPuerta == "abrir") Seguro(AbrirPuertaCasa);
             else if (decisionPuerta == "manta") Seguro(() => sonido.SonarEn(BosqueSonido.Efecto.PuertaAbrir, ventana != null ? ventana.transform.position : posPuerta, 0.4f, 15f));
             pantalla.MostrarResultado(r, datosInt.T("pie_seguir"));
             estadoDias = EstadoDias.ResultadoPuerta;
@@ -525,7 +526,7 @@ namespace TheFog.Entorno
         void EnsenarMadrugada(PasoDias p)
         {
             string cuerpo = p.lineas != null ? string.Join("\n\n", p.lineas.ToArray()) : string.Empty;
-            pantalla.MostrarPagina(datosInt.T("madrugada_titulo"), flujo.TituloDia(p.dia) + " · " + HoraDias(), cuerpo, datosInt.T("pie_seguir"));
+            pantalla.MostrarPagina(datosInt.T("madrugada_titulo"), flujo.TituloDia(p.dia, p.fase) + " · " + HoraDias(), cuerpo, datosInt.T("pie_seguir"));
             sonido.Sonar(BosqueSonido.Efecto.Papel, 0.5f);
             estadoDias = EstadoDias.Pagina;
         }
@@ -553,7 +554,7 @@ namespace TheFog.Entorno
             yield return Fundido(Mathf.Clamp01(ui.negro), 1f, 2f);
             string hora = HoraDias();
             var l = new List<string>();
-            l.Add(datosInt.T(partidaTerminada ? "fin_partida_cuerpo" : "fin_cuerpo", hora));
+            l.Add(datosInt.T(partidaTerminada ? "fin_partida_cuerpo" : "fin_cuerpo", hora, flujo.TituloDia(pasoDias.dia, pasoDias.fase)));
             l.AddRange(datosInt.MaticesFin(flujo.Estado));
             fase = Fase.Fin;                  // desde aquí, Update solo atiende [ESC] y [Q]
             ui.aviso = null; ui.accesos = false; ui.hora = null;
