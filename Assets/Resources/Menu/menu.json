@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "nota": "Hilo menú: textos de servicio del menú principal, la pausa, los ajustes y los avisos del guardado. No son texto de la historia. El aviso de contenido y la tarjeta de ayuda (024, 112) están en Resources/Finales/finales.json (lista «avisos», hilo finales) y se enseñan con PantallaAviso.",
+  "titulo": "THE FOG",
+  "textos": [
+    { "clave": "continuar", "texto": "CONTINUAR" },
+    { "clave": "nueva", "texto": "NUEVA PARTIDA" },
+    { "clave": "ajustes", "texto": "AJUSTES" },
+    { "clave": "ayuda", "texto": "SI LO NECESITAS" },
+    { "clave": "salir", "texto": "SALIR" },
+
+    { "clave": "pausa_titulo", "texto": "PAUSA" },
+    { "clave": "reanudar", "texto": "REANUDAR" },
+    { "clave": "ir_menu", "texto": "MENÚ PRINCIPAL" },
+    { "clave": "salir_juego", "texto": "SALIR DEL JUEGO" },
+
+    { "clave": "pregunta_nueva", "texto": "Hay una partida empezada. Si empiezas otra, se pierde." },
+    { "clave": "pregunta_menu", "texto": "¿Volver al menú principal? Se conserva lo guardado tras la última decisión." },
+    { "clave": "pregunta_salir", "texto": "¿Salir del juego? Se conserva lo guardado tras la última decisión." },
+    { "clave": "pregunta_salir_menu", "texto": "¿Salir del juego?" },
+    { "clave": "no", "texto": "NO" },
+    { "clave": "si_nueva", "texto": "EMPEZAR OTRA" },
+    { "clave": "si_menu", "texto": "VOLVER AL MENÚ" },
+    { "clave": "si_salir", "texto": "SALIR" },
+
+    { "clave": "guardado_corrupto", "texto": "La partida guardada no se puede leer. Puedes empezar una nueva." },
+    { "clave": "guardado_version", "texto": "La partida guardada es de otra versión del juego y no se puede continuar. Puedes empezar una nueva." },
+    { "clave": "guardado_detalle", "texto": "({0})" },
+    { "clave": "entendido", "texto": "ENTENDIDO" },
+    { "clave": "cargando", "texto": "…" },
+
+    { "clave": "ajustes_titulo", "texto": "AJUSTES" },
+    { "clave": "volumen", "texto": "VOLUMEN" },
+    { "clave": "sensibilidad", "texto": "SENSIBILIDAD" },
+    { "clave": "pantalla", "texto": "PANTALLA COMPLETA" },
+    { "clave": "resolucion", "texto": "RESOLUCIÓN" },
+    { "clave": "brillo", "texto": "BRILLO" },
+    { "clave": "subtitulos", "texto": "SUBTÍTULOS" },
+    { "clave": "valor_si", "texto": "SÍ" },
+    { "clave": "valor_no", "texto": "NO" },
+    { "clave": "sub_0", "texto": "NORMALES" },
+    { "clave": "sub_1", "texto": "GRANDES" },
+    { "clave": "sub_2", "texto": "MUY GRANDES" },
+    { "clave": "volver", "texto": "VOLVER" },
+
+    { "clave": "pie_teclado", "texto": "[W] [S] elegir     [A] [D] cambiar     [E] aceptar     [ESC] volver" },
+    { "clave": "pie_mando", "texto": "cruceta: elegir y cambiar     A: aceptar     B: volver" },
+
+    { "clave": "semilla_titulo", "texto": "SEMILLA FIJA (depuración)" },
+    { "clave": "semilla_ayuda", "texto": "Números y [INTRO]. Vacío o 0: cada partida, una nueva. [F8] cerrar." },
+    { "clave": "semilla_fijada", "texto": "semilla fija {0}" }
+  ]
+}

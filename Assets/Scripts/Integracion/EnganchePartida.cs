@@ -554,6 +554,9 @@ namespace TheFog.Entorno
 
         // ------------------------------------------------------------ Final de la demo
 
+        /// <summary>Hilo menú: lo implementa Assets/Scripts/Menu/CierreDemoBosque.cs (sin él, la tarjeta de siempre).</summary>
+        partial void CierreDeLaDemo(bool partidaTerminada, ref IEnumerator secuencia);
+
         IEnumerator FinDias(bool partidaTerminada)
         {
             bloqueado = true;
@@ -561,6 +564,10 @@ namespace TheFog.Entorno
             if (ui.Abierto != BosqueInterfaz.Modal.Ninguno) ui.Cerrar();
             arranque.GuardarPartida();
             yield return Fundido(Mathf.Clamp01(ui.negro), 1f, 2f);
+            // Hilo menú: el cierre de la demo del guion (demo_cierre: tarjeta, posdata, Varela y «Continuará»), si está.
+            IEnumerator cierre = null;
+            CierreDeLaDemo(partidaTerminada, ref cierre);
+            if (cierre != null) { yield return cierre; yield break; }
             string hora = HoraDias();
             var l = new List<string>();
             l.Add(datosInt.T(partidaTerminada ? "fin_partida_cuerpo" : "fin_cuerpo", hora, flujo.TituloDia(pasoDias.dia, pasoDias.fase)));
