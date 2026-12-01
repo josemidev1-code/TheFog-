@@ -176,6 +176,7 @@ namespace TheFog.Entorno
                 // Las pisadas sobre hojas del pack antiguo son un soplo de ruido blanco: sin los agudos suenan a suelo.
                 if (filtrosPasos[turnoPaso] != null) filtrosPasos[turnoPaso].cutoffFrequency = !real && s == Superficie.Hojas ? CorteHojas : 22000f;
                 f.Play();
+                if (inquietante != null) inquietante.AlPisar(s, volumen);   // Hilo sonido: peso, ropa, crujidos y pasos que no coinciden
             }
             catch (System.Exception x) { Fallo("Paso", x); }
         }
@@ -425,6 +426,7 @@ namespace TheFog.Entorno
         };
         readonly int[] ultimaPisada = { -1, -1, -1, -1, -1 };
         bool pasosCargados;
+        TheFog.Sonido.SonidoInquietante inquietante;        // Hilo sonido: reverberación por espacio, capas de pisada y silencio dinámico
 
         void Awake()
         {
@@ -469,6 +471,12 @@ namespace TheFog.Entorno
             Mundo();
             for (int i = 0; i < puntuales.Length; i++) Puntual(i);
             CargarReales();
+            // Hilo sonido: la sala (AudioReverbZone que sigue al oyente) no debe mojar la música, los lechos ni la interfaz.
+            musica[0].reverbZoneMix = 0f; musica[1].reverbZoneMix = 0f;
+            for (int i = 0; i < NLechos; i++) lechos[i].reverbZoneMix = 0f;
+            efectos.reverbZoneMix = 0f; efectosTono.reverbZoneMix = 0f;
+            try { inquietante = TheFog.Sonido.SonidoInquietante.Enganchar(this); }   // Hilo sonido
+            catch (System.Exception x) { inquietante = null; Fallo("Hilo sonido", x); }
         }
 
         /// <summary>El objeto raíz del que cuelga todo lo que suena en un punto del mundo. Se rehace si alguien lo destruye.</summary>
@@ -636,7 +644,7 @@ namespace TheFog.Entorno
                 var f = lechos[i];
                 if (f == null) continue;
                 lechoNivel[i] = Hacia(lechoNivel[i], lechoObjetivo[i], lechoVel[i], dt);
-                f.volume = lechoNivel[i] * FactorTecho(i, techo) * va;
+                f.volume = lechoNivel[i] * FactorTecho(i, techo) * va * (inquietante != null ? inquietante.FactorLecho(i) : 1f);
                 // Lo de fuera, oído desde dentro, pierde los agudos: queda el rumor.
                 if (lechoFiltro[i] != null) lechoFiltro[i].cutoffFrequency = 22000f * Mathf.Pow(CorteLechoDentro / 22000f, techo);
                 if (lechoNivel[i] <= Minimo && lechoObjetivo[i] <= Minimo && f.isPlaying) f.Stop();
