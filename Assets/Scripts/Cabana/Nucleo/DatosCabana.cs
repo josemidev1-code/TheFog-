@@ -154,6 +154,9 @@ namespace TheFog.Cabana
         /// que el hilo valdara-degrada ponga las paradas en sus sitios.</summary>
         public bool cartasDelMotorEnPueblo = true;
         public float primeraCartaPueblo = 40f, entreCartasPueblo = 55f;
+        /// <summary>Puente provisional (EstanciaValdara): cada puerta distinta a la que Daniel llama en Valdara cuenta como una
+        /// parada. Ponerlo a false cuando los diálogos del pueblo apunten sus paradas (cuenta:paradas_hoy+1).</summary>
+        public bool paradaAlLlamar = true;
         /// <summary>Objetos de la escena del bosque que hacen de ancla y no son usables de serie (la estufa).</summary>
         public List<AnclaCabana> anclas = new List<AnclaCabana>();
         public List<FamiliaCabana> familias = new List<FamiliaCabana>();

@@ -13,6 +13,7 @@
  "confirmarSegundos": 6.0,
  "maxEventosViaje": 2,
  "cartasDelMotorEnPueblo": true,
+ "paradaAlLlamar": true,
  "primeraCartaPueblo": 40.0,
  "entreCartasPueblo": 55.0,
  "anclas": [
@@ -343,6 +344,10 @@
   {
    "clave": "furgo_confirmar_vuelta",
    "texto": "Si arranco, lo que no haya visto hoy se queda sin ver."
+  },
+  {
+   "clave": "furgo_aun_no",
+   "texto": "Todavía no."
   },
   {
    "clave": "furgo_hoy_no",

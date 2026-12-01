@@ -48,6 +48,7 @@ namespace TheFog.Entorno
         {
             bloqueado = true;
             Seguro(PrepararPartida);   // Hilo integración: el motor de partida, antes de que la conversación con Fred aplique efectos
+            if (ReanudarTrasViaje()) yield break;   // Hilo cabaña: Daniel vuelve del pueblo en la furgoneta; el prólogo ya pasó
             tAyuda = Time.unscaledTime + 16f;
             proximaRama = Time.time + 25f;
             Seguro(() => Corriente(true, false));

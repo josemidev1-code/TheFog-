@@ -22,5 +22,7 @@
     <Compile Include="../../../Assets/Scripts/Sonido/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Valdara/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Cabana/**/*.cs" />
+    <!-- La prueba automática del bosque también toca este hilo (CabanaSinViaje). -->
+    <Compile Include="../../../Assets/Tests/BosquePruebaDriver.cs" />
   </ItemGroup>
 </Project>
