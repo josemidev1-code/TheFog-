@@ -202,6 +202,7 @@ namespace TheFog.Cabana
                     var textos = new List<string>();
                     var libres = new List<bool>();
                     for (int i = 0; i < c.opciones.Count; i++) { textos.Add(c.opciones[i].texto); libres.Add(cartas.Disponible(c, i)); }
+                    pantalla.PapelDeCarta(c.id, c.papel);     // Hilo interfaz: el papel según el origen de la carta
                     pantalla.MostrarCarta(f.origen, c.titulo, texto, textos, libres, cartas.datos.T("pie_opciones"), c.alucinacion, c.imagen);     // Hilo diálogos 2: imagen de la carta
                     if (c.presionSegundos > 0f) pantalla.Tiempo(1f);
                     float t0 = Time.time;

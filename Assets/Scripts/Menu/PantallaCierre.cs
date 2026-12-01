@@ -92,7 +92,8 @@ namespace TheFog.Menu
             try { serif = Font.CreateDynamicFontFromOSFont(new[] { "Georgia", "Times New Roman", "Liberation Serif", "DejaVu Serif" }, 64); } catch { }
             sTitulo = E(barlowB, h / 24f, TextAnchor.MiddleCenter);
             sLinea = E(barlow, h / 27f, TextAnchor.UpperCenter); sLinea.wordWrap = true;
-            sPapel = E(maquina != null ? maquina : barlow, h / 30f, TextAnchor.UpperLeft); sPapel.wordWrap = true;
+            // Hilo interfaz: la posdata, con la letra de Daniel (CARTAS_SOFIA.md, apartado 5), en papel de verdad.
+            sPapel = E(TheFog.Interfaz.PapelFog.Manuscrita != null ? TheFog.Interfaz.PapelFog.Manuscrita : barlow, h / 28f * TheFog.Interfaz.PapelFog.Tam(TheFog.Interfaz.Letra.Daniel), TextAnchor.UpperLeft); sPapel.wordWrap = true;
             sDebajo = E(barlow, h / 34f, TextAnchor.UpperLeft); sDebajo.wordWrap = true;
             sOrigen = E(barlowB, h / 46f, TextAnchor.MiddleCenter);
             sVoz = E(barlow, h / 28f, TextAnchor.UpperCenter); sVoz.wordWrap = true;
@@ -150,13 +151,14 @@ namespace TheFog.Menu
                     float hd = string.IsNullOrEmpty(debajo) ? 0f : sDebajo.CalcHeight(new GUIContent(debajo), anchoP - 2 * m);
                     float alto = hc + 2 * m, y = (H - alto - hd - H * 0.05f) * 0.5f;
                     var papel = new Rect(xp, y, anchoP, alto);
-                    var previo = GUI.color;
-                    GUI.color = new Color(0.66f, 0.62f, 0.52f, a * 0.92f);
-                    GUI.DrawTexture(papel, Texture2D.whiteTexture);
-                    GUI.color = new Color(0.30f, 0.26f, 0.18f, a * 0.25f);       // la mancha de humedad de una esquina
-                    GUI.DrawTexture(new Rect(papel.xMax - papel.width * 0.3f, papel.yMax - papel.height * 0.25f, papel.width * 0.3f, papel.height * 0.25f), Texture2D.whiteTexture);
-                    GUI.color = previo;
-                    Texto(new Rect(xp + m, y + m, anchoP - 2 * m, hc), cuerpo, sPapel, new Color(0.10f, 0.09f, 0.08f), a);
+                    // Hilo interfaz: papel de carta generado (fibras, cantos gastados, sombra tramada, luz del flexo), un pelo
+                    // girado, con la mancha de humedad en una esquina y la letra de Daniel.
+                    var antesHoja = TheFog.Interfaz.PapelFog.Hoja(papel, TheFog.Interfaz.TipoPapel.Hueso, 1105, -0.9f, a, Color.white);
+                    TheFog.Interfaz.PapelFog.Mancha(new Vector2(papel.xMax - papel.width * 0.12f, papel.yMax - papel.height * 0.12f), papel.width * 0.16f,
+                                                    new Color(0.30f, 0.26f, 0.18f), 0.25f * a, 1105, false);
+                    TheFog.Interfaz.PapelFog.Escribir(new Rect(xp + m, y + m, anchoP - 2 * m, hc), cuerpo, sPapel, TheFog.Interfaz.Letra.Daniel,
+                                                      TheFog.Interfaz.PapelFog.Tinta(TheFog.Interfaz.Letra.Daniel), a, TextAnchor.UpperLeft, true);
+                    GUI.matrix = antesHoja;
                     if (hd > 0f)
                     {
                         float ad = Mathf.Clamp01((Segundos - 2.2f) / 1.2f);

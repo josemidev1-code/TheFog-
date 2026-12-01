@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using TheFog.Entorno;
+using TheFog.Interfaz;
 using TheFog.Puesto;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,6 +14,9 @@ namespace TheFog.Cabana
     /// Lo tachado («~~así~~») se escribe y se tacha con una raya: se lee lo que Daniel no quiso decir.
     /// Opcionalmente, opciones debajo del texto (1–9, W/S o flechas, E/Intro). Sin opciones, E/Intro sigue.
     /// No sabe nada del motor: quien la usa lee TomarEleccion() y TomarSeguir().
+    /// Hilo interfaz: la hoja es de papel de verdad (PapelFog): la carta 1 de Sofía en cuartilla, las otras en papel de
+    /// carta, el borrador de Daniel en la hoja de su libreta; letra de Sofía (azul, redonda) o de Daniel (lápiz, pequeña);
+    /// lo tachado, con una raya de lápiz. Las opciones, apuntadas a mano en una cuartilla al lado, y la marcada rodeada.
     /// </summary>
     public class HojaCabana : MonoBehaviour
     {
@@ -42,6 +46,20 @@ namespace TheFog.Cabana
                               cAmbar = new Color(0.91f, 0.71f, 0.40f), cRojo = new Color(0.84f, 0.22f, 0.16f);
 
         public bool Abierta { get { return abierta; } }
+
+        // Hilo interfaz: papel y letra según de quién es la hoja (por el id de su imagen).
+        readonly OpcionesFog escritas = new OpcionesFog();
+        Letra letraHecha = (Letra)(-1);
+
+        void PapelYLetra(out TipoPapel papel, out Letra letra)
+        {
+            string id = (imagen ?? string.Empty).ToLowerInvariant();
+            if (id.Contains("sofia")) { letra = Letra.Sofia; papel = id.EndsWith("_1") ? TipoPapel.Cuartilla : TipoPapel.Hueso; }
+            else if (id.Contains("abuelo")) { letra = Letra.Abuelo; papel = TipoPapel.Cuartilla; }
+            else if (id.Contains("daniel_2")) { letra = Letra.Daniel; papel = TipoPapel.Libreta; }
+            else if (id.Contains("daniel") || id.Contains("sobre")) { letra = Letra.Daniel; papel = TipoPapel.Hueso; }
+            else { letra = Letra.Daniel; papel = TipoPapel.Cuartilla; }
+        }
 
         public void Mostrar(string imagen, string titulo, string fecha, string texto, IList<string> opciones, IList<bool> libres, string pie)
         {
@@ -180,8 +198,19 @@ namespace TheFog.Cabana
                 papel = new Rect((w - ancho) * 0.5f, h * 0.04f, ancho, h * 0.92f);
                 if (opciones.Count > 0) papel.x = w * 0.08f;   // con opciones, el papel a la izquierda y ellas a la derecha
             }
-            var tp = UiFog.Textura("UI/papel");
-            if (tp != null) GUI.DrawTexture(papel, tp, ScaleMode.StretchToFill, true); else Caja(papel, cPapel);
+            // Hilo interfaz: papel de verdad, algo girado, con la letra de quien escribe.
+            TipoPapel tipo; Letra letra;
+            PapelYLetra(out tipo, out letra);
+            if (letra != letraHecha)
+            {
+                letraHecha = letra; cacheLineas = null;
+                sTexto.font = PapelFog.Fuente(letra);
+                sTitulo.font = PapelFog.Fuente(letra);
+            }
+            Color tinta = PapelFog.Tinta(letra);
+            sTexto.normal.textColor = tinta; sTitulo.normal.textColor = tinta;
+            int semillaHoja = PapelFog.Semilla(imagen ?? titulo);
+            Matrix4x4 antesHoja = PapelFog.Hoja(papel, tipo, semillaHoja, ((semillaHoja % 5) - 2) * 0.4f, 1f, Color.white);
 
             float m = papel.width * 0.09f;
             Rect dentro = new Rect(papel.x + m, papel.y + m * 0.8f, papel.width - 2f * m, papel.height - 1.6f * m);
@@ -218,29 +247,34 @@ namespace TheFog.Cabana
             sTexto.fontSize = tamTexto;
             Pintar(cacheLineas, cuerpo.x, cuerpo.y);
             sTexto.fontSize = Mathf.Max(13, Mathf.RoundToInt(h / 40f));
+            GUI.matrix = antesHoja;                                  // Hilo interfaz
 
-            // Opciones (fuera del papel, a la derecha o debajo de la imagen) y pie.
+            // Hilo interfaz: opciones escritas a mano, sin panel: en una cuartilla al lado del papel (la marcada se rodea a
+            // lápiz) o, con imagen, debajo de ella sobre lo oscuro (la marcada se subraya). Pie con las teclas dibujadas.
             if (opciones.Count > 0)
             {
-                Rect zonaOpc = img != null ? new Rect(w * 0.06f, h * 0.94f - altoOpc - h * 0.05f, w * 0.50f, altoOpc)
-                                           : new Rect(papel.xMax + w * 0.04f, h * 0.5f - altoOpc * 0.5f, w - papel.xMax - w * 0.08f, altoOpc);
-                if (img != null) Caja(new Rect(zonaOpc.x - h * 0.02f, zonaOpc.y - h * 0.015f, zonaOpc.width, zonaOpc.height + h * 0.03f), new Color(0.05f, 0.05f, 0.04f, 0.85f));
-                float alto = sOpcion.fontSize * 1.45f;
-                for (int i = 0; i < opciones.Count; i++)
+                float e = PapelFog.Escala;
+                if (img != null)
                 {
-                    Rect r = new Rect(zonaOpc.x, zonaOpc.y + i * alto, zonaOpc.width, alto);
-                    bool libre = Libre(i);
-                    sOpcion.normal.textColor = !libre ? cApagado * 0.8f : (i == marcada ? cAmbar : cTexto);
-                    if (i == marcada && libre) Caja(new Rect(r.x - sOpcion.fontSize * 0.6f, r.y + alto * 0.35f, sOpcion.fontSize * 0.3f, alto * 0.3f), cRojo);
-                    GUI.Label(r, (i + 1) + ".  " + opciones[i], sOpcion);
+                    Rect zonaOpc = new Rect(w * 0.06f, 0f, w * 0.50f, 0f);
+                    zonaOpc.height = escritas.Medir(opciones, zonaOpc.width);
+                    zonaOpc.y = h * 0.90f - zonaOpc.height;
+                    escritas.Dibujar(zonaOpc, opciones, Libre, marcada, -1, -1f, 1f, true, 515);
                 }
-                sOpcion.normal.textColor = cTexto;
+                else
+                {
+                    float anchoNota = Mathf.Min(w - papel.xMax - w * 0.06f, 150 * e);
+                    float altoOpc2 = escritas.Medir(opciones, anchoNota - 20 * e);
+                    Rect nota = new Rect(papel.xMax + w * 0.03f, h * 0.5f - (altoOpc2 + 24 * e) * 0.5f, anchoNota, altoOpc2 + 24 * e);
+                    Matrix4x4 antesNota = PapelFog.Hoja(nota, TipoPapel.Cuartilla, 616, 1.8f, 1f, Color.white);
+                    escritas.Dibujar(new Rect(nota.x + 10 * e, nota.y + 12 * e, nota.width - 20 * e, altoOpc2), opciones, Libre, marcada, -1, -1f, 1f, false, 616);
+                    GUI.matrix = antesNota;
+                }
             }
             if (!string.IsNullOrEmpty(pie))
             {
-                medida.text = pie;
-                Vector2 t = sPie.CalcSize(medida);
-                GUI.Label(new Rect((w - t.x) * 0.5f, h * 0.965f - t.y * 0.5f, t.x, t.y), pie, sPie);
+                float lado = PapelFog.LadoTecla(sPie);
+                PapelFog.Pie(new Rect(0f, h * 0.965f - lado * 0.5f, w, lado), pie, sPie, cApagado, 1f, TextAnchor.MiddleCenter, true);
             }
         }
 
@@ -305,7 +339,9 @@ namespace TheFog.Cabana
                     if (p.tachado)
                     {
                         float largo = p.ancho + (p.tachaHueco ? espacio : 0f);
-                        Caja(new Rect(x0 + p.x - 1f, y0 + l.y + t.y * 0.52f, largo + 2f, grueso), cTinta);
+                        // Hilo interfaz: la raya del tachado, a lápiz y algo torcida.
+                        float yT = y0 + l.y + t.y * 0.52f;
+                        PapelFog.Trazo(new Vector2(x0 + p.x - 1f, yT + grueso * 0.3f), new Vector2(x0 + p.x + largo + 1f, yT - grueso * 0.3f), grueso, sTexto.normal.textColor, 1f);
                     }
                 }
         }

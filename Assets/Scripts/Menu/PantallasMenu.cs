@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TheFog.Interfaz;
 using TheFog.Muerte;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,6 +11,8 @@ namespace TheFog.Menu
     /// Hilo menú: las pantallas del menú, las mismas para el menú principal y para la pausa: la lista, los ajustes, una
     /// pregunta (sí / no), un aviso y, solo en el principal, la semilla fija (F8). Teclado, ratón y mando.
     /// Quien lo usa llama a Actualizar() en Update y a Dibujar() en OnGUI, y rellena las acciones.
+    /// Hilo interfaz: cada pantalla es una hoja de la libreta de Daniel, escrita a lápiz, con la opción marcada rodeada; las
+    /// que no se pueden elegir, tachadas. Los rectángulos del ratón salen de lo que se pinta. Entradas, como estaban.
     /// </summary>
     public class PantallasMenu
     {
@@ -308,106 +311,141 @@ namespace TheFog.Menu
             // Pie: las teclas del aparato que se esté usando.
             string pie = d.T(entrada.usaMando ? "pie_mando" : "pie_teclado");
             float hp = PintorMenu.Alto(PintorMenu.sPie);
-            PintorMenu.Texto(new Rect(x, H - 18f * e - hp, W - 2 * x, hp), pie, PintorMenu.sPie, PintorMenu.Gris, a * 0.75f);
+            // Hilo interfaz: las [X] del pie, como teclas de máquina de escribir.
+            PapelFog.Pie(new Rect(x, H - 18f * e - hp, W - 2 * x, hp), pie, PintorMenu.sPie, PintorMenu.Gris, a * 0.75f, TextAnchor.MiddleLeft, true);
             if (modo == Modo.Principal && AjustesJuego.SemillaFija > 0)
                 PintorMenu.Texto(new Rect(x, H - 18f * e - hp, W - 2 * x, hp), d.T("semilla_fijada", AjustesJuego.SemillaFija), PintorMenu.sPie, PintorMenu.Rojo, a * 0.8f, TextAnchor.MiddleRight);
         }
 
+        // Hilo interfaz: tinta y marca de las hojas del menú.
+        static readonly Color cTinta = PapelFog.Grafito, cTintaClara = PapelFog.GrafitoClaro;
+        int marcaAntes = -1; Pantalla pantallaAntes; float tMarca;
+
+        float ProgresoMarca(int m)
+        {
+            if (m != marcaAntes || pantalla != pantallaAntes) { marcaAntes = m; pantallaAntes = pantalla; tMarca = Time.unscaledTime; }
+            return Mathf.Clamp01((Time.unscaledTime - tMarca) / 0.22f);
+        }
+
         void DibujarLista(float x, float y, float a)
         {
-            float e = PintorMenu.Escala, ho = PintorMenu.Alto(PintorMenu.sOpcion), hd = PintorMenu.Alto(PintorMenu.sDetalle);
+            float e = PlanoE(), ho = PintorMenu.Alto(PintorMenu.sMano), hd = PintorMenu.Alto(PintorMenu.sManoDetalle);
+            // La hoja: se mide antes la lista para que la abrace.
+            float alto = 0f, ancho = 200f * e;
+            for (int i = 0; i < lista.Count; i++)
+            {
+                alto += ho + (string.IsNullOrEmpty(lista[i].detalle) ? 0f : hd) + 4f * e;
+                ancho = Mathf.Max(ancho, PintorMenu.Ancho(PintorMenu.sMano, lista[i].texto), PintorMenu.Ancho(PintorMenu.sManoDetalle, lista[i].detalle));
+            }
+            PintorMenu.Hoja(new Rect(x - 28f * e, y - 18f * e, ancho + 70f * e, alto + 34f * e), a, 2025);
+            float pm = ProgresoMarca(marcada);
             for (int i = 0; i < lista.Count; i++)
             {
                 var o = lista[i];
                 bool m = i == marcada && pantalla == Pantalla.Lista;
-                string t = PintorMenu.Espaciado(o.texto);
-                float w = PintorMenu.Ancho(PintorMenu.sOpcion, t);
-                var r = new Rect(x, y, Mathf.Max(w, 220f * e), ho);
+                float w = PintorMenu.Ancho(PintorMenu.sMano, o.texto);
+                var r = new Rect(x, y, Mathf.Max(w, 200f * e), ho);
                 rects.Add(new Rect(r.x - 10f * e, r.y, r.width + 20f * e, ho + (string.IsNullOrEmpty(o.detalle) ? 0f : hd)));
-                Color c = !o.libre ? PintorMenu.Apagado : (m ? PintorMenu.Calido : PintorMenu.Gris);
-                float am = m ? PintorMenu.Temblor(i * 3.1f) : 0.85f;
-                if (m) PintorMenu.Raya(new Rect(x - 18f * e, y + ho * 0.5f - Mathf.Max(1f, e), 10f * e, Mathf.Max(1f, 2f * e)), PintorMenu.Calido, a * am);
-                PintorMenu.Texto(r, t, PintorMenu.sOpcion, c, a * am);
+                PintorMenu.Mano(r, o.texto, PintorMenu.sMano, cTinta, a * (!o.libre ? 0.35f : m ? 1f : 0.78f));
+                if (!o.libre) PapelFog.Trazo(new Vector2(x - 2f * e, y + ho * 0.55f), new Vector2(x + w + 2f * e, y + ho * 0.5f), PapelFog.Grosor, cTinta, a * 0.45f);
+                if (m) PapelFog.Circulo(new Rect(x - 2f * e, y + 2f * e, w + 4f * e, ho - 4f * e), cTinta, a * 0.85f, 31 + i, pm);
                 y += ho;
                 if (!string.IsNullOrEmpty(o.detalle))
                 {
-                    PintorMenu.Texto(new Rect(x, y - 2f * e, Screen.width - x, hd), o.detalle, PintorMenu.sDetalle, m ? PintorMenu.Hueso : PintorMenu.Gris, a * (m ? 0.8f : 0.55f));
+                    PintorMenu.Mano(new Rect(x + 6f * e, y - 3f * e, Screen.width - x, hd), o.detalle, PintorMenu.sManoDetalle, cTintaClara, a * (m ? 0.9f : 0.6f));
                     y += hd;
                 }
-                y += 6f * e;
+                y += 4f * e;
             }
         }
+
+        /// <summary>Escala de las medidas del menú (1 a 720 px), la misma que usa el resto de esta clase.</summary>
+        static float PlanoE() { return PintorMenu.Escala; }
 
         void DibujarAjustes(float x, float a)
         {
             float W = Screen.width, H = Screen.height, e = PintorMenu.Escala;
             float hc = PintorMenu.Alto(PintorMenu.sCabecera);
             PintorMenu.Texto(new Rect(x - 4f * e, H * 0.20f - hc * 0.5f, W, hc), PintorMenu.Espaciado(d.T("ajustes_titulo")), PintorMenu.sCabecera, PintorMenu.Hueso, a * PintorMenu.Temblor(5f));
-            float ho = PintorMenu.Alto(PintorMenu.sOpcion), y = H * 0.33f, xv = x + Mathf.Max(260f * e, W * 0.30f);
-            float wv = Mathf.Max(180f * e, W * 0.20f), wf = PintorMenu.Ancho(PintorMenu.sOpcion, "‹") + 14f * e;
+            float ho = PintorMenu.Alto(PintorMenu.sMano), y = H * 0.33f, xv = x + Mathf.Max(230f * e, W * 0.26f);
+            float wv = Mathf.Max(170f * e, W * 0.19f), wf = PintorMenu.Ancho(PintorMenu.sMano, "‹") + 14f * e;
+            // La hoja de los ajustes.
+            PintorMenu.Hoja(new Rect(x - 28f * e, y - 16f * e, xv + wv - x + 56f * e, FilasAjustes * (ho + 5f * e) + ho * 0.5f + 30f * e), a, 2026);
+            float pm = ProgresoMarca(marcada);
             for (int i = 0; i < FilasAjustes; i++)
             {
                 bool m = i == marcada;
-                Color c = m ? PintorMenu.Calido : PintorMenu.Gris;
-                float am = m ? PintorMenu.Temblor(i * 2.3f) : 0.85f;
+                float am = m ? 1f : 0.78f;
                 if (i == FilasAjustes - 1) y += ho * 0.5f;
-                rects.Add(new Rect(x - 10f * e, y, (i == FilasAjustes - 1 ? PintorMenu.Ancho(PintorMenu.sOpcion, PintorMenu.Espaciado(d.T("volver"))) : xv + wv - x) + 20f * e, ho));
-                if (m) PintorMenu.Raya(new Rect(x - 18f * e, y + ho * 0.5f - Mathf.Max(1f, e), 10f * e, Mathf.Max(1f, 2f * e)), PintorMenu.Calido, a * am);
-                PintorMenu.Texto(new Rect(x, y, xv - x, ho), PintorMenu.Espaciado(d.T(ClavesAjustes[i])), PintorMenu.sOpcion, c, a * am);
+                string etiqueta = d.T(ClavesAjustes[i]);
+                float we = PintorMenu.Ancho(PintorMenu.sMano, etiqueta);
+                rects.Add(new Rect(x - 10f * e, y, (i == FilasAjustes - 1 ? we : xv + wv - x) + 20f * e, ho));
+                PintorMenu.Mano(new Rect(x, y, xv - x, ho), etiqueta, PintorMenu.sMano, cTinta, a * am);
+                if (m) PapelFog.Circulo(new Rect(x - 2f * e, y + 2f * e, we + 4f * e, ho - 4f * e), cTinta, a * 0.85f, 51 + i, pm);
                 if (i < FilasAjustes - 1)
                 {
                     var ri = new Rect(xv, y, wf, ho);
                     var rd = new Rect(xv + wv - wf, y, wf, ho);
                     flechasIzq.Add(ri); flechasDer.Add(rd);
-                    PintorMenu.Texto(ri, "‹", PintorMenu.sOpcion, c, a * am * (m ? 1f : 0.5f), TextAnchor.MiddleCenter);
-                    PintorMenu.Texto(new Rect(xv + wf, y, wv - 2 * wf, ho), Valor(i), PintorMenu.sOpcion, m ? PintorMenu.Hueso : PintorMenu.Gris, a * am, TextAnchor.MiddleCenter);
-                    PintorMenu.Texto(rd, "›", PintorMenu.sOpcion, c, a * am * (m ? 1f : 0.5f), TextAnchor.MiddleCenter);
+                    PintorMenu.Mano(ri, "‹", PintorMenu.sMano, cTinta, a * am * (m ? 1f : 0.5f), TextAnchor.MiddleCenter);
+                    PintorMenu.Mano(new Rect(xv + wf, y, wv - 2 * wf, ho), Valor(i), PintorMenu.sMano, m ? cTinta : cTintaClara, a * am, TextAnchor.MiddleCenter);
+                    PintorMenu.Mano(rd, "›", PintorMenu.sMano, cTinta, a * am * (m ? 1f : 0.5f), TextAnchor.MiddleCenter);
                 }
-                y += ho + 6f * e;
+                y += ho + 5f * e;
             }
+        }
+
+        /// <summary>Hilo interfaz: el texto de una pregunta o un aviso y sus opciones, en una hoja; devuelve la y de las opciones.</summary>
+        float HojaConTexto(float x, string texto, string detalle, float a, int semilla, out float ancho)
+        {
+            float W = Screen.width, H = Screen.height, e = PintorMenu.Escala;
+            ancho = Mathf.Min(W - 2 * x, 640f * e);
+            var st = PintorMenu.sManoTexto;
+            st.wordWrap = true;
+            float ht = st.CalcHeight(new GUIContent(texto), ancho);
+            float hd = 0f;
+            var sd = PintorMenu.sManoDetalle;
+            if (!string.IsNullOrEmpty(detalle)) { sd.wordWrap = true; hd = sd.CalcHeight(new GUIContent(detalle), ancho); sd.wordWrap = false; }
+            float ho = PintorMenu.Alto(PintorMenu.sMano);
+            float y = H * 0.40f - (ht + hd) * 0.5f;
+            PintorMenu.Hoja(new Rect(x - 28f * e, y - 22f * e, ancho + 56f * e, ht + hd + 6f * e + 22f * e + ho + 40f * e), a, semilla);
+            PintorMenu.Mano(new Rect(x, y, ancho, ht), texto, st, cTinta, a, TextAnchor.UpperLeft);
+            y += ht + 6f * e;
+            if (hd > 0f) { sd.wordWrap = true; PintorMenu.Mano(new Rect(x, y, ancho, hd), detalle, sd, cTintaClara, a * 0.85f, TextAnchor.UpperLeft); sd.wordWrap = false; y += hd; }
+            return y + 22f * e;
         }
 
         void DibujarPregunta(float x, float a)
         {
-            float W = Screen.width, H = Screen.height, e = PintorMenu.Escala;
-            float ancho = Mathf.Min(W - 2 * x, 760f * e);
-            float ht = PintorMenu.sTexto.CalcHeight(new GUIContent(pregunta), ancho);
-            float y = H * 0.40f - ht * 0.5f;
-            PintorMenu.Texto(new Rect(x, y, ancho, ht), pregunta, PintorMenu.sTexto, PintorMenu.Hueso, a, TextAnchor.UpperLeft);
-            y += ht + 22f * e;
-            float ho = PintorMenu.Alto(PintorMenu.sOpcion);
+            float e = PintorMenu.Escala, ancho;
+            float y = HojaConTexto(x, pregunta, null, a, 2027, out ancho);
+            float ho = PintorMenu.Alto(PintorMenu.sMano);
             string[] ops = { d.T("no"), siTexto };
             float xo = x;
+            float pm = ProgresoMarca(marcada);
             for (int i = 0; i < 2; i++)
             {
-                string t = PintorMenu.Espaciado(ops[i]);
-                float w = PintorMenu.Ancho(PintorMenu.sOpcion, t);
+                string t = ops[i];
+                float w = PintorMenu.Ancho(PintorMenu.sMano, t);
                 var r = new Rect(xo, y, w, ho);
                 rects.Add(new Rect(r.x - 10f * e, r.y, w + 20f * e, ho));
                 bool m = i == marcada;
-                if (m) PintorMenu.Raya(new Rect(xo, y + ho, w, Mathf.Max(1f, 2f * e)), PintorMenu.Calido, a * 0.8f);
-                PintorMenu.Texto(r, t, PintorMenu.sOpcion, m ? PintorMenu.Calido : PintorMenu.Gris, a * (m ? PintorMenu.Temblor(4f + i) : 0.8f));
+                PintorMenu.Mano(r, t, PintorMenu.sMano, cTinta, a * (m ? 1f : 0.75f));
+                if (m) PapelFog.Circulo(new Rect(xo - 2f * e, y + 2f * e, w + 4f * e, ho - 4f * e), cTinta, a * 0.85f, 71 + i, pm);
                 xo += w + 60f * e;
             }
         }
 
         void DibujarAviso(float x, float a)
         {
-            float W = Screen.width, H = Screen.height, e = PintorMenu.Escala;
-            float ancho = Mathf.Min(W - 2 * x, 760f * e);
-            float ht = PintorMenu.sTexto.CalcHeight(new GUIContent(avisoTexto), ancho);
-            float hd = string.IsNullOrEmpty(avisoDetalle) ? 0f : PintorMenu.sDetalle.CalcHeight(new GUIContent(avisoDetalle), ancho);
-            float y = H * 0.40f - (ht + hd) * 0.5f;
-            PintorMenu.Texto(new Rect(x, y, ancho, ht), avisoTexto, PintorMenu.sTexto, PintorMenu.Hueso, a, TextAnchor.UpperLeft);
-            y += ht + 6f * e;
-            if (hd > 0f) { PintorMenu.sDetalle.wordWrap = true; PintorMenu.Texto(new Rect(x, y, ancho, hd), avisoDetalle, PintorMenu.sDetalle, PintorMenu.Gris, a * 0.7f, TextAnchor.UpperLeft); PintorMenu.sDetalle.wordWrap = false; y += hd; }
-            y += 22f * e;
-            float ho = PintorMenu.Alto(PintorMenu.sOpcion);
-            string t = PintorMenu.Espaciado(d.T("entendido"));
-            float w = PintorMenu.Ancho(PintorMenu.sOpcion, t);
+            float e = PintorMenu.Escala, ancho;
+            float y = HojaConTexto(x, avisoTexto, avisoDetalle, a, 2028, out ancho);
+            float ho = PintorMenu.Alto(PintorMenu.sMano);
+            string t = d.T("entendido");
+            float w = PintorMenu.Ancho(PintorMenu.sMano, t);
             rects.Add(new Rect(x - 10f * e, y, w + 20f * e, ho));
-            PintorMenu.Raya(new Rect(x, y + ho, w, Mathf.Max(1f, 2f * e)), PintorMenu.Calido, a * 0.8f);
-            PintorMenu.Texto(new Rect(x, y, w, ho), t, PintorMenu.sOpcion, PintorMenu.Calido, a * PintorMenu.Temblor(6f));
+            PintorMenu.Mano(new Rect(x, y, w, ho), t, PintorMenu.sMano, cTinta, a);
+            PapelFog.Circulo(new Rect(x - 2f * e, y + 2f * e, w + 4f * e, ho - 4f * e), cTinta, a * 0.85f, 91, ProgresoMarca(0));
         }
 
         void DibujarSemilla(float x, float a)

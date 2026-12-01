@@ -65,6 +65,7 @@ namespace TheFog.Integracion
         public static PantallaPartida Crear(GameObject anfitrion) { return null; }
         public bool Abierta { get { return false; } }
         public bool EsperandoEleccion { get { return false; } }
+        public void PapelDeCarta(string id, string papel) { }   // Hilo interfaz
         public void MostrarCarta(string origen, string titulo, string cuerpo, IList<string> opciones, IList<bool> disponibles,
                                  string pie, bool alucinacion, string imagen = null) { }     // Hilo diálogos 2: imagen
         public void MostrarResultado(string texto, string pie) { }

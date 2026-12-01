@@ -97,7 +97,8 @@ namespace TheFog.Entorno
 
         void PieDePantalla(float w, float y, string texto)
         {
-            Texto(R(0, y, w, Renglon(sPeq)), texto, sPeq, cTexto, 0.85f, TextAnchor.UpperCenter, false, true);
+            // Hilo interfaz: cada [X] del pie, como tecla de máquina de escribir; el resto en minúscula, sin caja.
+            TheFog.Interfaz.PapelFog.Pie(R(0, y, w, TheFog.Interfaz.PapelFog.LadoTecla(sPeq)), texto, sPeq, cTexto, 0.85f, TextAnchor.UpperCenter, true);
         }
 
         /// <summary>
@@ -112,9 +113,8 @@ namespace TheFog.Entorno
             // ---- La hoja, a la izquierda
             Rect p = RectSubido(w, h, 230, 200);
             p.x = Mathf.Max(2 * e, Mathf.Round(w * 0.255f - p.width * 0.5f));
-            Matrix4x4 antes = GUI.matrix;
-            GUIUtility.RotateAroundPivot(-1.6f, p.center);
-            Hoja(p);
+            // Hilo interfaz: papel hueso generado (fibras, cantos, sombra tramada y luz del flexo), mecanografiado.
+            Matrix4x4 antes = TheFog.Interfaz.PapelFog.Hoja(p, TheFog.Interfaz.TipoPapel.Hueso, TheFog.Interfaz.PapelFog.Semilla(notaTitulo), -1.6f, 1f, Color.white);
             float x = p.x + 16 * e, ancho = 198 * e;
             float y = p.y + 16 * e;
             string titulo = string.IsNullOrEmpty(notaTitulo) ? null : notaTitulo.ToUpperInvariant();
@@ -123,7 +123,7 @@ namespace TheFog.Entorno
                 float ht = Alto(sPapel, titulo, ancho);
                 Texto(R(x, y, ancho, ht), titulo, sPapel, cTinta, 1f, TextAnchor.UpperLeft, true, false);
                 y += ht + 2 * e;
-                Divisor(R(x, y, ancho, 5 * e));
+                Caja(R(x, y + 2 * e, ancho, Mathf.Max(1f, e * 0.5f)), new Color(cTinta.r, cTinta.g, cTinta.b, 0.4f));   // Hilo interfaz: raya a máquina
                 y += 8 * e;
             }
             float alto = p.yMax - 16 * e - y;
@@ -158,9 +158,31 @@ namespace TheFog.Entorno
             PieDePantalla(w, h - 12 * e, BosqueGuion.NotaPie);
         }
 
+        // Hilo interfaz: el diario es una libreta de hule negro abierta (Assets/Scripts/Interfaz/LibretaFog.cs).
+        TheFog.Interfaz.LibretaFog libreta;
+        bool libretaFallo;
+
         void DibujaDiario(float w, float h)
         {
             Caja(new Rect(0, 0, w, h), cVelo);
+            // Hilo interfaz: la libreta; lo de abajo queda de respaldo por si fallara algo al dibujarla.
+            try
+            {
+                if (libreta == null)
+                {
+                    libreta = new TheFog.Interfaz.LibretaFog();
+                    var partes = BosqueGuion.DiarioSubtitulo.Split(new[] { " · " }, System.StringSplitOptions.None);
+                    libreta.nombre = partes[0];
+                    libreta.lugar = partes.Length > 1 ? partes[1] : null;
+                }
+                libreta.Dibujar(w, h, diario, diarioPagina, BosqueGuion.DiarioPie);
+                return;
+            }
+            catch (System.Exception ex)
+            {
+                if (!libretaFallo) { libretaFallo = true; Debug.LogWarning("[Interfaz] La libreta no se pudo dibujar: " + ex); }
+                GUI.matrix = Matrix4x4.identity;
+            }
             Rect p = RectSubido(w, h, 230, 200);
             Hoja(p);
             float x = p.x + 16 * e, ancho = 198 * e;
