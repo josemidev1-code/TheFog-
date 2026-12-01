@@ -550,7 +550,7 @@ namespace UnityEngine
         public static void ReleaseTemporary(RenderTexture r) { }
     }
     public class Sprite : Object { }
-    public class Font : Object { public static Font CreateDynamicFontFromOSFont(string n, int t) { return null; } public static Font CreateDynamicFontFromOSFont(string[] n, int t) { return null; } }
+    public class Font : Object { public static string[] GetOSInstalledFontNames() { return new string[0]; } /* Hilo interfaz */ public static Font CreateDynamicFontFromOSFont(string n, int t) { return null; } public static Font CreateDynamicFontFromOSFont(string[] n, int t) { return null; } }
     public class Camera : Behaviour
     {
         public void CopyFrom(Camera c) { }

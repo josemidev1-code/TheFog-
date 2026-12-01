@@ -17,6 +17,7 @@
     <Compile Include="../../../Assets/Scripts/Partida/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Dialogo/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Entorno/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Interfaz/**/*.cs" /><!-- Hilo interfaz -->
     <Compile Include="../../../Assets/Scripts/Integracion/**/*.cs" />
     <Compile Include="../../../Assets/Tests/BosquePruebaDriver.cs" />
   </ItemGroup>
