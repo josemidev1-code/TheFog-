@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "nota": "Hilo vistas: el bidón del generador (VISTAS_E_INTERFAZ.md 2.4): el nivel real de gasolina (recurso del motor). Sale al usar el generador en marcha durante los días (lo de las cartas del hilo cabaña va antes). Ids propuestos por este hilo: bidon_vacio, bidon_poco, bidon_medio, bidon_lleno. Líneas de este hilo, para revisar.",
+ "titulo": "EL BIDÓN",
+ "rotulo": "mirar el bidón",
+ "pie": "E · dejarlo",
+ "fondos": [
+  {
+   "imagen": "bidon_vacio",
+   "condiciones": [
+    "recurso:gasolina<=0"
+   ]
+  },
+  {
+   "imagen": "bidon_poco",
+   "condiciones": [
+    "recurso:gasolina<=1"
+   ]
+  },
+  {
+   "imagen": "bidon_medio",
+   "condiciones": [
+    "recurso:gasolina<=3"
+   ]
+  },
+  {
+   "imagen": "bidon_lleno",
+   "condiciones": []
+  }
+ ],
+ "capas": [],
+ "lineas": [
+  {
+   "texto": "Vacío. Lo agito igual, por si acaso.",
+   "prioridad": 30,
+   "condiciones": [
+    "recurso:gasolina<=0"
+   ]
+  },
+  {
+   "texto": "Lo que queda no llega a mañana. O llega justo, que es peor.",
+   "prioridad": 20,
+   "condiciones": [
+    "recurso:gasolina==1"
+   ]
+  },
+  {
+   "texto": "Medio bidón. Huele a gasolina y a que no va a durar.",
+   "prioridad": 10,
+   "condiciones": [
+    "recurso:gasolina>=2",
+    "recurso:gasolina<=3"
+   ]
+  },
+  {
+   "texto": "Lleno. Por una vez.",
+   "prioridad": 10,
+   "condiciones": [
+    "recurso:gasolina>=4"
+   ]
+  },
+  {
+   "texto": "La varilla sale mojada hasta donde sale.",
+   "prioridad": 0,
+   "condiciones": []
+  }
+ ],
+ "local": [],
+ "caja": [],
+ "bucle": "Audio/Sint/generador_bucle",
+ "volumen": 0.3
+}

@@ -1,0 +1,86 @@
+{
+ "version": 1,
+ "nota": "Hilo vistas: el espejo del baño (VISTAS_E_INTERFAZ.md 2.4). Sin cara reconocible: reflejo con vaho. Tres tramos de ánimo (espejo_<tramo>) y, tapado, la toalla (noche_sola_espejo). La exposición alta no se ve: la pierna no sale, pero él se la mira (solo la línea). El punto no se pone mientras no haya sitio ni modelo del espejo en la cabaña (local vacío). Líneas de este hilo, para revisar.",
+ "titulo": "EL ESPEJO",
+ "rotulo": "mirarse al espejo",
+ "pie": "E · dejarlo",
+ "fondos": [
+  {
+   "imagen": "espejo_tapado",
+   "condiciones": [
+    "bandera:espejo_tapado"
+   ]
+  },
+  {
+   "imagen": "espejo_hundido",
+   "condiciones": [
+    "medida:animo<=-3"
+   ]
+  },
+  {
+   "imagen": "espejo_cansado",
+   "condiciones": [
+    "medida:animo<=-1"
+   ]
+  },
+  {
+   "imagen": "espejo_bien",
+   "condiciones": []
+  }
+ ],
+ "capas": [
+  {
+   "imagen": "espejo_vaho",
+   "condiciones": [
+    "contexto:hora:manana"
+   ]
+  }
+ ],
+ "lineas": [
+  {
+   "texto": "Sigue tapado. Lo dejo así.",
+   "prioridad": 100,
+   "condiciones": [
+    "bandera:espejo_tapado"
+   ]
+  },
+  {
+   "texto": "La pierna no sale en el espejo. Me la miro igual.",
+   "prioridad": 80,
+   "condiciones": [
+    "medida:exposicion>=4"
+   ]
+  },
+  {
+   "texto": "Afeitado. Parece que espero visita.",
+   "prioridad": 50,
+   "condiciones": [
+    "bandera:se_afeito",
+    "medida:animo>=-1"
+   ]
+  },
+  {
+   "texto": "El vaho no se va. Mejor.",
+   "prioridad": 40,
+   "condiciones": [
+    "medida:animo<=-3"
+   ]
+  },
+  {
+   "texto": "Barba de días. Ojeras de quien no ha dormido, y he dormido.",
+   "prioridad": 30,
+   "condiciones": [
+    "medida:animo<=-1"
+   ]
+  },
+  {
+   "texto": "Paso la mano por el vaho. Sigo siendo yo, más o menos.",
+   "prioridad": 0,
+   "condiciones": []
+  }
+ ],
+ "local": [],
+ "caja": [],
+ "bucle": "Audio/Inquietante/Agua/goteo_bucle",
+ "volumen": 0.15
+}

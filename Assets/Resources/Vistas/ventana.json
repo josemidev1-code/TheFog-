@@ -1,0 +1,331 @@
+{
+ "version": 1,
+ "nota": "Hilo vistas: la ventana de la cabaña (VISTAS_E_INTERFAZ.md 2.1). Capas de abajo arriba; imágenes en Resources/Retratos/ con los ids del apartado 6 (960 × 540, PNG; las capas con transparencia). Si falta una capa se omite; si falta el fondo, tarjeta oscura con la línea de Daniel. Las líneas son de este hilo, pendientes de revisión del coordinador (salvo las dos del guion). El cristal puede empañarse a cualquier hora (en noviembre, con la estufa encendida dentro): es lo que hace que, a la misma hora, no se repita la vista en seis días aunque no cambie nada más.",
+ "titulo": "LA VENTANA",
+ "rotulo": "mirar por la ventana",
+ "pie": "E · dejar de mirar",
+ "fondo": "ventana_{hora}",
+ "tiempos": [
+  {
+   "id": "despejado",
+   "condiciones": []
+  },
+  {
+   "id": "llovizna",
+   "condiciones": []
+  },
+  {
+   "id": "escarcha",
+   "condiciones": [
+    "contexto:hora:manana|madrugada"
+   ]
+  },
+  {
+   "id": "empanado",
+   "condiciones": []
+  }
+ ],
+ "condicionesFrio": [],
+ "condicionesFigura": [
+  "contexto:hora:noche|madrugada",
+  "niebla>=2",
+  "contexto:infectado_suelto"
+ ],
+ "probFiguraPrimera": 0.5,
+ "probCambioMirada": 0.7,
+ "capas": [
+  {
+   "imagen": "ventana_sabado_convoy",
+   "condiciones": [
+    "dia>=3",
+    "contexto:hora:tarde"
+   ]
+  },
+  {
+   "imagen": "ventana_sabado_linterna",
+   "condiciones": [
+    "dia>=3",
+    "bandera:trato_vertice",
+    "contexto:hora:tarde|noche|madrugada"
+   ]
+  },
+  {
+   "imagen": "ventana_claro_huellas",
+   "condiciones": [
+    "bandera:dejo_las_huellas"
+   ]
+  },
+  {
+   "imagen": "ventana_claro_manta",
+   "condiciones": [
+    "bandera:anoche_manta_infectado"
+   ]
+  },
+  {
+   "imagen": "ventana_claro_manta_doblada",
+   "condiciones": [
+    "bandera:anoche_manta_sano"
+   ]
+  },
+  {
+   "imagen": "ventana_claro_perro",
+   "condiciones": [
+    "bandera:perro_suelto"
+   ]
+  },
+  {
+   "imagen": "ventana_claro_lampara",
+   "condiciones": [
+    "bandera:lampara_porche"
+   ]
+  },
+  {
+   "imagen": "ventana_claro_tejas",
+   "condiciones": [
+    "bandera:tejas_movidas"
+   ]
+  },
+  {
+   "imagen": "ventana_claro_furgoneta",
+   "condiciones": [
+    "bandera:no_freno"
+   ]
+  },
+  {
+   "imagen": "ventana_figura",
+   "condiciones": [
+    "contexto:figura:si"
+   ]
+  },
+  {
+   "imagen": "ventana_figura_ido",
+   "condiciones": [
+    "contexto:figura:ido"
+   ]
+  },
+  {
+   "imagen": "ventana_sabado_soldado",
+   "condiciones": [
+    "dia>=3",
+    "bandera:trato_gobierno"
+   ]
+  },
+  {
+   "imagen": "ventana_niebla_{niebla4}",
+   "condiciones": []
+  },
+  {
+   "imagen": "ventana_porche_encendida",
+   "condiciones": [
+    "bandera:luz_porche",
+    "contexto:corriente"
+   ],
+   "grupo": "porche"
+  },
+  {
+   "imagen": "ventana_porche_apagada",
+   "condiciones": [],
+   "grupo": "porche"
+  },
+  {
+   "imagen": "ventana_tiempo_{tiempo}",
+   "condiciones": [
+    "!contexto:tiempo:despejado"
+   ]
+  },
+  {
+   "imagen": "ventana_cristal_empanado",
+   "condiciones": [
+    "contexto:cristal:empanado"
+   ]
+  },
+  {
+   "imagen": "ventana_cristal_mano",
+   "condiciones": [
+    "bandera:vio_aranazos"
+   ]
+  },
+  {
+   "imagen": "ventana_cristal_pegatina",
+   "condiciones": []
+  }
+ ],
+ "lineas": [
+  {
+   "texto": "Ahí estaba. Ahora no.",
+   "prioridad": 100,
+   "condiciones": [
+    "contexto:figura:ido"
+   ]
+  },
+  {
+   "texto": "No se mueve. Yo tampoco.",
+   "prioridad": 90,
+   "condiciones": [
+    "contexto:figura:si"
+   ]
+  },
+  {
+   "texto": "Lleva ahí desde que apagué la luz. O desde antes.",
+   "prioridad": 90,
+   "condiciones": [
+    "contexto:figura:si",
+    "!contexto:otra_mirada"
+   ]
+  },
+  {
+   "texto": "Un soldado al pie de la torre. Fuma tapando la brasa con la mano.",
+   "prioridad": 70,
+   "condiciones": [
+    "dia>=3",
+    "bandera:trato_gobierno"
+   ]
+  },
+  {
+   "texto": "Hay luz en la cabina de la torre. La llave la tengo yo.",
+   "prioridad": 70,
+   "condiciones": [
+    "dia>=3",
+    "bandera:trato_vertice",
+    "contexto:hora:tarde|noche|madrugada"
+   ]
+  },
+  {
+   "texto": "Faros en el fondo del valle. Muchos, y sin prisa.",
+   "prioridad": 65,
+   "condiciones": [
+    "dia>=3",
+    "contexto:hora:tarde"
+   ]
+  },
+  {
+   "texto": "La mano está por fuera. Es más pequeña que la mía.",
+   "prioridad": 60,
+   "condiciones": [
+    "bandera:vio_aranazos"
+   ]
+  },
+  {
+   "texto": "La manta está en el sendero, estirada hacia el monte.",
+   "prioridad": 55,
+   "condiciones": [
+    "bandera:anoche_manta_infectado"
+   ]
+  },
+  {
+   "texto": "La manta, doblada, con una piedra encima. Como se devuelve lo prestado.",
+   "prioridad": 55,
+   "condiciones": [
+    "bandera:anoche_manta_sano"
+   ]
+  },
+  {
+   "texto": "Las huellas salen del porche. Ninguna vuelve.",
+   "prioridad": 55,
+   "condiciones": [
+    "bandera:dejo_las_huellas"
+   ]
+  },
+  {
+   "texto": "El perro está junto a la furgoneta. Mira al sendero, no a mí.",
+   "prioridad": 50,
+   "condiciones": [
+    "bandera:perro_suelto"
+   ]
+  },
+  {
+   "texto": "La lámpara de Fred sigue en el porche. Nadie ha venido a por ella.",
+   "prioridad": 50,
+   "condiciones": [
+    "bandera:lampara_porche"
+   ]
+  },
+  {
+   "texto": "Hay tejas en el barro. Esta noche no ha hecho viento.",
+   "prioridad": 50,
+   "condiciones": [
+    "bandera:tejas_movidas"
+   ]
+  },
+  {
+   "texto": "La marca sigue en el parachoques. De día es más grande.",
+   "prioridad": 50,
+   "condiciones": [
+    "bandera:no_freno",
+    "contexto:hora:manana|dia|tarde"
+   ]
+  },
+  {
+   "texto": "No veo la furgoneta. Está a doce pasos.",
+   "prioridad": 35,
+   "condiciones": [
+    "niebla>=4"
+   ]
+  },
+  {
+   "texto": "La furgoneta tiene escarcha hasta en los espejos.",
+   "prioridad": 30,
+   "condiciones": [
+    "contexto:tiempo:escarcha"
+   ]
+  },
+  {
+   "texto": "La niebla llega hasta el porche y ahí se queda, como esperando a que abra.",
+   "prioridad": 25,
+   "condiciones": [
+    "niebla>=2"
+   ]
+  },
+  {
+   "texto": "La bombilla hace un charco en el barro. Fuera del charco, nada.",
+   "prioridad": 22,
+   "condiciones": [
+    "bandera:luz_porche",
+    "contexto:corriente",
+    "contexto:hora:noche|madrugada"
+   ]
+  },
+  {
+   "texto": "Sin la bombilla, el claro se acaba en el cristal.",
+   "prioridad": 22,
+   "condiciones": [
+    "!bandera:luz_porche",
+    "contexto:hora:noche|madrugada"
+   ]
+  },
+  {
+   "texto": "Llovizna de la que no moja hasta que ya estás calado.",
+   "prioridad": 20,
+   "condiciones": [
+    "contexto:tiempo:llovizna"
+   ]
+  },
+  {
+   "texto": "Me veo en el cristal antes que el claro.",
+   "prioridad": 15,
+   "condiciones": [
+    "medida:animo<=-2"
+   ]
+  },
+  {
+   "texto": "A estas horas el monte no tiene bordes.",
+   "prioridad": 12,
+   "condiciones": [
+    "contexto:hora:madrugada"
+   ]
+  },
+  {
+   "texto": "Se ve hasta el primer poste. Hoy eso es mucho.",
+   "prioridad": 10,
+   "condiciones": [
+    "contexto:tiempo:despejado",
+    "niebla<=1"
+   ]
+  },
+  {
+   "texto": "El claro, la furgoneta, el sendero. Lo de siempre, que ya no lo parece.",
+   "prioridad": 0,
+   "condiciones": []
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "version": 1,
+ "nota": "Hilo vistas: el calendario de la caja de ahorros, en la pared de la cocina (VISTAS_E_INTERFAZ.md 2.2). Imagen base Resources/Retratos/calendario.png (960 × 540): noviembre de 1987, de lunes a domingo, con las casillas en el rectángulo de «rejilla» (de 0 a 1 sobre la imagen) y sitio libre arriba a la derecha para la nota del abuelo. La letra la pone el juego (Fuentes/Manuscrita si existe; si no, SpecialElite). El punto para mirarlo es una caja sin malla en coordenadas de la casa (local, caja): falta el modelo del calendario. Banderas propuestas por este hilo y que nadie pone aún: muerte_por_su_mano (el círculo del 13).",
+ "titulo": "EL CALENDARIO",
+ "rotulo": "mirar el calendario",
+ "pie": "E · dejar de mirar",
+ "fondo": "calendario",
+ "diaMesPartida1": 12,
+ "local": [
+  -0.75,
+  1.62,
+  -2.38
+ ],
+ "caja": [
+  0.32,
+  0.42,
+  0.05
+ ],
+ "rejilla": {
+  "x": 0.08,
+  "y": 0.27,
+  "ancho": 0.84,
+  "alto": 0.66,
+  "columnas": 7,
+  "filas": 6,
+  "primerHueco": 6,
+  "arribaTexto": 0.34,
+  "renglon": 0.21
+ },
+ "turno": {
+  "desde": 3,
+  "hasta": 10,
+  "texto": "Turno.",
+  "tamInicial": 0.026,
+  "tamFinal": 0.015
+ },
+ "anotaciones": [
+  {
+   "dia": 2,
+   "texto": "Llego.",
+   "renglon": 0,
+   "tam": 0.02,
+   "tinta": 0,
+   "condiciones": []
+  },
+  {
+   "dia": 11,
+   "texto": "Explosión mina.",
+   "renglon": 0,
+   "tam": 0.02,
+   "tinta": 0,
+   "condiciones": []
+  },
+  {
+   "dia": 11,
+   "texto": "Fred",
+   "renglon": 1,
+   "tam": 0.017,
+   "tinta": 0,
+   "condiciones": [
+    "bandera:fred_dentro"
+   ],
+   "grupo": "fred11"
+  },
+  {
+   "dia": 11,
+   "texto": "Fred, fuera",
+   "renglon": 1,
+   "tam": 0.017,
+   "tinta": 0,
+   "condiciones": [
+    "bandera:fred_manta"
+   ],
+   "grupo": "fred11"
+  },
+  {
+   "dia": 11,
+   "texto": "Fred, fuera",
+   "renglon": 1,
+   "tam": 0.017,
+   "tinta": 0,
+   "condiciones": [
+    "bandera:fred_rechazado"
+   ],
+   "grupo": "fred11"
+  },
+  {
+   "dia": 11,
+   "texto": "Fred, fuera",
+   "renglon": 1,
+   "tam": 0.017,
+   "tinta": 0,
+   "condiciones": [
+    "bandera:dejo_fuera_fred"
+   ],
+   "grupo": "fred11"
+  },
+  {
+   "dia": 12,
+   "texto": "Fred",
+   "renglon": 0,
+   "tam": 0.02,
+   "tinta": 0,
+   "condiciones": [
+    "bandera:fred_dentro_d1"
+   ],
+   "grupo": "dentro12"
+  },
+  {
+   "dia": 12,
+   "texto": "Pilar",
+   "renglon": 0,
+   "tam": 0.02,
+   "tinta": 0,
+   "condiciones": [
+    "bandera:pilar_acogido"
+   ],
+   "grupo": "dentro12"
+  },
+  {
+   "dia": 12,
+   "texto": "Matías",
+   "renglon": 0,
+   "tam": 0.02,
+   "tinta": 0,
+   "condiciones": [
+    "bandera:matias_acogido"
+   ],
+   "grupo": "dentro12"
+  },
+  {
+   "dia": 12,
+   "texto": "Gasolina: {gasolina}",
+   "renglon": 1,
+   "tam": 0.02,
+   "tinta": 0,
+   "condiciones": []
+  },
+  {
+   "dia": 12,
+   "texto": "Abuelo — no",
+   "renglon": 2,
+   "tam": 0.02,
+   "tinta": 0,
+   "condiciones": [
+    "bandera:abuelo_aplazado"
+   ]
+  },
+  {
+   "dia": 13,
+   "texto": "Elena — 2 bidones",
+   "renglon": 0,
+   "tam": 0.017,
+   "tinta": 0,
+   "condiciones": [
+    "bandera:dio_gasolina_elena"
+   ],
+   "grupo": "elena13"
+  },
+  {
+   "dia": 13,
+   "texto": "Elena — no",
+   "renglon": 0,
+   "tam": 0.02,
+   "tinta": 0,
+   "condiciones": [
+    "bandera:nego_gasolina_elena"
+   ],
+   "grupo": "elena13"
+  },
+  {
+   "dia": 13,
+   "texto": "Expediente",
+   "renglon": 1,
+   "tam": 0.02,
+   "tinta": 0,
+   "condiciones": [
+    "bandera:vio_expediente"
+   ]
+  },
+  {
+   "dia": 13,
+   "texto": "",
+   "renglon": 0,
+   "tam": 0.02,
+   "tinta": 0,
+   "condiciones": [
+    "bandera:muerte_por_su_mano"
+   ],
+   "circulo": true
+  },
+  {
+   "dia": 14,
+   "texto": "Abuelo.",
+   "renglon": 0,
+   "tam": 0.02,
+   "tinta": 0,
+   "condiciones": [
+    "bandera:entro_casa_abuelo"
+   ]
+  },
+  {
+   "dia": 14,
+   "texto": "Militares.",
+   "renglon": 1,
+   "tam": 0.02,
+   "tinta": 0,
+   "condiciones": []
+  },
+  {
+   "dia": 16,
+   "texto": "",
+   "renglon": 0,
+   "tam": 0.02,
+   "tinta": 1,
+   "condiciones": [],
+   "circulo": true,
+   "deAntes": true
+  },
+  {
+   "dia": 0,
+   "texto": "D. viene en nov.",
+   "renglon": 0,
+   "tam": 0.024,
+   "tinta": 1,
+   "condiciones": [],
+   "deAntes": true,
+   "x": 0.68,
+   "y": 0.06,
+   "ancho": 0.28,
+   "alto": 0.08
+  }
+ ],
+ "lineas": [
+  {
+   "texto": "Del quince en adelante, nada. Solo el círculo del abuelo en el dieciséis.",
+   "prioridad": 20,
+   "condiciones": [
+    "dia>=3"
+   ]
+  },
+  {
+   "texto": "Mi letra se va haciendo pequeña. Como si no quisiera que la leyera nadie.",
+   "prioridad": 15,
+   "condiciones": [
+    "medida:animo<=-2"
+   ]
+  },
+  {
+   "texto": "«D. viene en nov.» Lo escribió en septiembre. Antes de que nadie me lo dijera a mí.",
+   "prioridad": 12,
+   "condiciones": [
+    "pieza:p_elegido"
+   ]
+  },
+  {
+   "texto": "Lo tacho cada mañana. Es la única forma de saber que el día ha pasado.",
+   "prioridad": 0,
+   "condiciones": []
+  }
+ ]
+}

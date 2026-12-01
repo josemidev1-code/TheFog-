@@ -18,5 +18,10 @@
     <Compile Include="Externos.cs" />
     <Compile Include="../../../Assets/Scripts/Partida/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Valdara/**/*.cs" />
+    <!-- Hilo vistas: EnganchesPueblo llama a TransicionNegro (el negro al llamar a una puerta) -->
+    <Compile Include="../../../Assets/Scripts/Vistas/Nucleo/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Vistas/TransicionNegro.cs" />
+    <Compile Include="../../../Assets/Scripts/Vistas/ContextoJuego.cs" />
+    <Compile Include="../../../Assets/Scripts/Cabana/Nucleo/AzarCabana.cs" />
   </ItemGroup>
 </Project>

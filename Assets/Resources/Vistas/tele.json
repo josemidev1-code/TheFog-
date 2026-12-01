@@ -1,0 +1,238 @@
+{
+ "version": 1,
+ "nota": "Hilo vistas: la tele del cuartel (VISTAS_E_INTERFAZ.md 2.3). Dos canales y la nieve entre ellos al girar la ruleta. Programas por orden: para el canal sintonizado vale el primero que cumpla. Imágenes en Resources/Retratos/ (ids del apartado 6). Nombres de programas inventados, sin presentadores, marcas ni programas reales: los ids describen lo que se ve. La noticia de tele_dia va encima como rótulo (rotulos: las comillas del matiz de hoy). La voz del canal 5, una vez por partida (bandera tele_voz_canal5).",
+ "titulo": "LA TELE",
+ "rotulo": "ver la tele",
+ "pie": "A / D · girar la ruleta     E · apagar",
+ "pieApagada": "E · dejarla",
+ "ruleta": [
+  "primera",
+  "entre",
+  "segunda",
+  "entre"
+ ],
+ "nombres": [
+  "1",
+  "",
+  "2",
+  ""
+ ],
+ "nieve": "tele_nieve",
+ "nievePorNiebla": 0.17,
+ "golpeRuleta": "Audio/Sint/boton_clic",
+ "programas": [
+  {
+   "id": "apagada",
+   "canal": "*",
+   "imagen": "tele_apagada",
+   "condiciones": [
+    "!contexto:corriente"
+   ],
+   "apagada": true,
+   "linea": "Sin corriente, la pantalla solo me devuelve la cocina."
+  },
+  {
+   "id": "voz_canal5",
+   "canal": "segunda",
+   "imagen": "tele_nieve",
+   "condiciones": [
+    "niebla>=3",
+    "!bandera:tele_voz_canal5"
+   ],
+   "bucle": "Audio/Sint/voz_intrusa_bucle",
+   "volumen": 0.3,
+   "efectos": [
+    "bandera:tele_voz_canal5"
+   ]
+  },
+  {
+   "id": "nieve_niebla",
+   "canal": "*",
+   "imagen": "tele_nieve",
+   "condiciones": [
+    "niebla>=3"
+   ],
+   "bucle": "Audio/Sint/tele_nieve_bucle",
+   "volumen": 0.3
+  },
+  {
+   "id": "entre",
+   "canal": "entre",
+   "imagen": "tele_nieve",
+   "condiciones": [],
+   "bucle": "Audio/Sint/tele_nieve_bucle",
+   "volumen": 0.32
+  },
+  {
+   "id": "deportes_sabado",
+   "canal": "primera",
+   "imagen": "tele_primera_deportes",
+   "condiciones": [
+    "dia>=3",
+    "contexto:hora:manana"
+   ],
+   "respaldo": "tele_primera_telediario",
+   "rotuloDeCartas": true,
+   "bucle": "Audio/Sint/voz_tele_bucle",
+   "volumen": 0.3
+  },
+  {
+   "id": "carta_sabado",
+   "canal": "primera",
+   "imagen": "tele_carta",
+   "condiciones": [
+    "dia>=3",
+    "contexto:hora:dia|tarde"
+   ],
+   "bucle": "Audio/Sint/tele_zumbido_bucle",
+   "volumen": 0.25
+  },
+  {
+   "id": "telediario_matinal",
+   "canal": "primera",
+   "imagen": "tele_primera_telediario",
+   "condiciones": [
+    "contexto:hora:manana"
+   ],
+   "rotuloDeCartas": true,
+   "bucle": "Audio/Sint/voz_tele_bucle",
+   "volumen": 0.32
+  },
+  {
+   "id": "concurso",
+   "canal": "primera",
+   "imagen": "tele_primera_concurso",
+   "condiciones": [
+    "contexto:hora:dia"
+   ],
+   "nieveConNiebla": true,
+   "bucle": "Audio/Sint/voz_tele_bucle",
+   "volumen": 0.3
+  },
+  {
+   "id": "dibujos",
+   "canal": "primera",
+   "imagen": "tele_primera_dibujos",
+   "condiciones": [
+    "contexto:hora:tarde"
+   ],
+   "bucle": "Audio/Sint/voz_tele_bucle",
+   "volumen": 0.28
+  },
+  {
+   "id": "telediario_noche",
+   "canal": "primera",
+   "imagen": "tele_primera_noche",
+   "condiciones": [
+    "contexto:hora:noche"
+   ],
+   "respaldo": "tele_primera_telediario",
+   "rotuloDeCartas": true,
+   "bucle": "Audio/Sint/voz_tele_bucle",
+   "volumen": 0.32
+  },
+  {
+   "id": "fin_emision",
+   "canal": "primera",
+   "imagen": "tele_fin",
+   "condiciones": [
+    "contexto:hora:madrugada"
+   ],
+   "respaldo": "tele_carta",
+   "bucle": "Audio/Sint/tele_zumbido_bucle",
+   "volumen": 0.22
+  },
+  {
+   "id": "carta_matinal",
+   "canal": "segunda",
+   "imagen": "tele_carta",
+   "condiciones": [
+    "contexto:hora:manana"
+   ],
+   "bucle": "Audio/Sint/tele_zumbido_bucle",
+   "volumen": 0.25
+  },
+  {
+   "id": "documental",
+   "canal": "segunda",
+   "imagen": "tele_segunda_documental",
+   "condiciones": [
+    "contexto:hora:dia"
+   ],
+   "bucle": "Audio/Sint/voz_tele_bucle",
+   "volumen": 0.22
+  },
+  {
+   "id": "ingles",
+   "canal": "segunda",
+   "imagen": "tele_segunda_ingles",
+   "condiciones": [
+    "contexto:hora:tarde"
+   ],
+   "rotulo": "Lesson twelve",
+   "bucle": "Audio/Sint/voz_tele_bucle",
+   "volumen": 0.26
+  },
+  {
+   "id": "pelicula",
+   "canal": "segunda",
+   "imagen": "tele_segunda_pelicula_{dia}",
+   "condiciones": [
+    "contexto:hora:noche"
+   ],
+   "respaldo": "tele_segunda_pelicula",
+   "bucle": "Audio/Sint/voz_tele_bucle",
+   "volumen": 0.2,
+   "linea": "La misma película de anoche. Sigue donde la dejé, como si me hubiera esperado."
+  },
+  {
+   "id": "nieve_segunda",
+   "canal": "segunda",
+   "imagen": "tele_nieve",
+   "condiciones": [],
+   "bucle": "Audio/Sint/tele_nieve_bucle",
+   "volumen": 0.3
+  },
+  {
+   "id": "carta_primera",
+   "canal": "primera",
+   "imagen": "tele_carta",
+   "condiciones": [],
+   "bucle": "Audio/Sint/tele_zumbido_bucle",
+   "volumen": 0.25
+  }
+ ],
+ "rotulos": [
+  {
+   "carta": "tele_dia_resto",
+   "condiciones": [
+    "dia>=3",
+    "bandera:pilar_salio"
+   ],
+   "conMatiz": "bandera:pilar_salio"
+  },
+  {
+   "carta": "tele_dia_resto",
+   "condiciones": [
+    "dia>=3",
+    "bandera:matias_salio"
+   ],
+   "conMatiz": "bandera:matias_salio"
+  },
+  {
+   "carta": "tele_dia",
+   "condiciones": []
+  },
+  {
+   "carta": "tele_dia_resto",
+   "condiciones": []
+  }
+ ],
+ "faltan": [
+  "Audio/Vistas/ruleta_tele (el clac de la ruleta de canales; ahora, un clic de botón)",
+  "Audio/Vistas/tubo (zumbido y chasquido del tubo al encender)",
+  "Audio/Vistas/carta_ajuste (tono continuo de la carta de ajuste)",
+  "Audio/Vistas/himno_sin_letra (pieza instrumental propia que recuerde un himno, sin copiar ninguno)",
+  "Voces de programa propias, sin palabras reconocibles: locutor, concurso con aplausos, dibujos, curso de inglés («Lesson twelve»), película antigua (ahora todos usan voz_tele_bucle)"
+ ]
+}
