@@ -221,26 +221,36 @@ namespace TheFog.Muerte
 
         static ResultadoFinal Componer(CatalogoFinales c, string desenlace, Final f, Func<string, bool> cumple, string vecino)
         {
+            string nombreVecino = string.IsNullOrEmpty(vecino) ? c.vecinoPorDefecto : vecino;
             var r = new ResultadoFinal { desenlace = desenlace, final = f };
-            r.ultimaFrase = f.ultimaFrase;
+            Frase frase = f.ultimaFrase;
             if (f.ultimaFraseVariantes != null)
                 foreach (var v in f.ultimaFraseVariantes)
-                    if (v != null && Todas(v.condiciones, cumple, desenlace, f.id)) { r.ultimaFrase = v; break; }
-            r.variante = Primera(f.variantes, cumple, desenlace, f.id);
+                    if (v != null && Todas(v.condiciones, cumple, desenlace, f.id)) { frase = v; break; }
+            if (frase != null)
+                r.ultimaFrase = new Frase { quien = Sustituir(frase.quien, nombreVecino), texto = Sustituir(frase.texto, nombreVecino), condiciones = frase.condiciones };
+            r.variante = Sustituir(Primera(f.variantes, cumple, desenlace, f.id), nombreVecino);
             if (c.cintas != null)
                 foreach (var ci in c.cintas)
                     if (ci != null && Todas(ci.condiciones, cumple, desenlace, f.id)) { r.cinta = ci; break; }
-            string nombreVecino = string.IsNullOrEmpty(vecino) ? c.vecinoPorDefecto : vecino;
             if (c.epilogo != null)
                 foreach (var p in c.epilogo)
                 {
                     if (p == null) continue;
                     string t = Primera(p.tarjetas, cumple, desenlace, f.id);
                     if (string.IsNullOrEmpty(t)) continue;
-                    if (nombreVecino != null) t = t.Replace("{vecino}", nombreVecino);
-                    r.tarjetas.Add(new KeyValuePair<string, string>(p.nombre, t));
+                    r.tarjetas.Add(new KeyValuePair<string, string>(Sustituir(p.nombre, nombreVecino), Sustituir(t, nombreVecino)));
                 }
             return r;
+        }
+
+        /// <summary>Cambia {vecino} por su nombre y, si el texto empieza por él, pone la primera letra en mayúscula.</summary>
+        public static string Sustituir(string texto, string vecino)
+        {
+            if (string.IsNullOrEmpty(texto) || vecino == null || texto.IndexOf("{vecino}", StringComparison.Ordinal) < 0) return texto;
+            string t = texto.Replace("{vecino}", vecino);
+            if (t.Length > 0 && char.IsLower(t[0])) t = char.ToUpperInvariant(t[0]) + t.Substring(1);
+            return t;
         }
 
         static string Primera(Variante[] lista, Func<string, bool> cumple, string desenlace, string final)

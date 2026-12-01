@@ -221,7 +221,8 @@ namespace TheFog.Muerte
             switch (paso)
             {
                 case Paso.Negro:
-                    if (reloj >= ajustes.esperaNegro && tomaLista) { paso = Paso.Revelar; reloj = 0f; inicioImagen = Time.unscaledTime; }
+                    // Si la toma falla, a los dos segundos se sigue sin imagen (mejor que quedarse en negro).
+                    if (reloj >= ajustes.esperaNegro && (tomaLista || reloj >= ajustes.esperaNegro + 2f)) { paso = Paso.Revelar; reloj = 0f; inicioImagen = Time.unscaledTime; }
                     break;
                 case Paso.Revelar:
                     if (reloj >= ajustes.fundido * 0.6f) { paso = Paso.Escribir; relojTexto = 0f; }
@@ -321,7 +322,7 @@ namespace TheFog.Muerte
             float W = Screen.width, H = Screen.height;
             int e = Mathf.Max(1, Mathf.FloorToInt(H / 240f));   // un «píxel» de interfaz, como BosqueInterfaz
 
-            Rect(0, 0, W, H, Color.black);
+            Pintar(0, 0, W, H, Color.black);
             if (paso == Paso.Negro) return;
 
             float alfaImagen = paso == Paso.Revelar ? Mathf.Clamp01(reloj / Mathf.Max(0.01f, ajustes.fundido)) : 1f;
@@ -363,7 +364,7 @@ namespace TheFog.Muerte
             // Recuadro: negro, borde blanco de un píxel de interfaz con un margen negro por fuera.
             float a = paso == Paso.Salir ? alfaImagen : 1f;
             float cx = Mathf.Floor((W - cajaW) * 0.5f), cy = Mathf.Floor(rImg.yMax - cajaH * 0.3f);
-            Rect(cx - e, cy - e, cajaW + 2 * e, cajaH + 2 * e, new Color(0f, 0f, 0f, a));
+            Pintar(cx - e, cy - e, cajaW + 2 * e, cajaH + 2 * e, new Color(0f, 0f, 0f, a));
             Borde(cx, cy, cajaW, cajaH, e, new Color(0.93f, 0.92f, 0.88f, a));
 
             int vis = paso == Paso.Escribir ? meca.Visibles(relojTexto) : meca.Longitud;
@@ -384,7 +385,7 @@ namespace TheFog.Muerte
                     for (int fila = 0; fila < 3; fila++)
                     {
                         float ancho = (5 - fila * 2) * e;
-                        Rect(tx - ancho * 0.5f, ty + fila * e, ancho, e, new Color(0.93f, 0.92f, 0.88f, a));
+                        Pintar(tx - ancho * 0.5f, ty + fila * e, ancho, e, new Color(0.93f, 0.92f, 0.88f, a));
                     }
                 }
                 string pie = UsaMando() ? textos.continuarMando : textos.continuarTeclado;
@@ -398,7 +399,7 @@ namespace TheFog.Muerte
             }
         }
 
-        void Rect(float x, float y, float w, float h, Color c)
+        void Pintar(float x, float y, float w, float h, Color c)
         {
             var previo = GUI.color; GUI.color = c;
             GUI.DrawTexture(new Rect(x, y, w, h), blanco);
@@ -407,8 +408,8 @@ namespace TheFog.Muerte
 
         void Borde(float x, float y, float w, float h, float g, Color c)
         {
-            Rect(x, y, w, g, c); Rect(x, y + h - g, w, g, c);
-            Rect(x, y, g, h, c); Rect(x + w - g, y, g, h, c);
+            Pintar(x, y, w, g, c); Pintar(x, y + h - g, w, g, c);
+            Pintar(x, y, g, h, c); Pintar(x + w - g, y, g, h, c);
         }
     }
 }

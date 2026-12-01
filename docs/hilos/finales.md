@@ -1364,12 +1364,12 @@ una cinta, una voz en la emisora) sin contradecir ninguna partida.
    consola: «Continuar tras…». El juego vuelve a moverse y a sonar.
 4. `THE FOG → Muerte → Probar la siguiente muerte`: recorre las 19, una por vez (repetir el menú).
 5. `THE FOG → Muerte → Probar aviso de contenido`: la pantalla sobria del principio.
-6. Prueba de la elección de final (sin Unity, ver abajo): la lógica pura está compilada y probada con 12 estados de partida.
+6. Prueba de la elección de final (sin Unity, ver abajo): la lógica pura está compilada y probada (61 comprobaciones).
 
 ### Prueba hecha sin Unity
 
 En esta máquina no hay Unity. Se compiló la lógica pura (`DatosMuerte.cs`, `Mecanografo.cs`, `DatosFinales.cs`) con
-el SDK de .NET y se ejecutó contra los dos JSON reales (leídos con System.Text.Json en lugar de JsonUtility): elección de
+el SDK de .NET y se ejecutó (61 comprobaciones, todas bien) contra los dos JSON reales (leídos con System.Text.Json en lugar de JsonUtility): elección de
 cada desenlace y variante con estados de prueba, pseudocondiciones `desenlace:`/`final:`, tarjetas con `{vecino}`, cintas,
 perdiciones (P4 sin cinta y con aviso de ayuda; P1 rechazada antes del día 4), escena del umbral (no disponible el día 2,
 de día, ni con el ánimo alto) y el ritmo del mecanógrafo. Los archivos que usan UnityEngine (`PantallaMuerte`,
