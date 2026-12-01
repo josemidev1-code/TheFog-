@@ -109,12 +109,21 @@ namespace TheFog.Fauna
             return material;
         }
 
-        /// <summary>La textura de un animal en una postura (se dibuja una vez y se guarda). Con mipmaps: de lejos no parpadea.</summary>
+        /// <summary>La textura de un animal en una postura: la trazada a mano (Resources/Fauna/Siluetas) o, si falta, la dibujada por código. Se guarda; con mipmaps, de lejos no parpadea.</summary>
         public static Texture2D Textura(string animal, int postura)
         {
             string k = animal + ":" + postura;
             Texture2D t;
             if (texturas.TryGetValue(k, out t) && t != null) return t;
+            // Primero la silueta trazada a mano (curvas, tools/fauna/arte); si no está, la dibujada por código.
+            var hecha = Resources.Load<Texture2D>("Fauna/Siluetas/" + animal + "_" + postura);
+            if (hecha != null)
+            {
+                hecha.wrapMode = TextureWrapMode.Clamp;
+                hecha.filterMode = FilterMode.Bilinear;
+                texturas[k] = hecha;
+                return hecha;
+            }
             var l = DibujoSiluetas.Dibujar(animal, postura);
             t = new Texture2D(l.w, l.h, TextureFormat.RGBA32, true);
             t.name = "FAUNA · " + k;

@@ -351,6 +351,10 @@ static class Program
     {
         var v = cfg.ventana;
         int corzoLinea = 0, mañanas = 0, levantados = 0, ojos = 0, nochesNiebla = 0;
+        // «La línea del corzo» es la del corzo junto a la furgoneta (solo al abrir por la mañana). El corzo de la linde
+        // tiene su propia frase y sale también de día: no cuenta aquí.
+        string lineaCorzo = null;
+        foreach (var a in v.animales) if (a.id == "corzo_furgoneta") lineaCorzo = a.linea;
         var cuenta = new Dictionary<string, int>();
         for (int s = 1; s <= semillas; s++)
             for (int dia = 1; dia <= 5; dia++)
@@ -370,7 +374,7 @@ static class Program
                                     nochesNiebla++;
                                     if (f.animales.Count > 0 || !f.ninguno) Falla("noche sin luz y con niebla con animales");
                                 }
-                                if (f.linea != null && f.linea.Contains("corzo"))
+                                if (f.linea != null && f.linea == lineaCorzo)
                                 {
                                     if (hora == "manana" && mirada == 1 && luz && niebla == 1) corzoLinea++;
                                     if (hora != "manana" || mirada != 1) Falla("la línea del corzo fuera de la mañana al abrir");
