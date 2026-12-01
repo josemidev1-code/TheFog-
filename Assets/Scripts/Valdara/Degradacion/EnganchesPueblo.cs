@@ -254,6 +254,7 @@ namespace TheFog.Valdara.Degradacion
             var d = DirectorPueblo.Instancia;
             if (c == null || d == null || Lista.Vacia(c.opciones)) return false;
             var motor = ArranquePartida.Motor;
+            if (motor != null) c = motor.Baraja.Efectiva(c);   // Hilo coordinación: carta ya resuelta según el estado (variantes de caminos)
 
             string texto;
             if (motor != null) texto = motor.Baraja.TextoDe(c);
