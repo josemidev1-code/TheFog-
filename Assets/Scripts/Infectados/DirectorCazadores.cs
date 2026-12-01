@@ -73,7 +73,6 @@ namespace TheFog.Infectados
 
         /// <summary>Hasta cuándo (tiempo real) no se hace caso de un alcance decidido por una carta: al cargar una partida el
         /// motor repite las acciones, y si la última fue la que mató a Daniel volvería a matarle (ver el informe).</summary>
-        float ignorarAlcanceHasta;
 
         void Awake()
         {
@@ -102,7 +101,6 @@ namespace TheFog.Infectados
             DesuscribirCartas();
             motorConectado = m;
             enganche.Conectar(m);
-            ignorarAlcanceHasta = Time.unscaledTime + 3f;
             if (m != null)
             {
                 m.CartaMostrada += AlMostrarCarta;
@@ -304,7 +302,10 @@ namespace TheFog.Infectados
         void AlAlcanzarPorCarta(string id, string contexto)
         {
             if (alcanzado) return;
-            if (Time.unscaledTime < ignorarAlcanceHasta) { Debug.Log("[Infectados] Alcance repetido al cargar la partida: no se repite la muerte."); return; }
+            // Hilo menú: sustituye la tregua de 3 s. Al morir, el guardado vuelve a antes de la decisión que mata
+            // (TheFog.Menu.GestorGuardado), así que cargar ya no la repite; si aun así se repite (un guardado antiguo),
+            // el motor lo dice: lo que pasa mientras repite ya pasó una vez.
+            if (motorConectado != null && motorConectado.Repitiendo) { Debug.Log("[Infectados] Alcance repetido al cargar la partida: no se repite la muerte."); return; }
             alcanzado = true;
             Avisar(id, contexto);
             StartCoroutine(Muerte(contexto, esperaMuerteCarta, true));
@@ -325,8 +326,7 @@ namespace TheFog.Infectados
             RetirarTodos(true);
             // Tras la pantalla, el motor carga el último guardado (PantallaMuerte.AlContinuar); se puede volver a cazar.
             yield return new WaitForSecondsRealtime(1f);
-            while (TheFog.Muerte.PantallaMuerte.Activa) yield return null;
-            ignorarAlcanceHasta = Time.unscaledTime + 3f;
+            while (TheFog.Muerte.PantallaMuerte.Activa) yield return null;   // Hilo menú: sin tregua de 3 s (ver AlAlcanzarPorCarta)
             alcanzado = false;
         }
 

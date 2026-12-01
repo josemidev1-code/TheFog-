@@ -847,8 +847,13 @@ namespace TheFog.Entorno
         public bool EnPausa { get { return pausa != 0; } }
 
         /// <summary>Esc sin ninguna pantalla abierta: menú de pausa sobre la vista congelada. Reanudar queda marcado.</summary>
+        // Hilo menú: el menú de pausa del juego (Assets/Scripts/Menu/MenuPausa.cs: ajustes, ayuda, volver al menú) sustituye
+        // al de la guía cuando está. Sin él, la pausa de siempre. pausa = 3 mientras está abierto.
+        public static System.Func<bool> AbrirPausaExterna, PausaExternaAbierta;
+
         void AbrirPausa()
         {
+            if (AbrirPausaExterna != null && AbrirPausaExterna()) { pausa = 3; return; }   // Hilo menú
             pausa = 1; pausaMarcada = 0; salidaDesdeElFinal = false;
             Time.timeScale = 0f;
             AudioListener.pause = true;
@@ -896,6 +901,7 @@ namespace TheFog.Entorno
         /// <summary>Las teclas de la pausa: W/S (o flechas) marcan, E o Intro aceptan y Esc vuelve atrás.</summary>
         void ActualizarPausa()
         {
+            if (pausa == 3) { if (PausaExternaAbierta == null || !PausaExternaAbierta()) pausa = 0; return; }   // Hilo menú: la lleva MenuPausa
             var k = Keyboard.current;
             var g = Gamepad.current;
             bool mueve = (k != null && (k.wKey.wasPressedThisFrame || k.sKey.wasPressedThisFrame || k.aKey.wasPressedThisFrame || k.dKey.wasPressedThisFrame
@@ -940,6 +946,7 @@ namespace TheFog.Entorno
             if (fase == Fase.Fin)
             {
                 if (walker != null) walker.congelado = true;
+                if (PInput.Pause && AbrirPausaExterna != null && AbrirPausaExterna()) { pausa = 3; return; }   // Hilo menú: volver al menú desde el final
                 if (PInput.Pause || PInput.Quit) PreguntarSalida(true);
                 return;
             }

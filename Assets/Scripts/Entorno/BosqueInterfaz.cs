@@ -444,10 +444,14 @@ namespace TheFog.Entorno
         float ruidoU, ruidoV;
         readonly GUIContent medida = new GUIContent();
 
+        /// <summary>Hilo menú: tamaño de los subtítulos (Ajustes → Subtítulos: 1 = normales, 1,3 = grandes).</summary>
+        public static float EscalaSubtitulos = 1f;
+        float escalaSubHecha = 1f;
+
         void Preparar()
         {
-            if (estilosHechos && anchoHecho == Screen.width && altoHecho == Screen.height && sHud != null) return;
-            anchoHecho = Screen.width; altoHecho = Screen.height;
+            if (estilosHechos && anchoHecho == Screen.width && altoHecho == Screen.height && sHud != null && escalaSubHecha == EscalaSubtitulos) return;
+            anchoHecho = Screen.width; altoHecho = Screen.height; escalaSubHecha = EscalaSubtitulos;   // Hilo menú: escala
             UiFog.Vaciar();
             barrido = null; ruido = null; flecha = null; iconos = null; bruma = null;
             float h = Screen.height;
@@ -458,7 +462,7 @@ namespace TheFog.Entorno
             Font nota = UiFog.Fuente(fuenteNota, "SpecialElite-Regular");
             Font mon = UiFog.Fuente(fuenteMonitor, "VT323-Regular");
 
-            int tSub = Mathf.Max(17, Mathf.RoundToInt(h / 32f));
+            int tSub = Mathf.Max(17, Mathf.RoundToInt(h / 32f * EscalaSubtitulos));   // Hilo menú: Ajustes → Subtítulos
             int vtG = 16 * Mathf.Max(1, Mathf.RoundToInt(h / 24f / 16f));
             int vtP = 16 * Mathf.Max(1, Mathf.RoundToInt(h / 45f / 16f));
             while (vtP > 16 && vtP > tSub) vtP -= 16;   // la etiqueta de origen nunca mayor que el texto del subtítulo
@@ -469,7 +473,7 @@ namespace TheFog.Entorno
             sBarra = Estilo(tit, Mathf.Max(14, Mathf.RoundToInt(h / 40f)));
             sPeq = Estilo(hud, Mathf.Max(13, Mathf.RoundToInt(h / 50f)));
             sSub = Estilo(hud, tSub);
-            sSubHabla = Estilo(tit, Mathf.Max(14, Mathf.RoundToInt(h / 40f)));
+            sSubHabla = Estilo(tit, Mathf.Max(14, Mathf.RoundToInt(h / 40f * EscalaSubtitulos)));   // Hilo menú
             sVtG = Estilo(mon, vtG);
             sVtP = Estilo(mon, vtP);
             sTarTitulo = Estilo(tit, Mathf.Max(28, Mathf.RoundToInt(h / 13f)));
