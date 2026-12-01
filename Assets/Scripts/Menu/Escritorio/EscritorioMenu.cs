@@ -32,6 +32,7 @@ namespace TheFog.Menu
         readonly SonidoEscritorio sonido;
         float t;
         float tCorte = -10f;
+        bool nieblaAntes;
         const float DuracionCorte = 0.24f;
 
         public Rect Lienzo { get; private set; }
@@ -77,8 +78,14 @@ namespace TheFog.Menu
         {
             t += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
             int chasquidos = vida.Actualizar(t);
-            if (chasquidos > 0 && sonido != null) sonido.Lampara(d.vida.chasquidoVolumen);
-            if (sonido != null) sonido.Actualizar();
+            if (sonido == null) return;
+            // La lámpara (chasquido, zumbido que se corta, «tink» al volver) y la niebla (soplo, crujido, el ambiente).
+            sonido.Lampara(vida.Lampara(t), d.vida.chasquidoVolumen, chasquidos > 0);
+            if (vida.NieblaActiva && !nieblaAntes) sonido.NieblaEmpieza(vida.DuracionNiebla, vida.Niebla == VidaEscritorio.TipoNiebla.Cigarro);
+            nieblaAntes = vida.NieblaActiva;
+            float deshecho;
+            sonido.Niebla(vida.Envolvente(t, out deshecho), vida.NieblaActiva);
+            sonido.Actualizar();
         }
 
         /// <summary>El corte de tubo al cambiar de pantalla en el monitor.</summary>

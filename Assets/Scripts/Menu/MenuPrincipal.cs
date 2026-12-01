@@ -34,6 +34,7 @@ namespace TheFog.Menu
         System.Action alAceptarAviso;
         float tExtra;
         Rect zonaExtra;
+        bool ratonEnExtra;
         int claveAntes = -1;
 
         void Awake()
@@ -56,7 +57,7 @@ namespace TheFog.Menu
             if (TheFog.Cabana.ViajeFurgoneta.Instancia != null) Destroy(TheFog.Cabana.ViajeFurgoneta.Instancia.gameObject);
             TheFog.Partida.ServicioPartida.Estado = null;
             menu = new PantallasMenu(PantallasMenu.Modo.Principal);
-            sonido = new SonidoEscritorio(gameObject, datos.sonidos);
+            sonido = new SonidoEscritorio(gameObject, datos.sonidos, datos.ambiente);
             escritorio = new EscritorioMenu(datos, sonido);
             if (!arranqueHecho) arranque = new ArranqueLogos(datos.arranque);
             else Encender();
@@ -160,6 +161,7 @@ namespace TheFog.Menu
         void AbrirExtra(Extra e)
         {
             extra = e;
+            ratonEnExtra = true;      // si el ratón ya está encima al abrir, no suena
             tExtra = Time.unscaledTime;
         }
 
@@ -193,6 +195,10 @@ namespace TheFog.Menu
             if (Time.unscaledTime - tExtra < 0.15f) return;
             var k = UnityEngine.InputSystem.Keyboard.current;
             bool clic = entradaExtra.clic && zonaExtra.Contains(entradaExtra.raton);
+            // El ratón que entra en VOLVER (créditos) o en el pie (avisos): el mismo «blip» que en el resto del menú.
+            bool dentro = zonaExtra.Contains(entradaExtra.raton);
+            if (dentro && !ratonEnExtra && entradaExtra.ratonMovido) sonido.Mover();
+            ratonEnExtra = dentro;
             if (extra == Extra.Creditos)
             {
                 if (entradaExtra.volver) CerrarExtra(false);
