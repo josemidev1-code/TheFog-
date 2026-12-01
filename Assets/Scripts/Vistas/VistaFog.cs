@@ -210,7 +210,7 @@ namespace TheFog.Vistas
         {
             if (alfa <= 0.003f || actual == null) return;
             if (Event.current == null || Event.current.type != EventType.Repaint) return;
-            GUI.depth = -20;                      // encima del bosque y de los diálogos; por debajo de las cartas y del negro
+            GUI.depth = -20;                      // encima del bosque, de los diálogos (-10) y de las cartas (-12); por debajo del negro (-1001)
             Estilos();
             float w = Screen.width, h = Screen.height;
             Color antes = GUI.color;
