@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Comprobación de TIPOS de los scripts de Unity del motor (ArranquePartida, CargadorPartida, DepuracionPartida,
+       Editor/MenuPartida) contra unos stubs mínimos de UnityEngine/UnityEditor (StubsUnity.cs).
+       No sustituye a compilar en Unity: solo detecta errores de sintaxis, usings y nombres propios.
+       Si Unity se queja de algo que aquí compila, el stub está mal: corregir el stub, no el juego. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>CS0067;CS0414;CS0649</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="StubsUnity.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/**/*.cs" />
+  </ItemGroup>
+</Project>

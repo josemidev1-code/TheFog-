@@ -1,2 +1,4 @@
 bin/
 obj/
+# El .gitignore de la raíz ignora *.csproj (los genera Unity); estos son del simulador y sí se suben.
+!*.csproj
