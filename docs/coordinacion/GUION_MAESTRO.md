@@ -17,6 +17,7 @@ se cambia nada de lo ocurrido antes de las 04:00 del 12/11/1987.
 | `guion/VISTAS_E_INTERFAZ.md` | Las transiciones en negro con sonido, las vistas 2D que cambian (ventana, calendario, tele), el diario, las hojas y la interfaz |
 | `guion/SONIDO_Y_SILENCIO.md` | El terror se hace con lo que no suena: reglas del sonido |
 | `guion/BANDA_SONORA.md` | La banda sonora con Suno: pistas, dónde suenan y sus prompts |
+| `guion/FAUNA.md` | Los sonidos de cada lugar y los animales que se ven de lejos, como sombras en la niebla |
 | `guion/IMAGENES.md` | Las imágenes 2D sobre las que ocurren los diálogos: qué se ve en cada una, variantes y prioridad |
 
 **Alcance de esta versión.** Diseñado entero: del miércoles 11 por la noche a la madrugada del domingo 15 (la demo del

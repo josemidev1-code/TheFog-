@@ -23,7 +23,9 @@ suenan todo el rato. El terror se hace con los silencios: el mal rollo es lo que
    infectado) su respiración se oye un poco más; es lo único que sube.
 8. **La noche y el día suenan distinto.** De día: pájaros raros, lejanos y pocos; viento. De noche: casi nada. Con
    niebla 3 o más: hasta el viento desaparece. El silencio de la niebla es la señal de peligro.
-9. **La música** (cambio de Josemi, 2/12/2026): hay música adaptativa mientras se juega (`BANDA_SONORA.md`, apartado 4), por tramos, que se calla antes de los sustos y nunca pisa la radio, la tele ni las conversaciones. Cuenta como parte del presupuesto: no suena a la vez que un sonido inquietante.
+9. **La música** (cambio de Josemi, 2/12/2026): hay música adaptativa mientras se juega (`BANDA_SONORA.md`, apartado 4), siempre muy de fondo, que casi desaparece antes de los sustos y nunca pisa la radio, la tele ni las conversaciones. Cuenta como parte del presupuesto: no suena a la vez que un sonido inquietante.
+
+**10. La vida del lugar** (`FAUNA.md`): ramas, búhos, animales; suenan en cualquier momento según el sitio, no cuentan como sonido inquietante y también callan en el hueco y con niebla.
 
 ## 2. Lo que hay que cambiar en lo que existe
 

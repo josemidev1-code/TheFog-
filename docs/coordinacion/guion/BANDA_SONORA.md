@@ -49,10 +49,10 @@ el juego la reproduce más lenta y con la estática comiéndose la voz. No hace 
 casi quieta, una capa de melodía y una capa de tensión. Así la misma música suena distinta el jueves que el sábado.
 
 **Reglas**
-1. **Entra y sale.** Suena por tramos de 1 a 3 minutos y luego deja huecos de silencio de 1 a 2 minutos. En torno a la
-   mitad del tiempo de juego hay música; la otra mitad, nada.
-2. **Se calla antes del susto.** Cuando el director de silencio pide el hueco (golpe en la puerta, figura, cazador), la
-   música se apaga en 1–2 s. Vuelve después, otra pieza.
+1. **Siempre, muy de fondo** (cambio de Josemi, 2/12/2026: el silencio es para los efectos, no para la música). Volumen
+   muy bajo y suave, casi por debajo de lo consciente, para que no tape los pasos, la estufa ni el bosque.
+2. **Antes del susto, casi desaparece.** Cuando el director de silencio pide el hueco, la música baja a casi nada en
+   1–2 s y vuelve despacio. El silencio real lo ponen los efectos.
 3. **Nunca encima de la radio, la tele ni una conversación.** Baja a casi nada en los diálogos y desaparece si suena
    algo dentro del mundo.
 4. **Se degrada con los días.** El jueves la capa de melodía está entera; el viernes faltan notas y aparece la de
