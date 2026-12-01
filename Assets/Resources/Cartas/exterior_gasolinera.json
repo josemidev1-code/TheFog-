@@ -1,0 +1,68 @@
+{
+  "id": "exterior_gasolinera",
+  "tipo": "exterior",
+  "titulo": "La gasolinera de La Carbonera",
+  "tipoDecision": "recursos",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "condiciones": [],
+  "peso": 20,
+  "modificadores": [
+    {
+      "condiciones": [
+        "recurso:gasolina<=1"
+      ],
+      "suma": 20,
+      "multiplica": 0
+    }
+  ],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La gasolinera de la carretera de La Carbonera. El surtidor de Campsa no tiene luz. En la caseta, un bocadillo de chorizo mordido y la radio encendida sin emisora. El calendario dice octubre.\n\nEl depósito tiene una bomba de mano.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Bombear a mano",
+      "condiciones": [],
+      "efectos": [
+        "recurso:gasolina+2",
+        "medida:exposicion+1"
+      ],
+      "resultado": "Una hora de manivela. Cuando acabo, la niebla ha rodeado la caseta y la radio ya no hace ruido. No la he apagado yo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Llenar solo el bidón que llevo",
+      "condiciones": [],
+      "efectos": [
+        "recurso:gasolina+1"
+      ],
+      "resultado": "Un bidón. Me voy sin mirar atrás. La radio sigue sonando a mi espalda.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apagar la radio y volver",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Apago la radio. El silencio es peor. Me voy con las manos vacías.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Ruido blanco de una radio sin emisora. La manivela chirriando. Nada más en kilómetros.",
+  "ambiente": "Vida interrumpida: un bocadillo a medias, la silla echada hacia atrás. Luz de sodio apagada.",
+  "alucinacion": false,
+  "nota": "Recursos. Detalle de época: surtidor de Campsa."
+}

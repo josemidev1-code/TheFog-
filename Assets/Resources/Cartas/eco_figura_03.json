@@ -1,0 +1,84 @@
+{
+  "id": "eco_figura_03",
+  "tipo": "personaje",
+  "titulo": "Debajo de la torre",
+  "tipoDecision": "identidad",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "carta:camaras_figura_03",
+    "dia>=3",
+    "!vecino:fred:ido"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "Fred, en la puerta de la torre, con el Ducados sin encender.\n\n«La otra noche estuve debajo de tu cámara.» Se rasca la barba. «Esperando.»",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:miro_03"
+      ],
+      "texto": "«La lucecita roja estuvo encendida todo el rato. Me viste.» No es una pregunta."
+    },
+    {
+      "condiciones": [
+        "bandera:no_miro_03"
+      ],
+      "texto": "«La lucecita se apagó. Nadie miró.» Lo dice sin rencor. Eso es lo peor."
+    },
+    {
+      "condiciones": [
+        "bandera:borro_03"
+      ],
+      "texto": "«¿Graban esas cosas?» Le digo que la cinta salió mal. Asiente despacio."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Decirle la verdad",
+      "condiciones": [],
+      "efectos": [
+        "medida:fred+1"
+      ],
+      "resultado": "Se lo digo. Fred asiente. «Ya.» Enciende por fin el cigarro.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Preguntarle qué esperaba",
+      "condiciones": [],
+      "efectos": [
+        "medida:verdad+1"
+      ],
+      "resultado": "«Que bajara alguien.» Mira la mina. «Lo que espera uno.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No decir nada]",
+      "condiciones": [],
+      "efectos": [
+        "medida:fred-1"
+      ],
+      "resultado": "Fred se guarda el cigarro y se va. Cojea más que ayer. O le miro más.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Viento en las juntas de la torre. El chasquido de un mechero que no prende.",
+  "ambiente": "Atardecer ocre. Fred a contraluz, sin rasgos.",
+  "alucinacion": false,
+  "nota": "Eco de camaras_figura_03. Fred recuerda (CALIDAD.md §1.6)."
+}

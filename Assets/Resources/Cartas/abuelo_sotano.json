@@ -1,0 +1,62 @@
+{
+  "id": "abuelo_sotano",
+  "tipo": "cadena",
+  "titulo": "La casa del abuelo",
+  "tipoDecision": "recursos",
+  "fases": [
+    "dia"
+  ],
+  "dias": [],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La casa huele a cerrado y a lejía vieja. En la cocina, un plato con migas y el calendario de la Caja de Ahorros parado en octubre. El espejo del pasillo, tapado con una sábana.\n\nLa puerta del sótano tiene un candado nuevo. Lo rompo con la barra del fogón.\n\nAbajo: un banco de trabajo, frascos con etiquetas a lápiz, una lata de galletas sellada con cera, un cuaderno de tapas de hule y un aparato de madera con una aguja. La niebla empieza a bajar por la escalera detrás de mí. Me da tiempo a coger una cosa.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "El aparato de la aguja",
+      "condiciones": [],
+      "efectos": [
+        "bandera:detector",
+        "medida:verdad+1",
+        "medida:exposicion+1"
+      ],
+      "resultado": "Pesa como una radio. Al encenderlo zumba bajito. Cuando me acerco a la escalera, a la niebla, la aguja tiembla.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "El cuaderno",
+      "condiciones": [],
+      "efectos": [
+        "medida:verdad+2",
+        "medida:exposicion+1",
+        "diario:abuelo_cuaderno"
+      ],
+      "resultado": "Letra de capataz. Caudales de aire, horas, la galería 7 subrayada dos veces. Lo leeré esta noche, junto a la estufa.",
+      "abre": "abuelo_cuaderno",
+      "retraso": 0
+    },
+    {
+      "texto": "La lata sellada",
+      "condiciones": [],
+      "efectos": [
+        "medida:verdad+1",
+        "medida:exposicion+2",
+        "bandera:lata_abuelo"
+      ],
+      "resultado": "Pesa más de lo que parece. Está tibia. No la abro. La envuelvo en el chaquetón y subo de espaldas, mirando la niebla.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Pasos propios en la tarima, que no acaban de coincidir con el eco. Abajo, un goteo.",
+  "ambiente": "Interior de techos bajos, cal desconchada, humedad negra en las esquinas. Linterna amarillenta.",
+  "alucinacion": false,
+  "nota": "Canon: Manuel investigó en el sótano con un fragmento robado. Propuesta: el detector y la lata."
+}

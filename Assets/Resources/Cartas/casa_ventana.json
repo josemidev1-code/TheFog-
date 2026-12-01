@@ -1,0 +1,65 @@
+{
+  "id": "casa_ventana",
+  "tipo": "casa",
+  "titulo": "La ventana del cuarto",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 9,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La ventana del cuarto está abierta. La cerré esta mañana. Estoy seguro.\n\nEn el alféizar, una mancha de humedad del tamaño de una mano. Las cortinas de tiras se mueven, y no hace viento.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Cerrarla y no pensar",
+      "condiciones": [],
+      "efectos": [
+        "bandera:ventana_sin_revisar"
+      ],
+      "resultado": "La cierro. Echo el pestillo. Me hago un café y no pienso.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Revisar la casa con la linterna",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1",
+        "bandera:reviso_casa"
+      ],
+      "resultado": "Debajo de la cama, nada. En el armario, mi ropa, oliendo a tierra. En la leñera, la leña apilada distinta, como un nido. Templada.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarla abierta",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:ventana_abierta"
+      ],
+      "resultado": "Que se ventile. Esta noche el cuarto huele a monte.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Las cortinas de tiras chocando entre sí. Fuera, nada.",
+  "ambiente": "Cuarto pequeño, techo bajo, la mancha de humedad del rincón un poco más grande que ayer.",
+  "alucinacion": false,
+  "nota": "Silenciosa: si no se revisa, los golpes de puerta_dos_golpes vienen de la leñera."
+}

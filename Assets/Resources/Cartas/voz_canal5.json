@@ -1,0 +1,72 @@
+{
+  "id": "voz_canal5",
+  "tipo": "radio",
+  "titulo": "Canal 5",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "condiciones": [],
+  "peso": 12,
+  "modificadores": [
+    {
+      "condiciones": [
+        "bandera:emisora_noche"
+      ],
+      "suma": 30,
+      "multiplica": 0
+    }
+  ],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "A las dos y diez, la emisora cambia sola de ruido. Una voz de hombre, sin indicativo, tranquila como quien lee la lista de la compra.\n\n«Torre. Mantenga la corriente. No interrumpan.»\n\nSe repite a las dos y doce. Igual. Con la misma respiración en el mismo sitio.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Contestar",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_vertice+1",
+        "bandera:hablo_con_voz"
+      ],
+      "resultado": "«Aquí la torre. ¿Quién habla?» Silencio. Luego: «Gracias, torre.» Y nada más.",
+      "abre": "voz_trato",
+      "retraso": 1
+    },
+    {
+      "texto": "Apuntarlo en el parte",
+      "condiciones": [],
+      "efectos": [
+        "medida:verdad+1",
+        "diario:voz_canal5",
+        "bandera:apunto_voz"
+      ],
+      "resultado": "Lo apunto con la hora. Me tiembla la letra. Al acabar me doy cuenta de que la voz se ha callado justo cuando he dejado el bolígrafo.",
+      "abre": "voz_trato",
+      "retraso": 2
+    },
+    {
+      "texto": "Bajar el volumen",
+      "condiciones": [],
+      "efectos": [
+        "bandera:ignoro_voz"
+      ],
+      "resultado": "Giro la rueda hasta el fondo. El piloto sigue verde. La voz sigue, sin sonido, en la aguja que se mueve.",
+      "abre": "voz_trato",
+      "retraso": 1
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Ruido blanco que se abre en una voz demasiado tranquila. Repetición exacta, con la respiración en el mismo sitio.",
+  "ambiente": "Cocina, de noche. La aguja del dial temblando con cada palabra.",
+  "alucinacion": false,
+  "nota": "Canon: la voz «mantenga la corriente… no interrumpan» es el turno de noche de Vértice. Silenciosa: contestar hace que la voz sepa quién eres."
+}

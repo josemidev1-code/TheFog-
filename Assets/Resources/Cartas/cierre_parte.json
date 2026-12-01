@@ -1,0 +1,112 @@
+{
+  "id": "cierre_parte",
+  "tipo": "casa",
+  "titulo": "El parte",
+  "tipoDecision": "identidad",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "Lunes, 16. Las cinco de la mañana. El parte de incidencias de la semana está en blanco.\n\nMañana sube alguien a recogerlo. No me han dicho quién.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:fred_bajo_solo"
+      ],
+      "texto": "La chapa del pozo sigue levantada. Lo veo por la 01."
+    },
+    {
+      "condiciones": [
+        "bandera:dosis_al_crio"
+      ],
+      "texto": "Elena dice que el crío de los Peña ha comido."
+    },
+    {
+      "condiciones": [
+        "bandera:dosis_para_mi"
+      ],
+      "texto": "La pierna ya no me duele. Elena no me habla."
+    },
+    {
+      "condiciones": [
+        "bandera:trato_vertice"
+      ],
+      "texto": "Quedan bidones al pie del poste cuatro. No sé quién los pone."
+    },
+    {
+      "condiciones": [
+        "bandera:hubo_incidente"
+      ],
+      "texto": "La puerta tiene marcas por dentro. Las he lijado. Siguen."
+    },
+    {
+      "condiciones": [
+        "bandera:abuelo_perdido"
+      ],
+      "texto": "La llave del abuelo ya no abre nada que importe."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "«Sin novedad»",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_vertice+2",
+        "bandera:final_sin_novedad"
+      ],
+      "resultado": "Escribo: sin novedad. Firmo. La letra me sale igual que la del guarda anterior.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Escribirlo todo",
+      "condiciones": [
+        "medida:verdad>=3"
+      ],
+      "efectos": [
+        "medida:lealtad_pueblo+2",
+        "medida:lealtad_gobierno+1",
+        "diario:parte_verdad",
+        "bandera:final_parte_verdad"
+      ],
+      "resultado": "Cuatro hojas por las dos caras. Horas, voces, matrículas tapadas con barro. Me guardo una copia en el forro del chaquetón.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Escribir solo lo de la gente",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_pueblo+1",
+        "bandera:final_parte_gente"
+      ],
+      "resultado": "Nombres. Quién llamó a la puerta y qué hice. Nada de la mina. Nada de la voz.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Dejarlo en blanco]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:final_parte_blanco"
+      ],
+      "resultado": "Lo dejo en blanco. Que pregunten.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El bolígrafo. La estufa casi apagada. El generador, constante. Por primera vez en días, un pájaro.",
+  "ambiente": "Madrugada gris azulada. La niebla, quieta, a media ladera.",
+  "alucinacion": false,
+  "nota": "Identidad: alimenta los finales (lealtades, verdad)."
+}

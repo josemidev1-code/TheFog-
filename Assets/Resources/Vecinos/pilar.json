@@ -1,0 +1,110 @@
+{
+  "id": "pilar",
+  "nombre": "Pilar",
+  "pesoVisita": 8,
+  "primerDia": 1,
+  "biografia": "Pilar Soto, la maestra. Llegó de Zamora en septiembre. Vive encima de la escuela. En el pueblo todavía la llaman «la de fuera».",
+  "llegada": "Llama con educación, dos veces, y espera. «Perdone. Soy la maestra.»",
+  "sinSenales": "Pilar, con un abrigo de ciudad que no abriga y un montón de cuadernos Rubio contra el pecho. Nada raro.",
+  "senales": [
+    {
+      "senal": "manos_frias",
+      "texto": "Se frota las manos sin parar. Es de ciudad: aquí siempre tiene frío.",
+      "mostrarSi": [
+        "sano",
+        "expuesto",
+        "infectado"
+      ],
+      "probabilidad": 0.7,
+      "etapaMinima": 0,
+      "falsa": true,
+      "comprobar": {
+        "metodo": "Preguntarle por la escuela",
+        "condiciones": [],
+        "coste": [
+          "medida:pueblo-1"
+        ],
+        "resultadoSano": "«He cerrado la escuela. No ha venido ningún crío desde el jueves.» Le castañetean los dientes.",
+        "resultadoExpuesto": "«Fui a casa de los Peña a llevarle deberes al pequeño. La niebla estaba dentro de la casa.»",
+        "resultadoInfectado": "«Los críos vienen. Vienen todos. Se sientan y no hablan.» La escuela lleva cerrada desde el jueves."
+      }
+    },
+    {
+      "senal": "tos",
+      "texto": "Tose en un pañuelo bordado. Lo mira antes de guardarlo.",
+      "mostrarSi": [
+        "expuesto",
+        "infectado"
+      ],
+      "probabilidad": 0.8,
+      "etapaMinima": 0,
+      "falsa": false,
+      "comprobar": {
+        "metodo": "Abrir un palmo y acercarle el quinqué",
+        "condiciones": [],
+        "coste": [
+          "medida:exposicion+1"
+        ],
+        "resultadoSano": "Se calienta. Da las gracias tres veces. La tos se le pasa.",
+        "resultadoExpuesto": "Se calienta. La tos no se pasa. Huele a tierra mojada.",
+        "resultadoInfectado": "Se aparta del quinqué con un gesto pequeño, como si le hubiera rozado algo."
+      }
+    },
+    {
+      "senal": "rechazo_luz",
+      "texto": "No se pone bajo la bombilla del porche. Habla desde la sombra.",
+      "mostrarSi": [
+        "infectado"
+      ],
+      "probabilidad": 0.8,
+      "etapaMinima": 2,
+      "falsa": false,
+      "comprobar": {
+        "metodo": "Pasarle el aparato del abuelo",
+        "condiciones": [
+          "bandera:detector"
+        ],
+        "coste": [
+          "recurso:pilas-1"
+        ],
+        "resultadoSano": "La aguja no se mueve. El aparato zumba bajito, como una nevera.",
+        "resultadoExpuesto": "La aguja tiembla, sube un poco y vuelve. Otra vez. Y vuelve.",
+        "resultadoInfectado": "La aguja se va al fondo y se queda allí. El zumbido sube de tono."
+      }
+    },
+    {
+      "senal": "sabe_cosas",
+      "texto": "Me llama Danielito. Así me llamaba el abuelo. Ella no lo conoció.",
+      "mostrarSi": [
+        "infectado"
+      ],
+      "probabilidad": 1.0,
+      "etapaMinima": 3,
+      "falsa": false,
+      "comprobar": {
+        "metodo": "Preguntar a Elena por la emisora",
+        "condiciones": [
+          "medida:elena>=1"
+        ],
+        "coste": [
+          "medida:elena-1"
+        ],
+        "resultadoSano": "Elena: «¿La maestra? No ha pisado el dispensario. Ni sé cómo es su voz.»",
+        "resultadoExpuesto": "Elena: «¿La maestra? Que duerma caliente. Mañana bajo.»",
+        "resultadoInfectado": "Elena: «Danielito.» Silencio. «Así te llamaba Manuel en la consulta. ¿Cómo lo sabe ella?»"
+      }
+    }
+  ],
+  "efectosAbrir": [
+    "medida:animo+1",
+    "medida:pueblo+1"
+  ],
+  "efectosManta": [],
+  "efectosNoAbrir": [
+    "bandera:dejo_fuera_alguien"
+  ],
+  "textoAbrir": "Pilar entra, deja los cuadernos encima de la mesa y los ordena por apellidos. No sabe qué hacer con las manos.",
+  "textoManta": "«Es usted muy amable.» Me trata de usted. Se queda en el porche, con los cuadernos.",
+  "textoNoAbrir": "«Lo entiendo.» Se va despacio. Se le cae un cuaderno en el sendero y no lo recoge.",
+  "nota": "Propuesta (no canon). Etapa 3: sabe cosas de Daniel y del abuelo (CALIDAD.md §3)."
+}

@@ -1,0 +1,50 @@
+{
+  "id": "radio_noche",
+  "tipo": "radio",
+  "titulo": "Antes de dormir",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 14,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La emisora sopla en la repisa. El piloto verde es la única luz de la cocina además de la estufa.\n\nMañana entro a las seis.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Dejarla encendida",
+      "condiciones": [],
+      "efectos": [
+        "bandera:emisora_noche"
+      ],
+      "resultado": "Me duermo con el soplido. Sueño con agua corriendo dentro de una pared.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apagarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:!emisora_noche"
+      ],
+      "resultado": "Clic. El silencio de después es más grande que la cocina.",
+      "abre": "eco_salcedo_llamo",
+      "retraso": 1
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Soplido de la emisora, el reloj de cuerda, la estufa. Al apagar, solo el generador, lejos.",
+  "ambiente": "Cocina a oscuras, el piloto verde del dial, brasas naranjas.",
+  "alucinacion": false,
+  "nota": "Silenciosa: apagar hace perder la llamada de Salcedo (eco_salcedo_llamo); dejarla atrae la voz del canal 5."
+}

@@ -1,0 +1,89 @@
+{
+  "id": "puerta_dos_golpes",
+  "tipo": "puerta",
+  "titulo": "Dos golpes, otra vez",
+  "tipoDecision": "confianza",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "niebla>=2"
+  ],
+  "peso": 20,
+  "modificadores": [
+    {
+      "condiciones": [
+        "bandera:ventana_sin_revisar"
+      ],
+      "suma": 25,
+      "multiplica": 0
+    }
+  ],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Dos golpes. Una pausa. Otros dos.\n\nAsí llama Fred.",
+  "matices": [
+    {
+      "condiciones": [
+        "vecino:fred:dentro"
+      ],
+      "texto": "Fred está sentado en mi cocina. Me mira. No se mueve."
+    },
+    {
+      "condiciones": [
+        "bandera:ventana_sin_revisar"
+      ],
+      "texto": "Los golpes no vienen de la puerta. Vienen de la leñera, por dentro de la pared."
+    },
+    {
+      "condiciones": [
+        "bandera:luz_porche"
+      ],
+      "texto": "Por el cristal, la luz del porche. Nadie en el cuadro de luz."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Abrir",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "medida:verdad+1"
+      ],
+      "resultado": "No hay nadie. La niebla entra a ras de suelo. En el barro, pisadas descalzas que se alejan hacia la mina, despacio, en línea recta.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Preguntar quién es",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Nadie contesta. Al rato, alguien tararea al otro lado de la madera. Muy cerca. A la altura de mi cara.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No hacer nada]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:dos_golpes"
+      ],
+      "resultado": "Me quedo quieto. A las tres y diez se repiten. Iguales. Con la misma pausa. Luego, nada.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 35,
+  "opcionPorDefecto": 2,
+  "sonido": "Dos golpes idénticos a los de Fred. La misma pausa. Un tarareo que no sale de ningún sitio concreto.",
+  "ambiente": "Cocina, solo la estufa. La puerta como única barrera.",
+  "alucinacion": false,
+  "nota": "Confianza sin nadie a quien comprobar. Casi ningún susto: lo que inquieta es que el ritmo es el de Fred."
+}

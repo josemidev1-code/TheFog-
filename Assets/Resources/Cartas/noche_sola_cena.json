@@ -1,0 +1,97 @@
+{
+  "id": "noche_sola_cena",
+  "tipo": "casa",
+  "titulo": "La cena",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "ocupantes==0",
+    "dia>=2"
+  ],
+  "peso": 7,
+  "modificadores": [
+    {
+      "condiciones": [
+        "medida:animo<=4"
+      ],
+      "suma": 6,
+      "multiplica": 0
+    }
+  ],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Ceno solo en la cocina. Sardinas de lata y pan del jueves.",
+  "matices": [
+    {
+      "condiciones": [
+        "medida:animo>=7"
+      ],
+      "texto": "Me he hecho una tortilla con los dos huevos que quedaban. Me ha salido mal. Me la como igual, con la radio puesta."
+    },
+    {
+      "condiciones": [
+        "medida:animo>=4",
+        "medida:animo<=6"
+      ],
+      "texto": "Ceno de pie, junto a la estufa. El plato de ayer sigue en el fregadero. Lo miro y no lo friego."
+    },
+    {
+      "condiciones": [
+        "medida:animo<=3"
+      ],
+      "texto": "Tres platos en el fregadero. No recuerdo haber comido en tres. La lata está abierta en la mesa desde el mediodía; ya huele."
+    },
+    {
+      "condiciones": [
+        "bandera:hubo_incidente"
+      ],
+      "texto": "Pongo dos cubiertos sin darme cuenta. Quito uno."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Poner la radio de la cocina",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1"
+      ],
+      "resultado": "Radio Nacional, un programa de discos dedicados. Una mujer de Astorga le pide una canción a su hijo, que está en la mili. Me la quedo escuchando entera.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Fregar y acostarme",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Friego. El agua sale fría. Me acuesto con las manos rojas y el olor del Mistol.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Quedarme mirando la puerta]",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Me quedo sentado mirando la puerta hasta que la estufa se queda en brasas. No llama nadie. Eso tampoco ayuda.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Tenedor contra la lata. La estufa. Si suena la radio, un bolero lejano con interferencias.",
+  "ambiente": "Cocina pequeña, una sola bombilla. Fuera, el negro de siempre.",
+  "alucinacion": false,
+  "nota": "Pensamientos a solas: el ánimo se nota en los matices, nunca se nombra."
+}

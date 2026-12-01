@@ -1,0 +1,97 @@
+{
+  "id": "noche_sola_sofia",
+  "tipo": "casa",
+  "titulo": "Carta",
+  "tipoDecision": "identidad",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "ocupantes==0"
+  ],
+  "peso": 6,
+  "modificadores": [
+    {
+      "condiciones": [
+        "medida:animo<=4"
+      ],
+      "suma": 6,
+      "multiplica": 0
+    }
+  ],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Hay papel de cartas en el cajón de la mesa de la torre, con el membrete del Servicio Forestal tachado.",
+  "matices": [
+    {
+      "condiciones": [
+        "medida:animo>=7"
+      ],
+      "texto": "Pienso en escribir a Sofía. Contarle lo del pueblo, lo de la torre. Como antes, cuando le escribía desde la mili."
+    },
+    {
+      "condiciones": [
+        "medida:animo>=4",
+        "medida:animo<=6"
+      ],
+      "texto": "Pienso en escribir a Sofía. No sé por dónde empezar. «Querida» ya no vale."
+    },
+    {
+      "condiciones": [
+        "medida:animo<=3"
+      ],
+      "texto": "Pienso en escribir a Sofía para decirle que no me espere. Luego me acuerdo de que no me espera."
+    },
+    {
+      "condiciones": [
+        "bandera:rompio_foto"
+      ],
+      "texto": "La foto ya no está en la cartera. La busqué dos veces."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Escribirle",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "diario:carta_sofia",
+        "bandera:carta_sofia"
+      ],
+      "resultado": "Dos caras. Del tiempo, del pueblo, de la niebla. De lo demás, nada. La meto en un sobre sin sello. No hay correo hasta que abran el puente.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Escribir y romperla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:carta_rota"
+      ],
+      "resultado": "Escribo una página entera. La leo. La rompo en tiras y la echo a la estufa, una a una.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No escribir]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Guardo el papel. Lo vuelvo a sacar. Lo guardo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El bolígrafo Bic rascando el papel. El zumbido de debajo de la torre.",
+  "ambiente": "Torre de noche, la lámpara de mesa haciendo un círculo pequeño de luz cálida.",
+  "alucinacion": false,
+  "nota": "Pensamientos a solas. Canon: Sofía (diario de la primera entrega: «Ya no llama. Hace bien.»)."
+}

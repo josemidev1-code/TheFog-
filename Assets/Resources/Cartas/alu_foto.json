@@ -1,0 +1,64 @@
+{
+  "id": "alu_foto",
+  "tipo": "casa",
+  "titulo": "La foto",
+  "tipoDecision": "identidad",
+  "fases": [
+    "manana",
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:daniel_no_fiable"
+  ],
+  "peso": 14,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La foto de Sofía está encima de la mesa de la cocina, boca abajo.\n\nLa tengo en la cartera. La toco a través del pantalón. Está ahí.\n\nLa doy la vuelta. Es la misma foto. La misma esquina doblada.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Guardarla con la otra",
+      "condiciones": [],
+      "efectos": [
+        "bandera:dos_fotos"
+      ],
+      "resultado": "Abro la cartera para meterla. Dentro no hay ninguna foto.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Romperla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:rompio_foto"
+      ],
+      "resultado": "La rompo en cuatro y la echo a la estufa. La de la cartera sigue ahí. Creo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Dejarla boca abajo]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:foto_boca_abajo"
+      ],
+      "resultado": "La dejo. Por la tarde ya no está en la mesa. No la busco.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La casa en silencio. El papel al girar la foto, demasiado fuerte.",
+  "ambiente": "Cocina con luz de tarde. Todo en su sitio menos una cosa.",
+  "alucinacion": true,
+  "nota": "Alucinación (exposición alta). Canon: Daniel guarda la foto de Sofía en la cartera (BosqueGuion, diario)."
+}

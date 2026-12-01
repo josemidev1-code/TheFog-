@@ -1,0 +1,89 @@
+{
+  "id": "camaras_cajas",
+  "tipo": "camaras",
+  "titulo": "Cámara 01",
+  "tipoDecision": "identidad",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 16,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Cámara 01, el camino de la mina. Un Land Rover sin luces. Bajan cuatro hombres con mascarillas de papel y cargan cajas hacia la bocamina. Las cajas pesan: se ve en cómo andan.\n\nEl último se para, se vuelve y mira la cámara. Luego sigue.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:hablo_con_voz"
+      ],
+      "texto": "Uno de ellos lleva un walkie colgado del pecho. Me pregunto si es él."
+    },
+    {
+      "condiciones": [
+        "bandera:trato_vertice"
+      ],
+      "texto": "Pasan junto al poste cuatro, donde estaban los bidones."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Apuntar hora y matrícula",
+      "condiciones": [],
+      "efectos": [
+        "medida:verdad+1",
+        "diario:camara_vertice",
+        "bandera:apunto_cajas"
+      ],
+      "resultado": "02:47. La matrícula no se lee: está tapada con barro. Lo apunto igual. «Tapada con barro.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Grabar encima",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_vertice+2",
+        "bandera:borro_cajas"
+      ],
+      "resultado": "Rebobino y grabo encima. Mañana la cinta dirá: niebla. Me sirvo un vaso de agua y no me lo bebo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Sacar la cinta y guardarla para el Gobierno Civil",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_gobierno+2",
+        "medida:verdad+1",
+        "bandera:cinta_guardada"
+      ],
+      "resultado": "Saco la cinta, la meto en una bolsa de plástico y la escondo detrás del contador de la luz. Delante pongo la estampa de la Virgen del calendario.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Mirar sin hacer nada]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:vio_cajas"
+      ],
+      "resultado": "Miro hasta que se van. No apunto nada. Me acordaré igual.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Monitor. La cinta. En la torre, el zumbido de debajo del suelo, más fuerte que otras noches.",
+  "ambiente": "Grano grueso, contraste quemado. Las figuras nunca enteras.",
+  "alucinacion": false,
+  "nota": "Identidad: guardar o borrar pruebas. Canon: Vértice entierra pruebas."
+}

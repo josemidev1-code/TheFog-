@@ -1,0 +1,85 @@
+{
+  "id": "manana_huellas",
+  "tipo": "casa",
+  "titulo": "El porche",
+  "tipoDecision": "identidad",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:dejo_fuera_alguien"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "En el barro del porche hay pisadas. Llegan hasta la puerta. Se quedan. Hay muchas en el mismo sitio, como de alguien que se ha cambiado de pie mucho rato.\n\nLuego se van. Una de las dos arrastra.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:dejo_fuera_fred"
+      ],
+      "texto": "Junto al escalón, un Ducados sin fumar, deshecho por la humedad."
+    },
+    {
+      "condiciones": [
+        "niebla>=3"
+      ],
+      "texto": "Las pisadas no bajan hacia el pueblo. A los diez metros tuercen hacia la mina."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Seguirlas con la linterna",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1",
+        "medida:exposicion+1",
+        "medida:verdad+1",
+        "bandera:!dejo_fuera_alguien",
+        "bandera:!dejo_fuera_fred"
+      ],
+      "resultado": "Las sigo hasta el tercer poste. Allí la niebla está quieta y las pisadas se meten en ella. No entro.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Barrer el porche",
+      "condiciones": [],
+      "efectos": [
+        "bandera:!dejo_fuera_alguien",
+        "bandera:!dejo_fuera_fred"
+      ],
+      "resultado": "Barro hasta que no queda nada. Al cerrar los ojos las sigo viendo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No hacer nada]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:!dejo_fuera_alguien",
+        "bandera:!dejo_fuera_fred",
+        "bandera:dejo_las_huellas"
+      ],
+      "resultado": "Las dejo. Cada vez que salgo a por leña, las piso sin querer.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Silencio de mañana. El goteo del canalón. Ningún pájaro.",
+  "ambiente": "Luz plana y gris. Barro oscuro, la niebla retirándose hacia el sendero.",
+  "alucinacion": false,
+  "nota": "Complicidad del jugador (CALIDAD.md §3): eco de cada vez que se deja a alguien fuera."
+}

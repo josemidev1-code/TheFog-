@@ -1,0 +1,69 @@
+{
+  "id": "alu_camara",
+  "tipo": "camaras",
+  "titulo": "Cámara 02",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:daniel_no_fiable"
+  ],
+  "peso": 14,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Cámara 02, el porche. Alguien está sentado en el escalón, de espaldas, con una manta por los hombros. No se mueve.\n\nMiro por la ventana de la cocina. El escalón está vacío.\n\nEn el monitor sigue ahí.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:fred_manta"
+      ],
+      "texto": "La manta tiene las rayas de la mía. La que le di a Fred."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Salir a mirar",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1"
+      ],
+      "resultado": "Salgo. El escalón está seco. Todo lo demás está mojado.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir mirando el monitor",
+      "condiciones": [],
+      "efectos": [
+        "medida:verdad+0",
+        "bandera:miro_02"
+      ],
+      "resultado": "Una hora. No se mueve. A las cinco, cuando cambio de cámara y vuelvo, no está.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Apagar el monitor]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Apago. Me siento de espaldas a la ventana.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Zumbido del monitor. Por la ventana, nada: ni el viento.",
+  "ambiente": "Grano grueso. Una figura de espaldas, nunca la cara.",
+  "alucinacion": true,
+  "nota": "Alucinación."
+}
