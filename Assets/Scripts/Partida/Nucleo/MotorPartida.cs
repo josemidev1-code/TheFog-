@@ -38,6 +38,9 @@ namespace TheFog.Partida
         /// <summary>Ya se llamó a Empezar() con el estado actual (no volver a llamarlo: repetiría la fase y el azar).</summary>
         public bool Empezada { get; private set; }
         public bool Esperando { get { return CartaActual != null || VisitanteActual != null; } }
+        /// <summary>Hilo menú: el motor está repitiendo las acciones de un guardado (al cargar). Lo que pase ahora ya pasó
+        /// una vez: quien escuche efectos (p. ej. un alcance de los infectados) no debe tratarlo como nuevo.</summary>
+        public bool Repitiendo { get { return repitiendo; } }
 
         int forzadasHechas, sorteosRestantes;
         List<Visitante> fila = new List<Visitante>();
@@ -150,6 +153,31 @@ namespace TheFog.Partida
             inicioFase = null;
             pendientesDeRepetir = new List<string>(Lista.De(g.acciones));
             if (empezar) Empezar();
+            return true;
+        }
+
+        /// <summary>
+        /// Hilo menú: tras Cargar (foto del inicio de la fase + acciones repetidas, que dejan al motor en el mismo punto de
+        /// la fase: carta o visitante en pantalla, sorteos y fila de la noche), sustituye el estado por la foto completa del
+        /// momento de guardar. Así vuelve también lo que cambiaron otras capas sin pasar por el motor (diálogos, cabaña,
+        /// Valdara: efectos por el contrato y cartas marcadas a mano), que la repetición no conoce. No avisa a nadie ni gasta
+        /// azar: el azar sigue desde las tiradas de la foto. false (y no cambia nada) si la foto no vale.
+        /// </summary>
+        public bool CorregirEstado(PartidaGuardada ahora, out string error)
+        {
+            error = null;
+            if (ahora == null) { error = "foto vacía"; return false; }
+            var e = ahora.AEstado(R, out error);
+            if (e == null) return false;
+            PonerEstado(e);
+            // Los visitantes de la noche apuntan a los vecinos del estado nuevo (los mismos, por id).
+            foreach (var v in fila)
+                if (v != null && v.estado != null) { var n = e.Vecino(v.estado.id); if (n != null) v.estado = n; }
+            if (VisitanteActual != null && VisitanteActual.estado != null)
+            {
+                var n = e.Vecino(VisitanteActual.estado.id);
+                if (n != null) VisitanteActual.estado = n;
+            }
             return true;
         }
 

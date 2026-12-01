@@ -25,6 +25,13 @@ namespace TheFog.Partida
         [Tooltip("Guardar tras cada decisión (CALIDAD.md: no hay vuelta atrás).")]
         public bool guardarTrasCadaDecision = true;
 
+        // Hilo menú: el guardado completo (escena, posición, foto del estado y copia de antes de cada decisión) escucha aquí.
+        /// <summary>Tras cada guardado correcto (el archivo del motor ya está escrito).</summary>
+        public static event System.Action<ArranquePartida> Guardada;
+        /// <summary>Hilo menú: mientras es true no se guarda nada (Daniel está muriendo: la decisión que lo mata no se
+        /// escribe y al continuar se vuelve a antes de ella).</summary>
+        public static bool GuardarBloqueado;
+
         MotorPartida motor;
         public CatalogoPartida Catalogo { get; private set; }
         public string UltimoError { get; private set; }
@@ -81,10 +88,15 @@ namespace TheFog.Partida
 
         public bool GuardarPartida()
         {
+            if (GuardarBloqueado) { Debug.Log("[Partida] Guardado bloqueado (pantalla de muerte): no se escribe."); return false; }   // Hilo menú
             string error;
             bool ok = CargadorPartida.Guardar(motor.Guardado(), ranura, out error);
             UltimoError = error;
-            if (ok) Debug.Log("[Partida] Guardada en " + CargadorPartida.RutaGuardado(ranura));
+            if (ok)
+            {
+                Debug.Log("[Partida] Guardada en " + CargadorPartida.RutaGuardado(ranura));
+                if (Guardada != null) { try { Guardada(this); } catch (System.Exception ex) { Debug.LogWarning("[Partida] Tras guardar: " + ex); } }   // Hilo menú
+            }
             else Debug.LogWarning("[Partida] No se pudo guardar: " + error);
             return ok;
         }

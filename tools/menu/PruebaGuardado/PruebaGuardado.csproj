@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hilo menú: prueba SIN Unity de la lógica del guardado completo (guardar, cargar, versión distinta, archivo corrupto,
+       muerte y vuelta) con el núcleo real del motor y las cartas reales de Assets/Resources, y de la lógica del cierre
+       de la demo. Uso (desde tools/menu):  dotnet run -c Release (proyecto PruebaGuardado) [partidas] -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/Nucleo/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/Contrato/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Menu/Nucleo/**/*.cs" />
+  </ItemGroup>
+</Project>
