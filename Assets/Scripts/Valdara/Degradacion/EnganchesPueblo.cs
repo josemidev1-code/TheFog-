@@ -271,7 +271,7 @@ namespace TheFog.Valdara.Degradacion
                 libres.Add(motor != null ? motor.Baraja.OpcionDisponible(o) : Todas(o.condiciones));
             }
             if (pantalla == null) pantalla = PantallaPartida.Crear(gameObject);
-            pantalla.MostrarCarta(d.Datos.T("origen_carta"), c.titulo, texto, textos, libres, d.Datos.T("pie_opciones"), c.alucinacion);
+            pantalla.MostrarCarta(d.Datos.T("origen_carta"), c.titulo, texto, textos, libres, d.Datos.T("pie_opciones"), c.alucinacion, c.imagen);     // Hilo diálogos 2: imagen de la carta
             carta = c;
             opcionCarta = -1;
             tLimiteCarta = c.presionSegundos > 0f ? Time.time + c.presionSegundos : 0f;

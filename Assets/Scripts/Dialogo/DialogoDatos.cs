@@ -33,6 +33,12 @@ namespace TheFog.Dialogo
     //   «medida:exposicion>=2». Sin motor de partida solo cuentan las de bandera/contexto: si no, sale el texto base.
     // «tiempo» > 0 en un nodo con opciones: si el jugador no elige en esos segundos, se elige la opción «porDefecto»
     //   (su id; si falta, la última visible, que por costumbre es «[No decir nada]»). Se ve una barra que se vacía.
+    // Hilo diálogos 2: «imagen» (diálogo, nodo o variante) = id de una imagen 2D estática en Resources/Retratos/<id>
+    //   (guion maestro, apartado 6; IMAGENES.md). La del diálogo sale al empezar; la de un nodo o una variante la cambia
+    //   desde ese nodo en adelante (se queda puesta hasta que otro nodo traiga la suya). Un id que empieza por
+    //   «mirilla_» se ve recortado en el círculo de la mirilla. Si falta el archivo, el diálogo sigue igual sobre una
+    //   tarjeta oscura con el nombre del sitio («lugar» del diálogo o, si no lo trae, Retratos/lugares.json).
+    //   Sin «imagen» en ningún sitio (fred_porche) todo sigue como antes: el mundo 3D detrás y las líneas en BosqueInterfaz.
 
     [Serializable]
     public class DialogoAnotacion
@@ -76,6 +82,8 @@ namespace TheFog.Dialogo
         public string texto;
         /// <summary>Vacío = el del nodo.</summary>
         public string hablante;
+        /// <summary>Hilo diálogos 2: imagen 2D de esta variante (vacío = la que haya).</summary>
+        public string imagen;
     }
 
     [Serializable]
@@ -102,6 +110,8 @@ namespace TheFog.Dialogo
         public float tiempo;
         public string porDefecto;
         public string siguiente;
+        /// <summary>Hilo diálogos 2: imagen 2D desde este nodo (vacío = sigue la que haya).</summary>
+        public string imagen;
         public string final;
         public DialogoAnotacion anotacion;
         public DialogoTarjeta tarjeta;
@@ -113,6 +123,10 @@ namespace TheFog.Dialogo
         public string id;
         public string inicio;
         public string pieOpciones;
+        /// <summary>Hilo diálogos 2: imagen 2D con la que empieza (Resources/Retratos/«imagen»). Vacío = sin imagen.</summary>
+        public string imagen;
+        /// <summary>Hilo diálogos 2: nombre del sitio para la tarjeta oscura si falta la imagen (vacío = Retratos/lugares.json).</summary>
+        public string lugar;
         public DialogoNodo[] nodos;
 
         [NonSerialized] Dictionary<string, DialogoNodo> indice;

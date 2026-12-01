@@ -29,7 +29,7 @@ namespace TheFog.Entorno
     {
         public const string RecursoIntegracion = "Integracion/integracion";
 
-        enum EstadoDias { Nada, Transicion, Pausa, Carta, ResultadoCarta, Llaman, Puerta, ResultadoPuerta, Pagina, Fin }
+        enum EstadoDias { Nada, Transicion, Pausa, Carta, ResultadoCarta, Llaman, Puerta, ResultadoPuerta, Pagina, Fin, Dialogo }     // Hilo diálogos 2: Dialogo
 
         DatosIntegracion datosInt;
         ArranquePartida arranque;
@@ -60,7 +60,7 @@ namespace TheFog.Entorno
         public bool FinDeLaDemo { get { return estadoDias == EstadoDias.Fin; } }
         public string EstadoDiasTexto { get { return estadoDias.ToString(); } }
 
-        bool PantallaDiasAbierta { get { return pantalla != null && pantalla.Abierta; } }
+        bool PantallaDiasAbierta { get { return (pantalla != null && pantalla.Abierta) || Dialogos2Activo; } }     // Hilo diálogos 2: y una conversación suya
 
         // ------------------------------------------------------------ Al empezar la escena
 
@@ -127,6 +127,7 @@ namespace TheFog.Entorno
                 var puente = datosInt.Puente(dialogo);
                 if (puente != null)
                     foreach (string a in PuenteDialogos.Aplicar(puente, rama, motor.Estado, arranque.Catalogo)) Debug.LogWarning("[Integración] Puente: " + a);
+                MarcarDialogosEscritos();         // Hilo diálogos 2: las cartas que sustituye un diálogo escrito ya no salen
                 flujo = new FlujoDias(motor, datosInt.diaFinDemo);
                 flujo.Empezar();
                 arranque.GuardarPartida();        // la decisión con Fred ya no tiene vuelta atrás
@@ -162,6 +163,7 @@ namespace TheFog.Entorno
                     if (Time.time >= tSiguienteDias && !bloqueado && ui.Abierto == BosqueInterfaz.Modal.Ninguno && monitor == null) TomarSiguiente();
                     break;
                 case EstadoDias.Carta: AtenderCarta(); break;
+                case EstadoDias.Dialogo: AtenderDialogos2(); break;     // Hilo diálogos 2
                 case EstadoDias.ResultadoCarta:
                 case EstadoDias.Pagina:
                     if (pantalla.TomarSeguir()) { pantalla.Cerrar(); TrasUnPaso(); }
@@ -316,11 +318,12 @@ namespace TheFog.Entorno
         void EnsenarCarta(PasoDias p)
         {
             var c = p.carta;
+            if (JugarCartaComoDialogo(p)) return;     // Hilo diálogos 2: la carta es una conversación sobre su imagen
             var textos = new List<string>();
             var libres = new List<bool>();
             for (int i = 0; i < c.opciones.Count; i++) { textos.Add(c.opciones[i].texto); libres.Add(flujo.OpcionDisponible(i)); }
             string origen = datosInt.TieneTexto("origen_" + c.tipo) ? datosInt.T("origen_" + c.tipo) : null;
-            pantalla.MostrarCarta(origen, c.titulo, p.texto, textos, libres, datosInt.T("pie_opciones"), c.alucinacion);
+            pantalla.MostrarCarta(origen, c.titulo, p.texto, textos, libres, datosInt.T("pie_opciones"), c.alucinacion, c.imagen);     // Hilo diálogos 2: imagen de la carta
             if (c.presionSegundos > 0f) pantalla.Tiempo(1f);
             Seguro(() => SonidoDeCarta(c));
             estadoDias = EstadoDias.Carta;
@@ -385,6 +388,7 @@ namespace TheFog.Entorno
             llamadas = 0;
             miroMirilla = false;
             decisionPuerta = null;
+            habloEnPuerta = false;                    // Hilo diálogos 2
         }
 
         void AtenderLlamada()
@@ -458,6 +462,7 @@ namespace TheFog.Entorno
                     if (!puede && !flujo.Estado.CumpleTodas(c.condiciones)) continue;    // lo que no tiene sentido ni se ofrece
                     textos.Add(c.metodo); libres.Add(puede); accionesPuerta.Add(s);
                 }
+            if (PuedeHablarEnLaPuerta(v)) { textos.Add(datosInt.T("op_hablar")); libres.Add(true); accionesPuerta.Add(-5); }     // Hilo diálogos 2
             bool abrir = flujo.PuedeAbrir(), manta = flujo.PuedeDarManta();
             textos.Add(datosInt.T(abrir ? "op_abrir" : "op_abrir_lleno")); libres.Add(abrir); accionesPuerta.Add(-2);
             textos.Add(datosInt.T(manta ? "op_manta" : "op_manta_sin")); libres.Add(manta); accionesPuerta.Add(-3);
@@ -474,6 +479,7 @@ namespace TheFog.Entorno
                 mirilla = string.Join("\n\n", l.ToArray());
             }
             pantalla.MostrarPuerta(datosInt.T(miroMirilla ? "mirilla_cabecera" : "puerta_cabecera"), titulo, v.datos.llegada, mirilla, textos, libres, datosInt.T("pie_opciones"));
+            pantalla.ImagenMirilla(miroMirilla ? ImagenMirillaDe(v) : null);     // Hilo diálogos 2: el visitante, en el círculo
         }
 
         void AtenderPuerta()
@@ -498,6 +504,7 @@ namespace TheFog.Entorno
                 case -2: r = flujo.Abrir(); decisionPuerta = "abrir"; break;
                 case -3: r = flujo.DarManta(); decisionPuerta = "manta"; break;
                 case -4: r = flujo.NoAbrir(); decisionPuerta = "no_abrir"; break;
+                case -5: HablarEnLaPuerta(); return;     // Hilo diálogos 2: D17, una pregunta antes de decidir
                 default:
                     if (flujo.Comprobar(a) != null) sonido.Sonar(BosqueSonido.Efecto.Clic, 0.4f);
                     RefrescarPuerta();

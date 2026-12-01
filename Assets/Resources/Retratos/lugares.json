@@ -1,0 +1,141 @@
+{
+ "_nota": "Hilo diálogos 2: nombre del sitio que sale en la tarjeta oscura cuando falta la imagen de un diálogo (DialogoPantalla). Para una variante («tienda_remedios_infectada») se busca quitando trozos por detrás hasta dar con un id de esta lista. Un diálogo con «lugar» propio no mira aquí. Solo sitios, nunca nombres de personas: la tarjeta no debe adelantar quién está al otro lado.",
+ "lugares": [
+  {
+   "id": "tienda_remedios",
+   "lugar": "Ultramarinos · calle Mayor"
+  },
+  {
+   "id": "dispensario_biombo",
+   "lugar": "El dispensario"
+  },
+  {
+   "id": "puerta_maruja",
+   "lugar": "Calle Real"
+  },
+  {
+   "id": "cordon_j12",
+   "lugar": "Calle sur"
+  },
+  {
+   "id": "cordon_v13",
+   "lugar": "Calle sur"
+  },
+  {
+   "id": "cordon_s14",
+   "lugar": "Calle sur"
+  },
+  {
+   "id": "corrales",
+   "lugar": "Los corrales"
+  },
+  {
+   "id": "expediente",
+   "lugar": "El archivo del ayuntamiento"
+  },
+  {
+   "id": "ventanilla_salcedo",
+   "lugar": "La ventanilla del ayuntamiento"
+  },
+  {
+   "id": "parada_pilar",
+   "lugar": "La parada del coche de línea"
+  },
+  {
+   "id": "cuadernos",
+   "lugar": "La escuela"
+  },
+  {
+   "id": "surtidor_matias",
+   "lugar": "La gasolinera de la carretera"
+  },
+  {
+   "id": "casa_abuelo_puerta",
+   "lugar": "Calle de la Fuente"
+  },
+  {
+   "id": "casa_abuelo_cocina",
+   "lugar": "La cocina del abuelo"
+  },
+  {
+   "id": "casa_abuelo_sotano",
+   "lugar": "El sótano del abuelo"
+  },
+  {
+   "id": "casa_abuelo_carta",
+   "lugar": "El sótano del abuelo"
+  },
+  {
+   "id": "mara_control",
+   "lugar": "El control de la carretera"
+  },
+  {
+   "id": "mirilla",
+   "lugar": "La mirilla"
+  },
+  {
+   "id": "fred_cocina",
+   "lugar": "La cocina del cuartel"
+  },
+  {
+   "id": "fred_escalon",
+   "lugar": "El porche"
+  },
+  {
+   "id": "fred_bar",
+   "lugar": "El bar de la plaza"
+  },
+  {
+   "id": "fred_valla",
+   "lugar": "La valla de la mina"
+  },
+  {
+   "id": "emisora",
+   "lugar": "La emisora"
+  },
+  {
+   "id": "trajes",
+   "lugar": "Una casa que vacían"
+  },
+  {
+   "id": "cuerpo_portal",
+   "lugar": "Un portal"
+  },
+  {
+   "id": "bar_velas",
+   "lugar": "El bar de la plaza"
+  },
+  {
+   "id": "bar_sillas",
+   "lugar": "El bar de la plaza"
+  },
+  {
+   "id": "esquelas",
+   "lugar": "La puerta de la iglesia"
+  },
+  {
+   "id": "carta_sofia",
+   "lugar": "El escritorio"
+  },
+  {
+   "id": "carta_daniel",
+   "lugar": "El escritorio"
+  },
+  {
+   "id": "sobre_sellado",
+   "lugar": "El escritorio"
+  },
+  {
+   "id": "casete",
+   "lugar": "El escritorio"
+  },
+  {
+   "id": "postales_abuelo",
+   "lugar": "El cajón del escritorio"
+  },
+  {
+   "id": "foto_escuela",
+   "lugar": "El manual del capataz"
+  }
+ ]
+}

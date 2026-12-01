@@ -1760,7 +1760,8 @@
        "tipo": "dialogo",
        "id": "fred_julian",
        "condiciones": [
-        "bandera:dejo_fuera_fred",
+        "bandera:fred_rechazado|bandera:dejo_fuera_fred",
+        "!bandera:fred_julian_hecho",
         "!bandera:fred_vio_cinta",
         "!bandera:mintio_fred",
         "!bandera:callo_fred",
@@ -1768,7 +1769,7 @@
        ],
        "paradas": 0,
        "unaVezAlDia": true,
-       "nota": "Preparado para el hilo de diálogos (D02, apertura del bar). Mientras no exista el JSON, se salta."
+       "nota": "Preparado para el hilo de diálogos (D02, apertura del bar). Mientras no exista el JSON, se salta. Hilo diálogos 2: dejo_fuera_fred se borra la mañana del jueves (manana_huellas), así que se lee también fred_rechazado (fija, hilo caminos); y no sale si D02 ya se dio (fred_julian_hecho)."
       }
      ],
      "notas": "Jueves: velas, un transistor, cinco voces. Cuesta parada solo si entra (va en la carta)."

@@ -1,0 +1,402 @@
+{
+ "id": "puerta_hablar_matias",
+ "_nota": "D17 del guion maestro (DIALOGOS.md): hablar antes de abrir. Lo abre la puerta de noche del motor («Hablar por la puerta», EngancheDialogos2), solo con la bombilla del porche encendida (con la bombilla apagada no hay conversación: noche_mirilla), una vez por visita; al acabar vuelven a llamar y se decide en la puerta del motor (abrir · manta · no abrir), que pone las banderas por vecino. Cabe una pregunta: «¿Qué quieres?» (el trato), «¿De dónde vienes?» (el fondo), «¿Quién sabe que estás aquí?» (lo que el pueblo sabe; a veces, quién le manda) y, con la bombilla, «Ponte en la luz» (un sano se pone; un infectado da una razón para no ponerse). Infectado: contexto «infectado» (el estado del visitante en el motor) y su imagen de mirilla «_infectado/a»: llega como persona, un paso fuera de la luz, y empuja hacia el frío, la oscuridad o el monte. «Lo que saben» (apartado 5): si hay un hecho con testigo infectado, el visitante infectado lo deja caer aunque no estuviera; un sano nunca. La frase de t_dosis es de la ficha; las de los otros cinco testigos, de este hilo. Escribe hablo_puerta_<vecino> y c_callo. Matías: pide gasolina o cama, ofrece el papel que firmó y el agujero de la valla; sano, nervioso y habla de más; infectado, «Nos dijeron que no bajáramos» dos veces igual y «Julián está arriba. Ven y lo ves.». Memoria: matias_subio (trae lo que vio arriba; lo que vio es de este hilo).",
+ "imagen": "mirilla_matias",
+ "inicio": "inicio",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "inicio",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "lleg_i"
+    }
+   ],
+   "siguiente": "lleg"
+  },
+  {
+   "id": "lleg",
+   "texto": "Matías, con el casco de la moto en la mano. Mira dos veces hacia el camino antes de mirar la puerta.",
+   "pensamiento": true,
+   "imagen": "mirilla_matias",
+   "siguiente": "mem"
+  },
+  {
+   "id": "lleg_i",
+   "texto": "Matías, de pie en la niebla, a diez metros del porche. Quieto. No ha subido al escalón.",
+   "pensamiento": true,
+   "imagen": "mirilla_matias_infectado",
+   "siguiente": "mem"
+  },
+  {
+   "id": "mem",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:matias_subio",
+      "!contexto:infectado"
+     ],
+     "siguiente": "m_subio_0"
+    },
+    {
+     "condiciones": [
+      "bandera:matias_subio",
+      "contexto:infectado"
+     ],
+     "siguiente": "m_subio_i_0"
+    }
+   ],
+   "siguiente": "sal"
+  },
+  {
+   "id": "m_subio_0",
+   "hablante": "MATÍAS",
+   "texto": "Subí. Con tu medio bidón, hasta la valla.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "m_subio_1"
+  },
+  {
+   "id": "m_subio_1",
+   "hablante": "MATÍAS",
+   "texto": "Hay luz en la dos. De noche. Entran y salen con linternas, y no son de los nuestros.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "m_subio_i_0",
+   "hablante": "MATÍAS",
+   "texto": "Subí. Julián está arriba. Ven y lo ves.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "sal",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "sal_i"
+    }
+   ],
+   "siguiente": "sal_s"
+  },
+  {
+   "id": "sal_s",
+   "hablante": "MATÍAS",
+   "texto": "Perdona la hora, eh. Es que no sé a quién más llamar, y tú tienes luz.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "sal_i",
+   "hablante": "MATÍAS",
+   "texto": "Nos dijeron que no bajáramos.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "saben",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_dosis:infectado"
+     ],
+     "siguiente": "sabe_t_dosis"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_cuaderno:infectado"
+     ],
+     "siguiente": "sabe_t_cuaderno"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_cinta:infectado"
+     ],
+     "siguiente": "sabe_t_cinta"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_trato_voz:infectado"
+     ],
+     "siguiente": "sabe_t_trato_voz"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_echo_a_alguien:infectado"
+     ],
+     "siguiente": "sabe_t_echo_a_alguien"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_fragmento:infectado"
+     ],
+     "siguiente": "sabe_t_fragmento"
+    }
+   ],
+   "siguiente": "pregunta"
+  },
+  {
+   "id": "sabe_t_dosis",
+   "hablante": "MATÍAS",
+   "texto": "Has hecho bien dándole la ampolla al crío.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_cuaderno",
+   "hablante": "MATÍAS",
+   "texto": "¿Has leído ya lo de tu abuelo? Esa letra cuesta, con las prisas que tenía.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_cinta",
+   "hablante": "MATÍAS",
+   "texto": "Esa cinta que guardas no la mires de noche.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_trato_voz",
+   "hablante": "MATÍAS",
+   "texto": "Los bidones del poste cuatro. ¿Pesaban mucho?",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_echo_a_alguien",
+   "hablante": "MATÍAS",
+   "texto": "Al otro lo echaste. Hacía frío esa noche, ¿verdad?",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_fragmento",
+   "hablante": "MATÍAS",
+   "texto": "Lo que trajiste del sótano está caliente. Tócalo y verás.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_p",
+   "texto": "Eso no lo ha visto. No estaba. Nadie que estuviera fuera lo ha podido ver.",
+   "pensamiento": true,
+   "siguiente": "pregunta"
+  },
+  {
+   "id": "pregunta",
+   "texto": "Cabe una pregunta. Luego volverán a llamar.",
+   "pensamiento": true,
+   "tiempo": 15,
+   "porDefecto": "calla",
+   "opciones": [
+    {
+     "id": "que",
+     "texto": "¿Qué quieres?",
+     "efectos": [
+      "bandera:hablo_puerta_matias"
+     ],
+     "siguiente": "r_que"
+    },
+    {
+     "id": "donde",
+     "texto": "¿De dónde vienes?",
+     "efectos": [
+      "bandera:hablo_puerta_matias"
+     ],
+     "siguiente": "r_donde"
+    },
+    {
+     "id": "quien",
+     "texto": "¿Quién sabe que estás aquí?",
+     "efectos": [
+      "bandera:hablo_puerta_matias"
+     ],
+     "siguiente": "r_quien"
+    },
+    {
+     "id": "luz",
+     "texto": "Ponte en la luz.",
+     "condiciones": [
+      "bandera:luz_porche"
+     ],
+     "efectos": [
+      "bandera:hablo_puerta_matias"
+     ],
+     "siguiente": "r_luz"
+    },
+    {
+     "id": "calla",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "r_calla"
+    }
+   ]
+  },
+  {
+   "id": "r_que",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_que_i0"
+    }
+   ],
+   "siguiente": "r_que_s0"
+  },
+  {
+   "id": "r_que_s0",
+   "hablante": "MATÍAS",
+   "texto": "Gasolina, si tienes. O un sitio en el suelo, que yo duermo donde sea.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "r_que_s1"
+  },
+  {
+   "id": "r_que_s1",
+   "hablante": "MATÍAS",
+   "texto": "Te cuento lo del papel que firmamos. Y por dónde está cortada la valla.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_que_i0",
+   "hablante": "MATÍAS",
+   "texto": "Nos dijeron que no bajáramos.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "r_que_i1"
+  },
+  {
+   "id": "r_que_i1",
+   "texto": "Lo dice igual que antes. Las mismas palabras, la respiración en el mismo sitio.",
+   "pensamiento": true,
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_donde",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_donde_i0"
+    }
+   ],
+   "siguiente": "r_donde_s0"
+  },
+  {
+   "id": "r_donde_s0",
+   "hablante": "MATÍAS",
+   "texto": "De la gasolinera. Sin moto, sin gasolina y sin turno. Vengo andando, que es lo único que me queda.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_donde_i0",
+   "hablante": "MATÍAS",
+   "texto": "De la dos. Julián está arriba. Ven y lo ves.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_quien",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_quien_i0"
+    }
+   ],
+   "siguiente": "r_quien_s0"
+  },
+  {
+   "id": "r_quien_s0",
+   "hablante": "MATÍAS",
+   "texto": "Los de la cazadora. Me han visto subir. Lo ven todo, esos.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_quien_i0",
+   "hablante": "MATÍAS",
+   "texto": "Nos dijeron que no bajáramos.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_luz",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_luz_i0"
+    }
+   ],
+   "siguiente": "r_luz_s0"
+  },
+  {
+   "id": "r_luz_s0",
+   "texto": "Sube al escalón de una zancada y se planta debajo de la bombilla. Le tiembla la barbilla.",
+   "pensamiento": true,
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_luz_i0",
+   "hablante": "MATÍAS",
+   "texto": "Desde aquí te oigo bien. Para hablar no hace falta luz.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe",
+   "efectos": [
+    "bandera:matias_rehuye_luz"
+   ]
+  },
+  {
+   "id": "r_calla",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_calla_i0"
+    }
+   ],
+   "siguiente": "r_calla_s0"
+  },
+  {
+   "id": "r_calla_s0",
+   "hablante": "MATÍAS",
+   "texto": "Oye. Que no muerdo, eh.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_calla_i0",
+   "hablante": "MATÍAS",
+   "texto": "Nos dijeron que no bajáramos.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "golpe",
+   "texto": "Vuelven a llamar. Dos golpes, más despacio que antes.",
+   "pensamiento": true,
+   "ambiente": "golpe",
+   "final": "hablado"
+  }
+ ]
+}

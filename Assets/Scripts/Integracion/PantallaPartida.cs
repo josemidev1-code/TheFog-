@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TheFog.Dialogo;
 using TheFog.Entorno;
 using TheFog.Puesto;
 using UnityEngine;
@@ -18,6 +19,9 @@ namespace TheFog.Integracion
     /// Teclas como en DialogoReproductor: 1–9 eligen; flechas, W/S o cruceta mueven la marca; E / Intro / Espacio / A
     /// confirman. La tecla que abre la pantalla no cuenta y nada se acepta en los primeros 0,35 s.
     /// No sabe nada del motor: quien la usa lee TomarEleccion() y TomarSeguir().
+    /// Hilo diálogos 2: una carta con «imagen» la enseña (Resources/Retratos/, RetratosFog): sale del negro, se ve sola un
+    /// momento y luego entra la hoja encima; una «mirilla_…» se ve en el círculo. En la puerta, al mirar, la imagen del
+    /// visitante se ve dentro del círculo de la mirilla, con lo que se nota escrito encima. Si falta el archivo, como antes.
     /// </summary>
     public class PantallaPartida : MonoBehaviour
     {
@@ -42,6 +46,13 @@ namespace TheFog.Integracion
         bool seguir, alucinacion;
         float tAbierta, queda = -1f;
         int frameAbierta = -10;
+        // Hilo diálogos 2: imagen de la carta o de la mirilla.
+        const float TImagenSola = 0.9f, TImagenEntra = 0.4f;
+        string imagen;
+        float tImagen;
+        Texture ImagenTex { get { return string.IsNullOrEmpty(imagen) ? null : RetratosFog.Cargar(imagen); } }
+        /// <summary>La carta tiene imagen y aún no ha entrado la hoja (no se aceptan teclas).</summary>
+        bool ImagenSola { get { return modo == Modo.Carta && resultado == null && ImagenTex != null && Time.time - tImagen < TImagenSola; } }
 
         public Modo ModoActual { get { return modo; } }
         public bool Abierta { get { return modo != Modo.Nada; } }
@@ -57,9 +68,10 @@ namespace TheFog.Integracion
         // ------------------------------------------------------------ API
 
         public void MostrarCarta(string origen, string titulo, string cuerpo, IList<string> opciones, IList<bool> disponibles,
-                                 string pie, bool alucinacion)
+                                 string pie, bool alucinacion, string imagen = null)
         {
             Abrir(Modo.Carta);
+            this.imagen = imagen; tImagen = Time.time;          // Hilo diálogos 2
             this.origen = origen; this.titulo = titulo; this.cuerpo = cuerpo; this.alucinacion = alucinacion;
             PonerOpciones(opciones, disponibles, pie);
         }
@@ -67,7 +79,7 @@ namespace TheFog.Integracion
         /// <summary>mirilla = lo que se ve al mirar (null = no ha mirado). Se puede llamar otra vez con la pantalla abierta.</summary>
         public void MostrarPuerta(string cabecera, string titulo, string cuerpo, string mirilla, IList<string> opciones, IList<bool> disponibles, string pie)
         {
-            if (modo != Modo.Puerta) Abrir(Modo.Puerta);
+            if (modo != Modo.Puerta) { Abrir(Modo.Puerta); imagen = null; }
             origen = cabecera; this.titulo = titulo; this.cuerpo = cuerpo; this.mirilla = mirilla; alucinacion = false;
             resultado = null;
             PonerOpciones(opciones, disponibles, pie);
@@ -91,12 +103,16 @@ namespace TheFog.Integracion
             papelClave = null;
         }
 
+        /// <summary>Hilo diálogos 2: imagen del visitante en la mirilla (null = sin imagen). Llamar con la puerta abierta.</summary>
+        public void ImagenMirilla(string id) { if (modo == Modo.Puerta) imagen = id; }
+
         /// <summary>Fracción de tiempo que queda (1 → 0); negativo = sin prisa.</summary>
         public void Tiempo(float fraccion) { queda = fraccion; }
 
         public void Cerrar()
         {
             modo = Modo.Nada;
+            imagen = null;
             opciones.Clear(); disponibles.Clear();
             resultado = null; mirilla = null; eleccion = -1; seguir = false; queda = -1f;
         }
@@ -159,7 +175,7 @@ namespace TheFog.Integracion
         public void LeerEntrada()
         {
             if (modo == Modo.Nada || Time.frameCount <= frameAbierta + 1) return;
-            bool listo = Time.time - tAbierta > PausaTeclas;
+            bool listo = Time.time - tAbierta > PausaTeclas && !ImagenSola;
             if (!EsperandoEleccion)
             {
                 if (listo && PInput.Confirm) seguir = true;
@@ -426,7 +442,24 @@ namespace TheFog.Integracion
 
         void DibujaCarta(float w, float h, float alfa)
         {
-            Caja(new Rect(0, 0, w, h), new Color(cVelo.r, cVelo.g, cVelo.b, cVelo.a * alfa));
+            // Hilo diálogos 2: con imagen, primero la imagen sola (desde negro) y luego la hoja encima.
+            var tex = ImagenTex;
+            if (tex != null)
+            {
+                float ti = Time.time - tImagen;
+                Caja(new Rect(0, 0, w, h), Color.black);
+                float ai = Mathf.Clamp01(ti / TImagenEntra);
+                if (RetratosFog.EsMirilla(imagen))
+                {
+                    float diam = Mathf.Round(Mathf.Min(h * 0.6f, w * 0.5f));
+                    RetratosFog.Mirilla(R((w - diam) * 0.5f, (h - diam) * 0.5f, diam, diam), tex, ai, 0.1f);
+                }
+                else RetratosFog.Cubrir(new Rect(0, 0, w, h), tex, new Color(1f, 1f, 1f, ai));
+                alfa = resultado != null ? alfa : Mathf.Clamp01((ti - TImagenSola) / 0.3f);
+                if (alfa <= 0.003f) return;
+                Caja(new Rect(0, 0, w, h), new Color(0f, 0f, 0f, 0.35f * alfa));
+            }
+            else Caja(new Rect(0, 0, w, h), new Color(cVelo.r, cVelo.g, cVelo.b, cVelo.a * alfa));
             float m = 8 * e;
             float pw = Mathf.Round(Mathf.Min(230 * e, w * 0.56f));
             float ph = Mathf.Round(Mathf.Min(200 * e, h - 30 * e));
@@ -574,9 +607,17 @@ namespace TheFog.Integracion
                 if (diam > 60 * e * 0.5f)
                 {
                     Rect c = R((w - diam) * 0.5f, y, diam, diam);
-                    Caja(c, new Color(0.10f, 0.11f, 0.08f, 0.9f * alfa));
+                    var tex = ImagenTex;                 // Hilo diálogos 2: el visitante, visto por el agujero
+                    if (tex != null) RetratosFog.Mirilla(c, tex, alfa, 0.3f);
+                    else Caja(c, new Color(0.10f, 0.11f, 0.08f, 0.9f * alfa));
                     float inter = diam * 0.62f;
                     Rect t = R(c.x + (diam - inter) * 0.5f, c.y + diam * 0.16f, inter, diam * 0.68f);
+                    if (tex != null)
+                    {
+                        // Lo que se nota va abajo, sobre una franja oscura: la cara (o lo que haya) queda a la vista.
+                        t = R(c.x + diam * 0.14f, c.y + diam * 0.58f, diam * 0.72f, diam * 0.30f);
+                        Caja(t, new Color(0f, 0f, 0f, 0.55f * alfa));
+                    }
                     // El texto de la mirilla se ajusta a su círculo.
                     int tam = sOscuro.fontSize, tam0 = tam;
                     while (tam > 11 && Alto(sOscuro, mirilla, inter) > t.height) { tam--; sOscuro.fontSize = tam; }
