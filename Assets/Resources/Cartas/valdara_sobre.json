@@ -1,0 +1,74 @@
+{
+  "id": "valdara_sobre",
+  "tipo": "exterior",
+  "titulo": "El sobre en el parabrisas",
+  "tipoDecision": "identidad",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Bajo el limpiaparabrisas de la furgoneta, un sobre sin nombre. Dentro, cinco mil pesetas en billetes nuevos y una nota a máquina: «Gratificación. Servicio nocturno.»",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:hablo_con_voz"
+      ],
+      "texto": "Servicio nocturno. Lo único que he hecho de noche es contestar a una voz."
+    },
+    {
+      "condiciones": [
+        "bandera:dije_sin_novedad"
+      ],
+      "texto": "Servicio nocturno. Lo único que he hecho de noche es decir «sin novedad»."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Guardármelo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:sobre_vertice",
+        "medida:lealtad_vertice+1"
+      ],
+      "resultado": "Me lo guardo en la guantera, debajo del mapa. Cinco mil pesetas. Ni lo cuento.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlo en la ventanilla de Salcedo",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_pueblo+1",
+        "bandera:conto_salcedo"
+      ],
+      "resultado": "Lo dejo en la ranura de la ventanilla. Salcedo lo abre, cuenta los billetes y los apunta en la libreta, uno por uno.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Romperlo",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_vertice-1"
+      ],
+      "resultado": "Lo rompo con los billetes dentro. Los trozos se quedan pegados al barro de la cuneta.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 2,
+  "sonido": "El limpiaparabrisas al levantarlo. Un coche que no se ve, arrancando lejos.",
+  "ambiente": "Un sobre blanco en un cristal sucio.",
+  "alucinacion": false,
+  "nota": "Hilo degradación, grupo D de docs/coordinacion/guion/EVENTOS.md. La lanza su sitio de Valdara (degradacion.json), no el sorteo del motor. Las paradas se cobran en las opciones (cuenta:paradas_hoy+1). Gramática nueva (cuenta:, pieza:, si(...), a|b) y variantes de opción del hilo caminos: hasta que se fusione, el motor de main no las entiende. Viernes o sábado, si hablo_con_voz o dije_sin_novedad (lo decide el sitio). Sale al llegar al pueblo, en el parabrisas."
+}

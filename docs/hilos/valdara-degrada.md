@@ -1,6 +1,6 @@
 # Hilo «Valdara que se degrada» (`claude/valdara-degrada`)
 
-Estado a 1/12/2026. Rama `claude/valdara-degrada`, sobre `main`. Sin PR todavía.
+Estado a 1/12/2026 (tarde). Rama `claude/valdara-degrada`, sobre `main`. Sin PR todavía.
 
 ## Estado de verdad
 
@@ -8,7 +8,7 @@ Estado a 1/12/2026. Rama `claude/valdara-degrada`, sobre `main`. Sin PR todavía
 |---|---|---|---|
 | Núcleo del pueblo por día (censo, generador con semilla, canon, selector de enganches) | Sí | Sí, con .NET 8, y simulado: 500 partidas de mentira y 125 del motor real (3.125 pueblos), sin faltas de canon | **No** |
 | Escena: `DirectorPueblo`, `AplicadorPueblo`, `EnganchesPueblo`, `PlantillasPueblo`, historial, menús del editor | Sí | Solo contra esbozos de UnityEngine (0 errores) | **No** |
-| Diálogos y cartas del guion (lista abajo) | Ver tabla de textos | El comprobador de textos los pasa | **No** |
+| Diálogos (9) y cartas (10) del guion | Sí, todos | Pasan el comprobador del hilo y el validador y el simulador de `caminos` (0 errores) | **No** |
 
 Nada de este hilo se ha visto en Play. Aquí no hay Unity.
 
@@ -49,22 +49,48 @@ siluetas ni modelos de personas para los diálogos. `JsonUtility` ignora los cam
 
 ## Textos del guion
 
-| Pieza | Estado |
-|---|---|
-| D10 `valdara_vecino` (Maruja y Eusebio) | Escrito |
-| D09 `valdara_dispensario` | Pendiente |
-| D12 `valdara_expediente` | Pendiente |
-| D11 `valdara_acordonada` | Pendiente |
-| D08 `valdara_tienda` | Pendiente |
-| D07 `salcedo_ventanilla` | Pendiente |
-| D13 `valdara_escuela` | Pendiente |
-| D14 `matias_surtidor` | Pendiente |
-| D15 `casa_abuelo` | Pendiente |
-| Cartas `valdara_bar`, `valdara_bar_viernes`, `valdara_iglesia`, `valdara_iglesia_esquelas`, `valdara_bando`, `valdara_perro`, `valdara_cuerpo`, `valdara_trajes`, `valdara_casa_puesta`, `valdara_sobre` | Pendientes |
+Todos escritos a partir de su ficha de `DIALOGOS.md` / `EVENTOS.md` (rama `claude/guion`), con las frases entre
+comillas de la ficha tal cual, y las opciones de `CARTAS_SOFIA.md` y `PASADO_DANIEL.md` (apartado 5) que tocan a estos
+personajes. Estado: `escrito` (falta que el coordinador los dé por `revisado`). Cada JSON lleva en `_nota` lo que lee,
+lo que escribe y lo que es interpretación de este hilo.
 
-**Gramática nueva.** Los datos usan ya `pieza:`, `cuenta:`, `si(...)`, `rasgo:` y `testigo:` del hilo `caminos`
-(rama `claude/caminos`, commit `810ac03`). El motor de `main` todavía no la entiende: hasta que se fusione `caminos`,
-esos efectos no hacen nada y esas condiciones pueden no cumplirse. El comprobador de este hilo sí la conoce.
+| Pieza | Imagen | Qué tiene |
+|---|---|---|
+| D10 `valdara_vecino` | `puerta_maruja` y variantes | Cuatro aperturas, la leña por la gatera, Eusebio tras la alcoba (con «Danielito» por rasgo de semilla), ecos del sábado |
+| D09 `valdara_dispensario` | `dispensario_biombo`, `_cerca` | Tres temas, uno por visita (consulta, gasolina, Manuel); «Mi padre era barrenero» con `d_padre`; infectada: receta frío |
+| D12 `valdara_expediente` | `expediente`, `_firma` | Llave de Salcedo, ventana del corral, carpeta del montón el sábado (⏱); llevárselo, copiar, dejar, enseñárselo a Salcedo |
+| D11 `valdara_acordonada` | `cordon_j12`, `cordon_v13`, `cordon_s14`, `corrales` | Una versión por día; rodear da `p_niebla`; «¿Lo mío?» da `p_torre`; el recado al turno de noche el sábado |
+| D08 `valdara_tienda` | `tienda_remedios`, `_cerrada`, `_infectada` | Cinco aperturas, «señora Remedios» y el duro de regaliz (`d_marcha`), trato, galletas, Anselmo y la copia, el sobre, los conejos del 84; la tienda con las llaves; infectada |
+| D07 `salcedo_ventanilla` | `ventanilla_salcedo` | Cuatro aperturas, «En transmisiones. Catorce meses.» con `d_mili`, `p_elegido`, la lista del turno, la llave del archivo |
+| D13 `valdara_escuela` | `parada_pilar`, `_escuela`, `_infectada`, `cuadernos` | Jueves de usted, viernes de tú, sábado con control; «Yo nací aquí»; los cuadernos; «¿Me echas esto en un buzón?»; infectada |
+| D14 `matias_surtidor` | `surtidor_matias`, `_infectado` | Aperturas, las dos palancas, el papel firmado, el olor de la siete; medio bidón, subir con Fred, León con el buzón; infectado |
+| D15 `casa_abuelo` | `casa_abuelo_puerta`, `_cocina`, `_sotano`, `_carta` | Solo, con Fred o con Elena; puerta, cocina, sótano (una cosa o dos), carta, fragmento; ⏱ con prisa |
+| Cartas `valdara_bar`, `valdara_bar_viernes`, `valdara_iglesia`, `valdara_iglesia_esquelas`, `valdara_bando`, `valdara_perro`, `valdara_cuerpo`, `valdara_trajes`, `valdara_casa_puesta`, `valdara_sobre` | `bar_velas`, `bar_sillas`, `esquelas`, `cuerpo_portal`, `trajes` (las demás no tienen imagen en `IMAGENES.md`) | Las filas del grupo D, una carta por versión del sitio |
+
+**Gramática nueva.** Los datos usan ya `pieza:`, `cuenta:`, `si(...)`, `a|b`, `rasgo:` y las variantes de opción del
+hilo `caminos` (rama `claude/caminos`, commit `810ac03`). No hay en esa rama un `docs/hilos/caminos.md`: la gramática se
+ha sacado de su commit y de su código. El motor de `main` todavía no la entiende: hasta que se fusione `caminos`, esos
+efectos no hacen nada, esas condiciones pueden fallar y el validador de `main` dará avisos en estas cartas. Comprobado
+contra `caminos` sin tocar esa rama (copia en `/tmp`): su validador y su simulador cargan las 45 cartas con 0 errores y
+leen 663 condiciones y efectos de los demás datos (diálogos incluidos) con 0 no válidos.
+
+**Sin motor (Valdara suelta).** Las condiciones que no son `bandera:` ni `contexto:` se dan por cumplidas en líneas y
+opciones (así lo hace `DialogoReproductor`). Por eso las versiones «infectado» llevan `!contexto:sin_motor`: si no,
+saldrían siempre al probar la escena suelta.
+
+## Integración pendiente (lo tiene que hacer otro hilo o quien fusione)
+
+1. **`EnganchesPueblo.LanzarCarta` y la carta efectiva.** Con `caminos` fusionado, debe enseñar y resolver
+   `motor.Baraja.Efectiva(c)` en vez de la carta tal cual; si no, no se ven las variantes de opción (quién es el
+   muerto en `valdara_cuerpo`, el caso de la tele en `valdara_bar`, la matrícula en `valdara_trajes`). No se ha
+   cambiado aquí porque `main` no tiene ese método y no compilaría.
+2. **La puerta del motor** tiene que leer banderas que dejan estos diálogos: `pilar_espera` (Pilar llama esa noche),
+   `matias_subio` (Matías llama con noticias), `fiado_remedios` (Remedios viene a cobrar), `enfermos_arriba` (suben dos
+   enfermos al cuartel con estado de semilla), `cogio_pilas_casa` («Han entrado en mi casa»), `perro_suelto` y la
+   comida del perro.
+3. **`testigo:t_cuaderno`** se pone «cuando lo abra en la cabaña»: le toca a `cabana-furgoneta`, no a D15.
+4. **Imagen.** El campo `imagen` está en los datos (diálogo y nodos; también en las cartas). `JsonUtility` lo ignora,
+   así que no ha hecho falta tocar `DialogoDatos`. Lo pintará `dialogos-2`.
 
 ## Cómo probarlo en Unity, paso a paso
 
@@ -83,8 +109,14 @@ esos efectos no hacen nada y esas condiciones pueden no cumplirse. El comprobado
 7. Probar el sábado (día 3) con `banderasDePrueba` = `lena_maruja` (puerta entornada y cartilla) y con
    `eusebio_delatado` (precintada).
 8. Acercarse a cada punto de parada (rótulo en pantalla) y pulsar E: tienda, dispensario, ventanilla, archivo, cordón,
-   bar, iglesia, bando, perro. Lo que no esté escrito se salta y se dice en la consola.
-9. Con la demo entera (motor de partida en marcha), comprobar en el estado que `paradas_hoy` sube y que la cuarta
+   bar, iglesia, bando, perro, gasolinera, parada del coche de línea, escuela. Cada uno debe lanzar su diálogo o su
+   carta (la consola lo dice). Probar el sábado (día 3) la casa del abuelo con `banderasDePrueba` vacío y con
+   `trato_vertice` (el sótano con tiempo).
+9. Ojo: sin motor, `banderasDePrueba` decide qué versión de cada sitio sale (precintada, entornada, tienda con llaves…),
+   pero dentro de la conversación solo cuentan las banderas que pone ella misma, y las medidas se dan por cumplidas.
+   Las aperturas que dependen de recuerdos (`remedios_fuera`, `fred_dentro_d1`, `tiene_expediente`…) solo se pueden
+   ver con el motor de partida (la demo entera, o `ServicioPartida` con una partida cargada).
+10. Con la demo entera (motor de partida en marcha), comprobar en el estado que `paradas_hoy` sube y que la cuarta
    parada pone `noche_fuera` (necesita la rama `caminos`).
 
 ## Archivos tocados
@@ -93,7 +125,9 @@ esos efectos no hacen nada y esas condiciones pueden no cumplirse. El comprobado
   la partida, datos), `DirectorPueblo.cs`, `AplicadorPueblo.cs`, `EnganchesPueblo.cs`, `PlantillasPueblo.cs`,
   `HistorialArchivo.cs`, `Editor/DegradacionEscena.cs`.
 - `Assets/Resources/Valdara/degradacion.json`.
-- `Assets/Resources/Dialogos/valdara_vecino.json` (y los que se vayan escribiendo).
+- `Assets/Resources/Dialogos/`: `valdara_vecino`, `valdara_dispensario`, `valdara_expediente`, `valdara_acordonada`,
+  `valdara_tienda`, `salcedo_ventanilla`, `valdara_escuela`, `matias_surtidor`, `casa_abuelo` (`.json`).
+- `Assets/Resources/Cartas/valdara_*.json` (10 cartas).
 - `Assets/Editor/Valdara/ValdaraBuilder.cs`: una línea marcada, que llama a «Preparar la degradación».
 - `tools/valdara_degrada/`: `PruebaPueblos` (pueblos fuera de Unity), `ComprobarUnity` (esbozos), `comprobar_textos.py`,
   `comprobar.sh`.
@@ -129,8 +163,28 @@ limpiaparabrisas, partículas de moscas.
 - Nada se ha visto en Play: colocaciones, puertas, rótulos, que los diálogos se lancen, la imagen.
 - La gramática nueva del motor depende de fusionar `claude/caminos`.
 - Las imágenes 2D no existen todavía; el diálogo sale sobre la tarjeta oscura.
+- Nadie ha leído los textos en voz alta en contexto, con el ritmo de la pantalla de diálogo.
 
 ## Lo que pido al coordinador
+
+Interpretaciones que he tenido que hacer (están también en el `_nota` de cada JSON):
+
+- D09: con el expediente en la mano, el tema de Manuel se adelanta a la gasolina (si no, el expediente del viernes no
+  llega nunca a la mesa de Elena el mismo día).
+- D07: la pregunta por el coche de línea (`pregunto_linea`, que lee D13) la pongo en la ventanilla; la ficha D13 la da
+  por hecha sin decir dónde.
+- D11: identificarse cobra la parada (baja a ver la calle); preguntar y aceptar el mensaje, no. El texto del recado
+  del sábado («el relevo está pedido; que aguanten en la dos») es mío y lo contesta D18.
+- D12: «si le ven» por la ventana = `pueblo` <= 0; «si le pillan» el sábado = niebla 1 o menos. «Al atardecer» no se
+  puede medir: la ventana cobra su parada como cualquier otra.
+- D13: «sacarla cuesta dos paradas» = dos en total con la visita.
+- D08: cantidades de «llevarse lo que quiera» (comida +3, pilas +2) y de la venta «al doble».
+- D15: el texto de la carta del abuelo después de su primera frase.
+- `valdara_iglesia_esquelas`: Fred se llama «Alfredo» en la esquela.
+- `valdara_trajes`: «si alguien mira» = siempre (una cortina enfrente).
+- Las aperturas sin recuerdo que la ficha no da (D11 viernes y sábado, D13 jueves sin `pregunto_linea`).
+
+Y además:
 
 - La casa del abuelo: el guion la pone en «la calle de la Fuente», que el trazado no tiene. Está colocada a mitad de la
   calle oeste (propuesta). ¿Es la misma que la «casa de la radio» del constructor?

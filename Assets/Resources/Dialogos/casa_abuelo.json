@@ -1,0 +1,630 @@
+{
+ "id": "casa_abuelo",
+ "_nota": "D15 del guion maestro: la casa del abuelo. Ancla del canon; sábado 14, o antes si Daniel dijo «Ir hoy» en abuelo_llave. Absorbe abuelo_sotano y abuelo_cuaderno. Cuesta dos paradas (al entrar). No habla nadie salvo quien acompañe: solo, con Fred (fred >= 3 y Fred no ido) o con Elena (elena >= 3). Secuencia: la puerta (entrar, llamar primero, el corral), la cocina, el sótano (solo se carga una cosa; acompañado, dos), la carta (leerla o guardarla sin abrir) y el fragmento si se abrió la lata. Con prisa (versiones con_prisa* del sitio: trato_vertice, eusebio_delatado o vio_cruces) el sótano va con tiempo. Imágenes casa_abuelo_puerta, _cocina, _sotano y _carta. El testigo t_cuaderno es «cuando lo abra en la cabaña»: no se pone aquí, lo pone quien haga la cabaña (hilo cabana-furgoneta). El texto de la carta, salvo su primera frase (ficha), es de este hilo y no cuenta la fuga (la ficha dice que está en el cuaderno, no en la carta). Lee: fred, elena, vecinos fred y elena, hablo_con_voz, prisa (sitio). Escribe: entro_casa_abuelo (el sitio no se repite), sotano_abierto (para los finales), abuelo_con_fred, abuelo_con_elena, fred_sabe_sotano, cuaderno_daniel, cuaderno_elena, detector, planos_abuelo, lata_abuelo, carta_sin_abrir, leyo_carta_abuelo, tiene_fragmento, fragmento_destruido, piezas p_torre, p_pierna, p_fuga, p_elegido. Gramática nueva del hilo caminos.",
+ "imagen": "casa_abuelo_puerta",
+ "inicio": "llega",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "llega",
+   "texto": "La calle de la Fuente. La casa del abuelo tiene la persiana echada y una maceta de geranios secos en el alféizar.",
+   "pensamiento": true,
+   "efectos": [
+    "cuenta:paradas_hoy+2",
+    "bandera:entro_casa_abuelo",
+    "bandera:sotano_abierto"
+   ],
+   "ambiente": "silencio_largo",
+   "siguiente": "con"
+  },
+  {
+   "id": "con",
+   "texto": "La llave lleva once días en mi bolsillo. Hoy no vengo solo, o sí.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "solo",
+     "texto": "[Entrar yo solo]",
+     "siguiente": "prisa"
+    },
+    {
+     "id": "fred",
+     "texto": "[Que venga Fred]",
+     "condiciones": [
+      "medida:fred>=3",
+      "!vecino:fred:ido"
+     ],
+     "efectos": [
+      "bandera:abuelo_con_fred"
+     ],
+     "siguiente": "prisa"
+    },
+    {
+     "id": "elena",
+     "texto": "[Que venga Elena]",
+     "condiciones": [
+      "medida:elena>=3",
+      "!vecino:elena:ido"
+     ],
+     "efectos": [
+      "bandera:abuelo_con_elena"
+     ],
+     "siguiente": "prisa"
+    }
+   ]
+  },
+  {
+   "id": "prisa",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:sitio:casa_abuelo==con_prisa"
+     ],
+     "siguiente": "prisa1"
+    },
+    {
+     "condiciones": [
+      "contexto:sitio:casa_abuelo==con_prisa_delatado"
+     ],
+     "siguiente": "prisa1"
+    },
+    {
+     "condiciones": [
+      "contexto:sitio:casa_abuelo==con_prisa_cruces"
+     ],
+     "siguiente": "prisa1"
+    }
+   ],
+   "siguiente": "puerta"
+  },
+  {
+   "id": "prisa1",
+   "texto": "Al fondo de la calle, una furgoneta blanca con la puerta de atrás abierta. Dos monos blancos sacan un colchón de la casa del cartero.",
+   "pensamiento": true,
+   "siguiente": "puerta"
+  },
+  {
+   "id": "puerta",
+   "texto": "Una mano con la llave, y la cerradura que no gira hasta la segunda vuelta, como siempre.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "entrar",
+     "texto": "[Entrar]",
+     "siguiente": "cocina"
+    },
+    {
+     "id": "llamar",
+     "texto": "[Llamar primero]",
+     "efectos": [
+      "medida:animo-1"
+     ],
+     "siguiente": "llamar"
+    },
+    {
+     "id": "corral",
+     "texto": "[Dar la vuelta por el corral]",
+     "siguiente": "corral"
+    }
+   ]
+  },
+  {
+   "id": "llamar",
+   "texto": "Llamo a la puerta de un muerto. Dos golpes. Dentro, alguien ha dejado una radio encendida, bajita.",
+   "pensamiento": true,
+   "ambiente": "silencio_largo",
+   "siguiente": "llamar2"
+  },
+  {
+   "id": "llamar2",
+   "texto": "Nadie contesta. La casa contesta.",
+   "pensamiento": true,
+   "siguiente": "cocina"
+  },
+  {
+   "id": "corral",
+   "texto": "Por el corral, entre las jaulas de los conejos. Vacías, con la puerta abierta, y la paja negra.",
+   "pensamiento": true,
+   "siguiente": "cocina"
+  },
+  {
+   "id": "cocina",
+   "texto": "La cocina. Un plato con el tenedor encima, el calendario de la caja de ahorros en octubre, y la radio con el dial encendido.",
+   "pensamiento": true,
+   "imagen": "casa_abuelo_cocina",
+   "ambiente": "silencio_largo",
+   "siguiente": "cocina2"
+  },
+  {
+   "id": "cocina2",
+   "texto": "Está puesta en el canal cinco. El abuelo escuchaba al turno de noche.",
+   "pensamiento": true,
+   "variantes": [
+    {
+     "condiciones": [
+      "bandera:hablo_con_voz"
+     ],
+     "texto": "Está puesta en el canal cinco. Conozco esa raya en el dial: es donde me habla la voz."
+    }
+   ],
+   "siguiente": "cocina3"
+  },
+  {
+   "id": "cocina_fred",
+   "hablante": "FRED",
+   "texto": "Aquí se sentaba con el carburo encendido, sin luz, hasta el relevo. Decía que pensaba mejor.",
+   "condiciones": [
+    "bandera:abuelo_con_fred"
+   ],
+   "siguiente": "cocina3b"
+  },
+  {
+   "id": "cocina3",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:abuelo_con_fred"
+     ],
+     "siguiente": "cocina_fred"
+    }
+   ],
+   "siguiente": "cocina3b"
+  },
+  {
+   "id": "cocina3b",
+   "texto": "La puerta del sótano está detrás de la cortina de tiras. Tiene cerrojo por fuera.",
+   "pensamiento": true,
+   "siguiente": "sotano"
+  },
+  {
+   "id": "sotano",
+   "texto": "El sótano. Jaulas vacías, una lata sellada con estaño, un aparato con una aguja, un cuaderno de tapas de hule, planos enrollados.",
+   "pensamiento": true,
+   "imagen": "casa_abuelo_sotano",
+   "ambiente": "respiracion",
+   "siguiente": "sot_fred"
+  },
+  {
+   "id": "sot_fred",
+   "hablante": "FRED",
+   "texto": "Esto no es ventilación. Esto chupa.",
+   "condiciones": [
+    "bandera:abuelo_con_fred"
+   ],
+   "efectos": [
+    "pieza:p_torre",
+    "bandera:fred_sabe_sotano"
+   ],
+   "siguiente": "sot_fred2"
+  },
+  {
+   "id": "sot_fred2",
+   "texto": "Fred sigue con el dedo una galería que acaba debajo de mi torre. Le tiembla la uña negra.",
+   "pensamiento": true,
+   "condiciones": [
+    "bandera:abuelo_con_fred"
+   ],
+   "siguiente": "sot_elena"
+  },
+  {
+   "id": "sot_elena",
+   "hablante": "ELENA",
+   "texto": "Esto es mío. Lo de la pierna. Lo copió de mis fichas y siguió por su cuenta.",
+   "condiciones": [
+    "bandera:abuelo_con_elena"
+   ],
+   "efectos": [
+    "pieza:p_pierna",
+    "pieza:p_fuga",
+    "recurso:dosis+1"
+   ],
+   "siguiente": "sot_elena2"
+  },
+  {
+   "id": "sot_elena2",
+   "texto": "Del fondo de un cajón saca una ampolla envuelta en algodón. «Esta la guardaba para él. No le dio tiempo.»",
+   "pensamiento": true,
+   "condiciones": [
+    "bandera:abuelo_con_elena"
+   ],
+   "siguiente": "elige"
+  },
+  {
+   "id": "elige",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:sitio:casa_abuelo==con_prisa"
+     ],
+     "siguiente": "elige_p"
+    },
+    {
+     "condiciones": [
+      "contexto:sitio:casa_abuelo==con_prisa_delatado"
+     ],
+     "siguiente": "elige_p"
+    },
+    {
+     "condiciones": [
+      "contexto:sitio:casa_abuelo==con_prisa_cruces"
+     ],
+     "siguiente": "elige_p"
+    }
+   ],
+   "siguiente": "elige_n"
+  },
+  {
+   "id": "elige_n",
+   "texto": "No cabe todo. Solo tengo dos manos y la escalera es estrecha.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "cuaderno",
+     "texto": "[El cuaderno]",
+     "condiciones": [
+      "!bandera:cuaderno_daniel",
+      "!bandera:cuaderno_elena"
+     ],
+     "efectos": [
+      "bandera:cuaderno_daniel",
+      "pieza:p_fuga",
+      "pieza:p_pierna",
+      "recurso:dosis+1",
+      "medida:animo-1"
+     ],
+     "siguiente": "c_cuaderno"
+    },
+    {
+     "id": "aparato",
+     "texto": "[El aparato de la aguja]",
+     "condiciones": [
+      "!bandera:detector"
+     ],
+     "efectos": [
+      "bandera:detector"
+     ],
+     "siguiente": "segunda"
+    },
+    {
+     "id": "planos",
+     "texto": "[Los planos]",
+     "condiciones": [
+      "!bandera:planos_abuelo"
+     ],
+     "efectos": [
+      "bandera:planos_abuelo",
+      "pieza:p_torre"
+     ],
+     "siguiente": "segunda"
+    },
+    {
+     "id": "lata",
+     "texto": "[La lata sellada]",
+     "condiciones": [
+      "!bandera:lata_abuelo"
+     ],
+     "efectos": [
+      "bandera:lata_abuelo",
+      "medida:exposicion+1"
+     ],
+     "siguiente": "segunda"
+    }
+   ],
+   "siguiente": "carta"
+  },
+  {
+   "id": "elige_p",
+   "texto": "Arriba, en la calle, un motor al ralentí. Se acercan.",
+   "pensamiento": true,
+   "tiempo": 15,
+   "porDefecto": "nada_p",
+   "opciones": [
+    {
+     "id": "cuaderno",
+     "texto": "[El cuaderno]",
+     "condiciones": [
+      "!bandera:cuaderno_daniel",
+      "!bandera:cuaderno_elena"
+     ],
+     "efectos": [
+      "bandera:cuaderno_daniel",
+      "pieza:p_fuga",
+      "pieza:p_pierna",
+      "recurso:dosis+1",
+      "medida:animo-1"
+     ],
+     "siguiente": "c_cuaderno"
+    },
+    {
+     "id": "aparato",
+     "texto": "[El aparato de la aguja]",
+     "condiciones": [
+      "!bandera:detector"
+     ],
+     "efectos": [
+      "bandera:detector"
+     ],
+     "siguiente": "segunda"
+    },
+    {
+     "id": "planos",
+     "texto": "[Los planos]",
+     "condiciones": [
+      "!bandera:planos_abuelo"
+     ],
+     "efectos": [
+      "bandera:planos_abuelo",
+      "pieza:p_torre"
+     ],
+     "siguiente": "segunda"
+    },
+    {
+     "id": "lata",
+     "texto": "[La lata sellada]",
+     "condiciones": [
+      "!bandera:lata_abuelo"
+     ],
+     "efectos": [
+      "bandera:lata_abuelo",
+      "medida:exposicion+1"
+     ],
+     "siguiente": "segunda"
+    },
+    {
+     "id": "nada_p",
+     "texto": "[Subir con las manos vacías]",
+     "siguiente": "carta"
+    }
+   ]
+  },
+  {
+   "id": "c_cuaderno",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:abuelo_con_elena"
+     ],
+     "siguiente": "c_cuad_e"
+    }
+   ],
+   "siguiente": "segunda"
+  },
+  {
+   "id": "c_cuad_e",
+   "hablante": "ELENA",
+   "texto": "Eso es lo que van a venir a buscar.",
+   "opciones": [
+    {
+     "id": "dar",
+     "texto": "Quédeselo usted",
+     "efectos": [
+      "bandera:cuaderno_elena",
+      "bandera:!cuaderno_daniel"
+     ],
+     "siguiente": "segunda"
+    },
+    {
+     "id": "guardar",
+     "texto": "[Guardármelo]",
+     "siguiente": "segunda"
+    }
+   ]
+  },
+  {
+   "id": "segunda",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:abuelo_con_fred"
+     ],
+     "siguiente": "seg"
+    },
+    {
+     "condiciones": [
+      "bandera:abuelo_con_elena"
+     ],
+     "siguiente": "seg"
+    }
+   ],
+   "siguiente": "carta"
+  },
+  {
+   "id": "seg",
+   "texto": "Entre los dos podemos con otra cosa.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "cuaderno",
+     "texto": "[El cuaderno]",
+     "condiciones": [
+      "!bandera:cuaderno_daniel",
+      "!bandera:cuaderno_elena"
+     ],
+     "efectos": [
+      "bandera:cuaderno_daniel",
+      "pieza:p_fuga",
+      "pieza:p_pierna",
+      "recurso:dosis+1",
+      "medida:animo-1"
+     ],
+     "siguiente": "c_cuaderno"
+    },
+    {
+     "id": "aparato",
+     "texto": "[El aparato de la aguja]",
+     "condiciones": [
+      "!bandera:detector"
+     ],
+     "efectos": [
+      "bandera:detector"
+     ],
+     "siguiente": "carta"
+    },
+    {
+     "id": "planos",
+     "texto": "[Los planos]",
+     "condiciones": [
+      "!bandera:planos_abuelo"
+     ],
+     "efectos": [
+      "bandera:planos_abuelo",
+      "pieza:p_torre"
+     ],
+     "siguiente": "carta"
+    },
+    {
+     "id": "lata",
+     "texto": "[La lata sellada]",
+     "condiciones": [
+      "!bandera:lata_abuelo"
+     ],
+     "efectos": [
+      "bandera:lata_abuelo",
+      "medida:exposicion+1"
+     ],
+     "siguiente": "carta"
+    },
+    {
+     "id": "nada2",
+     "texto": "[Nada más]",
+     "siguiente": "carta"
+    }
+   ]
+  },
+  {
+   "id": "carta",
+   "texto": "Encima de donde estaba el cuaderno, un sobre con mi nombre. «Daniel.» La letra de las postales.",
+   "pensamiento": true,
+   "imagen": "casa_abuelo_carta",
+   "opciones": [
+    {
+     "id": "leer",
+     "texto": "[Leerla ahora]",
+     "efectos": [
+      "pieza:p_elegido",
+      "medida:animo-1",
+      "bandera:leyo_carta_abuelo"
+     ],
+     "siguiente": "leer"
+    },
+    {
+     "id": "guardar_c",
+     "texto": "[Guardarla sin abrir]",
+     "efectos": [
+      "bandera:carta_sin_abrir"
+     ],
+     "siguiente": "guardada"
+    }
+   ]
+  },
+  {
+   "id": "leer",
+   "texto": "«Daniel: si lees esto es que te dieron la plaza. La pedí yo.»",
+   "pensamiento": true,
+   "siguiente": "leer2"
+  },
+  {
+   "id": "leer2",
+   "texto": "«Arriba hay que tener corriente siempre. Lo demás te lo contará el cuaderno, que yo no he tenido valor.»",
+   "pensamiento": true,
+   "siguiente": "leer3"
+  },
+  {
+   "id": "leer3",
+   "texto": "«Perdona lo de los veranos, que yo tampoco fui a buscarte.» No firma. No le hacía falta.",
+   "pensamiento": true,
+   "siguiente": "frag"
+  },
+  {
+   "id": "guardada",
+   "texto": "Me la guardo en el bolsillo de dentro, sin abrir. Pesa lo que un papel. No me lo creo.",
+   "pensamiento": true,
+   "siguiente": "frag"
+  },
+  {
+   "id": "frag",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:lata_abuelo"
+     ],
+     "siguiente": "fr1"
+    }
+   ],
+   "siguiente": "salir"
+  },
+  {
+   "id": "fr1",
+   "texto": "La lata cede con la navaja. Dentro, envuelto en plomo, un trozo de piedra gris que suda. Huele a sótano, a la siete.",
+   "pensamiento": true,
+   "ambiente": "niebla_rendija",
+   "siguiente": "fr2"
+  },
+  {
+   "id": "fr2",
+   "texto": "Una veta verdosa, como una vena. En el aire frío del sótano suelta un vaho que no sube.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "llevar",
+     "texto": "[Llevármelo]",
+     "efectos": [
+      "bandera:tiene_fragmento",
+      "medida:exposicion+2"
+     ],
+     "siguiente": "salir"
+    },
+    {
+     "id": "dejar",
+     "texto": "[Dejarlo]",
+     "siguiente": "salir"
+    },
+    {
+     "id": "estufa",
+     "texto": "[Echarlo a la estufa del sótano]",
+     "efectos": [
+      "bandera:fragmento_destruido",
+      "medida:exposicion+1"
+     ],
+     "siguiente": "fr_estufa"
+    }
+   ]
+  },
+  {
+   "id": "fr_estufa",
+   "texto": "La estufa todavía tiene ceniza de octubre. La piedra chisporrotea, y el humo sale verde por la rendija.",
+   "pensamiento": true,
+   "siguiente": "salir"
+  },
+  {
+   "id": "salir",
+   "texto": "Echo la llave al salir, como si fuera a volver alguien.",
+   "pensamiento": true,
+   "final": "casa",
+   "variantes": [
+    {
+     "condiciones": [
+      "contexto:sitio:casa_abuelo==con_prisa"
+     ],
+     "texto": "Salgo por el corral. La furgoneta blanca ya está en la puerta de casa."
+    },
+    {
+     "condiciones": [
+      "contexto:sitio:casa_abuelo==con_prisa_delatado"
+     ],
+     "texto": "Salgo por el corral. La furgoneta blanca ya está en la puerta de casa."
+    },
+    {
+     "condiciones": [
+      "contexto:sitio:casa_abuelo==con_prisa_cruces"
+     ],
+     "texto": "Salgo por el corral. La furgoneta blanca ya está en la puerta de casa."
+    }
+   ],
+   "anotacion": {
+    "fecha": "Valdara. La casa del abuelo",
+    "texto": "He entrado en casa del abuelo. La radio, puesta en el canal cinco. El calendario, en octubre.\n\nEn el sótano: jaulas vacías, una lata, un aparato con aguja, el cuaderno y los planos. No cabía todo.\n\nHabía una carta con mi nombre. Catorce años sin venir, y me dejó una carta."
+   }
+  }
+ ]
+}

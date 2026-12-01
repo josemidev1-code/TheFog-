@@ -1,0 +1,60 @@
+{
+  "id": "valdara_perro",
+  "tipo": "exterior",
+  "titulo": "El perro de la argolla",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Junto a la primera casa, un perro atado a una argolla de la pared. No ladra. Tiene el plato del agua volcado y nadie viene a por él.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Soltarlo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:perro_suelto"
+      ],
+      "resultado": "Le quito el collar. No se va: me sigue hasta la furgoneta a dos pasos, mirando a los lados.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Darle agua",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "bandera:perro_agua"
+      ],
+      "resultado": "Le lleno el plato en la fuente. Bebe hasta toser. Me mira como si fuera a volver.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Dejarlo]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:perro_dejado"
+      ],
+      "resultado": "Lo dejo. Cuando arranco, sigue sentado, mirando la puerta de su casa.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 2,
+  "sonido": "La cadena contra la argolla. Un gemido corto.",
+  "ambiente": "Un perro atado sin dueño.",
+  "alucinacion": false,
+  "nota": "Hilo degradación, grupo D de docs/coordinacion/guion/EVENTOS.md. La lanza su sitio de Valdara (degradacion.json), no el sorteo del motor. Las paradas se cobran en las opciones (cuenta:paradas_hoy+1). Gramática nueva (cuenta:, pieza:, si(...), a|b) y variantes de opción del hilo caminos: hasta que se fusione, el motor de main no las entiende. Si lo suelta, esa noche está en el porche; si se le da de comer (recurso:comida-1 al día, lo cobra la madrugada del motor), gruñe antes de que llame un infectado (noche_perro). El sábado, el sitio enseña la argolla vacía (perro_suelto), el collar vacío (perro_dejado) o el perro más flaco (perro_agua)."
+}

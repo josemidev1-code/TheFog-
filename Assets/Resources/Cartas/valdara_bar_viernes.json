@@ -1,0 +1,60 @@
+{
+  "id": "valdara_bar_viernes",
+  "tipo": "exterior",
+  "titulo": "El bar de la plaza",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "El dueño, solo, secando un vaso seco. Todas las sillas del bar están vueltas hacia la puerta. «Hoy cierro a las cinco.»",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Sentarse en una",
+      "condiciones": [],
+      "efectos": [
+        "cuenta:paradas_hoy+1",
+        "bandera:se_sento_bar",
+        "medida:animo-1"
+      ],
+      "resultado": "Me siento. Desde aquí se ve la puerta entera, y la calle, y la niebla al fondo. Están esperando a los que se fueron.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Darles la vuelta",
+      "condiciones": [],
+      "efectos": [
+        "cuenta:paradas_hoy+1",
+        "medida:pueblo-1"
+      ],
+      "resultado": "Agarro la primera. El dueño, sin levantar la vista: «Déjalas.» La dejo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Irse]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Me voy. Las sillas se quedan mirando a la puerta por la que salgo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 2,
+  "sonido": "Un reloj de pared. El trapo en el vaso. Nada más.",
+  "ambiente": "Las sillas mirando hacia la puerta: casi bien.",
+  "alucinacion": false,
+  "nota": "Hilo degradación, grupo D de docs/coordinacion/guion/EVENTOS.md. La lanza su sitio de Valdara (degradacion.json), no el sorteo del motor. Las paradas se cobran en las opciones (cuenta:paradas_hoy+1). Gramática nueva (cuenta:, pieza:, si(...), a|b) y variantes de opción del hilo caminos: hasta que se fusione, el motor de main no las entiende. Viernes (en EVENTOS.md es la fila del viernes de valdara_bar; va en su propia carta porque el sitio cambia de versión). Cuesta parada solo si entra.",
+  "imagen": "bar_sillas"
+}
