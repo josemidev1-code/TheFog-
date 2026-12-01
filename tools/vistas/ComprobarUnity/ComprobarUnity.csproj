@@ -25,6 +25,7 @@
     <Compile Include="../../../Assets/Scripts/Valdara/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Cabana/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Vistas/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Interfaz/**/*.cs" />
     <Compile Remove="../../../Assets/Scripts/**/Editor/**/*.cs" />
     <Compile Include="../../../Assets/Tests/BosquePruebaDriver.cs" />
   </ItemGroup>
