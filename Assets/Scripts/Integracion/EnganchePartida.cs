@@ -323,6 +323,7 @@ namespace TheFog.Entorno
             var libres = new List<bool>();
             for (int i = 0; i < c.opciones.Count; i++) { textos.Add(c.opciones[i].texto); libres.Add(flujo.OpcionDisponible(i)); }
             string origen = datosInt.TieneTexto("origen_" + c.tipo) ? datosInt.T("origen_" + c.tipo) : null;
+            pantalla.PapelDeCarta(c.id, c.papel);     // Hilo interfaz: el papel según el origen de la carta
             pantalla.MostrarCarta(origen, c.titulo, p.texto, textos, libres, datosInt.T("pie_opciones"), c.alucinacion, c.imagen);     // Hilo diálogos 2: imagen de la carta
             if (c.presionSegundos > 0f) pantalla.Tiempo(1f);
             Seguro(() => SonidoDeCarta(c));

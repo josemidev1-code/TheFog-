@@ -117,6 +117,9 @@ namespace TheFog.Partida
         // Hilo diálogos 2: imagen 2D de la carta y diálogo que la sustituye en la escena (guion maestro, apartado 6).
         /// <summary>Id de Resources/Retratos/ que se enseña detrás de la hoja (vacío = sin imagen). El motor no lo usa.</summary>
         public string imagen;
+        // Hilo interfaz: papel en que se enseña la carta (VISTAS_E_INTERFAZ.md, apartado 3). El motor no lo usa.
+        /// <summary>cuartilla, hueso, membrete, cebolla o cartulina. Vacío = según el id (PapelFog.PapelDeCarta).</summary>
+        public string papel;
         /// <summary>Id de Resources/Dialogos/: en la escena, la carta se juega como esa conversación (sus efectos los pone
         /// el diálogo) y luego se resuelve con su opción 0. Fuera de la escena (simulador) es una carta normal. El motor no lo usa.</summary>
         public string dialogo;

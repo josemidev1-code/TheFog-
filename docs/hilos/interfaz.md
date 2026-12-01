@@ -11,7 +11,7 @@ UnityEngine (`tools/menu/comprobar.sh`, `tools/dialogos_2/comprobar.sh`).
 |---|---|---|---|
 | 1 · Estilo común (`Assets/Scripts/Interfaz/PapelFog.cs`) | sí | sí | **no** |
 | 2 · El diario (`LibretaFog.cs`) | sí | sí | **no** |
-| 3 · Las hojas | pendiente | | |
+| 3 · Las hojas (`OpcionesFog.cs`, `PantallaPartida`, nota, `HojaCabana`) | sí | sí | **no** |
 | 4 · La interfaz | pendiente | | |
 
 ## 1. Estilo común
@@ -63,10 +63,40 @@ de Fred). Cambia solo el dibujo: qué página se ve, las teclas, el sonido del p
   mitad. El sonido del papel ya lo pone `BosqueJuego`.
 - **Pie**: «[A] [D] pasar página [E] cerrar» con cada tecla dibujada como tecla de máquina de escribir.
 
+## 3. Las hojas
+
+- **Cartas de evento** (`PantallaPartida.DibujaCarta`): una sola hoja, más ancha, en el papel de su origen
+  (`PapelFog.PapelDeCarta`: campo opcional `papel` de la carta —nuevo en `CartaDatos`, el motor no lo usa— o, si no lo
+  tiene, por el id). En cuartilla, todo con la letra de Daniel a lápiz (el origen apuntado en minúscula en la esquina y
+  el título subrayado); en membrete, papel cebolla o cartulina, a máquina (`SpecialElite`), con el origen en la cabecera.
+  Hoja algo girada (cada carta, siempre igual), sombra tramada y luz del flexo. Alucinaciones: el papel un pelo más verde
+  y la tinta doble, como antes.
+- **Las opciones no son botones** (`OpcionesFog`): van apuntadas a lápiz en el margen derecho de la hoja, tras una raya
+  de margen (si la pantalla es estrecha, debajo del texto). La marcada se va rodeando con un círculo a lápiz (0,22 s); las
+  que no se pueden elegir, apuntadas y tachadas. Al elegir, el resultado se escribe a lápiz bajo el texto y en el margen
+  queda solo la elegida, **rodeada**. La prisa: la línea de lápiz que se va borrando, bajo las opciones.
+- **La madrugada** (`DibujaPagina`): cuartilla con la letra de Daniel, título subrayado y la fecha a un lado.
+- **La puerta de noche**: las opciones, líneas a mano sobre lo oscuro, sin panel, con la marcada subrayada; el círculo
+  de la mirilla lleva encima la lente sucia (`RotulosFog.BordeMirilla`, ver apartado 4).
+- **Notas** (`BosqueInterfaz.DibujaNota`): papel hueso mecanografiado, con una raya a máquina bajo el título.
+- **Cartas de Sofía y cosas de Daniel** (`HojaCabana`): carta 1 de Sofía en cuartilla, la 3 y la 4 en papel de carta,
+  con su letra (azul, redonda, más grande); el borrador de Daniel (carta 2) en la hoja de su libreta; la carta 5 y el
+  resto, de Daniel. Lo tachado, con una raya de lápiz torcida. Opciones apuntadas en una cuartilla al lado (o, si hay
+  imagen, a mano bajo ella).
+- **Pies de teclas** en todas estas pantallas: `[E]`, `[A]`… como teclas de máquina de escribir.
+
 ## Archivos tocados (hasta ahora)
 
 - Nuevos: `Assets/Scripts/Interfaz/PapelFog.cs`, `Assets/Scripts/Interfaz/LibretaFog.cs`, este informe.
-- `Assets/Scripts/Entorno/BosqueInterfazPantallas.cs` (`// Hilo interfaz:`): `DibujaDiario` llama a la libreta.
+- `Assets/Scripts/Entorno/BosqueInterfazPantallas.cs` (`// Hilo interfaz:`): `DibujaDiario` llama a la libreta; la nota,
+  en papel hueso; el pie de las pantallas, con teclas.
+- `Assets/Scripts/Integracion/PantallaPartida.cs` (`// Hilo interfaz:`): dibujo de carta, madrugada y opciones de la
+  puerta; `PapelDeCarta(id, papel)`; recuerda el texto de la opción elegida para rodearla (no cambia qué se elige).
+- `Assets/Scripts/Cabana/HojaCabana.cs` (`// Hilo interfaz:`): papel, letra, tachado y opciones.
+- Una línea `pantalla.PapelDeCarta(c.id, c.papel)` antes de `MostrarCarta` en `EnganchePartida.cs`, `EngancheCabana.cs`,
+  `EstanciaValdara.cs` y `EnganchesPueblo.cs`; campo `papel` en `CartaDatos` (`DatosPartida.cs`); su esbozo en
+  `tools/valdara_degrada/ComprobarUnity/Externos.cs`.
+- Nuevos: `Assets/Scripts/Interfaz/OpcionesFog.cs`, `Assets/Scripts/Interfaz/RotulosFog.cs`.
 - Herramientas: `Interfaz/` añadido a los `ComprobarUnity.csproj` de `menu`, `dialogos_2`, `cabana` e `integracion`;
   `Font.GetOSInstalledFontNames` añadido a los esbozos de `menu` e `integracion`.
 - `docs/coordinacion/HILOS.md`: fila del hilo.
