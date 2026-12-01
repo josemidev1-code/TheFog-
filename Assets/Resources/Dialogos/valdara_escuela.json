@@ -1,0 +1,627 @@
+{
+ "id": "valdara_escuela",
+ "_nota": "D13 del guion maestro: Pilar, la maestra forastera. Jueves en la parada del coche de línea (imagen parada_pilar), viernes en la puerta de la escuela con maleta (parada_pilar_escuela), sábado allí mismo, peor; con el sitio de la escuela sin ella, los cuadernos (imagen cuadernos: «el señor que mira»). Infectada: parada_pilar_infectada. Trato: Daniel la trata de usted el jueves y de tú desde el viernes (las opciones cambian de forma por día). PASADO_DANIEL: «yo también soy de fuera» (media mentira); con el billete o la foto (d_marcha, d_juli), «Yo nací aquí»; frases sueltas «En ese coche me fui yo. A las siete también.» (jueves) y «La tercera ventana era la mía.» (escuela). CARTAS_SOFIA: al sacarla del valle, si el sobre no se quemó, «¿Me echas esto en un buzón?» (carta_sale, ánimo +1); el sábado la carta acaba en la carpeta de Mara si el control la baja. Lee: pregunto_linea (D07), pilar_fuera, d_marcha, d_juli, carta_quemada, pieza p_pierna, estado de Pilar, día. Escribe: pilar_salio, pilar_retenida, pilar_acogido (y vecino:pilar:entra), pilar_espera (esa noche llama a la puerta: lo tiene que leer la puerta del motor), sabe_crio, carta_sale, c_callo, pieza p_fuga (a medias: solo si ya tiene p_pierna). Paradas: 1 al llegar; sacarla del valle cuesta 2 en total (+1). Gramática nueva del hilo caminos.",
+ "imagen": "parada_pilar",
+ "inicio": "llegada",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "llegada",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:sitio:escuela==cuadernos"
+     ],
+     "siguiente": "cu1"
+    },
+    {
+     "condiciones": [
+      "!contexto:sin_motor",
+      "vecino:pilar==infectado"
+     ],
+     "siguiente": "inf1"
+    },
+    {
+     "condiciones": [
+      "contexto:pueblo:dia>=3"
+     ],
+     "siguiente": "s1"
+    },
+    {
+     "condiciones": [
+      "contexto:pueblo:dia==2"
+     ],
+     "siguiente": "v1"
+    }
+   ],
+   "siguiente": "j1"
+  },
+  {
+   "id": "j1",
+   "texto": "En la parada del coche de línea, una mujer con abrigo de ciudad y cuadernos apretados contra el pecho. De espaldas a la carretera, como si así llegara antes.",
+   "pensamiento": true,
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ],
+   "siguiente": "j2"
+  },
+  {
+   "id": "j2",
+   "texto": "En ese coche me fui yo. A las siete también.",
+   "pensamiento": true,
+   "siguiente": "j3"
+  },
+  {
+   "id": "j3",
+   "hablante": "PILAR",
+   "texto": "Buenos días.",
+   "variantes": [
+    {
+     "condiciones": [
+      "bandera:pregunto_linea"
+     ],
+     "texto": "¿Usted también lo espera?"
+    },
+    {
+     "condiciones": [
+      "bandera:pilar_fuera"
+     ],
+     "texto": "Ya. El de la torre. Buenos días."
+    }
+   ],
+   "siguiente": "j4"
+  },
+  {
+   "id": "j4",
+   "hablante": "PILAR",
+   "texto": "A las siete. Pone a las siete. Lo pone en el cartel.",
+   "siguiente": "j5"
+  },
+  {
+   "id": "j5",
+   "hablante": "DANIEL",
+   "texto": "Yo también soy de fuera.",
+   "siguiente": "j6"
+  },
+  {
+   "id": "j6",
+   "hablante": "PILAR",
+   "texto": "Pues usted tiene furgoneta. Yo tengo una maleta en la escuela y veintidós cuadernos sin corregir.",
+   "siguiente": "dec_j"
+  },
+  {
+   "id": "dec_j",
+   "texto": "Mira la carretera vacía. Luego mis manos, por si llevo las llaves.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "cuadernos_j",
+     "texto": "¿Puedo ver esos cuadernos?",
+     "condiciones": [
+      "!bandera:sabe_crio"
+     ],
+     "siguiente": "cd1"
+    },
+    {
+     "id": "nacio_j",
+     "texto": "Yo nací aquí",
+     "condiciones": [
+      "bandera:d_marcha|bandera:d_juli",
+      "!bandera:pilar_sabe_nacio"
+     ],
+     "efectos": [
+      "bandera:pilar_sabe_nacio"
+     ],
+     "siguiente": "nac1"
+    },
+    {
+     "id": "sube_j",
+     "texto": "Suba. La saco yo por la carretera",
+     "efectos": [
+      "cuenta:paradas_hoy+1",
+      "medida:pueblo+1",
+      "medida:animo+1",
+      "bandera:pilar_salio"
+     ],
+     "siguiente": "sube"
+    },
+    {
+     "id": "cama_j",
+     "texto": "En el cuartel hay una cama",
+     "efectos": [
+      "vecino:pilar:entra",
+      "bandera:pilar_acogido"
+     ],
+     "siguiente": "cama"
+    },
+    {
+     "id": "espera_j",
+     "texto": "Espere al coche de línea",
+     "efectos": [
+      "bandera:pilar_espera"
+     ],
+     "siguiente": "espera"
+    },
+    {
+     "id": "callar_j",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "bandera:pilar_espera",
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "espera"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "texto": "La tercera ventana era la mía. Ahora tiene la persiana bajada.",
+   "pensamiento": true,
+   "imagen": "parada_pilar_escuela",
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ],
+   "siguiente": "v2"
+  },
+  {
+   "id": "v2",
+   "texto": "Pilar está en la puerta de la escuela, sentada en una maleta de cartón. Los cuadernos, atados con una cinta de regalo.",
+   "pensamiento": true,
+   "siguiente": "v3"
+  },
+  {
+   "id": "v3",
+   "hablante": "PILAR",
+   "texto": "Ayer tampoco vino. Hoy ni lo espero: me he traído la maleta para que me vea el que pase.",
+   "variantes": [
+    {
+     "condiciones": [
+      "bandera:pilar_fuera"
+     ],
+     "texto": "Ya. El de la torre. Anoche llamé a una puerta con luz y no abrieron."
+    }
+   ],
+   "siguiente": "v4"
+  },
+  {
+   "id": "v4",
+   "hablante": "PILAR",
+   "texto": "Sácame de aquí. Tú tienes una furgoneta y yo no tengo a nadie que me eche en falta.",
+   "siguiente": "dec_v"
+  },
+  {
+   "id": "dec_v",
+   "texto": "Lo ha dicho de tú. Yo también.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "cuadernos_v",
+     "texto": "¿Puedo ver esos cuadernos?",
+     "condiciones": [
+      "!bandera:sabe_crio"
+     ],
+     "siguiente": "cd1"
+    },
+    {
+     "id": "nacio_v",
+     "texto": "Yo nací aquí",
+     "condiciones": [
+      "bandera:d_marcha|bandera:d_juli",
+      "!bandera:pilar_sabe_nacio"
+     ],
+     "efectos": [
+      "bandera:pilar_sabe_nacio"
+     ],
+     "siguiente": "nac1"
+    },
+    {
+     "id": "sube_v",
+     "texto": "Sube. Te saco yo por la carretera",
+     "efectos": [
+      "cuenta:paradas_hoy+1",
+      "medida:pueblo+1",
+      "medida:animo+1",
+      "bandera:pilar_salio"
+     ],
+     "siguiente": "sube"
+    },
+    {
+     "id": "cama_v",
+     "texto": "En el cuartel hay cama",
+     "efectos": [
+      "vecino:pilar:entra",
+      "bandera:pilar_acogido"
+     ],
+     "siguiente": "cama"
+    },
+    {
+     "id": "espera_v",
+     "texto": "Espera al coche de línea",
+     "efectos": [
+      "bandera:pilar_espera"
+     ],
+     "siguiente": "espera"
+    },
+    {
+     "id": "callar_v",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "bandera:pilar_espera",
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "espera"
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "texto": "Pilar sigue en la puerta de la escuela. La maleta está mojada y ella tose dentro del cuello del abrigo.",
+   "pensamiento": true,
+   "imagen": "parada_pilar_escuela",
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ],
+   "siguiente": "s2"
+  },
+  {
+   "id": "s2",
+   "hablante": "PILAR",
+   "texto": "Han puesto un control en la carretera. Soldados. A una del Ford la han bajado del coche con las gallinas.",
+   "siguiente": "s3"
+  },
+  {
+   "id": "s3",
+   "hablante": "PILAR",
+   "texto": "Llévame igual. A lo mejor a ti te dejan, que eres de la torre.",
+   "siguiente": "dec_s"
+  },
+  {
+   "id": "dec_s",
+   "texto": "No pide nada más. Se le ha ido el color de la cara, no el de las manos.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "cuadernos_s",
+     "texto": "¿Puedo ver esos cuadernos?",
+     "condiciones": [
+      "!bandera:sabe_crio"
+     ],
+     "siguiente": "cd1"
+    },
+    {
+     "id": "nacio_s",
+     "texto": "Yo nací aquí",
+     "condiciones": [
+      "bandera:d_marcha|bandera:d_juli",
+      "!bandera:pilar_sabe_nacio"
+     ],
+     "efectos": [
+      "bandera:pilar_sabe_nacio"
+     ],
+     "siguiente": "nac1"
+    },
+    {
+     "id": "sube_s",
+     "texto": "Sube. Te saco yo por la carretera",
+     "efectos": [
+      "cuenta:paradas_hoy+1",
+      "medida:pueblo+1",
+      "medida:animo+1",
+      "bandera:pilar_retenida"
+     ],
+     "siguiente": "sube_s"
+    },
+    {
+     "id": "cama_s",
+     "texto": "En el cuartel hay cama",
+     "efectos": [
+      "vecino:pilar:entra",
+      "bandera:pilar_acogido"
+     ],
+     "siguiente": "cama"
+    },
+    {
+     "id": "espera_s",
+     "texto": "Espera al coche de línea",
+     "efectos": [
+      "bandera:pilar_espera"
+     ],
+     "siguiente": "espera"
+    },
+    {
+     "id": "callar_s",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "bandera:pilar_espera",
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "espera"
+    }
+   ]
+  },
+  {
+   "id": "cd1",
+   "texto": "Me pasa un cuaderno sin soltarlo del todo. Dibujos con ceras: el pueblo, el monte, y en el camino un señor de pie, muy largo, mirando.",
+   "pensamiento": true,
+   "imagen": "cuadernos",
+   "siguiente": "cd2"
+  },
+  {
+   "id": "cd2",
+   "hablante": "PILAR",
+   "texto": "«El señor que mira desde el camino.» Llevan pintándolo desde septiembre. Todos, sin ponerse de acuerdo.",
+   "siguiente": "cd3"
+  },
+  {
+   "id": "cd3",
+   "hablante": "PILAR",
+   "texto": "Y hay uno que se pinta la pierna de negro: cojea desde septiembre. Antes de la explosión, ¿eh?",
+   "efectos": [
+    "bandera:sabe_crio",
+    "si(pieza:p_pierna):pieza:p_fuga"
+   ],
+   "siguiente": "cd4"
+  },
+  {
+   "id": "cd4",
+   "texto": "Antes del miércoles ya había piernas malas en Valdara. Le devuelvo el cuaderno. Ella lo ata otra vez con la cinta de regalo.",
+   "pensamiento": true,
+   "siguiente": "vuelta"
+  },
+  {
+   "id": "nac1",
+   "hablante": "DANIEL",
+   "texto": "Yo nací aquí.",
+   "siguiente": "nac2"
+  },
+  {
+   "id": "nac2",
+   "hablante": "PILAR",
+   "texto": "Entonces usted sabe por qué nadie me mira.",
+   "variantes": [
+    {
+     "condiciones": [
+      "contexto:pueblo:dia>=2"
+     ],
+     "texto": "Entonces tú sabes por qué nadie me mira."
+    }
+   ],
+   "siguiente": "vuelta"
+  },
+  {
+   "id": "vuelta",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:pueblo:dia>=3"
+     ],
+     "siguiente": "dec_s"
+    },
+    {
+     "condiciones": [
+      "contexto:pueblo:dia==2"
+     ],
+     "siguiente": "dec_v"
+    }
+   ],
+   "siguiente": "dec_j"
+  },
+  {
+   "id": "sube",
+   "texto": "Sube con la maleta en las rodillas. En la curva de Las Peñas no mira atrás; yo sí.",
+   "pensamiento": true,
+   "siguiente": "buzon"
+  },
+  {
+   "id": "buzon",
+   "hablante": "PILAR",
+   "texto": "Gracias. No sé decirlo mejor.",
+   "opciones": [
+    {
+     "id": "carta",
+     "texto": "¿Me echas esto en un buzón?",
+     "condiciones": [
+      "!bandera:carta_quemada"
+     ],
+     "efectos": [
+      "bandera:carta_sale",
+      "medida:animo+1"
+     ],
+     "siguiente": "carta"
+    },
+    {
+     "id": "callar_b",
+     "texto": "[No decir nada]",
+     "siguiente": "sube_fin"
+    }
+   ]
+  },
+  {
+   "id": "carta",
+   "texto": "Le doy el sobre de Sofía, con el sello puesto desde hace una semana. Lo guarda entre los cuadernos, como un deber más.",
+   "pensamiento": true,
+   "siguiente": "sube_fin"
+  },
+  {
+   "id": "sube_fin",
+   "texto": "La dejo donde la carretera ya no es nuestra. Cuando vuelvo, la niebla ha bajado hasta el cartel de Valdara.",
+   "pensamiento": true,
+   "final": "salio",
+   "anotacion": {
+    "fecha": "Valdara. La carretera",
+    "texto": "He sacado a Pilar del valle. La maestra. Iba con la maleta en las rodillas y no ha mirado atrás.\n\nMe ha costado la mañana. No sé qué más ha salido con ella."
+   }
+  },
+  {
+   "id": "sube_s",
+   "texto": "En el control, una linterna en la cara y «papeles». A ella la bajan. A mí me dicen que me vuelva a mi torre.",
+   "pensamiento": true,
+   "siguiente": "buzon_s"
+  },
+  {
+   "id": "buzon_s",
+   "hablante": "PILAR",
+   "texto": "No pasa nada. Ya me he bajado de otros coches.",
+   "opciones": [
+    {
+     "id": "carta_s",
+     "texto": "¿Me echas esto en un buzón?",
+     "condiciones": [
+      "!bandera:carta_quemada"
+     ],
+     "efectos": [
+      "bandera:carta_sale",
+      "medida:animo+1"
+     ],
+     "siguiente": "carta_s"
+    },
+    {
+     "id": "callar_bs",
+     "texto": "[No decir nada]",
+     "siguiente": "retenida"
+    }
+   ]
+  },
+  {
+   "id": "carta_s",
+   "texto": "Le doy el sobre de Sofía por la ventanilla. Un soldado lo ve pasar de mano en mano y no dice nada. Apunta algo.",
+   "pensamiento": true,
+   "siguiente": "retenida"
+  },
+  {
+   "id": "retenida",
+   "texto": "La veo por el retrovisor, entre dos soldados, con la maleta. Se la quitan para mirar dentro.",
+   "pensamiento": true,
+   "final": "retenida",
+   "anotacion": {
+    "fecha": "Sábado, 14 de noviembre. El control",
+    "texto": "He intentado sacar a Pilar. En el control la han bajado de la furgoneta.\n\nLa última vez que la he visto, un soldado le abría la maleta.\n\nLo que ella sepa de mí, ya lo saben ellos."
+   }
+  },
+  {
+   "id": "cama",
+   "hablante": "PILAR",
+   "texto": "¿En tu torre? ¿Con la luz que se ve desde el pueblo?",
+   "variantes": [
+    {
+     "condiciones": [
+      "contexto:pueblo:dia==1"
+     ],
+     "texto": "¿En su torre? ¿Con la luz que se ve desde el pueblo?"
+    }
+   ],
+   "siguiente": "cama2"
+  },
+  {
+   "id": "cama2",
+   "texto": "Dice que sí antes de terminar de preguntarlo. Los cuadernos vienen con ella.",
+   "pensamiento": true,
+   "final": "cama",
+   "anotacion": {
+    "fecha": "Valdara. La escuela",
+    "texto": "Pilar, la maestra, duerme esta noche en el cuartel. Ha traído los cuadernos de los niños.\n\nUna cama menos. Una persona más que oye la puerta."
+   }
+  },
+  {
+   "id": "espera",
+   "hablante": "PILAR",
+   "texto": "Pues espero. A las siete.",
+   "final": "espera",
+   "variantes": [
+    {
+     "condiciones": [
+      "bandera:pilar_espera",
+      "contexto:pueblo:dia>=3"
+     ],
+     "texto": "Pues espero. Aunque ya no pase nada por esa carretera."
+    }
+   ],
+   "anotacion": {
+    "fecha": "Valdara. La escuela",
+    "texto": "La maestra espera el coche de línea de las siete. No va a venir. Ella lo sabe.\n\nNo la he subido. Esta noche sabrá dónde está la luz."
+   }
+  },
+  {
+   "id": "cu1",
+   "texto": "La puerta de la escuela, abierta. Dentro, los pupitres de dos en dos y los cuadernos encima, como si fuera a sonar el timbre del recreo.",
+   "pensamiento": true,
+   "imagen": "cuadernos",
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ],
+   "siguiente": "cu2"
+  },
+  {
+   "id": "cu2",
+   "texto": "En la pizarra, la fecha del martes. En los cuadernos, el mismo dibujo veinte veces: un señor muy largo, de pie en el camino, mirando.",
+   "pensamiento": true,
+   "siguiente": "cu3"
+  },
+  {
+   "id": "cu3",
+   "texto": "Uno de los niños se ha pintado a sí mismo con una pierna negra. Debajo, con letra de maestra: «Desde septiembre».",
+   "pensamiento": true,
+   "efectos": [
+    "bandera:sabe_crio",
+    "si(pieza:p_pierna):pieza:p_fuga"
+   ],
+   "final": "cuadernos",
+   "anotacion": {
+    "fecha": "Valdara. La escuela",
+    "texto": "La escuela, vacía. Los cuadernos de los niños encima de los pupitres.\n\nTodos han pintado al mismo hombre en el camino, mirando. Desde septiembre.\n\nUn crío cojea desde septiembre. Antes de la explosión."
+   }
+  },
+  {
+   "id": "inf1",
+   "texto": "Pilar está en la sombra de la marquesina, sin maleta. Los cuadernos, en el suelo, empapados.",
+   "pensamiento": true,
+   "imagen": "parada_pilar_infectada",
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ],
+   "siguiente": "inf2"
+  },
+  {
+   "id": "inf2",
+   "hablante": "PILAR",
+   "texto": "No se preocupe, Danielito. Si en el fondo aquí se está bien.",
+   "siguiente": "inf3"
+  },
+  {
+   "id": "inf3",
+   "texto": "Danielito. Así me llamaba una persona, y está enterrada desde octubre.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "sube_i",
+     "texto": "Sube. Te saco de aquí",
+     "siguiente": "inf_no"
+    },
+    {
+     "id": "callar_i",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "inf_fin"
+    }
+   ]
+  },
+  {
+   "id": "inf_no",
+   "hablante": "PILAR",
+   "texto": "¿Irme? Si ya no pasa el de las siete. Y de noche se ve el monte tan bonito.",
+   "siguiente": "inf_fin"
+  },
+  {
+   "id": "inf_fin",
+   "texto": "Me voy. Ella se queda mirando hacia Las Peñas, no hacia la carretera.",
+   "pensamiento": true,
+   "final": "infectada",
+   "anotacion": {
+    "fecha": "Valdara. La parada",
+    "texto": "Pilar ya no quiere irse. «Si en el fondo aquí se está bien.»\n\nMe ha llamado Danielito."
+   }
+  }
+ ]
+}
