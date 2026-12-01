@@ -21,7 +21,8 @@ namespace TheFog.Valdara.Degradacion
     /// en el propio JSON). Mientras dura, Daniel no se mueve. Lo que aún no está escrito se salta y se dice en la consola.
     ///
     /// A los diálogos se les pasa un contexto: «contexto:&lt;condición del pueblo&gt;» (ver CondicionPueblo), p. ej.
-    /// «contexto:pueblo:dia==2», «contexto:sitio:vecino==precintada», «contexto:casa:cerrada», «contexto:veces>=1».
+    /// «contexto:pueblo:dia==2», «contexto:sitio:vecino==precintada», «contexto:casa:cerrada», «contexto:veces>=1»;
+    /// y «contexto:rasgo:&lt;id&gt;==&lt;valor&gt;» para los rasgos de semilla.
     /// </summary>
     public class EnganchesPueblo : MonoBehaviour
     {
@@ -212,6 +213,8 @@ namespace TheFog.Valdara.Degradacion
         bool Contexto(string clave)
         {
             if (clave == "sin_motor") return ServicioPartida.Estado == null;
+            // Rasgos de semilla, tal como los tiene la foto de hoy (manda el motor si ya los da; si no, la semilla).
+            if (clave.StartsWith("rasgo:")) { var d = DirectorPueblo.Instancia; return d != null && d.Foto != null && d.Foto.Cumple(clave); }
             if (!CondicionPueblo.EsDelPueblo(clave)) return false;
             return CondicionPueblo.Cumple(clave, DirectorPueblo.Hoy, sitioActual != null ? sitioActual.casa : null, vecesActual);
         }

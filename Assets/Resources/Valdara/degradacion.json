@@ -293,6 +293,20 @@
    "nota": "Guion (D08, D12): quién guarda la copia del expediente de Anselmo."
   },
   {
+   "id": "eusebio",
+   "valores": [
+    {
+     "valor": "lucido",
+     "peso": 1.0
+    },
+    {
+     "valor": "sabe",
+     "peso": 1.0
+    }
+   ],
+   "nota": "Guion (D10): «si la semilla lo tiene en etapa 2 o más», Eusebio dice algo que no puede saber. Es la primera lección de «lo que saben»."
+  },
+  {
    "id": "matias_donde",
    "valores": [
     {
