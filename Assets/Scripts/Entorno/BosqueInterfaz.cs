@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TheFog.Interfaz;
 using UnityEngine;
 
 namespace TheFog.Entorno
@@ -33,6 +34,11 @@ namespace TheFog.Entorno
     /// No decide nada de la partida: BosqueJuego le dice qué enseñar. No reproduce sonido.
     /// Solo lee el teclado dentro de ProcesarEntrada().
     /// (Este archivo: API, estado, teclas, HUD, tarjeta, pensamientos y subtítulos. Las pantallas, en BosqueInterfazPantallas.cs.)
+    /// Hilo interfaz (VISTAS_E_INTERFAZ.md, apartado 4): se acaban los recuadros. «[E] acción» con la tecla de máquina de
+    /// escribir y una línea fina; subtítulos sin caja, con el hablante en versalitas; opciones a mano, sin panel, la marcada
+    /// subrayada; la misión, una nota a lápiz (tachada al cumplirla); el reloj y los accesos sin caja; las pistas, una
+    /// esquina de papel con clip; la tarjeta de día y hora, rótulo de telediario viejo. Letra de máquina (SpecialElite) y
+    /// manuscrita para lo de Daniel; VT323 solo en la emisora y el monitor. Teclas y comportamiento, como estaban.
     /// </summary>
     public partial class BosqueInterfaz : MonoBehaviour
     {
@@ -114,7 +120,7 @@ namespace TheFog.Entorno
         float misEntra, antHasta;
 
         string pistaTexto;
-        float pistaSale;
+        float pistaSale, pistaDura = 1f;
 
         string tarTitulo, tarCuerpo, tarPie;
         float tarAlfa, tarObjetivo;
@@ -216,6 +222,7 @@ namespace TheFog.Entorno
             if (string.IsNullOrEmpty(texto)) { pistaTexto = null; return; }
             pistaTexto = texto;
             pistaSale = Time.time + Mathf.Max(0.5f, segundos);
+            pistaDura = Mathf.Max(0.5f, segundos);          // Hilo interfaz: para que entre deslizándose
         }
 
         /// <summary>Tarjeta de texto centrada, por encima del negro; entra con un fundido de 1 s. Cualquier parte puede ser null.</summary>
@@ -436,6 +443,8 @@ namespace TheFog.Entorno
         bool estilosHechos;
         GUIStyle sHud, sMisTitulo, sPeq, sSub, sSubHabla, sVtG, sVtP, sTarTitulo, sTarCuerpo, sTarPie, sPapel, sPapelCuerpo, sMapa, sBarra;
         GUIStyle sPausaTitulo, sPausaOpcion, sPregunta, sLectura;
+        GUIStyle sPensar, sMano, sManoPeq, sVersalita, sOrigenSub;                 // Hilo interfaz
+        readonly OpcionesFog escritas = new OpcionesFog();                          // Hilo interfaz
         Font serif;                      // del sistema (Georgia o Times): la guía pide serif cursiva y el proyecto no trae ninguna
         Texture2D bruma;
         int tamPapel;
@@ -457,9 +466,10 @@ namespace TheFog.Entorno
             float h = Screen.height;
             e = Mathf.Max(1, Mathf.FloorToInt(h / 240f));
 
-            Font hud = UiFog.Fuente(fuenteHud, "BarlowCondensed-Medium");
-            Font tit = UiFog.Fuente(fuenteTitulo, "BarlowCondensed-SemiBold");
             Font nota = UiFog.Fuente(fuenteNota, "SpecialElite-Regular");
+            // Hilo interfaz: dos fuentes (máquina y manuscrita) y VT323 solo para la emisora y el monitor.
+            Font hud = nota != null ? nota : UiFog.Fuente(fuenteHud, "BarlowCondensed-Medium");
+            Font tit = hud;
             Font mon = UiFog.Fuente(fuenteMonitor, "VT323-Regular");
 
             int tSub = Mathf.Max(17, Mathf.RoundToInt(h / 32f * EscalaSubtitulos));   // Hilo menú: Ajustes → Subtítulos
@@ -493,6 +503,15 @@ namespace TheFog.Entorno
             sPausaOpcion = Estilo(serif != null ? serif : tit, Mathf.Max(15, Mathf.RoundToInt(h / 30f)));
             sPregunta = Estilo(hud, Mathf.Max(20, Mathf.RoundToInt(h / 20f)));
             sLectura = Estilo(hud, Mathf.Max(16, Mathf.RoundToInt(h / 34f)));
+            // Hilo interfaz: la letra de Daniel (pensamientos, misión), versalitas del hablante y etiqueta de origen.
+            Font mano = PapelFog.Manuscrita;
+            sPensar = Estilo(mano, Mathf.Max(17, Mathf.RoundToInt(h / 31f * PapelFog.Tam(Letra.Daniel))));
+            sMano = Estilo(mano, Mathf.Max(16, Mathf.RoundToInt(h / 34f * PapelFog.Tam(Letra.Daniel))));
+            sManoPeq = Estilo(mano, Mathf.Max(13, Mathf.RoundToInt(h / 46f * PapelFog.Tam(Letra.Daniel))));
+            sVersalita = Estilo(hud, Mathf.Max(12, Mathf.RoundToInt(h / 46f * EscalaSubtitulos)));
+            sOrigenSub = Estilo(hud, Mathf.Max(11, Mathf.RoundToInt(h / 54f)));
+            sTarTitulo.fontSize = Mathf.Max(22, Mathf.RoundToInt(h / 17f));
+            escritas.escala = EscalaSubtitulos;
             papelClave = null; lecturaClave = null;
             estilosHechos = true;
         }
@@ -682,7 +701,9 @@ namespace TheFog.Entorno
             if (pistaTexto != null && ahora < pistaSale)
             {
                 float a = Mathf.Clamp01((pistaSale - ahora) / 0.5f);
-                Texto(R(w * 0.3f, bajoReloj + 2 * e, w * 0.7f - 8 * e, Renglon(sPeq)), pistaTexto, sPeq, cAmbar, a, TextAnchor.UpperRight, false, true);
+                // Hilo interfaz: una esquina de cuartilla con clip que asoma por el borde, con la palabra a lápiz.
+                float entra = Mathf.Clamp01((ahora - (pistaSale - pistaDura)) / 0.3f);
+                RotulosFog.Notificacion(w, bajoReloj + 8 * e, pistaTexto, sManoPeq, Mathf.Min(a, entra));
             }
 
             // ---- Brújula, arriba en el centro
@@ -703,11 +724,11 @@ namespace TheFog.Entorno
             if (!ReferenceEquals(avisoDe, aviso))
             {
                 avisoDe = aviso;
-                avisoMayus = aviso.Length > 0 ? char.ToUpper(aviso[0], System.Globalization.CultureInfo.GetCultureInfo("es-ES")) + aviso.Substring(1) : aviso;
+                avisoMayus = aviso;
             }
-            float th = Renglon(sHud), lado = th + 4 * e, tw = Ancho(sHud, avisoMayus);
-            float total = lado + 4 * e + tw;
-            float fino = Mathf.Max(1f, Mathf.Round(e * 0.5f));
+            // Hilo interfaz: la tecla de máquina de escribir y la acción en minúscula, sin caja, con una línea fina.
+            float lado = PapelFog.LadoTecla(sHud);
+            float total = RotulosFog.AnchoAccion(avisoMayus, sHud);
             float x, y;
             if (avisoEnObjeto)
             {
@@ -715,24 +736,19 @@ namespace TheFog.Entorno
                 y = Mathf.Clamp((1f - avisoPunto.y) * h - lado * 0.5f, h * 0.30f, h * 0.68f);
             }
             else { x = w * 0.5f - total * 0.5f; y = h * 0.60f - lado * 0.5f; }
-            Rect t = R(x, y, lado, lado);
-            Caja(t, new Color(0.04f, 0.04f, 0.04f, 0.72f));
-            Color blanco = new Color(cResaltado.r, cResaltado.g, cResaltado.b, 0.95f);
-            Caja(new Rect(t.x, t.y, t.width, fino), blanco); Caja(new Rect(t.x, t.yMax - fino, t.width, fino), blanco);
-            Caja(new Rect(t.x, t.y + fino, fino, t.height - 2 * fino), blanco); Caja(new Rect(t.xMax - fino, t.y + fino, fino, t.height - 2 * fino), blanco);
-            Texto(t, BosqueGuion.TeclaUsar, sHud, cResaltado, 1f, TextAnchor.MiddleCenter, false, false);
-            Texto(R(t.xMax + 4 * e, t.y, tw + 2 * e, lado), avisoMayus, sHud, cResaltado, 1f, TextAnchor.MiddleLeft, false, true);
+            RotulosFog.Accion(Mathf.Round(x), Mathf.Round(y), BosqueGuion.TeclaUsar, avisoMayus, sHud, 1f);
         }
 
         /// <summary>Reloj digital ámbar arriba a la derecha (guía, página 6). Devuelve la y donde acaba.</summary>
         float DibujaReloj(float w)
         {
             if (string.IsNullOrEmpty(hora)) return 6 * e;
-            float tw = Ancho(sVtG, hora), th = Renglon(sVtG);
-            Rect r = R(w - 8 * e - tw - 8 * e, 6 * e, tw + 8 * e, th + 2 * e);
-            Caja(r, new Color(0.05f, 0.05f, 0.06f, 0.6f));
-            Texto(r, hora, sVtG, cAmbar, 1f, TextAnchor.MiddleCenter, false, false);
-            return r.yMax;
+            // Hilo interfaz: la hora a máquina, sin caja, con sombra fina (VT323 queda para la emisora y el monitor).
+            float tw = Ancho(sMisTitulo, hora), th = Renglon(sMisTitulo);
+            Rect r = R(w - 8 * e - tw, 6 * e, tw + 2 * e, th);
+            Texto(r, hora, sMisTitulo, cPensamiento, 0.95f, TextAnchor.MiddleLeft, false, true);
+            Caja(R(r.x, r.yMax, tw, Mathf.Max(1f, Mathf.Round(e * 0.5f))), new Color(cPensamiento.r, cPensamiento.g, cPensamiento.b, 0.35f));
+            return r.yMax + e;
         }
 
         /// <summary>
@@ -799,67 +815,72 @@ namespace TheFog.Entorno
         /// </summary>
         void DibujaAccesos(float w, float h, float ahora)
         {
-            float paso = 26 * e, lado = 11 * e, hl = Renglon(sPeq);
-            // A 3e del borde inferior: así quedan por debajo de la caja de subtítulos (que acaba a 22e del borde) y no la pisan.
-            float x = w - 8 * e - (tablet ? 4 : 3) * paso, y = h - 3 * e - hl - e - lado;
+            // Hilo interfaz: sin iconos ni cajas: la tecla de máquina y la palabra, abajo a la derecha. Lo que tiene algo
+            // nuevo se aviva (la palabra en ocre de bombilla y la tecla que late).
             bool late = Mathf.Repeat(ahora * 2f, 1f) < 0.5f;
-            Acceso(x, y, paso, lado, hl, 0, "M", BosqueGuion.HudMapa, false, late);
-            Acceso(x + paso, y, paso, lado, hl, 1, "J", BosqueGuion.HudDiario, diarioNuevo, late);
-            Acceso(x + 2 * paso, y, paso, lado, hl, 2, "T", BosqueGuion.HudWalkie, walkieLlama, late);
-            if (tablet) Acceso(x + 3 * paso, y, paso, lado, hl, 3, "C", BosqueGuion.HudTablet, tabletAviso, late);
+            float lado = PapelFog.LadoTecla(sPeq);
+            float y = h - 3 * e - lado;
+            float x = w - 8 * e;
+            if (tablet) x = Acceso(x, y, lado, "C", BosqueGuion.HudTablet, tabletAviso, late);
+            x = Acceso(x, y, lado, "T", BosqueGuion.HudWalkie, walkieLlama, late);
+            x = Acceso(x, y, lado, "J", BosqueGuion.HudDiario, diarioNuevo, late);
+            Acceso(x, y, lado, "M", BosqueGuion.HudMapa, false, late);
         }
 
-        void Acceso(float x, float y, float paso, float lado, float hl, int icono, string tecla, string nombre, bool aviso, bool late)
+        /// <summary>Un acceso pintado de derecha a izquierda: devuelve la x donde acaba por la izquierda.</summary>
+        float Acceso(float xDer, float y, float lado, string tecla, string nombre, bool aviso, bool late)
         {
-            Color c = aviso ? cAmbar : cTexto;
-            float alfa = aviso ? (late ? 1f : 0.6f) : 0.5f;
-            // Sombra de un píxel del kit y el icono encima.
-            GUI.color = new Color(cSombra.r, cSombra.g, cSombra.b, cSombra.a * alfa);
-            GUI.DrawTexture(R(x + (paso - lado) * 0.5f + e, y + e, lado, lado), Icono(icono), ScaleMode.StretchToFill, true);
-            GUI.color = new Color(c.r, c.g, c.b, alfa);
-            GUI.DrawTexture(R(x + (paso - lado) * 0.5f, y, lado, lado), Icono(icono), ScaleMode.StretchToFill, true);
-            GUI.color = Color.white;
-            Texto(R(x, y + lado + e, paso, hl), tecla + "  " + nombre, sPeq, c, alfa + 0.15f, TextAnchor.UpperCenter, false, true);
+            string t = nombre.ToLower(System.Globalization.CultureInfo.GetCultureInfo("es-ES"));
+            float tw = Ancho(sPeq, t);
+            float x = xDer - tw - 3 * e - lado;
+            float alfa = aviso ? (late ? 1f : 0.6f) : 0.6f;
+            PapelFog.Tecla(R(x, y, lado, lado), tecla, sPeq, aviso ? alfa : 0.75f);
+            Texto(R(x + lado + 3 * e, y + (lado - Renglon(sPeq)) * 0.5f, tw + 2 * e, Renglon(sPeq)), t, sPeq, aviso ? cAmbar : cTexto, alfa, TextAnchor.UpperLeft, false, true);
+            return x - 9 * e;
         }
 
+        /// <summary>
+        /// Hilo interfaz: la misión es una nota a lápiz en un trozo de cuartilla, arriba a la izquierda: la cabecera pequeña
+        /// («nueva misión», «misión»), lo que hay que hacer con la letra de Daniel y el detalle debajo. Al cumplirla, se tacha.
+        /// </summary>
         void DibujaMision(float w, string titulo, string detalle, string cabecera, Color colorCabecera, float alfa)
         {
             if (alfa <= 0.003f) return;
-            float ancho = Mathf.Round(Mathf.Min(130 * e, 0.36f * w));
-            float m = 6 * e;
-            int ep = Mathf.Max(1, (e + 1) / 2);                 // el puntero, a media escala: casa con la altura de la letra
-            float sangria = 6 * ep + 2 * e;
+            float ancho = Mathf.Round(Mathf.Min(124 * e, 0.36f * w));
+            float m = 7 * e;
             float dentro = ancho - 2 * m;
-            float hCab = Renglon(sPeq);
-            float hTit = Alto(sMisTitulo, titulo, dentro - sangria);
-            float hDet = Alto(sPeq, detalle, dentro);
-            float alto = m + hCab + e + hTit + (hDet > 0f ? e + hDet : 0f) + m;
+            float hCab = Renglon(sManoPeq);
+            float hTit = Alto(sMano, titulo, dentro);
+            float hDet = Alto(sManoPeq, detalle, dentro);
+            float alto = m + hCab + hTit + (hDet > 0f ? e + hDet : 0f) + m;
             Rect r = R(6 * e, 6 * e, ancho, alto);
-            Marco("UI/fog/panel", 5, 5, 5, 5, r, alfa);
-            float x = r.x + m, y = r.y + m;
-            Texto(new Rect(x, y, dentro, hCab), cabecera, sPeq, colorCabecera, alfa, TextAnchor.UpperLeft, false, true);
-            y += hCab + e;
-            float hRenglon = Renglon(sMisTitulo);
-            if (!Pieza("UI/fog/pointer", R(x, y + (hRenglon - 11 * ep) * 0.5f, 6 * ep, 11 * ep), alfa))
-                Caja(R(x, y + hRenglon * 0.5f - ep, 4 * ep, 2 * ep), new Color(cRojo.r, cRojo.g, cRojo.b, alfa));
-            Texto(new Rect(x + sangria, y, dentro - sangria, hTit), titulo, sMisTitulo, cResaltado, alfa, TextAnchor.UpperLeft, true, true);
+            bool hecho = cabecera == BosqueGuion.MisionHecha;
+            Matrix4x4 antes = PapelFog.Hoja(r, TipoPapel.Cuartilla, PapelFog.Semilla(titulo), -1.1f, alfa, Color.white);
+            float x = r.x + m, y = r.y + m - e;
+            bool nueva = cabecera == BosqueGuion.MisionNueva;
+            string cab = cabecera.ToLower(System.Globalization.CultureInfo.GetCultureInfo("es-ES"));
+            PapelFog.Escribir(new Rect(x, y, dentro, hCab), cab, sManoPeq, Letra.Daniel, nueva ? PapelFog.Hex(0x7A2E22) : PapelFog.GrafitoClaro, alfa, TextAnchor.UpperLeft, false);
+            y += hCab;
+            PapelFog.Escribir(new Rect(x, y, dentro, hTit), titulo, sMano, Letra.Daniel, PapelFog.Grafito, alfa, TextAnchor.UpperLeft, true);
+            if (hecho)
+            {
+                float wt = Mathf.Min(dentro, Ancho(sMano, titulo));
+                float avance = Mathf.Clamp01((1.2f - (antHasta - Time.time)) / 0.4f);
+                PapelFog.Trazo(new Vector2(x - e, y + Renglon(sMano) * 0.55f), new Vector2(x - e + (wt + 2 * e) * avance, y + Renglon(sMano) * 0.5f), PapelFog.Grosor * 1.3f, PapelFog.Grafito, alfa);
+            }
             y += hTit + e;
-            if (hDet > 0f) Texto(new Rect(x, y, dentro, hDet), detalle, sPeq, cApagado, alfa, TextAnchor.UpperLeft, true, true);
+            if (hDet > 0f) PapelFog.Escribir(new Rect(x, y, dentro, hDet), detalle, sManoPeq, Letra.Daniel, PapelFog.GrafitoClaro, alfa, TextAnchor.UpperLeft, true);
+            GUI.matrix = antes;
         }
 
         void DibujaTarjeta(float w, float h)
         {
             float a = Mathf.Clamp01(tarAlfa);
-            float hTit = string.IsNullOrEmpty(tarTitulo) ? 0f : Renglon(sTarTitulo);
-            float yTit = h * 0.30f - hTit * 0.5f;
-            if (hTit > 0f) Texto(R(0, yTit, w, hTit), tarTitulo, sTarTitulo, cResaltado, a, TextAnchor.MiddleCenter, false, true);
-            if (!string.IsNullOrEmpty(tarCuerpo))
-            {
-                float hc = Alto(sTarCuerpo, tarCuerpo, w * 0.6f);
-                Texto(R(w * 0.2f, yTit + hTit + 4 * e, w * 0.6f, hc), tarCuerpo, sTarCuerpo, cTexto, a, TextAnchor.UpperCenter, true, true);
-            }
-            if (!string.IsNullOrEmpty(tarPie))
-                Texto(R(w * 0.1f, h * 0.78f, w * 0.8f, h * 0.19f), tarPie, sTarPie, cApagado, a, TextAnchor.MiddleCenter, true, true);
+            // Hilo interfaz: rótulo de telediario viejo (fecha y hora en blanco sobre negro, con la línea de barrido).
+            bool pieLargo = !string.IsNullOrEmpty(tarPie) && tarPie.IndexOf('\n') >= 0;
+            RotulosFog.Telediario(w, h, tarTitulo, tarCuerpo, pieLargo ? null : tarPie, a, sTarTitulo, sTarCuerpo, sTarPie);
+            if (pieLargo)
+                Texto(R(w * 0.1f, h * 0.70f, w * 0.8f, h * 0.27f), tarPie, sTarPie, cApagado, a, TextAnchor.MiddleCenter, true, true);
         }
 
         void DibujaPensamientos(float w, float h, float ahora, bool haySub, float techoSub, float zonaX, float zonaAncho)
@@ -874,9 +895,9 @@ namespace TheFog.Entorno
             {
                 var p = pensamientos[i];
                 float a = Mathf.Min(Mathf.Clamp01((ahora - p.entra) / 0.2f), Mathf.Clamp01((p.sale - ahora) / 0.2f));
-                float alto = Alto(sHud, p.texto, ancho);
+                float alto = Alto(sPensar, p.texto, ancho);     // Hilo interfaz: con la letra de Daniel
                 y -= alto;
-                Texto(R(x, y, ancho, alto), p.texto, sHud, cPensamiento, a, TextAnchor.UpperCenter, true, true);
+                Texto(R(x, y, ancho, alto), p.texto, sPensar, cPensamiento, a, TextAnchor.UpperCenter, true, true);
                 y -= e;
             }
         }
@@ -898,35 +919,22 @@ namespace TheFog.Entorno
         /// <summary>La caja de la lista: centrada, apoyada donde se apoya el subtítulo (a 22e del borde inferior).</summary>
         Rect RectOpciones(float w, float h)
         {
-            int n = opTextos != null ? opTextos.Length : 0;
-            float ancho = Mathf.Round(Mathf.Min(300 * e, 0.72f * w));
-            float alto = 8 * e + n * (Renglon(sSub) + 3 * e);
+            // Hilo interfaz: sin panel; el mismo sitio que antes (apoyadas a 22e del borde inferior).
+            float ancho = Mathf.Round(Mathf.Min(240 * e, 0.66f * w));
+            float alto = escritas.Medir(opTextos, ancho);
             return R((w - ancho) * 0.5f, h - 22 * e - alto, ancho, alto);
         }
 
+        /// <summary>Hilo interfaz: líneas a mano, sin panel, la marcada subrayada a lápiz; el pie con las teclas dibujadas.</summary>
         void DibujaOpciones(float w, float h, float ahora)
         {
             float a = Mathf.Clamp01((ahora - opEntra) / 0.2f);
             if (a <= 0.003f) return;
             Rect r = RectOpciones(w, h);
-            Caja(new Rect(r.x, r.y + e, r.width, r.height - 2 * e), new Color(0f, 0f, 0f, 0.55f * a));
-            Marco("UI/fog/dialogue", 12, 4, 12, 4, r, a);
-            float fila = Renglon(sSub) + 3 * e, y = r.y + 4 * e;
-            float xNum = r.x + 14 * e, xTexto = r.x + 24 * e;
-            for (int i = 0; i < opTextos.Length; i++, y += fila)
-            {
-                bool marcada = i == opElegida;
-                if (marcada)
-                {
-                    Caja(new Rect(r.x + 4 * e, y, r.width - 8 * e, fila), new Color(1f, 1f, 1f, 0.07f * a));
-                    for (int j = 0; j < 3; j++)       // triángulo de 3e × 5e que señala la opción
-                        Caja(R(r.x + 7 * e + j * e, y + fila * 0.5f - (5 - 2 * j) * e * 0.5f, e, (5 - 2 * j) * e), new Color(cAmbar.r, cAmbar.g, cAmbar.b, a));
-                }
-                Texto(R(xNum, y, 8 * e, fila), Cifra(i + 1), sSub, cApagado, a * (marcada ? 1f : 0.7f), TextAnchor.MiddleLeft, false, true);
-                Texto(R(xTexto, y, r.xMax - 8 * e - xTexto, fila), opTextos[i], sSub, marcada ? cResaltado : cTexto, a * (marcada ? 1f : 0.72f), TextAnchor.MiddleLeft, false, true);
-            }
+            PapelFog.Penumbra(r, 0.42f * a);
+            escritas.Dibujar(r, opTextos, null, opElegida, -1, -1f, a, true, 2711);
             if (!string.IsNullOrEmpty(opPie))
-                Texto(R(r.x, r.yMax + e, r.width, Renglon(sPeq)), opPie, sPeq, cTexto, 0.85f * a, TextAnchor.UpperCenter, false, true);
+                PapelFog.Pie(R(r.x - 40 * e, r.yMax + 3 * e, r.width + 80 * e, PapelFog.LadoTecla(sPeq)), opPie, sPeq, cTexto, 0.85f * a, TextAnchor.MiddleCenter, true);
         }
 
         // ------------------------------------------------------------ Pausa y confirmación de salida
@@ -979,12 +987,9 @@ namespace TheFog.Entorno
             float fino = Mathf.Max(1f, Mathf.Round(e * 0.5f));
             if (marcada)
             {
-                Color c = new Color(cPausa.r, cPausa.g, cPausa.b, a);
-                Caja(new Rect(r.x, r.y, r.width, fino), c); Caja(new Rect(r.x, r.yMax - fino, r.width, fino), c);
-                Caja(new Rect(r.x, r.y + fino, fino, r.height - 2 * fino), c); Caja(new Rect(r.xMax - fino, r.y + fino, fino, r.height - 2 * fino), c);
-                float u = Mathf.Max(1f, Mathf.Round(e * 0.75f));
-                for (int j = 0; j < 4; j++)       // triángulo que apunta a la derecha
-                    Caja(R(r.x + 6 * e + j * u, r.center.y - (7 - 2 * j) * u * 0.5f, u, (7 - 2 * j) * u), c);
+                // Hilo interfaz: sin marco ni triángulo: la marcada, subrayada a lápiz.
+                float tw = Mathf.Min(r.width, Ancho(estilo, texto));
+                PapelFog.Subrayado(r.center.x - tw * 0.5f, r.center.x + tw * 0.5f, r.center.y + Renglon(estilo) * 0.5f, cPausa, a, texto.Length);
             }
             Texto(r, texto, estilo, cPausa, a * (marcada ? 1f : 0.85f), TextAnchor.MiddleCenter, false, true);
         }
@@ -1030,6 +1035,20 @@ namespace TheFog.Entorno
 
         const string Separador = "  ·  ";
 
+        // Hilo interfaz: el blanco roto de los subtítulos y las versalitas del hablante («F R E D»).
+        static readonly Color cBlancoRoto = Hex(0xD8D2C4);
+        static readonly Dictionary<string, string> versalitas = new Dictionary<string, string>();
+
+        static string Versalita(string t)
+        {
+            if (string.IsNullOrEmpty(t)) return t;
+            string r;
+            if (versalitas.TryGetValue(t, out r)) return r;
+            r = Espaciado(t.ToUpper(System.Globalization.CultureInfo.GetCultureInfo("es-ES")));
+            versalitas[t] = r;
+            return r;
+        }
+
         // Medidas de la caja del subtítulo (las calcula MideSubtitulo en cada repintado y las usa DibujaSubtitulo).
         Rect subCaja;
         float subPad, subAltoHabla, subAltoTexto;
@@ -1043,12 +1062,12 @@ namespace TheFog.Entorno
             subCompacto = compacto;
             subPad = (compacto ? 3 : 4) * e;                    // el filete de la caja ocupa las dos primeras filas
             subAltoTexto = Alto(sSub, subTexto, ancho - 24 * e);
-            subAltoHabla = hayHabla ? Renglon(sSubHabla) : 0f;
-            if (compacto && hayOrigen) subAltoHabla = Mathf.Max(subAltoHabla, Renglon(sVtP));
+            subAltoHabla = hayHabla ? Renglon(sVersalita) + e : 0f;          // Hilo interfaz: versalitas
+            if (compacto && hayOrigen) subAltoHabla = Mathf.Max(subAltoHabla, Renglon(sOrigenSub));
             float alto = subPad + subAltoHabla + subAltoTexto + subPad;
             float y1 = h - (compacto ? 3 : 22) * e;
             subCaja = R(zonaX + (zonaAncho - ancho) * 0.5f, y1 - alto, ancho, alto);
-            return subCaja.y - (hayOrigen && !compacto ? Renglon(sVtP) : 0f);
+            return subCaja.y - (hayOrigen && !compacto ? Renglon(sOrigenSub) : 0f);
         }
 
         void DibujaSubtitulo(float ahora)
@@ -1065,34 +1084,34 @@ namespace TheFog.Entorno
             bool origenDentro = compacto && hayOrigen;
             float hHabla = subAltoHabla;
 
-            // Refuerzo oscuro bajo la caja (la del kit es translúcida y debajo puede haber papel claro o nieve de la tele).
-            Caja(new Rect(r.x, r.y + e, r.width, r.height - 2 * e), new Color(0f, 0f, 0f, 0.5f * a));
-            Marco("UI/fog/dialogue", 12, 4, 12, 4, r, a);
+            // Hilo interfaz: sin caja. Texto blanco roto con sombra fina; el hablante en versalitas pequeñas.
+            PapelFog.Penumbra(r, 0.42f * a);              // oscurece sin bordes: se lee sobre la niebla clara del día
 
             float y = r.y + pad;
             if (origenDentro)
             {
                 // «LOCUTOR  ·  TELE · CADENA REGIONAL» en un renglón, centrado como grupo.
-                float wh = hayHabla ? Ancho(sSubHabla, subHabla) : 0f;
-                float ws = hayHabla ? Ancho(sSubHabla, Separador) : 0f;
-                float wo = Ancho(sVtP, subOrigen);
+                string vh = hayHabla ? Versalita(subHabla) : null;
+                float wh = hayHabla ? Ancho(sVersalita, vh) : 0f;
+                float ws = hayHabla ? Ancho(sVersalita, Separador) : 0f;
+                float wo = Ancho(sOrigenSub, subOrigen);
                 float x = r.x + (r.width - (wh + ws + wo)) * 0.5f;
                 if (hayHabla)
                 {
-                    Texto(R(x, y, wh, hHabla), subHabla, sSubHabla, ColorHablante(subHabla), a, TextAnchor.MiddleLeft, false, true);
-                    Texto(R(x + wh, y, ws, hHabla), Separador, sSubHabla, cApagado, a, TextAnchor.MiddleLeft, false, true);
+                    Texto(R(x, y, wh, hHabla), vh, sVersalita, ColorHablante(subHabla), a, TextAnchor.MiddleLeft, false, true);
+                    Texto(R(x + wh, y, ws, hHabla), Separador, sVersalita, cApagado, a, TextAnchor.MiddleLeft, false, true);
                 }
-                Texto(R(x + wh + ws, y, wo, hHabla), subOrigen, sVtP, cApagado, a, TextAnchor.MiddleLeft, false, true);
+                Texto(R(x + wh + ws, y, wo, hHabla), subOrigen, sOrigenSub, cApagado, a, TextAnchor.MiddleLeft, false, true);
             }
             else if (hayHabla)
-                Texto(R(r.x + mx, y, anchoTexto, hHabla), subHabla, sSubHabla, ColorHablante(subHabla), a, TextAnchor.MiddleCenter, false, true);
+                Texto(R(r.x + mx, y, anchoTexto, hHabla), Versalita(subHabla), sVersalita, ColorHablante(subHabla), a, TextAnchor.MiddleCenter, false, true);
 
-            Texto(R(r.x + mx, y + hHabla, anchoTexto, hTexto), subTexto, sSub, cResaltado, a, TextAnchor.UpperCenter, true, true);
+            Texto(R(r.x + mx, y + hHabla, anchoTexto, hTexto), subTexto, sSub, cBlancoRoto, a, TextAnchor.UpperCenter, true, true);
 
             if (hayOrigen && !compacto)
             {
-                float ho = Renglon(sVtP);
-                Texto(R(r.x + 2 * e, r.y - ho, r.width, ho), subOrigen, sVtP, cApagado, a, TextAnchor.LowerLeft, false, true);
+                float ho = Renglon(sOrigenSub);
+                Texto(R(r.x + 2 * e, r.y - ho, r.width, ho), subOrigen, sOrigenSub, cApagado, a, TextAnchor.LowerCenter, false, true);
             }
         }
     }

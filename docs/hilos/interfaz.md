@@ -12,7 +12,7 @@ UnityEngine (`tools/menu/comprobar.sh`, `tools/dialogos_2/comprobar.sh`).
 | 1 · Estilo común (`Assets/Scripts/Interfaz/PapelFog.cs`) | sí | sí | **no** |
 | 2 · El diario (`LibretaFog.cs`) | sí | sí | **no** |
 | 3 · Las hojas (`OpcionesFog.cs`, `PantallaPartida`, nota, `HojaCabana`) | sí | sí | **no** |
-| 4 · La interfaz | pendiente | | |
+| 4 · La interfaz (`RotulosFog.cs`, HUD, diálogos, menús) | sí | sí | **no** |
 
 ## 1. Estilo común
 
@@ -85,6 +85,26 @@ de Fred). Cambia solo el dibujo: qué página se ve, las teclas, el sonido del p
   imagen, a mano bajo ella).
 - **Pies de teclas** en todas estas pantallas: `[E]`, `[A]`… como teclas de máquina de escribir.
 
+## 4. La interfaz
+
+| Elemento | Antes | Ahora |
+|---|---|---|
+| «[E] acción» | Recuadro con la E | Tecla redonda de máquina de escribir, la acción en minúscula a su lado, sin caja, y una línea fina debajo que se apaga (`RotulosFog.Accion`). Mismo sitio (junto al objeto) |
+| Subtítulos | Caja del kit | Sin caja: blanco roto con sombra fina y una penumbra suave detrás (sin bordes, para que se lea sobre la niebla clara del día); el hablante en versalitas pequeñas y espaciadas, con su color; la etiqueta de origen a máquina. Mismas medidas (los pensamientos se siguen apoyando encima) |
+| Opciones de conversación | Lista en un panel | Líneas a mano (letra de Daniel, blanco roto) sin panel, en el margen inferior, numeradas; la marcada subrayada a lápiz. En `BosqueInterfaz` (Fred) y en `DialogoPantalla` (sobre la imagen 2D) |
+| Raya de tiempo | Barra | Línea de lápiz que se va borrando de derecha a izquierda; lo borrado deja rastro de goma y, al final, la punta tiembla (sin rojo) |
+| Tarjetas de día y hora | Texto centrado | Rótulo de telediario viejo: franja negra a lo ancho, fecha en mayúsculas y hora en blanco, filetes finos, líneas de exploración, la línea de barrido que baja y un temblor de sincronía al entrar (`RotulosFog.Telediario`). Si el pie tiene varias líneas (los créditos del final), va debajo como antes |
+| Notificaciones | Texto ámbar | La esquina de una cuartilla con un clip que asoma por el borde derecho, con la palabra a lápiz y la tecla dibujada (`RotulosFog.Notificacion`) |
+| Misión | Panel del kit | Una nota a lápiz en un trozo de cuartilla, arriba a la izquierda; «nueva misión» en rojo de lápiz; al cumplirla, el título se tacha |
+| Reloj | Dígitos VT323 sobre caja | La hora a máquina, sin caja, con una raya fina debajo |
+| Accesos | Iconos de píxel | Tecla y palabra («[J] diario»); lo nuevo, en ocre y con la tecla latiendo |
+| Mirilla | Círculo | Lente de 96 × 96 encima: aro de latón, anillo de refracción, polvo, una huella de dedo y un reflejo frío (`RotulosFog.BordeMirilla`), en cartas, puerta de noche y diálogos |
+| Pensamientos | Barlow | Letra de Daniel (manuscrita) |
+| Pausa de respaldo del bosque | Marco y triángulo | La marcada, subrayada a lápiz |
+
+Fuentes: la Barlow sale de la interfaz del bosque y de los diálogos; queda la de máquina (`SpecialElite`) y la
+manuscrita; `VT323` solo en la tablet, el walkie y la emisora.
+
 ## Archivos tocados (hasta ahora)
 
 - Nuevos: `Assets/Scripts/Interfaz/PapelFog.cs`, `Assets/Scripts/Interfaz/LibretaFog.cs`, este informe.
@@ -97,6 +117,9 @@ de Fred). Cambia solo el dibujo: qué página se ve, las teclas, el sonido del p
   `EstanciaValdara.cs` y `EnganchesPueblo.cs`; campo `papel` en `CartaDatos` (`DatosPartida.cs`); su esbozo en
   `tools/valdara_degrada/ComprobarUnity/Externos.cs`.
 - Nuevos: `Assets/Scripts/Interfaz/OpcionesFog.cs`, `Assets/Scripts/Interfaz/RotulosFog.cs`.
+- `Assets/Scripts/Entorno/BosqueInterfaz.cs` (`// Hilo interfaz:`): fuentes, aviso, reloj, pista, accesos, misión, tarjeta,
+  pensamientos, opciones, subtítulos y la marca de la pausa de respaldo.
+- `Assets/Scripts/Dialogo/DialogoPantalla.cs` (`// Hilo interfaz:`): fuentes, opciones, líneas sin caja y la lente de la mirilla.
 - Herramientas: `Interfaz/` añadido a los `ComprobarUnity.csproj` de `menu`, `dialogos_2`, `cabana` e `integracion`;
   `Font.GetOSInstalledFontNames` añadido a los esbozos de `menu` e `integracion`.
 - `docs/coordinacion/HILOS.md`: fila del hilo.

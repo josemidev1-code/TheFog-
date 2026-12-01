@@ -598,6 +598,36 @@ namespace TheFog.Interfaz
             GUI.color = previo;
         }
 
+        /// <summary>
+        /// Penumbra: oscurece suave y sin bordes la zona de «r» (elipse), para que la letra clara se lea sobre una imagen o
+        /// un fondo claro sin poner una caja.
+        /// </summary>
+        public static void Penumbra(Rect r, float alfa)
+        {
+            if (alfa <= 0.003f) return;
+            const string clave = "penumbra";
+            Texture2D t;
+            if (!cache.TryGetValue(clave, out t) || t == null)
+            {
+                const int n = 32;
+                var px = new Color32[n * n];
+                for (int y = 0; y < n; y++)
+                    for (int x = 0; x < n; x++)
+                    {
+                        float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f;
+                        float d = Mathf.Clamp01(Mathf.Sqrt(dx * dx + dy * dy));
+                        float a = 1f - d; a = a * a * (3f - 2f * a);
+                        px[y * n + x] = new Color32(0, 0, 0, (byte)(a * 255f));
+                    }
+                t = Nueva(n, n, px, false, true);
+                cache[clave] = t;
+            }
+            Color previo = GUI.color;
+            GUI.color = new Color(1f, 1f, 1f, alfa);
+            GUI.DrawTexture(new Rect(r.x - r.width * 0.15f, r.y - r.height * 0.45f, r.width * 1.3f, r.height * 1.9f), t, ScaleMode.StretchToFill, true);
+            GUI.color = previo;
+        }
+
         /// <summary>Tira de celo amarillento, girada: para lo que va pegado en la libreta.</summary>
         public static void TiraCelo(Vector2 centro, float largo, float ancho, float angulo, float alfa)
         {
