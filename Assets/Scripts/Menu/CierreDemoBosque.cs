@@ -74,6 +74,7 @@ namespace TheFog.Entorno
             yield return new WaitForSecondsRealtime(2.5f);
 
             // 4. Fundido a negro y «Continuará».
+            TheFog.Sonido.DirectorSilencio.MusicaCierre(sonido);     // Hilo sonido: la única música del juego, en el cierre
             p.MostrarFinal(d.continuara, d.creditos, d.pieFinal);
             while (!p.TomarSeguir()) yield return null;
             Destroy(p.gameObject);
