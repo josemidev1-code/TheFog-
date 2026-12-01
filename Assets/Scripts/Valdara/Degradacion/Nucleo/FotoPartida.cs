@@ -299,6 +299,13 @@ namespace TheFog.Valdara.Degradacion
             bool cambia = false;
             if (fotos == null) fotos = new List<FotoPartida>();
             if (semilla != hoy.semilla) { fotos.Clear(); semilla = hoy.semilla; cambia = true; }
+            // Otra partida con la misma semilla (o una partida vuelta a empezar): las cartas vistas solo crecen, así que
+            // si la última foto guardada vio una carta que la partida de ahora no ha visto, esas fotos son de otra vida.
+            FotoPartida ultima = null;
+            foreach (var f in fotos) if (f != null && f.dia <= hoy.dia && (ultima == null || f.dia > ultima.dia)) ultima = f;
+            if (ultima != null)
+                foreach (string c in Lista.De(ultima.cartas))
+                    if (!Lista.De(hoy.cartas).Contains(c)) { fotos.Clear(); cambia = true; break; }
             int antes = fotos.Count;
             fotos.RemoveAll(f => f == null || f.dia > hoy.dia || f.dia < 1 || f.semilla != hoy.semilla);
             cambia |= fotos.Count != antes;

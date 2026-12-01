@@ -370,15 +370,17 @@ namespace TheFog.Valdara.Degradacion
     {
         /// <summary>
         /// cumpleEnElMotor contesta la gramática del motor EN VIVO (ServicioPartida.Cumple). hechosHoy = enganches ya
-        /// lanzados hoy («sitio/id»). Devuelve null si no hay nada que lanzar.
+        /// lanzados hoy («sitio/id»). existe dice si el diálogo o la carta están escritos. Devuelve null si no hay nada que lanzar.
         /// </summary>
-        public static EngancheDatos Elegir(SitioPueblo sitio, EstadoPueblo pueblo, Func<string, bool> cumpleEnElMotor, int veces, ICollection<string> hechosHoy)
+        public static EngancheDatos Elegir(SitioPueblo sitio, EstadoPueblo pueblo, Func<string, bool> cumpleEnElMotor, int veces, ICollection<string> hechosHoy,
+                                           Func<EngancheDatos, bool> existe = null)
         {
             if (sitio == null || sitio.ausente) return null;
             foreach (var g in Lista.De(sitio.enganches))
             {
                 if (g == null || Texto.Vacio(g.id)) continue;
                 if (g.unaVezAlDia && hechosHoy != null && hechosHoy.Contains(Clave(sitio, g))) continue;
+                if (existe != null && !existe(g)) continue;   // un diálogo o una carta que aún no se ha escrito: se pasa al siguiente
                 bool vale = true;
                 foreach (string c in Lista.De(g.condiciones))
                 {

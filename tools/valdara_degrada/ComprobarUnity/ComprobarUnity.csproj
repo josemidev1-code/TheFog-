@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hilo degradación: comprobación de TIPOS de los scripts de Unity del hilo (Assets/Scripts/Valdara, con su carpeta
+       Degradacion y su Editor) y del motor de partida, contra esbozos hechos a mano de UnityEngine y UnityEditor.
+       Parte de una copia de los esbozos del hilo de integración (EsbozosBase*.cs) y añade los suyos (EsbozosValdara.cs). Lo que usa de otros hilos
+       (diálogos, pantalla de cartas, andador) va reducido a sus firmas en Externos.cs. No sustituye a compilar en
+       Unity: solo descarta errores de sintaxis, de nombres y de tipos. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>UNITY_EDITOR</DefineConstants>
+    <NoWarn>CS0067;CS0414;CS0649;CS0169;CS0168;CS0219;CS0162;CS0618;CS0108;CS0109</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Esbozos*.cs" />
+    <Compile Include="Externos.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Valdara/**/*.cs" />
+  </ItemGroup>
+</Project>

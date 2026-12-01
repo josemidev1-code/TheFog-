@@ -15,6 +15,11 @@ if [ -f comprobar_textos.py ]; then
 fi
 if [ -d ComprobarUnity ]; then
   echo "== 3. Tipos contra esbozos de Unity"
+  # Las firmas de otros hilos que copia Externos.cs deben seguir tal cual en sus archivos reales.
+  while IFS='|' read -r archivo firma; do
+    case "$archivo" in \#*|"") continue;; esac
+    grep -qF -- "$firma" "../../$archivo" || { echo "FIRMA CAMBIADA en $archivo: $firma"; exit 1; }
+  done < ComprobarUnity/firmas_externas.txt
   dotnet build ComprobarUnity -c Release --nologo -v q 2>&1 | grep -E "error CS|Build succeeded|Compilación correcta" | sort -u
   dotnet build ComprobarUnity -c Release --nologo -v q > /dev/null 2>&1 || { echo "NO COMPILA"; exit 1; }
 fi

@@ -1,0 +1,21 @@
+# archivo real | texto que debe seguir apareciendo en él (la firma que copia Externos.cs)
+Assets/Scripts/Entorno/Interactuable.cs|public abstract void Usar(BosqueJuego j);
+Assets/Scripts/Entorno/Interactuable.cs|public string rotulo = "usar";
+Assets/Scripts/Entorno/EntornoWalker.cs|public bool congelado, sinMover;
+Assets/Scripts/Dialogo/DialogoDatos.cs|public const string Carpeta = "Dialogos/";
+Assets/Scripts/Dialogo/DialogoReproductor.cs|public static DialogoReproductor Crear(GameObject anfitrion)
+Assets/Scripts/Dialogo/DialogoReproductor.cs|public event Action<DialogoResultado> AlTerminar;
+Assets/Scripts/Dialogo/DialogoReproductor.cs|public bool Activo { get
+Assets/Scripts/Dialogo/DialogoReproductor.cs|public bool Empezar(string recurso, Func<string, bool> contexto = null)
+Assets/Scripts/Dialogo/DialogoReproductor.cs|public bool cortado;
+Assets/Scripts/Dialogo/DialogoReproductor.cs|public string final;
+Assets/Scripts/Integracion/PantallaPartida.cs|public static PantallaPartida Crear(GameObject anfitrion)
+Assets/Scripts/Integracion/PantallaPartida.cs|public bool EsperandoEleccion { get
+Assets/Scripts/Integracion/PantallaPartida.cs|public void MostrarCarta(string origen, string titulo, string cuerpo, IList<string> opciones, IList<bool> disponibles,
+Assets/Scripts/Integracion/PantallaPartida.cs|public void MostrarResultado(string texto, string pie)
+Assets/Scripts/Integracion/PantallaPartida.cs|public void Tiempo(float fraccion)
+Assets/Scripts/Integracion/PantallaPartida.cs|public void Cerrar()
+Assets/Scripts/Integracion/PantallaPartida.cs|public int TomarEleccion()
+Assets/Scripts/Integracion/PantallaPartida.cs|public bool TomarSeguir()
+Assets/Scripts/Integracion/PantallaPartida.cs|public void LeerEntrada()
+Assets/Scripts/Entorno/EntornoWalker.cs|public Camera cam;
