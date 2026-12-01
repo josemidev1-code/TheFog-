@@ -10,7 +10,7 @@ UnityEngine (`tools/vistas/comprobar.sh`), y el núcleo puro está probado con .
 | Pieza | Escrito | Compilado (esbozos) | Probado sin Unity | Probado en Unity |
 |---|---|---|---|---|
 | 1 · Transiciones en negro con sonido | sí | sí | composición de miles de negros | **no** |
-| 3 · La ventana | pendiente | — | — | no |
+| 3 · La ventana | sí | sí | 500 partidas: ninguna vista repetida entre días | **no** |
 | 4 · El calendario | pendiente | — | — | no |
 | 5 · La tele | pendiente | — | — | no |
 | 6 · Espejo y bidón | pendiente | — | — | no |
@@ -57,6 +57,66 @@ La furgoneta sigue siendo la del hilo cabaña (`ViajeFurgoneta`), sin tocar.
 `faltan` del JSON: picaporte y bisagra fría de la cabaña, cerrojo de pasador, peldaños metálicos, trampilla, muelle de
 cama, despertador de cuerda (ahora suena el pitido del walkie, más grave), llave en cerradura vieja, escalones de piedra,
 cerilla (ahora, un clic) y tranca.
+
+## 3. La ventana
+
+**Qué cambia para quien juega.** Durante los días, E sobre la ventana de la cabaña («mirar por la ventana») pasa a una
+imagen fija con el grano del juego: el claro, la furgoneta y el sendero, a la hora que sea, con la niebla, el tiempo, la
+luz del porche, el cristal y lo que haya dejado la partida (huellas, la manta, el perro, la lámpara de Fred, tejas, la
+marca de la furgoneta; desde el sábado, el convoy, el soldado o la linterna en la torre). Abajo, una línea de Daniel.
+De noche, con niebla y un infectado suelto, puede haber alguien quieto en el límite del claro; mirar otra vez puede
+cambiarlo: de nada a figura, o «Ahí estaba. Ahora no.». E, Intro, Espacio o Esc vuelven.
+
+**Cómo está hecho.**
+
+- `Vistas/Nucleo/CompositorVentana.cs` (puro) con `Resources/Vistas/ventana.json`: fondo `ventana_{hora}` (las cinco
+  fases del motor) y 18 capas ordenadas de abajo arriba, cada una con sus condiciones (grupos excluyentes para el porche).
+  El tiempo recorre por días una permutación fija por partida de los que valen a esa hora, y el cristal (limpio o
+  empañado) cambia cada vuelta: a la misma hora no se repite la vista en seis días aunque no cambie nada más.
+- «Alguien»: `condicionesFigura` (noche o madrugada, `niebla>=2`, `contexto:infectado_suelto` = algún vecino infectado
+  fuera, no ido, etapa 3 o más). Primera mirada de la fase: 50 %; cada mirada siguiente cambia con un 70 %.
+- `Vistas/VistaFog.cs`: la pantalla de todas las vistas (fondo + capas con `RetratosFog`, anotaciones a mano, rótulo de
+  tele, línea de Daniel, grano y viñeta). Si falta una capa, se omite; si falta el fondo, tarjeta oscura con «LA VENTANA»
+  y la línea.
+- Enganche: `EngancheVistas.MirarPorLaVentana` (el Accionable «ventana» que ya buscaba el bosque).
+
+**Las líneas de Daniel en la ventana** (escritas por este hilo salvo las dos del guion; **para revisar**):
+
+| Prioridad | Cuándo | Línea |
+|---|---|---|
+| 100 | La figura se ha ido | «Ahí estaba. Ahora no.» (guion) |
+| 90 | Figura | «No se mueve. Yo tampoco.» · «Lleva ahí desde que apagué la luz. O desde antes.» (solo la primera mirada) |
+| 70 | Sábado, `trato_gobierno` | «Un soldado al pie de la torre. Fuma tapando la brasa con la mano.» |
+| 70 | Sábado, `trato_vertice`, tarde o noche | «Hay luz en la cabina de la torre. La llave la tengo yo.» |
+| 65 | Sábado por la tarde | «Faros en el fondo del valle. Muchos, y sin prisa.» |
+| 60 | `vio_aranazos` | «La mano está por fuera. Es más pequeña que la mía.» |
+| 55 | `anoche_manta_infectado` | «La manta está en el sendero, estirada hacia el monte.» |
+| 55 | `anoche_manta_sano` | «La manta, doblada, con una piedra encima. Como se devuelve lo prestado.» |
+| 55 | `dejo_las_huellas` | «Las huellas salen del porche. Ninguna vuelve.» |
+| 50 | `perro_suelto` | «El perro está junto a la furgoneta. Mira al sendero, no a mí.» |
+| 50 | `lampara_porche` | «La lámpara de Fred sigue en el porche. Nadie ha venido a por ella.» |
+| 50 | `tejas_movidas` | «Hay tejas en el barro. Esta noche no ha hecho viento.» |
+| 50 | `no_freno`, de día | «La marca sigue en el parachoques. De día es más grande.» |
+| 35 | Niebla 4 o más | «No veo la furgoneta. Está a doce pasos.» |
+| 30 | Escarcha | «La furgoneta tiene escarcha hasta en los espejos.» (guion) |
+| 25 | Niebla 2 o más | «La niebla llega hasta el porche y ahí se queda, como esperando a que abra.» |
+| 22 | Noche, bombilla encendida / apagada | «La bombilla hace un charco en el barro. Fuera del charco, nada.» · «Sin la bombilla, el claro se acaba en el cristal.» |
+| 20 | Llovizna | «Llovizna de la que no moja hasta que ya estás calado.» |
+| 15 | Ánimo −2 o menos | «Me veo en el cristal antes que el claro.» |
+| 12 | Madrugada | «A estas horas el monte no tiene bordes.» |
+| 10 | Despejado, poca niebla | «Se ve hasta el primer poste. Hoy eso es mucho.» |
+| 0 | Siempre | «El claro, la furgoneta, el sendero. Lo de siempre, que ya no lo parece.» |
+
+**Imágenes que pide** (`Resources/Retratos/`, 960 × 540, PNG; capas con transparencia, encuadre idéntico al fondo):
+`ventana_manana`, `ventana_dia`, `ventana_tarde`, `ventana_noche`, `ventana_madrugada` · `ventana_niebla_0`…`_4` ·
+`ventana_tiempo_despejado` (opcional), `_llovizna`, `_escarcha`, `_empanado` · `ventana_porche_encendida`, `_apagada` ·
+`ventana_cristal_empanado`, `_mano`, `_pegatina` · `ventana_claro_huellas`, `_manta`, `_manta_doblada`, `_perro`,
+`_lampara`, `_tejas`, `_furgoneta` · `ventana_figura`, `ventana_figura_ido` (opcional: la hierba aplastada donde
+estaba) · `ventana_sabado_convoy`, `_soldado`, `_linterna`.
+
+**Prueba con .NET** (`PruebaVistas`, 500 partidas, unas ocho miradas por partida repartidas por días y horas, banderas
+que se van encendiendo): 0 vistas repetidas entre días de una misma partida; ~3.400 vistas distintas; la segunda mirada
+solo cambia «Alguien». Prueba dura: 2.000 semillas × 5 horas × 5 días con el mismo estado, ninguna repetida.
 
 ## Comprobaciones sin Unity
 

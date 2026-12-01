@@ -34,6 +34,7 @@ namespace TheFog.Entorno
         string RotuloVistas(Interactuable i)
         {
             if (i == null || fase != Fase.Dias) return null;
+            if (i == ventana) { var d = CargadorVistas.Ventana; return d != null ? d.rotulo : null; }
             return null;
         }
 
@@ -44,7 +45,44 @@ namespace TheFog.Entorno
             PrepararVistas();
             if (TransicionNegro.EnCurso || cruzandoPuerta) return true;
             if (i == puertaCasa && PuedeCruzarPuerta()) { StartCoroutine(CruzarPuerta()); return true; }
+            if (VistaFog.Abierta) return true;
+            if (i == ventana && CargadorVistas.Ventana != null) { MirarPorLaVentana(); return true; }
             return false;
+        }
+
+        // ------------------------------------------------------------ Vistas 2D
+
+        /// <summary>Abre una vista con Daniel quieto; al cerrarla vuelve a andar.</summary>
+        void AbrirVista(PeticionVista p, System.Func<int, PeticionVista> girar = null)
+        {
+            bloqueado = true;
+            QuitarAvisoVistas();
+            VistaFog.Abrir(p, girar, () => { bloqueado = false; });
+        }
+
+        void QuitarAvisoVistas() { ui.aviso = null; mirando = null; }
+
+        // ---- La ventana (apartado 2.1). Lo que recuerda entre miradas sobrevive a la vuelta del pueblo (estático).
+        static string vtnClave;
+        static int vtnMiradas;
+        static bool? vtnFigura;
+        static string vtnLinea;
+
+        void MirarPorLaVentana()
+        {
+            var d = CargadorVistas.Ventana;
+            var ctx = ContextoJuego.Ahora();
+            string clave = ctx.semilla + ":" + ctx.dia + ":" + ctx.hora;
+            if (clave != vtnClave) { vtnClave = clave; vtnMiradas = 0; vtnFigura = null; }
+            vtnMiradas++;
+            var comp = CompositorVentana.Componer(d, ctx, vtnMiradas, vtnFigura, vtnLinea);
+            vtnFigura = comp.figura;
+            if (!string.IsNullOrEmpty(comp.linea)) vtnLinea = comp.linea;
+            var p = new PeticionVista { titulo = d.titulo, fondo = comp.fondo, linea = comp.linea, pie = d.pie,
+                                        bucle = "Audio/Real/viento_interior_bucle", volumenBucle = 0.22f };
+            p.capas.AddRange(comp.capas);
+            Debug.Log("[Vistas] Ventana (" + vtnMiradas + "ª mirada): " + comp.Firma());
+            AbrirVista(p);
         }
 
         /// <summary>Dentro del fundido de una fase (ya en negro). La mañana es despertar: el negro de dormir.</summary>

@@ -7,7 +7,7 @@ using TheFog.Vistas;
 
 // Hilo vistas: prueba del núcleo sin Unity. Lee los JSON de Assets/Resources/Vistas, los valida, comprueba que los
 // sonidos existen y compone transiciones (y, cuando existan, vistas) de muchas partidas con estados al azar.
-static class Program
+static partial class Program
 {
     static readonly JsonSerializerOptions Opciones = new JsonSerializerOptions { IncludeFields = true };
     static int errores;
@@ -22,6 +22,7 @@ static class Program
         if (!Directory.Exists(Path.Combine(raiz, "Assets"))) raiz = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), "../.."));
         string dir = Path.Combine(raiz, "Assets", "Resources", "Vistas");
         Transiciones(dir, partidas);
+        Ventana(dir, partidas);
         foreach (var extra in Extras) extra(dir, partidas);
         Console.WriteLine(errores == 0 ? "VISTAS BIEN" : errores + " ERRORES");
         return errores == 0 ? 0 : 1;
