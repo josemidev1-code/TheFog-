@@ -40,18 +40,23 @@ static class Programa
         foreach (var e in errores) Console.WriteLine("DATOS: " + e);
         Console.WriteLine(cat.cartas.Count + " cartas, " + cat.vecinos.Count + " vecinos, demo hasta el día " + datos.diaFinDemo);
 
-        var ramas = new[] { "abrir", "manta", "rechazado", "silencio", "" };
+        var escenarios = new[]
+        {
+            (puente: "fred_porche", ramas: new[] { "abrir", "manta", "rechazado", "silencio", "" }),
+            (puente: "fred_porche_escena", ramas: new[] { "abrir", "manta", "rechazado", "" })
+        };
         var cuenta = new Dictionary<string, int>();
         int partidas = 0, cartas = 0, visitantes = 0;
-        foreach (string rama in ramas)
+        foreach (var escenario in escenarios)
+        foreach (string rama in escenario.ramas)
             for (int s = 1; s <= n; s++)
             {
                 partidas++;
                 string a = null, b = null;
                 try
                 {
-                    a = Jugar(cat, datos, rama, s * 7919 + rama.Length, cuenta, ref cartas, ref visitantes);
-                    b = Jugar(cat, datos, rama, s * 7919 + rama.Length, null, ref cartas, ref visitantes);
+                    a = Jugar(cat, datos, escenario.puente, rama, s * 7919 + rama.Length, cuenta, ref cartas, ref visitantes);
+                    b = Jugar(cat, datos, escenario.puente, rama, s * 7919 + rama.Length, null, ref cartas, ref visitantes);
                 }
                 catch (Exception ex) { fallos.Add("rama «" + rama + "», semilla " + s + ": EXCEPCIÓN " + ex); }
                 if (a != b) fallos.Add("rama «" + rama + "», semilla " + s + ": la misma partida no sale igual dos veces");
@@ -70,7 +75,7 @@ static class Programa
 
     static void Suma(Dictionary<string, int> c, string k) { if (c == null) return; c.TryGetValue(k, out int v); c[k] = v + 1; }
 
-    static string Jugar(CatalogoPartida cat, DatosIntegracion datos, string rama, int semilla, Dictionary<string, int> cuenta, ref int cartas, ref int visitantes)
+    static string Jugar(CatalogoPartida cat, DatosIntegracion datos, string puente, string rama, int semilla, Dictionary<string, int> cuenta, ref int cartas, ref int visitantes)
     {
         var azar = new Random(semilla);
         var estado = EstadoPartida.Nueva(cat.Reglas, cat.vecinos, semilla);
@@ -79,10 +84,14 @@ static class Programa
 
         // 1. La conversación: sus efectos van por el contrato, como en DialogoReproductor.
         IEstadoPartida contrato = estado;
-        foreach (string e in EfectosConversacion[rama]) contrato.Aplicar(e);
+        if (puente == "fred_porche")
+            foreach (string e in EfectosConversacion[rama]) contrato.Aplicar(e);
         // 2. El puente.
-        foreach (string a in PuenteDialogos.Aplicar(datos.Puente("fred_porche"), rama, estado, cat)) fallos.Add(donde + ": puente: " + a);
+        foreach (string a in PuenteDialogos.Aplicar(datos.Puente(puente), rama, estado, cat)) fallos.Add(donde + ": puente: " + a);
         if (rama == "abrir" && !estado.Vecino("fred").Dentro) fallos.Add(donde + ": tras abrir, Fred no está dentro");
+        string bandera = rama == "abrir" ? "fred_dentro" : rama == "manta" ? "fred_manta"
+                       : rama == "rechazado" ? "fred_rechazado" : "fred_espero";
+        if (!estado.Cumple("bandera:" + bandera)) fallos.Add(donde + ": el puente " + puente + " no aplica " + bandera);
         if (!estado.CartaVista("fred_porche")) fallos.Add(donde + ": fred_porche no queda vista");
         if (!estado.pendientes.Exists(p => p.id == "fred_julian_1")) fallos.Add(donde + ": no se abre la cadena de Julián");
 

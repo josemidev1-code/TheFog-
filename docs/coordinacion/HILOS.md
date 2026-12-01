@@ -1,6 +1,6 @@
 # Hilos de trabajo de THE FOG
 
-Estado a 1/12/2026 (revisión del coordinador). PR abiertos sin fusionar: #4 coordinación, #5 motor, #6 diálogos, #7 Valdara; las cuatro se fusionan con `main` sin conflictos en ese orden. `bosque-jugable` ya está dentro de `main`. Cada hilo trabaja en su rama y en sus carpetas para no pisarse. Nada de esto se ha probado en Unity todavía.
+Estado a 1/12/2026. Las 14 ramas `claude/*` publicadas están incorporadas en `main`, incluidos los commits de los PR #4–#7. El [relevo del proyecto](../../RELEVO.md) recoge la comprobación de la fusión y el orden para probarla en Unity.
 
 | Rama | Qué hace | Carpetas propias | Estado | Informe |
 |---|---|---|---|---|
@@ -10,30 +10,21 @@ Estado a 1/12/2026 (revisión del coordinador). PR abiertos sin fusionar: #4 coo
 | `claude/finales-muertes` | Guion de los 20 finales + finales de perdición de Daniel, cinta del abuelo, sistema de pantallas de muerte y 15–20 muertes | `Assets/Scripts/Muerte/`, `Assets/Editor/Muerte/`, `Assets/Resources/Finales/`, `Assets/Resources/Muertes/` | Terminado y subido (sin PR todavía). Lógica pura compilada con .NET y 61 comprobaciones sobre los JSON; el resto, contra esbozos. 20 finales, 4 de perdición, 19 muertes, cinta del abuelo. Necesita el contrato de `claude/motor-eventos` al fusionar. P4 (decisión de quitarse la vida) pendiente de aprobar el tratamiento | `docs/hilos/finales.md` |
 | `claude/sonido` | Pasos con reverberación por espacio y capas, «pasos que no coinciden», silencio dinámico, 82 sonidos generados, ganchos de ambiente | `Assets/Scripts/Sonido/`, `Assets/Resources/Audio/Inquietante/`, `tools/prepara_audio_inquietante.py` (+ mínimo en `BosqueSonido.cs`) | Terminado y subido (sin PR todavía). Escrito, compilado contra esbozos; nadie lo ha oído. **Los 82 audios no están en la rama**: se generan idénticos con `python tools/prepara_audio_inquietante.py` en un PC y se suben por LFS (ver su informe) | `docs/hilos/sonido.md` |
 | `claude/integracion` | Une motor de partida, bosque y diálogos: la demo va del miércoles 11 al sábado 14 (fases del motor en la escena, cartas en papel, puerta de noche con mirilla, madrugada, puente de la conversación de Fred al estado, final con ecos) | `Assets/Scripts/Integracion/`, `Assets/Resources/Integracion/`, `tools/integracion/` (+ mínimo en `BosqueJuego.cs`, `BosqueJuegoFases.cs`, `BosquePruebaDriver.cs`) | Escrito; compilado contra esbozos (0 errores); bucle simulado fuera de Unity (1.000 partidas, 0 fallos). Falta Unity | `docs/hilos/integracion.md` |
-| `claude/cabana-furgoneta` | Mañana en la cabaña (siempre se empieza allí; tele con noticias, radio, diario), furgoneta con pantalla en negro y sonido hasta Valdara, vuelta y noche encerrado | `Assets/Scripts/Cabana/`, `Assets/Resources/Cabana/` | En curso (sale de `claude/integracion`) | `docs/hilos/cabana-furgoneta.md` |
-| `claude/infectados` | Infectados de día (personas que hablan, con señal que los delata) y fase cazadora de noche o a oscuras (mirada de dos segundos y carrera a cuatro patas), tope de infectados y probabilidad por día | `Assets/Scripts/Infectados/`, `Assets/Resources/Infectados/` | En curso (sale de `claude/integracion`) | `docs/hilos/infectados.md` |
-| `claude/valdara-degrada` | Estado de Valdara por día: casas cerradas, cuerpos, hombres de Vértice con trajes, ejército acordonando; enganche de puertas llamables y anclas | `Assets/Scripts/Valdara/Degradacion/`, `Assets/Resources/Valdara/` (+ mínimo en `Assets/Editor/Valdara/`) | En curso (sale de `claude/integracion`) | `docs/hilos/valdara-degrada.md` |
-| `claude/animo` | Ánimo de Daniel en la escena: pensamientos a solas, escena de decisión cuando se hunde con la opción de la radio | `Assets/Scripts/Animo/`, `Assets/Resources/Animo/` | En curso (sale de `claude/integracion`) | `docs/hilos/animo.md` |
-| `claude/guardado-menu` | Continuar partida guardada, menú principal y de pausa, ajustes, aviso de contenido y ejecutable de Windows | `Assets/Scripts/Menu/`, `Assets/Editor/Build/`, `Assets/Resources/Menu/` | En curso (sale de `claude/integracion`) | `docs/hilos/guardado-menu.md` |
+| `claude/cabana-furgoneta` | Mañana en la cabaña (siempre se empieza allí; tele con noticias, radio, diario), furgoneta con pantalla en negro y sonido hasta Valdara, vuelta y noche encerrado | `Assets/Scripts/Cabana/`, `Assets/Resources/Cabana/` | Base y canon incorporados; implementación pendiente | `docs/hilos/cabana-furgoneta.md` |
+| `claude/infectados` | Infectados de día (personas que hablan, con señal que los delata) y fase cazadora de noche o a oscuras (mirada de dos segundos y carrera a cuatro patas), tope de infectados y probabilidad por día | `Assets/Scripts/Infectados/`, `Assets/Resources/Infectados/` | Base y canon incorporados; implementación pendiente | `docs/hilos/infectados.md` |
+| `claude/valdara-degrada` | Estado de Valdara por día: casas cerradas, cuerpos, hombres de Vértice con trajes, ejército acordonando; enganche de puertas llamables y anclas | `Assets/Scripts/Valdara/Degradacion/`, `Assets/Resources/Valdara/` (+ mínimo en `Assets/Editor/Valdara/`) | Base y canon incorporados; implementación pendiente | `docs/hilos/valdara-degrada.md` |
+| `claude/animo` | Ánimo de Daniel en la escena: pensamientos a solas, escena de decisión cuando se hunde con la opción de la radio | `Assets/Scripts/Animo/`, `Assets/Resources/Animo/` | Base y canon incorporados; implementación pendiente | `docs/hilos/animo.md` |
+| `claude/guardado-menu` | Continuar partida guardada, menú principal y de pausa, ajustes, aviso de contenido y ejecutable de Windows | `Assets/Scripts/Menu/`, `Assets/Editor/Build/`, `Assets/Resources/Menu/` | Base y canon incorporados; implementación pendiente | `docs/hilos/guardado-menu.md` |
 | `claude/coordinacion` | `CLAUDE.md`, canon, listón de calidad y este archivo | `CLAUDE.md`, `docs/coordinacion/` | Hecho | — |
 
-## Orden recomendado para fusionar
-1. `claude/coordinacion` (solo documentos).
-2. `claude/motor-eventos` (aporta el contrato y el estado; las demás lo usan).
-3. `claude/dialogos` (toca `BosqueJuego*.cs`).
-4. `claude/sonido` (toca `BosqueSonido.cs`).
-5. `claude/valdara`, `claude/finales-muertes` (carpetas nuevas casi en exclusiva).
+## Comprobaciones pendientes
 
-`Assets/Scripts/Partida/Contrato/IEstadoPartida.cs` va idéntico en varias ramas: no debería dar conflicto.
-
-## Pendiente de una persona
-- Generar los audios de `claude/sonido` en un PC (`python tools/prepara_audio_inquietante.py`) y subirlos por LFS.
-- Probar en Unity los PR #5, #6 y #7 (pasos en cada PR) y fusionar en orden.
-- Aprobar el canon de `CANON_Y_MOTOR.md`.
+- Probar en Unity el prólogo del Bosque y la demo por días. El prólogo usa la conversación animada del Bosque; el prototipo por JSON se conserva como alternativa.
+- Generar, escuchar y subir por Git LFS los 82 WAV del hilo de sonido. Su generador ya está en `main`.
+- Generar y comprobar la escena de Valdara. Revisar las propuestas de canon pendientes con Josemi.
 
 ## Integraciones pendientes entre ramas
 - Diálogos → sonido: que `AlAmbiente` del reproductor de diálogos llame a `SonidoAmbiente.Reproducir(etiqueta, posición de la puerta)`.
 - Sonido → torre: reproducir `extractores` bajo la torre mientras haya corriente.
-- Motor → interfaz: mostrar cartas y visitantes, y llamar a `Continuar()` / `AgotarTiempo()`.
 - Valdara → diálogos y cartas: enganchar `PuertaLlamable.AlLlamar` y las anclas.
 - Muertes → motor: suscribirse a `PantallaMuerte.AlContinuar` para cargar el último guardado; bloquear la entrada de `BosqueJuego`, `EntornoWalker` y `BosqueInterfaz` mientras `PantallaMuerte.Activa` o `PantallaAviso.Activa`; crear los puntos `PuntoMuerte_*` en los constructores; poner las banderas nuevas de `docs/hilos/finales.md` (apartado 2).

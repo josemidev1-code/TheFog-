@@ -1,10 +1,20 @@
 # RELEVO — dónde está THE FOG ahora mismo
 
-**Última actualización:** 27/11/2026. Escrito por Claude (sesión con Josemi).
+**Última actualización:** 1/12/2026. Integración del Bosque local con el trabajo del equipo.
 
 Este archivo es lo primero que tiene que leer quien continúe el proyecto, sea una persona o una IA.
 Se actualiza **al final de cada tanda de trabajo** y se sube a GitHub con el resto de cambios.
 El detalle de cada día está en el diario: [docs/entorno/README.md](docs/entorno/README.md).
+
+## Estado al 1/12/2026
+
+`main` reúne la tanda local del 27 de noviembre (`80c0037`) y las 14 ramas `claude/*` disponibles en GitHub. El prólogo de `Assets/Scenes/Bosque.unity` conserva la tablet, las grabaciones, la puerta y la secuencia animada de Fred. Su tarjeta da paso a la demo por días del jueves 12 al sábado 14. Las cuatro salidas del prólogo se trasladan al estado del motor, marcan la carta del porche como vista y abren la cadena de Julián.
+
+- El diálogo alternativo por JSON de Fred queda en `Assets/Resources/Dialogos/fred_porche.json` junto con su reproductor. En el prólogo se ejecuta la secuencia animada del Bosque.
+- Se incorporaron el motor, las cartas y los vecinos, el constructor de Valdara, el código y los datos de finales y muertes, y la capa de sonido con reverberación, pasos y silencio dinámico. Las ramas de cabaña/furgoneta, infectados, degradación de Valdara, ánimo en escena, caminos y menú/guardado traían la base y el canon compartidos.
+- **Verificado fuera de Play:** compilan los scripts de juego y editor con las referencias de Unity 6000.6.8f1. La prueba `tools/integracion/PruebaFlujo` completó 1.800 partidas, incluidas las cuatro salidas del prólogo, sin fallos.
+- **Siguiente comprobación en Unity:** abrir `Bosque.unity`, probar tablet, puerta, pausa y las cuatro salidas con Fred, y continuar desde la tarjeta hasta el final de la demo. Después generar y revisar la escena de Valdara con los pasos de su informe.
+- **Pendiente:** generar los 82 WAV del hilo de sonido con `tools/prepara_audio_inquietante.py` y comprobar la mezcla. Revisar los enganches de Valdara con el motor, la pantalla de muerte con el guardado y la activación del diálogo por datos. Los informes y las tareas están en [docs/coordinacion/HILOS.md](docs/coordinacion/HILOS.md).
 
 ## 0. LO PRIMERO (estado a 27/11, noche): todo lo que pidió Josemi tiene una primera versión; NADA se ha visto en Play
 
