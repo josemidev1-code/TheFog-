@@ -6,7 +6,7 @@ suenan todo el rato. El terror se hace con los silencios: el mal rollo es lo que
 ## 1. Las reglas
 
 1. **El silencio es la base.** Lo normal es casi nada: un tono de habitación muy bajo (la estufa, el zumbido del
-   generador lejano, el viento contra los troncos). No hay música de fondo. No hay bucles de «ambiente de miedo».
+   generador lejano, el viento contra los troncos). No hay bucles de «ambiente de miedo».
 2. **Todo lo que suena tiene una fuente en el mundo.** Si suena algo, está ahí: una puerta, la niebla en los árboles,
    un perro lejos, la tele. Nada de golpes ni drones sin causa.
 3. **Escasez.** Como mucho **un sonido inquietante cada 90–180 s**, y nunca dos seguidos del mismo tipo. El presupuesto
@@ -23,7 +23,7 @@ suenan todo el rato. El terror se hace con los silencios: el mal rollo es lo que
    infectado) su respiración se oye un poco más; es lo único que sube.
 8. **La noche y el día suenan distinto.** De día: pájaros raros, lejanos y pocos; viento. De noche: casi nada. Con
    niebla 3 o más: hasta el viento desaparece. El silencio de la niebla es la señal de peligro.
-9. **La música** solo en el menú (una nota sostenida, muy baja) y en el cierre de la demo.
+9. **La música** (cambio de Josemi, 2/12/2026): hay música adaptativa mientras se juega (`BANDA_SONORA.md`, apartado 4), por tramos, que se calla antes de los sustos y nunca pisa la radio, la tele ni las conversaciones. Cuenta como parte del presupuesto: no suena a la vez que un sonido inquietante.
 
 ## 2. Lo que hay que cambiar en lo que existe
 

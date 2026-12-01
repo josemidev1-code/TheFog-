@@ -1,8 +1,9 @@
 # THE FOG — Guion maestro · Banda sonora (Suno)
 
 Parte de `docs/coordinacion/GUION_MAESTRO.md`. **Decisión de Josemi (2/12/2026):** la banda sonora se hace con Suno.
-Manda `SONIDO_Y_SILENCIO.md`: en el juego no hay música de fondo. La música va en sitios contados o suena **dentro del
-mundo** (radio, transistor, tele), donde es una pieza más del terror.
+**Y (2/12/2026): hay música mientras se juega**, al nivel de *No, I'm Not a Human* o mejor, que transmita la situación
+exacta del juego. Es **adaptativa** (apartado 4): cambia con la hora, el día, la niebla, el ánimo y el peligro, entra y
+sale, y se calla antes de los sustos para que el silencio siga siendo el arma (`SONIDO_Y_SILENCIO.md`).
 
 Cada pista se guarda en `Assets/Resources/Audio/Musica/<id>.ogg` (o `.wav`). El juego la usa si existe; si no, sigue
 en silencio. Todas las de ambiente: **instrumentales**, con modo *Instrumental* activado en Suno.
@@ -42,7 +43,41 @@ artista real.
 **El truco de terror:** a partir del viernes, la radio a veces pone la misma canción alegre que sonaba el jueves, pero
 el juego la reproduce más lenta y con la estática comiéndose la voz. No hace falta otra pista.
 
-## 3. Cómo generarlas
+## 4. Música de juego adaptativa
+
+**Idea.** Cada momento del día tiene su tema, y cada tema tiene **capas** (stems) que el juego sube o baja: una base
+casi quieta, una capa de melodía y una capa de tensión. Así la misma música suena distinta el jueves que el sábado.
+
+**Reglas**
+1. **Entra y sale.** Suena por tramos de 1 a 3 minutos y luego deja huecos de silencio de 1 a 2 minutos. En torno a la
+   mitad del tiempo de juego hay música; la otra mitad, nada.
+2. **Se calla antes del susto.** Cuando el director de silencio pide el hueco (golpe en la puerta, figura, cazador), la
+   música se apaga en 1–2 s. Vuelve después, otra pieza.
+3. **Nunca encima de la radio, la tele ni una conversación.** Baja a casi nada en los diálogos y desaparece si suena
+   algo dentro del mundo.
+4. **Se degrada con los días.** El jueves la capa de melodía está entera; el viernes faltan notas y aparece la de
+   tensión; el sábado la melodía se desafina y la tensión manda. Con niebla 3 o más, solo la base.
+5. **El ánimo de Daniel** suaviza o vacía la melodía (ánimo bajo: menos notas, más eco).
+
+**Los temas.** Todos instrumentales, sin batería, mismo tono menor y mismo pulso (**60 BPM, re menor**), para que las capas
+encajen entre sí. En Suno, generar el tema completo y luego, con la opción de separar pistas (*stems*), sacar las capas;
+si no se puede, generar cada capa con el mismo prompt cambiando solo lo que sí lleva.
+
+| Id | Momento | Prompt para Suno |
+|---|---|---|
+| `juego_manana` | Mañana en la cabaña | Instrumental, quiet morning in a log cabin, cold light, felt piano with soft reverb, warm low strings, faint tape hiss, melancholic but calm, sparse notes, D minor, 60 BPM, no drums, no vocals |
+| `juego_pueblo` | Valdara de día | Instrumental, empty Spanish village in fog, muted classical guitar playing a slow minor melody, distant accordion drone, subtle wind texture, uneasy and sad, D minor, 60 BPM, no drums, no vocals |
+| `juego_tarde` | Tarde, cuando se va la luz | Instrumental, dusk falling, slow cello melody, low organ drone, distant church bell muffled, growing unease, D minor, 60 BPM, no drums, no vocals |
+| `juego_noche` | Noche encerrado en la cabaña | Instrumental, night watch alone, deep analog synth drone, very sparse prepared piano notes, radio static far away, oppressive silence between notes, D minor, 60 BPM, no drums, no vocals |
+| `juego_puerta` | Alguien llama a la puerta | Instrumental, tension before a decision, low string tremolo, heartbeat-like soft low pulse, a single high violin note held, no melody, D minor, 60 BPM, no drums, no vocals |
+| `juego_caza` | Un cazador cerca (fuera, de noche) | Instrumental, dread and pursuit, dissonant low strings, scraping metallic textures, irregular breathing-like pulses, no melody, D minor, 60 BPM, no drums, no vocals |
+| `juego_madrugada` | Madrugada, lo que ha pasado | Instrumental, aftermath at dawn, solo piano, slow and broken, long silences, a cello answering far away, grief, D minor, 60 BPM, no drums, no vocals |
+| `juego_abuelo` | Casa del abuelo | Instrumental, memories in an abandoned house, detuned music box, soft piano, dust and old tape, nostalgic and wrong, D minor, 60 BPM, no drums, no vocals |
+
+**Capas de cada tema** (nombres de archivo): `<id>_base`, `<id>_melodia`, `<id>_tension`. Si solo hay el tema completo,
+`<id>` sin sufijo, y el juego lo trata como una sola capa.
+
+## 5. Cómo generarlas
 
 - Generar varias versiones y quedarse con la que tenga más silencios (las de ambiente) o la más creíble como de 1987
   (las de radio).
