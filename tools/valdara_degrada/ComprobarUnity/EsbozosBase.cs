@@ -572,7 +572,7 @@ namespace UnityEngine
     public class AudioSource : Behaviour
     {
         public AudioClip clip; public float volume, pitch, spatialBlend, minDistance, maxDistance, time, dopplerLevel, spread, reverbZoneMix, panStereo;
-        public bool loop, playOnAwake, isPlaying, mute, bypassEffects, bypassReverbZones, ignoreListenerPause;
+        public bool loop, playOnAwake, isPlaying, mute, bypassEffects, bypassReverbZones, ignoreListenerPause, ignoreListenerVolume;   // Hilo vistas: ignoreListenerVolume
         public int timeSamples, priority; public AudioRolloffMode rolloffMode;
         public Audio.AudioMixerGroup outputAudioMixerGroup;
         public void Play() { }

@@ -1,0 +1,15 @@
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/bin/Release/net8.0/PruebaVistas
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/bin/Release/net8.0/PruebaVistas.deps.json
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/bin/Release/net8.0/PruebaVistas.runtimeconfig.json
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/bin/Release/net8.0/PruebaVistas.dll
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/bin/Release/net8.0/PruebaVistas.pdb
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/obj/Release/net8.0/PruebaVistas.GeneratedMSBuildEditorConfig.editorconfig
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/obj/Release/net8.0/PruebaVistas.AssemblyInfoInputs.cache
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/obj/Release/net8.0/PruebaVistas.AssemblyInfo.cs
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/obj/Release/net8.0/PruebaVistas.csproj.CoreCompileInputs.cache
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/obj/Release/net8.0/PruebaVistas.sourcelink.json
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/obj/Release/net8.0/PruebaVistas.dll
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/obj/Release/net8.0/refint/PruebaVistas.dll
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/obj/Release/net8.0/PruebaVistas.pdb
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/obj/Release/net8.0/PruebaVistas.genruntimeconfig.cache
+/home/claude/hilos/vistas/tools/vistas/PruebaVistas/obj/Release/net8.0/ref/PruebaVistas.dll

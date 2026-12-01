@@ -1,0 +1,10 @@
+/home/claude/hilos/vistas/tools/vistas/ComprobarUnity/bin/Release/netstandard2.1/ComprobarUnity.deps.json
+/home/claude/hilos/vistas/tools/vistas/ComprobarUnity/bin/Release/netstandard2.1/ComprobarUnity.dll
+/home/claude/hilos/vistas/tools/vistas/ComprobarUnity/bin/Release/netstandard2.1/ComprobarUnity.pdb
+/home/claude/hilos/vistas/tools/vistas/ComprobarUnity/obj/Release/netstandard2.1/ComprobarUnity.GeneratedMSBuildEditorConfig.editorconfig
+/home/claude/hilos/vistas/tools/vistas/ComprobarUnity/obj/Release/netstandard2.1/ComprobarUnity.AssemblyInfoInputs.cache
+/home/claude/hilos/vistas/tools/vistas/ComprobarUnity/obj/Release/netstandard2.1/ComprobarUnity.AssemblyInfo.cs
+/home/claude/hilos/vistas/tools/vistas/ComprobarUnity/obj/Release/netstandard2.1/ComprobarUnity.csproj.CoreCompileInputs.cache
+/home/claude/hilos/vistas/tools/vistas/ComprobarUnity/obj/Release/netstandard2.1/ComprobarUnity.sourcelink.json
+/home/claude/hilos/vistas/tools/vistas/ComprobarUnity/obj/Release/netstandard2.1/ComprobarUnity.dll
+/home/claude/hilos/vistas/tools/vistas/ComprobarUnity/obj/Release/netstandard2.1/ComprobarUnity.pdb

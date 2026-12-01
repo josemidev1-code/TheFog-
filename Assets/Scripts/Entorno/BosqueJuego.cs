@@ -1019,9 +1019,9 @@ namespace TheFog.Entorno
                 mirando = Delante();
                 // Hilo cabaña: durante los días, la furgoneta, la puerta, la tele, el generador, la estufa y las cosas de
                 // Daniel pueden tener su propio rótulo y su propio uso (EngancheCabana.cs); si no, lo de siempre.
-                ui.aviso = mirando != null ? (RotuloCabana(mirando) ?? mirando.Rotulo) : null;
+                ui.aviso = mirando != null ? (RotuloCabana(mirando) ?? RotuloVistas(mirando) ?? mirando.Rotulo) : null;     // Hilo vistas: RotuloVistas
                 // 10. Teclas: solo una por frame.
-                if (PInput.Interact) { if (mirando != null && !UsarCabana(mirando)) mirando.Usar(this); }
+                if (PInput.Interact) { if (mirando != null && !UsarCabana(mirando) && !UsarVistas(mirando)) mirando.Usar(this); }     // Hilo vistas: UsarVistas
                 else if (k != null)
                 {
                     if (k.jKey.wasPressedThisFrame) AbrirDiario();

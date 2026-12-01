@@ -1,0 +1,64 @@
+{
+  "version": 3,
+  "targets": {
+    ".NETStandard,Version=v2.1": {}
+  },
+  "libraries": {},
+  "projectFileDependencyGroups": {
+    ".NETStandard,Version=v2.1": []
+  },
+  "packageFolders": {
+    "/root/.nuget/packages/": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "/home/claude/hilos/vistas/tools/vistas/ComprobarUnity/ComprobarUnity.csproj",
+      "projectName": "ComprobarUnity",
+      "projectPath": "/home/claude/hilos/vistas/tools/vistas/ComprobarUnity/ComprobarUnity.csproj",
+      "packagesPath": "/root/.nuget/packages/",
+      "outputPath": "/home/claude/hilos/vistas/tools/vistas/ComprobarUnity/obj/",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "/home/claude/hilos/vistas/tools/vistas/nuget.config",
+        "/root/.nuget/NuGet/NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "netstandard2.1"
+      ],
+      "frameworks": {
+        "netstandard2.1": {
+          "targetAlias": "netstandard2.1",
+          "projectReferences": {}
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      }
+    },
+    "frameworks": {
+      "netstandard2.1": {
+        "targetAlias": "netstandard2.1",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "NETStandard.Library": {
+            "privateAssets": "all"
+          }
+        },
+        "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.134/RuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}
