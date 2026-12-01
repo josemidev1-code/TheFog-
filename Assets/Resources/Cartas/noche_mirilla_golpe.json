@@ -1,0 +1,58 @@
+{
+  "id": "noche_mirilla_golpe",
+  "tipo": "puerta",
+  "titulo": "La mirilla",
+  "tipoDecision": "confianza",
+  "fases": [
+    "noche",
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Acerco el ojo.\n\nAl otro lado hay otro ojo, muy cerca. Demasiado húmedo. No parpadea. Me mira dos segundos.\n\nLuego se aparta, y la puerta entera salta en el marco.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Aguantar la puerta",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Me echo contra la hoja con todo el peso. Otro golpe, más abajo. Otro. La tranca cruje y aguanta.\n\nLuego nada. Me quedo sentado contra la puerta hasta que clarea.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dar la luz del porche",
+      "condiciones": [
+        "recurso:gasolina>=1",
+        "!bandera:torre_sin_corriente"
+      ],
+      "efectos": [
+        "bandera:sabe_cazan",
+        "bandera:luz_porche"
+      ],
+      "resultado": "Alargo la mano al interruptor sin despegar el hombro de la puerta. Luz amarilla por la rendija.\n\nFuera, algo se aparta del escalón. Se va deprisa, a cuatro apoyos, hacia la niebla.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 6,
+  "opcionPorDefecto": 0,
+  "sonido": "Silencio dos segundos. Luego el golpe: un cuerpo, no un puño. La tranca crujiendo.",
+  "ambiente": "La mirilla a oscuras, en primer plano. El ojo al otro lado.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md F · noche_mirilla, «Mirar por la mirilla» (⏱): el ojo dos segundos y luego el golpe. «Dar la luz del porche» solo si hay gasolina y el generador anda. Imagen 2D: mirilla_ojo (IMAGENES.md). Si se agota el tiempo, cuenta «Aguantar la puerta».",
+  "imagen": "mirilla_ojo"
+}

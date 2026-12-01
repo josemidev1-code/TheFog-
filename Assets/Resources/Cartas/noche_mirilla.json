@@ -1,0 +1,85 @@
+{
+  "id": "noche_mirilla",
+  "tipo": "puerta",
+  "titulo": "Sin llamar",
+  "tipoDecision": "confianza",
+  "fases": [
+    "noche",
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "!bandera:luz_porche|bandera:torre_sin_corriente",
+    "fase:noche&bandera:cazador_en_puerta&niebla>=2|bandera:luz_baja_tranca"
+  ],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "Nadie llama.\n\nAl otro lado de la puerta algo respira. Bajo, despacio, a la altura de mi rodilla.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:sabe_cazan"
+      ],
+      "texto": "Ya sé lo que es. Y sé lo que no hace: no llama."
+    },
+    {
+      "condiciones": [
+        "bandera:torre_sin_corriente"
+      ],
+      "texto": "El generador está parado. La bombilla del porche es un cristal frío."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Mirar por la mirilla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:!cazador_en_puerta",
+        "bandera:!luz_baja_tranca"
+      ],
+      "resultado": "Me levanto sin hacer ruido. La mirilla está a la altura de mi cara. Lo que respira, no.",
+      "abre": "noche_mirilla_golpe",
+      "retraso": 0
+    },
+    {
+      "texto": "Dar la luz del porche",
+      "condiciones": [
+        "!bandera:torre_sin_corriente"
+      ],
+      "efectos": [
+        "bandera:!cazador_en_puerta",
+        "bandera:!luz_baja_tranca",
+        "bandera:luz_porche"
+      ],
+      "resultado": "Le doy al interruptor. Por la rendija de abajo entra la luz amarilla.\n\nLa respiración se corta. Algo baja el escalón, y se va.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No hacer nada]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:!cazador_en_puerta",
+        "bandera:!luz_baja_tranca"
+      ],
+      "resultado": "No me muevo. La respiración tampoco. Así hasta que la rendija de abajo se pone gris.\n\nCuando clarea, ya no está.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Una respiración baja contra la madera, a la altura de la rodilla. Nada más. Si el generador anda, su zumbido; si no, el silencio entero.",
+  "ambiente": "La puerta de la cabaña vista desde dentro, a oscuras. La rendija de abajo, negra.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md F · noche_mirilla (bombilla apagada, niebla 2 o más). La bombilla del porche decide (GUION_MAESTRO §5, aprobado): apagada, el infectado llega como cazador y no llama. «Bombilla apagada» = sin luz_porche o con torre_sin_corriente. Obligatoria, pero solo sale si el sistema de infectados (EngancheMotorInfectados) ha puesto cazador_en_puerta esa noche: un infectado de fuera que caza de noche (etapa 3 o más, propuesta §11.5) y la tirada de cruce «puerta». También llega encadenada desde noche_luz_baja («Echar la tranca y apagar» con un cazador en la puerta), entonces en la madrugada: el motor solo saca cartas encadenadas al empezar cada fase. Con la puerta cerrada no se muere: es la lección de la bombilla. Por la mañana, arañazos (manana_puerta_aranazos, hilo cabaña)."
+}

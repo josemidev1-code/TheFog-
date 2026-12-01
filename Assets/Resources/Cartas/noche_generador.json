@@ -1,0 +1,70 @@
+{
+  "id": "noche_generador",
+  "tipo": "casa",
+  "titulo": "El generador se para",
+  "tipoDecision": "recursos",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:generador_justo",
+    "!bandera:torre_sin_corriente"
+  ],
+  "peso": 8,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El zumbido baja de tono. Tose dos veces y se acaba.\n\nSe apaga la bombilla. En el silencio se oye lo que el generador tapaba: el monte. La torre ha dejado de aspirar.",
+  "matices": [
+    {
+      "condiciones": [
+        "dia>=2",
+        "niebla>=1"
+      ],
+      "texto": "Por la ventana, la niebla ya está pegada al cristal."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Salir a arrancarlo",
+      "condiciones": [
+        "recurso:gasolina>=1"
+      ],
+      "efectos": [
+        "recurso:gasolina-1",
+        "medida:exposicion+1",
+        "bandera:inf_salir_generador"
+      ],
+      "resultado": "A oscuras hasta la leñera, con la mano en la pared de troncos. Echo lo que queda en el bidón. Un tirón. Dos.\n\nAl tercero arranca. La bombilla vuelve como si no hubiera pasado nada.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Esperar al alba",
+      "condiciones": [],
+      "efectos": [
+        "niebla+1",
+        "bandera:torre_sin_corriente",
+        "bandera:torre_paro_noche",
+        "bandera:inf_espera_alba"
+      ],
+      "resultado": "No salgo. Me siento junto a la estufa con la manta por los hombros y cuento lo que tarda en clarear.\n\nTarda.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El generador muriendo: tres toses y nada. Después, el silencio, y en el silencio, el viento en el monte.",
+  "ambiente": "La cabaña a oscuras de golpe. Solo la boca de la estufa.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md F · noche_generador (no se echó el bidón: generador_justo, del hilo cabaña). «Salir a arrancarlo»: desde el viernes y con niebla, el sistema de infectados decide si hay algo fuera (EngancheMotorInfectados lee inf_salir_generador: tirada de cruce «generador»; si sale, se oye en la escena y queda cruce_cazador_d<día>). «Esperar al alba»: los de dentro empeoran (el sistema sube un punto la gravedad de los infectados que duermen dentro, con inf_espera_alba) y la voz lo dirá mañana («doce minutos sin depresión»): para eso queda torre_paro_noche (bandera nueva, para el hilo que escriba la voz)."
+}

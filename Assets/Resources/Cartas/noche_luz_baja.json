@@ -1,0 +1,116 @@
+{
+  "id": "noche_luz_baja",
+  "tipo": "puerta",
+  "titulo": "La bombilla tiembla",
+  "tipoDecision": "recursos",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:noche_puerta_fuera",
+    "bandera:luz_porche",
+    "!bandera:torre_sin_corriente",
+    "bandera:generador_justo|recurso:gasolina<=1"
+  ],
+  "peso": 8,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La bombilla del porche baja. Se pone naranja, como la brasa de un cigarro, y se queda ahí.\n\nAl otro lado de la puerta, quien estaba hablando deja de hablar.",
+  "matices": [
+    {
+      "condiciones": [
+        "recurso:gasolina==0"
+      ],
+      "texto": "El bidón suena a hueco."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Salir a echar gasolina",
+      "condiciones": [
+        "recurso:gasolina>=1"
+      ],
+      "efectos": [
+        "recurso:gasolina-1",
+        "bandera:inf_salir_gasolina"
+      ],
+      "resultado": "Descorro la tranca. Para llegar al generador hay que pasar a su lado.",
+      "abre": "",
+      "retraso": 0,
+      "variantes": [
+        {
+          "condiciones": [
+            "bandera:noche_puerta_caza"
+          ],
+          "resultado": "Descorro la tranca. Para llegar al generador hay que pasar a su lado, fuera de la luz."
+        },
+        {
+          "condiciones": [
+            "bandera:noche_puerta_infectado"
+          ],
+          "resultado": "Descorro la tranca. Hay que pasar a su lado. No se mueve: se queda donde estaba, un paso fuera de la luz.\n\nEcho el bidón. La bombilla vuelve a subir."
+        },
+        {
+          "condiciones": [
+            "!bandera:noche_puerta_infectado"
+          ],
+          "resultado": "Descorro la tranca. Hay que pasar a su lado. Sin que se lo pida, me sujeta el bidón mientras echo.\n\nLa bombilla vuelve a subir."
+        }
+      ]
+    },
+    {
+      "texto": "Seguir hablándole",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Le hablo de cualquier cosa: del frío, de la torre, del coche de línea. Gano un minuto.\n\nLa luz no sube.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Echar la tranca y apagar",
+      "condiciones": [],
+      "efectos": [
+        "bandera:!luz_porche"
+      ],
+      "resultado": "Echo la tranca y apago. Fuera ya no se ve nada.",
+      "abre": "",
+      "retraso": 0,
+      "variantes": [
+        {
+          "condiciones": [
+            "bandera:noche_puerta_caza"
+          ],
+          "resultado": "Echo la tranca y apago. Al otro lado la voz no se despide.\n\nAl rato oigo otra cosa. Una respiración, más abajo.",
+          "efectos": [
+            "bandera:luz_baja_tranca"
+          ],
+          "abre": "noche_mirilla"
+        },
+        {
+          "condiciones": [
+            "!bandera:noche_puerta_caza"
+          ],
+          "resultado": "Echo la tranca y apago. Al otro lado dicen mi nombre una vez, sin entender.\n\nLuego, pasos que se alejan.",
+          "efectos": [
+            "bandera:inf_tranca_fuera"
+          ]
+        }
+      ]
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El zumbido del generador bajando de tono. La bombilla, un tic. Al otro lado de la puerta, una voz que se corta a media frase.",
+  "ambiente": "El cuadro de luz del porche encogiéndose. Fuera de él, alguien.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md F · noche_luz_baja (hay alguien en la puerta y generador_justo o poca gasolina). Lee las banderas de la noche que pone el sistema de infectados al resolver la puerta (EngancheMotorInfectados): noche_puerta_fuera (alguien se quedó fuera esta noche), noche_puerta_infectado y noche_puerta_caza (infectado que caza de noche: etapa 3 o más, propuesta §11.5). «Salir a echar gasolina»: si está sano, sujeta el bidón; si está infectado, depende de la etapa: con etapa 3 o más le alcanza (pantalla de muerte, la pone el sistema de infectados con inf_salir_gasolina). «Echar la tranca y apagar»: con un cazador pasa a noche_mirilla (en la madrugada); si no, el que estaba se queda fuera (<vecino>_fuera, lo pone el sistema con inf_tranca_fuera). PIDO AL COORDINADOR: el texto de lo que hace un infectado de etapa 1–2 al pasar a su lado (aquí solo se queda fuera de la luz, que es lo que dice §5)."
+}

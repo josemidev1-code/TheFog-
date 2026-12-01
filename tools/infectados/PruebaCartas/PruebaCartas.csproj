@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hilo infectados: prueba SIN Unity de las cartas de la noche (Resources/Cartas/noche_*.json) con el enganche del
+       sistema de infectados conectado al motor. Las cartas usan la gramática del hilo caminos (|, &, dentro:, torre:,
+       testigo:, visibleSi, variantes), así que el motor se compila desde RaizMotor: por defecto este repositorio; para
+       probarlas de verdad, una copia de la rama claude/caminos (comprobar.sh la saca con git archive).
+       Uso (desde tools/infectados):  bash comprobar.sh [rama del motor] -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <NoWarn>CS0067;CS0414;CS0649;CS0169;CS0168;CS0219;CS0162;CS0618</NoWarn>
+    <RaizMotor Condition="'$(RaizMotor)' == ''">$(MSBuildThisFileDirectory)../../..</RaizMotor>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="../../../Assets/Scripts/Infectados/Nucleo/**/*.cs" />
+    <Compile Include="$(RaizMotor)/Assets/Scripts/Partida/Nucleo/**/*.cs" />
+    <Compile Include="$(RaizMotor)/Assets/Scripts/Partida/Contrato/**/*.cs" />
+  </ItemGroup>
+</Project>

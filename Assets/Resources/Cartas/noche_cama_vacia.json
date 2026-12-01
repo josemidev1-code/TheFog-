@@ -1,0 +1,523 @@
+{
+  "id": "noche_cama_vacia",
+  "tipo": "casa",
+  "titulo": "No está en su cama",
+  "tipoDecision": "confianza",
+  "fases": [
+    "noche",
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "dentro:expuesto>=1|dentro:infectado>=1"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Me despierto sin saber por qué.\n\nUna de las camas está vacía. La manta, doblada. La tranca sigue puesta por dentro.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Buscar con la linterna",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1"
+      ],
+      "resultado": "Está en la despensa, de pie, a oscuras, de cara a la pared. Le doy con la linterna y se vuelve. No sabe qué hace ahí.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Esperar a que vuelva",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Me hago el dormido. Al rato, pasos descalzos. Al pasar me roza el brazo. Tiene las manos heladas.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Atrancar también la ventana",
+      "condiciones": [],
+      "efectos": [
+        "bandera:atranco_ventana"
+      ],
+      "resultado": "Le echo la tranca a la ventana del cuarto. Por la mañana me preguntarán por qué.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada. Eso es lo que despierta: falta una respiración en el cuarto.",
+  "ambiente": "El cuartel a oscuras, una cama con la manta doblada en cuadro.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md F · noche_cama_vacia (hay dentro alguien expuesto o infectado). Una variante por vecino: gana el primero infectado (por orden de id) y, si no hay, el primero expuesto. Si se le da luz, vuelve a ser quien era y no recuerda. También llega encadenada desde noche_tejado («Apagarlo todo y esperar» con un infectado de etapa 2 o más dentro): entonces sale al empezar la madrugada. Por la mañana, él o ella pregunta por qué (atranco_ventana): eco para el hilo cabaña.",
+  "variantes": [
+    {
+      "condiciones": [
+        "vecino:elena:dentro&vecino:elena==infectado"
+      ],
+      "texto": "Me despierto sin saber por qué.\n\nLa cama de Elena está vacía. La manta, doblada. La tranca sigue puesta por dentro.",
+      "opciones": [
+        {
+          "texto": "Buscarla con la linterna",
+          "condiciones": [
+            "recurso:pilas>=1"
+          ],
+          "efectos": [
+            "recurso:pilas-1"
+          ],
+          "resultado": "Está en la despensa, de pie, a oscuras, de cara a la pared.\n\nLe doy con la linterna en la espalda. Se vuelve despacio. Es Elena otra vez. No sabe qué hace ahí.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que vuelva",
+          "condiciones": [],
+          "efectos": [],
+          "resultado": "Me hago el dormido. Al rato, pasos descalzos. Se acuesta.\n\nAl pasar me roza el brazo. Tiene las manos heladas.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Atrancar también la ventana",
+          "condiciones": [],
+          "efectos": [
+            "bandera:atranco_ventana"
+          ],
+          "resultado": "Me levanto y le echo la tranca a la ventana del cuarto. Por la mañana Elena me preguntará por qué.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:fred:dentro&vecino:fred==infectado"
+      ],
+      "texto": "Me despierto sin saber por qué.\n\nLa cama de Fred está vacía. La manta, doblada. La tranca sigue puesta por dentro.",
+      "opciones": [
+        {
+          "texto": "Buscarle con la linterna",
+          "condiciones": [
+            "recurso:pilas>=1"
+          ],
+          "efectos": [
+            "recurso:pilas-1"
+          ],
+          "resultado": "Está en la despensa, de pie, a oscuras, de cara a la pared.\n\nLe doy con la linterna en la espalda. Se vuelve despacio. Es Fred otra vez. No sabe qué hace ahí.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que vuelva",
+          "condiciones": [],
+          "efectos": [],
+          "resultado": "Me hago el dormido. Al rato, pasos descalzos. Se acuesta.\n\nAl pasar me roza el brazo. Tiene las manos heladas.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Atrancar también la ventana",
+          "condiciones": [],
+          "efectos": [
+            "bandera:atranco_ventana"
+          ],
+          "resultado": "Me levanto y le echo la tranca a la ventana del cuarto. Por la mañana Fred me preguntará por qué.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:matias:dentro&vecino:matias==infectado"
+      ],
+      "texto": "Me despierto sin saber por qué.\n\nLa cama de Matías está vacía. La manta, doblada. La tranca sigue puesta por dentro.",
+      "opciones": [
+        {
+          "texto": "Buscarle con la linterna",
+          "condiciones": [
+            "recurso:pilas>=1"
+          ],
+          "efectos": [
+            "recurso:pilas-1"
+          ],
+          "resultado": "Está en la despensa, de pie, a oscuras, de cara a la pared.\n\nLe doy con la linterna en la espalda. Se vuelve despacio. Es Matías otra vez. No sabe qué hace ahí.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que vuelva",
+          "condiciones": [],
+          "efectos": [],
+          "resultado": "Me hago el dormido. Al rato, pasos descalzos. Se acuesta.\n\nAl pasar me roza el brazo. Tiene las manos heladas.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Atrancar también la ventana",
+          "condiciones": [],
+          "efectos": [
+            "bandera:atranco_ventana"
+          ],
+          "resultado": "Me levanto y le echo la tranca a la ventana del cuarto. Por la mañana Matías me preguntará por qué.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:pilar:dentro&vecino:pilar==infectado"
+      ],
+      "texto": "Me despierto sin saber por qué.\n\nLa cama de Pilar está vacía. La manta, doblada. La tranca sigue puesta por dentro.",
+      "opciones": [
+        {
+          "texto": "Buscarla con la linterna",
+          "condiciones": [
+            "recurso:pilas>=1"
+          ],
+          "efectos": [
+            "recurso:pilas-1"
+          ],
+          "resultado": "Está en la despensa, de pie, a oscuras, de cara a la pared.\n\nLe doy con la linterna en la espalda. Se vuelve despacio. Es Pilar otra vez. No sabe qué hace ahí.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que vuelva",
+          "condiciones": [],
+          "efectos": [],
+          "resultado": "Me hago el dormido. Al rato, pasos descalzos. Se acuesta.\n\nAl pasar me roza el brazo. Tiene las manos heladas.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Atrancar también la ventana",
+          "condiciones": [],
+          "efectos": [
+            "bandera:atranco_ventana"
+          ],
+          "resultado": "Me levanto y le echo la tranca a la ventana del cuarto. Por la mañana Pilar me preguntará por qué.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:remedios:dentro&vecino:remedios==infectado"
+      ],
+      "texto": "Me despierto sin saber por qué.\n\nLa cama de Remedios está vacía. La manta, doblada. La tranca sigue puesta por dentro.",
+      "opciones": [
+        {
+          "texto": "Buscarla con la linterna",
+          "condiciones": [
+            "recurso:pilas>=1"
+          ],
+          "efectos": [
+            "recurso:pilas-1"
+          ],
+          "resultado": "Está en la despensa, de pie, a oscuras, de cara a la pared.\n\nLe doy con la linterna en la espalda. Se vuelve despacio. Es Remedios otra vez. No sabe qué hace ahí.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que vuelva",
+          "condiciones": [],
+          "efectos": [],
+          "resultado": "Me hago el dormido. Al rato, pasos descalzos. Se acuesta.\n\nAl pasar me roza el brazo. Tiene las manos heladas.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Atrancar también la ventana",
+          "condiciones": [],
+          "efectos": [
+            "bandera:atranco_ventana"
+          ],
+          "resultado": "Me levanto y le echo la tranca a la ventana del cuarto. Por la mañana Remedios me preguntará por qué.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:tomas:dentro&vecino:tomas==infectado"
+      ],
+      "texto": "Me despierto sin saber por qué.\n\nLa cama de Tomás está vacía. La manta, doblada. La tranca sigue puesta por dentro.",
+      "opciones": [
+        {
+          "texto": "Buscarle con la linterna",
+          "condiciones": [
+            "recurso:pilas>=1"
+          ],
+          "efectos": [
+            "recurso:pilas-1"
+          ],
+          "resultado": "Está en la despensa, de pie, a oscuras, de cara a la pared.\n\nLe doy con la linterna en la espalda. Se vuelve despacio. Es Tomás otra vez. No sabe qué hace ahí.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que vuelva",
+          "condiciones": [],
+          "efectos": [],
+          "resultado": "Me hago el dormido. Al rato, pasos descalzos. Se acuesta.\n\nAl pasar me roza el brazo. Tiene las manos heladas.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Atrancar también la ventana",
+          "condiciones": [],
+          "efectos": [
+            "bandera:atranco_ventana"
+          ],
+          "resultado": "Me levanto y le echo la tranca a la ventana del cuarto. Por la mañana Tomás me preguntará por qué.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:elena:dentro&vecino:elena==expuesto"
+      ],
+      "texto": "Me despierto sin saber por qué.\n\nLa cama de Elena está vacía. La manta, doblada. La tranca sigue puesta por dentro.",
+      "opciones": [
+        {
+          "texto": "Buscarla con la linterna",
+          "condiciones": [
+            "recurso:pilas>=1"
+          ],
+          "efectos": [
+            "recurso:pilas-1"
+          ],
+          "resultado": "Está en la despensa, de pie, a oscuras, de cara a la pared.\n\nLe doy con la linterna en la espalda. Se vuelve despacio. Es Elena otra vez. No sabe qué hace ahí.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que vuelva",
+          "condiciones": [],
+          "efectos": [],
+          "resultado": "Me hago el dormido. Al rato, pasos descalzos. Se acuesta.\n\nAl pasar me roza el brazo. Tiene las manos heladas.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Atrancar también la ventana",
+          "condiciones": [],
+          "efectos": [
+            "bandera:atranco_ventana"
+          ],
+          "resultado": "Me levanto y le echo la tranca a la ventana del cuarto. Por la mañana Elena me preguntará por qué.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:fred:dentro&vecino:fred==expuesto"
+      ],
+      "texto": "Me despierto sin saber por qué.\n\nLa cama de Fred está vacía. La manta, doblada. La tranca sigue puesta por dentro.",
+      "opciones": [
+        {
+          "texto": "Buscarle con la linterna",
+          "condiciones": [
+            "recurso:pilas>=1"
+          ],
+          "efectos": [
+            "recurso:pilas-1"
+          ],
+          "resultado": "Está en la despensa, de pie, a oscuras, de cara a la pared.\n\nLe doy con la linterna en la espalda. Se vuelve despacio. Es Fred otra vez. No sabe qué hace ahí.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que vuelva",
+          "condiciones": [],
+          "efectos": [],
+          "resultado": "Me hago el dormido. Al rato, pasos descalzos. Se acuesta.\n\nAl pasar me roza el brazo. Tiene las manos heladas.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Atrancar también la ventana",
+          "condiciones": [],
+          "efectos": [
+            "bandera:atranco_ventana"
+          ],
+          "resultado": "Me levanto y le echo la tranca a la ventana del cuarto. Por la mañana Fred me preguntará por qué.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:matias:dentro&vecino:matias==expuesto"
+      ],
+      "texto": "Me despierto sin saber por qué.\n\nLa cama de Matías está vacía. La manta, doblada. La tranca sigue puesta por dentro.",
+      "opciones": [
+        {
+          "texto": "Buscarle con la linterna",
+          "condiciones": [
+            "recurso:pilas>=1"
+          ],
+          "efectos": [
+            "recurso:pilas-1"
+          ],
+          "resultado": "Está en la despensa, de pie, a oscuras, de cara a la pared.\n\nLe doy con la linterna en la espalda. Se vuelve despacio. Es Matías otra vez. No sabe qué hace ahí.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que vuelva",
+          "condiciones": [],
+          "efectos": [],
+          "resultado": "Me hago el dormido. Al rato, pasos descalzos. Se acuesta.\n\nAl pasar me roza el brazo. Tiene las manos heladas.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Atrancar también la ventana",
+          "condiciones": [],
+          "efectos": [
+            "bandera:atranco_ventana"
+          ],
+          "resultado": "Me levanto y le echo la tranca a la ventana del cuarto. Por la mañana Matías me preguntará por qué.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:pilar:dentro&vecino:pilar==expuesto"
+      ],
+      "texto": "Me despierto sin saber por qué.\n\nLa cama de Pilar está vacía. La manta, doblada. La tranca sigue puesta por dentro.",
+      "opciones": [
+        {
+          "texto": "Buscarla con la linterna",
+          "condiciones": [
+            "recurso:pilas>=1"
+          ],
+          "efectos": [
+            "recurso:pilas-1"
+          ],
+          "resultado": "Está en la despensa, de pie, a oscuras, de cara a la pared.\n\nLe doy con la linterna en la espalda. Se vuelve despacio. Es Pilar otra vez. No sabe qué hace ahí.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que vuelva",
+          "condiciones": [],
+          "efectos": [],
+          "resultado": "Me hago el dormido. Al rato, pasos descalzos. Se acuesta.\n\nAl pasar me roza el brazo. Tiene las manos heladas.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Atrancar también la ventana",
+          "condiciones": [],
+          "efectos": [
+            "bandera:atranco_ventana"
+          ],
+          "resultado": "Me levanto y le echo la tranca a la ventana del cuarto. Por la mañana Pilar me preguntará por qué.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:remedios:dentro&vecino:remedios==expuesto"
+      ],
+      "texto": "Me despierto sin saber por qué.\n\nLa cama de Remedios está vacía. La manta, doblada. La tranca sigue puesta por dentro.",
+      "opciones": [
+        {
+          "texto": "Buscarla con la linterna",
+          "condiciones": [
+            "recurso:pilas>=1"
+          ],
+          "efectos": [
+            "recurso:pilas-1"
+          ],
+          "resultado": "Está en la despensa, de pie, a oscuras, de cara a la pared.\n\nLe doy con la linterna en la espalda. Se vuelve despacio. Es Remedios otra vez. No sabe qué hace ahí.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que vuelva",
+          "condiciones": [],
+          "efectos": [],
+          "resultado": "Me hago el dormido. Al rato, pasos descalzos. Se acuesta.\n\nAl pasar me roza el brazo. Tiene las manos heladas.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Atrancar también la ventana",
+          "condiciones": [],
+          "efectos": [
+            "bandera:atranco_ventana"
+          ],
+          "resultado": "Me levanto y le echo la tranca a la ventana del cuarto. Por la mañana Remedios me preguntará por qué.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:tomas:dentro&vecino:tomas==expuesto"
+      ],
+      "texto": "Me despierto sin saber por qué.\n\nLa cama de Tomás está vacía. La manta, doblada. La tranca sigue puesta por dentro.",
+      "opciones": [
+        {
+          "texto": "Buscarle con la linterna",
+          "condiciones": [
+            "recurso:pilas>=1"
+          ],
+          "efectos": [
+            "recurso:pilas-1"
+          ],
+          "resultado": "Está en la despensa, de pie, a oscuras, de cara a la pared.\n\nLe doy con la linterna en la espalda. Se vuelve despacio. Es Tomás otra vez. No sabe qué hace ahí.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que vuelva",
+          "condiciones": [],
+          "efectos": [],
+          "resultado": "Me hago el dormido. Al rato, pasos descalzos. Se acuesta.\n\nAl pasar me roza el brazo. Tiene las manos heladas.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Atrancar también la ventana",
+          "condiciones": [],
+          "efectos": [
+            "bandera:atranco_ventana"
+          ],
+          "resultado": "Me levanto y le echo la tranca a la ventana del cuarto. Por la mañana Tomás me preguntará por qué.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    }
+  ]
+}

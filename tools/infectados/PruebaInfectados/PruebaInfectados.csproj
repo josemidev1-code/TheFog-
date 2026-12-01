@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hilo infectados: prueba SIN Unity de la lógica pura (Assets/Scripts/Infectados/Nucleo) con el núcleo real del motor
+       y los JSON reales de Assets/Resources. C# 9, como Unity 6.
+       Uso (desde tools/infectados):  dotnet run -c Release (proyecto PruebaInfectados) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <NoWarn>CS0067;CS0414;CS0649;CS0169;CS0168;CS0219;CS0162;CS0618</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="../../../Assets/Scripts/Infectados/Nucleo/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/Nucleo/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/Contrato/**/*.cs" />
+  </ItemGroup>
+</Project>
