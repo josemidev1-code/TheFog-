@@ -7,7 +7,9 @@
     "manana"
   ],
   "dias": [],
-  "condiciones": [],
+  "condiciones": [
+    "!bandera:dlg_salcedo_manana"
+  ],
   "peso": 10,
   "modificadores": [],
   "unaVez": true,
@@ -56,5 +58,5 @@
   "sonido": "La emisora, limpia por una vez. Se oye a Salcedo encender un cigarro.",
   "ambiente": "Cocina de mañana, la emisora en la repisa. Luz de bombilla todavía encendida.",
   "alucinacion": false,
-  "nota": "Eco de radio_noche (apagar la emisora). Consecuencia rastreable. Libro de memoria: la mentira suma a c_mintio."
+  "nota": "Eco de radio_noche (apagar la emisora). Consecuencia rastreable. Libro de memoria: la mentira suma a c_mintio. Hilo diálogos 2: sustituida por el diálogo salcedo_manana; no sale si existe (condición !bandera:dlg_salcedo_manana, la bandera la pone la escena al empezar los días). Se conserva para el simulador y por si se quita el diálogo."
 }

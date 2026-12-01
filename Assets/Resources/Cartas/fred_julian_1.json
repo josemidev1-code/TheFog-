@@ -10,7 +10,9 @@
     1,
     2
   ],
-  "condiciones": [],
+  "condiciones": [
+    "!bandera:dlg_fred_julian"
+  ],
   "peso": 10,
   "modificadores": [],
   "unaVez": true,
@@ -84,5 +86,5 @@
   "sonido": "El zumbido de los monitores. La cinta rebobinando, chirriante. Fred respira por la boca.",
   "ambiente": "Torre, luz de tarde gris por los cristales. Los monitores en blanco y negro con rayas.",
   "alucinacion": false,
-  "nota": "Canon: Fred es la figura de la cámara 03; Julián, turno de noche de Vértice, no volvió. Libro de memoria: mentir suma a c_mintio y callar a c_callo (como en D02, que sustituirá a esta carta)."
+  "nota": "Canon: Fred es la figura de la cámara 03; Julián, turno de noche de Vértice, no volvió. Libro de memoria: mentir suma a c_mintio y callar a c_callo (como en D02, que sustituirá a esta carta). Hilo diálogos 2: sustituida por el diálogo fred_julian; no sale si existe (condición !bandera:dlg_fred_julian, la bandera la pone la escena al empezar los días). Se conserva para el simulador y por si se quita el diálogo."
 }

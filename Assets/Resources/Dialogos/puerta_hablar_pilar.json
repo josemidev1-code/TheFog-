@@ -1,0 +1,375 @@
+{
+ "id": "puerta_hablar_pilar",
+ "_nota": "D17 del guion maestro (DIALOGOS.md): hablar antes de abrir. Lo abre la puerta de noche del motor («Hablar por la puerta», EngancheDialogos2), solo con la bombilla del porche encendida (con la bombilla apagada no hay conversación: noche_mirilla), una vez por visita; al acabar vuelven a llamar y se decide en la puerta del motor (abrir · manta · no abrir), que pone las banderas por vecino. Cabe una pregunta: «¿Qué quieres?» (el trato), «¿De dónde vienes?» (el fondo), «¿Quién sabe que estás aquí?» (lo que el pueblo sabe; a veces, quién le manda) y, con la bombilla, «Ponte en la luz» (un sano se pone; un infectado da una razón para no ponerse). Infectado: contexto «infectado» (el estado del visitante en el motor) y su imagen de mirilla «_infectado/a»: llega como persona, un paso fuera de la luz, y empuja hacia el frío, la oscuridad o el monte. «Lo que saben» (apartado 5): si hay un hecho con testigo infectado, el visitante infectado lo deja caer aunque no estuviera; un sano nunca. La frase de t_dosis es de la ficha; las de los otros cinco testigos, de este hilo. Escribe hablo_puerta_<vecino> y c_callo. Pilar: pide cama, ofrece los cuadernos; sana trata de usted; infectada, «Danielito». Memoria: si la dejó esperando el coche (pilar_espera, de D13), «El coche no ha venido. Usted ya lo sabía.».",
+ "imagen": "mirilla_pilar",
+ "inicio": "inicio",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "inicio",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "lleg_i"
+    }
+   ],
+   "siguiente": "lleg"
+  },
+  {
+   "id": "lleg",
+   "texto": "Pilar, con un abrigo de ciudad que aquí no abriga y los cuadernos contra el pecho.",
+   "pensamiento": true,
+   "imagen": "mirilla_pilar",
+   "siguiente": "mem"
+  },
+  {
+   "id": "lleg_i",
+   "texto": "Pilar, en la sombra del alero. Los cuadernos le cuelgan de una mano, como si pesaran mucho.",
+   "pensamiento": true,
+   "imagen": "mirilla_pilar_infectada",
+   "siguiente": "mem"
+  },
+  {
+   "id": "mem",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:pilar_espera",
+      "!contexto:infectado"
+     ],
+     "siguiente": "m_espera_0"
+    }
+   ],
+   "siguiente": "sal"
+  },
+  {
+   "id": "m_espera_0",
+   "hablante": "PILAR",
+   "texto": "El coche no ha venido. Usted ya lo sabía.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "sal",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "sal_i"
+    }
+   ],
+   "siguiente": "sal_s"
+  },
+  {
+   "id": "sal_s",
+   "hablante": "PILAR",
+   "texto": "Perdone. Buenas noches. Es usted el único que tiene luz en todo el monte.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "sal_i",
+   "hablante": "PILAR",
+   "texto": "Buenas noches, Danielito.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "saben",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_dosis:infectado"
+     ],
+     "siguiente": "sabe_t_dosis"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_cuaderno:infectado"
+     ],
+     "siguiente": "sabe_t_cuaderno"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_cinta:infectado"
+     ],
+     "siguiente": "sabe_t_cinta"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_trato_voz:infectado"
+     ],
+     "siguiente": "sabe_t_trato_voz"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_echo_a_alguien:infectado"
+     ],
+     "siguiente": "sabe_t_echo_a_alguien"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_fragmento:infectado"
+     ],
+     "siguiente": "sabe_t_fragmento"
+    }
+   ],
+   "siguiente": "pregunta"
+  },
+  {
+   "id": "sabe_t_dosis",
+   "hablante": "PILAR",
+   "texto": "Has hecho bien dándole la ampolla al crío.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_cuaderno",
+   "hablante": "PILAR",
+   "texto": "¿Has leído ya lo de tu abuelo? Esa letra cuesta, con las prisas que tenía.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_cinta",
+   "hablante": "PILAR",
+   "texto": "Esa cinta que guardas no la mires de noche.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_trato_voz",
+   "hablante": "PILAR",
+   "texto": "Los bidones del poste cuatro. ¿Pesaban mucho?",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_echo_a_alguien",
+   "hablante": "PILAR",
+   "texto": "Al otro lo echaste. Hacía frío esa noche, ¿verdad?",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_fragmento",
+   "hablante": "PILAR",
+   "texto": "Lo que trajiste del sótano está caliente. Tócalo y verás.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_p",
+   "texto": "Eso no lo ha visto. No estaba. Nadie que estuviera fuera lo ha podido ver.",
+   "pensamiento": true,
+   "siguiente": "pregunta"
+  },
+  {
+   "id": "pregunta",
+   "texto": "Cabe una pregunta. Luego volverán a llamar.",
+   "pensamiento": true,
+   "tiempo": 15,
+   "porDefecto": "calla",
+   "opciones": [
+    {
+     "id": "que",
+     "texto": "¿Qué quieres?",
+     "efectos": [
+      "bandera:hablo_puerta_pilar"
+     ],
+     "siguiente": "r_que"
+    },
+    {
+     "id": "donde",
+     "texto": "¿De dónde vienes?",
+     "efectos": [
+      "bandera:hablo_puerta_pilar"
+     ],
+     "siguiente": "r_donde"
+    },
+    {
+     "id": "quien",
+     "texto": "¿Quién sabe que estás aquí?",
+     "efectos": [
+      "bandera:hablo_puerta_pilar"
+     ],
+     "siguiente": "r_quien"
+    },
+    {
+     "id": "luz",
+     "texto": "Ponte en la luz.",
+     "condiciones": [
+      "bandera:luz_porche"
+     ],
+     "efectos": [
+      "bandera:hablo_puerta_pilar"
+     ],
+     "siguiente": "r_luz"
+    },
+    {
+     "id": "calla",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "r_calla"
+    }
+   ]
+  },
+  {
+   "id": "r_que",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_que_i0"
+    }
+   ],
+   "siguiente": "r_que_s0"
+  },
+  {
+   "id": "r_que_s0",
+   "hablante": "PILAR",
+   "texto": "Una cama. Una noche, hasta que venga el coche de las siete.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "r_que_s1"
+  },
+  {
+   "id": "r_que_s1",
+   "hablante": "PILAR",
+   "texto": "Le dejo los cuadernos de los niños, por si le sirven de algo.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_que_i0",
+   "hablante": "PILAR",
+   "texto": "Que me deje pasar, Danielito. Aquí fuera se está bien, pero dentro estaremos mejor.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_donde",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_donde_i0"
+    }
+   ],
+   "siguiente": "r_donde_s0"
+  },
+  {
+   "id": "r_donde_s0",
+   "hablante": "PILAR",
+   "texto": "De la escuela. Vivo encima. Desde el martes oigo andar a alguien por la clase, de noche.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_donde_i0",
+   "hablante": "PILAR",
+   "texto": "De la escuela. Los niños dibujan muy bien al señor que mira.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_quien",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_quien_i0"
+    }
+   ],
+   "siguiente": "r_quien_s0"
+  },
+  {
+   "id": "r_quien_s0",
+   "hablante": "PILAR",
+   "texto": "Nadie. Aquí nadie me mira, ¿se ha dado cuenta? Como si ya me hubiera ido.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_quien_i0",
+   "hablante": "PILAR",
+   "texto": "El señor que mira desde el camino. Él me ha dicho dónde vivía usted.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_luz",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_luz_i0"
+    }
+   ],
+   "siguiente": "r_luz_s0"
+  },
+  {
+   "id": "r_luz_s0",
+   "texto": "Da un paso y se queda en la luz, guiñando los ojos. Tiene los labios morados de frío: de frío normal.",
+   "pensamiento": true,
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_luz_i0",
+   "hablante": "PILAR",
+   "texto": "Así está bien. A los niños tampoco les gusta la luz de la clase.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe",
+   "efectos": [
+    "bandera:pilar_rehuye_luz"
+   ]
+  },
+  {
+   "id": "r_calla",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_calla_i0"
+    }
+   ],
+   "siguiente": "r_calla_s0"
+  },
+  {
+   "id": "r_calla_s0",
+   "hablante": "PILAR",
+   "texto": "¿Hola? Perdone. Ya me voy, si molesto.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_calla_i0",
+   "hablante": "PILAR",
+   "texto": "No hace falta que conteste, Danielito.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "golpe",
+   "texto": "Vuelven a llamar. Dos golpes, más despacio que antes.",
+   "pensamiento": true,
+   "ambiente": "golpe",
+   "final": "hablado"
+  }
+ ]
+}

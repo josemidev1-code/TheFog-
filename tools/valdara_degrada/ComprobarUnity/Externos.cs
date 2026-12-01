@@ -66,7 +66,7 @@ namespace TheFog.Integracion
         public bool Abierta { get { return false; } }
         public bool EsperandoEleccion { get { return false; } }
         public void MostrarCarta(string origen, string titulo, string cuerpo, IList<string> opciones, IList<bool> disponibles,
-                                 string pie, bool alucinacion) { }
+                                 string pie, bool alucinacion, string imagen = null) { }     // Hilo diálogos 2: imagen
         public void MostrarResultado(string texto, string pie) { }
         public void Tiempo(float fraccion) { }
         public void Cerrar() { }

@@ -12,7 +12,8 @@
     5
   ],
   "condiciones": [
-    "!vecino:fred:ido"
+    "!vecino:fred:ido",
+    "!bandera:dlg_fred_valla"
   ],
   "peso": 10,
   "modificadores": [],
@@ -86,5 +87,5 @@
   "sonido": "Bajo la chapa, un zumbido grave, constante, como el del generador pero más hondo. Dentro de la niebla, el sonido se apaga.",
   "ambiente": "Niebla verdosa pegada al suelo. Luz de carburo naranja, lejos, a media distancia. Sin música.",
   "alucinacion": false,
-  "nota": "Dilema: las tres salidas hieren a alguien. No resuelve qué le pasó a Julián (canon abierto)."
+  "nota": "Dilema: las tres salidas hieren a alguien. No resuelve qué le pasó a Julián (canon abierto). Hilo diálogos 2: sustituida por el diálogo fred_valla; no sale si existe (condición !bandera:dlg_fred_valla, la bandera la pone la escena al empezar los días). Se conserva para el simulador y por si se quita el diálogo."
 }

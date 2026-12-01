@@ -1,0 +1,387 @@
+{
+ "id": "puerta_hablar_elena",
+ "_nota": "D17 del guion maestro (DIALOGOS.md): hablar antes de abrir. Lo abre la puerta de noche del motor («Hablar por la puerta», EngancheDialogos2), solo con la bombilla del porche encendida (con la bombilla apagada no hay conversación: noche_mirilla), una vez por visita; al acabar vuelven a llamar y se decide en la puerta del motor (abrir · manta · no abrir), que pone las banderas por vecino. Cabe una pregunta: «¿Qué quieres?» (el trato), «¿De dónde vienes?» (el fondo), «¿Quién sabe que estás aquí?» (lo que el pueblo sabe; a veces, quién le manda) y, con la bombilla, «Ponte en la luz» (un sano se pone; un infectado da una razón para no ponerse). Infectado: contexto «infectado» (el estado del visitante en el motor) y su imagen de mirilla «_infectado/a»: llega como persona, un paso fuera de la luz, y empuja hacia el frío, la oscuridad o el monte. «Lo que saben» (apartado 5): si hay un hecho con testigo infectado, el visitante infectado lo deja caer aunque no estuviera; un sano nunca. La frase de t_dosis es de la ficha; las de los otros cinco testigos, de este hilo. Escribe hablo_puerta_<vecino> y c_callo. Elena: pide gasolina o manos para subir a un enfermo, ofrece una dosis; sana, examina a Daniel antes que él a ella. Infectada: no en la demo; si llegara a estarlo, receta frío («que le dé el aire», ficha D09). Memoria: nego_gasolina_elena, no sube: manda a otro (un crío con su maletín; la imagen sigue siendo mirilla_elena: FALTA una imagen para el recado, o que el coordinador decida). elena_rehuye_luz es la misma bandera que pone D09.",
+ "imagen": "mirilla_elena",
+ "inicio": "inicio",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "inicio",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "lleg_i"
+    }
+   ],
+   "siguiente": "lleg"
+  },
+  {
+   "id": "lleg",
+   "texto": "Elena, con el maletín agarrado con las dos manos. Antes de que yo diga nada, ya me está mirando a mí.",
+   "pensamiento": true,
+   "imagen": "mirilla_elena",
+   "siguiente": "mem"
+  },
+  {
+   "id": "lleg_i",
+   "texto": "Elena, con el maletín. Se ha quedado fuera de la luz y tiene el abrigo abierto, como si tuviera calor.",
+   "pensamiento": true,
+   "imagen": "mirilla_elena",
+   "siguiente": "mem"
+  },
+  {
+   "id": "mem",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:nego_gasolina_elena"
+     ],
+     "siguiente": "m_nego_0"
+    }
+   ],
+   "siguiente": "sal"
+  },
+  {
+   "id": "m_nego_0",
+   "texto": "No es ella. Es un crío con el maletín de la médica, que casi le arrastra por el suelo.",
+   "pensamiento": true,
+   "siguiente": "m_nego_1"
+  },
+  {
+   "id": "m_nego_1",
+   "hablante": "UN CRÍO",
+   "texto": "Dice la médica que si tiene usted gasolina, que baje usted. Que ella no sube.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "sal",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "sal_i"
+    }
+   ],
+   "siguiente": "sal_s"
+  },
+  {
+   "id": "sal_s",
+   "hablante": "ELENA",
+   "texto": "Acérquese usted primero a la luz. Abra bien la mirilla. ¿Ha tosido hoy?",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "sal_i",
+   "hablante": "ELENA",
+   "texto": "Abra la ventana, Daniel. Ahí dentro hace un calor que no es sano.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "saben",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_dosis:infectado"
+     ],
+     "siguiente": "sabe_t_dosis"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_cuaderno:infectado"
+     ],
+     "siguiente": "sabe_t_cuaderno"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_cinta:infectado"
+     ],
+     "siguiente": "sabe_t_cinta"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_trato_voz:infectado"
+     ],
+     "siguiente": "sabe_t_trato_voz"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_echo_a_alguien:infectado"
+     ],
+     "siguiente": "sabe_t_echo_a_alguien"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_fragmento:infectado"
+     ],
+     "siguiente": "sabe_t_fragmento"
+    }
+   ],
+   "siguiente": "pregunta"
+  },
+  {
+   "id": "sabe_t_dosis",
+   "hablante": "ELENA",
+   "texto": "Has hecho bien dándole la ampolla al crío.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_cuaderno",
+   "hablante": "ELENA",
+   "texto": "¿Has leído ya lo de tu abuelo? Esa letra cuesta, con las prisas que tenía.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_cinta",
+   "hablante": "ELENA",
+   "texto": "Esa cinta que guardas no la mires de noche.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_trato_voz",
+   "hablante": "ELENA",
+   "texto": "Los bidones del poste cuatro. ¿Pesaban mucho?",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_echo_a_alguien",
+   "hablante": "ELENA",
+   "texto": "Al otro lo echaste. Hacía frío esa noche, ¿verdad?",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_fragmento",
+   "hablante": "ELENA",
+   "texto": "Lo que trajiste del sótano está caliente. Tócalo y verás.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_p",
+   "texto": "Eso no lo ha visto. No estaba. Nadie que estuviera fuera lo ha podido ver.",
+   "pensamiento": true,
+   "siguiente": "pregunta"
+  },
+  {
+   "id": "pregunta",
+   "texto": "Cabe una pregunta. Luego volverán a llamar.",
+   "pensamiento": true,
+   "tiempo": 15,
+   "porDefecto": "calla",
+   "opciones": [
+    {
+     "id": "que",
+     "texto": "¿Qué quieres?",
+     "efectos": [
+      "bandera:hablo_puerta_elena"
+     ],
+     "siguiente": "r_que"
+    },
+    {
+     "id": "donde",
+     "texto": "¿De dónde vienes?",
+     "efectos": [
+      "bandera:hablo_puerta_elena"
+     ],
+     "siguiente": "r_donde"
+    },
+    {
+     "id": "quien",
+     "texto": "¿Quién sabe que estás aquí?",
+     "efectos": [
+      "bandera:hablo_puerta_elena"
+     ],
+     "siguiente": "r_quien"
+    },
+    {
+     "id": "luz",
+     "texto": "Ponte en la luz.",
+     "condiciones": [
+      "bandera:luz_porche"
+     ],
+     "efectos": [
+      "bandera:hablo_puerta_elena"
+     ],
+     "siguiente": "r_luz"
+    },
+    {
+     "id": "calla",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "r_calla"
+    }
+   ]
+  },
+  {
+   "id": "r_que",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_que_i0"
+    }
+   ],
+   "siguiente": "r_que_s0"
+  },
+  {
+   "id": "r_que_s0",
+   "hablante": "ELENA",
+   "texto": "Gasolina. O dos manos para subir a un enfermo a su cuartel, que en el mío ya no caben.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "r_que_s1"
+  },
+  {
+   "id": "r_que_s1",
+   "hablante": "ELENA",
+   "texto": "Le traigo una dosis. Una. No me pregunte de qué.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_que_i0",
+   "hablante": "ELENA",
+   "texto": "Que apague la estufa. Por su bien. Que le dé el aire.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_donde",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_donde_i0"
+    }
+   ],
+   "siguiente": "r_donde_s0"
+  },
+  {
+   "id": "r_donde_s0",
+   "hablante": "ELENA",
+   "texto": "Del dispensario. Tres camas y cinco enfermos, y a uno ya no le gusta la estufa.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_donde_i0",
+   "hablante": "ELENA",
+   "texto": "Del dispensario. Ya no hace falta la lámpara: se ve bien sin ella.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_quien",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_quien_i0"
+    }
+   ],
+   "siguiente": "r_quien_s0"
+  },
+  {
+   "id": "r_quien_s0",
+   "hablante": "ELENA",
+   "texto": "Nadie. He dejado una nota en la puerta: «Vuelvo enseguida». La he dejado en todas las puertas de mi vida.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_quien_i0",
+   "hablante": "ELENA",
+   "texto": "Su abuelo lo sabía. Él siempre sabía cuándo iba a venir yo.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_luz",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_luz_i0"
+    }
+   ],
+   "siguiente": "r_luz_s0"
+  },
+  {
+   "id": "r_luz_s0",
+   "hablante": "ELENA",
+   "texto": "¿Que me ponga yo en la luz? Muy bien.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "r_luz_s1"
+  },
+  {
+   "id": "r_luz_s1",
+   "texto": "Se pone, y aprovecha para mirarme las pupilas por el agujero.",
+   "pensamiento": true,
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_luz_i0",
+   "hablante": "ELENA",
+   "texto": "Esa bombilla le está haciendo daño a usted, no a mí.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe",
+   "efectos": [
+    "bandera:elena_rehuye_luz"
+   ]
+  },
+  {
+   "id": "r_calla",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_calla_i0"
+    }
+   ],
+   "siguiente": "r_calla_s0"
+  },
+  {
+   "id": "r_calla_s0",
+   "hablante": "ELENA",
+   "texto": "Le oigo respirar. Respira usted mal.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_calla_i0",
+   "hablante": "ELENA",
+   "texto": "Le oigo respirar.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "golpe",
+   "texto": "Vuelven a llamar. Dos golpes, más despacio que antes.",
+   "pensamiento": true,
+   "ambiente": "golpe",
+   "final": "hablado"
+  }
+ ]
+}

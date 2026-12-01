@@ -162,7 +162,7 @@
   "sonido": "Voz plana. Detrás, muy al fondo, una respiración que no es la suya y un tarareo. El generador vacila un segundo.",
   "ambiente": "Cocina, dial verde. Por la ventana, el poste cuatro apenas se adivina en la niebla.",
   "alucinacion": false,
-  "nota": "Dilema: gasolina segura a cambio de abandonar al pueblo. Presión: la voz espera. Canon: el turno de noche quiere la corriente (contención). Guion maestro (tabla A y D18): si la torre se paró, la voz lo dice en su idioma («doce minutos sin depresión») y preguntar da p_torre; con fred_dijo_nombre se puede preguntar por Julián (julian_vivo_pista); preguntar por el turno da p_voladura; si rechaza quien ya le contestó, la voz aprieta con el abuelo (p_elegido); con apunto_voz deja de dar horas; si Salcedo sabe lo de la voz (salcedo_sabe_voz), ha cambiado de canal y hay que buscarla (pilas) o no vuelve (voz_perdida); aceptar deja testigo:t_trato_voz. Por la búsqueda, la carta puede salir dos veces: deja de salir con voz_tratada. PENDIENTE: la dependencia de mensaje_turno (falta la palabra que contestan).",
+  "nota": "Dilema: gasolina segura a cambio de abandonar al pueblo. Presión: la voz espera. Canon: el turno de noche quiere la corriente (contención). Guion maestro (tabla A y D18): si la torre se paró, la voz lo dice en su idioma («doce minutos sin depresión») y preguntar da p_torre; con fred_dijo_nombre se puede preguntar por Julián (julian_vivo_pista); preguntar por el turno da p_voladura; si rechaza quien ya le contestó, la voz aprieta con el abuelo (p_elegido); con apunto_voz deja de dar horas; si Salcedo sabe lo de la voz (salcedo_sabe_voz), ha cambiado de canal y hay que buscarla (pilas) o no vuelve (voz_perdida); aceptar deja testigo:t_trato_voz. Por la búsqueda, la carta puede salir dos veces: deja de salir con voz_tratada. PENDIENTE: la dependencia de mensaje_turno (falta la palabra que contestan). Hilo diálogos 2 (D18 y PASADO_DANIEL, Salcedo con d_mili): si Daniel enseñó a Salcedo a cambiar de canal (salcedo_canales, D06 o D07), en «El canal 5, vacío» puede pedirle que barra los canales: la encuentra sin gastar pilas. Imagen emisora_canal5. PENDIENTE (sigue): mensaje_turno, falta la palabra con la que contestan.",
   "variantes": [
     {
       "condiciones": [
@@ -187,6 +187,19 @@
           "retraso": 0
         },
         {
+          "texto": "Pedirle a Salcedo que barra los canales",
+          "condiciones": [],
+          "visibleSi": [
+            "bandera:salcedo_canales"
+          ],
+          "efectos": [
+            "bandera:voz_encontrada"
+          ],
+          "resultado": "Salcedo barre los canales desde el ayuntamiento, despacio, como le enseñé. En el 19 se calla de golpe. «Aquí hay alguien respirando, Daniel.»",
+          "abre": "voz_trato",
+          "retraso": 0
+        },
+        {
           "texto": "[Dejar el dial quieto]",
           "condiciones": [],
           "efectos": [
@@ -197,7 +210,7 @@
           "retraso": 0
         }
       ],
-      "opcionPorDefecto": 1,
+      "opcionPorDefecto": 2,
       "sonido": "Soplido limpio, sin nadie dentro. La rueda del dial, canal a canal.",
       "ambiente": ""
     },
@@ -254,5 +267,6 @@
       "sonido": "",
       "ambiente": ""
     }
-  ]
+  ],
+  "imagen": "emisora_canal5"
 }

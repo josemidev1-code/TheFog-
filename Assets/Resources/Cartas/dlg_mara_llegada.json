@@ -1,0 +1,40 @@
+{
+  "id": "dlg_mara_llegada",
+  "tipo": "personaje",
+  "titulo": "Mara Ríos",
+  "tipoDecision": "confianza",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    3
+  ],
+  "condiciones": [
+    "bandera:dlg_mara_llegada"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "Una mujer con carpetas, a contraluz de los focos de un convoy.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Seguir",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "",
+  "ambiente": "",
+  "alucinacion": false,
+  "nota": "Hilo diálogos 2: carta que lleva una conversación. En la escena (EnganchePartida → EngancheDialogos2) no se enseña en papel: se juega el diálogo «mara_llegada» sobre su imagen y luego se resuelve con su opción 0, que no hace nada (los efectos los pone el diálogo). Solo sale si el diálogo existe (bandera dlg_mara_llegada, que pone la escena al empezar los días); por eso el simulador no la ve y sigue viendo la carta antigua. D16, sábado por la tarde. En el control de la carretera si Daniel bajó a Valdara (contexto bajo_hoy), o en la puerta de la cabaña antes de anochecer si no bajó. PENDIENTE: lo ideal es que salga en el control a la vuelta, en el negro de la furgoneta (hilo cabaña), y no al entrar en la cabaña.",
+  "imagen": "mara_control",
+  "dialogo": "mara_llegada"
+}

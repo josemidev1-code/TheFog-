@@ -1,0 +1,541 @@
+{
+ "id": "salcedo_manana",
+ "_nota": "D06 del guion maestro: el parte de cada mañana. Absorbe y sustituye a la carta eco_salcedo_llamo (que ya no sale si existe este diálogo, !bandera:dlg_salcedo_manana). Viernes 13 y sábado 14 por la mañana, por la emisora (carta dlg_salcedo_manana). Solo voz: imagen emisora. Primero, si la emisora se apagó de noche: «Te llamé a las tres» con las tres respuestas y los efectos de la carta eco_salcedo_llamo (se lee carta:radio_noche y !emisora_noche: así solo sale cuando de verdad se apagó, como la carta). Aperturas en el orden de la ficha. Señal del día: viernes la pierna (y «Fred no cuenta» si Fred está dentro), sábado el calor (ya no dice «cambio»; da p_pierna si no la tiene). PASADO_DANIEL: «¿Tú dónde has aprendido a hablar por esto?» al segundo día y, con d_mili, «En transmisiones. Catorce meses.» (bandera salcedo_canales, la misma que pone D07 si sale allí antes). Decisión de la ficha; la lista se arma con los vecinos de esta partida que se fueron al monte o se quedaron fuera, y resta ánimo si alguno se fue tras quedarse fuera por su mano. Interpretaciones de este hilo: salcedo_sabe_cajas y salcedo_sabe_figura (lo que Salcedo apunta y sabrá Mara), los textos de la lista y de las respuestas a «Te llamé a las tres». Lee: radio_noche, emisora_noche, eco_salcedo_llamo, c_mintio, mintio_salcedo, salcedo_sabe_apagon, conto_salcedo, dije_sin_novedad, día, Fred dentro, salcedo_canales, d_mili, vio_cajas, miro_03, vecinos fuera/idos. Escribe: conto_salcedo, mintio_salcedo, callo_salcedo, eco_salcedo_llamo, salcedo_canales, salcedo_sabe_cajas, salcedo_sabe_figura, salcedo_manana_hecho, pieza p_pierna, c_mintio, c_callo. Canon de Salcedo: propuesta.",
+ "imagen": "emisora",
+ "inicio": "e0",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "e0",
+   "texto": "El piloto de la emisora, verde. La portátil cruje antes de que hable nadie.",
+   "pensamiento": true,
+   "siguiente": "ap0",
+   "ambiente": "estatica"
+  },
+  {
+   "id": "ap0",
+   "desvios": [
+    {
+     "condiciones": [
+      "carta:radio_noche",
+      "!bandera:emisora_noche",
+      "!bandera:eco_salcedo_llamo"
+     ],
+     "siguiente": "ll1"
+    }
+   ],
+   "siguiente": "ap"
+  },
+  {
+   "id": "ll1",
+   "hablante": "SALCEDO",
+   "texto": "Te llamé a las tres. Cambio.",
+   "origen": "LA EMISORA",
+   "variantes": [
+    {
+     "condiciones": [
+      "dia>=3"
+     ],
+     "texto": "Te llamé a las tres, Daniel. Y a las tres y media."
+    }
+   ],
+   "opciones": [
+    {
+     "id": "dormi",
+     "texto": "Me dormí.",
+     "efectos": [
+      "medida:pueblo-1",
+      "bandera:eco_salcedo_llamo"
+     ],
+     "siguiente": "ll2"
+    },
+    {
+     "id": "falla",
+     "texto": "La emisora falla.",
+     "efectos": [
+      "bandera:eco_salcedo_llamo",
+      "bandera:mintio_salcedo",
+      "cuenta:c_mintio+1"
+     ],
+     "siguiente": "ll3"
+    },
+    {
+     "id": "ll_calla",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "bandera:eco_salcedo_llamo",
+      "medida:pueblo-1",
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "ll4"
+    }
+   ]
+  },
+  {
+   "id": "ll2",
+   "hablante": "SALCEDO",
+   "texto": "Te dormiste. En una torre, te dormiste. Cambio.",
+   "origen": "LA EMISORA",
+   "variantes": [
+    {
+     "condiciones": [
+      "dia>=3"
+     ],
+     "texto": "Te dormiste. Yo no he pegado ojo. Alguien tenía que estar despierto."
+    }
+   ],
+   "siguiente": "ap"
+  },
+  {
+   "id": "ll3",
+   "hablante": "SALCEDO",
+   "texto": "Falla. Pues que no falle a las tres, que es cuando llamo yo. Cambio.",
+   "origen": "LA EMISORA",
+   "siguiente": "ap"
+  },
+  {
+   "id": "ll4",
+   "hablante": "SALCEDO",
+   "texto": "Ya. Así contestaba la emisora a las tres, igualito. Cambio.",
+   "origen": "LA EMISORA",
+   "siguiente": "ap"
+  },
+  {
+   "id": "ap",
+   "desvios": [
+    {
+     "condiciones": [
+      "cuenta:c_mintio>=2|bandera:mintio_salcedo"
+     ],
+     "siguiente": "cm1"
+    },
+    {
+     "condiciones": [
+      "bandera:salcedo_sabe_apagon|bandera:conto_salcedo"
+     ],
+     "siguiente": "tu1"
+    },
+    {
+     "condiciones": [
+      "bandera:dije_sin_novedad"
+     ],
+     "siguiente": "fo1"
+    }
+   ],
+   "siguiente": "fo1"
+  },
+  {
+   "id": "cm1",
+   "hablante": "SALCEDO",
+   "texto": "Ayer me dijiste una cosa. Hoy dímela con otras palabras, que se me ha olvidado cómo era. Cambio.",
+   "origen": "LA EMISORA",
+   "variantes": [
+    {
+     "condiciones": [
+      "dia>=3"
+     ],
+     "texto": "Dímelo otra vez, lo de ayer. Con otras palabras. Que ya no sé a quién creerme."
+    }
+   ],
+   "siguiente": "cm2"
+  },
+  {
+   "id": "cm2",
+   "texto": "No se le ha olvidado. Lo tiene apuntado. Está comprobando.",
+   "pensamiento": true,
+   "siguiente": "senal"
+  },
+  {
+   "id": "tu1",
+   "hablante": "SALCEDO",
+   "texto": "Daniel. ¿Has dormido algo?",
+   "origen": "LA EMISORA",
+   "variantes": [
+    {
+     "condiciones": [
+      "dia>=3"
+     ],
+     "texto": "Daniel. ¿Has dormido algo? Yo tampoco."
+    }
+   ],
+   "siguiente": "senal"
+  },
+  {
+   "id": "fo1",
+   "hablante": "SALCEDO",
+   "texto": "Puesto 03, aquí Policía Municipal. Parte de la noche. Cambio.",
+   "origen": "LA EMISORA",
+   "variantes": [
+    {
+     "condiciones": [
+      "dia>=3"
+     ],
+     "texto": "Puesto 03. Aquí Salcedo. El parte, Daniel."
+    }
+   ],
+   "siguiente": "senal"
+  },
+  {
+   "id": "senal",
+   "desvios": [
+    {
+     "condiciones": [
+      "dia>=3"
+     ],
+     "siguiente": "sa1"
+    }
+   ],
+   "siguiente": "vi1"
+  },
+  {
+   "id": "vi1",
+   "hablante": "SALCEDO",
+   "texto": "Una cosa. Si alguien cojea y no es de los de siempre, me lo dices. Me lo ha pedido la médica.",
+   "origen": "LA EMISORA",
+   "siguiente": "vi2"
+  },
+  {
+   "id": "vi2",
+   "hablante": "SALCEDO",
+   "texto": "Fred no cuenta. Fred cojea desde antes que tú nacieras… bueno, casi.",
+   "origen": "LA EMISORA",
+   "condiciones": [
+    "vecino:fred:dentro"
+   ],
+   "siguiente": "mili"
+  },
+  {
+   "id": "mili",
+   "hablante": "SALCEDO",
+   "texto": "Oye, ¿tú dónde has aprendido a hablar por esto? Que pareces de la Guardia Civil. Cambio.",
+   "origen": "LA EMISORA",
+   "condiciones": [
+    "!bandera:salcedo_canales"
+   ],
+   "siguiente": "mili2"
+  },
+  {
+   "id": "mili2",
+   "condiciones": [
+    "!bandera:salcedo_canales"
+   ],
+   "siguiente": "decide",
+   "opciones": [
+    {
+     "id": "transm",
+     "texto": "En transmisiones. Catorce meses.",
+     "condiciones": [
+      "bandera:d_mili"
+     ],
+     "efectos": [
+      "bandera:salcedo_canales"
+     ],
+     "siguiente": "mili3"
+    },
+    {
+     "id": "mili_no",
+     "texto": "[Encoger los hombros]",
+     "siguiente": "decide"
+    }
+   ]
+  },
+  {
+   "id": "mili3",
+   "hablante": "SALCEDO",
+   "texto": "Catorce meses. Pues a ver si un día me enseñas a cambiar de canal sin que se me vaya al de los camioneros. Cambio.",
+   "origen": "LA EMISORA",
+   "siguiente": "decide"
+  },
+  {
+   "id": "sa1",
+   "hablante": "SALCEDO",
+   "texto": "Que no se arriman a la lumbre, dice. Los que están malos. La médica.",
+   "origen": "LA EMISORA",
+   "siguiente": "sa2",
+   "efectos": [
+    "pieza:p_pierna"
+   ]
+  },
+  {
+   "id": "sa2",
+   "hablante": "SALCEDO",
+   "texto": "Yo qué sé, Daniel. Yo qué sé.",
+   "origen": "LA EMISORA",
+   "siguiente": "sa3"
+  },
+  {
+   "id": "sa3",
+   "texto": "Ya no dice «cambio». Se le oye respirar con el botón apretado, como si se le hubiera olvidado soltarlo.",
+   "pensamiento": true,
+   "siguiente": "decide"
+  },
+  {
+   "id": "decide",
+   "hablante": "SALCEDO",
+   "texto": "Tú dime lo que ves. Lo que sea ya lo decido yo. Cambio.",
+   "origen": "LA EMISORA",
+   "variantes": [
+    {
+     "condiciones": [
+      "dia>=3"
+     ],
+     "texto": "Tú dime lo que ves. Lo que sea ya lo decido yo."
+    }
+   ],
+   "opciones": [
+    {
+     "id": "conto",
+     "texto": "Te cuento lo que he visto",
+     "efectos": [
+      "bandera:conto_salcedo",
+      "medida:lealtad_pueblo+1",
+      "medida:animo+1",
+      "si(bandera:vio_cajas):bandera:salcedo_sabe_cajas",
+      "si(bandera:miro_03):bandera:salcedo_sabe_figura"
+     ],
+     "siguiente": "co1"
+    },
+    {
+     "id": "niebla",
+     "texto": "Niebla. Solo niebla",
+     "efectos": [
+      "bandera:mintio_salcedo",
+      "cuenta:c_mintio+1",
+      "medida:lealtad_vertice+1"
+     ],
+     "siguiente": "ni1"
+    },
+    {
+     "id": "lista",
+     "texto": "¿Quién falta en el pueblo?",
+     "efectos": [
+      "si(bandera:remedios_fuera&vecino:remedios:ido|bandera:tomas_fuera&vecino:tomas:ido|bandera:matias_fuera&vecino:matias:ido|bandera:pilar_fuera&vecino:pilar:ido|bandera:fred_fuera&vecino:fred:ido|bandera:fred_rechazado&vecino:fred:ido):medida:animo-1"
+     ],
+     "siguiente": "li1"
+    },
+    {
+     "id": "callar",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "bandera:callo_salcedo",
+      "medida:pueblo-1",
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "ca1"
+    }
+   ]
+  },
+  {
+   "id": "co1",
+   "texto": "Se lo cuento: la niebla que baja de la pista, lo que pasó en la puerta. Le oigo escribir. Tarda más que yo en decirlo.",
+   "pensamiento": true,
+   "siguiente": "co2"
+  },
+  {
+   "id": "co2",
+   "hablante": "SALCEDO",
+   "texto": "Lo de las cajas lo apunto aparte, que eso ya no es cosa mía. Lo tengo que pasar arriba. Cambio.",
+   "origen": "LA EMISORA",
+   "variantes": [
+    {
+     "condiciones": [
+      "dia>=3"
+     ],
+     "texto": "Lo de las cajas lo apunto aparte. Lo tengo que pasar arriba. No sé ni quién es arriba ya."
+    }
+   ],
+   "condiciones": [
+    "bandera:vio_cajas"
+   ],
+   "siguiente": "co3"
+  },
+  {
+   "id": "co3",
+   "hablante": "SALCEDO",
+   "texto": "Gracias. Aquí abajo nadie me cuenta nada si no es para pedirme algo. Cambio.",
+   "origen": "LA EMISORA",
+   "variantes": [
+    {
+     "condiciones": [
+      "dia>=3"
+     ],
+     "texto": "Gracias. Aquí abajo ya nadie me cuenta nada."
+    }
+   ],
+   "final": "conto",
+   "efectos": [
+    "bandera:salcedo_manana_hecho"
+   ]
+  },
+  {
+   "id": "ni1",
+   "hablante": "SALCEDO",
+   "texto": "Niebla. Recibido.",
+   "origen": "LA EMISORA",
+   "variantes": [
+    {
+     "condiciones": [
+      "dia>=3"
+     ],
+     "texto": "Niebla. Ya."
+    }
+   ],
+   "siguiente": "ni2"
+  },
+  {
+   "id": "ni2",
+   "texto": "Un silencio largo. El botón suelto. Luego, otra vez el chasquido.",
+   "pensamiento": true,
+   "siguiente": "ni3"
+  },
+  {
+   "id": "ni3",
+   "hablante": "SALCEDO",
+   "texto": "Niebla tengo yo aquí también, y no me la creo. Corto.",
+   "origen": "LA EMISORA",
+   "variantes": [
+    {
+     "condiciones": [
+      "dia>=3"
+     ],
+     "texto": "Corto."
+    }
+   ],
+   "final": "niebla",
+   "efectos": [
+    "bandera:salcedo_manana_hecho"
+   ]
+  },
+  {
+   "id": "li1",
+   "hablante": "SALCEDO",
+   "texto": "Te la leo. No la tengo por orden. La tengo según me voy enterando.",
+   "origen": "LA EMISORA",
+   "siguiente": "li_v0"
+  },
+  {
+   "id": "li_v0",
+   "hablante": "SALCEDO",
+   "texto": "Remedios, la de la tienda.",
+   "origen": "LA EMISORA",
+   "condiciones": [
+    "vecino:remedios:ido|bandera:remedios_fuera"
+   ],
+   "siguiente": "li_v1"
+  },
+  {
+   "id": "li_v1",
+   "hablante": "SALCEDO",
+   "texto": "Tomás, el pastor. Las ovejas andan solas por la carretera.",
+   "origen": "LA EMISORA",
+   "condiciones": [
+    "vecino:tomas:ido|bandera:tomas_fuera"
+   ],
+   "siguiente": "li_v2"
+  },
+  {
+   "id": "li_v2",
+   "hablante": "SALCEDO",
+   "texto": "Matías, el de la Montesa. La moto sigue en la gasolinera, con la llave puesta.",
+   "origen": "LA EMISORA",
+   "condiciones": [
+    "vecino:matias:ido|bandera:matias_fuera"
+   ],
+   "siguiente": "li_v3"
+  },
+  {
+   "id": "li_v3",
+   "hablante": "SALCEDO",
+   "texto": "La maestra. La maleta está en la parada.",
+   "origen": "LA EMISORA",
+   "condiciones": [
+    "vecino:pilar:ido|bandera:pilar_fuera"
+   ],
+   "siguiente": "li_v4"
+  },
+  {
+   "id": "li_v4",
+   "hablante": "SALCEDO",
+   "texto": "La médica. No ha abierto el dispensario.",
+   "origen": "LA EMISORA",
+   "condiciones": [
+    "vecino:elena:ido"
+   ],
+   "siguiente": "li_v5"
+  },
+  {
+   "id": "li_v5",
+   "hablante": "SALCEDO",
+   "texto": "Fred. No ha vuelto a bajar al bar.",
+   "origen": "LA EMISORA",
+   "condiciones": [
+    "vecino:fred:ido"
+   ],
+   "siguiente": "li_v6"
+  },
+  {
+   "id": "li_v6",
+   "hablante": "SALCEDO",
+   "texto": "Y el turno de noche entero, que eso no lo apunto yo: eso lo apunta la empresa. Once.",
+   "origen": "LA EMISORA",
+   "siguiente": "li2"
+  },
+  {
+   "id": "li2",
+   "texto": "Algunos de esos nombres llamaron a mi puerta. No digo cuáles. Él tampoco lo pregunta.",
+   "pensamiento": true,
+   "condiciones": [
+    "bandera:remedios_fuera&vecino:remedios:ido|bandera:tomas_fuera&vecino:tomas:ido|bandera:matias_fuera&vecino:matias:ido|bandera:pilar_fuera&vecino:pilar:ido|bandera:fred_fuera&vecino:fred:ido|bandera:fred_rechazado&vecino:fred:ido"
+   ],
+   "siguiente": "li3"
+  },
+  {
+   "id": "li3",
+   "hablante": "SALCEDO",
+   "texto": "A ti te tengo apuntado arriba del todo. De momento, en la columna buena. Cambio.",
+   "origen": "LA EMISORA",
+   "variantes": [
+    {
+     "condiciones": [
+      "dia>=3"
+     ],
+     "texto": "A ti te tengo arriba del todo. De momento, en la columna buena."
+    }
+   ],
+   "final": "lista",
+   "efectos": [
+    "bandera:salcedo_manana_hecho"
+   ]
+  },
+  {
+   "id": "ca1",
+   "texto": "Dejo el micro en la mesa. La portátil sopla.",
+   "pensamiento": true,
+   "siguiente": "ca2"
+  },
+  {
+   "id": "ca2",
+   "hablante": "SALCEDO",
+   "texto": "Daniel. ¿Me oyes? Cambio.",
+   "origen": "LA EMISORA",
+   "variantes": [
+    {
+     "condiciones": [
+      "dia>=3"
+     ],
+     "texto": "Daniel. Por favor."
+    }
+   ],
+   "siguiente": "ca3"
+  },
+  {
+   "id": "ca3",
+   "texto": "Le oigo escribir algo, corto. Una palabra o dos. Al lado de mi nombre, supongo.",
+   "pensamiento": true,
+   "final": "callo",
+   "efectos": [
+    "bandera:salcedo_manana_hecho"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,475 @@
+{
+ "id": "mara_llegada",
+ "_nota": "D16 del guion maestro: Mara Ríos. Sábado por la tarde (carta dlg_mara_llegada). En el control de la carretera si Daniel ha bajado hoy (contexto bajo_hoy) o en la puerta de la cabaña antes de anochecer si no; la misma imagen, mara_control (a contraluz de unos focos; IMAGENES.md no tiene otra para la cabaña). Aperturas: todas las que se cumplan, en el orden de la ficha (sabe exactamente lo que Daniel dejó saber), más registro_furgoneta (EVENTOS.md, furgo_control: «Mara abre con eso») y siempre la ficha de PASADO_DANIEL. Engañarla sale bien solo si no están en sus manos pilar_retenida, eusebio_delatado ni salcedo_leyo_expediente, ni hay un parte firmado distinto de «sin novedad» (firmo_parte sin firmo_sin_novedad, que pone D07). Con fragmento, cuaderno o expediente, una pregunta aparte por cada cosa: entregar, negar o callar. Interpretaciones de este hilo (que revise el coordinador): que no diga de dónde viene, el soldado «Rubén, de Zamora», la caja de zapatos de las cintas, la cinta grabada encima de niebla, y los nombres de bandera nuevos: entrego_cintas, soldado_torre, registro_cabana, cuaderno_entregado, fragmento_entregado, expediente_entregado, nego_*_mara, mara_hecho. «Médicos al dispensario» = elena+1 si Elena no se ha ido. Lee: bajo_hoy, registro_furgoneta, conto_salcedo, dije_sin_novedad, firmo_parte, firmo_sin_novedad, cinta_guardada, trato_vertice, sobre_vertice, pilar_retenida, carta_sale, exposicion, eusebio_delatado, salcedo_leyo_expediente, tiene_fragmento, cuaderno_daniel, tiene_expediente, Elena. Canon: que Mara cierre la demo está pendiente de aprobar (apartado 11, punto 7).",
+ "imagen": "mara_control",
+ "inicio": "donde",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "donde",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:bajo_hoy"
+     ],
+     "siguiente": "co1"
+    }
+   ],
+   "siguiente": "ca1"
+  },
+  {
+   "id": "co1",
+   "texto": "El control de la carretera. Focos de camión encendidos a media tarde, y una mujer que sale de la luz con dos carpetas contra el pecho.",
+   "pensamiento": true,
+   "siguiente": "ap"
+  },
+  {
+   "id": "ca1",
+   "texto": "Antes de que oscurezca sube un coche por el camino, despacio, y se queda con los faros encendidos frente al porche. De la luz sale una mujer con dos carpetas.",
+   "pensamiento": true,
+   "siguiente": "ap"
+  },
+  {
+   "id": "ap",
+   "hablante": "MARA RÍOS",
+   "texto": "Me llamo Mara Ríos. No le digo de dónde vengo, porque no le iba a gustar ninguna de las respuestas.",
+   "siguiente": "r_furgo"
+  },
+  {
+   "id": "r_furgo",
+   "hablante": "MARA RÍOS",
+   "texto": "Mis hombres le han abierto la furgoneta. Disculpe. Es que usted dijo leña.",
+   "condiciones": [
+    "bandera:registro_furgoneta"
+   ],
+   "siguiente": "r_salc"
+  },
+  {
+   "id": "r_salc",
+   "hablante": "MARA RÍOS",
+   "texto": "El cabo Salcedo habla bien de usted. Eso aquí no es poco.",
+   "condiciones": [
+    "bandera:conto_salcedo"
+   ],
+   "siguiente": "r_parte"
+  },
+  {
+   "id": "r_parte",
+   "texto": "Abre una carpeta. Dentro, papel de calco con mi letra.",
+   "pensamiento": true,
+   "condiciones": [
+    "bandera:dije_sin_novedad|bandera:firmo_parte"
+   ],
+   "siguiente": "r_parte2"
+  },
+  {
+   "id": "r_parte2",
+   "hablante": "MARA RÍOS",
+   "texto": "Sus partes dicen «sin novedad». Los dos sabemos que no.",
+   "condiciones": [
+    "bandera:dije_sin_novedad|bandera:firmo_parte"
+   ],
+   "siguiente": "r_cinta"
+  },
+  {
+   "id": "r_cinta",
+   "hablante": "MARA RÍOS",
+   "texto": "Querría la cinta. La del jueves, de las tres a las cuatro.",
+   "condiciones": [
+    "bandera:cinta_guardada"
+   ],
+   "siguiente": "r_vert"
+  },
+  {
+   "id": "r_vert",
+   "hablante": "MARA RÍOS",
+   "texto": "Sé de quién son esos bidones. No me importa. Me importa que no vuelva a pasar.",
+   "condiciones": [
+    "bandera:trato_vertice|bandera:sobre_vertice"
+   ],
+   "siguiente": "r_pilar"
+  },
+  {
+   "id": "r_pilar",
+   "hablante": "MARA RÍOS",
+   "texto": "La maestra dice que tiene usted gente arriba.",
+   "condiciones": [
+    "bandera:pilar_retenida",
+    "!bandera:carta_sale"
+   ],
+   "siguiente": "r_carta"
+  },
+  {
+   "id": "r_carta",
+   "texto": "Saca un sobre de la carpeta. Lo reconozco antes de ver la letra: es el mío. El de Sofía.",
+   "pensamiento": true,
+   "condiciones": [
+    "bandera:pilar_retenida",
+    "bandera:carta_sale"
+   ],
+   "siguiente": "r_carta2"
+  },
+  {
+   "id": "r_carta2",
+   "hablante": "MARA RÍOS",
+   "texto": "Sitio para dos hay. Qué bien escribe usted cuando quiere.",
+   "condiciones": [
+    "bandera:pilar_retenida",
+    "bandera:carta_sale"
+   ],
+   "siguiente": "r_pierna"
+  },
+  {
+   "id": "r_pierna",
+   "texto": "Me mira la pierna. Un segundo, sin bajar la cabeza: solo los ojos. No dice nada.",
+   "pensamiento": true,
+   "condiciones": [
+    "medida:exposicion>=3"
+   ],
+   "siguiente": "ficha"
+  },
+  {
+   "id": "ficha",
+   "texto": "Lee una ficha sin levantar la vista. Mi ficha.",
+   "pensamiento": true,
+   "siguiente": "ficha2"
+  },
+  {
+   "id": "ficha2",
+   "hablante": "MARA RÍOS",
+   "texto": "Servicio en transmisiones. Un despido por abandono de puesto. Curioso, para un vigilante.",
+   "siguiente": "trato"
+  },
+  {
+   "id": "trato",
+   "hablante": "MARA RÍOS",
+   "texto": "Quiero la torre, la emisora y lo que dejó en su casa el señor Manuel. A cambio, gasolina del ejército y dos médicos para el dispensario.",
+   "siguiente": "trato2"
+  },
+  {
+   "id": "trato2",
+   "hablante": "MARA RÍOS",
+   "texto": "Y un soldado al pie de la torre desde mañana. Para que usted pueda dormir, no para vigilarle.",
+   "siguiente": "decide"
+  },
+  {
+   "id": "decide",
+   "hablante": "MARA RÍOS",
+   "texto": "No vengo a quitarle nada. Vengo a que no tenga que decidirlo usted solo.",
+   "opciones": [
+    {
+     "id": "acepta",
+     "texto": "De acuerdo",
+     "efectos": [
+      "recurso:gasolina+4",
+      "medida:lealtad_gobierno+3",
+      "bandera:trato_gobierno",
+      "si(!vecino:elena:ido):medida:elena+1",
+      "bandera:entrego_cintas",
+      "bandera:soldado_torre"
+     ],
+     "siguiente": "ac1"
+    },
+    {
+     "id": "rechaza",
+     "texto": "No. La torre es mía",
+     "efectos": [
+      "medida:lealtad_pueblo+1",
+      "bandera:rechazo_gobierno"
+     ],
+     "siguiente": "re1"
+    },
+    {
+     "id": "engana",
+     "texto": "Aquí no hay nada que llevarse",
+     "efectos": [
+      "cuenta:c_mintio+1"
+     ],
+     "siguiente": "en0"
+    },
+    {
+     "id": "callar",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "medida:lealtad_pueblo+1",
+      "bandera:rechazo_gobierno",
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "sil1"
+    }
+   ]
+  },
+  {
+   "id": "ac1",
+   "texto": "Le doy las cintas en la caja de zapatos donde las guardo. Las cuenta sin abrir la caja, por el peso.",
+   "pensamiento": true,
+   "siguiente": "ac2"
+  },
+  {
+   "id": "ac2",
+   "hablante": "MARA RÍOS",
+   "texto": "Mañana sube un muchacho de Zamora. Se llama Rubén y no sabe nada. Trátemelo bien.",
+   "siguiente": "cosas"
+  },
+  {
+   "id": "re1",
+   "hablante": "MARA RÍOS",
+   "texto": "Bien. Lo apunto.",
+   "siguiente": "re2"
+  },
+  {
+   "id": "re2",
+   "hablante": "MARA RÍOS",
+   "texto": "Desde mañana le pararán en cada viaje. No es un castigo. Es que ya no puedo distinguirle de los demás.",
+   "siguiente": "cosas"
+  },
+  {
+   "id": "sil1",
+   "texto": "No digo nada. Ella espera lo justo para que se note que espera.",
+   "pensamiento": true,
+   "siguiente": "sil2"
+  },
+  {
+   "id": "sil2",
+   "hablante": "MARA RÍOS",
+   "texto": "Lo tomo por un no. Y lo apunto, que es lo que hago yo con los silencios.",
+   "siguiente": "cosas"
+  },
+  {
+   "id": "en0",
+   "texto": "Le digo que el sótano del abuelo está vacío. Le doy una cinta de la cámara 03, grabada encima con niebla de esta mañana.",
+   "pensamiento": true,
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:pilar_retenida|bandera:eusebio_delatado|bandera:salcedo_leyo_expediente|bandera:firmo_parte&!bandera:firmo_sin_novedad"
+     ],
+     "siguiente": "enf1"
+    }
+   ],
+   "siguiente": "enb1"
+  },
+  {
+   "id": "enb1",
+   "hablante": "MARA RÍOS",
+   "texto": "Niebla. Qué bonita.",
+   "efectos": [
+    "bandera:engano_mara",
+    "recurso:gasolina+2"
+   ],
+   "siguiente": "enb2"
+  },
+  {
+   "id": "enb2",
+   "texto": "Se guarda la cinta en el bolsillo del abrigo, sin mirarla. Me deja dos bidones al pie del porche. No sé si me ha creído o si le da igual.",
+   "pensamiento": true,
+   "siguiente": "fin"
+  },
+  {
+   "id": "enf1",
+   "texto": "Me deja terminar. Luego abre la segunda carpeta, la que no había abierto.",
+   "pensamiento": true,
+   "efectos": [
+    "bandera:mara_sabe_mentira",
+    "medida:lealtad_gobierno-2",
+    "bandera:registro_cabana"
+   ],
+   "siguiente": "enf_p"
+  },
+  {
+   "id": "enf_p",
+   "hablante": "MARA RÍOS",
+   "texto": "La maestra me ha contado otra cosa.",
+   "condiciones": [
+    "bandera:pilar_retenida"
+   ],
+   "siguiente": "enf_e"
+  },
+  {
+   "id": "enf_e",
+   "hablante": "MARA RÍOS",
+   "texto": "El artillero de la calle Real me ha contado otra cosa.",
+   "condiciones": [
+    "bandera:eusebio_delatado",
+    "!bandera:pilar_retenida"
+   ],
+   "siguiente": "enf_s"
+  },
+  {
+   "id": "enf_s",
+   "hablante": "MARA RÍOS",
+   "texto": "El cabo ha leído el expediente. Me ha contado otra cosa.",
+   "condiciones": [
+    "bandera:salcedo_leyo_expediente",
+    "!bandera:pilar_retenida",
+    "!bandera:eusebio_delatado"
+   ],
+   "siguiente": "enf_f"
+  },
+  {
+   "id": "enf_f",
+   "hablante": "MARA RÍOS",
+   "texto": "Usted firmó otra cosa. Con su letra, que escribe muy bien.",
+   "condiciones": [
+    "!bandera:pilar_retenida",
+    "!bandera:eusebio_delatado",
+    "!bandera:salcedo_leyo_expediente"
+   ],
+   "siguiente": "enf2"
+  },
+  {
+   "id": "enf2",
+   "hablante": "MARA RÍOS",
+   "texto": "Mañana mis hombres suben a mirar la cabaña. Usted no tiene que estar. Mejor que no esté.",
+   "siguiente": "fin"
+  },
+  {
+   "id": "cosas",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:tiene_fragmento|bandera:cuaderno_daniel|bandera:tiene_expediente"
+     ],
+     "siguiente": "cos1"
+    }
+   ],
+   "siguiente": "fin"
+  },
+  {
+   "id": "cos1",
+   "hablante": "MARA RÍOS",
+   "texto": "Una última cosa. Papeles o muestras del señor Manuel. ¿Tiene usted algo?",
+   "siguiente": "q_cuad"
+  },
+  {
+   "id": "q_cuad",
+   "hablante": "MARA RÍOS",
+   "texto": "Un cuaderno de tapas de hule. Él lo llamaba «el diario de la mina».",
+   "condiciones": [
+    "bandera:cuaderno_daniel"
+   ],
+   "siguiente": "q_frag",
+   "opciones": [
+    {
+     "id": "c_da",
+     "texto": "Tome. Es suyo",
+     "efectos": [
+      "bandera:cuaderno_entregado",
+      "bandera:!cuaderno_daniel"
+     ],
+     "siguiente": "q_frag"
+    },
+    {
+     "id": "c_niega",
+     "texto": "No sé de qué cuaderno habla",
+     "efectos": [
+      "bandera:nego_cuaderno_mara",
+      "cuenta:c_mintio+1"
+     ],
+     "siguiente": "q_frag"
+    },
+    {
+     "id": "c_calla",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "q_frag"
+    }
+   ]
+  },
+  {
+   "id": "q_frag",
+   "hablante": "MARA RÍOS",
+   "texto": "Y una lata. Pequeña, sellada. Si la ha abierto, no la toque más.",
+   "condiciones": [
+    "bandera:tiene_fragmento"
+   ],
+   "siguiente": "q_exp",
+   "opciones": [
+    {
+     "id": "f_da",
+     "texto": "Lléveselo. No lo quiero cerca",
+     "efectos": [
+      "bandera:fragmento_entregado",
+      "bandera:!tiene_fragmento"
+     ],
+     "siguiente": "q_exp"
+    },
+    {
+     "id": "f_niega",
+     "texto": "No hay ninguna lata",
+     "efectos": [
+      "bandera:nego_fragmento_mara",
+      "cuenta:c_mintio+1"
+     ],
+     "siguiente": "q_exp"
+    },
+    {
+     "id": "f_calla",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "q_exp"
+    }
+   ]
+  },
+  {
+   "id": "q_exp",
+   "hablante": "MARA RÍOS",
+   "texto": "Y del ayuntamiento falta una carpeta. La 7/79.",
+   "condiciones": [
+    "bandera:tiene_expediente"
+   ],
+   "siguiente": "q_fin",
+   "opciones": [
+    {
+     "id": "e_da",
+     "texto": "Está en la furgoneta",
+     "efectos": [
+      "bandera:expediente_entregado",
+      "bandera:!tiene_expediente"
+     ],
+     "siguiente": "q_fin"
+    },
+    {
+     "id": "e_niega",
+     "texto": "Yo no he entrado en ningún archivo",
+     "efectos": [
+      "bandera:nego_expediente_mara",
+      "cuenta:c_mintio+1"
+     ],
+     "siguiente": "q_fin"
+    },
+    {
+     "id": "e_calla",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "q_fin"
+    }
+   ]
+  },
+  {
+   "id": "q_fin",
+   "hablante": "MARA RÍOS",
+   "texto": "Gracias. Lo que no me ha dado, también lo apunto.",
+   "siguiente": "fin"
+  },
+  {
+   "id": "fin",
+   "texto": "Vuelve a la luz de los focos sin darse la vuelta. Las carpetas, contra el pecho, como una maestra.",
+   "pensamiento": true,
+   "final": "mara",
+   "efectos": [
+    "bandera:mara_hecho"
+   ],
+   "anotacion": {
+    "fecha": "Sábado, 14 de noviembre",
+    "texto": "Ha venido una mujer, Mara Ríos. Sabía de mí lo que yo había dejado que se supiera. Ni una cosa más. Ni una menos."
+   }
+  }
+ ]
+}
