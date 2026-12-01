@@ -114,6 +114,7 @@ namespace TheFog.Sonido
                     Debug.Log("[Silencio] " + r);
                 };
                 Silencio.Instalar(nucleo, () => Time.time);
+                DirectorMusica.Asegurar(gameObject);     // Hilo música: el director de música vive al lado del de silencio
             }
             catch (System.Exception x) { Fallo("Awake", x); nucleo = null; }
         }

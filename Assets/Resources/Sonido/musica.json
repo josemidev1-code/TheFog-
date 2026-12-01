@@ -1,0 +1,280 @@
+{
+ "version": 1,
+ "nota": "Hilo música (docs/hilos/musica.md, BANDA_SONORA.md apartado 4 con los cambios de Josemi del 2/12/2026). Lo lee DirectorMusica. La música de juego suena siempre, muy de fondo (volumenGeneral 0,045 ≈ −27 dB respecto a un efecto a 1) y con paso bajo suave (corteGeneral). Capas por día (dias), niebla (nieblaSoloBase), ánimo (animo*) y peligro (peligroTension, subePeligro de cada tema). Factores que la bajan: conversacion, mundo (radio, tele, vistas), hueco (director de silencio), inquietante (−3 dB medio segundo). Cambios de tema al compás (bpm, pulsosPorCompas) con fundido de compasesFundido compases. Si no hay archivos en Audio/Musica, no suena nada.",
+ "activo": true,
+ "carpeta": "Audio/Musica/",
+ "volumenGeneral": 0.045,
+ "corteGeneral": 2400,
+ "bpm": 60,
+ "pulsosPorCompas": 4,
+ "compasesFundido": 2,
+ "entradaInicial": 8,
+ "permanenciaMinima": 16,
+ "capasTiempo": 6,
+ "temas": [
+  {
+   "id": "juego_manana",
+   "nota": "Mañana en la cabaña",
+   "volumen": 1.0,
+   "subePeligro": 0.15,
+   "ignoraNiebla": false,
+   "respaldo": "juego_tarde"
+  },
+  {
+   "id": "juego_pueblo",
+   "nota": "Valdara de día",
+   "volumen": 1.0,
+   "subePeligro": 0.15,
+   "ignoraNiebla": false,
+   "respaldo": "juego_tarde"
+  },
+  {
+   "id": "juego_tarde",
+   "nota": "Tarde, cuando se va la luz",
+   "volumen": 1.0,
+   "subePeligro": 0.2,
+   "ignoraNiebla": false,
+   "respaldo": "juego_noche"
+  },
+  {
+   "id": "juego_noche",
+   "nota": "Noche encerrado en la cabaña",
+   "volumen": 1.0,
+   "subePeligro": 0.3,
+   "ignoraNiebla": false,
+   "respaldo": "juego_madrugada"
+  },
+  {
+   "id": "juego_puerta",
+   "nota": "Alguien llama a la puerta: puede subir más que los demás",
+   "volumen": 1.1,
+   "subePeligro": 0.4,
+   "ignoraNiebla": true,
+   "respaldo": "juego_noche"
+  },
+  {
+   "id": "juego_caza",
+   "nota": "Un cazador cerca: puede subir más que los demás",
+   "volumen": 1.15,
+   "subePeligro": 0.5,
+   "ignoraNiebla": true,
+   "respaldo": "juego_noche"
+  },
+  {
+   "id": "juego_madrugada",
+   "nota": "Madrugada, lo que ha pasado",
+   "volumen": 1.0,
+   "subePeligro": 0.2,
+   "ignoraNiebla": false,
+   "respaldo": "juego_noche"
+  },
+  {
+   "id": "juego_abuelo",
+   "nota": "Casa del abuelo",
+   "volumen": 1.0,
+   "subePeligro": 0.15,
+   "ignoraNiebla": false,
+   "respaldo": "juego_madrugada"
+  }
+ ],
+ "temaPrologoTarde": "juego_tarde",
+ "temaPrologoNoche": "juego_noche",
+ "temaPrologoMadrugada": "juego_madrugada",
+ "temaManana": "juego_manana",
+ "temaDiaCabana": "juego_manana",
+ "temaPueblo": "juego_pueblo",
+ "temaTarde": "juego_tarde",
+ "temaNoche": "juego_noche",
+ "temaMadrugada": "juego_madrugada",
+ "temaPuerta": "juego_puerta",
+ "temaCaza": "juego_caza",
+ "temaAbuelo": "juego_abuelo",
+ "cazaDistancia": 22,
+ "cazaDistanciaSale": 32,
+ "dias": [
+  {
+   "dia": 0,
+   "nota": "Prólogo (miércoles 11) y jueves: la melodía entera, sin tensión.",
+   "melodia": 1.0,
+   "tension": 0.0,
+   "huecosMelodia": 0.0,
+   "desafinar": 0.0,
+   "corteMelodia": 0
+  },
+  {
+   "dia": 2,
+   "nota": "Viernes: faltan notas y aparece la tensión.",
+   "melodia": 0.8,
+   "tension": 0.45,
+   "huecosMelodia": 0.25,
+   "desafinar": 0.0,
+   "corteMelodia": 0
+  },
+  {
+   "dia": 3,
+   "nota": "Sábado: la melodía desafina (tono inestable y apagada) y la tensión manda.",
+   "melodia": 0.55,
+   "tension": 0.85,
+   "huecosMelodia": 0.35,
+   "desafinar": 0.012,
+   "corteMelodia": 1500
+  }
+ ],
+ "nieblaSoloBase": 3,
+ "enteroConNiebla": 0.7,
+ "animoPleno": 6,
+ "animoMelodiaMin": 0.35,
+ "animoHuecosExtra": 0.25,
+ "animoEcoMax": 0.6,
+ "peligroTension": 0.7,
+ "huecoMelodia": {
+  "min": 2,
+  "max": 6
+ },
+ "conversacion": 0.12,
+ "conversacionBaja": 1,
+ "conversacionSube": 3,
+ "mundo": 0,
+ "mundoBaja": 0.8,
+ "mundoSube": 4,
+ "hueco": 0.05,
+ "huecoBaja": 1.5,
+ "huecoSube": 10,
+ "inquietante": 0.7,
+ "inquietanteDura": 0.5,
+ "inquietanteBaja": 0.12,
+ "inquietanteSube": 1.5,
+ "apagadoBaja": 1,
+ "apagadoSube": 4,
+ "emisoresMundo": [
+  "tele",
+  "voz",
+  "walkie",
+  "radio_carta",
+  "cierre_voz"
+ ],
+ "cierreVolumen": 0.35,
+ "finalVolumen": 0.5,
+ "creditosVolumen": 0.55,
+ "contadosFundido": 4,
+ "cierreVolumenTarjeta": 0.18,
+ "cierreBajoVoz": 0.45,
+ "radioGraves": 380,
+ "radioAgudos": 3200,
+ "radioSaturacion": 0.35,
+ "radioViejaAgudos": 2400,
+ "radioViejaSaturacion": 0.5,
+ "estaticaClip": "Audio/Sint/estatica_radio_bucle",
+ "estaticaVolumen": 0.05,
+ "furgonetaPaneo": 0.55,
+ "furgonetaAntesDelCorte": 4,
+ "barAntesDelCorte": 30,
+ "barAncla": "bar",
+ "barAlcance": 14,
+ "abueloImagen": "casa_abuelo",
+ "abueloPista": "radio_copla",
+ "abueloRadioImagen": "casa_abuelo_cocina",
+ "abueloVolumen": 0.22,
+ "teleVozFactor": 0.3,
+ "radio": [
+  {
+   "aparato": "furgoneta",
+   "pista": "radio_cancion_1",
+   "nota": "Jueves por la mañana, a la ida.",
+   "diaMin": 0,
+   "diaMax": 1,
+   "sentido": "ida",
+   "prob": 1.0,
+   "inicio": "azar",
+   "corte": -1,
+   "volumen": 0.3
+  },
+  {
+   "aparato": "furgoneta",
+   "pista": "radio_cancion_1",
+   "nota": "Jueves a la vuelta: a veces.",
+   "diaMin": 0,
+   "diaMax": 1,
+   "sentido": "vuelta",
+   "prob": 0.5,
+   "inicio": "azar",
+   "corte": -1,
+   "volumen": 0.28
+  },
+  {
+   "aparato": "furgoneta",
+   "pista": "radio_cancion_3",
+   "nota": "Viernes: se corta a mitad con estática (empieza poco antes de la mitad para que el corte caiga dentro del viaje).",
+   "diaMin": 2,
+   "diaMax": 2,
+   "sentido": "",
+   "prob": 1.0,
+   "inicio": "mitad",
+   "corte": 0.5,
+   "volumen": 0.28
+  },
+  {
+   "aparato": "bar",
+   "pista": "radio_cancion_2",
+   "nota": "El transistor del bar, el jueves.",
+   "diaMin": 0,
+   "diaMax": 1,
+   "sentido": "",
+   "prob": 1.0,
+   "inicio": "azar",
+   "corte": -1,
+   "volumen": 0.32
+  },
+  {
+   "aparato": "bar",
+   "pista": "radio_cancion_3",
+   "nota": "Viernes en el bar: se corta a mitad y se queda la estática.",
+   "diaMin": 2,
+   "diaMax": 2,
+   "sentido": "",
+   "prob": 1.0,
+   "inicio": "mitad",
+   "corte": 0.5,
+   "volumen": 0.3
+  }
+ ],
+ "truco": {
+  "activo": true,
+  "diaMin": 2,
+  "prob": 0.35,
+  "pistas": [
+   "radio_cancion_1",
+   "radio_cancion_2"
+  ],
+  "aparatos": [
+   "furgoneta",
+   "bar"
+  ],
+  "tono": 0.86,
+  "estatica": 0.55,
+  "comeVoz": 0.65,
+  "volumen": 0.26
+ },
+ "tele": [
+  {
+   "programa": "concurso",
+   "pista": "tele_concurso",
+   "volumen": 0.3
+  },
+  {
+   "programa": "dibujos",
+   "pista": "tele_dibujos",
+   "volumen": 0.3
+  },
+  {
+   "programa": "pelicula",
+   "pista": "tele_pelicula",
+   "volumen": 0.26
+  },
+  {
+   "programa": "fin_emision",
+   "pista": "tele_himno",
+   "volumen": 0.26
+  }
+ ]
+}
