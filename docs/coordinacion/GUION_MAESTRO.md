@@ -12,6 +12,7 @@ se cambia nada de lo ocurrido antes de las 04:00 del 12/11/1987.
 | `guion/DIAS.md` | El mapa de cada día, fase a fase: qué ocurre siempre, qué puede ocurrir y de qué depende |
 | `guion/DIALOGOS.md` | La ficha de cada diálogo: qué quiere cada uno, de qué decisiones anteriores depende, opciones, efectos, reacción y eco |
 | `guion/EVENTOS.md` | Cada evento: revisión de las 35 cartas que ya existen y los eventos nuevos |
+| `guion/IMAGENES.md` | Las imágenes 2D sobre las que ocurren los diálogos: qué se ve en cada una, variantes y prioridad |
 
 **Alcance de esta versión.** Diseñado entero: del miércoles 11 por la noche a la madrugada del domingo 15 (la demo del
 14 de diciembre). Domingo 15 y lunes 16: solo el esquema (apartado 8). Se diseñarán con el mismo método cuando la demo
@@ -169,20 +170,24 @@ de serlo la noche que falte la leña.
 **Regla de estética.** Se oye más de lo que se ve. Cuatro apoyos en el tejado, una respiración baja, uñas en la madera
 a la altura de la rodilla. De día, en las conversaciones, lo que inquieta es lo cerca que están de ser ellos mismos.
 
-## 6. Hablar a través de algo
+## 6. Los diálogos ocurren sobre una imagen 2D
 
-Solo Fred tiene modelo. En vez de pedir doce modelos antes del 14 de diciembre, el guion lo convierte en estilo: en
-Valdara casi nadie da la cara. Se habla **a través de algo**: una puerta, un ventanuco, la reja del mostrador, la
-ventanilla del ayuntamiento, un biombo con una lámpara detrás, la emisora, la oscuridad de la furgoneta. Encaja con el
-listón («casi nunca se les ve enteros») y hace que cada cara que sí se ve pese. Cada ficha dice cómo se ve al otro.
+**Decisión de Josemi (1/12/2026).** Solo Fred tiene modelo 3D. En vez de modelar a todo el pueblo, **cada diálogo
+ocurre sobre una imagen 2D estática**, como en *No, I'm Not a Human* y *MOLDRISE*. El jugador anda por Valdara en 3D;
+al llamar a una puerta o acercarse a alguien, la pantalla pasa a la imagen y se habla sobre ella.
 
-| Cómo | Quién |
-|---|---|
-| Con modelo | Fred (ya existe). Para después de la demo, por orden: Elena, Remedios, un hombre con mono blanco y máscara, un soldado |
-| Tras una puerta o un postigo | Maruja y Eusebio, los visitantes de la noche (mirilla: un círculo), Remedios cuando `pueblo` es bajo |
-| Tras una reja o un cristal | Remedios en la tienda (vela), Salcedo en la ventanilla (unas manos y una gorra de plato) |
-| Silueta con luz detrás | Elena tras el biombo de la consulta, los hombres del cordón contra los faros, Mara Ríos contra los focos del convoy |
-| Solo voz | Salcedo, la voz de Vértice, Varela (domingo), quien vaya en la furgoneta durante el negro |
+- La imagen enseña al otro **a través de algo**: la reja del mostrador, un biombo con una lámpara detrás, la gatera
+  de una puerta, el círculo de la mirilla, el contraluz de unos faros. Encaja con el listón («casi nunca se les ve
+  enteros») y hace que la única cara que se ve de cerca pese.
+- La versión «infectado» es la misma imagen con dos o tres cambios pequeños: la vela apagada, un paso fuera de la
+  luz, la cabeza ladeada hacia el monte. Es la señal del cuerpo y de la luz cálida, puesta donde el jugador puede
+  mirarla con calma.
+- Solo voz, sin imagen de persona: Salcedo por la emisora, la voz de Vértice, Varela, y quien vaya en la furgoneta
+  durante el negro.
+- Si falta una imagen, el diálogo funciona igual sobre una tarjeta oscura: la demo no depende de tenerlas todas.
+
+La lista de imágenes, con qué se ve en cada una, sus variantes y su prioridad, está en `guion/IMAGENES.md`: 26 imágenes
+base, 15 de ellas imprescindibles. Las hace una persona.
 
 ## 7. Personajes: ficha estratégica
 
@@ -297,12 +302,17 @@ Para el hilo `caminos`, con cambios mínimos y marcados. No se toca el contrato 
 
 ## 11. Lo que Josemi tiene que aprobar
 
+**Aprobado el 1/12/2026:**
+
 1. Las tres paradas por día en Valdara.
-2. La señal del infectado en tres niveles y «lo que supo Manuel, lo sabe la niebla».
+2. La señal del infectado en tres niveles (el cuerpo, la luz cálida, lo que saben) y «lo que supo Manuel, lo sabe la niebla».
 3. La bombilla del porche como lo que decide si un infectado llega hablando o cazando.
-4. Las etapas: quién caza y cuándo.
-5. Maruja y Eusebio como «el vecino» del viernes, y Eusebio como artillero de la voladura.
-6. Que casi todas las conversaciones de la demo sean «a través de algo».
+4. Los diálogos sobre una imagen 2D estática (apartado 6), en lugar de modelar a los personajes.
+
+**Pendiente:**
+
+5. Las etapas: quién caza y cuándo (apartado 5).
+6. Maruja y Eusebio como «el vecino» del viernes, y Eusebio como artillero de la voladura.
 7. Que Mara Ríos cierre la demo y que la última voz sea la de Varela.
 8. El tratamiento de `umbral_radio` (lo exige el canon; ya estaba pendiente en el hilo de finales).
 
@@ -316,6 +326,6 @@ Para el hilo `caminos`, con cambios mínimos y marcados. No se toca el contrato 
 | `infectados` | El apartado 5 (etapas, bombilla, mirilla) y los eventos `noche_tejado`, `noche_mirilla`, `noche_luz_baja`, `noche_generador` |
 | `animo` | `umbral_radio`, `noche_ventana`, `noche_cama_vacia` y las cartas de pensamientos (se diseñan en la versión 2) |
 | `guardado-menu` | `demo_cierre` y el aviso de contenido |
-| `dialogos` (ya hecho) | `fred_julian`, `fred_plan`, `fred_valla`, `salcedo_manana`, `puerta_hablar`, `mara_llegada`, la voz: un hilo nuevo, cuando se apruebe esto |
+| `dialogos-2` (hilo nuevo, por lanzar) | Que la pantalla de diálogo enseñe la imagen 2D (campo `imagen`, `Assets/Resources/Retratos/`), y los diálogos `fred_julian`, `fred_plan`, `fred_valla`, `salcedo_manana`, `puerta_hablar`, `mara_llegada` y la voz |
 
 Cada texto escrito vuelve al coordinador, que lo compara con su ficha antes de darlo por `revisado`.

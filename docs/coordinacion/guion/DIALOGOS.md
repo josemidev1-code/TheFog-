@@ -13,6 +13,7 @@ coordinador para revisarlo. Todas están en estado `diseñado`, salvo `fred_porc
 - **Hoy / Eco:** lo que se nota el mismo día y lo que vuelve más adelante.
 - **Infectado:** cómo cambia si la otra persona lo está.
 - **Línea ancla:** una frase que fija la voz. No es el texto final.
+- **Imagen:** cada diálogo ocurre sobre una imagen 2D estática (decisión de Josemi). Lo que cada ficha describe como «se ve…» es lo que enseña su imagen; los ids están en `IMAGENES.md` y van en el campo `"imagen"` del JSON.
 
 Regla de todas: cada ficha lee al menos dos recuerdos y escribe al menos uno. Opciones de ocho palabras como mucho.
 
