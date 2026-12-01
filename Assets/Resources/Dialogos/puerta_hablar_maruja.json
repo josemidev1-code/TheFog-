@@ -1,0 +1,362 @@
+{
+ "id": "puerta_hablar_maruja",
+ "_nota": "D17 del guion maestro (DIALOGOS.md): hablar antes de abrir. Lo abre la puerta de noche del motor («Hablar por la puerta», EngancheDialogos2), solo con la bombilla del porche encendida (con la bombilla apagada no hay conversación: noche_mirilla), una vez por visita; al acabar vuelven a llamar y se decide en la puerta del motor (abrir · manta · no abrir), que pone las banderas por vecino. Cabe una pregunta: «¿Qué quieres?» (el trato), «¿De dónde vienes?» (el fondo), «¿Quién sabe que estás aquí?» (lo que el pueblo sabe; a veces, quién le manda) y, con la bombilla, «Ponte en la luz» (un sano se pone; un infectado da una razón para no ponerse). Infectado: contexto «infectado» (el estado del visitante en el motor) y su imagen de mirilla «_infectado/a»: llega como persona, un paso fuera de la luz, y empuja hacia el frío, la oscuridad o el monte. «Lo que saben» (apartado 5): si hay un hecho con testigo infectado, el visitante infectado lo deja caer aunque no estuviera; un sano nunca. La frase de t_dosis es de la ficha; las de los otros cinco testigos, de este hilo. Escribe hablo_puerta_<vecino> y c_callo. Maruja (sábado): solo si eusebio_delatado o trato con la voz; pide saber dónde está Eusebio, ofrece la cartilla de artillero (bandera cartilla_artillero, la misma de D10). PENDIENTE: Maruja no es vecina del motor (Resources/Vecinos), así que la puerta de noche no la trae todavía: hace falta que el motor la añada como visitante del sábado con esas condiciones. Canon de Maruja y Eusebio: propuesta pendiente (apartado 11, punto 6).",
+ "imagen": "mirilla_maruja",
+ "inicio": "inicio",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "inicio",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "lleg_i"
+    }
+   ],
+   "siguiente": "lleg"
+  },
+  {
+   "id": "lleg",
+   "texto": "Maruja, con una cartilla en la mano. Lleva la bata del revés y no se ha dado cuenta.",
+   "pensamiento": true,
+   "imagen": "mirilla_maruja",
+   "siguiente": "mem"
+  },
+  {
+   "id": "lleg_i",
+   "texto": "Maruja, con una cartilla en la mano, fuera de la luz.",
+   "pensamiento": true,
+   "imagen": "mirilla_maruja",
+   "siguiente": "mem"
+  },
+  {
+   "id": "mem",
+   "desvios": [],
+   "siguiente": "sal"
+  },
+  {
+   "id": "sal",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "sal_i"
+    }
+   ],
+   "siguiente": "sal_s"
+  },
+  {
+   "id": "sal_s",
+   "hablante": "MARUJA",
+   "texto": "¿Dónde se lo han llevado?",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "sal_i",
+   "hablante": "MARUJA",
+   "texto": "¿Dónde se lo han llevado?",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "saben",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_dosis:infectado"
+     ],
+     "siguiente": "sabe_t_dosis"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_cuaderno:infectado"
+     ],
+     "siguiente": "sabe_t_cuaderno"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_cinta:infectado"
+     ],
+     "siguiente": "sabe_t_cinta"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_trato_voz:infectado"
+     ],
+     "siguiente": "sabe_t_trato_voz"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_echo_a_alguien:infectado"
+     ],
+     "siguiente": "sabe_t_echo_a_alguien"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_fragmento:infectado"
+     ],
+     "siguiente": "sabe_t_fragmento"
+    }
+   ],
+   "siguiente": "pregunta"
+  },
+  {
+   "id": "sabe_t_dosis",
+   "hablante": "MARUJA",
+   "texto": "Has hecho bien dándole la ampolla al crío.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_cuaderno",
+   "hablante": "MARUJA",
+   "texto": "¿Has leído ya lo de tu abuelo? Esa letra cuesta, con las prisas que tenía.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_cinta",
+   "hablante": "MARUJA",
+   "texto": "Esa cinta que guardas no la mires de noche.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_trato_voz",
+   "hablante": "MARUJA",
+   "texto": "Los bidones del poste cuatro. ¿Pesaban mucho?",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_echo_a_alguien",
+   "hablante": "MARUJA",
+   "texto": "Al otro lo echaste. Hacía frío esa noche, ¿verdad?",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_fragmento",
+   "hablante": "MARUJA",
+   "texto": "Lo que trajiste del sótano está caliente. Tócalo y verás.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_p",
+   "texto": "Eso no lo ha visto. No estaba. Nadie que estuviera fuera lo ha podido ver.",
+   "pensamiento": true,
+   "siguiente": "pregunta"
+  },
+  {
+   "id": "pregunta",
+   "texto": "Cabe una pregunta. Luego volverán a llamar.",
+   "pensamiento": true,
+   "tiempo": 15,
+   "porDefecto": "calla",
+   "opciones": [
+    {
+     "id": "que",
+     "texto": "¿Qué quieres?",
+     "efectos": [
+      "bandera:hablo_puerta_maruja"
+     ],
+     "siguiente": "r_que"
+    },
+    {
+     "id": "donde",
+     "texto": "¿De dónde vienes?",
+     "efectos": [
+      "bandera:hablo_puerta_maruja"
+     ],
+     "siguiente": "r_donde"
+    },
+    {
+     "id": "quien",
+     "texto": "¿Quién sabe que estás aquí?",
+     "efectos": [
+      "bandera:hablo_puerta_maruja"
+     ],
+     "siguiente": "r_quien"
+    },
+    {
+     "id": "luz",
+     "texto": "Ponte en la luz.",
+     "condiciones": [
+      "bandera:luz_porche"
+     ],
+     "efectos": [
+      "bandera:hablo_puerta_maruja"
+     ],
+     "siguiente": "r_luz"
+    },
+    {
+     "id": "calla",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "r_calla"
+    }
+   ]
+  },
+  {
+   "id": "r_que",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_que_i0"
+    }
+   ],
+   "siguiente": "r_que_s0"
+  },
+  {
+   "id": "r_que_s0",
+   "hablante": "MARUJA",
+   "texto": "Saber dónde está. Se lo llevaron en una furgoneta blanca, envuelto, como un colchón.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "r_que_s1",
+   "efectos": [
+    "bandera:cartilla_artillero"
+   ]
+  },
+  {
+   "id": "r_que_s1",
+   "hablante": "MARUJA",
+   "texto": "Tenga. Es su cartilla. La carga la apuntaba él, de su mano.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_que_i0",
+   "hablante": "MARUJA",
+   "texto": "Saber dónde está. Tenga. Es su cartilla.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe",
+   "efectos": [
+    "bandera:cartilla_artillero"
+   ]
+  },
+  {
+   "id": "r_donde",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_donde_i0"
+    }
+   ],
+   "siguiente": "r_donde_s0"
+  },
+  {
+   "id": "r_donde_s0",
+   "hablante": "MARUJA",
+   "texto": "De casa. Ya no es casa: han precintado la puerta y el brasero está en la calle, frío.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_donde_i0",
+   "hablante": "MARUJA",
+   "texto": "De casa. Ya no es casa.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_quien",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_quien_i0"
+    }
+   ],
+   "siguiente": "r_quien_s0"
+  },
+  {
+   "id": "r_quien_s0",
+   "hablante": "MARUJA",
+   "texto": "Usted. Usted lo sabía, ¿verdad? Alguien se lo dijo al cabo.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_quien_i0",
+   "hablante": "MARUJA",
+   "texto": "Usted lo sabía.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_luz",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_luz_i0"
+    }
+   ],
+   "siguiente": "r_luz_s0"
+  },
+  {
+   "id": "r_luz_s0",
+   "texto": "Se pone. No sé si me ve. Mira la bombilla como si fuera la del brasero.",
+   "pensamiento": true,
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_luz_i0",
+   "texto": "No se mueve.",
+   "pensamiento": true,
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_calla",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_calla_i0"
+    }
+   ],
+   "siguiente": "r_calla_s0"
+  },
+  {
+   "id": "r_calla_s0",
+   "hablante": "MARUJA",
+   "texto": "Con el brasero se le pasaba. Mientras había brasa, era él.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_calla_i0",
+   "hablante": "MARUJA",
+   "texto": "Mientras había brasa, era él.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "golpe",
+   "texto": "Vuelven a llamar. Dos golpes, más despacio que antes.",
+   "pensamiento": true,
+   "ambiente": "golpe",
+   "final": "hablado"
+  }
+ ]
+}

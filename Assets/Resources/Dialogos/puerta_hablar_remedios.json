@@ -1,0 +1,413 @@
+{
+ "id": "puerta_hablar_remedios",
+ "_nota": "D17 del guion maestro (DIALOGOS.md): hablar antes de abrir. Lo abre la puerta de noche del motor («Hablar por la puerta», EngancheDialogos2), solo con la bombilla del porche encendida (con la bombilla apagada no hay conversación: noche_mirilla), una vez por visita; al acabar vuelven a llamar y se decide en la puerta del motor (abrir · manta · no abrir), que pone las banderas por vecino. Cabe una pregunta: «¿Qué quieres?» (el trato), «¿De dónde vienes?» (el fondo), «¿Quién sabe que estás aquí?» (lo que el pueblo sabe; a veces, quién le manda) y, con la bombilla, «Ponte en la luz» (un sano se pone; un infectado da una razón para no ponerse). Infectado: contexto «infectado» (el estado del visitante en el motor) y su imagen de mirilla «_infectado/a»: llega como persona, un paso fuera de la luz, y empuja hacia el frío, la oscuridad o el monte. «Lo que saben» (apartado 5): si hay un hecho con testigo infectado, el visitante infectado lo deja caer aunque no estuviera; un sano nunca. La frase de t_dosis es de la ficha; las de los otros cinco testigos, de este hilo. Escribe hablo_puerta_<vecino> y c_callo. Remedios: pide cama, ofrece comida y lo del 79; sana pregunta si ha cenado; infectada, Anselmo y «acompáñame, que está oscuro». Memoria: fiado_remedios («Vengo a cobrar, hijo.»), remedios_fuera (no llama: se sienta en el escalón). remedios_rehuye_luz es la misma bandera que pone D08.",
+ "imagen": "mirilla_remedios",
+ "inicio": "inicio",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "inicio",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "lleg_i"
+    }
+   ],
+   "siguiente": "lleg"
+  },
+  {
+   "id": "lleg",
+   "texto": "Remedios, con la bata de la tienda debajo del abrigo y una bolsa de red. Se ha puesto justo debajo de la bombilla.",
+   "pensamiento": true,
+   "imagen": "mirilla_remedios",
+   "siguiente": "mem"
+  },
+  {
+   "id": "lleg_i",
+   "texto": "Remedios, con la bata y la bolsa. Se ha quedado un paso fuera de la luz, donde el porche ya es niebla.",
+   "pensamiento": true,
+   "imagen": "mirilla_remedios_infectada",
+   "siguiente": "mem"
+  },
+  {
+   "id": "mem",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:remedios_fuera"
+     ],
+     "siguiente": "m_fuera_0"
+    },
+    {
+     "condiciones": [
+      "bandera:fiado_remedios"
+     ],
+     "siguiente": "m_fiado_0"
+    }
+   ],
+   "siguiente": "sal"
+  },
+  {
+   "id": "m_fuera_0",
+   "texto": "No llama. Se ha sentado en el escalón, de espaldas a la puerta, con la bolsa en las rodillas.",
+   "pensamiento": true,
+   "siguiente": "m_fuera_1"
+  },
+  {
+   "id": "m_fuera_1",
+   "hablante": "REMEDIOS",
+   "texto": "No te molesto. Me siento un rato y me voy, que en mi casa no se puede estar.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "m_fiado_0",
+   "hablante": "REMEDIOS",
+   "texto": "Vengo a cobrar, hijo.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "m_fiado_1"
+  },
+  {
+   "id": "m_fiado_1",
+   "hablante": "REMEDIOS",
+   "texto": "Lo de las pilas y las latas. En una noche de cama, y quedamos en paz.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "sal",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "sal_i"
+    }
+   ],
+   "siguiente": "sal_s"
+  },
+  {
+   "id": "sal_s",
+   "hablante": "REMEDIOS",
+   "texto": "Hijo, ¿has cenado? Te veo la luz desde la cuesta y digo: ese no ha cenado.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "sal_i",
+   "hablante": "REMEDIOS",
+   "texto": "Anselmo no ha vuelto del turno.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "saben"
+  },
+  {
+   "id": "saben",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_dosis:infectado"
+     ],
+     "siguiente": "sabe_t_dosis"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_cuaderno:infectado"
+     ],
+     "siguiente": "sabe_t_cuaderno"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_cinta:infectado"
+     ],
+     "siguiente": "sabe_t_cinta"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_trato_voz:infectado"
+     ],
+     "siguiente": "sabe_t_trato_voz"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_echo_a_alguien:infectado"
+     ],
+     "siguiente": "sabe_t_echo_a_alguien"
+    },
+    {
+     "condiciones": [
+      "contexto:infectado",
+      "testigo:t_fragmento:infectado"
+     ],
+     "siguiente": "sabe_t_fragmento"
+    }
+   ],
+   "siguiente": "pregunta"
+  },
+  {
+   "id": "sabe_t_dosis",
+   "hablante": "REMEDIOS",
+   "texto": "Has hecho bien dándole la ampolla al crío.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_cuaderno",
+   "hablante": "REMEDIOS",
+   "texto": "¿Has leído ya lo de tu abuelo? Esa letra cuesta, con las prisas que tenía.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_cinta",
+   "hablante": "REMEDIOS",
+   "texto": "Esa cinta que guardas no la mires de noche.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_trato_voz",
+   "hablante": "REMEDIOS",
+   "texto": "Los bidones del poste cuatro. ¿Pesaban mucho?",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_echo_a_alguien",
+   "hablante": "REMEDIOS",
+   "texto": "Al otro lo echaste. Hacía frío esa noche, ¿verdad?",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_t_fragmento",
+   "hablante": "REMEDIOS",
+   "texto": "Lo que trajiste del sótano está caliente. Tócalo y verás.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "sabe_p"
+  },
+  {
+   "id": "sabe_p",
+   "texto": "Eso no lo ha visto. No estaba. Nadie que estuviera fuera lo ha podido ver.",
+   "pensamiento": true,
+   "siguiente": "pregunta"
+  },
+  {
+   "id": "pregunta",
+   "texto": "Cabe una pregunta. Luego volverán a llamar.",
+   "pensamiento": true,
+   "tiempo": 15,
+   "porDefecto": "calla",
+   "opciones": [
+    {
+     "id": "que",
+     "texto": "¿Qué quieres?",
+     "efectos": [
+      "bandera:hablo_puerta_remedios"
+     ],
+     "siguiente": "r_que"
+    },
+    {
+     "id": "donde",
+     "texto": "¿De dónde vienes?",
+     "efectos": [
+      "bandera:hablo_puerta_remedios"
+     ],
+     "siguiente": "r_donde"
+    },
+    {
+     "id": "quien",
+     "texto": "¿Quién sabe que estás aquí?",
+     "efectos": [
+      "bandera:hablo_puerta_remedios"
+     ],
+     "siguiente": "r_quien"
+    },
+    {
+     "id": "luz",
+     "texto": "Ponte en la luz.",
+     "condiciones": [
+      "bandera:luz_porche"
+     ],
+     "efectos": [
+      "bandera:hablo_puerta_remedios"
+     ],
+     "siguiente": "r_luz"
+    },
+    {
+     "id": "calla",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "r_calla"
+    }
+   ]
+  },
+  {
+   "id": "r_que",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_que_i0"
+    }
+   ],
+   "siguiente": "r_que_s0"
+  },
+  {
+   "id": "r_que_s0",
+   "hablante": "REMEDIOS",
+   "texto": "Una cama. Una noche, que la persiana de la tienda no cierra y por debajo entra la niebla.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "r_que_s1"
+  },
+  {
+   "id": "r_que_s1",
+   "hablante": "REMEDIOS",
+   "texto": "Traigo latas. Y lo del 79, si lo quieres oír, que ya va siendo hora.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_que_i0",
+   "hablante": "REMEDIOS",
+   "texto": "Que me acompañes a casa, hijo, que está oscuro. Hasta la cuesta, nada más.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_donde",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_donde_i0"
+    }
+   ],
+   "siguiente": "r_donde_s0"
+  },
+  {
+   "id": "r_donde_s0",
+   "hablante": "REMEDIOS",
+   "texto": "De la tienda. He echado la persiana a las cuatro: ya no viene nadie, y el que viene no paga.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_donde_i0",
+   "hablante": "REMEDIOS",
+   "texto": "De Las Peñas. De subirle la cena a Anselmo.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "r_donde_i1"
+  },
+  {
+   "id": "r_donde_i1",
+   "hablante": "REMEDIOS",
+   "texto": "No ha querido. Dice que arriba no se pasa hambre.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_quien",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_quien_i0"
+    }
+   ],
+   "siguiente": "r_quien_s0"
+  },
+  {
+   "id": "r_quien_s0",
+   "hablante": "REMEDIOS",
+   "texto": "Media calle Mayor. Si mañana no abro, preguntarán por ti. Eso tenlo en cuenta.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_quien_i0",
+   "hablante": "REMEDIOS",
+   "texto": "Él lo sabe. Me ha dicho que suba yo, que a mí me abres.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_luz",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_luz_i0"
+    }
+   ],
+   "siguiente": "r_luz_s0"
+  },
+  {
+   "id": "r_luz_s0",
+   "texto": "Da un paso. La bombilla le pone la cara amarilla y vieja. Parpadea, pero no se aparta.",
+   "pensamiento": true,
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_luz_i0",
+   "hablante": "REMEDIOS",
+   "texto": "Esa luz gasta mucho, hijo. Apágala, que yo te veo igual.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "r_luz_i1",
+   "efectos": [
+    "bandera:remedios_rehuye_luz"
+   ]
+  },
+  {
+   "id": "r_luz_i1",
+   "texto": "No se mueve de donde está.",
+   "pensamiento": true,
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_calla",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:infectado"
+     ],
+     "siguiente": "r_calla_i0"
+    }
+   ],
+   "siguiente": "r_calla_s0"
+  },
+  {
+   "id": "r_calla_s0",
+   "hablante": "REMEDIOS",
+   "texto": "¿Daniel? ¿Estás ahí, hijo?",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "r_calla_i0",
+   "hablante": "REMEDIOS",
+   "texto": "Ya sé que estás ahí. Se te oye respirar.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "golpe"
+  },
+  {
+   "id": "golpe",
+   "texto": "Vuelven a llamar. Dos golpes, más despacio que antes.",
+   "pensamiento": true,
+   "ambiente": "golpe",
+   "final": "hablado"
+  }
+ ]
+}

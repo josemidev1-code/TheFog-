@@ -27,7 +27,12 @@
   "obligatoria": false,
   "soloEncadenada": false,
   "texto": "A las dos y diez, la emisora cambia sola de ruido. Una voz de hombre, sin indicativo, tranquila como quien lee la lista de la compra.\n\n«Torre. Mantenga la corriente. No interrumpan.»\n\nSe repite a las dos y doce. Igual. Con la misma respiración en el mismo sitio.",
-  "matices": [],
+  "matices": [
+    {
+      "condiciones": [],
+      "texto": "Eso no es un radioaficionado. Eso es alguien que ha hecho guardias."
+    }
+  ],
   "opciones": [
     {
       "texto": "Contestar",
@@ -61,6 +66,22 @@
       "resultado": "Giro la rueda hasta el fondo. El piloto sigue verde. La voz sigue, sin sonido, en la aguja que se mueve.",
       "abre": "voz_trato",
       "retraso": 1
+    },
+    {
+      "texto": "«Identifíquese. Indicativo y unidad.»",
+      "condiciones": [],
+      "visibleSi": [
+        "bandera:d_mili"
+      ],
+      "efectos": [
+        "bandera:hablo_con_voz",
+        "bandera:voz_indicativo",
+        "bandera:media_p_voladura",
+        "si(bandera:vio_cajas):pieza:p_voladura"
+      ],
+      "resultado": "Lo digo como en maniobras, sin pensarlo. Al otro lado, la costumbre contesta antes que la cabeza: «Aquí Vértice, turno de no…» Chasquido. Luego, otra vez tranquila: «Mantenga la corriente, torre.»",
+      "abre": "voz_trato",
+      "retraso": 1
     }
   ],
   "presionSegundos": 0,
@@ -68,5 +89,6 @@
   "sonido": "Ruido blanco que se abre en una voz demasiado tranquila. Repetición exacta, con la respiración en el mismo sitio.",
   "ambiente": "Cocina, de noche. La aguja del dial temblando con cada palabra.",
   "alucinacion": false,
-  "nota": "Canon: la voz «mantenga la corriente… no interrumpan» es el turno de noche de Vértice. Silenciosa: contestar hace que la voz sepa quién eres."
+  "nota": "Canon: la voz «mantenga la corriente… no interrumpan» es el turno de noche de Vértice. Silenciosa: contestar hace que la voz sepa quién eres. Hilo diálogos 2 (D18 y PASADO_DANIEL): la frase suelta de la primera vez que oye a la voz («Eso no es un radioaficionado…», d_mili) va como matiz; con d_mili, la opción «Identifíquese. Indicativo y unidad.»: la voz empieza a decir «Vértice» y se corta (media p_voladura: bandera media_p_voladura; la pieza entera, si además vio las cajas de la noche, vio_cajas; interpretación de este hilo). Imagen emisora_canal5.",
+  "imagen": "emisora_canal5"
 }

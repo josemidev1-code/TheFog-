@@ -19,10 +19,11 @@ DIALOGOS = ["fred_julian", "fred_plan", "fred_valla", "salcedo_manana", "mara_ll
             "puerta_hablar_remedios", "puerta_hablar_tomas", "puerta_hablar_matias", "puerta_hablar_pilar",
             "puerta_hablar_elena", "puerta_hablar_maruja", "puerta_hablar_fred"]
 CARTAS_DLG = ["dlg_fred_julian", "dlg_fred_julian_tarde", "dlg_fred_plan", "dlg_salcedo_manana", "dlg_salcedo_manana_sabado", "dlg_mara_llegada"]
-# IMAGENES.md: las de los diálogos de este hilo.
+# IMAGENES.md: las de los diálogos de este hilo (más mirilla_fred, que se pide: IMAGENES.md no la tiene).
 ct.IMAGENES |= set("""fred_cocina fred_escalon fred_bar fred_valla emisora emisora_canal5 mara_control
 mirilla_remedios mirilla_remedios_infectada mirilla_tomas mirilla_tomas_infectado mirilla_matias mirilla_matias_infectado
-mirilla_pilar mirilla_pilar_infectada mirilla_elena mirilla_maruja mirilla_ojo""".split())
+mirilla_pilar mirilla_pilar_infectada mirilla_elena mirilla_maruja mirilla_ojo
+mirilla_fred""".split())
 
 
 def main():
