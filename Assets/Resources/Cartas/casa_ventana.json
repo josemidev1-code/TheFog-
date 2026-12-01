@@ -19,13 +19,21 @@
   "obligatoria": false,
   "soloEncadenada": false,
   "texto": "La ventana del cuarto está abierta. La cerré esta mañana. Estoy seguro.\n\nEn el alféizar, una mancha de humedad del tamaño de una mano. Las cortinas de tiras se mueven, y no hace viento.",
-  "matices": [],
+  "matices": [
+    {
+      "condiciones": [
+        "cuartel:infectado>=1"
+      ],
+      "texto": "El pestillo no está forzado. Está corrido, por dentro. Esta mañana yo no era el único en casa."
+    }
+  ],
   "opciones": [
     {
       "texto": "Cerrarla y no pensar",
       "condiciones": [],
       "efectos": [
-        "bandera:ventana_sin_revisar"
+        "bandera:ventana_sin_revisar",
+        "si(cuartel:infectado>=1):bandera:ventana_desde_dentro"
       ],
       "resultado": "La cierro. Echo el pestillo. Me hago un café y no pienso.",
       "abre": "",
@@ -38,7 +46,8 @@
       ],
       "efectos": [
         "recurso:pilas-1",
-        "bandera:reviso_casa"
+        "bandera:reviso_casa",
+        "si(cuartel:infectado>=1):bandera:ventana_desde_dentro"
       ],
       "resultado": "Debajo de la cama, nada. En el armario, mi ropa, oliendo a tierra. En la leñera, la leña apilada distinta, como un nido. Templada.",
       "abre": "",
@@ -49,7 +58,8 @@
       "condiciones": [],
       "efectos": [
         "medida:exposicion+1",
-        "bandera:ventana_abierta"
+        "bandera:ventana_abierta",
+        "si(cuartel:infectado>=1):bandera:ventana_desde_dentro"
       ],
       "resultado": "Que se ventile. Esta noche el cuarto huele a monte.",
       "abre": "",
@@ -61,5 +71,5 @@
   "sonido": "Las cortinas de tiras chocando entre sí. Fuera, nada.",
   "ambiente": "Cuarto pequeño, techo bajo, la mancha de humedad del rincón un poco más grande que ayer.",
   "alucinacion": false,
-  "nota": "Silenciosa: si no se revisa, los golpes de puerta_dos_golpes vienen de la leñera."
+  "nota": "Silenciosa: si no se revisa, los golpes de puerta_dos_golpes vienen de la leñera. Guion maestro (tabla A): si hay dentro alguien infectado, la ventana se abrió desde dentro; deja ventana_desde_dentro para enlazar con noche_ventana."
 }

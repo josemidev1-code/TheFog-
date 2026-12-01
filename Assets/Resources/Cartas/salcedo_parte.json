@@ -16,7 +16,14 @@
   "obligatoria": true,
   "soloEncadenada": false,
   "texto": "La emisora, a las ocho. «Torre del monte, aquí Policía Municipal de Valdara, cabo Salcedo. ¿Me recibe? Cambio.»\n\nEl puente de La Carbonera está cortado por la niebla, el teléfono no da línea y el coche de línea de las siete no ha subido. «Esta noche la luz de la torre se apagó. A las cuatro. ¿Incidencias? Cambio.»",
-  "matices": [],
+  "matices": [
+    {
+      "condiciones": [
+        "vecino:fred:dentro"
+      ],
+      "texto": "Detrás de mí, Fred tose. Una tos corta, de mina. Salcedo deja la frase a medias.\n\n«¿Estás solo?»"
+    }
+  ],
   "opciones": [
     {
       "texto": "Contarle lo del apagón",
@@ -29,7 +36,20 @@
       ],
       "resultado": "Se lo cuento: el despertador, el silencio, el generador. «Recibido.» Lo oigo escribir. «¿Y por qué tiene que estar encendida la torre, Daniel?» No lo sé. Se lo digo.",
       "abre": "",
-      "retraso": 0
+      "retraso": 0,
+      "variantes": [
+        {
+          "condiciones": [
+            "vecino:fred:dentro"
+          ],
+          "texto": "",
+          "resultado": "Se lo cuento: el despertador, el silencio, el generador. Y que solo no: un hombre cojo que llamó a las cuatro y media. «Fred.» Lo dice él, no yo. Lo oigo escribir. «¿Y por qué tiene que estar encendida la torre, Daniel?» No lo sé. Se lo digo.",
+          "efectos": [],
+          "sustituyeEfectos": false,
+          "abre": "",
+          "retraso": 0
+        }
+      ]
     },
     {
       "texto": "«Sin novedad»",
@@ -40,7 +60,23 @@
       ],
       "resultado": "«Recibido. Sin novedad.» Tarda en cortar. Como si esperara otra cosa.",
       "abre": "",
-      "retraso": 0
+      "retraso": 0,
+      "variantes": [
+        {
+          "condiciones": [
+            "vecino:fred:dentro"
+          ],
+          "texto": "",
+          "resultado": "«Sin novedad. Solo.» Fred me mira desde la silla. No vuelve a toser. «Recibido.» Salcedo tarda en cortar. Los dos hemos oído lo mismo.",
+          "efectos": [
+            "bandera:mintio_salcedo",
+            "cuenta:c_mintio+1"
+          ],
+          "sustituyeEfectos": false,
+          "abre": "",
+          "retraso": 0
+        }
+      ]
     },
     {
       "texto": "Preguntar por el coche de línea",
@@ -51,7 +87,22 @@
       ],
       "resultado": "«No sube desde el miércoles. El conductor es de Ponferrada.» Una pausa. «Bueno. Era.»",
       "abre": "",
-      "retraso": 0
+      "retraso": 0,
+      "variantes": [
+        {
+          "condiciones": [
+            "vecino:fred:dentro"
+          ],
+          "texto": "",
+          "resultado": "A eso no contesto. Pregunto por el coche de línea. «No sube desde el miércoles. El conductor es de Ponferrada.» Una pausa. «Bueno. Era.» De la tos no vuelve a preguntar. La apunta: se oye el lápiz.",
+          "efectos": [
+            "cuenta:c_callo+1"
+          ],
+          "sustituyeEfectos": false,
+          "abre": "",
+          "retraso": 0
+        }
+      ]
     }
   ],
   "presionSegundos": 0,
@@ -59,5 +110,5 @@
   "sonido": "La emisora con soplido. La voz de Salcedo, demasiado alta, de quien no se fía del aparato.",
   "ambiente": "Torre, mañana gris. Por los cristales, el valle tapado como un cuenco de leche agria.",
   "alucinacion": false,
-  "nota": "Canon: Salcedo, Policía Municipal, honrado, habla con Daniel por la emisora."
+  "nota": "Canon: Salcedo, Policía Municipal, honrado, habla con Daniel por la emisora. Guion maestro (tabla A y D05): con Fred dentro, Salcedo le oye toser y pregunta «¿Estás solo?»; cada opción contesta también a eso (decir que está solo es mentir: mintio_salcedo y c_mintio)."
 }

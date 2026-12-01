@@ -1,0 +1,470 @@
+ANTES · demo de 3 días · datos del commit 095c6ec, medidos con el simulador final. 10.000 semillas.
+== Datos: 35 cartas, 6 vecinos, 0 errores
+== PARTIDA CORTADA EN EL DÍA 3 (--dias): los finales no se aplican; valen la variedad y las medidas
+== Pruebas de la gramática ampliada (hilo caminos): 126/126 bien
+== Otros datos (diálogos, integración, finales…): 319 condiciones y efectos leídos con la gramática del motor, 0 no válidos
+
+== 10000 partidas de 3 días, decisiones al azar
+
+-- Cartas (partidas en que sale):
+      0.0 %  abuelo_casa_vaciada    [radio/identidad]  <- NUNCA SALE
+      0.0 %  camaras_niebla         [camaras/recursos]  <- NUNCA SALE
+      0.0 %  cierre_parte           [casa/identidad]  <- NUNCA SALE
+      0.0 %  puerta_dos_golpes      [puerta/confianza]  <- NUNCA SALE
+      0.0 %  alu_voz_abuelo         [radio/cotidiana]
+      0.0 %  alu_camara             [camaras/cotidiana]
+      0.1 %  alu_foto               [casa/identidad]
+      1.4 %  noche_sola_sofia       [casa/identidad]
+      1.6 %  noche_sola_cena        [casa/cotidiana]
+      1.7 %  noche_sola_espejo      [casa/identidad]
+      9.7 %  dilema_dosis           [radio/dilema]
+     28.7 %  eco_salcedo_llamo      [radio/cotidiana]
+     30.6 %  abuelo_cuaderno        [cadena/identidad]
+     38.4 %  voz_trato              [radio/dilema]
+     45.1 %  elena_manuel           [personaje/confianza]
+     46.2 %  casa_ventana           [casa/silenciosa]
+     46.7 %  eco_figura_03          [personaje/identidad]
+     56.5 %  camaras_cajas          [camaras/identidad]
+     63.3 %  voz_canal5             [radio/silenciosa]
+     65.5 %  camaras_figura_03      [camaras/silenciosa]
+     65.5 %  radio_noche            [radio/silenciosa]
+     66.5 %  salcedo_jeeps          [radio/identidad]
+     67.9 %  exterior_pueblo        [exterior/recursos]
+     69.0 %  exterior_lena          [exterior/cotidiana]
+     75.4 %  fred_valla             [cadena/dilema]
+     87.8 %  manana_huellas         [casa/identidad]
+     89.7 %  exterior_gasolinera    [exterior/recursos]
+     92.8 %  abuelo_sotano          [cadena/recursos]
+     96.8 %  elena_dispensario      [radio/dilema]
+    100.0 %  abuelo_llave           [casa/silenciosa]
+    100.0 %  casa_luz_porche        [casa/silenciosa]
+    100.0 %  fred_julian_1          [personaje/confianza]
+    100.0 %  fred_julian_2          [cadena/confianza]
+    100.0 %  fred_porche            [puerta/confianza]
+    100.0 %  salcedo_parte          [radio/cotidiana]
+   Media de cartas por partida: 17.5
+
+-- Recursos (partidas en que llega a 0 alguna vez · media final · mín–máx final):
+   gasolina    38.7 % · 1.0 · 0–6
+   pilas        6.5 % · 2.6 · 0–6
+   lena         0.0 % · 2.0 · 1–10  <- NO SE AGOTA NUNCA
+   comida       3.1 % · 4.2 · 0–8
+   mantas      26.6 % · 1.3 · 0–3
+   dosis        -     · 0.2 · 0–1
+
+-- Niebla final:
+   0:    0.0 %  
+   1:   84.6 %  ##########################################
+   2:   15.4 %  #######
+   3:    0.0 %  
+   4:    0.0 %  
+   5:    0.0 %  
+   Torre parada alguna noche: 15.4 %
+
+-- Tipos de decisión (partidas con al menos una):
+   cotidiana    100.0 %   media 2.1 por partida
+   recursos      99.8 %   media 2.5 por partida
+   confianza    100.0 %   media 3.5 por partida
+   silenciosa   100.0 %   media 5.6 por partida
+   dilema        99.6 %   media 2.2 por partida
+   identidad     99.8 %   media 3.3 por partida
+   MÉTRICA: al menos un dilema y una silenciosa: 99.6 %
+   Los seis tipos en la misma partida: 99.1 %
+   Partidas con alguna alucinación: 0.1 %
+
+-- Puerta y vecinos:
+   Visitantes por partida: 6.5 · abiertos 2.9 · comprobaciones 2.6
+   Vecinos idos al final: 0.95 · infectados al final: 1.63
+   Incidente dentro del refugio: 20.6 % · Daniel con la pierna: 9.4 %
+   Presión de tiempo agotada (15 % de las veces que hay prisa): 0.22 por partida
+
+-- Ánimo final (Jugador al azar):
+    0:    0.5 %  
+    1:    0.4 %  
+    2:    0.7 %  
+    3:    1.2 %  
+    4:    1.5 %  
+    5:    2.8 %  #
+    6:    4.3 %  ##
+    7:    8.8 %  ####
+    8:   13.3 %  ######
+    9:   26.8 %  #############
+   10:   39.6 %  ###################
+   Media final 8.6 · llega a ánimo muy bajo (≤ 2) alguna vez: 1.9 %
+
+-- Medidas finales (media · mín–máx):
+   verdad              5.5 · 0–8
+   exposicion          4.3 · 0–10
+   pueblo              0.2 · -8–7
+   fred               -1.4 · -10–7
+   elena               0.8 · -8–10
+   lealtad_vertice     1.4 · 0–9
+   lealtad_gobierno    0.5 · 0–4
+   lealtad_pueblo      1.0 · 0–5
+   animo               8.6 · 0–10
+
+-- Ánimo final (Jugador que nunca abre ni da mantas):
+    0:   17.4 %  ########
+    1:   15.1 %  #######
+    2:   20.9 %  ##########
+    3:   19.0 %  #########
+    4:   14.2 %  #######
+    5:    8.9 %  ####
+    6:    3.5 %  #
+    7:    0.9 %  
+    8:    0.1 %  
+    9:    0.0 %  
+   Media final 2.4 · llega a ánimo muy bajo (≤ 2) alguna vez: 53.4 %
+
+==================================================================
+== VARIEDAD (hilo caminos)
+==================================================================
+
+-- 1. Combinaciones sobre el papel (NO es lo que se siente al jugar):
+   Reparto inicial de vecinos que decide la semilla: 65 (3^4 − 2^4, siempre hay un infectado; Fred y Elena, sanos siempre)
+   Repartos iniciales vistos en 10000 semillas: 65
+   Puntos de decisión por partida: media 25.6 (cartas 19.2 + puerta 6.5); mín–máx 19–32
+   Árbol de decisiones de UNA partida (producto de las opciones que había en cada punto): 10^11.8 de media (mín 10^8.4, máx 10^14.6)
+   Con el reparto inicial: del orden de 10^13.6 recorridos teóricos. Es una cifra de papel: casi todos esos recorridos
+   enseñan las mismas cartas con otra respuesta marcada.
+
+-- 2. Partidas distintas en 10000 semillas, jugador al azar (huellas):
+   Punto de partida (reparto de vecinos + rasgos):     65 distintas de 10000 · efectivo ≈ 43.7 · la más repetida sale 381 veces
+   Completa (cartas + visitantes + decisiones):  10000 distintas de 10000 · sin repeticiones: efectivo > 16.7 millones (95 %) · la más repetida sale 1 vez
+   Secuencia de cartas (qué sale y cuándo):       9050 distintas de 10000 · efectivo ≈ 39.2 mil · la más repetida sale 11 veces
+   Conjunto de cartas (qué sale, sin orden):      4208 distintas de 10000 · efectivo ≈ 2 mil · la más repetida sale 40 veces
+   Lo que se lee (cada carta con la versión de texto y opciones que tocó, sin orden):   9521 distintas de 10000 · efectivo ≈ 93.3 mil · la más repetida sale 5 veces
+   Visitantes (quién llama cada noche):           8767 distintas de 10000 · efectivo ≈ 26.3 mil · la más repetida sale 10 veces
+   Visitantes con las señales que enseñan:        9996 distintas de 10000 · efectivo ≈ 12.5 millones · la más repetida sale 2 veces
+   Decisiones (qué se contestó, en orden):       10000 distintas de 10000 · sin repeticiones: efectivo > 16.7 millones (95 %) · la más repetida sale 1 vez
+   Cómo acaba (final, quién se fue, quién queda dentro, niebla, pierna, incidente):   1494 distintas de 10000 · efectivo ≈ 334 · la más repetida sale 185 veces
+   «Efectivo» = cuántas partidas igual de probables darían estas mismas repeticiones (inverso de Simpson).
+
+-- 3. Lo que pone la SEMILLA sola (mismo jugador en las 10000 semillas; toda la diferencia viene de la semilla):
+   Jugador «primera opción y abre siempre»:
+     secuencia de cartas:   2812 distintas de 10000 · efectivo ≈ 932 · la más repetida sale 75 veces
+     conjunto de cartas:     575 distintas de 10000 · efectivo ≈ 165.9 · la más repetida sale 256 veces
+     visitantes:             839 distintas de 10000 · efectivo ≈ 460.5 · la más repetida sale 73 veces
+     cómo acaba:              10 distintas de 10000 · efectivo ≈ 1.8 · la más repetida sale 7393 veces
+   Jugador «última opción y no abre nunca»:
+     secuencia de cartas:   3965 distintas de 10000 · efectivo ≈ 1.8 mil · la más repetida sale 35 veces
+     conjunto de cartas:    1169 distintas de 10000 · efectivo ≈ 451 · la más repetida sale 94 veces
+     visitantes:            5247 distintas de 10000 · efectivo ≈ 2.7 mil · la más repetida sale 24 veces
+     cómo acaba:              15 distintas de 10000 · efectivo ≈ 5.9 · la más repetida sale 2100 veces
+
+-- 4. Lo que pone el JUGADOR solo (5 semillas fijas, 200 jugadores al azar en cada una; media):
+     secuencias de cartas distintas: 112.0 de 200
+     conjuntos de cartas distintos:  92.0 de 200
+     visitantes distintos:           58.4 de 200
+     formas de acabar distintas:     87.8 de 200
+     cartas compartidas entre dos jugadores de la misma semilla (Jaccard): 0.70
+
+-- 5. Lo que se siente: cuánto se parecen dos partidas
+   Cartas distintas que ve una partida: media 17.5 de 35 (49.9 % del catálogo); mín–máx 13–20
+   Cartas que salen en el 95 % o más de las partidas («fijas»): 7 → abuelo_llave, casa_luz_porche, elena_dispensario, fred_julian_1, fred_julian_2, fred_porche, salcedo_parte
+   Cartas que salen en menos del 5 % («casi nunca»): 10 → abuelo_casa_vaciada (0.0 %), camaras_niebla (0.0 %), cierre_parte (0.0 %), puerta_dos_golpes (0.0 %), alu_voz_abuelo (0.0 %), alu_camara (0.0 %), alu_foto (0.1 %), noche_sola_sofia (1.4 %), noche_sola_cena (1.6 %), noche_sola_espejo (1.7 %)
+   Cartas que no salen nunca: 4 → abuelo_casa_vaciada, camaras_niebla, cierre_parte, puerta_dos_golpes
+   De las 17.5 cartas de una partida, 7.0 son de las fijas: lo que de verdad cambia son 10.5 cartas.
+   Dos partidas cualesquiera comparten el 66 % de sus cartas (Jaccard medio 0.66; 1 = idénticas, 0 = nada en común).
+   Vecinos distintos que llaman en una partida: media 4.9 de 6
+
+   Huecos del calendario (día/fase): cuántas cartas distintas pueden caer en cada uno y cuántos contenidos distintos se ven.
+   hueco        cartas distintas  contenidos distintos  efectivo  lo más frecuente
+   d1 manana             3                  1           1.0     100.0 % fred_porche+salcedo_parte+abuelo_llave
+   d1 dia                3                  4           3.5     34.7 % exterior_gasolinera
+   d1 tarde              2                  1           1.0     100.0 % fred_julian_1+casa_luz_porche
+   d1 noche              4                  6           3.9     39.8 % camaras_figura_03
+   d2 manana             3                  8           4.2     34.0 % manana_huellas+abuelo_llave
+   d2 dia                6                 16           7.0     27.5 % fred_julian_2+elena_dispensario
+   d2 tarde              4                  4           3.7     32.0 % elena_dispensario
+   d2 noche             10                 26           6.9     24.4 % camaras_cajas
+   d3 manana             4                 11           4.5     31.4 % (nada)
+   d3 dia                7                 16           8.0     21.7 % fred_valla+exterior_pueblo
+   d3 tarde              6                 10           6.3     26.1 % salcedo_jeeps
+   d3 noche             13                 34           9.2     17.4 % voz_canal5
+   (efectivo cercano a 1 = ese rato del día es casi siempre igual)
+
+   Matices de texto: 59 en 22 cartas. Matices que se han llegado a leer por partida: media 6.7
+   Versiones distintas de una misma carta vistas en la muestra (título, texto con matices y opciones que se ofrecen): 75 para 35 cartas
+   Dos partidas cualesquiera comparten el 45 % de lo que leen si se cuenta cada versión como distinta (Jaccard medio 0.45).
+
+-- 6. Matices, variantes y opciones que dependen del pasado (jugador al azar): de las veces que sale la carta, cuántas le toca cada uno
+     44.3 %  abuelo_llave · matiz · bandera:abuelo_aplazado
+     16.5 %  abuelo_llave · matiz · dia>=3
+     50.0 %  alu_camara · matiz · bandera:fred_manta
+      9.1 %  camaras_cajas · matiz · bandera:hablo_con_voz
+      6.7 %  camaras_cajas · matiz · bandera:trato_vertice
+     20.2 %  casa_luz_porche · matiz · bandera:luz_porche
+      0.0 %  casa_luz_porche · matiz · niebla>=3  <- NO HA SALIDO NUNCA
+     26.4 %  dilema_dosis · matiz · bandera:dio_gasolina_elena
+      0.0 %  dilema_dosis · matiz · bandera:daniel_pierna  <- NO HA SALIDO NUNCA
+     43.4 %  eco_figura_03 · matiz · bandera:no_miro_03
+     35.8 %  eco_figura_03 · matiz · bandera:borro_03
+     20.8 %  eco_figura_03 · matiz · bandera:miro_03
+      1.1 %  elena_dispensario · matiz · bandera:elena_entro
+      0.0 %  elena_dispensario · matiz · bandera:torre_se_paro  <- NO HA SALIDO NUNCA
+     15.6 %  elena_manuel · matiz · bandera:elena_sabe_cuaderno
+      1.0 %  elena_manuel · matiz · bandera:nego_gasolina_elena
+    100.0 %  exterior_lena · matiz · carta:exterior_lena
+      0.0 %  exterior_lena · matiz · niebla>=3  <- NO HA SALIDO NUNCA
+     34.0 %  exterior_pueblo · matiz · vecino:remedios:dentro
+      0.0 %  exterior_pueblo · matiz · vecino:remedios:ido  <- NO HA SALIDO NUNCA
+     57.4 %  fred_julian_1 · matiz · bandera:dejo_fuera_fred
+     21.4 %  fred_julian_1 · matiz · bandera:fred_manta
+     21.2 %  fred_julian_1 · matiz · bandera:fred_dentro_d1
+     31.3 %  fred_julian_2 · matiz · bandera:mintio_fred
+     22.7 %  fred_julian_2 · matiz · bandera:fred_manta
+     41.5 %  fred_valla · matiz · bandera:fred_va_solo
+     27.0 %  fred_valla · matiz · bandera:fred_manta
+      5.4 %  fred_valla · matiz · bandera:salcedo_sabe_lampara
+     55.2 %  manana_huellas · matiz · bandera:dejo_fuera_fred
+      0.0 %  manana_huellas · matiz · niebla>=3  <- NO HA SALIDO NUNCA
+     57.6 %  noche_sola_cena · matiz · medida:animo>=7
+     39.2 %  noche_sola_cena · matiz · medida:animo>=4 y medida:animo<=6
+      3.2 %  noche_sola_cena · matiz · medida:animo<=3
+      0.0 %  noche_sola_cena · matiz · bandera:hubo_incidente  <- NO HA SALIDO NUNCA
+     56.1 %  noche_sola_espejo · matiz · medida:animo>=7
+     40.9 %  noche_sola_espejo · matiz · medida:animo>=4 y medida:animo<=6
+      4.7 %  noche_sola_espejo · matiz · medida:exposicion>=5
+      2.9 %  noche_sola_espejo · matiz · medida:animo<=3
+     56.0 %  noche_sola_sofia · matiz · medida:animo>=7
+     39.7 %  noche_sola_sofia · matiz · medida:animo>=4 y medida:animo<=6
+      4.3 %  noche_sola_sofia · matiz · medida:animo<=3
+      0.0 %  noche_sola_sofia · matiz · bandera:rompio_foto  <- NO HA SALIDO NUNCA
+     34.5 %  salcedo_jeeps · matiz · bandera:dije_sin_novedad
+     29.7 %  salcedo_jeeps · matiz · bandera:eco_salcedo_llamo
+     11.5 %  salcedo_jeeps · matiz · bandera:salcedo_sabe_lampara
+     52.4 %  voz_trato · matiz · bandera:ignoro_voz
+     25.1 %  voz_trato · matiz · bandera:hablo_con_voz
+      0.0 %  voz_trato · matiz · bandera:torre_se_paro  <- NO HA SALIDO NUNCA
+   RESUMEN: 48 matices, variantes y opciones condicionadas; 9 no han salido ninguna vez (0 de ellos, porque dependen de una bandera que pone un diálogo o un evento que aún no existe o que el simulador no juega)
+
+==================================================================
+== FINALES Y RUTAS (hilo caminos) · condiciones de Assets/Resources/Finales/finales.json
+==================================================================
+
+-- 1. Qué final sale, por tipo de jugador (10000 partidas cada uno; el final se elige con el estado del lunes 16):
+   final  nombre                           azar      cauto  abre todo    aislado    primera     última
+   A1     Amanecer                        0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   A2     El precio del silencio          0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   A3     Lo que respiré                  0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   A4     El último del turno             0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   B5     Cuarentena                      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   B6     Valdara duerme                  0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   B7     Desde dentro                    0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   B8     Uno más en la niebla            0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   C9     Éxodo                           0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   C10    Lo que llevamos                 0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   C11    Paciente cero                   0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   C12    Cojeando monte arriba           0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   D13    Guardián                        0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   D14    Como el abuelo                100.0 %    100.0 %    100.0 %    100.0 %    100.0 %    100.0 %
+   D15    La torre respira                0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   D16    Mantenga la corriente           0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   E17    Testigo                         0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   E18    Grisú                           0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   E19    Niebla en el valle              0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   E20    Nadie llama a la puerta         0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   P1     Se va al monte (perdició…       0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   P2     La fiebre (perdición)           0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   P3     La puerta (perdición)           0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   P4     Sin relevo (perdición)          0.0 %      0.0 %      0.0 %      0.0 %      0.0 %      0.0 %
+   Finales alcanzados entre todos los jugadores: 1 de 20 (D14)
+
+-- 2. Rutas por final (todas las partidas simuladas juntas: 60000).
+   Ruta = qué decisión puso cada bandera de las que deciden el final (cuaderno_daniel, cuaderno_elena, daniel_infectado, elena_muerta, final_cuarentena, final_purga, final_se_van, fred_muerto, fred_se_fue, verdad_sale)
+   y, si el final exige una medida, qué decisiones la subieron (ruta amplia).
+   final  partidas   rutas  rutas amplias  ¿la decide una sola decisión?
+   A1            0       0              0  no se alcanza en la simulación
+   A2            0       0              0  no se alcanza en la simulación
+   A3            0       0              0  no se alcanza en la simulación
+   A4            0       0              0  no se alcanza en la simulación
+   B5            0       0              0  no se alcanza en la simulación
+   B6            0       0              0  no se alcanza en la simulación
+   B7            0       0              0  no se alcanza en la simulación
+   B8            0       0              0  no se alcanza en la simulación
+   C9            0       0              0  no se alcanza en la simulación
+   C10           0       0              0  no se alcanza en la simulación
+   C11           0       0              0  no se alcanza en la simulación
+   C12           0       0              0  no se alcanza en la simulación
+   D13           0       0              0  no se alcanza en la simulación
+   D14       60000       1              1  ninguna: es el final por defecto, nada lo abre ni lo cierra
+   D15           0       0              0  no se alcanza en la simulación
+   D16           0       0              0  no se alcanza en la simulación
+   E17           0       0              0  no se alcanza en la simulación
+   E18           0       0              0  no se alcanza en la simulación
+   E19           0       0              0  no se alcanza en la simulación
+   E20           0       0              0  no se alcanza en la simulación
+   RESUMEN: finales con 3 rutas o más: 0 de 20 · con 1 o 2: 1 · sin ninguna: 19
+
+-- 3. Qué exige cada final (contando que no gane antes otro de más prioridad) y si hoy hay quien lo produzca:
+   A1   «Amanecer»                   exige: final_purga[0], verdad_sale[0] · sin: daniel_infectado · medidas: verdad 6–8
+        → INALCANZABLE HOY: nadie pone final_purga, verdad_sale
+   A2   «El precio del silencio»     exige: final_purga[0] · sin: daniel_infectado, verdad_sale · medidas: verdad 6–8
+        → INALCANZABLE HOY: nadie pone final_purga
+   A3   «Lo que respiré»             exige: daniel_infectado[0], final_purga[0], verdad_sale[0] · sin: — · medidas: verdad 6–8
+        → INALCANZABLE HOY: nadie pone daniel_infectado, final_purga, verdad_sale
+   A4   «El último del turno»        exige: daniel_infectado[0], final_purga[0] · sin: verdad_sale · medidas: verdad 6–8
+        → INALCANZABLE HOY: nadie pone daniel_infectado, final_purga
+   B5   «Cuarentena»                 exige: final_cuarentena[0], verdad_sale[0] · sin: daniel_infectado, final_purga · medidas: verdad 4–8
+        → INALCANZABLE HOY: nadie pone final_cuarentena, verdad_sale
+   B6   «Valdara duerme»             exige: final_cuarentena[0] · sin: daniel_infectado, final_purga · medidas: —
+        → INALCANZABLE HOY: nadie pone final_cuarentena
+   B7   «Desde dentro»               exige: daniel_infectado[0], final_cuarentena[0], verdad_sale[0] · sin: final_purga · medidas: verdad 4–8
+        → INALCANZABLE HOY: nadie pone daniel_infectado, final_cuarentena, verdad_sale
+   B8   «Uno más en la niebla»       exige: daniel_infectado[0], final_cuarentena[0] · sin: final_purga · medidas: —
+        → INALCANZABLE HOY: nadie pone daniel_infectado, final_cuarentena
+   C9   «Éxodo»                      exige: final_se_van[0], verdad_sale[0] · sin: daniel_infectado, final_cuarentena, final_purga · medidas: verdad 4–8
+        → INALCANZABLE HOY: nadie pone final_se_van, verdad_sale
+   C10  «Lo que llevamos»            exige: final_se_van[0] · sin: daniel_infectado, final_cuarentena, final_purga · medidas: —
+        → INALCANZABLE HOY: nadie pone final_se_van
+   C11  «Paciente cero»              exige: daniel_infectado[0], final_se_van[0], verdad_sale[0] · sin: final_cuarentena, final_purga · medidas: verdad 4–8
+        → INALCANZABLE HOY: nadie pone daniel_infectado, final_se_van, verdad_sale
+   C12  «Cojeando monte arriba»      exige: daniel_infectado[0], final_se_van[0] · sin: final_cuarentena, final_purga · medidas: —
+        → INALCANZABLE HOY: nadie pone daniel_infectado, final_se_van
+   D13  «Guardián»                   exige: verdad_sale[0] · sin: daniel_infectado, final_cuarentena, final_purga, final_se_van · medidas: verdad 4–8
+        → INALCANZABLE HOY: nadie pone verdad_sale
+   D14  «Como el abuelo»             exige: — · sin: daniel_infectado, final_cuarentena, final_purga, final_se_van · medidas: —
+        → se puede producir
+   D15  «La torre respira»           exige: daniel_infectado[0], verdad_sale[0] · sin: final_cuarentena, final_purga, final_se_van · medidas: verdad 4–8
+        → INALCANZABLE HOY: nadie pone daniel_infectado, verdad_sale
+   D16  «Mantenga la corriente»      exige: daniel_infectado[0] · sin: final_cuarentena, final_purga, final_se_van · medidas: —
+        → INALCANZABLE HOY: nadie pone daniel_infectado
+   E17  «Testigo»                    exige: final_purga[0], verdad_sale[0] · sin: daniel_infectado · medidas: verdad 4–8
+        → INALCANZABLE HOY: nadie pone final_purga, verdad_sale
+   E18  «Grisú»                      exige: final_purga[0] · sin: daniel_infectado · medidas: —
+        → INALCANZABLE HOY: nadie pone final_purga
+   E19  «Niebla en el valle»         exige: daniel_infectado[0], final_purga[0], verdad_sale[0] · sin: — · medidas: verdad 4–8
+        → INALCANZABLE HOY: nadie pone daniel_infectado, final_purga, verdad_sale
+   E20  «Nadie llama a la puerta»    exige: daniel_infectado[0], final_purga[0] · sin: — · medidas: —
+        → INALCANZABLE HOY: nadie pone daniel_infectado, final_purga
+   (entre corchetes, cuántas decisiones o sucesos distintos pueden poner esa bandera hoy; 0 = nadie)
+   RESUMEN ESTÁTICO: se pueden producir 1 de 20; inalcanzables hoy 19
+
+-- 4. Lo que leen los finales (desenlaces, variantes, perdición, umbral, cintas, epílogo) y quién lo pone hoy:
+   abrio_etapa3_senales_claras    [0] leída en: perdición P3
+        ← NADIE LA PONE
+   cinta_abuelo_oida              [0] leída en: umbral
+        ← NADIE LA PONE
+   cuaderno_daniel                [0] leída en: cinta, desenlace A
+        ← NADIE LA PONE
+   cuaderno_elena                 [0] leída en: desenlace A, epílogo
+        ← NADIE LA PONE
+   daniel_etapa4                  [0] leída en: perdición P1
+        ← NADIE LA PONE
+   daniel_infectado               [0] leída en: perdición P2, variante
+        ← NADIE LA PONE
+   daniel_solo                    [0] leída en: umbral
+        ← NADIE LA PONE
+   elena_infectada                [0] leída en: epílogo
+        ← NADIE LA PONE
+   elena_muerta                   [0] leída en: desenlace A, epílogo
+        ← NADIE LA PONE
+   fiebre                         [0] leída en: perdición P2
+        ← NADIE LA PONE
+   final_cuarentena               [0] leída en: desenlace B
+        ← NADIE LA PONE
+   final_purga                    [0] leída en: desenlace A, desenlace E
+        ← NADIE LA PONE
+   final_se_van                   [0] leída en: desenlace C
+        ← NADIE LA PONE
+   fred_infectado                 [0] leída en: epílogo
+        ← NADIE LA PONE
+   fred_muerto                    [0] leída en: desenlace A, epílogo
+        ← NADIE LA PONE
+   fred_se_fue                    [0] leída en: desenlace A, epílogo
+        ← NADIE LA PONE
+   julian_encontrado              [0] leída en: epílogo
+        ← NADIE LA PONE
+   muerte_por_daniel_hoy          [0] leída en: umbral
+        ← NADIE LA PONE
+   nadie_dentro_dos_noches        [0] leída en: umbral
+        ← NADIE LA PONE
+   puerta_abierta_tras_aviso      [0] leída en: perdición P3
+        ← NADIE LA PONE
+   salcedo_muerto                 [0] leída en: epílogo
+        ← NADIE LA PONE
+   solo_en_torre                  [0] leída en: umbral
+        ← NADIE LA PONE
+   sotano_abierto                 [0] leída en: cinta
+        ← NADIE LA PONE
+   torre_vertice                  [0] leída en: epílogo
+        ← NADIE LA PONE
+   vecino_dentro                  [0] leída en: epílogo
+        ← NADIE LA PONE
+   vecino_infectado               [0] leída en: epílogo
+        ← NADIE LA PONE
+   vecino_rechazado               [0] leída en: epílogo
+        ← NADIE LA PONE
+   verdad_sale                    [0] leída en: epílogo, variante
+        ← NADIE LA PONE
+   fred_conto_barrera             [1] leída en: epílogo
+        ← Dialogos/fred_porche.json
+   fred_dijo_nombre               [1] leída en: epílogo
+        ← Dialogos/fred_porche.json
+   fred_encargo                   [1] leída en: epílogo
+        ← Dialogos/fred_porche.json
+   fred_sabe_sotano               [1] leída en: epílogo
+        ← Dialogos/fred_porche.json
+   fred_silencio                  [1] leída en: epílogo
+        ← Dialogos/fred_porche.json
+   umbral_apagar                  [1] leída en: perdición P4
+        ← Finales/finales.json
+   umbral_sin_contestar           [1] leída en: perdición P4
+        ← Finales/finales.json
+   umbral_visto_hoy               [1] leída en: umbral
+        ← Finales/finales.json
+   fred_dentro                    [2] leída en: epílogo
+        ← Dialogos/fred_porche.json | Integracion/integracion.json
+   fred_rechazado                 [2] leída en: epílogo
+        ← Dialogos/fred_porche.json | Integracion/integracion.json
+   fred_manta                     [4] leída en: epílogo
+        ← carta fred_porche:1 «Pasarle una manta por el ventanuco» | puerta: manta a fred | Dialogos/fred_porche.json | Integracion/integracion.json
+   dia                            condiciones: dia>=3  dia>=4
+   fase                           condiciones: fase:noche
+   medida:animo                   condiciones: medida:animo<=1 · la suben 17 decisiones o sucesos · en la simulación acaba entre 0 y 10 (media 6.9)
+   medida:verdad                  condiciones: medida:verdad>=3  medida:verdad>=4  medida:verdad>=6  medida:verdad>=7 · la suben 22 decisiones o sucesos · en la simulación acaba entre 0 y 8 (media 4.8)
+   recurso:dosis                  condiciones: recurso:dosis<=0
+   RESUMEN: los finales leen 39 banderas; 28 no las pone nadie.
+
+-- 5. Perdición y umbral:
+   P1 «Se va al monte»: azar 0.0 % · cauto 0.0 % · abre todo 0.0 % · aislado 0.0 % · primera 0.0 % · última 0.0 %
+   P2 «La fiebre»: azar 0.0 % · cauto 0.0 % · abre todo 0.0 % · aislado 0.0 % · primera 0.0 % · última 0.0 %
+   P3 «La puerta»: azar 0.0 % · cauto 0.0 % · abre todo 0.0 % · aislado 0.0 % · primera 0.0 % · última 0.0 %
+   P4 «Sin relevo»: azar 0.0 % · cauto 0.0 % · abre todo 0.0 % · aislado 0.0 % · primera 0.0 % · última 0.0 %  (solo sale de la escena del umbral; no se simula la decisión)
+   Noches en que la escena del umbral podría aparecer (alguna vez en la partida): azar 0.0 % · cauto 0.0 % · abre todo 0.0 % · aislado 0.0 % · primera 0.0 % · última 0.0 %
+
+-- 6. Tarjetas de epílogo (una por personaje; gana la primera que cumple):
+   fred     2 de 20 tarjetas alcanzadas → #16 17.1 %, #19 82.9 %
+   elena    1 de 9 tarjetas alcanzadas → #8 100.0 %
+   julian   1 de 5 tarjetas alcanzadas → #4 100.0 %
+   salcedo  1 de 7 tarjetas alcanzadas → #6 100.0 %
+   vecino   1 de 6 tarjetas alcanzadas → #5 100.0 %
+   Combinaciones distintas de final + tarjetas vistas: 2
+
+-- 7. Las medidas de las que el guion maestro (apartado 8) hace depender los desenlaces: en cuántas partidas se llega a cada valor
+   (jugador al azar; sirve para poner los umbrales de la última noche sin que una sola decisión los cruce)
+   medida             fuentes   ≥1      ≥2      ≥3      ≥4      ≥5      ≥6      ≥7      ≥8     media por jugador (azar / cauto / abre todo / aislado / primera / última)
+   verdad                22   99.9 %  98.5 %  94.6 %  86.0 %  71.7 %  52.8 %  32.2 %  15.3 %     5.5 / 4.9 / 5.8 / 5.0 / 7.4 / 0.0
+   pueblo                 8   46.2 %  30.0 %  16.6 %   7.2 %   2.0 %   0.4 %   0.1 %   0.0 %     0.2 / -2.1 / 2.7 / -2.6 / 5.1 / -3.2
+   lealtad_vertice        7   70.7 %  37.5 %  16.6 %   7.6 %   3.1 %   1.0 %   0.2 %   0.0 %     1.4 / 1.5 / 1.4 / 1.3 / 2.2 / 0.7
+   lealtad_gobierno       3   22.9 %  22.9 %   1.1 %   1.1 %   0.0 %   0.0 %   0.0 %   0.0 %     0.5 / 0.3 / 0.4 / 0.4 / 0.0 / 0.0
+   lealtad_pueblo         7   59.1 %  27.1 %   8.1 %   0.7 %   0.0 %   0.0 %   0.0 %   0.0 %     1.0 / 1.1 / 1.0 / 1.0 / 2.3 / 0.0
+   fred                  11   26.2 %  14.4 %   7.5 %   3.0 %   1.0 %   0.3 %   0.0 %   0.0 %     -1.4 / -1.4 / -0.2 / -2.9 / 7.6 / -3.6
+   elena                  9   52.4 %  41.0 %  28.4 %  16.7 %   7.3 %   3.1 %   0.6 %   0.3 %     0.8 / 1.3 / 2.5 / -0.2 / 4.2 / -2.5
+   exposicion            19   97.9 %  92.1 %  77.5 %  58.3 %  41.8 %  29.0 %  17.7 %   9.4 %     4.3 / 4.8 / 3.7 / 4.0 / 5.4 / 0.5
+   Piezas de la verdad reunidas (pieza:<id>), jugador al azar: 0: 100.0 %
+   Cada pieza (partidas en que se consigue y caminos que hoy la dan): 
+   Ánimo: llega a 2 o menos alguna vez: azar 1.9 % · cauto 1.7 % · abre todo 0.0 % · aislado 53.4 % · primera 0.0 % · última 54.4 %
+   Contadores al acabar (media · máximo), jugador al azar: c_abrio 2.9·6 · c_fuera 2.0·7 · c_manta 1.5·3 · c_no_abrio 1.0·3
+   Hechos con testigo (partidas en que ocurre · con alguien delante · con un infectado delante), jugador al azar: 
+
+-- 8. Eco de las decisiones en los datos (cartas, vecinos, diálogos, integración, finales):
+   Banderas que alguien pone: 133 · que alguien lee: 93
+   Se ponen y NADIE las lee (87): acta_casa_abuelo, animo_muy_bajo, apunto_cajas, apunto_voz, borro_cajas, callo_cuaderno, callo_fred, callo_salcedo, carta_rota, carta_sofia, cinta_guardada, conto_salcedo, cuaderno_para_autoridades, dejo_fuera_elena, dejo_las_huellas, dos_fotos, dos_golpes, elena_acogido, elena_certificados, elena_dosis, elena_fuera, elena_manta, entro_galeria, espejo_tapado, final_parte_blanco, final_parte_gente, final_parte_verdad, final_sin_novedad, foto_boca_abajo, fred_acogido, fred_arrastrado, fred_entro, fred_espero, fred_fuera, fred_valla, fred_vio_cinta, grabo_abuelo, hablo_con_abuelo, incidente_elena, incidente_fred, incidente_matias, incidente_pilar, incidente_remedios, incidente_tomas, lata_abuelo, matias_acogido, matias_fuera, matias_hablo, matias_manta, medio_dispensario, mintio_salcedo, miro_02, no_contesto_dosis, no_pregunto_elena, noche_fuera, paso_hambre, pilar_acogido, pilar_fuera, pilar_manta, pregunto_linea, pregunto_turno, quieto_en_niebla_elena, quieto_en_niebla_fred, quieto_en_niebla_matias, quieto_en_niebla_pilar, quieto_en_niebla_remedios, quieto_en_niebla_tomas, rechazo_trato, remedios_acogido, remedios_fuera, remedios_manta, reviso_casa, salcedo_sabe_apagon, se_afeito, se_fue_elena, se_fue_fred, se_fue_matias, se_fue_pilar, se_fue_remedios, se_fue_tomas, silencio_voz, tengo_lampara, tomas_acogido, tomas_fuera, tomas_manta, umbral_hablo, vio_cajas
+   Se leen y NADIE las pone (47): abrio_etapa3_senales_claras, bajo_galeria, cinta_abuelo_oida, corriente_cortada, cuaderno_daniel, cuaderno_elena, daniel_etapa4, daniel_infectado, daniel_solo, dosis_a_otro, elena_aviso_luz, elena_infectada, elena_muerta, fiebre, figura_cam03_vista, final_cuarentena, final_purga, final_se_van, fred_infectado, fred_muerto, fred_se_fue, julian_encontrado, luz_apagada, muerte_por_daniel_hoy, nadie_dentro_dos_noches, no_viene_elena, no_viene_fred, no_viene_matias, no_viene_pilar, no_viene_remedios, no_viene_tomas, puerta_abierta, puerta_abierta_noche, puerta_abierta_tras_aviso, salcedo_muerto, solo_en_torre, sotano_abierto, subir_mina, tarareo_oido, torre_vertice, vecino_dentro, vecino_infectado, vecino_rechazado, verdad_sale, visitante_etapa3, voz_abuelo_oida, voz_callada
+
+== Guardar/cargar (JSON) a mitad de partida: 200/200 partidas idénticas
+
+== Avisos de datos en juego: 0
+(código de salida 0)

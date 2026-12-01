@@ -12,7 +12,7 @@
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Program.cs" />
+    <Compile Include="*.cs" />
     <Compile Include="../../../Assets/Scripts/Partida/Nucleo/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Partida/Contrato/**/*.cs" />
   </ItemGroup>
