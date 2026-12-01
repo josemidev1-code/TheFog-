@@ -1,0 +1,76 @@
+{
+  "id": "manana_puerta_aranazos",
+  "tipo": "casa",
+  "titulo": "La puerta",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "!bandera:luz_porche",
+    "niebla>=2",
+    "dia>=2"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Abro. La bombilla del porche, apagada, con su telaraña de siempre.\n\nEn la hoja, por fuera, hay cuatro rayas juntas. Hondas, de arriba abajo. A la altura de mi rodilla.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:vio_aranazos"
+      ],
+      "texto": "Son más que la otra vez. Las de la otra vez las tengo contadas."
+    },
+    {
+      "condiciones": [
+        "niebla>=3"
+      ],
+      "texto": "En el escalón queda niebla, baja, del color del agua de fregar."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Pasar el dedo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:vio_aranazos"
+      ],
+      "resultado": "Meto un dedo en cada raya. Caben los cuatro. Me sobra sitio.\n\nLa madera está levantada hacia fuera, con la astilla blanca. Esto es de esta noche.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Lijarlos",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1"
+      ],
+      "resultado": "Lija del cuatro, del cajón de las herramientas. Media hora. Queda una mancha clara en la hoja, como de mueble nuevo.\n\nSe duerme mejor con la puerta lisa.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No mirar]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Cierro por fuera sin bajar la vista. Ya sé a qué altura están.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El canalón gotea. Ningún pájaro. La bombilla no zumba.",
+  "ambiente": "Amanecer plano, gris amarillento. La hoja de la puerta vista de cerca, por fuera.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md B · manana_puerta, variante 1 (bombilla apagada, niebla 2 o más, desde el viernes). «Bombilla apagada» = sin bandera luz_porche. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "manana_puerta_fred",
+  "tipo": "personaje",
+  "titulo": "El escalón",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [
+    "dia==1",
+    "bandera:fred_manta"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Abro. Fred está en el escalón, sentado en la manta doblada en cuatro. Tiene la gorra puesta y escarcha en los hombros.\n\nNo se gira.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Una respiración con humo. El canalón.",
+  "ambiente": "El porche al amanecer. Fred de espaldas, recortado contra la niebla del sendero.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md B · manana_puerta, variante 2 (jueves y fred_manta). No es una decisión: da paso al diálogo D02 fred_julian (apertura «No me voy hasta que no me digas una cosa.»), que escribe el hilo de diálogos; mientras no exista, sigue la cadena fred_julian_1. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

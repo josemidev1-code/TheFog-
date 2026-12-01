@@ -894,6 +894,7 @@ namespace TheFog.EditorTools
         IEnumerator LosDias(PuertaAbatible puerta)
         {
             if (!juego.PartidaLista) { Paso("sin motor de partida (falta integracion.json o las cartas): la entrega acaba en la tarjeta"); yield break; }
+            BosqueJuego.CabanaSinViaje = true;   // Hilo cabaña: esta prueba no baja al pueblo; sin esto la mañana esperaría a la furgoneta
             yield return Pulsar(Key.E);
             yield return Hasta(() => juego.EnDias, 25f, "tras la tarjeta de Fred empieza la partida por días");
             var motor = TheFog.Partida.ArranquePartida.Motor;

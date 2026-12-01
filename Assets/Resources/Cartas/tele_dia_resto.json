@@ -1,0 +1,128 @@
+{
+  "id": "tele_dia_resto",
+  "tipo": "casa",
+  "titulo": "El informativo",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La dejo puesta. El café se me enfría en la mano.",
+  "matices": [
+    {
+      "condiciones": [
+        "dia==1",
+        "rasgo:caso_tele==ganado"
+      ],
+      "texto": "Lo último, antes del tiempo: «Aparecen muertas once ovejas en el paraje de Las Peñas, en el término de Valdara. Los servicios veterinarios lo atribuyen a un rayo.»\n\nAnoche no hubo tormenta."
+    },
+    {
+      "condiciones": [
+        "dia==1",
+        "rasgo:caso_tele==desaparecido"
+      ],
+      "texto": "Lo último, antes del tiempo: «La Guardia Civil busca a un vecino de Valdara, de cincuenta y ocho años, que no ha vuelto a su domicilio desde el miércoles. Se recuerda que el monte es extenso.»\n\nEl miércoles. Lo dicen como si fuera un día cualquiera."
+    },
+    {
+      "condiciones": [
+        "dia==1",
+        "rasgo:caso_tele==nube"
+      ],
+      "texto": "Lo último, antes del tiempo, una señorita delante de un mapa. El rótulo lo resume: «Una nube tóxica, descartada.»\n\nRecomiendan, de todos modos, ventilar las casas."
+    },
+    {
+      "condiciones": [
+        "dia==2",
+        "rasgo:caso_tele==ganado"
+      ],
+      "texto": "De las ovejas de Las Peñas: «Se investiga un posible ataque de perros asilvestrados.»\n\nAyer era un rayo."
+    },
+    {
+      "condiciones": [
+        "dia==2",
+        "rasgo:caso_tele==desaparecido"
+      ],
+      "texto": "Del vecino que buscan: «La familia agradece que no se difundan rumores.»\n\nNo dicen cuáles."
+    },
+    {
+      "condiciones": [
+        "dia==2",
+        "rasgo:caso_tele==nube"
+      ],
+      "texto": "De la nube que descartaron: «Los niveles del aire en la comarca son normales.» En el mapa de detrás, la chincheta de Valdara se ha caído y nadie la ha vuelto a poner."
+    },
+    {
+      "condiciones": [
+        "dia==2"
+      ],
+      "texto": "El hombre del tiempo pone soles en toda la provincia. Uno, justo encima de donde estoy.\n\nPor la ventana de la cocina no se ve ni el primer poste."
+    },
+    {
+      "condiciones": [
+        "dia==3",
+        "rasgo:caso_tele==ganado"
+      ],
+      "texto": "En los breves: «Sacrificadas por precaución las reses de tres explotaciones de la zona de Las Peñas.» Sin imágenes."
+    },
+    {
+      "condiciones": [
+        "dia==3",
+        "rasgo:caso_tele==desaparecido"
+      ],
+      "texto": "En los breves: «Suspendida la búsqueda en el monte de Valdara por las condiciones meteorológicas.»\n\nEl mapa de ayer daba sol."
+    },
+    {
+      "condiciones": [
+        "dia==3",
+        "rasgo:caso_tele==nube"
+      ],
+      "texto": "En los breves: «Recogida rutinaria de muestras de aire en la comarca.» Las imágenes son de hombres con mono blanco.\n\nRutinaria."
+    },
+    {
+      "condiciones": [
+        "dia==3",
+        "bandera:pilar_salio"
+      ],
+      "texto": "Y casi al final, sin foto: «Una joven ingresada en Zamora con un cuadro sin filiar.» No dan el nombre.\n\nNo hace falta."
+    },
+    {
+      "condiciones": [
+        "dia==3",
+        "bandera:matias_salio"
+      ],
+      "texto": "Y de pasada, entre los sucesos: «Un motorista accidentado en la nacional.» Venía de aquí. Eso no lo dicen."
+    },
+    {
+      "condiciones": [
+        "dia==3"
+      ],
+      "texto": "Me quedo hasta que acaba el fútbol, sin saber por qué. A las once y diez de la mañana sale la carta de ajuste: el pitido, los colores, el reloj parado.\n\nLa carta de ajuste es de madrugada."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Apagar la tele",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La voz sin palabras del locutor. El sábado, el pitido continuo de la carta de ajuste.",
+  "ambiente": "La pantalla llenando la cocina; el sábado, las barras de colores a plena mañana.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md B · tele_dia, segunda mitad: el rasgo de semilla caso_tele (valores que espera esta carta: ganado, desaparecido, nube; el hilo caminos debe usar los mismos) y los ecos del sábado (pilar_salio, matias_salio). No es una decisión. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

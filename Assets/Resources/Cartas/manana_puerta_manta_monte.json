@@ -1,0 +1,53 @@
+{
+  "id": "manana_puerta_manta_monte",
+  "tipo": "casa",
+  "titulo": "La manta",
+  "tipoDecision": "recursos",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:anoche_manta_infectado"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Abro. En el porche no hay nadie y la manta no está.\n\nEstá a treinta pasos, en el sendero del monte. Tirada, empapada. Hacia el pueblo no llegó a dar ni un paso.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Recogerla",
+      "condiciones": [],
+      "efectos": [
+        "recurso:mantas+1",
+        "medida:exposicion+1"
+      ],
+      "resultado": "Pesa el doble. Chorrea un agua turbia que no es rocío. La tiendo junto a la estufa y me lavo las manos dos veces.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarla",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "La dejo donde está. Desde la ventana de la cocina se ve. No pienso mirar por esa ventana.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Tela mojada arrastrada por tierra. Ningún pájaro.",
+  "ambiente": "El sendero del monte con niebla baja; un bulto oscuro en mitad.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md B · manana_puerta, variante 4 (alguien se quedó fuera con manta y estaba infectado). La bandera anoche_manta_infectado la calcula cada mañana el hilo cabaña. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}
