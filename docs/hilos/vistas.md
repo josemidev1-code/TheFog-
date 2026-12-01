@@ -13,7 +13,7 @@ UnityEngine (`tools/vistas/comprobar.sh`), y el núcleo puro está probado con .
 | 3 · La ventana | sí | sí | 500 partidas: ninguna vista repetida entre días | **no** |
 | 4 · El calendario | sí | sí | 1.800 calendarios escritos | **no** |
 | 5 · La tele | sí | sí | todas las horas, canales, días y nieblas | **no** |
-| 6 · Espejo y bidón | pendiente | — | — | no |
+| 6 · Espejo y bidón | sí | sí | todos los estados tienen fondo y línea | **no** |
 
 ## 1. Transiciones en negro con sonido
 
@@ -184,14 +184,54 @@ matinal), `tele_primera_deportes` (opcional), `tele_primera_concurso`, `tele_pri
 reflejada). Sonidos (en `faltan` del JSON): la ruleta, el tubo al encender, el tono de la carta de ajuste, un himno
 instrumental propio sin letra y voces de programa sin palabras reconocibles (ahora todos usan `voz_tele_bucle`).
 
+## 6. El espejo y el bidón
+
+- **El bidón:** durante los días, E sobre el generador en marcha («mirar el bidón»; si el hilo cabaña tiene pendiente
+  `tarea_generador`, sale antes su carta) enseña el bidón con el nivel real de gasolina (`recurso:gasolina`): fondos
+  `bidon_vacio`, `bidon_poco`, `bidon_medio`, `bidon_lleno` (ids propuestos por este hilo: el guion no los nombra).
+  Líneas: «Vacío. Lo agito igual, por si acaso.» · «Lo que queda no llega a mañana. O llega justo, que es peor.» ·
+  «Medio bidón. Huele a gasolina y a que no va a durar.» · «Lleno. Por una vez.» · «La varilla sale mojada hasta donde
+  sale.» (respaldo).
+- **El espejo:** escrito y probado, **sin enganchar en la escena**: la cabaña no tiene baño ni espejo (la carta
+  `noche_sola_espejo` lo da por hecho). En cuanto haya sitio y modelo, basta con poner `local` y `caja` en
+  `espejo.json`. Fondos `espejo_tapado` (con `espejo_tapado`), `espejo_hundido` (ánimo −3), `espejo_cansado`
+  (ánimo −1), `espejo_bien`; capa `espejo_vaho` por la mañana. Líneas: «Sigue tapado. Lo dejo así.» · «La pierna no
+  sale en el espejo. Me la miro igual.» (exposición 4 o más) · «Afeitado. Parece que espero visita.» (`se_afeito`) ·
+  «El vaho no se va. Mejor.» · «Barba de días. Ojeras de quien no ha dormido, y he dormido.» · «Paso la mano por el
+  vaho. Sigo siendo yo, más o menos.».
+- Código: `Vistas/Nucleo/VistaSimple.cs` (fondo por condiciones, capas y línea), `espejo.json`, `bidon.json`.
+
 ## Comprobaciones sin Unity
 
 - `bash tools/vistas/comprobar.sh`: compila Partida, Dialogo, Entorno, Integracion, Sonido, Valdara, Cabana y Vistas
-  contra esbozos (0 errores) y pasa `PruebaVistas`: valida el JSON, comprueba que existen los sonidos, compone 2.700
-  negros de 300 partidas (9,8 % con algo que no encaja; todos con sonido, entre 1,5 y 4 s, deterministas).
+  contra esbozos (0 errores) y pasa `PruebaVistas` (500 partidas por defecto): valida los seis JSON, comprueba que
+  existen los sonidos, compone 4.500 negros (9,8 % con algo que no encaja; todos con sonido, entre 1,5 y 4 s,
+  deterministas), unas 4.000 miradas por la ventana (0 repetidas entre días), 3.000 calendarios, todas las combinaciones
+  de la tele y del espejo y el bidón: **VISTAS BIEN**.
 - `bash tools/dialogos_2/comprobar.sh` y `bash tools/valdara_degrada/comprobar.sh`: TODO BIEN (añadida la carpeta Vistas
   a sus proyectos y `ignoreListenerVolume` al esbozo de Valdara).
-- Simulador (`tools/simulador_partida`, 1.000 partidas): 0 errores de datos; los 2 avisos de «otros datos» ya estaban.
+- Simulador (`tools/simulador_partida`, 2.000 partidas): 0 errores de datos, 0 avisos en juego; los 2 avisos de «otros
+  datos» ya estaban (`@corriente` del escritorio y `rasgo:matias_donde`). Las condiciones de escena de este hilo usan el
+  prefijo `contexto:`, que el simulador no mira.
+
+## Cómo probarlo en Unity (piezas 3 a 6)
+
+Sin imágenes, cada vista sale como tarjeta oscura con su título y la línea de Daniel: así se prueba el recorrido. Para
+ver las capas, poner PNG de prueba de 960 × 540 en `Assets/Resources/Retratos/` con los ids de cada apartado (Point,
+sin mipmaps; las capas con «Alpha Is Transparency»).
+
+1. Bosque, Play, prólogo hasta la tarjeta de Fred y E. Ya en el jueves:
+2. **Ventana:** «[E] mirar por la ventana». Debe fundirse a la vista (o a «LA VENTANA») con una línea abajo; E vuelve.
+   Mirar dos veces de noche con niebla 2 o más y un infectado suelto: la figura puede aparecer o irse («Ahí estaba.
+   Ahora no.»). Consola: `[Vistas] Ventana (Nª mirada): …` con las capas elegidas.
+3. **Calendario:** en la pared de la cocina, a la derecha de la tele, «[E] mirar el calendario». **Comprobar que el
+   punto queda en la pared y no dentro de un mueble** (`local` en `calendario.json`). Con `calendario.png`: días hasta
+   el 11 tachados, «Llego.», «Turno.» menguante, «Explosión mina.»; por la tarde aparece lo de hoy.
+4. **Tele:** después del informativo de la mañana, «[E] ver la tele»: telediario con el rótulo de la noticia. A/D: nieve,
+   Segunda (carta de ajuste), nieve, Primera. Por la noche, la película; con niebla 3, nieve y quizá la voz. Con la torre
+   sin corriente, la tele apagada.
+5. **Bidón:** E sobre el generador en marcha (sin carta pendiente): el bidón y su línea según la gasolina.
+6. Con cualquier vista abierta, Daniel no anda; al cerrarla, sí. Esc abre la pausa y cierra la vista.
 
 ## Cómo probarlo en Unity (pieza 1)
 
@@ -215,3 +255,22 @@ instrumental propio sin letra y voces de programa sin palabras reconocibles (aho
   negro del sótano tape bien el cambio de imagen del diálogo (el diálogo sigue corriendo debajo: si se pulsa E en el
   negro, pasa la línea).
 - La prueba automática del bosque no usa la puerta en los días; si la usara, ahora cruza en negro.
+- Las vistas: cómo quedan las capas reducidas a 180 px de alto (las de transparencia pasan por `RetratosFog`, que hace
+  `Graphics.Blit` a una `RenderTexture` ARGB32: debería conservar el alfa, pero no está visto), el tamaño de la letra
+  del calendario y del rótulo de la tele a 1080p, y que la E que cierra una vista no use a la vez lo que hay delante
+  (hay una espera de 0,4 s al abrir y Daniel queda bloqueado hasta que acaba el fundido de salida).
+- Mientras una vista está abierta el motor no avanza (Daniel queda en `bloqueado`); si alguien la deja abierta más de
+  90 s, el guardián del bosque libera a Daniel y el motor puede sacar una carta encima.
+
+## Riesgos y peticiones
+
+- **Puerta de la cabaña:** cambia cómo se sale y se entra en los días (ya no se ve abrirse). Si molesta,
+  `"puertaCabana": false` en `transiciones.json` lo devuelve a como estaba.
+- **Imágenes** (todas en `Assets/Resources/Retratos/`, 960 × 540, PNG; las capas con transparencia y el mismo encuadre
+  que su fondo): las de la ventana (apartado 3), `calendario` (4), las de la tele (5), `bidon_*` y `espejo_*` (6).
+- **Sonidos**: los de `faltan` en `transiciones.json` y `tele.json` (resumidos en los apartados 1 y 5).
+- **Fuente manuscrita** libre en `Assets/Resources/Fuentes/Manuscrita.ttf`.
+- **Modelos**: calendario colgado (30 × 42 cm), espejo de baño y su sitio en la cabaña.
+- **Al coordinador:** revisar las líneas de Daniel de la ventana, el calendario, el bidón, el espejo y la tele; decidir
+  quién pone `muerte_por_su_mano` (el círculo del 13) y si la voz del canal 5 en la tele debe dejar algo más que la
+  bandera `tele_voz_canal5`.

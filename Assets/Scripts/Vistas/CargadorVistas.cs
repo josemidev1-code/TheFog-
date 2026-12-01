@@ -48,6 +48,17 @@ namespace TheFog.Vistas
             }
         }
 
+        public static DatosVistaSimple Simple(string nombre)
+        {
+            bool nuevo = !leidos.ContainsKey(nombre);
+            var d = Cargar<DatosVistaSimple>(nombre);
+            if (nuevo && d != null) foreach (string e in d.Validar(nombre)) Debug.LogWarning("[Vistas] " + nombre + ".json: " + e);
+            return d;
+        }
+
+        public static DatosVistaSimple Espejo { get { return Simple("espejo"); } }
+        public static DatosVistaSimple Bidon { get { return Simple("bidon"); } }
+
         public static DatosVentana Ventana
         {
             get

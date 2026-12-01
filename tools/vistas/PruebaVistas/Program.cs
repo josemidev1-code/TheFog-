@@ -25,6 +25,7 @@ static partial class Program
         Ventana(dir, partidas);
         Calendario(dir, partidas);
         Tele(dir);
+        Simples(dir);
         foreach (var extra in Extras) extra(dir, partidas);
         Console.WriteLine(errores == 0 ? "VISTAS BIEN" : errores + " ERRORES");
         return errores == 0 ? 0 : 1;

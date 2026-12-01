@@ -30,26 +30,33 @@ namespace TheFog.Entorno
             Seguro(PonerCalendario);
         }
 
-        Accionable calendarioPunto;
+        Accionable calendarioPunto, espejoPunto;
 
         /// <summary>
-        /// El calendario no tiene modelo todavía: un punto sin malla (caja de colisión) en la pared de la cocina, con las
-        /// coordenadas de la casa de calendario.json, como las cosas del escritorio del hilo cabaña.
+        /// El calendario y el espejo no tienen modelo todavía: un punto sin malla (caja de colisión) con las coordenadas de
+        /// la casa de su JSON, como las cosas del escritorio del hilo cabaña. Sin coordenadas, no se pone.
         /// </summary>
         void PonerCalendario()
         {
             var d = CargadorVistas.Calendario;
-            if (d == null || casa == null || calendarioPunto != null) return;
-            if (d.local == null || d.local.Count != 3 || d.caja == null || d.caja.Count != 3) return;
-            var go = new GameObject("Vistas · calendario");
+            if (d != null && calendarioPunto == null) calendarioPunto = PonerPunto("calendario", d.local, d.caja, d.rotulo);
+            var e = CargadorVistas.Espejo;
+            if (e != null && espejoPunto == null) espejoPunto = PonerPunto("espejo", e.local, e.caja, e.rotulo);
+        }
+
+        Accionable PonerPunto(string clave, System.Collections.Generic.List<float> local, System.Collections.Generic.List<float> caja, string rotulo)
+        {
+            if (casa == null || local == null || local.Count != 3 || caja == null || caja.Count != 3) return null;
+            var go = new GameObject("Vistas · " + clave);
             go.transform.SetParent(casa, false);
-            go.transform.localPosition = new Vector3(d.local[0], d.local[1], d.local[2]);
+            go.transform.localPosition = new Vector3(local[0], local[1], local[2]);
             go.transform.localRotation = Quaternion.identity;
-            var bc = go.AddComponent<BoxCollider>();          // sin malla: falta el modelo del calendario (lista del informe)
-            bc.size = new Vector3(d.caja[0], d.caja[1], d.caja[2]);
-            calendarioPunto = go.AddComponent<Accionable>();
-            calendarioPunto.clave = "calendario";
-            calendarioPunto.rotulo = d.rotulo;
+            var bc = go.AddComponent<BoxCollider>();          // sin malla: falta el modelo (lista del informe)
+            bc.size = new Vector3(caja[0], caja[1], caja[2]);
+            var a = go.AddComponent<Accionable>();
+            a.clave = "vistas_" + clave;
+            a.rotulo = rotulo;
+            return a;
         }
 
         // ------------------------------------------------------------ Enganches (los llama el código compartido)
@@ -61,6 +68,8 @@ namespace TheFog.Entorno
             PrepararVistas();
             if (i == ventana) { var d = CargadorVistas.Ventana; return d != null ? d.rotulo : null; }
             if (i == tele) { var d = CargadorVistas.Tele; return d != null ? d.rotulo : null; }
+            var g = i as GeneradorBosque;
+            if (g != null && g.enMarcha) { var d = CargadorVistas.Bidon; return d != null ? d.rotulo : null; }
             return null;
         }
 
@@ -75,6 +84,9 @@ namespace TheFog.Entorno
             if (i == ventana && CargadorVistas.Ventana != null) { MirarPorLaVentana(); return true; }
             if (calendarioPunto != null && i == calendarioPunto) { MirarElCalendario(); return true; }
             if (i == tele && CargadorVistas.Tele != null) { VerLaTele(); return true; }
+            if (espejoPunto != null && i == espejoPunto) { VistaSimple(CargadorVistas.Espejo, "espejo"); return true; }
+            var gen = i as GeneradorBosque;
+            if (gen != null && gen.enMarcha && CargadorVistas.Bidon != null) { VistaSimple(CargadorVistas.Bidon, "bidon"); return true; }
             return false;
         }
 
@@ -95,6 +107,21 @@ namespace TheFog.Entorno
         static int vtnMiradas;
         static bool? vtnFigura;
         static string vtnLinea;
+
+        // ---- El espejo y el bidón (apartado 2.4)
+        static readonly System.Collections.Generic.Dictionary<string, string> lineasSimples = new System.Collections.Generic.Dictionary<string, string>();
+
+        void VistaSimple(DatosVistaSimple d, string nombre)
+        {
+            var ctx = ContextoJuego.Ahora();
+            string antes;
+            lineasSimples.TryGetValue(nombre, out antes);
+            var comp = CompositorSimple.Componer(d, ctx, nombre, antes);
+            if (!string.IsNullOrEmpty(comp.linea)) lineasSimples[nombre] = comp.linea;
+            var p = new PeticionVista { titulo = d.titulo, fondo = comp.fondo, linea = comp.linea, pie = d.pie, bucle = d.bucle, volumenBucle = d.volumen };
+            p.capas.AddRange(comp.capas);
+            AbrirVista(p);
+        }
 
         // ---- La tele (apartado 2.3). El canal se queda donde lo dejó (también tras volver del pueblo).
         static int teleRuleta;
