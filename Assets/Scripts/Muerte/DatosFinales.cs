@@ -31,12 +31,16 @@ namespace TheFog.Muerte
         public Variante[] variantes;
         /// <summary>Notas para el equipo (no se ven en el juego).</summary>
         public string notas;
+        /// <summary>Hilo música: pista de este final si no es la de su desenlace (vacío = la del desenlace).</summary>
+        public string musica;
     }
 
     [Serializable]
     public class Desenlace
     {
         public string id, nombre, tema, pregunta, resumen;
+        /// <summary>Hilo música: la pista del desenlace (final_bueno o final_malo, en Resources/Audio/Musica/). Vacío = sin música.</summary>
+        public string musica;
         /// <summary>Orden de evaluación: menor primero.</summary>
         public int prioridad;
         /// <summary>Basta con que se cumpla una.</summary>
@@ -135,6 +139,18 @@ namespace TheFog.Muerte
         {
             if (avisos == null) return null;
             foreach (var a in avisos) if (a != null && a.id == id) return a;
+            return null;
+        }
+
+        /// <summary>
+        /// Hilo música: la pista de un final ya elegido (final_bueno o final_malo), para DirectorMusica.PedirFinal. La perdición
+        /// no lleva música (null). La del final manda sobre la de su desenlace.
+        /// </summary>
+        public string MusicaDe(ResultadoFinal r)
+        {
+            if (r == null || r.desenlace == "P" || desenlaces == null) return null;
+            if (r.final != null && !string.IsNullOrEmpty(r.final.musica)) return r.final.musica;
+            foreach (var d in desenlaces) if (d != null && d.id == r.desenlace) return string.IsNullOrEmpty(d.musica) ? null : d.musica;
             return null;
         }
 

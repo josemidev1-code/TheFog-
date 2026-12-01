@@ -9,7 +9,9 @@ using TheFog.Vistas;
 namespace TheFog.Sonido
 {
     /// <summary>
-    /// Hilo música: las canciones dentro del mundo (BANDA_SONORA.md, apartado 2). Suenan por un aparato y con su filtro de
+    /// Hilo música: las canciones dentro del mundo (BANDA_SONORA.md, apartado 2). PREPARADAS, SIN ARCHIVOS: Josemi solo tiene
+    /// cinco descargas de Suno y no se cuenta con ellas (2/12/2026); si algún día aparecen los archivos, suenan solas. Sin
+    /// ellos, cada aparato calla y no hay errores. Suenan por un aparato y con su filtro de
     /// altavoz pequeño (paso banda, algo de saturación, estática):
     ///   · la radio de la furgoneta, en el negro del viaje (ViajeFurgoneta): el jueves «radio_cancion_1»; el viernes
     ///     «radio_cancion_3», que la estática se come a mitad;

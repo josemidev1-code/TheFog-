@@ -13,15 +13,14 @@ namespace TheFog.Sonido
     /// Hilo música: el director de la música de juego adaptativa (BANDA_SONORA.md, apartado 4, con los cambios de Josemi del
     /// 2/12/2026). Uno por escena de juego, en el mismo objeto que el director de silencio (lo crea DirectorSilencio al
     /// prepararse, en el bosque y en Valdara). La lógica es NucleoMusica (probada fuera de Unity con tools/musica); aquí se lee
-    /// el momento del juego y se hacen sonar las capas:
-    ///   · Dos voces (para los fundidos cruzados) de tres capas cada una: base, melodía y tensión, 2D, en bucle, arrancadas a la
-    ///     vez con PlayScheduled para que no se desfasen. Paso bajo suave en todas; en la melodía, además, el paso bajo del día
-    ///     y el eco del ánimo bajo.
+    /// el momento del juego y se hacen sonar las tres pistas (juego_dia, juego_noche, juego_peligro):
+    ///   · Dos voces (para los fundidos cruzados), 2D, en bucle, cada una con su paso bajo (general, niebla, ánimo, día), su
+    ///     eco (ánimo bajo) y su tono (inestable el sábado).
     ///   · Suena siempre, muy de fondo. Baja a casi nada en los diálogos, desaparece bajo la radio, la tele, las vistas y las
     ///     canciones del mundo, baja mucho en el hueco del director de silencio y 3 dB medio segundo con un inquietante.
-    ///   · Los momentos contados (cierre de la demo, finales, créditos) los piden PedirCierreDemo, PedirFinal y PedirCreditos:
+    ///   · Los momentos contados (cierre de la demo, final_bueno / final_malo, créditos) los piden PedirCierreDemo, PedirFinal y PedirCreditos:
     ///     suenan en un objeto propio que sobrevive al cambio de escena, y mientras tanto la música de juego calla.
-    /// Si no hay ningún archivo de Audio/Musica/juego_*, no hace nada (ni avisa más de una vez). Nunca lanza excepción.
+    /// Si no hay ninguna de las tres pistas de juego, no hace nada (ni avisa más de una vez). Nunca lanza excepción.
     /// </summary>
     public class DirectorMusica : MonoBehaviour
     {
@@ -79,7 +78,7 @@ namespace TheFog.Sonido
         static bool datosLeidos;
         static readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
 
-        /// <summary>Un clip de la carpeta de música (null si no existe; se recuerda). Lo usa también MusicaMundo.</summary>
+        /// <summary>Un clip de la carpeta de música, o de cualquier ruta de Resources si lleva «/» (null si no existe; se recuerda).</summary>
         public static AudioClip Clip(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;
@@ -111,28 +110,49 @@ namespace TheFog.Sonido
         public static bool HayContada { get { return contada != null && contadaId != null; } }
         public static string ContadaActual { get { return contadaId; } }
 
+        static bool enCierre;
+
         /// <summary>
-        /// El cierre de la demo: «cierre_demo» bajo la tarjeta y la voz de Varela (baja bajo la voz) y sube con «Continuará».
-        /// Llamarlo al empezar el cierre y otra vez en «Continuará» (la segunda vez solo sube). false si no existe el archivo:
+        /// El cierre de la demo: la primera de «cierrePistas» que exista (cierre_demo si algún día la hay; si no, la del menú,
+        /// Audio/Menu/musica_menu), bajo la tarjeta y la voz de Varela (se aparta bajo la voz) y sube con «Continuará».
+        /// Llamarlo al empezar el cierre y otra vez en «Continuará» (la segunda vez solo sube). false si no existe ninguna:
         /// entonces sigue lo de antes (la pista de la torre del hilo de sonido).
         /// </summary>
         public static bool PedirCierreDemo(bool continuara = false)
         {
             var k = Datos;
-            if (contadaId == "cierre_demo") { SubirContada(continuara ? k.cierreVolumen : k.cierreVolumenTarjeta, 3f); return true; }
-            return PedirMomento("cierre_demo", continuara ? k.cierreVolumen : k.cierreVolumenTarjeta, k.contadosFundido, false);
+            float vol = continuara ? k.cierreVolumen : k.cierreVolumenTarjeta;
+            if (enCierre && HayContada) { SubirContada(vol, 3f); return true; }
+            string pista = Primera(k.cierrePistas);
+            if (pista == null) return false;
+            enCierre = PedirMomento(pista, vol, k.contadosFundido, false);
+            return enCierre;
         }
 
-        /// <summary>Un final: «aire», «cerrado», «se_van», «turno», «ceniza» (o el id entero, «final_aire»). false si no hay archivo.</summary>
-        public static bool PedirFinal(string id)
+        /// <summary>
+        /// Un final: «final_bueno» o «final_malo» (o «bueno» / «malo»). Qué final lleva cuál está en los datos
+        /// (Resources/Finales/finales.json → musica de cada desenlace; CatalogoFinales.MusicaDe da la del final elegido).
+        /// null o vacío = sin música (la perdición). false si no hay archivo.
+        /// </summary>
+        public static bool PedirFinal(string pista)
         {
-            if (string.IsNullOrEmpty(id)) return false;
-            string pista = id.StartsWith("final_") ? id : "final_" + id;
+            if (string.IsNullOrEmpty(pista)) return false;
+            if (!pista.StartsWith("final_") && !pista.Contains("/")) pista = "final_" + pista;
             return PedirMomento(pista, Datos.finalVolumen, Datos.contadosFundido, true);
         }
 
-        /// <summary>Los créditos («creditos»). Siguen sonando aunque se cambie de escena. false si no hay archivo.</summary>
-        public static bool PedirCreditos() { return PedirMomento("creditos", Datos.creditosVolumen, Datos.contadosFundido, true); }
+        /// <summary>Los créditos: la primera de «creditosPistas» que exista. Siguen aunque se cambie de escena. false si no hay ninguna.</summary>
+        public static bool PedirCreditos()
+        {
+            string pista = Primera(Datos.creditosPistas);
+            return pista != null && PedirMomento(pista, Datos.creditosVolumen, Datos.contadosFundido, true);
+        }
+
+        static string Primera(List<string> pistas)
+        {
+            if (pistas != null) foreach (string p in pistas) if (Clip(p) != null) return p;
+            return null;
+        }
 
         /// <summary>
         /// Cualquier pista contada de Audio/Musica/ por su id, una vez (sin bucle), a un volumen, con fundido de entrada.
@@ -151,6 +171,7 @@ namespace TheFog.Sonido
                 contada.volume = 0f;
                 contada.Play();
                 contadaId = id;
+                enCierre = false;
                 contadaNivel = 0f;
                 contadaBase = Mathf.Clamp01(volumen);
                 contadaObjetivo = 1f;
@@ -237,8 +258,8 @@ namespace TheFog.Sonido
 
         NucleoMusica nucleo;
         readonly ContextoMusica ctx = new ContextoMusica();
-        readonly AudioSource[,] fuentes = new AudioSource[2, 3];
-        readonly AudioLowPassFilter[,] filtros = new AudioLowPassFilter[2, 3];
+        readonly AudioSource[] fuentes = new AudioSource[2];
+        readonly AudioLowPassFilter[] filtros = new AudioLowPassFilter[2];
         readonly AudioReverbFilter[] ecos = new AudioReverbFilter[2];
         bool listo, sinMusica;
         float tContexto, tBuscar;
@@ -265,12 +286,12 @@ namespace TheFog.Sonido
                 if (!nucleo.HayMusica)
                 {
                     sinMusica = true;
-                    if (!avisadoSinMusica) { avisadoSinMusica = true; Debug.Log("[Música] No hay temas de juego en Resources/" + k.carpeta + " (juego_*): la música de juego calla."); }
+                    if (!avisadoSinMusica) { avisadoSinMusica = true; Debug.Log("[Música] No hay pistas de juego en Resources/" + k.carpeta + " (juego_dia, juego_noche, juego_peligro): la música de juego calla."); }
                     return;
                 }
                 nucleo.AlRegistrar = r => { if (registrarEnConsola && (r.que == "entra" || r.que == "cambia")) Debug.Log("[Música] " + r); };
                 Preparar();
-                Debug.Log("[Música] Temas con archivo: " + string.Join(", ", new List<string>(nucleo.TemasConArchivo).ToArray()) + ".");
+                Debug.Log("[Música] Pistas de juego con archivo: " + string.Join(", ", new List<string>(nucleo.TemasConArchivo).ToArray()) + ".");
             }
             catch (System.Exception x) { Fallo("Awake", x); nucleo = null; }
         }
@@ -286,35 +307,31 @@ namespace TheFog.Sonido
         void Preparar()
         {
             for (int v = 0; v < 2; v++)
-                for (int i = 0; i < 3; i++)
-                {
-                    var go = new GameObject("Música " + (v == 0 ? "A" : "B") + " " + NucleoMusica.SufijoCapa[i].TrimStart('_'));
-                    go.transform.SetParent(transform, false);
-                    var f = go.AddComponent<AudioSource>();
-                    f.playOnAwake = false;
-                    f.loop = true;
-                    f.spatialBlend = 0f;
-                    f.dopplerLevel = 0f;
-                    f.reverbZoneMix = 0f;
-                    f.bypassReverbZones = true;            // la sala de la cabaña no moja la música
-                    f.priority = 40;
-                    f.volume = 0f;
-                    fuentes[v, i] = f;
-                    var lp = go.AddComponent<AudioLowPassFilter>();
-                    lp.cutoffFrequency = Datos.corteGeneral;
-                    lp.lowpassResonanceQ = 1f;
-                    filtros[v, i] = lp;
-                    if (i == NucleoMusica.Melodia)
-                    {
-                        var e = go.AddComponent<AudioReverbFilter>();
-                        e.reverbPreset = AudioReverbPreset.User;
-                        e.dryLevel = 0f;
-                        e.room = -10000f;
-                        e.reverbLevel = -10000f;
-                        e.decayTime = 3.5f;
-                        ecos[v] = e;
-                    }
-                }
+            {
+                var go = new GameObject("Música " + (v == 0 ? "A" : "B"));
+                go.transform.SetParent(transform, false);
+                var f = go.AddComponent<AudioSource>();
+                f.playOnAwake = false;
+                f.loop = true;
+                f.spatialBlend = 0f;
+                f.dopplerLevel = 0f;
+                f.reverbZoneMix = 0f;
+                f.bypassReverbZones = true;            // la sala de la cabaña no moja la música
+                f.priority = 40;
+                f.volume = 0f;
+                fuentes[v] = f;
+                var lp = go.AddComponent<AudioLowPassFilter>();
+                lp.cutoffFrequency = Datos.corteGeneral;
+                lp.lowpassResonanceQ = 1f;
+                filtros[v] = lp;
+                var e = go.AddComponent<AudioReverbFilter>();
+                e.reverbPreset = AudioReverbPreset.User;
+                e.dryLevel = 0f;
+                e.room = -10000f;
+                e.reverbLevel = -10000f;
+                e.decayTime = 3.5f;
+                ecos[v] = e;
+            }
             listo = true;
         }
 
@@ -461,23 +478,16 @@ namespace TheFog.Sonido
 
         void Arrancar(OrdenMusica o)
         {
-            // Las tres capas a la vez, con el reloj del audio: así no se desfasan.
-            double cuando = AudioSettings.dspTime + 0.1;
-            for (int i = 0; i < 3; i++)
-            {
-                var f = fuentes[o.voz, i];
-                f.Stop();
-                f.volume = 0f;
-                f.pitch = 1f;
-                AudioClip c = null;
-                if (o.entero) { if (i == NucleoMusica.Base) c = Clip(o.tema); }
-                else c = Clip(o.tema + NucleoMusica.SufijoCapa[i]);
-                f.clip = c;
-                if (c == null) continue;
-                float desde = c.length > 0.1f ? o.desde % c.length : 0f;
-                f.time = Mathf.Clamp(desde, 0f, Mathf.Max(0f, c.length - 0.05f));
-                f.PlayScheduled(cuando);
-            }
+            var f = fuentes[o.voz];
+            f.Stop();
+            f.volume = 0f;
+            f.pitch = 1f;
+            var c = Clip(o.tema);
+            f.clip = c;
+            if (c == null) return;
+            float desde = c.length > 0.1f ? o.desde % c.length : 0f;
+            f.time = Mathf.Clamp(desde, 0f, Mathf.Max(0f, c.length - 0.05f));
+            f.Play();
         }
 
         void Aplicar()
@@ -486,21 +496,17 @@ namespace TheFog.Sonido
             for (int v = 0; v < 2; v++)
             {
                 var voz = nucleo.Voces[v];
-                for (int i = 0; i < 3; i++)
-                {
-                    var f = fuentes[v, i];
-                    if (f == null) continue;
-                    if (voz.tema == null) { if (f.isPlaying) f.Stop(); f.volume = 0f; continue; }
-                    f.volume = Mathf.Clamp01(voz.capas[i] * vm);
-                    if (i == NucleoMusica.Melodia || (voz.entero && i == NucleoMusica.Base))
-                        f.pitch = Mathf.Clamp(voz.tonoMelodia, 0.8f, 1.2f);
-                    filtros[v, i].cutoffFrequency = i == NucleoMusica.Melodia ? voz.corteMelodia : Datos.corteGeneral;
-                }
+                var f = fuentes[v];
+                if (f == null) continue;
+                if (voz.tema == null) { if (f.isPlaying) f.Stop(); f.volume = 0f; continue; }
+                f.volume = Mathf.Clamp01(voz.volumen * vm);
+                f.pitch = Mathf.Clamp(voz.tono, 0.8f, 1.2f);
+                filtros[v].cutoffFrequency = Mathf.Clamp(voz.corte, 100f, 22000f);
                 var e = ecos[v];
                 if (e != null)
                 {
                     // Eco del ánimo bajo: de nada (−10000 mB) a bastante (−600 mB).
-                    float eco = Mathf.Clamp01(voz.ecoMelodia);
+                    float eco = Mathf.Clamp01(voz.eco);
                     e.reverbLevel = eco <= 0.01f ? -10000f : Mathf.Lerp(-2500f, -600f, eco);
                     e.room = eco <= 0.01f ? -10000f : Mathf.Lerp(-2000f, -400f, eco);
                 }

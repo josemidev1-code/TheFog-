@@ -14,5 +14,6 @@
   <ItemGroup>
     <Compile Include="*.cs" />
     <Compile Include="../../../Assets/Scripts/Sonido/Musica/NucleoMusica.cs" />
+    <Compile Include="../../../Assets/Scripts/Muerte/DatosFinales.cs" />
   </ItemGroup>
 </Project>

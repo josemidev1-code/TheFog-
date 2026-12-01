@@ -32,6 +32,7 @@ Aquí no hay Unity. El código sale escrito y, como mucho, compilado contra esbo
 6. **Una sola rama de trabajo: `claude/desarrollo`** (decisión de Josemi, 1/12/2026). No se crea una rama por tema ni por hilo: los conflictos entre ramas dan más trabajo que el que ahorran. Todos los hilos trabajan en `claude/desarrollo`, en commits pequeños, y antes de cada push hacen `git pull --rebase origin claude/desarrollo`. Si el rebase choca, se resuelve en ese momento, conservando el trabajo de los dos. Cuando lo de `claude/desarrollo` está probado, se abre **un único PR** a `main`.
 7. **`docs/coordinacion/HILOS.md` solo lo edita el coordinador.** Cada hilo informa en su propio `docs/hilos/<tema>.md`.
 8. El canon de `CANON_Y_MOTOR.md` está marcado como propuesta en parte: si algo depende de una propuesta sin aprobar, dilo en un comentario.
+9. **Los commits son para el progreso: pocos y con muchos cambios juntos.** Nada de commits sueltos de coordinación, informes o ajustes; el informe va dentro del commit del trabajo (regla de Josemi, 2/12/2026).
 
 ## Al terminar una tarea
 - Commit en `claude/desarrollo` con mensaje en español (antes, `git pull --rebase`).

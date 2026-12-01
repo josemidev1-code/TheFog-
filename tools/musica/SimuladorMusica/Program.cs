@@ -6,23 +6,26 @@ using System.Text.Json;
 using TheFog.Sonido;
 
 // Hilo música: simulación de 30 minutos de juego con el director de música (NucleoMusica) y los datos de
-// Assets/Resources/Sonido/musica.json. Imprime la línea de tiempo de una partida (qué tema, qué capas, a qué nivel y
+// Assets/Resources/Sonido/musica.json. Imprime la línea de tiempo de una partida (qué pista, a qué nivel, con qué filtro y
 // por qué baja) y comprueba las reglas en muchas partidas:
 //   · sin archivos no suena nada ni hay errores; con algunos, los que faltan tiran de su respaldo;
 //   · la música suena siempre, muy de fondo (alrededor de −27 dB), sin tramos de silencio;
 //   · baja a casi nada en las conversaciones y desaparece bajo la radio, la tele y las vistas;
 //   · en el hueco del director de silencio baja mucho en 1–2 s y vuelve despacio;
 //   · con un inquietante cercano baja entre 2 y 4 dB medio segundo y vuelve sola (nunca bloquea un efecto);
-//   · con niebla 3 o más, solo la base (salvo la tensión de la caza y la puerta); el sábado la melodía desafina;
-//   · los cambios de tema caen en compás (60 BPM, 4 pulsos) con fundido cruzado; la caza suena más que la noche;
-//   · las canciones dentro del mundo: la del jueves, el corte del viernes y el truco desde el viernes.
+//   · tres pistas de un solo archivo (juego_dia, juego_noche, juego_peligro) elegidas por el momento, con respaldo;
+//   · con niebla 3 o más se cierra el paso bajo (salvo el peligro); el sábado el tono es inestable; el viernes y el
+//     sábado se hunde a ratos; el jueves, entera y afinada;
+//   · los cambios de pista caen en compás (60 BPM, 4 pulsos) con fundido cruzado; el peligro suena más que la noche;
+//   · los finales: cada desenlace de Finales/finales.json lleva final_bueno o final_malo, y la perdición nada;
+//   · las canciones dentro del mundo (preparadas, sin archivos): la del jueves, el corte del viernes y el truco.
 // Uso: dotnet run -c Release --project SimuladorMusica -- [semillas]   (desde tools/musica). Sale con 1 si algo falla.
 static class Programa
 {
     static readonly List<string> fallos = new List<string>();
     static void Fallo(string s) { fallos.Add(s); }
 
-    static readonly string[] Temas = { "juego_manana", "juego_pueblo", "juego_tarde", "juego_noche", "juego_puerta", "juego_caza", "juego_madrugada", "juego_abuelo" };
+    static readonly string[] Temas = { "juego_dia", "juego_noche", "juego_peligro" };
 
     static int Main(string[] args)
     {
@@ -32,7 +35,7 @@ static class Programa
         var cfg = Leer(ruta);
         Console.WriteLine("== Datos: " + Path.GetRelativePath(raiz, ruta));
         foreach (var e in cfg.Validar()) Fallo("musica.json: " + e);
-        Console.WriteLine("   " + cfg.temas.Count + " temas, " + cfg.dias.Count + " días de capas, " + cfg.radio.Count + " reglas de radio, " + cfg.tele.Count + " programas de tele.");
+        Console.WriteLine("   " + cfg.temas.Count + " pistas de juego, " + cfg.dias.Count + " colores de día, " + cfg.radio.Count + " reglas de radio, " + cfg.tele.Count + " programas de tele.");
         Console.WriteLine("   Nivel general " + Db(cfg.volumenGeneral) + " respecto a un efecto a 1; paso bajo a " + cfg.corteGeneral + " Hz; compás de " + cfg.Compas + " s.");
         Console.WriteLine("   Archivos de música en el proyecto: " + ArchivosReales(raiz, cfg));
 
@@ -55,18 +58,19 @@ static class Programa
             Console.WriteLine("   Radio de la furgoneta el jueves sin archivos: " + (pr == null ? "nada" : pr.ToString()) + ".");
         }
 
-        // 2. Línea de tiempo con todos los temas en capas.
+        // 2. Línea de tiempo con las tres pistas.
         Console.WriteLine();
-        Console.WriteLine("== Línea de tiempo de una partida (todos los temas con capas, semilla 1, 30 minutos)");
-        Simular(cfg, 1, Capas, true);
+        Console.WriteLine("== Línea de tiempo de una partida (las tres pistas, semilla 1, 30 minutos)");
+        Simular(cfg, 1, Todas, true);
 
         // 3. Reglas en muchas partidas.
         Console.WriteLine();
-        Console.WriteLine("== Reglas en " + semillas + " partidas de 30 minutos (la mitad con capas, la otra con temas enteros y huecos)");
-        for (int s = 2; s < semillas + 2; s++) Simular(cfg, s, s % 2 == 0 ? Capas : (Func<string, float>)Parcial, false);
+        Console.WriteLine("== Reglas en " + semillas + " partidas de 30 minutos (la mitad con las tres pistas, la otra solo con juego_noche)");
+        for (int s = 2; s < semillas + 2; s++) Simular(cfg, s, s % 2 == 0 ? Todas : (Func<string, float>)Parcial, false);
         Console.WriteLine("   Hechas.");
 
         PruebaRespaldo(cfg);
+        PruebaContados(cfg, raiz);
         PruebaRadio(cfg);
 
         Console.WriteLine();
@@ -78,17 +82,11 @@ static class Programa
 
     // ------------------------------------------------------------------ archivos simulados
 
-    /// <summary>Todos los temas con sus tres capas, de 150 s.</summary>
-    static float Capas(string id) => Temas.Any(t => id == t + "_base" || id == t + "_melodia" || id == t + "_tension") ? 150f : 0f;
+    /// <summary>Las tres pistas de juego, de 150 s.</summary>
+    static float Todas(string id) => Temas.Contains(id) ? 150f : 0f;
 
-    /// <summary>Unos enteros, otros con capas y otros sin nada (puerta y abuelo faltan).</summary>
-    static float Parcial(string id)
-    {
-        if (id == "juego_manana" || id == "juego_tarde" || id == "juego_noche" || id == "juego_madrugada") return 133f;
-        if (id == "juego_caza_base" || id == "juego_caza_tension") return 96f;
-        if (id == "juego_pueblo_base" || id == "juego_pueblo_melodia") return 170f;
-        return 0f;
-    }
+    /// <summary>Solo juego_noche (de 133 s): el día y el peligro tiran de su respaldo.</summary>
+    static float Parcial(string id) => id == "juego_noche" ? 133f : 0f;
 
     // ------------------------------------------------------------------ el guion de los 30 minutos
 
@@ -157,7 +155,8 @@ static class Programa
         float tonoJueves = 0f, tonoSabado = 0f;
         var inicioVoz = new double[2];
         bool huecoAntes = false;
-        bool convAntes = false, mundoAntes = false, inqAntes = false, nieblaAntes = false;
+        bool convAntes = false, mundoAntes = false, inqAntes = false, nieblaAntes = false, vaciosVistos = false, animoPlenoAntes = false;
+        double tAnimoPleno = 0;
         for (int paso = 0; paso < (int)(1800 / dt); paso++)
         {
             double t = paso * dt;
@@ -212,38 +211,43 @@ static class Programa
             bool normal = !c.conversacion && !c.mundo && !c.hueco && !c.apagado && nu.FactorAhora > 0.95f;
             if (normal && t > cfg.entradaInicial + 1) { normalTotal += dt; if (nu.Total > 0.002f) normalSonando += dt; }
             // Niebla alta: solo la base (y la tensión de la caza y la puerta).
-            bool nieblaAlta = c.niebla >= cfg.nieblaSoloBase;
+            bool nieblaAlta = c.niebla >= cfg.nieblaAlta;
             if (nieblaAlta && !nieblaAntes) tNiebla = t;
             nieblaAntes = nieblaAlta;
-            if (nieblaAlta && t - tNiebla > cfg.capasTiempo + 0.5)
+            if (nieblaAlta && t - tNiebla > cfg.ajusteTiempo + 0.5)
             {
                 var v = nu.Voces[nu.Activa];
                 var tema = cfg.Tema(v.tema);
-                if (v.capas[1] > 0.0001f) Fallo("semilla " + semilla + ": con niebla " + c.niebla + " suena la melodía");
-                if (tema != null && !tema.ignoraNiebla && v.capas[2] > 0.0001f) Fallo("semilla " + semilla + ": con niebla " + c.niebla + " suena la tensión de " + v.tema);
+                if (tema != null && !tema.ignoraNiebla && v.corte > cfg.corteNiebla + 1f) Fallo("semilla " + semilla + ": con niebla " + c.niebla + " no se cierra el filtro (" + v.corte.ToString("0") + " Hz)");
             }
+            bool animoPleno = c.animo >= cfg.animoPleno;
+            if (animoPleno && !animoPlenoAntes) tAnimoPleno = t;
+            animoPlenoAntes = animoPleno;
+            if (c.dia == 1 && c.animo >= cfg.animoPleno && nu.EnVacio && t - tAnimoPleno > cfg.vacioDura.max + 0.5) Fallo("semilla " + semilla + ": el jueves con buen ánimo se hunde a ratos");
+            if (c.dia >= 2 && nu.EnVacio) vaciosVistos = true;
             // Caza frente a noche; tono del jueves y del sábado.
             var va = nu.Voces[nu.Activa];
             if (normal && va.fundido > 0.99f)
             {
-                float suma = va.capas[0] + va.capas[1] + va.capas[2];
+                float suma = va.volumen;
                 if (va.tema == cfg.temaCaza) nivelCaza = Math.Max(nivelCaza, suma);
-                if (va.tema == cfg.temaNoche && c.dia == 1) nivelNoche = Math.Max(nivelNoche, suma);
-                if (c.dia == 1) tonoJueves = Math.Max(tonoJueves, Math.Abs(va.tonoMelodia - 1f));
-                if (c.dia == 3) tonoSabado = Math.Max(tonoSabado, Math.Abs(va.tonoMelodia - 1f));
+                if (va.tema == cfg.temaNoche && c.dia == 1 && c.niebla < cfg.nieblaAlta) nivelNoche = Math.Max(nivelNoche, suma);
+                if (c.dia == 1) tonoJueves = Math.Max(tonoJueves, Math.Abs(va.tono - 1f));
+                if (c.dia == 3) tonoSabado = Math.Max(tonoSabado, Math.Abs(va.tono - 1f));
             }
             if (nu.Total > 0.5f) Fallo("semilla " + semilla + ": la música de juego pasa de 0,5 (" + nu.Total + ")");
         }
         double frac = normalTotal > 0 ? normalSonando / normalTotal : 0;
         if (frac < 0.999) Fallo("semilla " + semilla + ": en estado normal solo suena el " + (frac * 100).ToString("0.0") + " % del tiempo (debe sonar siempre)");
         if (nivelCaza > 0f && nivelNoche > 0f && nivelCaza <= nivelNoche) Fallo("semilla " + semilla + ": la caza no suena más que la noche");
-        if (tonoJueves > 0.0001f) Fallo("semilla " + semilla + ": el jueves la melodía desafina");
-        if (tonoSabado < 0.005f) Fallo("semilla " + semilla + ": el sábado la melodía no desafina");
+        if (tonoJueves > 0.0001f) Fallo("semilla " + semilla + ": el jueves desafina");
+        if (tonoSabado < 0.004f) Fallo("semilla " + semilla + ": el sábado el tono no es inestable");
+        if (!vaciosVistos) Fallo("semilla " + semilla + ": el viernes y el sábado no se hunde nunca");
         if (imprimir)
         {
             Console.WriteLine();
             Console.WriteLine("   En estado normal suena el " + (frac * 100).ToString("0.0") + " % del tiempo. Caza " + Db(nivelCaza) + " frente a noche " + Db(nivelNoche)
-                              + ". Tono de la melodía: jueves ±" + (tonoJueves * 100).ToString("0.0") + " %, sábado ±" + (tonoSabado * 100).ToString("0.0") + " %.");
+                              + ". Tono: jueves ±" + (tonoJueves * 100).ToString("0.0") + " %, sábado ±" + (tonoSabado * 100).ToString("0.0") + " %.");
         }
     }
 
@@ -254,16 +258,15 @@ static class Programa
         {
             var x = nu.Voces[v];
             if (x.tema == null) continue;
-            string s = x.tema.Replace("juego_", "") + (x.entero ? "[entero]" : "") + " B " + Db(x.capas[0]);
-            if (!x.entero) s += " M " + Db(x.capas[1]) + " T " + Db(x.capas[2]);
-            if (Math.Abs(x.tonoMelodia - 1f) > 0.0005f) s += " tono " + x.tonoMelodia.ToString("0.000");
+            string s = x.tema.Replace("juego_", "") + " " + Db(x.volumen) + ", paso bajo " + x.corte.ToString("0") + " Hz";
+            if (Math.Abs(x.tono - 1f) > 0.0005f) s += ", tono " + x.tono.ToString("0.000");
+            if (x.eco > 0.01f) s += ", eco " + x.eco.ToString("0.00");
             if (x.objetivoFundido < 1f) s += " (saliendo)";
             partes.Add(s);
         }
-        string total = "total " + Db(nu.Total) + "  ·  ";
         string f = nu.FactorAhora < 0.999f ? "  · baja ×" + nu.FactorAhora.ToString("0.00") : "";
-        if (nu.MelodiaCallada) f += "  · melodía callada a ratos";
-        return total + (partes.Count == 0 ? "nada" : string.Join("  |  ", partes)) + f;
+        if (nu.EnVacio) f += "  · se hunde a ratos";
+        return (partes.Count == 0 ? "nada" : string.Join("  |  ", partes)) + f;
     }
 
     // ------------------------------------------------------------------ pruebas sueltas
@@ -271,14 +274,43 @@ static class Programa
     static void PruebaRespaldo(ConfigMusica cfg)
     {
         Console.WriteLine();
-        Console.WriteLine("== Respaldo: faltan juego_puerta y juego_abuelo");
+        Console.WriteLine("== Respaldo: solo existe juego_noche");
         var nu = new NucleoMusica(cfg, 3, Parcial);
-        string p = nu.TemaConArchivo(cfg.temaPuerta), a = nu.TemaConArchivo(cfg.temaAbuelo), caza = nu.TemaConArchivo(cfg.temaCaza);
-        Console.WriteLine("   puerta → " + p + ", abuelo → " + a + ", caza → " + caza + (nu.EsEntero(caza) ? " (entero)" : " (capas)"));
-        if (p != "juego_noche") Fallo("la puerta sin archivo no tira de juego_noche (" + p + ")");
-        if (a != "juego_madrugada") Fallo("el abuelo sin archivo no tira de juego_madrugada (" + a + ")");
-        if (caza != "juego_caza" || nu.EsEntero(caza)) Fallo("la caza con base y tensión debe ir en capas");
-        if (nu.TieneCapa("juego_caza", NucleoMusica.Melodia)) Fallo("la caza no tiene melodía y dice que sí");
+        string d = nu.TemaConArchivo("juego_dia"), p = nu.TemaConArchivo("juego_peligro");
+        Console.WriteLine("   juego_dia → " + d + ", juego_peligro → " + p);
+        if (d != "juego_noche" || p != "juego_noche") Fallo("sin juego_dia o juego_peligro no se tira de juego_noche");
+        var c = new ContextoMusica { fase = "manana", dia = 1 };
+        if (nu.TemaDelMomento(c) != "juego_dia") Fallo("la mañana no pide juego_dia");
+        c = new ContextoMusica { fase = "dia", lugar = "pueblo", dia = 1 };
+        if (nu.TemaDelMomento(c) != "juego_dia") Fallo("Valdara de día no pide juego_dia");
+        c = new ContextoMusica { fase = "dia", lugar = "pueblo", dia = 3, abuelo = true };
+        if (nu.TemaDelMomento(c) != "juego_dia") Fallo("la casa del abuelo no pide juego_dia");
+        foreach (var f in new[] { "tarde", "noche", "madrugada" })
+            if (nu.TemaDelMomento(new ContextoMusica { fase = f, dia = 2 }) != "juego_noche") Fallo("la fase " + f + " no pide juego_noche");
+        if (nu.TemaDelMomento(new ContextoMusica { fase = "noche", visitante = true }) != "juego_peligro") Fallo("la puerta no pide juego_peligro");
+    }
+
+    static void PruebaContados(ConfigMusica cfg, string raiz)
+    {
+        Console.WriteLine();
+        Console.WriteLine("== Momentos contados");
+        string res = Path.Combine(raiz, "Assets", "Resources");
+        bool Existe(string r) { string ruta = r.Contains("/") ? r : cfg.carpeta + r; return new[] { ".ogg", ".wav", ".mp3" }.Any(x => File.Exists(Path.Combine(res, ruta + x))); }
+        string cierre = cfg.cierrePistas.FirstOrDefault(Existe), cred = cfg.creditosPistas.FirstOrDefault(Existe);
+        Console.WriteLine("   Cierre de la demo: " + (cierre ?? "ninguna (sigue la pista de la torre)") + ". Créditos: " + (cred ?? "ninguna") + ".");
+        if (!cfg.cierrePistas.Contains("Audio/Menu/musica_menu")) Fallo("el cierre de la demo no cae en musica_menu si no hay otra");
+        // Los finales: finales.json.
+        var op = new JsonSerializerOptions { IncludeFields = true, AllowTrailingCommas = true };
+        var cat = JsonSerializer.Deserialize<TheFog.Muerte.CatalogoFinales>(File.ReadAllText(Path.Combine(res, "Finales", "finales.json")), op);
+        foreach (var d in cat.desenlaces)
+        {
+            string m = cat.MusicaDe(new TheFog.Muerte.ResultadoFinal { desenlace = d.id, final = d.finales != null && d.finales.Length > 0 ? d.finales[0] : null });
+            Console.WriteLine("   Desenlace " + d.id + " «" + d.nombre + "»: " + (m ?? "sin música"));
+            string quiere = d.id == "A" || d.id == "C" ? "final_bueno" : "final_malo";
+            if (m != quiere) Fallo("el desenlace " + d.id + " debería llevar " + quiere + " (" + m + ")");
+        }
+        if (cat.MusicaDe(new TheFog.Muerte.ResultadoFinal { desenlace = "P" }) != null) Fallo("la perdición lleva música");
+        Console.WriteLine("   Perdición: sin música.");
     }
 
     static void PruebaRadio(ConfigMusica cfg)

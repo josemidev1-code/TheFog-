@@ -2,8 +2,13 @@
 
 Parte de `docs/coordinacion/GUION_MAESTRO.md`. **Decisión de Josemi (2/12/2026):** la banda sonora se hace con Suno.
 **Y (2/12/2026): hay música mientras se juega**, al nivel de *No, I'm Not a Human* o mejor, que transmita la situación
-exacta del juego. Es **adaptativa** (apartado 4): cambia con la hora, el día, la niebla, el ánimo y el peligro, entra y
-sale, y se calla antes de los sustos para que el silencio siga siendo el arma (`SONIDO_Y_SILENCIO.md`).
+exacta del juego. Es **adaptativa** (apartado 4): cambia con la hora, el día, la niebla, el ánimo y el peligro, suena
+siempre muy de fondo y casi desaparece antes de los sustos; el silencio lo ponen los efectos (`SONIDO_Y_SILENCIO.md`).
+
+**Y (2/12/2026): solo hay cinco descargas de Suno**, además de la del menú (ya hecha): **tres pistas de juego**
+(`juego_dia`, `juego_noche`, `juego_peligro`) y **dos de finales** (`final_bueno`, `final_malo`). Están en el apartado 4
+con sus prompts. Las canciones de radio y tele (apartado 2)
+quedan como idea por si algún día hay más descargas: el juego las tiene preparadas, pero no cuenta con ellas.
 
 Cada pista se guarda en `Assets/Resources/Audio/Musica/<id>.ogg` (o `.wav`). El juego la usa si existe; si no, sigue
 en silencio. Todas las de ambiente: **instrumentales**, con modo *Instrumental* activado en Suno.
@@ -13,17 +18,18 @@ en silencio. Todas las de ambiente: **instrumentales**, con modo *Instrumental* 
 | Id | Dónde suena | Prompt para Suno (Style of Music) |
 |---|---|---|
 | `musica_menu` (en `Audio/Menu/`) | Menú principal, en bucle. Una nana estropeada sobre algo que respira: tristeza, tensión y mal cuerpo, nunca alivio | Dark ambient horror, unsettling lullaby. A slow detuned music box melody in a minor key, warped like an old worn cassette, notes slightly out of tune and dragging. Underneath, a deep sub-bass drone that slowly swells and fades like heavy breathing every few seconds. Distant shortwave radio static with an unintelligible faint voice far away. Sparse prepared piano notes, a dissonant string cluster that creeps in and disappears. Tape hiss, vinyl crackle, cold reverb. Dread, tension and grief. Minimal, lots of silence, no resolution, never builds to a climax, loopable, 50 BPM. *Exclude:* drums, percussion, vocals, singing, epic, trailer, orchestral hit, upbeat, major key, new age, uplifting |
-| `cierre_demo` | Cierre de la demo, la tarjeta y la voz de Varela | Instrumental, cinematic and restrained. Low strings slowly rising, a single repeated piano note, a distant church bell muffled by fog, ends unresolved on a dissonant chord, no drums, no vocals, 2 minutes |
-| `final_aire` | Desenlace A, «Aire limpio» | Instrumental, quiet hope after tragedy. Acoustic guitar fingerpicking in a minor key turning major at the end, soft strings, morning birds very far away, no drums, no vocals, intimate |
-| `final_cerrado` | Desenlace B, «Pueblo cerrado» | Instrumental, cold and bureaucratic dread. Synthesizer pad from the 1980s, slow pulsing bass, typewriter-like ticking, sterile and oppressive, no vocals |
-| `final_se_van` | Desenlace C, «Los que se van» | Instrumental, walking through mountains at dawn. Solo bandurria or Spanish guitar, low accordion drone, sad folk from northern Spain, slow, no drums, no vocals |
-| `final_turno` | Desenlace D, «Turno de noche» | Instrumental, lonely night watch. Warm analog synth drone, radio static, a lone trumpet far away with heavy reverb, very slow, endless, no drums, no vocals |
-| `final_ceniza` | Desenlace E, «Ceniza» | Instrumental, aftermath of fire. Low choir hum without words, deep cello, crackling fire texture, mournful and heavy, no drums |
-| `creditos` | Créditos | Instrumental, nostalgic and sad. Piano and string quartet, the main menu melody played fuller and slower, gentle ending, no drums, no vocals |
+
+El cierre de la demo y los créditos usan `musica_menu` (si algún día hay `cierre_demo` o `creditos`, el juego los coge
+antes). Los finales, `final_bueno` y `final_malo` (apartado 4); cuál lleva cada desenlace está en los datos
+(`Assets/Resources/Finales/finales.json → musica`): A «Aire limpio» y C «Los que se van», el bueno; B «Pueblo cerrado»,
+D «Turno de noche» y E «Ceniza», el malo.
 
 Las de perdición (transformación, asesinato) **no llevan música**: silencio. La del umbral tampoco: solo la radio.
 
 ## 2. Dentro del mundo (diegética)
+
+**Sin descargas para ellas (2/12/2026):** el juego las tiene preparadas y suenan solas si algún día aparecen los
+archivos; mientras, cada aparato calla. No se cuenta con ellas.
 
 Suenan por un aparato: radio de la furgoneta, transistor del bar, radiocasete de la cabaña, la tele. El juego las pasa
 por un filtro de altavoz pequeño. Canciones **inventadas**, con letra en español, estilo de 1987, sin imitar a ningún
@@ -43,45 +49,55 @@ artista real.
 **El truco de terror:** a partir del viernes, la radio a veces pone la misma canción alegre que sonaba el jueves, pero
 el juego la reproduce más lenta y con la estática comiéndose la voz. No hace falta otra pista.
 
-## 4. Música de juego adaptativa
+## 4. Las cinco pistas: música de juego adaptativa y finales
 
-**Idea.** Cada momento del día tiene su tema, y cada tema tiene **capas** (stems) que el juego sube o baja: una base
-casi quieta, una capa de melodía y una capa de tensión. Así la misma música suena distinta el jueves que el sábado.
+**Idea** (decisión de Josemi, 2/12/2026: cinco descargas). Tres pistas de juego, **cada una un solo archivo** (sin capas
+ni *stems*), y el juego las adapta con lo que tiene: volumen, filtro, tono y fundidos cruzados entre las tres.
 
-**Reglas**
-1. **Siempre, muy de fondo** (cambio de Josemi, 2/12/2026: el silencio es para los efectos, no para la música). Volumen
-   muy bajo y suave, casi por debajo de lo consciente, para que no tape los pasos, la estufa ni el bosque.
+| Pista | Cuándo suena |
+|---|---|
+| `juego_dia` | Mañana en la cabaña, Valdara de día y casa del abuelo |
+| `juego_noche` | Tarde, noche encerrado y madrugada (y el prólogo) |
+| `juego_peligro` | Alguien llama a la puerta, un cazador cerca |
+| `final_bueno` | Desenlaces buenos: A «Aire limpio», C «Los que se van» |
+| `final_malo` | Desenlaces malos: B «Pueblo cerrado», E «Ceniza», y D «Turno de noche» |
+
+Las perdiciones no llevan música. El cierre de la demo y los créditos usan `musica_menu`.
+
+**Reglas de la música de juego**
+1. **Siempre, muy de fondo** (el silencio es para los efectos, no para la música). Volumen muy bajo, casi por debajo de
+   lo consciente (unos −27 dB respecto a los efectos), con un paso bajo suave para que no tape los pasos, la estufa ni
+   el bosque.
 2. **Antes del susto, casi desaparece.** Cuando el director de silencio pide el hueco, la música baja a casi nada en
-   1–2 s y vuelve despacio. El silencio real lo ponen los efectos.
+   1–2 s y vuelve despacio. El silencio real lo ponen los efectos. **Los efectos suenan igual** aunque haya música: como
+   mucho, la música baja 3 dB medio segundo para dejar oír uno cercano.
 3. **Nunca encima de la radio, la tele ni una conversación.** Baja a casi nada en los diálogos y desaparece si suena
    algo dentro del mundo.
-4. **Se degrada con los días.** El jueves la capa de melodía está entera; el viernes faltan notas y aparece la de
-   tensión; el sábado la melodía se desafina y la tensión manda. Con niebla 3 o más, solo la base.
-5. **El ánimo de Daniel** suaviza o vacía la melodía (ánimo bajo: menos notas, más eco).
+4. **Se degrada con los días.** El jueves suena entera y afinada; el viernes se hunde a ratos, como si le faltaran
+   notas; el sábado, además, el tono se vuelve ligeramente inestable y se apaga (filtro). Con niebla 3 o más, el filtro
+   se cierra: queda lo grave, como oída a través de la niebla.
+5. **El ánimo de Daniel**: con el ánimo bajo, más apagada (filtro), más baja, con más eco y más vacíos.
+6. **El peligro** sube algo más que las otras y no se apaga con la niebla ni se hunde a ratos.
+7. **Cambios** entre las tres con fundido cruzado de dos compases, al compás.
 
-**Los temas.** Todos instrumentales, sin batería, mismo tono menor y mismo pulso (**60 BPM, re menor**), para que las capas
-encajen entre sí. En Suno, generar el tema completo y luego, con la opción de separar pistas (*stems*), sacar las capas;
-si no se puede, generar cada capa con el mismo prompt cambiando solo lo que sí lleva.
+**Para que los fundidos casen**, las tres de juego van en la **misma tonalidad y el mismo pulso: re menor, 60 BPM**.
+Todas instrumentales (modo *Instrumental* activado en Suno), sin batería. Las de juego, de 2 a 3 minutos y que el final
+enlace con el principio (van en bucle). En Suno: el texto de la columna «Style of Music» en el campo de estilo, y la
+lista de *Exclude* en «Exclude styles».
 
-| Id | Momento | Prompt para Suno |
+| Id | Prompt para Suno (Style of Music) | Exclude styles |
 |---|---|---|
-| `juego_manana` | Mañana en la cabaña | Instrumental, quiet morning in a log cabin, cold light, felt piano with soft reverb, warm low strings, faint tape hiss, melancholic but calm, sparse notes, D minor, 60 BPM, no drums, no vocals |
-| `juego_pueblo` | Valdara de día | Instrumental, empty Spanish village in fog, muted classical guitar playing a slow minor melody, distant accordion drone, subtle wind texture, uneasy and sad, D minor, 60 BPM, no drums, no vocals |
-| `juego_tarde` | Tarde, cuando se va la luz | Instrumental, dusk falling, slow cello melody, low organ drone, distant church bell muffled, growing unease, D minor, 60 BPM, no drums, no vocals |
-| `juego_noche` | Noche encerrado en la cabaña | Instrumental, night watch alone, deep analog synth drone, very sparse prepared piano notes, radio static far away, oppressive silence between notes, D minor, 60 BPM, no drums, no vocals |
-| `juego_puerta` | Alguien llama a la puerta | Instrumental, tension before a decision, low string tremolo, heartbeat-like soft low pulse, a single high violin note held, no melody, D minor, 60 BPM, no drums, no vocals |
-| `juego_caza` | Un cazador cerca (fuera, de noche) | Instrumental, dread and pursuit, dissonant low strings, scraping metallic textures, irregular breathing-like pulses, no melody, D minor, 60 BPM, no drums, no vocals |
-| `juego_madrugada` | Madrugada, lo que ha pasado | Instrumental, aftermath at dawn, solo piano, slow and broken, long silences, a cello answering far away, grief, D minor, 60 BPM, no drums, no vocals |
-| `juego_abuelo` | Casa del abuelo | Instrumental, memories in an abandoned house, detuned music box, soft piano, dust and old tape, nostalgic and wrong, D minor, 60 BPM, no drums, no vocals |
-
-**Capas de cada tema** (nombres de archivo): `<id>_base`, `<id>_melodia`, `<id>_tension`. Si solo hay el tema completo,
-`<id>` sin sufijo, y el juego lo trata como una sola capa.
+| `juego_dia` | Instrumental dark ambient, daytime unease in a foggy mountain village in northern Spain, 1987. Muted felt piano playing a sparse, hesitant minor melody that never resolves, soft nylon guitar harmonics, a low cello drone underneath, faint tape hiss and distant wind. Grey cold daylight, something is wrong and nobody says it. Restrained and quiet, lots of space between notes, no build-up, steady and loopable, D minor, 60 BPM | drums, percussion, vocals, singing, epic, uplifting, major key, happy, orchestral hit, new age |
+| `juego_noche` | Instrumental dark ambient, alone at night in a log cabin with the door barred and thick fog outside. Deep warm analog synth drone, very sparse prepared piano notes falling into silence, a slow low string swell that comes and goes like something circling the house, faint radio static far away. Loneliness and quiet threat, oppressive silence between sounds, never resolves, no build-up, steady and loopable, D minor, 60 BPM | drums, percussion, vocals, singing, epic, uplifting, major key, melody-driven, orchestral hit, new age |
+| `juego_peligro` | Instrumental horror underscore, pure dread with no melody. Low string tremolo and a dissonant cluster, a soft heartbeat-like sub-bass pulse at 60 BPM, scraping metallic textures, irregular breathing-like swells, a single high violin note held and slowly bending out of tune. Something is just outside the door. Tense and sustained, no climax, no resolution, loopable, D minor, 60 BPM | drums, percussion, vocals, singing, melody, epic, trailer, braaam, jump scare hit, action |
+| `final_bueno` | Instrumental, wounded hope after a tragedy. Solo felt piano and fingerpicked Spanish guitar in D minor, a soft string quartet entering slowly, the melody tentatively turning towards major near the end but never triumphant, morning birds very far away, warm tape hiss. Grief and relief at the same time, intimate and slow, gentle ending, 2 to 3 minutes | drums, percussion, vocals, singing, epic, triumphant, pop, orchestral swell, happy |
+| `final_malo` | Instrumental, loss and emptiness after everything went wrong. Deep solo cello, a low wordless choir pad, a slow funeral pulse of one low piano note, a cold 1980s synthesizer pad, a distant church bell muffled by fog, faint crackling static. Mournful and heavy, ends unresolved and fades into silence, 2 to 3 minutes | drums, percussion, lyrics, lead vocals, epic, hopeful, major key, trailer, uplifting |
 
 ## 5. Cómo generarlas
 
 - Generar varias versiones y quedarse con la que tenga más silencios (las de ambiente) o la más creíble como de 1987
   (las de radio).
 - Las de ambiente, de 2 a 3 minutos y con el final que enlace con el principio cuando van en bucle.
-- Exportar en la mejor calidad, renombrar con el id y dejarlas en `Assets/Resources/Audio/Musica/` (la del menú en
-  `Audio/Menu/`).
+- Exportar en la mejor calidad, renombrar con el id (`juego_dia.ogg`, `juego_noche.ogg`, `juego_peligro.ogg`,
+  `final_bueno.ogg`, `final_malo.ogg`) y dejarlas en `Assets/Resources/Audio/Musica/` (la del menú en `Audio/Menu/`).
 - Comprobar que la licencia del plan de Suno permite uso comercial (los planes de pago lo permiten; el gratuito no).

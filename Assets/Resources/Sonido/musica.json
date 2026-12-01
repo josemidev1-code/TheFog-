@@ -1,6 +1,6 @@
 {
- "version": 1,
- "nota": "Hilo música (docs/hilos/musica.md, BANDA_SONORA.md apartado 4 con los cambios de Josemi del 2/12/2026). Lo lee DirectorMusica. La música de juego suena siempre, muy de fondo (volumenGeneral 0,045 ≈ −27 dB respecto a un efecto a 1) y con paso bajo suave (corteGeneral). Capas por día (dias), niebla (nieblaSoloBase), ánimo (animo*) y peligro (peligroTension, subePeligro de cada tema). Factores que la bajan: conversacion, mundo (radio, tele, vistas), hueco (director de silencio), inquietante (−3 dB medio segundo). Cambios de tema al compás (bpm, pulsosPorCompas) con fundido de compasesFundido compases. Si no hay archivos en Audio/Musica, no suena nada.",
+ "version": 2,
+ "nota": "Hilo música (docs/hilos/musica.md, BANDA_SONORA.md apartado 4). Lo lee DirectorMusica. Tres pistas de juego de un solo archivo (juego_dia, juego_noche, juego_peligro) que suenan siempre, muy de fondo (volumenGeneral 0,045 ≈ −27 dB respecto a un efecto a 1) con paso bajo suave (corteGeneral). La adaptación: color de cada día (dias: volumen, vacíos a ratos, tono inestable, paso bajo), niebla alta (corteNiebla, volumenNiebla), ánimo bajo (corteAnimoBajo, volumenAnimoBajo, eco) y peligro (subePeligro). Factores que la bajan: conversacion, mundo (radio, tele, vistas), hueco (director de silencio), inquietante (−3 dB medio segundo). Cambios de pista al compás (bpm, pulsosPorCompas) con fundido de compasesFundido compases. Momentos contados: cierrePistas, creditosPistas, final_bueno / final_malo (cuál, en Finales/finales.json). Las canciones dentro del mundo (radio, truco, tele) están preparadas, sin archivos. Si no hay archivos, no suena nada.",
  "activo": true,
  "carpeta": "Audio/Musica/",
  "volumenGeneral": 0.045,
@@ -10,124 +10,86 @@
  "compasesFundido": 2,
  "entradaInicial": 8,
  "permanenciaMinima": 16,
- "capasTiempo": 6,
+ "ajusteTiempo": 6,
  "temas": [
   {
-   "id": "juego_manana",
-   "nota": "Mañana en la cabaña",
+   "id": "juego_dia",
+   "nota": "Mañana en la cabaña, Valdara de día y casa del abuelo: desasosiego.",
    "volumen": 1.0,
    "subePeligro": 0.15,
-   "ignoraNiebla": false,
-   "respaldo": "juego_tarde"
-  },
-  {
-   "id": "juego_pueblo",
-   "nota": "Valdara de día",
-   "volumen": 1.0,
-   "subePeligro": 0.15,
-   "ignoraNiebla": false,
-   "respaldo": "juego_tarde"
-  },
-  {
-   "id": "juego_tarde",
-   "nota": "Tarde, cuando se va la luz",
-   "volumen": 1.0,
-   "subePeligro": 0.2,
    "ignoraNiebla": false,
    "respaldo": "juego_noche"
   },
   {
    "id": "juego_noche",
-   "nota": "Noche encerrado en la cabaña",
+   "nota": "Tarde, noche encerrado, madrugada (y el prólogo): soledad y amenaza.",
    "volumen": 1.0,
-   "subePeligro": 0.3,
+   "subePeligro": 0.25,
    "ignoraNiebla": false,
-   "respaldo": "juego_madrugada"
+   "respaldo": "juego_dia"
   },
   {
-   "id": "juego_puerta",
-   "nota": "Alguien llama a la puerta: puede subir más que los demás",
-   "volumen": 1.1,
-   "subePeligro": 0.4,
-   "ignoraNiebla": true,
-   "respaldo": "juego_noche"
-  },
-  {
-   "id": "juego_caza",
-   "nota": "Un cazador cerca: puede subir más que los demás",
+   "id": "juego_peligro",
+   "nota": "Alguien en la puerta, un cazador cerca: pavor sin melodía. Sube algo más que las otras y no se le cierra el filtro con la niebla.",
    "volumen": 1.15,
    "subePeligro": 0.5,
    "ignoraNiebla": true,
    "respaldo": "juego_noche"
-  },
-  {
-   "id": "juego_madrugada",
-   "nota": "Madrugada, lo que ha pasado",
-   "volumen": 1.0,
-   "subePeligro": 0.2,
-   "ignoraNiebla": false,
-   "respaldo": "juego_noche"
-  },
-  {
-   "id": "juego_abuelo",
-   "nota": "Casa del abuelo",
-   "volumen": 1.0,
-   "subePeligro": 0.15,
-   "ignoraNiebla": false,
-   "respaldo": "juego_madrugada"
   }
  ],
- "temaPrologoTarde": "juego_tarde",
- "temaPrologoNoche": "juego_noche",
- "temaPrologoMadrugada": "juego_madrugada",
- "temaManana": "juego_manana",
- "temaDiaCabana": "juego_manana",
- "temaPueblo": "juego_pueblo",
- "temaTarde": "juego_tarde",
- "temaNoche": "juego_noche",
- "temaMadrugada": "juego_madrugada",
- "temaPuerta": "juego_puerta",
- "temaCaza": "juego_caza",
- "temaAbuelo": "juego_abuelo",
  "cazaDistancia": 22,
  "cazaDistanciaSale": 32,
+ "temaPrologoTarde": "juego_noche",
+ "temaPrologoNoche": "juego_noche",
+ "temaPrologoMadrugada": "juego_noche",
+ "temaManana": "juego_dia",
+ "temaDiaCabana": "juego_dia",
+ "temaPueblo": "juego_dia",
+ "temaAbuelo": "juego_dia",
+ "temaTarde": "juego_noche",
+ "temaNoche": "juego_noche",
+ "temaMadrugada": "juego_noche",
+ "temaPuebloNoche": "juego_noche",
+ "temaPuerta": "juego_peligro",
+ "temaCaza": "juego_peligro",
  "dias": [
   {
    "dia": 0,
-   "nota": "Prólogo (miércoles 11) y jueves: la melodía entera, sin tensión.",
-   "melodia": 1.0,
-   "tension": 0.0,
-   "huecosMelodia": 0.0,
+   "nota": "Prólogo y jueves: entera, afinada.",
+   "volumen": 1.0,
+   "vacios": 0.0,
+   "vacioNivel": 0.45,
    "desafinar": 0.0,
-   "corteMelodia": 0
+   "corte": 0
   },
   {
    "dia": 2,
-   "nota": "Viernes: faltan notas y aparece la tensión.",
-   "melodia": 0.8,
-   "tension": 0.45,
-   "huecosMelodia": 0.25,
+   "nota": "Viernes: se hunde a ratos, como si faltaran notas.",
+   "volumen": 1.0,
+   "vacios": 0.2,
+   "vacioNivel": 0.5,
    "desafinar": 0.0,
-   "corteMelodia": 0
+   "corte": 0
   },
   {
    "dia": 3,
-   "nota": "Sábado: la melodía desafina (tono inestable y apagada) y la tensión manda.",
-   "melodia": 0.55,
-   "tension": 0.85,
-   "huecosMelodia": 0.35,
-   "desafinar": 0.012,
-   "corteMelodia": 1500
+   "nota": "Sábado: tono ligeramente inestable, más apagada y con más vacíos.",
+   "volumen": 0.95,
+   "vacios": 0.3,
+   "vacioNivel": 0.4,
+   "desafinar": 0.008,
+   "corte": 1600
   }
  ],
- "nieblaSoloBase": 3,
- "enteroConNiebla": 0.7,
+ "nieblaAlta": 3,
+ "corteNiebla": 900,
+ "volumenNiebla": 0.8,
  "animoPleno": 6,
- "animoMelodiaMin": 0.35,
- "animoHuecosExtra": 0.25,
+ "corteAnimoBajo": 1100,
+ "volumenAnimoBajo": 0.8,
+ "animoVaciosExtra": 0.2,
  "animoEcoMax": 0.6,
- "peligroTension": 0.7,
- "huecoMelodia": {
+ "vacioDura": {
   "min": 2,
   "max": 6
  },
@@ -152,6 +114,14 @@
   "walkie",
   "radio_carta",
   "cierre_voz"
+ ],
+ "cierrePistas": [
+  "cierre_demo",
+  "Audio/Menu/musica_menu"
+ ],
+ "creditosPistas": [
+  "creditos",
+  "Audio/Menu/musica_menu"
  ],
  "cierreVolumen": 0.35,
  "finalVolumen": 0.5,

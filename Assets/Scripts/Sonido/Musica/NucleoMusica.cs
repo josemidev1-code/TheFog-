@@ -4,21 +4,20 @@ using System.Collections.Generic;
 namespace TheFog.Sonido
 {
     // =====================================================================================================================
-    // Hilo música: la lógica de la música de juego adaptativa (BANDA_SONORA.md, apartado 4, con los cambios de Josemi del
-    // 2/12/2026). Sin nada de Unity: la usa DirectorMusica en el juego y tools/musica/SimuladorMusica fuera de Unity.
+    // Hilo música: la lógica de la música de juego adaptativa (BANDA_SONORA.md, apartado 4). Sin nada de Unity: la usa
+    // DirectorMusica en el juego y tools/musica/SimuladorMusica fuera de Unity.
     //
-    //   · La música de juego suena SIEMPRE, muy de fondo (unos −27 dB respecto a los efectos), con un paso bajo suave para
-    //     que no compita con los pasos, la estufa y el bosque. No hay tramos de silencio.
-    //   · Cada momento tiene su tema (juego_manana, juego_pueblo, juego_tarde, juego_noche, juego_puerta, juego_caza,
-    //     juego_madrugada, juego_abuelo) y cada tema sus capas (<id>_base, <id>_melodia, <id>_tension), o el tema entero.
-    //   · Las capas suben y bajan con el día (jueves entera; viernes faltan notas y entra la tensión; sábado la melodía
-    //     desafina y la tensión manda), la niebla (3 o más: solo la base), el ánimo (bajo: menos notas, más eco) y el
-    //     peligro (sube la tensión; la caza y la puerta, también el volumen).
-    //   · Baja a casi nada en las conversaciones; desaparece bajo la radio, la tele y las vistas con sonido; en el hueco
-    //     del director de silencio baja mucho en 1–2 s y vuelve despacio; con un inquietante cercano baja 3 dB medio
-    //     segundo. Nunca bloquea ni retrasa un efecto.
-    //   · Los cambios de tema esperan al siguiente compás (60 BPM, 4 pulsos) y se hacen con fundido cruzado.
-    // Todo ajustable en Assets/Resources/Sonido/musica.json. Si no existe ningún archivo de música, no suena nada.
+    // Decisión de Josemi (2/12/2026): tres pistas de juego, cada una un solo archivo, sin capas:
+    //   juego_dia      mañana en la cabaña, Valdara de día, casa del abuelo
+    //   juego_noche    tarde, noche encerrado, madrugada (y el prólogo)
+    //   juego_peligro  alguien en la puerta, un cazador cerca
+    // La adaptación se hace con volumen, paso bajo (se cierra con la niebla y con el ánimo bajo), un tono ligeramente
+    // inestable el sábado, vacíos de volumen a ratos (el viernes y el sábado) y fundidos cruzados al compás entre las tres.
+    //   · Suena SIEMPRE, muy de fondo (unos −27 dB respecto a los efectos). Sin tramos de silencio.
+    //   · Cede: casi nada en las conversaciones; desaparece bajo la radio, la tele y las vistas; casi inaudible en el hueco
+    //     del director de silencio (baja en 1–2 s, vuelve despacio); −3 dB medio segundo con un inquietante cercano.
+    //   · Los efectos suenan igual: la música nunca los bloquea ni los retrasa.
+    // Todo ajustable en Assets/Resources/Sonido/musica.json. Si no existe ningún archivo, no suena nada.
     // =====================================================================================================================
 
     [Serializable]
@@ -30,35 +29,37 @@ namespace TheFog.Sonido
         public float En(double u) { return (float)(min + (max - min) * u); }
     }
 
-    /// <summary>Un tema de juego (musica.json → temas).</summary>
+    /// <summary>Una pista de juego (musica.json → temas).</summary>
     [Serializable]
     public class TemaMusica
     {
         public string id;
         public string nota;
-        /// <summary>Volumen relativo del tema (1 = el general).</summary>
+        /// <summary>Volumen relativo de la pista (1 = el general).</summary>
         public float volumen = 1f;
-        /// <summary>Cuánto sube el volumen del tema con el peligro entero (0,8 = ×1,8). La caza y la puerta, más.</summary>
+        /// <summary>Cuánto sube el volumen con el peligro entero (0,5 = ×1,5). La del peligro, más.</summary>
         public float subePeligro = 0.15f;
-        /// <summary>Con niebla alta la tensión sigue (la caza y la puerta no tienen melodía: son tensión).</summary>
+        /// <summary>Con niebla alta no se le cierra el filtro ni se hunde a ratos (el peligro tiene que oírse igual).</summary>
         public bool ignoraNiebla;
-        /// <summary>Si faltan los archivos de este tema, el que suena en su lugar (vacío = el que ya sonaba).</summary>
+        /// <summary>Si falta el archivo, la que suena en su lugar (vacío = la que ya sonaba).</summary>
         public string respaldo;
     }
 
-    /// <summary>Cómo suenan las capas cada día de partida (musica.json → dias). dia 0 = prólogo.</summary>
+    /// <summary>Cómo suena la música cada día de partida (musica.json → dias). dia 0 = prólogo.</summary>
     [Serializable]
-    public class CapasDia
+    public class ColorDia
     {
         public int dia;
         public string nota;
-        public float melodia = 1f, tension = 0f;
-        /// <summary>Fracción del tiempo en que la melodía calla a ratos (faltan notas). 0 = entera.</summary>
-        public float huecosMelodia = 0f;
-        /// <summary>Profundidad del tono inestable de la melodía (0,012 = ±1,2 %). 0 = afinada.</summary>
+        public float volumen = 1f;
+        /// <summary>Fracción del tiempo en que la música se hunde a ratos (como si faltaran notas). 0 = entera.</summary>
+        public float vacios = 0f;
+        /// <summary>Hasta dónde se hunde en un vacío (0,45 = queda al 45 %).</summary>
+        public float vacioNivel = 0.45f;
+        /// <summary>Profundidad del tono inestable (0,008 = ±0,8 %). 0 = afinada.</summary>
         public float desafinar = 0f;
-        /// <summary>Paso bajo propio de la melodía, en Hz (0 = el general).</summary>
-        public float corteMelodia = 0f;
+        /// <summary>Paso bajo del día, en Hz (0 = el general).</summary>
+        public float corte = 0f;
     }
 
     /// <summary>Una regla de una canción dentro del mundo (musica.json → radio).</summary>
@@ -77,7 +78,7 @@ namespace TheFog.Sonido
         public float volumen = 0.3f;
     }
 
-    /// <summary>El truco (BANDA_SONORA.md, apartado 2): desde el viernes, la canción alegre del jueves, lenta y comida por la estática.</summary>
+    /// <summary>El truco (BANDA_SONORA.md, apartado 2; preparado, sin archivos todavía): desde el viernes, la canción alegre del jueves, lenta y comida por la estática.</summary>
     [Serializable]
     public class TrucoRadio
     {
@@ -105,7 +106,7 @@ namespace TheFog.Sonido
     [Serializable]
     public class ConfigMusica
     {
-        public int version = 1;
+        public int version = 2;
         public string nota;
         public bool activo = true;
         public string carpeta = "Audio/Musica/";
@@ -116,37 +117,36 @@ namespace TheFog.Sonido
         /// <summary>Paso bajo suave de toda la música de juego, en Hz.</summary>
         public float corteGeneral = 2400f;
 
-        // ---- Pulso y cambios de tema
+        // ---- Pulso y cambios de pista
         public float bpm = 60f;
         public int pulsosPorCompas = 4;
         public int compasesFundido = 2;
         /// <summary>Segundos de la primera entrada (desde nada).</summary>
         public float entradaInicial = 8f;
-        /// <summary>Un tema no se cambia por otro antes de estos segundos (salvo la caza y la puerta).</summary>
+        /// <summary>Una pista no se cambia por otra antes de estos segundos (salvo hacia o desde la del peligro).</summary>
         public float permanenciaMinima = 16f;
-        /// <summary>Segundos que tardan las capas en llegar a su nuevo nivel.</summary>
-        public float capasTiempo = 6f;
+        /// <summary>Segundos que tardan el volumen y el filtro en llegar a su nuevo valor.</summary>
+        public float ajusteTiempo = 6f;
 
-        // ---- Temas y momentos
+        // ---- Pistas y momentos (qué pista suena en cada momento)
         public List<TemaMusica> temas = new List<TemaMusica>();
-        public string temaPrologoTarde = "juego_tarde", temaPrologoNoche = "juego_noche", temaPrologoMadrugada = "juego_madrugada";
-        public string temaManana = "juego_manana", temaDiaCabana = "juego_manana", temaPueblo = "juego_pueblo";
-        public string temaTarde = "juego_tarde", temaNoche = "juego_noche", temaMadrugada = "juego_madrugada";
-        public string temaPuerta = "juego_puerta", temaCaza = "juego_caza", temaAbuelo = "juego_abuelo";
+        public string temaPrologoTarde = "juego_noche", temaPrologoNoche = "juego_noche", temaPrologoMadrugada = "juego_noche";
+        public string temaManana = "juego_dia", temaDiaCabana = "juego_dia", temaPueblo = "juego_dia", temaAbuelo = "juego_dia";
+        public string temaTarde = "juego_noche", temaNoche = "juego_noche", temaMadrugada = "juego_noche", temaPuebloNoche = "juego_noche";
+        public string temaPuerta = "juego_peligro", temaCaza = "juego_peligro";
         public float cazaDistancia = 22f, cazaDistanciaSale = 32f;
-        public List<CapasDia> dias = new List<CapasDia>();
+        public List<ColorDia> dias = new List<ColorDia>();
 
         // ---- Niebla, ánimo y peligro
-        public int nieblaSoloBase = 3;
-        /// <summary>El tema entero (sin capas) con niebla alta: se queda a este nivel.</summary>
-        public float enteroConNiebla = 0.7f;
+        public int nieblaAlta = 3;
+        /// <summary>Con niebla alta: paso bajo (Hz) y volumen. La música se queda en lo grave, como tras la niebla.</summary>
+        public float corteNiebla = 900f, volumenNiebla = 0.8f;
         public int animoPleno = 6;
-        public float animoMelodiaMin = 0.35f;
-        public float animoHuecosExtra = 0.25f;
-        /// <summary>Eco de la melodía con el ánimo en 0 (0–1).</summary>
+        /// <summary>Con el ánimo en 0: paso bajo (Hz), volumen y vacíos de más. Entre medias, proporcional.</summary>
+        public float corteAnimoBajo = 1100f, volumenAnimoBajo = 0.8f, animoVaciosExtra = 0.2f;
+        /// <summary>Eco con el ánimo en 0 (0–1).</summary>
         public float animoEcoMax = 0.6f;
-        public float peligroTension = 0.7f;
-        public RangoMusica huecoMelodia = new RangoMusica(2f, 6f);
+        public RangoMusica vacioDura = new RangoMusica(2f, 6f);
 
         // ---- Lo que la baja (factor y segundos de bajada y de vuelta)
         public float conversacion = 0.12f, conversacionBaja = 1f, conversacionSube = 3f;
@@ -158,12 +158,16 @@ namespace TheFog.Sonido
         /// <summary>Emisores de BosqueSonido que cuentan como «suena algo en el mundo» (la tele, las voces por radio).</summary>
         public List<string> emisoresMundo = new List<string>();
 
-        // ---- Momentos contados (cierre de la demo, finales, créditos)
+        // ---- Momentos contados
+        /// <summary>El cierre de la demo: la primera pista que exista (rutas relativas a «carpeta», o completas con «/»).</summary>
+        public List<string> cierrePistas = new List<string>();
+        /// <summary>Los créditos: la primera que exista.</summary>
+        public List<string> creditosPistas = new List<string>();
         public float cierreVolumen = 0.35f, finalVolumen = 0.5f, creditosVolumen = 0.55f, contadosFundido = 4f;
         /// <summary>El cierre de la demo bajo la tarjeta (antes de «Continuará»), y cuánto se aparta bajo la voz de Varela.</summary>
         public float cierreVolumenTarjeta = 0.18f, cierreBajoVoz = 0.45f;
 
-        // ---- Canciones dentro del mundo
+        // ---- Canciones dentro del mundo (preparadas por si algún día hay archivos; hoy no se cuenta con ellas)
         public float radioGraves = 380f, radioAgudos = 3200f, radioSaturacion = 0.35f;
         public float radioViejaAgudos = 2400f, radioViejaSaturacion = 0.5f;
         public string estaticaClip = "Audio/Sint/estatica_radio_bucle";
@@ -191,14 +195,14 @@ namespace TheFog.Sonido
             return null;
         }
 
-        /// <summary>Las capas del día (el más alto que no pase de «dia»; si no hay ninguno, entera).</summary>
-        public CapasDia Dia(int dia)
+        /// <summary>El color del día (el más alto que no pase de «dia»; si no hay ninguno, el neutro).</summary>
+        public ColorDia Dia(int dia)
         {
-            CapasDia mejor = null;
+            ColorDia mejor = null;
             if (dias != null)
                 foreach (var d in dias)
                     if (d != null && d.dia <= dia && (mejor == null || d.dia > mejor.dia)) mejor = d;
-            return mejor ?? new CapasDia();
+            return mejor ?? new ColorDia();
         }
 
         public List<string> Validar()
@@ -208,6 +212,9 @@ namespace TheFog.Sonido
             if (bpm <= 0f) l.Add("bpm debe ser mayor que 0");
             if (temas == null || temas.Count == 0) l.Add("no hay temas");
             else foreach (var t in temas) if (t == null || string.IsNullOrEmpty(t.id)) l.Add("un tema sin id");
+            foreach (string m in new[] { temaPrologoTarde, temaPrologoNoche, temaPrologoMadrugada, temaManana, temaDiaCabana, temaPueblo, temaAbuelo,
+                                         temaTarde, temaNoche, temaMadrugada, temaPuebloNoche, temaPuerta, temaCaza })
+                if (Tema(m) == null) l.Add("el momento pide «" + m + "», que no está en temas");
             if (radio != null) foreach (var r in radio) if (r == null || string.IsNullOrEmpty(r.pista) || string.IsNullOrEmpty(r.aparato)) l.Add("una regla de radio sin pista o sin aparato");
             return l;
         }
@@ -235,30 +242,27 @@ namespace TheFog.Sonido
         public bool apagado;                // negro, muerte, viaje, momento contado
     }
 
-    /// <summary>Una orden para quien hace sonar: arranca el tema en esta voz desde este segundo.</summary>
+    /// <summary>Una orden para quien hace sonar: arranca la pista en esta voz desde este segundo.</summary>
     public struct OrdenMusica
     {
         public int voz;
         public string tema;
         public float desde;
-        public bool entero;
     }
 
     /// <summary>Cómo suena ahora una voz (dos voces para los fundidos cruzados).</summary>
     public class VozMusica
     {
         public string tema;
-        public bool entero;                 // el tema sin capas: solo suena «base»
         public double inicio;               // segundo de juego en que empezó a sonar desde «desde»
         public float desde;
         public float fundido;               // 0–1
         public float objetivoFundido;
         public float velFundido;
-        public readonly float[] capas = new float[3];     // volumen final de base, melodía y tensión (0–1)
-        public float tonoMelodia = 1f;
-        public float corteMelodia;
-        public float ecoMelodia;
-        public bool Suena { get { return tema != null && (fundido > 0.0001f || objetivoFundido > 0f); } }
+        public float volumen;               // volumen final (0–1)
+        public float tono = 1f;
+        public float corte;                 // paso bajo, Hz
+        public float eco;                   // 0–1
     }
 
     public struct RegistroMusica
@@ -274,13 +278,9 @@ namespace TheFog.Sonido
 
     public sealed class NucleoMusica
     {
-        public const int Base = 0, Melodia = 1, Tension = 2;
-        public static readonly string[] SufijoCapa = { "_base", "_melodia", "_tension" };
-
         public readonly ConfigMusica Config;
         readonly Random azar;
         readonly Func<string, float> duracion;
-        readonly Dictionary<string, bool> enteros = new Dictionary<string, bool>();
         readonly Dictionary<string, float> largos = new Dictionary<string, float>();
 
         public readonly VozMusica[] Voces = { new VozMusica(), new VozMusica() };
@@ -294,21 +294,20 @@ namespace TheFog.Sonido
         // Factores que la bajan, cada uno con su suavizado.
         float fConversacion = 1f, fMundo = 1f, fHueco = 1f, fInquietante = 1f, fApagado = 1f;
         double finInquietante = double.NegativeInfinity;
-        // Capas suavizadas (antes del fundido y de los factores).
-        readonly float[] capaNivel = new float[3];
-        float volTema = 1f;
-        // La melodía que calla a ratos.
-        bool melodiaCallada;
-        double proximoCambioMelodia;
-        float puertaMelodia = 1f;
-        // Cambio de tema pendiente (espera al compás).
+        // Volumen y filtro del momento, suavizados.
+        float volMomento = 1f, corteMomento = -1f, ecoMomento;
+        // Los vacíos a ratos.
+        bool enVacio;
+        double proximoVacio;
+        float puertaVacio = 1f;
+        // Cambio de pista pendiente (espera al compás).
         string temaPendiente;
         double cambioEn = double.NaN, ultimoCambio = double.NegativeInfinity;
         bool cazando;
         double ultimoT;
         bool empezado;
 
-        /// <summary>duracion(ruta relativa a la carpeta, sin extensión) = segundos del clip, o 0 si no existe.</summary>
+        /// <summary>duracion(id de la pista) = segundos del archivo, o 0 si no existe.</summary>
         public NucleoMusica(ConfigMusica config, int semilla, Func<string, float> duracion)
         {
             Config = config ?? new ConfigMusica();
@@ -317,27 +316,17 @@ namespace TheFog.Sonido
             foreach (var t in Config.temas)
             {
                 if (t == null || string.IsNullOrEmpty(t.id)) continue;
-                float b = Largo(t.id + SufijoCapa[Base]);
-                if (b > 0f) { enteros[t.id] = false; largos[t.id] = b; continue; }
                 float e = Largo(t.id);
-                if (e > 0f) { enteros[t.id] = true; largos[t.id] = e; }
+                if (e > 0f) largos[t.id] = e;
             }
         }
 
         float Largo(string id) { try { return Math.Max(0f, duracion(id)); } catch (Exception) { return 0f; } }
 
-        /// <summary>¿Hay algún tema de juego con archivo? Si no, el director no hace nada.</summary>
-        public bool HayMusica { get { return Config.activo && enteros.Count > 0; } }
-        public bool Existe(string tema) { return tema != null && enteros.ContainsKey(tema); }
-        public bool EsEntero(string tema) { bool e; return enteros.TryGetValue(tema ?? "", out e) && e; }
-        /// <summary>¿Tiene el tema esta capa? (el entero solo tiene la base)</summary>
-        public bool TieneCapa(string tema, int capa)
-        {
-            if (!Existe(tema)) return false;
-            if (EsEntero(tema)) return capa == Base;
-            return capa == Base || Largo(tema + SufijoCapa[capa]) > 0f;
-        }
-        public IEnumerable<string> TemasConArchivo { get { return enteros.Keys; } }
+        /// <summary>¿Hay alguna pista de juego con archivo? Si no, el director no hace nada.</summary>
+        public bool HayMusica { get { return Config.activo && largos.Count > 0; } }
+        public bool Existe(string tema) { return tema != null && largos.ContainsKey(tema); }
+        public IEnumerable<string> TemasConArchivo { get { return largos.Keys; } }
 
         public double Azar() { return azar.NextDouble(); }
 
@@ -349,9 +338,9 @@ namespace TheFog.Sonido
             if (AlRegistrar != null) try { AlRegistrar(r); } catch (Exception) { }
         }
 
-        // ================================================================== qué tema toca
+        // ================================================================== qué pista toca
 
-        /// <summary>El tema que pide el momento (sin mirar si existe).</summary>
+        /// <summary>La pista que pide el momento (sin mirar si existe).</summary>
         public string TemaDelMomento(ContextoMusica c)
         {
             var k = Config;
@@ -363,7 +352,7 @@ namespace TheFog.Sonido
             if (c.prologo)
                 return c.fase == "madrugada" ? k.temaPrologoMadrugada : c.fase == "noche" ? k.temaPrologoNoche : k.temaPrologoTarde;
             if (c.lugar == "pueblo")
-                return c.fase == "noche" || c.fase == "madrugada" ? k.temaNoche : c.fase == "tarde" ? k.temaTarde : k.temaPueblo;
+                return c.fase == "noche" || c.fase == "madrugada" ? k.temaPuebloNoche : c.fase == "tarde" ? k.temaTarde : k.temaPueblo;
             switch (c.fase)
             {
                 case "manana": return k.temaManana;
@@ -374,7 +363,7 @@ namespace TheFog.Sonido
             }
         }
 
-        /// <summary>El tema que va a sonar: el del momento o su respaldo si no tiene archivo (null = el que ya sonaba).</summary>
+        /// <summary>La pista que va a sonar: la del momento o su respaldo si no tiene archivo (null = la que ya sonaba).</summary>
         public string TemaConArchivo(string tema)
         {
             for (int i = 0; i < 4 && tema != null; i++)
@@ -386,7 +375,7 @@ namespace TheFog.Sonido
             return null;
         }
 
-        bool Urgente(string tema) { return tema == Config.temaCaza || tema == Config.temaPuerta; }
+        bool Urgente(string tema) { return tema != null && (tema == Config.temaCaza || tema == Config.temaPuerta); }
 
         // ================================================================== cada fotograma
 
@@ -399,7 +388,7 @@ namespace TheFog.Sonido
             empezado = true;
             var k = Config;
 
-            // 1. El tema.
+            // 1. La pista.
             string quiere = TemaConArchivo(TemaDelMomento(c)) ?? TemaActual;
             TemaPedido = quiere;
             var activa = Voces[Activa];
@@ -434,55 +423,56 @@ namespace TheFog.Sonido
             fInquietante = Hacia(fInquietante, dip ? k.inquietante : 1f, dip ? k.inquietanteBaja : k.inquietanteSube, dt);
             fApagado = Hacia(fApagado, c.apagado ? 0f : 1f, c.apagado ? k.apagadoBaja : k.apagadoSube, dt);
 
-            // 3. Las capas del momento.
+            // 3. Volumen, filtro y eco del momento: día, niebla, ánimo y peligro.
             var dia = k.Dia(c.dia);
             var tema = k.Tema(Voces[Activa].tema) ?? new TemaMusica();
             float animo = c.animo < 0 ? 1f : Clamp01(c.animo / (float)Math.Max(1, k.animoPleno));
-            bool niebla = c.niebla >= k.nieblaSoloBase;
+            bool niebla = c.niebla >= k.nieblaAlta && !tema.ignoraNiebla;
             float peligro = Clamp01(c.peligro);
-            float[] obj = new float[3];
-            obj[Base] = 1f;
-            obj[Melodia] = niebla ? 0f : Clamp01(dia.melodia * Lerp(k.animoMelodiaMin, 1f, animo));
-            obj[Tension] = niebla && !tema.ignoraNiebla ? 0f : Clamp01(dia.tension + k.peligroTension * peligro);
-            float objVol = tema.volumen * (1f + tema.subePeligro * peligro);
-            if (EsEntero(Voces[Activa].tema) && niebla) objVol *= k.enteroConNiebla;
-            float vel = 1f / Math.Max(0.1f, k.capasTiempo);
-            for (int i = 0; i < 3; i++) capaNivel[i] = Mover(capaNivel[i], obj[i], vel, dt);
-            volTema = Mover(volTema, objVol, vel * Math.Max(1f, objVol), dt);
+            float objVol = tema.volumen * dia.volumen * (1f + tema.subePeligro * peligro)
+                           * (niebla ? k.volumenNiebla : 1f) * Lerp(k.volumenAnimoBajo, 1f, animo);
+            float objCorte = k.corteGeneral;
+            if (dia.corte > 0f) objCorte = Math.Min(objCorte, dia.corte);
+            if (niebla) objCorte = Math.Min(objCorte, k.corteNiebla);
+            objCorte = Math.Min(objCorte, Lerp(k.corteAnimoBajo, k.corteGeneral, animo));
+            float objEco = (1f - animo) * k.animoEcoMax;
+            float vel = 1f / Math.Max(0.1f, k.ajusteTiempo);
+            volMomento = Mover(volMomento, objVol, vel * Math.Max(1f, objVol), dt);
+            if (corteMomento < 0f) corteMomento = objCorte;
+            // El filtro se mueve en escala de octavas: se cierra y se abre parejo.
+            double oct = Math.Log(Math.Max(20f, corteMomento)) / Math.Log(2), octObj = Math.Log(Math.Max(20f, objCorte)) / Math.Log(2);
+            corteMomento = (float)Math.Pow(2, Mover((float)oct, (float)octObj, 3f * vel, dt));
+            ecoMomento = Mover(ecoMomento, objEco, vel, dt);
 
-            // 4. La melodía que calla a ratos (faltan notas): más huecos con el día y con el ánimo bajo.
-            float huecos = Clamp01(dia.huecosMelodia + (1f - animo) * k.animoHuecosExtra);
-            if (huecos <= 0.001f) { melodiaCallada = false; }
-            else if (t >= proximoCambioMelodia)
+            // 4. Los vacíos a ratos (el viernes y el sábado, y con el ánimo bajo): como si faltaran notas.
+            float vacios = tema.ignoraNiebla ? 0f : Clamp01(dia.vacios + (1f - animo) * k.animoVaciosExtra);     // el pavor no se hunde
+            if (vacios <= 0.001f) enVacio = false;
+            else if (t >= proximoVacio)
             {
-                melodiaCallada = !melodiaCallada;
-                float callada = k.huecoMelodia.En(azar.NextDouble());
-                float suena = callada * (1f - huecos) / Math.Max(0.05f, huecos) * (float)(0.5 + azar.NextDouble());
-                proximoCambioMelodia = t + (melodiaCallada ? callada : Math.Max(1.5f, suena));
+                enVacio = !enVacio;
+                float dura = k.vacioDura.En(azar.NextDouble());
+                float lleno = dura * (1f - vacios) / Math.Max(0.05f, vacios) * (float)(0.5 + azar.NextDouble());
+                proximoVacio = t + (enVacio ? dura : Math.Max(1.5f, lleno));
             }
-            puertaMelodia = Mover(puertaMelodia, melodiaCallada ? 0f : 1f, 1f / 0.7f, dt);
+            puertaVacio = Mover(puertaVacio, enVacio ? Clamp01(dia.vacioNivel) : 1f, 1f / 1.2f, dt);
 
-            // 5. El tono inestable (sábado) y el eco (ánimo bajo). Media cero: las capas no se desfasan.
+            // 5. El tono inestable (sábado): dos senos lentos, media cero.
             float tono = 1f + dia.desafinar * (float)(0.6 * Math.Sin(t * 2 * Math.PI / 7.3) + 0.4 * Math.Sin(t * 2 * Math.PI / 3.1 + 1.0));
-            float eco = (1f - animo) * k.animoEcoMax;
 
-            // 6. Los fundidos y el volumen final de cada capa de cada voz.
+            // 6. Fundidos y volumen final de cada voz.
             float factores = fConversacion * fMundo * fHueco * fInquietante * fApagado;
             for (int v = 0; v < 2; v++)
             {
                 var voz = Voces[v];
                 if (voz.tema == null) continue;
                 voz.fundido = Mover(voz.fundido, voz.objetivoFundido, voz.velFundido, dt);
-                if (voz.fundido <= 0.0001f && voz.objetivoFundido <= 0f) { Registrar(t, "sale", voz.tema); voz.tema = null; for (int i = 0; i < 3; i++) voz.capas[i] = 0f; continue; }
+                if (voz.fundido <= 0.0001f && voz.objetivoFundido <= 0f) { Registrar(t, "sale", voz.tema); voz.tema = null; voz.volumen = 0f; continue; }
                 // Fundido de igual potencia: a mitad no hay bache.
                 float f = (float)Math.Sin(voz.fundido * Math.PI * 0.5);
-                float g = k.volumenGeneral * volTema * f * factores;
-                voz.capas[Base] = Clamp01(g * capaNivel[Base]);
-                voz.capas[Melodia] = voz.entero ? 0f : Clamp01(g * capaNivel[Melodia] * puertaMelodia);
-                voz.capas[Tension] = voz.entero ? 0f : Clamp01(g * capaNivel[Tension]);
-                voz.tonoMelodia = voz.entero ? 1f + (tono - 1f) * 0.5f : tono;
-                voz.corteMelodia = dia.corteMelodia > 0f ? dia.corteMelodia : k.corteGeneral;
-                voz.ecoMelodia = eco;
+                voz.volumen = Clamp01(k.volumenGeneral * volMomento * puertaVacio * f * factores);
+                voz.tono = tono;
+                voz.corte = corteMomento;
+                voz.eco = ecoMomento;
             }
         }
 
@@ -499,48 +489,40 @@ namespace TheFog.Sonido
             var v = Voces[nueva];
             if (v.tema != null) Registrar(t, "corta", v.tema);
             v.tema = tema;
-            v.entero = EsEntero(tema);
             v.fundido = 0f;
             v.objetivoFundido = 1f;
             v.velFundido = 1f / Math.Max(0.1f, fundido);
-            // Desde un compás al azar del tema: la misma música no empieza siempre igual.
+            // Desde un compás al azar: la misma música no empieza siempre igual.
             float largo; largos.TryGetValue(tema, out largo);
             int compases = (int)Math.Floor(largo / k.Compas);
             v.desde = compases > 2 ? (float)(azar.Next(0, compases - 1) * k.Compas) : 0f;
             v.inicio = t;
             Activa = nueva;
             ultimoCambio = t;
-            Ordenes.Add(new OrdenMusica { voz = nueva, tema = tema, desde = v.desde, entero = v.entero });
-            Registrar(t, que, tema + (v.entero ? " (entero)" : "") + " desde " + v.desde.ToString("0") + " s, fundido " + fundido.ToString("0.0") + " s");
+            Ordenes.Add(new OrdenMusica { voz = nueva, tema = tema, desde = v.desde });
+            Registrar(t, que, tema + " desde " + v.desde.ToString("0") + " s, fundido " + fundido.ToString("0.0") + " s");
         }
 
-        /// <summary>El primer comienzo de compás del tema que suena a partir de «noAntes».</summary>
+        /// <summary>El primer comienzo de compás de la pista que suena a partir de «noAntes».</summary>
         public double SiguienteCompas(VozMusica v, double noAntes)
         {
             if (v == null || v.tema == null) return noAntes;
             double c = Config.Compas;
-            double pasado = noAntes - v.inicio;
-            double n = Math.Ceiling(pasado / c - 1e-9);
+            double n = Math.Ceiling((noAntes - v.inicio) / c - 1e-9);
             return v.inicio + n * c;
         }
 
-        /// <summary>Volumen total que suena ahora (todas las capas de las dos voces).</summary>
-        public float Total
-        {
-            get { float s = 0f; foreach (var v in Voces) if (v.tema != null) s += v.capas[0] + v.capas[1] + v.capas[2]; return s; }
-        }
-
+        /// <summary>Volumen total que suena ahora (las dos voces).</summary>
+        public float Total { get { float s = 0f; foreach (var v in Voces) if (v.tema != null) s += v.volumen; return s; } }
         public float FactorAhora { get { return fConversacion * fMundo * fHueco * fInquietante * fApagado; } }
         public float FactorInquietante { get { return fInquietante; } }
-        public bool MelodiaCallada { get { return melodiaCallada; } }
+        public bool EnVacio { get { return enVacio; } }
+        public float Corte { get { return corteMomento; } }
 
         static string Hora(double t) { int s = (int)Math.Floor(t); return (s / 60).ToString("00") + ":" + (s % 60).ToString("00"); }
 
         /// <summary>De «actual» a «objetivo» en «segundos» (recorrido entero 0–1), lineal.</summary>
-        static float Hacia(float actual, float objetivo, float segundos, float dt)
-        {
-            return Mover(actual, objetivo, 1f / Math.Max(0.05f, segundos), dt);
-        }
+        static float Hacia(float actual, float objetivo, float segundos, float dt) { return Mover(actual, objetivo, 1f / Math.Max(0.05f, segundos), dt); }
 
         static float Mover(float a, float b, float vel, float dt)
         {
