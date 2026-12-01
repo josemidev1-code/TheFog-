@@ -1,0 +1,76 @@
+{
+  "id": "noche_tejado",
+  "tipo": "casa",
+  "titulo": "El tejado",
+  "tipoDecision": "recursos",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "dia>=2",
+    "niebla>=2"
+  ],
+  "peso": 6,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Pasos en el tejado. Despacio, de la chimenea hacia el alero.\n\nCuento los apoyos. No son dos pies.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Avivar la estufa",
+      "condiciones": [
+        "recurso:lena>=1"
+      ],
+      "efectos": [
+        "recurso:lena-1"
+      ],
+      "resultado": "Echo dos troncos y abro el tiro. La chapa se pone roja.\n\nArriba, los pasos se paran encima del tubo. Luego se van, hacia atrás.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apagarlo todo y esperar",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Apago la bombilla y la radio. A oscuras, los pasos tardan en irse.\n\nSe van.",
+      "abre": "",
+      "retraso": 0,
+      "variantes": [
+        {
+          "condiciones": [
+            "dentro:etapa2>=1"
+          ],
+          "abre": "noche_cama_vacia"
+        }
+      ]
+    },
+    {
+      "texto": "Salir al porche con la linterna",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1",
+        "medida:exposicion+1",
+        "bandera:tejas_movidas"
+      ],
+      "resultado": "Salgo con la linterna. El haz rebota en la niebla y hace una pared.\n\nEn el tejado no hay nada. Ni en el alero. Ni en el canalón.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Cuatro apoyos en la chapa, desiguales, que no paran a la vez. La estufa crepitando debajo.",
+  "ambiente": "El techo bajo de la cabaña, mirado desde la cama. La bombilla colgando.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md F · noche_tejado (desde el viernes, niebla 2 o más). «Apagarlo todo y esperar»: si dentro hay un infectado de etapa 2 o más, noche_cama_vacia (encadenada: sale al empezar la madrugada). «Salir al porche»: por la mañana, tejas movidas (queda tejas_movidas, bandera nueva para el hilo cabaña)."
+}

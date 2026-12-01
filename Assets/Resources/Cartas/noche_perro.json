@@ -1,0 +1,67 @@
+{
+  "id": "noche_perro",
+  "tipo": "casa",
+  "titulo": "El perro gruñe",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:perro_suelto|vecino:tomas:dentro",
+    "bandera:perro_grune_puerta|bandera:perro_grune_dentro"
+  ],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "Nadie ha llamado todavía.\n\nEn el porche, el perro se levanta y gruñe hacia el sendero. Bajo, sin ladrar, con el lomo erizado.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:!perro_grune_puerta",
+        "bandera:!perro_grune_dentro",
+        "bandera:perro_grunio"
+      ],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Un gruñido bajo y largo, de garganta. El generador. Nada más.",
+  "ambiente": "El perro, de espaldas, con el lomo erizado. Lo que mira queda fuera del cuadro.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md F · noche_perro (si hay un perro dentro o en el porche: perro_suelto de valdara_perro, o Tomás dentro con el suyo). No es una decisión: es información. Gruñe antes de que nadie llame si uno de los que vienen esta noche está infectado (perro_grune_puerta), o hacia dentro si duerme en la cabaña alguien infectado (perro_grune_dentro); las dos banderas las pone el sistema de infectados al empezar la noche. Obligatoria para que salga antes de los visitantes. La comida del perro (recurso:comida-1 al día, valdara_perro) es del hilo valdara-degrada.",
+  "variantes": [
+    {
+      "condiciones": [
+        "vecino:tomas:dentro&bandera:perro_grune_dentro&!bandera:perro_grune_puerta"
+      ],
+      "texto": "El perro de Tomás se levanta de los pies de la cama. No mira a la puerta.\n\nMira hacia dentro, hacia donde duermen los demás, y gruñe. Bajo, sin ladrar, con el lomo erizado."
+    },
+    {
+      "condiciones": [
+        "vecino:tomas:dentro"
+      ],
+      "texto": "Nadie ha llamado todavía.\n\nEl perro de Tomás se levanta, se pone de cara a la puerta y gruñe. Bajo, sin ladrar, con el lomo erizado."
+    },
+    {
+      "condiciones": [
+        "bandera:perro_grune_dentro&!bandera:perro_grune_puerta"
+      ],
+      "texto": "En el porche, el perro gruñe contra la puerta.\n\nContra mí no. Contra lo que hay detrás de mí."
+    }
+  ]
+}

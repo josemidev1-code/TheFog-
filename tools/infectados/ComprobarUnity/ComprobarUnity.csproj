@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hilo infectados: comprobación de TIPOS de los componentes de Unity del sistema de infectados (Assets/Scripts/Infectados)
+       y de lo que usan (Partida y los datos de Muerte; PantallaMuerte y CargaDatos van como esbozo en EsbozosInfectados.cs, con su firma real) contra los esbozos hechos a mano del hilo integración
+       (tools/integracion/ComprobarUnity/Esbozos*.cs). No sustituye a compilar en Unity: si Unity se queja de algo que aquí
+       compila, el esbozo está mal. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>UNITY_EDITOR</DefineConstants>
+    <NoWarn>CS0067;CS0414;CS0649;CS0169;CS0168;CS0219;CS0162;CS0618</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../integracion/ComprobarUnity/Esbozos*.cs" />
+    <Compile Include="*.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Muerte/DatosMuerte.cs" />
+    <Compile Include="../../../Assets/Scripts/Infectados/**/*.cs" />
+  </ItemGroup>
+</Project>
