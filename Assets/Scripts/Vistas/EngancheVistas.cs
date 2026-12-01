@@ -26,6 +26,29 @@ namespace TheFog.Entorno
             vistasPreparadas = true;
             ContextoJuego.Cumple = c => cabCartas != null ? cabCartas.Cumple(c) : TheFog.Partida.ServicioPartida.Cumple(c);
             ContextoJuego.HayCorriente = () => hayCorriente;
+            Seguro(PonerCalendario);
+        }
+
+        Accionable calendarioPunto;
+
+        /// <summary>
+        /// El calendario no tiene modelo todavía: un punto sin malla (caja de colisión) en la pared de la cocina, con las
+        /// coordenadas de la casa de calendario.json, como las cosas del escritorio del hilo cabaña.
+        /// </summary>
+        void PonerCalendario()
+        {
+            var d = CargadorVistas.Calendario;
+            if (d == null || casa == null || calendarioPunto != null) return;
+            if (d.local == null || d.local.Count != 3 || d.caja == null || d.caja.Count != 3) return;
+            var go = new GameObject("Vistas · calendario");
+            go.transform.SetParent(casa, false);
+            go.transform.localPosition = new Vector3(d.local[0], d.local[1], d.local[2]);
+            go.transform.localRotation = Quaternion.identity;
+            var bc = go.AddComponent<BoxCollider>();          // sin malla: falta el modelo del calendario (lista del informe)
+            bc.size = new Vector3(d.caja[0], d.caja[1], d.caja[2]);
+            calendarioPunto = go.AddComponent<Accionable>();
+            calendarioPunto.clave = "calendario";
+            calendarioPunto.rotulo = d.rotulo;
         }
 
         // ------------------------------------------------------------ Enganches (los llama el código compartido)
@@ -34,6 +57,7 @@ namespace TheFog.Entorno
         string RotuloVistas(Interactuable i)
         {
             if (i == null || fase != Fase.Dias) return null;
+            PrepararVistas();
             if (i == ventana) { var d = CargadorVistas.Ventana; return d != null ? d.rotulo : null; }
             return null;
         }
@@ -47,6 +71,7 @@ namespace TheFog.Entorno
             if (i == puertaCasa && PuedeCruzarPuerta()) { StartCoroutine(CruzarPuerta()); return true; }
             if (VistaFog.Abierta) return true;
             if (i == ventana && CargadorVistas.Ventana != null) { MirarPorLaVentana(); return true; }
+            if (calendarioPunto != null && i == calendarioPunto) { MirarElCalendario(); return true; }
             return false;
         }
 
@@ -67,6 +92,22 @@ namespace TheFog.Entorno
         static int vtnMiradas;
         static bool? vtnFigura;
         static string vtnLinea;
+
+        // ---- El calendario (apartado 2.2)
+        static string calLinea;
+
+        void MirarElCalendario()
+        {
+            var d = CargadorVistas.Calendario;
+            var ctx = ContextoJuego.Ahora();
+            var p = new PeticionVista { titulo = d.titulo, fondo = d.fondo, pie = d.pie, golpe = "Audio/Real/papel_2", volumenGolpe = 0.25f };
+            foreach (var t in CalendarioDaniel.Escribir(d, ctx))
+                p.anotaciones.Add(new AnotacionVista { x = t.x, y = t.y, ancho = t.ancho, alto = t.alto, texto = t.texto, tam = t.tam,
+                                                       giro = t.giro, tinta = t.tinta, tachar = t.tachar, circulo = t.circulo });
+            p.linea = CompositorVentana.Elegir(d.lineas, ctx, "calendario:linea:" + ctx.hora, calLinea);
+            if (!string.IsNullOrEmpty(p.linea)) calLinea = p.linea;
+            AbrirVista(p);
+        }
 
         void MirarPorLaVentana()
         {

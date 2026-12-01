@@ -23,6 +23,7 @@ static partial class Program
         string dir = Path.Combine(raiz, "Assets", "Resources", "Vistas");
         Transiciones(dir, partidas);
         Ventana(dir, partidas);
+        Calendario(dir, partidas);
         foreach (var extra in Extras) extra(dir, partidas);
         Console.WriteLine(errores == 0 ? "VISTAS BIEN" : errores + " ERRORES");
         return errores == 0 ? 0 : 1;

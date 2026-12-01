@@ -11,7 +11,7 @@ UnityEngine (`tools/vistas/comprobar.sh`), y el núcleo puro está probado con .
 |---|---|---|---|---|
 | 1 · Transiciones en negro con sonido | sí | sí | composición de miles de negros | **no** |
 | 3 · La ventana | sí | sí | 500 partidas: ninguna vista repetida entre días | **no** |
-| 4 · El calendario | pendiente | — | — | no |
+| 4 · El calendario | sí | sí | 1.800 calendarios escritos | **no** |
 | 5 · La tele | pendiente | — | — | no |
 | 6 · Espejo y bidón | pendiente | — | — | no |
 
@@ -117,6 +117,36 @@ estaba) · `ventana_sabado_convoy`, `_soldado`, `_linterna`.
 **Prueba con .NET** (`PruebaVistas`, 500 partidas, unas ocho miradas por partida repartidas por días y horas, banderas
 que se van encendiendo): 0 vistas repetidas entre días de una misma partida; ~3.400 vistas distintas; la segunda mirada
 solo cambia «Alguien». Prueba dura: 2.000 semillas × 5 horas × 5 días con el mismo estado, ninguna repetida.
+
+## 4. El calendario
+
+**Qué cambia para quien juega.** En la pared de la cocina, «mirar el calendario»: el de la caja de ahorros, noviembre de
+1987, con la partida escrita por Daniel a lápiz. Los días pasados, tachados en aspa. Del 3 al 10, «Turno.» cada vez más
+pequeño. El 11, «Explosión mina.» y debajo «Fred» o «Fred, fuera» (o nada). El 12, quién durmió dentro, «Gasolina: N»
+con lo que queda y «Abuelo — no». El 13, Elena y los bidones, «Expediente» y, si alguien murió por su mano, un círculo.
+El 14, «Abuelo.» y «Militares.». El 16, de antes, un círculo de tinta del abuelo; arriba, «D. viene en nov.». Lo de hoy
+se escribe a partir de la tarde.
+
+**Cómo está hecho.** `Vistas/Nucleo/CalendarioDaniel.cs` (puro) con `Resources/Vistas/calendario.json`: la rejilla de
+casillas sobre la imagen (de 0 a 1; lunes primero, el 1 de noviembre de 1987 fue domingo), el «Turno.» menguante y las
+anotaciones con día, renglón, tamaño, tinta, círculo, condiciones y grupos excluyentes. Cada trazo va algo torcido
+(de −4 a 4 grados, fijo por partida). `VistaFog` lo pinta con `Fuentes/Manuscrita` si existe y, si no, con
+`SpecialElite`. El punto para mirarlo es una caja sin malla en la pared de la cocina (`local` y `caja` del JSON, en
+coordenadas de la casa) mientras no haya modelo.
+
+**Decisiones de este hilo (para revisar):** «quién durmió dentro» el 12 sale de `fred_dentro_d1`, `pilar_acogido` y
+`matias_acogido` (el motor no guarda quién durmió cada noche); «Fred, fuera» vale para la manta y para el rechazo;
+el círculo del 13 lee `muerte_por_su_mano`, **bandera que nadie pone todavía** (la tiene que poner quien haga las
+muertes a manos de Daniel). Líneas de Daniel al mirar: «Lo tacho cada mañana. Es la única forma de saber que el día ha
+pasado.» · «Del quince en adelante, nada. Solo el círculo del abuelo en el dieciséis.» (sábado) · «Mi letra se va
+haciendo pequeña. Como si no quisiera que la leyera nadie.» (ánimo −2) · «"D. viene en nov." Lo escribió en septiembre.
+Antes de que nadie me lo dijera a mí.» (con la pieza `p_elegido`).
+
+**Pide:** la imagen `calendario` (960 × 540: el calendario de la caja de ahorros con noviembre de 1987, casillas
+vacías en el rectángulo x 0,08–0,92, y 0,27–0,93 de la imagen, sitio libre arriba a la derecha); una **fuente
+manuscrita** de licencia libre en `Assets/Resources/Fuentes/Manuscrita.ttf` (letra de lápiz pequeña y recta; ahora sale
+con `SpecialElite`, de máquina de escribir); el **modelo** del calendario colgado (unos 30 × 42 cm, de papel, con una
+chincheta).
 
 ## Comprobaciones sin Unity
 

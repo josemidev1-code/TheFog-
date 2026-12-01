@@ -26,6 +26,17 @@ namespace TheFog.Vistas
             return d;
         }
 
+        public static DatosCalendario Calendario
+        {
+            get
+            {
+                bool nuevo = !leidos.ContainsKey("calendario");
+                var d = Cargar<DatosCalendario>("calendario");
+                if (nuevo && d != null) foreach (string e in d.Validar()) Debug.LogWarning("[Vistas] calendario.json: " + e);
+                return d;
+            }
+        }
+
         public static DatosVentana Ventana
         {
             get
