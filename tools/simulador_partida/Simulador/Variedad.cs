@@ -60,9 +60,11 @@ public static class Variedad
 
         // ---------------------------------------------------------------- 2. Huellas
         Console.WriteLine($"\n-- 2. Partidas distintas en {n} semillas, jugador al azar (huellas):");
+        Console.WriteLine("   Punto de partida (reparto de vecinos + rasgos): " + Huellas(azar.Select(r => r.repartoInicial + "|" + string.Join("+", r.rasgos))));
         Console.WriteLine("   Completa (cartas + visitantes + decisiones): " + Huellas(azar.Select(r => r.HuellaCompleta)));
         Console.WriteLine("   Secuencia de cartas (qué sale y cuándo):     " + Huellas(azar.Select(r => string.Join(">", r.secCartas))));
         Console.WriteLine("   Conjunto de cartas (qué sale, sin orden):    " + Huellas(azar.Select(r => string.Join(",", r.cartas.OrderBy(x => x, StringComparer.Ordinal)))));
+        Console.WriteLine("   Lo que se lee (cada carta con la versión de texto y opciones que tocó, sin orden): " + Huellas(azar.Select(r => string.Join(",", r.textosCarta.OrderBy(x => x, StringComparer.Ordinal)))));
         Console.WriteLine("   Visitantes (quién llama cada noche):         " + Huellas(azar.Select(r => string.Join(">", r.secVisitantes))));
         Console.WriteLine("   Visitantes con las señales que enseñan:      " + Huellas(azar.Select(r => string.Join(">", r.secVisitantesVistos))));
         Console.WriteLine("   Decisiones (qué se contestó, en orden):      " + Huellas(azar.Select(r => string.Join(">", r.secDecisiones))));
@@ -129,11 +131,18 @@ public static class Variedad
         int cartasConMatices = cat.cartas.Count(c => Lista.De(c.matices).Count > 0);
         int totalMatices = cat.cartas.Sum(c => Lista.De(c.matices).Count);
         Console.WriteLine($"\n   Matices de texto: {totalMatices} en {cartasConMatices} cartas. Matices que se han llegado a leer por partida: media {azar.Average(r => r.maticesVistos):0.0}");
-        Console.WriteLine($"   Versiones distintas del texto de una misma carta vistas en la muestra (base + combinaciones de matices): {azar.SelectMany(r => r.textosCarta).Distinct().Count()} para {cat.cartas.Count} cartas");
+        Console.WriteLine($"   Versiones distintas de una misma carta vistas en la muestra (título, texto con matices y opciones que se ofrecen): {azar.SelectMany(r => r.textosCarta).Distinct().Count()} para {cat.cartas.Count} cartas");
+        double jacVersiones = JaccardDe(azar, r => r.textosCarta, 4000, 13);
+        Console.WriteLine($"   Dos partidas cualesquiera comparten el {100 * jacVersiones:0} % de lo que leen si se cuenta cada versión como distinta (Jaccard medio {jacVersiones:0.00}).");
     }
 
     /// <summary>Jaccard medio del conjunto de cartas entre pares de partidas elegidos al azar (con semilla fija).</summary>
     public static double Jaccard(List<Programa.Resultado> l, int pares, int semilla)
+    {
+        return JaccardDe(l, r => r.cartas, pares, semilla);
+    }
+
+    public static double JaccardDe(List<Programa.Resultado> l, Func<Programa.Resultado, HashSet<string>> conjunto, int pares, int semilla)
     {
         if (l.Count < 2) return 1;
         var rnd = new Random(semilla);
@@ -142,7 +151,7 @@ public static class Variedad
         {
             int a = rnd.Next(l.Count), b = rnd.Next(l.Count - 1);
             if (b >= a) b++;
-            var x = l[a].cartas; var y = l[b].cartas;
+            var x = conjunto(l[a]); var y = conjunto(l[b]);
             int comunes = x.Count(c => y.Contains(c));
             int union = x.Count + y.Count - comunes;
             suma += union == 0 ? 1 : comunes / (double)union;

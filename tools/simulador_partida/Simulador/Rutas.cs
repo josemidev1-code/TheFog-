@@ -422,8 +422,29 @@ public static class Rutas
         }
         Console.WriteLine($"   Combinaciones distintas de final + tarjetas vistas: {todas.Select(r => r.final + "/" + r.tarjetas).Distinct().Count()}");
 
-        // ---------------------------------------------------------------- 7. Eco
-        Console.WriteLine("\n-- 7. Eco de las decisiones en los datos (cartas, vecinos, diálogos, integración, finales):");
+        // ---------------------------------------------------------------- Medidas que piden los desenlaces según el guion
+        Console.WriteLine("\n-- 7. Las medidas de las que el guion maestro (apartado 8) hace depender los desenlaces: en cuántas partidas se llega a cada valor");
+        Console.WriteLine("   (jugador al azar; sirve para poner los umbrales de la última noche sin que una sola decisión los cruce)");
+        var alAzar = porJugador[0].Value;
+        Console.WriteLine("   medida             fuentes   ≥1      ≥2      ≥3      ≥4      ≥5      ≥6      ≥7      ≥8     media por jugador (" + string.Join(" / ", porJugador.Select(k => k.Key)) + ")");
+        foreach (string m in new[] { "verdad", "pueblo", "lealtad_vertice", "lealtad_gobierno", "lealtad_pueblo", "fred", "elena", "exposicion" })
+        {
+            string fila = "";
+            for (int k = 1; k <= 8; k++) fila += Pct(alAzar.Count(r => r.medidaFinal[m] >= k), alAzar.Count).PadLeft(8);
+            Console.WriteLine($"   {m,-17} {mapa.QuienSube(m).Count,6} {fila}     " + string.Join(" / ", porJugador.Select(k => k.Value.Average(r => r.medidaFinal[m]).ToString("0.0"))));
+        }
+        Console.WriteLine("   Piezas de la verdad reunidas (pieza:<id>), jugador al azar: " + string.Join(" · ", Enumerable.Range(0, 9).Select(k => k + ": " + Pct(alAzar.Count(r => r.piezas.Count == k), alAzar.Count)).Where(x => !x.EndsWith(": 0.0 %"))));
+        var porPieza = Lista.De(cat.memoria.piezas).Where(x => x != null).Select(x => x.id + " " + Pct(alAzar.Count(r => r.piezas.Contains(x.id)), alAzar.Count) + " [" + mapa.Productores("sabe_" + x.id) + " caminos escritos]");
+        Console.WriteLine("   Cada pieza (partidas en que se consigue y caminos que hoy la dan): " + string.Join(" · ", porPieza));
+        Console.WriteLine("   Ánimo: llega a 2 o menos alguna vez: " + string.Join(" · ", porJugador.Select(k => k.Key + " " + Pct(k.Value.Count(r => r.animoMinimo <= 2), k.Value.Count))));
+        var contadores = alAzar.SelectMany(r => r.contadoresFin.Keys).Distinct().OrderBy(x => x, StringComparer.Ordinal).ToList();
+        Console.WriteLine("   Contadores al acabar (media · máximo), jugador al azar: " + string.Join(" · ", contadores.Select(c => c + " " + alAzar.Average(r => r.contadoresFin.TryGetValue(c, out int v) ? v : 0).ToString("0.0") + "·" + alAzar.Max(r => r.contadoresFin.TryGetValue(c, out int v) ? v : 0))));
+        Console.WriteLine("   Hechos con testigo (partidas en que ocurre · con alguien delante · con un infectado delante), jugador al azar: "
+                          + string.Join(" · ", Lista.De(cat.memoria.hechos).Where(x => x != null).Select(x => x.id + " " + Pct(alAzar.Count(r => r.banderasFin.Contains("testigo_" + x.id)), alAzar.Count)
+                              + "/" + Pct(alAzar.Count(r => r.banderasFin.Contains("testigo_" + x.id + "_alguien")), alAzar.Count) + "/" + Pct(alAzar.Count(r => r.banderasFin.Contains("testigo_" + x.id + "_infectado")), alAzar.Count))));
+
+        // ---------------------------------------------------------------- 8. Eco
+        Console.WriteLine("\n-- 8. Eco de las decisiones en los datos (cartas, vecinos, diálogos, integración, finales):");
         var sinEco = mapa.ponen.Keys.Where(b => !mapa.leen.ContainsKey(b)).OrderBy(x => x, StringComparer.Ordinal).ToList();
         var sinPoner = mapa.leen.Keys.Where(b => !mapa.ponen.ContainsKey(b)).OrderBy(x => x, StringComparer.Ordinal).ToList();
         Console.WriteLine($"   Banderas que alguien pone: {mapa.ponen.Count} · que alguien lee: {mapa.leen.Count}");

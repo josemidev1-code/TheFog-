@@ -14,6 +14,7 @@ using TheFog.Partida;
 // rutas de decisiones, cuáles no se pueden alcanzar y qué banderas faltan).
 // Uso (desde tools/simulador_partida):  dotnet run --project Simulador -c Release -- [partidas] [raíz]
 //   --traza=<semilla>[:<jugador>]  escribe una partida entera en texto y sale (jugadores: azar, aislado, primera, ultima, cauto, abretodo).
+//   --dias=N                       corta la partida en el día N (la demo son 3 días).
 public static class Programa
 {
     class SerializadorSim : ISerializadorJson
@@ -76,6 +77,14 @@ public static class Programa
         Console.WriteLine($"== Datos: {cat.cartas.Count} cartas, {cat.vecinos.Count} vecinos, {errores.Count} errores");
         foreach (var e in errores) Console.WriteLine("   ERROR " + e);
         if (errores.Count > 0) return 1;
+        // Hilo caminos: «--dias=N» corta la partida en el día N (la demo son 3). Se pone después de validar: las cartas
+        // de los días 4 y 5 siguen siendo válidas, solo que no llegan a salir.
+        string dias = args.FirstOrDefault(a => a.StartsWith("--dias="));
+        if (dias != null)
+        {
+            cat.Reglas.dias = Math.Max(1, Math.Min(cat.Reglas.dias, int.Parse(dias.Substring(7))));
+            Console.WriteLine($"== PARTIDA CORTADA EN EL DÍA {cat.Reglas.dias} (--dias): los finales no se aplican; valen la variedad y las medidas");
+        }
 
         finales = Finales.Cargar(raiz);
 
@@ -202,6 +211,7 @@ public static class Programa
         public List<string> secVisitantes = new List<string>();         // «2:remedios»
         public List<string> secVisitantesVistos = new List<string>();   // «2:remedios[tos+olor_tierra]»
         public List<string> secDecisiones = new List<string>();         // «elena_manuel=1», «remedios=abrir»
+        public List<string> secVersiones = new List<string>();          // «elena_manuel#1f3a»: la carta con la versión de texto y opciones que tocó
         public Dictionary<string, List<string>> porHueco = new Dictionary<string, List<string>>();   // «2/tarde» -> cartas
         public HashSet<string> vecinosVistos = new HashSet<string>();
         public HashSet<string> textosCarta = new HashSet<string>();
@@ -250,6 +260,7 @@ public static class Programa
         }
 
         public HashSet<string> piezas = new HashSet<string>();
+        public Dictionary<string, int> contadoresFin = new Dictionary<string, int>();
     }
 
     /// <summary>Juega una partida. Cada decisión depende solo de (semillaDecisiones, paso): así se puede repetir tras cargar.
@@ -378,6 +389,7 @@ public static class Programa
         r.resumenFinal = motor.Resumen() + "\nVistas: " + string.Join(",", e.cartasVistas) + "\nAzar: " + e.Azar.Tiradas;
 
         foreach (string b in e.banderas) r.banderasFin.Add(b);
+        foreach (var k in e.contadores) r.contadoresFin[k.Key] = k.Value;
         if (finales != null)
         {
             if (r.perdicion != null) { r.desenlace = "P"; r.final = r.perdicion; }
@@ -407,7 +419,9 @@ public static class Programa
             if (!r.porHueco.TryGetValue(hueco, out l)) r.porHueco[hueco] = l = new List<string>();
             l.Add(c.id);
             r.maticesVistos += Lista.De(c.matices).Count(m => m != null && !Texto.Vacio(m.texto) && e.CumpleTodas(m.condiciones));
-            r.textosCarta.Add(c.id + "#" + (motor.CartaActualTexto ?? "").GetHashCode());
+            string version = c.id + "#" + Huella((c.titulo ?? "") + "|" + (motor.CartaActualTexto ?? "") + "|" + string.Join("|", c.opciones.Select(o => o.texto)));
+            r.textosCarta.Add(version);
+            r.secVersiones.Add(version);
             if (midiendoCobertura) MideCobertura(motor.Catalogo.Carta(c.id), e);
         };
         motor.CartaResuelta += (c, o, t) =>
@@ -437,6 +451,14 @@ public static class Programa
             r.secVisitantesVistos.Add(motor.Estado.dia + ":" + v.datos.id + "[" + string.Join("+", v.senales.Select(s => s.senal)) + "]");
         };
         motor.Estado.EfectoAplicado += r.Efecto;
+    }
+
+    /// <summary>Huella corta y estable de un texto (FNV-1a), para contar versiones distintas sin guardar el texto.</summary>
+    static string Huella(string s)
+    {
+        uint h = 2166136261;
+        foreach (char ch in s) { h ^= ch; h *= 16777619; }
+        return h.ToString("x8");
     }
 
     /// <summary>Hilo caminos: cada vez que sale una carta, qué matices, variantes y opciones condicionadas le tocan.</summary>
