@@ -51,8 +51,10 @@ semilla (un corzo en la linde por la mañana, jabalíes hozando junto a la furgo
 reflejando la luz del porche de noche, un búho en el poste de la luz). Y eventos sueltos:
 
 - Mañana, al abrir: «Hay un corzo junto a la furgoneta. Me mira como si el intruso fuera yo.»
-- Tarde: jabalíes hozando la tierra del claro; por la mañana, el claro levantado.
-- Noche, luz del porche encendida: dos ojos verdes a la altura del suelo, quietos. Se van. (Un zorro.)
+- Mañana, corzo en la linde: «Un corzo en la linde. Hace como que no me ve. Yo hago lo mismo.»
+- Tarde: jabalíes hozando la tierra del claro: «Jabalíes hozando junto a la furgoneta. Cuando tienen hambre, bajan. Cuando tienen miedo, también.» Por la mañana, el claro levantado: «Han levantado el claro entero esta noche. Jabalíes. Espero que fueran jabalíes.»
+- Noche, luz del porche encendida: dos ojos verdes a la altura del suelo, quietos. Se van: «Dos ojos verdes a ras de suelo, justo donde acaba la luz. Un zorro. Seguramente.»
+- Noche, búho en el poste: «Hay un búho en el poste de la luz. Gira la cabeza cada vez que me muevo.»
 - Noche, sin luz y con niebla: no hay animales. Eso es lo raro.
 
 ## 4. Cómo se hace

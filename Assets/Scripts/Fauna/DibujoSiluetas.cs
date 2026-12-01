@@ -169,31 +169,40 @@ namespace TheFog.Fauna
 
         static void Jabali(Lienzo l, int p)
         {
+            // Hilo coordinación: rehecho. El jabalí es una cuña: todo el peso delante (la joroba de los hombros, alta,
+            // con la crin de punta), la grupa baja y estrecha, la cabeza grande y triangular que sale de los hombros sin
+            // cuello, el hocico corto y romo, las orejas pequeñas y las patas cortas y finas. Hozando, la cabeza baja
+            // entera hacia la tierra, pero sigue siendo corta: nunca un morro largo.
             bool hoza = p <= 1;
-            float sube = p == 3 ? -2f : 0f;
-            l.Elipse(58, 60 + sube, 34, 18, Sombra);                // cuerpo, pesado
-            l.Elipse(78, 50 + sube, 19, 16, Sombra);                // la cruz alta
-            for (int i = 0; i < 9; i++)                              // las cerdas del lomo, de punta
-                l.Linea(58 + i * 3.6f, 44 + sube - i * 0.7f, 57 + i * 3.6f, 39 + sube - i * 0.9f, Sombra, 1f, 2f);
+            float sube = p == 3 ? -1.5f : 0f;
+            l.Elipse(54, 63 + sube, 29, 14f, Sombra);                // el tronco, como un barril
+            l.Elipse(73, 57 + sube, 17, 19f, Sombra);                // los hombros: lo más alto y lo más ancho
+            l.Elipse(78, 67 + sube, 12, 11f, Sombra);                // el pecho, hondo
+            l.Elipse(31, 63 + sube, 12, 12f, Sombra);                // la grupa, más baja que la cruz
+            for (int i = 0; i < 8; i++)                              // la crin, de punta sobre la cruz
+                l.Linea(61 + i * 3f, 41 + sube + i * 0.4f, 60 + i * 3f, 35 + sube + i * 0.2f, Sombra, 1f, 2.2f);
             if (hoza)
             {
-                float m = p == 0 ? 0f : 3f;                           // el hocico va y viene en la tierra
-                l.Linea(90, 56, 106 + m, 80, Sombra, 1f, 15f);
-                l.Linea(104 + m, 78, 112 + m, Pies - 1, Sombra, 1f, 7f);
-                Oreja(l, 90, 45, 86, 36, 6f);
+                float m = p == 0 ? 0f : 2f;                          // la cabeza va y viene contra la tierra
+                Tri(l, 80, 46, 82, 76, 97 + m, 86);                  // la cabeza, de frente abajo
+                Tri(l, 80, 46, 97 + m, 86, 101 + m, 79);
+                l.Elipse(99 + m, 83, 4.5f, 4f, Sombra);               // el hocico, romo, casi en el suelo
+                Oreja(l, 83, 49, 81, 40, 5.5f);
             }
             else
             {
-                l.Linea(90, 54 + sube, 112, 64 + sube, Sombra, 1f, 14f);
-                l.Linea(110, 63 + sube, 120, 68 + sube, Sombra, 1f, 6f);
-                Oreja(l, 92, 44 + sube, 90, 35 + sube, 6f);
+                Tri(l, 82, 44 + sube, 85, 75 + sube, 106, 75 + sube); // la cabeza: cuña corta que sale de los hombros
+                Tri(l, 82, 44 + sube, 106, 75 + sube, 106, 65 + sube);
+                l.Elipse(106, 70 + sube, 3f, 5f, Sombra);             // el disco del hocico
+                Oreja(l, 86, 47 + sube, 83, 38 + sube, 5.5f);
             }
-            l.Linea(24, 56 + sube, 20, 66 + sube, Sombra, 1f, 2f);  // el rabo
-            float s = p == 2 ? 1f : p == 3 ? -1f : 0.2f;
-            Pata(l, 82, 70, 84 + 5 * s, Pies, 6.5f);
-            Pata(l, 76, 70, 74 - 5 * s, Pies, 6.5f);
-            Pata(l, 38, 70, 36 - 5 * s, Pies, 7f);
-            Pata(l, 46, 70, 48 + 5 * s, Pies, 7f);
+            l.Linea(20, 58 + sube, 17, 68 + sube, Sombra, 1f, 1.8f); // el rabo, fino y colgando
+            l.Elipse(17, 69 + sube, 1.6f, 2.4f, Sombra);              // el pincel del rabo
+            float s = p == 2 ? 1f : p == 3 ? -1f : 0.15f;            // patas cortas y recias: va cerca del suelo
+            Pata(l, 80, 74, 82 + 4 * s, Pies, 7f);
+            Pata(l, 73, 74, 71 - 4 * s, Pies, 7f);
+            Pata(l, 34, 72, 32 - 4 * s, Pies, 7f);
+            Pata(l, 41, 72, 43 + 4 * s, Pies, 7f);
         }
 
         // ------------------------------------------------------------ zorro: carrera A, carrera B (bajo, rápido)

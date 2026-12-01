@@ -1901,7 +1901,7 @@
   "activa": true,
   "idJabalies": "jabalies_claro",
   "claroLevantadoProb": 1.0,
-  "lineaClaroLevantado": "",
+  "lineaClaroLevantado": "Han levantado el claro entero esta noche. Jabalíes. Espero que fueran jabalíes.",
   "prioridadClaroLevantado": 40,
   "nieblaSinAnimales": 2,
   "animales": [
@@ -1943,7 +1943,7 @@
     "conLuzPorche": false,
     "sinLuzPorche": false,
     "soloOjos": false,
-    "linea": "",
+    "linea": "Un corzo en la linde. Hace como que no me ve. Yo hago lo mismo.",
     "prioridad": 45,
     "soloPrimeraMirada": false,
     "diaMin": 1
@@ -1964,7 +1964,7 @@
     "conLuzPorche": false,
     "sinLuzPorche": false,
     "soloOjos": false,
-    "linea": "",
+    "linea": "Jabalíes hozando junto a la furgoneta. Cuando tienen hambre, bajan. Cuando tienen miedo, también.",
     "prioridad": 45,
     "soloPrimeraMirada": false,
     "diaMin": 1
@@ -1986,7 +1986,7 @@
     "conLuzPorche": true,
     "sinLuzPorche": false,
     "soloOjos": true,
-    "linea": "",
+    "linea": "Dos ojos verdes a ras de suelo, justo donde acaba la luz. Un zorro. Seguramente.",
     "prioridad": 45,
     "soloPrimeraMirada": true,
     "diaMin": 1
@@ -2008,7 +2008,7 @@
     "conLuzPorche": false,
     "sinLuzPorche": false,
     "soloOjos": false,
-    "linea": "",
+    "linea": "Hay un búho en el poste de la luz. Gira la cabeza cada vez que me muevo.",
     "prioridad": 45,
     "soloPrimeraMirada": false,
     "diaMin": 1
