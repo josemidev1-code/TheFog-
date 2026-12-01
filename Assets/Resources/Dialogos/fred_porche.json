@@ -1,0 +1,375 @@
+{
+  "id": "fred_porche",
+  "_nota": "Fred en el porche, final de la primera entrega. Canon de Fred: propuesta pendiente de Josemi. Fred no dice el nombre de su hijo salvo si Daniel le abre. Ecos para el motor: fred_dentro, fred_manta (vuelve días después con la manta), fred_rechazado (huellas en el porche), fred_silencio + fred_encargo (Daniel tiene un recado para Julián), fred_dijo_nombre, fred_conto_barrera. Formato: Assets/Scripts/Dialogo/DialogoDatos.cs. «ambiente»: sonido o atmósfera descriptiva para la capa de sonido (respiracion, niebla_rendija, tarareo, ropa_humeda, golpe, pasos_cojos, silencio_largo); nunca confirma si Fred está bien.",
+  "inicio": "puerta",
+  "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+  "nodos": [
+    {
+      "id": "puerta",
+      "tiempo": 15,
+      "porDefecto": "callar_puerta",
+      "opciones": [
+        {
+          "id": "quien",
+          "texto": "¿Quién va?",
+          "siguiente": "quien"
+        },
+        {
+          "id": "callar_puerta",
+          "texto": "[No decir nada]",
+          "efectos": [
+            "medida:fred-1"
+          ],
+          "siguiente": "silencio1"
+        }
+      ],
+      "ambiente": "silencio_largo"
+    },
+    {
+      "id": "quien",
+      "hablante": "HOMBRE",
+      "texto": "Uno de abajo. De Valdara.",
+      "origen": "TRAS LA PUERTA",
+      "siguiente": "niebla"
+    },
+    {
+      "id": "silencio1",
+      "hablante": "HOMBRE",
+      "texto": "Sé que estás ahí, chico. La luz se ve desde el cruce.",
+      "origen": "TRAS LA PUERTA",
+      "siguiente": "niebla",
+      "accion": "golpes",
+      "ambiente": "respiracion"
+    },
+    {
+      "id": "niebla",
+      "pensamiento": true,
+      "texto": "Por debajo de la puerta entra niebla. Despacio, como agua.",
+      "ambiente": "respiracion,niebla_rendija",
+      "siguiente": "nieto"
+    },
+    {
+      "id": "nieto",
+      "hablante": "HOMBRE",
+      "texto": "Tú eres el nieto de Manuel. Tienes su misma manera de no abrir.",
+      "origen": "TRAS LA PUERTA",
+      "siguiente": "quien_es"
+    },
+    {
+      "id": "quien_es",
+      "hablante": "DANIEL",
+      "texto": "¿Y usted?",
+      "siguiente": "fred_nombre"
+    },
+    {
+      "id": "fred_nombre",
+      "hablante": "HOMBRE",
+      "texto": "Fred. Bajé muchos años con tu abuelo, a la siete.",
+      "origen": "TRAS LA PUERTA",
+      "siguiente": "torre"
+    },
+    {
+      "id": "torre",
+      "hablante": "FRED",
+      "texto": "Dicen que desde tu torre se ve la pista. Y el camino viejo, hasta la barrera.",
+      "origen": "TRAS LA PUERTA",
+      "siguiente": "turno"
+    },
+    {
+      "id": "turno",
+      "hablante": "FRED",
+      "texto": "El turno de noche sale a las seis. Y en la pista no hay ni una luz.",
+      "origen": "TRAS LA PUERTA",
+      "siguiente": "cruce"
+    },
+    {
+      "id": "cruce",
+      "desvios": [
+        {
+          "condiciones": [
+            "contexto:vio_pista"
+          ],
+          "siguiente": "piensa_pista"
+        }
+      ],
+      "siguiente": "preguntas"
+    },
+    {
+      "id": "piensa_pista",
+      "pensamiento": true,
+      "texto": "El de la cámara tres. Cargaba el peso igual, en una pierna.",
+      "siguiente": "preguntas"
+    },
+    {
+      "id": "preguntas",
+      "hablante": "FRED",
+      "texto": "¿Has mirado por las cámaras esta noche?",
+      "origen": "TRAS LA PUERTA",
+      "opciones": [
+        {
+          "id": "preg_pista",
+          "texto": "¿Qué hacía usted en la pista?",
+          "condiciones": [
+            "contexto:vio_pista"
+          ],
+          "siguiente": "pista"
+        },
+        {
+          "id": "nadie",
+          "texto": "Por ahí no baja nadie.",
+          "siguiente": "nadie"
+        },
+        {
+          "id": "preg_pierna",
+          "texto": "¿Qué le pasa en la pierna?",
+          "siguiente": "pierna"
+        },
+        {
+          "id": "callar_camaras",
+          "texto": "[No decir nada]",
+          "efectos": [
+            "medida:fred-1"
+          ],
+          "siguiente": "calla2"
+        }
+      ]
+    },
+    {
+      "id": "pista",
+      "hablante": "FRED",
+      "texto": "Esperar. Hay dos de Vértice en la barrera, con linternas de las buenas. A mí no me dejan ni arrimarme.",
+      "origen": "TRAS LA PUERTA",
+      "siguiente": "tarareo",
+      "efectos": [
+        "bandera:fred_conto_barrera"
+      ]
+    },
+    {
+      "id": "nadie",
+      "hablante": "FRED",
+      "texto": "Ya. ¿Pero has mirado? ¿Has mirado bien?",
+      "origen": "TRAS LA PUERTA",
+      "siguiente": "tarareo"
+    },
+    {
+      "id": "pierna",
+      "hablante": "FRED",
+      "texto": "Del setenta y nueve, de la siete. Me avisa del frío antes que la radio.",
+      "origen": "TRAS LA PUERTA",
+      "siguiente": "tarareo"
+    },
+    {
+      "id": "calla2",
+      "hablante": "FRED",
+      "texto": "Tu abuelo también se callaba. Y luego bajaba al sótano de noche, él solo.",
+      "origen": "TRAS LA PUERTA",
+      "siguiente": "tarareo",
+      "efectos": [
+        "bandera:fred_sabe_sotano"
+      ]
+    },
+    {
+      "id": "tarareo",
+      "pensamiento": true,
+      "texto": "Fuera, tararea algo muy bajo. Me suena y no sé de qué.",
+      "ambiente": "tarareo",
+      "siguiente": "decide"
+    },
+    {
+      "id": "decide",
+      "hablante": "FRED",
+      "texto": "Hace un frío que pela. Y esta niebla huele a galería.",
+      "origen": "TRAS LA PUERTA",
+      "variantes": [
+        {
+          "condiciones": [
+            "medida:exposicion>=2"
+          ],
+          "texto": "Hace un frío que pela. Y tú tienes mala cara, chico. ¿Cuánto rato has andado por ahí fuera?"
+        }
+      ],
+      "tiempo": 20,
+      "porDefecto": "silencio",
+      "opciones": [
+        {
+          "id": "abrir",
+          "texto": "Pase, antes de que me arrepienta.",
+          "efectos": [
+            "medida:fred+2",
+            "medida:pueblo+1",
+            "medida:exposicion+1",
+            "bandera:fred_dentro"
+          ],
+          "siguiente": "a1"
+        },
+        {
+          "id": "manta",
+          "texto": "Le paso una manta. No abro.",
+          "condiciones": [
+            "recurso:mantas>=1"
+          ],
+          "efectos": [
+            "medida:fred+1",
+            "recurso:mantas-1",
+            "bandera:fred_manta"
+          ],
+          "siguiente": "m1"
+        },
+        {
+          "id": "rechazo",
+          "texto": "Esta noche no abro a nadie.",
+          "efectos": [
+            "medida:fred-2",
+            "medida:pueblo-1",
+            "bandera:fred_rechazado"
+          ],
+          "siguiente": "r1"
+        },
+        {
+          "id": "silencio",
+          "texto": "[No decir nada]",
+          "efectos": [
+            "medida:fred-3",
+            "medida:pueblo-1",
+            "bandera:fred_rechazado",
+            "bandera:fred_silencio",
+            "bandera:fred_encargo"
+          ],
+          "siguiente": "s1"
+        }
+      ],
+      "ambiente": "ropa_humeda"
+    },
+    {
+      "id": "a1",
+      "pensamiento": true,
+      "texto": "El cerrojo cede. La niebla entra antes que él, a ras de suelo.",
+      "siguiente": "a2",
+      "accion": "cerrojo,abrir_puerta",
+      "ambiente": "niebla_rendija"
+    },
+    {
+      "id": "a2",
+      "hablante": "FRED",
+      "texto": "Dios te lo pague, chico.",
+      "siguiente": "a3",
+      "accion": "negro"
+    },
+    {
+      "id": "a3",
+      "pensamiento": true,
+      "texto": "Trae el abrigo empapado, y no ha llovido en toda la noche. Se sienta junto a la estufa y saca un Ducados que no enciende.",
+      "siguiente": "a4",
+      "accion": "ocultar_fred,cerrar_puerta"
+    },
+    {
+      "id": "a4",
+      "hablante": "FRED",
+      "texto": "Julián. Se llama Julián. Por si sale en la pantalla esa.",
+      "final": "abrir",
+      "efectos": [
+        "bandera:fred_dijo_nombre"
+      ],
+      "anotacion": {
+        "fecha": "Jueves, 12 de noviembre. La puerta",
+        "texto": "Le he abierto. Se llama Fred; bajaba con el abuelo a la siete.\n\nBusca a su hijo. Julián. Se lo ha guardado hasta estar dentro.\n\nCojea. Dice que es del setenta y nueve. No lo he comprobado. Tampoco sabría cómo.\n\nHa sacado un Ducados y lo ha dejado en la mesa sin encender."
+      },
+      "tarjeta": {
+        "titulo": "THE FOG",
+        "cuerpo": "Jueves, 12 de noviembre de 1987 · {hora}\n\nFred duerme sentado junto a la estufa.\n\nCada vez que cruje la casa, abre los ojos."
+      }
+    },
+    {
+      "id": "m1",
+      "pensamiento": true,
+      "texto": "La ventana no abre más de un palmo. Al coger la manta me roza los dedos: los tiene helados.",
+      "siguiente": "m2",
+      "accion": "ventana"
+    },
+    {
+      "id": "m2",
+      "hablante": "FRED",
+      "texto": "Huele a leña. A casa.",
+      "origen": "POR LA VENTANA",
+      "siguiente": "m3",
+      "ambiente": "respiracion"
+    },
+    {
+      "id": "m3",
+      "hablante": "FRED",
+      "texto": "Me quedo en el porche. Por si baja alguien por el sendero.",
+      "origen": "POR LA VENTANA",
+      "accion": "negro",
+      "final": "manta",
+      "anotacion": {
+        "fecha": "Jueves, 12 de noviembre. La puerta",
+        "texto": "No le he abierto. Le he pasado la manta gorda por la ventana. Ahora tengo una menos.\n\nSe llama Fred. Conocía al abuelo. Espera a alguien del turno de noche; no ha dicho a quién.\n\nSigue en el porche. Cada rato cruje una tabla."
+      },
+      "tarjeta": {
+        "titulo": "THE FOG",
+        "cuerpo": "Jueves, 12 de noviembre de 1987 · {hora}\n\nFred pasa la noche en el porche, envuelto en la manta.\n\nDaniel tampoco duerme."
+      }
+    },
+    {
+      "id": "r1",
+      "hablante": "FRED",
+      "texto": "Ya.",
+      "origen": "TRAS LA PUERTA",
+      "siguiente": "r2"
+    },
+    {
+      "id": "r2",
+      "hablante": "FRED",
+      "texto": "Tu abuelo me habría abierto. O no. Con él nunca se sabía.",
+      "origen": "TRAS LA PUERTA",
+      "siguiente": "r3"
+    },
+    {
+      "id": "r3",
+      "pensamiento": true,
+      "texto": "Pasos en las tablas. Uno firme y otro que arrastra, hasta que los tapa el motor.",
+      "accion": "negro,ocultar_fred",
+      "final": "rechazado",
+      "anotacion": {
+        "fecha": "Jueves, 12 de noviembre. La puerta",
+        "texto": "No le he abierto.\n\nSe llama Fred. Conocía al abuelo, o eso dice. Esperaba a alguien del turno de noche.\n\nSe ha ido cojeando. He tenido la mano en el cerrojo hasta que he dejado de oírle."
+      },
+      "tarjeta": {
+        "titulo": "THE FOG",
+        "cuerpo": "Jueves, 12 de noviembre de 1987 · {hora}\n\nEn el porche ya no queda nadie.\n\nSolo las huellas: una pisada firme y otra que arrastra."
+      },
+      "ambiente": "pasos_cojos"
+    },
+    {
+      "id": "s1",
+      "hablante": "FRED",
+      "texto": "Chico.",
+      "origen": "TRAS LA PUERTA",
+      "siguiente": "s2",
+      "accion": "golpes"
+    },
+    {
+      "id": "s2",
+      "hablante": "FRED",
+      "texto": "Si baja un muchacho con el mono de Vértice, dile que su padre ha subido.",
+      "origen": "TRAS LA PUERTA",
+      "siguiente": "s3"
+    },
+    {
+      "id": "s3",
+      "pensamiento": true,
+      "texto": "No vuelve a llamar. Durante un rato le oigo tararear. Luego, nada.",
+      "accion": "negro,ocultar_fred",
+      "final": "silencio",
+      "anotacion": {
+        "fecha": "Jueves, 12 de noviembre. La puerta",
+        "texto": "No le he contestado. Ni eso.\n\nSe llama Fred. Busca a un muchacho con el mono de Vértice. Su hijo, supongo.\n\nSi baja alguien así, tengo que decirle que su padre ha subido."
+      },
+      "tarjeta": {
+        "titulo": "THE FOG",
+        "cuerpo": "Jueves, 12 de noviembre de 1987 · {hora}\n\nNadie vuelve a llamar.\n\nPor la mañana hay huellas en el porche. Se alejan hacia la mina."
+      },
+      "ambiente": "tarareo,silencio_largo"
+    }
+  ]
+}

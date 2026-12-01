@@ -1,4 +1,5 @@
 using System.Collections;
+using TheFog.Dialogo;   // Hilo diálogos: DialogoResultado en Final
 using UnityEngine;
 
 namespace TheFog.Entorno
@@ -568,13 +569,14 @@ namespace TheFog.Entorno
             Decir(BosqueGuion.FredGolpes, 4f);
             Mision(BosqueGuion.MPuerta);
             yield return Espera(10f);
-            if (!finalizando) Decir(BosqueGuion.FredSigue, 4f);
+            if (!finalizando && !conversando) Decir(BosqueGuion.FredSigue, 4f);   // Hilo diálogos: no en mitad de la conversación
         }
 
         // ------------------------------------------------------------ FINAL
 
-        /// <summary>Fin de la primera entrega: Fred espera en el porche y Daniel va a la puerta. Corte a negro y tarjeta.</summary>
-        IEnumerator Final()
+        /// <summary>Fin de la primera entrega: Fred espera en el porche y Daniel va a la puerta. Corte a negro y tarjeta.
+        /// Hilo diálogos: rama = cómo acabó la conversación con Fred (null = sin conversación: tarjeta de siempre).</summary>
+        IEnumerator Final(DialogoResultado rama = null)
         {
             if (finalizando) yield break;
             finalizando = true;
@@ -583,12 +585,15 @@ namespace TheFog.Entorno
             if (monitor != null) CerrarMonitor();
             if (ui.Abierto != BosqueInterfaz.Modal.Ninguno) ui.Cerrar();
             string hora = HoraTexto();
-            sonido.Sonar(BosqueSonido.Efecto.Interruptor, 0.6f);    // la mano en el cerrojo
-            yield return Espera(0.4f);
+            if (rama == null)               // Hilo diálogos: tras la conversación ya no hay cerrojo ni susto
+            {
+                sonido.Sonar(BosqueSonido.Efecto.Interruptor, 0.6f);    // la mano en el cerrojo
+                yield return Espera(0.4f);
+            }
 
             fase = Fase.Fin;
             ui.negro = 1f;                  // corte seco
-            sonido.Sonar(BosqueSonido.Efecto.Susto2, 0.6f);
+            if (rama == null) sonido.Sonar(BosqueSonido.Efecto.Susto2, 0.6f);
             ui.aviso = null; ui.accesos = false; ui.hora = null;
             ultimaMision = null; ultimoDetalle = null;
             ui.Mision(null, null);
@@ -597,7 +602,8 @@ namespace TheFog.Entorno
             sonido.Escena(BosqueSonido.Momento.Silencio, 2f);
             yield return Espera(2.5f);
             sonido.Musica(BosqueSonido.Pista.Torre, 0.50f, 4f);
-            ui.Tarjeta(BosqueGuion.FinTitulo, string.Format(BosqueGuion.FinCuerpo, hora), BosqueGuion.FinPie);
+            // Hilo diálogos: la tarjeta de la rama (EngancheFred.cs); sin rama, la de siempre.
+            ui.Tarjeta(TituloFinal(rama), CuerpoFinal(rama, hora), PieFinal(rama));
         }
     }
 }

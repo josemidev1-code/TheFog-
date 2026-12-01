@@ -646,6 +646,23 @@ namespace TheFog.EditorTools
             // Fin de la entrega: Daniel va a la puerta.
             yield return IrA(EnCasa(0.9f, 0.06f), "la puerta, por dentro");
             yield return Usar(puerta, "la puerta, con Fred esperando", "abrir");
+            // Hilo diálogos: ir a abrir arranca la conversación con Fred. Se elige siempre la primera opción (pregunta y
+            // luego «abrir»); las líneas pasan solas. Al final se cierra con E la página del diario de la rama.
+            yield return Hasta(() => juego.Conversando, 5f, "al ir a abrir empieza la conversación con Fred");
+            Comprobar(walker.congelado, "durante la conversación Daniel no se mueve", "durante la conversación Daniel puede moverse");
+            bool fotoOpciones = false;
+            for (float t0 = Time.time; juego.FaseActual != BosqueJuego.Fase.Fin && Time.time - t0 < 240f; )
+            {
+                if (juego.Dialogo != null && juego.Dialogo.EsperandoEleccion)
+                {
+                    yield return Esperar(0.6f);
+                    if (!fotoOpciones) { fotoOpciones = true; yield return Foto("29b_conversacion_opciones"); }
+                    yield return Pulsar(Key.Digit1);
+                }
+                else if (ui.Abierto == BosqueInterfaz.Modal.Diario) { yield return Esperar(1f); yield return Pulsar(Key.E); }
+                else yield return null;
+            }
+            Comprobar(juego.RamaFred == "abrir", "la conversación con Fred acaba en la rama «abrir»", "la conversación con Fred no acaba en «abrir» (rama: " + (juego.RamaFred ?? "ninguna") + ")");
             yield return Hasta(() => juego.FaseActual == BosqueJuego.Fase.Fin, 15f, "la entrega acaba con Fred esperando en el porche");
             yield return Esperar(6f);
             yield return Foto("30_final");
