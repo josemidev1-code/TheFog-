@@ -1,0 +1,56 @@
+{
+  "id": "furgo_voz_pilar",
+  "tipo": "personaje",
+  "titulo": "A oscuras",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:viaja_pilar"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Pilar va a mi lado, con los cuadernos encima de las rodillas. Los oigo resbalar en cada curva.",
+  "matices": [
+    {
+      "condiciones": [
+        "vecino:pilar!=infectado"
+      ],
+      "texto": "«¿Usted sabe volver?»"
+    },
+    {
+      "condiciones": [
+        "vecino:pilar==infectado"
+      ],
+      "texto": "«Baje la ventanilla. Se está bien fuera.»"
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Dentro del negro: el motor, y una voz muy cerca, del lado del acompañante.",
+  "ambiente": "Pantalla en negro. Solo sonido y una línea de texto.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md C · furgo_voz (Pilar). No es una decisión. Sale si la bandera viaja_pilar está puesta: la pone el diálogo que sube a alguien a la furgoneta y la quita el hilo cabaña al llegar. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

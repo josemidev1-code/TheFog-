@@ -1,0 +1,804 @@
+{
+ "version": 1,
+ "nota": "Hilo cabaña. Escritorio de la cabaña (CARTAS_SOFIA.md) y cosas de Daniel (PASADO_DANIEL.md), rama claude/guion. El texto de las cartas está copiado tal cual del guion (los saltos de línea dentro de un párrafo eran del markdown); ~~así~~ = tachado. local = coordenadas locales de la cabaña (las del constructor); fondo = se le resta MundoBosque.Fondo a x; apoyar = se deja caer hasta la primera superficie. Condición especial @corriente: hay corriente en la cabaña. La posdata (CARTAS_SOFIA §5) no es de este hilo: solo se ponen las banderas.",
+ "cartas": [
+  {
+   "id": "carta_sofia_1",
+   "imagen": "carta_sofia_1",
+   "fecha": "15 de marzo de 1987",
+   "texto": "Daniel:\n\nMe llamas los domingos a las ocho, tres minutos, desde la cabina de la residencia. Lo sé porque miro el reloj. Me cuentas que llueve, que habéis medido pinos, que el de Burgos ronca. Yo te cuento lo mío y tú dices «ya».\n\nNo te estoy riñendo. Te estoy diciendo que el domingo colgué y no sabía si estabas contento. Llevamos tres años y no sé decirle a mi madre si estás contento.\n\nTe mando una cinta. La cara B es para cuando no cojas el teléfono.\n\nEscríbeme algo que no quepa en una postal.\n\nSofía",
+   "efectos": [
+    "bandera:leyo_sofia_1"
+   ]
+  },
+  {
+   "id": "carta_daniel_2",
+   "imagen": "carta_daniel_2",
+   "fecha": "",
+   "texto": "Sofía:\n\nAquí todo bien. ~~Te echo de~~ Esta semana hemos hecho prácticas de cubicación en el monte de arriba. Hace frío, pero se lleva.\n\n~~No sé qué quieres que te diga.~~\n\n~~Sí lo sé.~~\n\nHe oído la cinta. La cara B también.\n\n~~Lo que pasa es que cuando te tengo delante~~\n\nYa te llamo el domingo.\n\nDaniel",
+   "efectos": [
+    "bandera:leyo_borrador"
+   ]
+  },
+  {
+   "id": "carta_sofia_3",
+   "imagen": "carta_sofia_3",
+   "fecha": "6 de septiembre de 1987",
+   "texto": "Daniel:\n\nMe he enterado por tu madre. Por tu madre. Que tienes plaza, que es en el pueblo de tu abuelo, que empiezas en noviembre. A mí el domingo me dijiste «sin novedad».\n\nMe alegro por la plaza, y no lo digo por decir. Lo que no entiendo es cuándo lo decidiste y dónde estaba yo.\n\nTú no decides las cosas, Daniel. Tú esperas a que estén hechas y luego das el parte.\n\nDime si en ese monte hay sitio para dos o no lo hay. Las dos respuestas me valen. La que no me vale es «ya veremos».\n\nSofía",
+   "efectos": [
+    "bandera:leyo_sofia_3"
+   ]
+  },
+  {
+   "id": "carta_sofia_4",
+   "imagen": "carta_sofia_4",
+   "fecha": "24 de octubre de 1987",
+   "texto": "Daniel:\n\nTu madre me ha dicho lo de tu abuelo. Lo siento mucho. Sé lo que era para ti, aunque no hables de él.\n\nTambién me ha dicho que no fuiste al entierro.\n\nNo te lo echo en cara. Pero dentro de diez días te vas a vivir a su monte, con la llave de su casa en el bolsillo, y eso me da miedo. No por lo nuestro. Por ti. Tú crees que si no miras una cosa, la cosa se espera.\n\nTe devuelvo la foto de la feria. La otra me la quedo yo, que salgo bien.\n\nNo te pido que vuelvas. Te pido que contestes. Y si no contestas, ya me habrás contestado.\n\nSofía",
+   "efectos": [
+    "si(!bandera:leyo_sofia_4):medida:animo-1",
+    "bandera:leyo_sofia_4"
+   ]
+  },
+  {
+   "id": "carta_daniel_5",
+   "imagen": "carta_daniel_5",
+   "fecha": "5 de noviembre de 1987",
+   "texto": "Sofía:\n\nYa estoy aquí. La casa es de troncos y tiene estufa. Desde la torre se ve todo el valle cuando no hay niebla, que es casi nunca.\n\nNo fui al entierro porque no supe qué cara poner. Contigo me pasa parecido: me sé la cara que tendría que poner y no me sale.\n\nNo he entrado en su casa. Llevo la llave en la chaqueta desde que llegué.\n\nSitio para dos hay. Lo que no sé es si hay alguien para ocuparlo, y hablo de mí.\n\nSi contestas, que sea largo.\n\nDaniel",
+   "efectos": []
+  }
+ ],
+ "cosas": [
+  {
+   "clave": "lata",
+   "rotulo": "rotulo_lata",
+   "local": [
+    0.85,
+    1.6,
+    -2.05
+   ],
+   "caja": [
+    0.22,
+    0.1,
+    0.22
+   ],
+   "fondo": false,
+   "apoyar": true,
+   "requiere": "",
+   "sinPunto": false,
+   "titulo": "titulo_lata",
+   "imagen": "",
+   "cuerpo": "",
+   "lee": "",
+   "leeSi": "",
+   "ocultoSi": "",
+   "opciones": [
+    {
+     "texto": "15 de marzo de 1987",
+     "condiciones": [],
+     "efectos": [],
+     "accion": "leer:carta_sofia_1"
+    },
+    {
+     "texto": "6 de septiembre de 1987",
+     "condiciones": [],
+     "efectos": [],
+     "accion": "leer:carta_sofia_3"
+    },
+    {
+     "texto": "24 de octubre de 1987",
+     "condiciones": [],
+     "efectos": [],
+     "accion": "leer:carta_sofia_4"
+    },
+    {
+     "texto": "La foto de la feria",
+     "condiciones": [
+      "!bandera:rompio_foto",
+      "!bandera:dos_fotos"
+     ],
+     "efectos": [],
+     "accion": "cosa:foto"
+    },
+    {
+     "texto": "[Cerrarla]",
+     "condiciones": [],
+     "efectos": [],
+     "accion": ""
+    }
+   ],
+   "pensamiento": "",
+   "hojaTitulo": "",
+   "hojaTexto": "",
+   "efectos": [],
+   "siguiente": "",
+   "siguienteSi": "",
+   "nota": "CARTAS_SOFIA §2: tres cartas de Sofía (1, 3 y 4) y la foto de la feria, boca abajo. Sin modelo de lata: punto sobre el escritorio."
+  },
+  {
+   "clave": "foto",
+   "rotulo": "",
+   "local": [],
+   "caja": [],
+   "fondo": false,
+   "apoyar": false,
+   "requiere": "",
+   "sinPunto": true,
+   "titulo": "titulo_foto",
+   "imagen": "",
+   "cuerpo": "",
+   "lee": "",
+   "leeSi": "",
+   "ocultoSi": "",
+   "opciones": [
+    {
+     "texto": "Guardarla con la otra",
+     "condiciones": [],
+     "efectos": [
+      "bandera:dos_fotos"
+     ],
+     "accion": ""
+    },
+    {
+     "texto": "Romperla",
+     "condiciones": [],
+     "efectos": [
+      "bandera:rompio_foto"
+     ],
+     "accion": ""
+    },
+    {
+     "texto": "[Dejarla boca abajo]",
+     "condiciones": [],
+     "efectos": [
+      "bandera:foto_boca_abajo"
+     ],
+     "accion": ""
+    }
+   ],
+   "pensamiento": "",
+   "hojaTitulo": "",
+   "hojaTexto": "",
+   "efectos": [],
+   "siguiente": "",
+   "siguienteSi": "",
+   "nota": "CARTAS_SOFIA §4: enlaza con alu_foto (mismas opciones y banderas). Se llega desde la lata."
+  },
+  {
+   "clave": "libreta",
+   "rotulo": "rotulo_libreta",
+   "local": [
+    0.3,
+    1.6,
+    -1.72
+   ],
+   "caja": [
+    0.2,
+    0.05,
+    0.25
+   ],
+   "fondo": false,
+   "apoyar": true,
+   "requiere": "",
+   "sinPunto": false,
+   "titulo": "",
+   "imagen": "",
+   "cuerpo": "",
+   "lee": "carta_daniel_2",
+   "leeSi": "",
+   "ocultoSi": "",
+   "opciones": [],
+   "pensamiento": "",
+   "hojaTitulo": "",
+   "hojaTexto": "",
+   "efectos": [],
+   "siguiente": "",
+   "siguienteSi": "",
+   "nota": "CARTAS_SOFIA §2: la libreta de campo, abierta, con el borrador (carta 2)."
+  },
+  {
+   "clave": "sobre",
+   "rotulo": "rotulo_sobre",
+   "local": [
+    0.62,
+    1.6,
+    -2.2
+   ],
+   "caja": [
+    0.17,
+    0.13,
+    0.05
+   ],
+   "fondo": false,
+   "apoyar": true,
+   "requiere": "",
+   "sinPunto": false,
+   "titulo": "titulo_sobre",
+   "imagen": "sobre_sellado",
+   "cuerpo": "",
+   "lee": "carta_daniel_5",
+   "leeSi": "bandera:abrio_carta5",
+   "ocultoSi": "bandera:carta_quemada",
+   "opciones": [
+    {
+     "texto": "Abrirlo y leerlo",
+     "condiciones": [],
+     "efectos": [
+      "bandera:abrio_carta5",
+      "medida:animo+1"
+     ],
+     "accion": "leer:carta_daniel_5"
+    },
+    {
+     "texto": "Dejarlo donde está",
+     "condiciones": [],
+     "efectos": [],
+     "accion": ""
+    },
+    {
+     "texto": "Echarlo a la estufa",
+     "condiciones": [],
+     "efectos": [
+      "bandera:carta_quemada",
+      "medida:animo-1"
+     ],
+     "accion": ""
+    }
+   ],
+   "pensamiento": "",
+   "hojaTitulo": "",
+   "hojaTexto": "",
+   "efectos": [],
+   "siguiente": "",
+   "siguienteSi": "",
+   "nota": "CARTAS_SOFIA §4: el sobre cerrado (carta 5). Dejarlo: sigue ahí cada mañana. Quemado: desaparece."
+  },
+  {
+   "clave": "casete",
+   "rotulo": "rotulo_casete",
+   "local": [
+    0.18,
+    1.6,
+    -1.98
+   ],
+   "caja": [
+    0.12,
+    0.04,
+    0.09
+   ],
+   "fondo": false,
+   "apoyar": true,
+   "requiere": "",
+   "sinPunto": false,
+   "titulo": "titulo_casete",
+   "imagen": "casete",
+   "cuerpo": "«Para el monte»\n\nCara A: «para el coche»\nCara B: «para cuando no cojas el teléfono»",
+   "lee": "",
+   "leeSi": "",
+   "ocultoSi": "",
+   "opciones": [
+    {
+     "texto": "Poner la casete",
+     "condiciones": [
+      "@corriente"
+     ],
+     "efectos": [
+      "si(!bandera:oyo_cinta):medida:animo+1",
+      "bandera:oyo_cinta"
+     ],
+     "accion": "cinta"
+    },
+    {
+     "texto": "[Dejarla]",
+     "condiciones": [],
+     "efectos": [],
+     "accion": ""
+    }
+   ],
+   "pensamiento": "",
+   "hojaTitulo": "",
+   "hojaTexto": "",
+   "efectos": [],
+   "siguiente": "",
+   "siguienteSi": "",
+   "nota": "CARTAS_SOFIA §2-§4: el radiocasete va con el generador: sin corriente no suena."
+  },
+  {
+   "clave": "petate",
+   "rotulo": "rotulo_petate",
+   "local": [
+    1.3,
+    0.6,
+    0.9
+   ],
+   "caja": [
+    0.35,
+    0.45,
+    0.35
+   ],
+   "fondo": false,
+   "apoyar": true,
+   "requiere": "",
+   "sinPunto": false,
+   "titulo": "",
+   "imagen": "",
+   "cuerpo": "",
+   "lee": "",
+   "leeSi": "",
+   "ocultoSi": "",
+   "opciones": [],
+   "pensamiento": "Catorce meses hablando por un aparato con gente a la que no veía. Se me daba bien.",
+   "hojaTitulo": "",
+   "hojaTexto": "",
+   "efectos": [
+    "bandera:d_mili"
+   ],
+   "siguiente": "",
+   "siguienteSi": "",
+   "nota": "Un petate verde, con letras a plantilla: «TRANSMISIONES». Detrás de la puerta."
+  },
+  {
+   "clave": "postales",
+   "rotulo": "rotulo_postales",
+   "local": [
+    0.5,
+    0.62,
+    -1.6
+   ],
+   "caja": [
+    0.35,
+    0.1,
+    0.06
+   ],
+   "fondo": false,
+   "apoyar": false,
+   "requiere": "",
+   "sinPunto": false,
+   "titulo": "",
+   "imagen": "",
+   "cuerpo": "",
+   "lee": "",
+   "leeSi": "",
+   "ocultoSi": "",
+   "opciones": [],
+   "pensamiento": "Las tengo todas. Contestadas, cinco.",
+   "hojaTitulo": "titulo_postales",
+   "hojaTexto": "1979\n\nDanielito:\n\nEste año no vengas.\n\n\n1986\n\nDanielito:\n\nLa mina respira peor. Tú no hagas caso.",
+   "efectos": [
+    "bandera:d_postales",
+    "bandera:d_respira"
+   ],
+   "siguiente": "",
+   "siguienteSi": "",
+   "nota": "Catorce postales de Navidad con una goma; todas empiezan «Danielito:». En el cajón del escritorio."
+  },
+  {
+   "clave": "manual",
+   "rotulo": "rotulo_manual",
+   "local": [
+    -3.02,
+    1.0,
+    -0.75
+   ],
+   "caja": [
+    0.08,
+    0.25,
+    0.18
+   ],
+   "fondo": true,
+   "apoyar": false,
+   "requiere": "",
+   "sinPunto": false,
+   "titulo": "",
+   "imagen": "",
+   "cuerpo": "",
+   "lee": "",
+   "leeSi": "",
+   "ocultoSi": "",
+   "opciones": [],
+   "pensamiento": "El de al lado me copiaba las cuentas. Yo a él, los mapas.",
+   "hojaTitulo": "titulo_foto_escolar",
+   "hojaTexto": "Valdara, curso 1971–72\n\nJuli",
+   "efectos": [
+    "bandera:d_juli"
+   ],
+   "siguiente": "",
+   "siguienteSi": "",
+   "nota": "Foto escolar dentro del manual del capataz, de marcapáginas. Detrás, a lápiz, los nombres; junto al suyo: «Juli». En la librería."
+  },
+  {
+   "clave": "cartilla",
+   "rotulo": "rotulo_cartilla",
+   "local": [
+    -3.3,
+    0.9,
+    0.08
+   ],
+   "caja": [
+    0.15,
+    0.05,
+    0.12
+   ],
+   "fondo": true,
+   "apoyar": true,
+   "requiere": "",
+   "sinPunto": false,
+   "titulo": "",
+   "imagen": "",
+   "cuerpo": "",
+   "lee": "",
+   "leeSi": "",
+   "ocultoSi": "",
+   "opciones": [],
+   "pensamiento": "Dos mil pesetas y ni una palabra. De alguien he salido yo.",
+   "hojaTitulo": "",
+   "hojaTexto": "",
+   "efectos": [
+    "bandera:d_padre"
+   ],
+   "siguiente": "",
+   "siguienteSi": "",
+   "nota": "Giro postal de 1969, de Stuttgart, doblado en cuatro, dentro de la cartilla militar. El guion no dice dónde está la cartilla: en la mochila."
+  },
+  {
+   "clave": "postal_madre",
+   "rotulo": "rotulo_postal_madre",
+   "local": [
+    -0.05,
+    1.45,
+    2.2
+   ],
+   "caja": [
+    0.15,
+    0.1,
+    0.03
+   ],
+   "fondo": false,
+   "apoyar": false,
+   "requiere": "",
+   "sinPunto": false,
+   "titulo": "",
+   "imagen": "",
+   "cuerpo": "",
+   "lee": "",
+   "leeSi": "",
+   "ocultoSi": "",
+   "opciones": [],
+   "pensamiento": "",
+   "hojaTitulo": "titulo_postal_madre",
+   "hojaTexto": "Me alegro de que sea al aire. Bajo tierra ya tuvimos bastante. Y escribe, que tu padre tampoco escribía.",
+   "efectos": [
+    "bandera:d_madre",
+    "bandera:d_padre"
+   ],
+   "siguiente": "",
+   "siguienteSi": "",
+   "nota": "Postal de su madre desde Valladolid, clavada con una chincheta junto a la ventana."
+  },
+  {
+   "clave": "cartera",
+   "rotulo": "rotulo_cartera",
+   "local": [
+    -2.05,
+    0.9,
+    1.98
+   ],
+   "caja": [
+    0.11,
+    0.03,
+    0.09
+   ],
+   "fondo": true,
+   "apoyar": true,
+   "requiere": "",
+   "sinPunto": false,
+   "titulo": "",
+   "imagen": "",
+   "cuerpo": "",
+   "lee": "",
+   "leeSi": "",
+   "ocultoSi": "",
+   "opciones": [],
+   "pensamiento": "Lo llevo encima para acordarme. Funciona.",
+   "hojaTitulo": "titulo_finiquito",
+   "hojaTexto": "Harinera del Pisuerga. Finiquito. Causa: abandono de puesto",
+   "efectos": [
+    "bandera:d_puesto"
+   ],
+   "siguiente": "",
+   "siguienteSi": "",
+   "nota": "Papel doblado en la cartera, detrás del carné. El guion no dice dónde está la cartera: en la mesilla."
+  },
+  {
+   "clave": "titulo",
+   "rotulo": "rotulo_titulo",
+   "local": [
+    -4.7,
+    2.2,
+    2.02
+   ],
+   "caja": [
+    0.6,
+    0.08,
+    0.08
+   ],
+   "fondo": false,
+   "apoyar": true,
+   "requiere": "Comoda",
+   "sinPunto": false,
+   "titulo": "",
+   "imagen": "",
+   "cuerpo": "",
+   "lee": "",
+   "leeSi": "",
+   "ocultoSi": "",
+   "opciones": [],
+   "pensamiento": "Capataz forestal. Apto. Aún no le he buscado clavo.",
+   "hojaTitulo": "",
+   "hojaTexto": "",
+   "efectos": [
+    "bandera:d_titulo"
+   ],
+   "siguiente": "",
+   "siguienteSi": "",
+   "nota": "El título en su tubo de cartón, encima del armario. Mientras no haya armario, encima de la cómoda que hace de ropero."
+  },
+  {
+   "clave": "maleta",
+   "rotulo": "rotulo_maleta",
+   "local": [
+    -2.2,
+    0.12,
+    0.8
+   ],
+   "caja": [
+    0.3,
+    0.22,
+    0.55
+   ],
+   "fondo": true,
+   "apoyar": false,
+   "requiere": "",
+   "sinPunto": false,
+   "titulo": "",
+   "imagen": "",
+   "cuerpo": "",
+   "lee": "",
+   "leeSi": "",
+   "ocultoSi": "",
+   "opciones": [],
+   "pensamiento": "Lo de abajo no lo he sacado. Tampoco lo he guardado.",
+   "hojaTitulo": "",
+   "hojaTexto": "",
+   "efectos": [
+    "bandera:d_titulo"
+   ],
+   "siguiente": "",
+   "siguienteSi": "",
+   "nota": "La maleta a medio deshacer, debajo de la cama (asomando por el lado del cuarto: si el punto queda dentro de la cama, moverlo)."
+  },
+  {
+   "clave": "despertador",
+   "rotulo": "rotulo_despertador",
+   "local": [
+    -1.93,
+    0.7,
+    2.11
+   ],
+   "caja": [
+    0.12,
+    0.14,
+    0.1
+   ],
+   "fondo": true,
+   "apoyar": false,
+   "requiere": "",
+   "sinPunto": false,
+   "titulo": "",
+   "imagen": "",
+   "cuerpo": "",
+   "lee": "",
+   "leeSi": "",
+   "ocultoSi": "",
+   "opciones": [],
+   "pensamiento": "Me despierto diez minutos antes de que pase algo. Costumbre de garita.",
+   "hojaTitulo": "",
+   "hojaTexto": "",
+   "efectos": [
+    "bandera:d_noche"
+   ],
+   "siguiente": "billete",
+   "siguienteSi": "bandera:d_noche",
+   "nota": "Despertador de cuerda puesto a las cuatro menos diez, en la mesilla (el modelo de la mesilla trae un reloj). Mirado una vez, se abre la tapa."
+  },
+  {
+   "clave": "billete",
+   "rotulo": "rotulo_billete",
+   "local": [],
+   "caja": [],
+   "fondo": false,
+   "apoyar": false,
+   "requiere": "",
+   "sinPunto": true,
+   "titulo": "",
+   "imagen": "",
+   "cuerpo": "",
+   "lee": "",
+   "leeSi": "",
+   "ocultoSi": "",
+   "opciones": [],
+   "pensamiento": "Asiento de ventanilla. No miré.",
+   "hojaTitulo": "titulo_billete",
+   "hojaTexto": "Valdara – Valladolid, 3 de septiembre de 1973",
+   "efectos": [
+    "bandera:d_marcha"
+   ],
+   "siguiente": "",
+   "siguienteSi": "",
+   "nota": "Billete del coche de línea, picado, dentro de la tapa del despertador."
+  }
+ ],
+ "diario": [
+  {
+   "condiciones": [
+    "bandera:leyo_sofia_1",
+    "bandera:leyo_sofia_3",
+    "bandera:leyo_sofia_4"
+   ],
+   "bandera": "diario_sofia_casi",
+   "texto": "Tiene razón en casi todo. En el casi me he venido a vivir."
+  }
+ ],
+ "cosasTitulo": "Cosas que no cuento",
+ "cosasVacio": "______________________________",
+ "cosasRenglones": [
+  {
+   "bandera": "d_padre",
+   "texto": "Dos mil pesetas y ni una palabra. De alguien he salido yo."
+  },
+  {
+   "bandera": "d_marcha",
+   "texto": "Asiento de ventanilla. No miré."
+  },
+  {
+   "bandera": "d_postales",
+   "texto": "Las tengo todas. Contestadas, cinco."
+  },
+  {
+   "bandera": "d_juli",
+   "texto": "El de al lado me copiaba las cuentas. Yo a él, los mapas."
+  },
+  {
+   "bandera": "d_madre",
+   "texto": "Bajo tierra ya tuvimos bastante."
+  },
+  {
+   "bandera": "d_mili",
+   "texto": "Catorce meses hablando por un aparato con gente a la que no veía. Se me daba bien."
+  },
+  {
+   "bandera": "d_puesto",
+   "texto": "He dejado un puesto una vez. Una."
+  },
+  {
+   "bandera": "d_noche",
+   "texto": "Me despierto diez minutos antes de que pase algo. Costumbre de garita."
+  },
+  {
+   "bandera": "d_titulo",
+   "texto": "Capataz forestal. Apto. Aún no le he buscado clavo."
+  },
+  {
+   "bandera": "d_respira",
+   "texto": "El abuelo decía que la mina respira. Yo decía que eran cosas de viejo."
+  }
+ ],
+ "cintaClip": "Audio/Cabana/cinta_sofia",
+ "cintaTexto": "«¿Está grabando ya? Vale. Daniel: esta es para…»",
+ "cintaSegundos": 6.0,
+ "textos": [
+  {
+   "clave": "pie_opciones",
+   "texto": "[número] elegir     [W] [S] mover     [E] decidir"
+  },
+  {
+   "clave": "pie_dejar",
+   "texto": "[E] dejarla"
+  },
+  {
+   "clave": "pie_seguir",
+   "texto": "[E] seguir"
+  },
+  {
+   "clave": "rotulo_lata",
+   "texto": "mirar la lata"
+  },
+  {
+   "clave": "titulo_lata",
+   "texto": "La lata de galletas"
+  },
+  {
+   "clave": "titulo_foto",
+   "texto": "La foto de la feria"
+  },
+  {
+   "clave": "rotulo_libreta",
+   "texto": "leer la libreta"
+  },
+  {
+   "clave": "rotulo_sobre",
+   "texto": "mirar el sobre"
+  },
+  {
+   "clave": "titulo_sobre",
+   "texto": "El sobre"
+  },
+  {
+   "clave": "rotulo_casete",
+   "texto": "mirar la casete"
+  },
+  {
+   "clave": "titulo_casete",
+   "texto": "La casete"
+  },
+  {
+   "clave": "rotulo_petate",
+   "texto": "mirar el petate"
+  },
+  {
+   "clave": "rotulo_postales",
+   "texto": "abrir el cajón"
+  },
+  {
+   "clave": "titulo_postales",
+   "texto": "Postales"
+  },
+  {
+   "clave": "rotulo_manual",
+   "texto": "mirar el manual"
+  },
+  {
+   "clave": "titulo_foto_escolar",
+   "texto": "Foto de la escuela"
+  },
+  {
+   "clave": "rotulo_cartilla",
+   "texto": "mirar la cartilla"
+  },
+  {
+   "clave": "rotulo_postal_madre",
+   "texto": "leer la postal"
+  },
+  {
+   "clave": "titulo_postal_madre",
+   "texto": "Valladolid"
+  },
+  {
+   "clave": "rotulo_cartera",
+   "texto": "mirar la cartera"
+  },
+  {
+   "clave": "titulo_finiquito",
+   "texto": "Finiquito"
+  },
+  {
+   "clave": "rotulo_titulo",
+   "texto": "mirar el tubo"
+  },
+  {
+   "clave": "rotulo_maleta",
+   "texto": "mirar la maleta"
+  },
+  {
+   "clave": "rotulo_despertador",
+   "texto": "mirar el despertador"
+  },
+  {
+   "clave": "rotulo_billete",
+   "texto": "abrir la tapa"
+  },
+  {
+   "clave": "titulo_billete",
+   "texto": "Coche de línea"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "furgo_bulto_oveja",
+  "tipo": "exterior",
+  "titulo": "Algo en la carretera",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "El motor. Los faros no alumbran la pista: alumbran la niebla.\n\nAlgo delante. En mitad.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Frenar",
+      "condiciones": [],
+      "efectos": [
+        "bandera:paro_por_oveja"
+      ],
+      "resultado": "Freno con los dos pies. Es una oveja. Lleva el hierro de Tomás en la paletilla y una pata mojada hasta arriba. Solo una.\n\nMe mira de lado, sin apartarse. Paso por la cuneta.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:no_freno"
+      ],
+      "resultado": "No levanto el pie. Algo roza el costado, o no. El retrovisor solo enseña niebla.",
+      "abre": "furgo_bulto_marca",
+      "retraso": 1
+    }
+  ],
+  "presionSegundos": 3,
+  "opcionPorDefecto": 1,
+  "sonido": "Dentro del negro: el motor y un golpe sordo, o nada. Si frena, grava y el ralentí.",
+  "ambiente": "Pantalla en negro. Tres segundos.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md C · furgo_bulto (semilla; con niebla). Lo que era: una oveja de Tomás. La variante la elige la semilla (cabana.json). Con tiempo límite de 3 s; si se agota, [Seguir], que abre furgo_bulto_marca a la mañana siguiente. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

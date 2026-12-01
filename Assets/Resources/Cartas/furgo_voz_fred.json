@@ -1,0 +1,63 @@
+{
+  "id": "furgo_voz_fred",
+  "tipo": "personaje",
+  "titulo": "A oscuras",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:viaja_fred"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Fred va a mi lado. No le veo. Le oigo el chaquetón contra el asiento.",
+  "matices": [
+    {
+      "condiciones": [
+        "vecino:fred!=infectado"
+      ],
+      "texto": "Rasca el mechero. Una vez. Otra. No prende. Se lo guarda con el Ducados puesto en la boca."
+    },
+    {
+      "condiciones": [
+        "vecino:fred!=infectado",
+        "medida:fred>=3"
+      ],
+      "texto": "«Tu abuelo conducía peor.»"
+    },
+    {
+      "condiciones": [
+        "vecino:fred==infectado"
+      ],
+      "texto": "«Quita la calefacción, anda.»\n\nNo la llevo puesta."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Dentro del negro: el motor, y una voz muy cerca, del lado del acompañante.",
+  "ambiente": "Pantalla en negro. Solo sonido y una línea de texto.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md C · furgo_voz (Fred). No es una decisión. Sale si la bandera viaja_fred está puesta: la pone el diálogo que sube a alguien a la furgoneta y la quita el hilo cabaña al llegar. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

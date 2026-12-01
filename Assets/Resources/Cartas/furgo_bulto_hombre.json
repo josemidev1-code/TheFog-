@@ -1,0 +1,56 @@
+{
+  "id": "furgo_bulto_hombre",
+  "tipo": "exterior",
+  "titulo": "Algo en la carretera",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "dia>=2"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "El motor. Los faros no alumbran la pista: alumbran la niebla.\n\nAlgo delante. En mitad.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Frenar",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:vio_quieto"
+      ],
+      "resultado": "Freno. Es un hombre. De pie en la cuneta, de espaldas, con las manos colgando. Bajo el cristal.\n\n—¿Le llevo a algún sitio?\n\nGira la cabeza. Solo la cabeza. No llego a verle la cara: meto primera.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:no_freno"
+      ],
+      "resultado": "No levanto el pie. Algo roza el costado, o no. El retrovisor solo enseña niebla.",
+      "abre": "furgo_bulto_marca",
+      "retraso": 1
+    }
+  ],
+  "presionSegundos": 3,
+  "opcionPorDefecto": 1,
+  "sonido": "Dentro del negro: el motor y un golpe sordo, o nada. Si frena, grava y el ralentí.",
+  "ambiente": "Pantalla en negro. Tres segundos.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md C · furgo_bulto (semilla; con niebla). Lo que era: un hombre de pie en la cuneta, de espaldas (desde el viernes). La variante la elige la semilla (cabana.json). Con tiempo límite de 3 s; si se agota, [Seguir], que abre furgo_bulto_marca a la mañana siguiente. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

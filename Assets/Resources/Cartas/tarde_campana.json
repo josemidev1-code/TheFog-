@@ -1,0 +1,50 @@
+{
+  "id": "tarde_campana",
+  "tipo": "exterior",
+  "titulo": "La campana",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La campana de la iglesia. No da la hora: alguien tira de la cuerda a mano, despacio, sin compás.\n\nEn la calle, los que quedan aprietan el paso sin mirar arriba. Es el aviso: se acaba la luz.",
+  "matices": [
+    {
+      "condiciones": [
+        "dia==1"
+      ],
+      "texto": "Las seis."
+    },
+    {
+      "condiciones": [
+        "dia==2"
+      ],
+      "texto": "Las cinco y media. Ayer fue a las seis."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Una campana tocada a mano, lenta, desigual. Después, postigos.",
+  "ambiente": "La luz del pueblo bajando de golpe un escalón; las farolas de sodio, sin encender.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md E · tarde_campana (jueves a las seis, viernes a las cinco y media). No es una decisión: es el aviso de que quedan dos minutos de día. La dispara el hilo cabaña a la tercera parada. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

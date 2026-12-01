@@ -1,0 +1,48 @@
+{
+  "id": "furgo_voz_solo",
+  "tipo": "personaje",
+  "titulo": "A oscuras",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "!bandera:viaja_fred",
+    "!bandera:viaja_pilar",
+    "!bandera:viaja_matias",
+    "!bandera:viaja_elena"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Mi madre dice que conduzco como él. No sé cómo conducía él.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:d_padre"
+      ],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Dentro del negro: solo el motor.",
+  "ambiente": "Pantalla en negro. Una línea de texto.",
+  "alucinacion": false,
+  "nota": "PASADO_DANIEL.md, apartado 4: frase suelta de furgo_voz cuando Daniel va solo, la primera vez (hecho d_padre). La frase es la de la ficha, tal cual. No es una decisión. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

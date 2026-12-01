@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hilo cabaña: prueba del día SIN Unity. Compila el mismo núcleo que Unity (motor, contrato, integración y
+       Assets/Scripts/Cabana/Nucleo) y lee los mismos JSON de Assets/Resources.
+       Uso (desde tools/cabana):  dotnet run -c Release (proyecto PruebaCabana), con el número de partidas como argumento -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/Nucleo/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/Contrato/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Integracion/Nucleo/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Cabana/Nucleo/**/*.cs" />
+  </ItemGroup>
+</Project>

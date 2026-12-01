@@ -1,0 +1,40 @@
+{
+  "id": "manana_puerta_escarcha",
+  "tipo": "casa",
+  "titulo": "El porche",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Escarcha limpia en las tablas. Ni una pisada.\n\nNadie. Eso también es una noticia.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La escarcha cruje bajo la bota.",
+  "ambiente": "El porche blanco y entero al amanecer.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md B · manana_puerta, variante 6 (nada de lo anterior). No es una decisión: sale como pensamiento de Daniel. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

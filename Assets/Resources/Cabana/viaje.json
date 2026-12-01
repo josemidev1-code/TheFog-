@@ -1,0 +1,1284 @@
+{
+ "version": 1,
+ "duracionMin": 6.0,
+ "duracionMax": 10.0,
+ "fundidoEntrada": 0.4,
+ "fundidoSalida": 1.2,
+ "volumen": 1.0,
+ "saltarDesde": 4.0,
+ "avisoCargaLenta": 30.0,
+ "tramos": [
+  {
+   "id": "sube",
+   "segundos": {
+    "min": 0.95,
+    "max": 1.2
+   },
+   "sonidos": [
+    {
+     "id": "paso_grava",
+     "clips": [
+      "Audio/Pasos/grava_1",
+      "Audio/Pasos/grava_2",
+      "Audio/Pasos/grava_3",
+      "Audio/Pasos/grava_4",
+      "Audio/Pasos/grava_5",
+      "Audio/Pasos/grava_6",
+      "Audio/Pasos/grava_7",
+      "Audio/Pasos/grava_8"
+     ],
+     "inicio": {
+      "min": 0.0,
+      "max": 0.05
+     },
+     "volumen": {
+      "min": 0.32,
+      "max": 0.42
+     },
+     "tono": {
+      "min": 0.95,
+      "max": 1.05
+     },
+     "sentido": "ida",
+     "dura": 0.3
+    },
+    {
+     "id": "paso_piedra",
+     "clips": [
+      "Audio/Pasos/hormigon_1",
+      "Audio/Pasos/hormigon_2",
+      "Audio/Pasos/hormigon_3",
+      "Audio/Pasos/hormigon_4",
+      "Audio/Pasos/hormigon_5",
+      "Audio/Pasos/hormigon_6",
+      "Audio/Pasos/hormigon_7",
+      "Audio/Pasos/hormigon_8"
+     ],
+     "inicio": {
+      "min": 0.0,
+      "max": 0.05
+     },
+     "volumen": {
+      "min": 0.32,
+      "max": 0.42
+     },
+     "tono": {
+      "min": 0.95,
+      "max": 1.05
+     },
+     "sentido": "vuelta",
+     "dura": 0.3
+    },
+    {
+     "id": "manilla",
+     "clips": [
+      "Audio/Real/puerta_pestillo_1",
+      "Audio/Real/puerta_pestillo_2",
+      "Audio/Real/puerta_pestillo_3"
+     ],
+     "inicio": {
+      "min": 0.28,
+      "max": 0.38
+     },
+     "volumen": {
+      "min": 0.5,
+      "max": 0.6
+     },
+     "tono": {
+      "min": 0.74,
+      "max": 0.84
+     },
+     "dura": 0.3
+    },
+    {
+     "id": "bisagra",
+     "clips": [
+      "Audio/Inquietante/Crujidos/metal_1",
+      "Audio/Inquietante/Crujidos/metal_2",
+      "Audio/Inquietante/Crujidos/metal_3",
+      "Audio/Inquietante/Crujidos/metal_4",
+      "Audio/Inquietante/Crujidos/metal_5",
+      "Audio/Inquietante/Crujidos/metal_6"
+     ],
+     "inicio": {
+      "min": 0.36,
+      "max": 0.44
+     },
+     "volumen": {
+      "min": 0.22,
+      "max": 0.32
+     },
+     "tono": {
+      "min": 0.9,
+      "max": 1.1
+     },
+     "probabilidad": 0.6,
+     "dura": 0.4
+    },
+    {
+     "id": "portazo",
+     "clips": [
+      "Audio/Real/portazo_1",
+      "Audio/Real/portazo_2",
+      "Audio/Real/portazo_3"
+     ],
+     "inicio": {
+      "min": 0.72,
+      "max": 0.84
+     },
+     "volumen": {
+      "min": 0.8,
+      "max": 0.9
+     },
+     "tono": {
+      "min": 0.68,
+      "max": 0.78
+     },
+     "dura": 0.3
+    }
+   ]
+  },
+  {
+   "id": "arranque",
+   "segundos": {
+    "min": 0.9,
+    "max": 1.1
+   },
+   "sonidos": [
+    {
+     "id": "llave",
+     "clips": [
+      "Audio/Real/interruptor_1"
+     ],
+     "inicio": {
+      "min": 0.08,
+      "max": 0.14
+     },
+     "volumen": {
+      "min": 0.45,
+      "max": 0.55
+     },
+     "tono": {
+      "min": 0.95,
+      "max": 1.05
+     },
+     "dura": 0.2
+    },
+    {
+     "id": "arranque_jueves",
+     "clips": [
+      "Audio/Sint/generador_tiron"
+     ],
+     "inicio": {
+      "min": 0.34,
+      "max": 0.44
+     },
+     "volumen": {
+      "min": 0.7,
+      "max": 0.8
+     },
+     "tono": {
+      "min": 1.25,
+      "max": 1.35
+     },
+     "dias": [
+      1
+     ],
+     "veces": {
+      "min": 2,
+      "max": 2
+     },
+     "cada": {
+      "min": 0.66,
+      "max": 0.76
+     },
+     "dura": 0.55
+    },
+    {
+     "id": "arranque_viernes",
+     "clips": [
+      "Audio/Sint/generador_tiron"
+     ],
+     "inicio": {
+      "min": 0.34,
+      "max": 0.44
+     },
+     "volumen": {
+      "min": 0.7,
+      "max": 0.8
+     },
+     "tono": {
+      "min": 1.08,
+      "max": 1.18
+     },
+     "dias": [
+      2
+     ],
+     "veces": {
+      "min": 4,
+      "max": 4
+     },
+     "cada": {
+      "min": 0.62,
+      "max": 0.76
+     },
+     "dura": 0.5
+    },
+    {
+     "id": "arranque_sabado",
+     "clips": [
+      "Audio/Sint/generador_tiron"
+     ],
+     "inicio": {
+      "min": 0.34,
+      "max": 0.44
+     },
+     "volumen": {
+      "min": 0.7,
+      "max": 0.8
+     },
+     "tono": {
+      "min": 1.15,
+      "max": 1.3
+     },
+     "dias": [
+      3
+     ],
+     "veces": {
+      "min": 2,
+      "max": 2
+     },
+     "cada": {
+      "min": 0.68,
+      "max": 0.84
+     },
+     "dura": 0.55
+    },
+    {
+     "id": "arranque",
+     "clips": [
+      "Audio/Sint/generador_tiron"
+     ],
+     "inicio": {
+      "min": 0.34,
+      "max": 0.44
+     },
+     "volumen": {
+      "min": 0.7,
+      "max": 0.8
+     },
+     "tono": {
+      "min": 1.15,
+      "max": 1.3
+     },
+     "dias": [
+      4,
+      5
+     ],
+     "veces": {
+      "min": 2,
+      "max": 3
+     },
+     "cada": {
+      "min": 0.68,
+      "max": 0.84
+     },
+     "dura": 0.55
+    }
+   ]
+  },
+  {
+   "id": "ralenti",
+   "segundos": {
+    "min": 0.5,
+    "max": 0.65
+   },
+   "sonidos": [
+    {
+     "id": "chapa_tiembla",
+     "clips": [
+      "Audio/Inquietante/Crujidos/metal_1",
+      "Audio/Inquietante/Crujidos/metal_2",
+      "Audio/Inquietante/Crujidos/metal_3",
+      "Audio/Inquietante/Crujidos/metal_4",
+      "Audio/Inquietante/Crujidos/metal_5",
+      "Audio/Inquietante/Crujidos/metal_6"
+     ],
+     "inicio": {
+      "min": 0.1,
+      "max": 0.3
+     },
+     "volumen": {
+      "min": 0.16,
+      "max": 0.24
+     },
+     "tono": {
+      "min": 0.8,
+      "max": 0.95
+     },
+     "probabilidad": 0.5,
+     "dura": 0.3
+    }
+   ]
+  },
+  {
+   "id": "carretera",
+   "segundos": {
+    "min": 1.4,
+    "max": 2.4
+   },
+   "espera": true,
+   "eventos": true,
+   "sonidos": [
+    {
+     "id": "ruedas_grava",
+     "clips": [
+      "Audio/Pasos/grava_1",
+      "Audio/Pasos/grava_2",
+      "Audio/Pasos/grava_3",
+      "Audio/Pasos/grava_4",
+      "Audio/Pasos/grava_5",
+      "Audio/Pasos/grava_6",
+      "Audio/Pasos/grava_7",
+      "Audio/Pasos/grava_8"
+     ],
+     "inicio": {
+      "min": 0.05,
+      "max": 0.12
+     },
+     "volumen": {
+      "min": 0.26,
+      "max": 0.34
+     },
+     "tono": {
+      "min": 0.6,
+      "max": 0.7
+     },
+     "sentido": "ida",
+     "veces": {
+      "min": 3,
+      "max": 3
+     },
+     "cada": {
+      "min": 0.12,
+      "max": 0.18
+     },
+     "dura": 0.2
+    },
+    {
+     "id": "ruedas_piedra",
+     "clips": [
+      "Audio/Pasos/hormigon_1",
+      "Audio/Pasos/hormigon_2",
+      "Audio/Pasos/hormigon_3",
+      "Audio/Pasos/hormigon_4",
+      "Audio/Pasos/hormigon_5",
+      "Audio/Pasos/hormigon_6",
+      "Audio/Pasos/hormigon_7",
+      "Audio/Pasos/hormigon_8"
+     ],
+     "inicio": {
+      "min": 0.05,
+      "max": 0.12
+     },
+     "volumen": {
+      "min": 0.26,
+      "max": 0.34
+     },
+     "tono": {
+      "min": 0.6,
+      "max": 0.7
+     },
+     "sentido": "vuelta",
+     "veces": {
+      "min": 3,
+      "max": 3
+     },
+     "cada": {
+      "min": 0.12,
+      "max": 0.18
+     },
+     "dura": 0.2
+    },
+    {
+     "id": "rama",
+     "clips": [
+      "Audio/Real/rama_1",
+      "Audio/Real/rama_2",
+      "Audio/Real/rama_3",
+      "Audio/Real/rama_4"
+     ],
+     "inicio": {
+      "min": 0.9,
+      "max": 1.8
+     },
+     "volumen": {
+      "min": 0.16,
+      "max": 0.26
+     },
+     "tono": {
+      "min": 0.85,
+      "max": 1.05
+     },
+     "probabilidad": 0.3,
+     "dura": 0.2,
+     "paneo": {
+      "min": -0.6,
+      "max": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "niebla",
+   "segundos": {
+    "min": 1.0,
+    "max": 1.4
+   },
+   "segundosPorNiebla": 0.06,
+   "sonidos": [
+    {
+     "id": "racha",
+     "clips": [
+      "Audio/Real/racha_1",
+      "Audio/Real/racha_2",
+      "Audio/Real/racha_3"
+     ],
+     "inicio": {
+      "min": 0.05,
+      "max": 0.35
+     },
+     "volumen": {
+      "min": 0.22,
+      "max": 0.32
+     },
+     "tono": {
+      "min": 0.85,
+      "max": 1.0
+     },
+     "probabilidad": 0.45,
+     "porNiebla": 0.1,
+     "volumenPorNiebla": 0.04,
+     "dura": 0.6,
+     "paneo": {
+      "min": -0.7,
+      "max": 0.7
+     }
+    },
+    {
+     "id": "aullido",
+     "clips": [
+      "Audio/Ambiente/aullido_tonal"
+     ],
+     "inicio": {
+      "min": 0.2,
+      "max": 0.5
+     },
+     "volumen": {
+      "min": 0.12,
+      "max": 0.2
+     },
+     "tono": {
+      "min": 0.9,
+      "max": 1.0
+     },
+     "condiciones": [
+      "niebla>=3"
+     ],
+     "probabilidad": 0.5,
+     "dura": 0.6,
+     "paneo": {
+      "min": -0.8,
+      "max": 0.8
+     }
+    },
+    {
+     "id": "tarareo_lejos",
+     "clips": [
+      "Audio/Inquietante/Cuerpos/tarareo_3"
+     ],
+     "inicio": {
+      "min": 0.1,
+      "max": 0.4
+     },
+     "volumen": {
+      "min": 0.1,
+      "max": 0.16
+     },
+     "tono": {
+      "min": 0.95,
+      "max": 1.0
+     },
+     "condiciones": [
+      "niebla>=2",
+      "dia>=2"
+     ],
+     "probabilidad": 0.1,
+     "porNiebla": 0.04,
+     "dura": 0.6,
+     "paneo": {
+      "min": -0.8,
+      "max": 0.8
+     }
+    },
+    {
+     "id": "convoy_chapa",
+     "clips": [
+      "Audio/Inquietante/Crujidos/metal_1",
+      "Audio/Inquietante/Crujidos/metal_2",
+      "Audio/Inquietante/Crujidos/metal_3",
+      "Audio/Inquietante/Crujidos/metal_4",
+      "Audio/Inquietante/Crujidos/metal_5",
+      "Audio/Inquietante/Crujidos/metal_6"
+     ],
+     "inicio": {
+      "min": 1.5,
+      "max": 1.7
+     },
+     "volumen": {
+      "min": 0.3,
+      "max": 0.4
+     },
+     "tono": {
+      "min": 0.7,
+      "max": 0.85
+     },
+     "dias": [
+      3
+     ],
+     "sentido": "ida",
+     "dura": 0.4
+    }
+   ]
+  },
+  {
+   "id": "freno",
+   "segundos": {
+    "min": 0.85,
+    "max": 1.1
+   },
+   "sonidos": [
+    {
+     "id": "freno",
+     "clips": [
+      "Audio/Puertas/chirrido_corto_1",
+      "Audio/Puertas/chirrido_corto_2"
+     ],
+     "inicio": {
+      "min": 0.05,
+      "max": 0.15
+     },
+     "volumen": {
+      "min": 0.16,
+      "max": 0.24
+     },
+     "tono": {
+      "min": 1.45,
+      "max": 1.7
+     },
+     "dura": 0.4
+    },
+    {
+     "id": "ruedas_frenan_tierra",
+     "clips": [
+      "Audio/Real/paso_tierra_1",
+      "Audio/Real/paso_tierra_2",
+      "Audio/Real/paso_tierra_3",
+      "Audio/Real/paso_tierra_4",
+      "Audio/Real/paso_tierra_5"
+     ],
+     "inicio": {
+      "min": 0.3,
+      "max": 0.4
+     },
+     "volumen": {
+      "min": 0.4,
+      "max": 0.5
+     },
+     "tono": {
+      "min": 0.7,
+      "max": 0.8
+     },
+     "sentido": "ida",
+     "veces": {
+      "min": 3,
+      "max": 3
+     },
+     "cada": {
+      "min": 0.14,
+      "max": 0.2
+     },
+     "dura": 0.25
+    },
+    {
+     "id": "ruedas_frenan_grava",
+     "clips": [
+      "Audio/Pasos/grava_1",
+      "Audio/Pasos/grava_2",
+      "Audio/Pasos/grava_3",
+      "Audio/Pasos/grava_4",
+      "Audio/Pasos/grava_5",
+      "Audio/Pasos/grava_6",
+      "Audio/Pasos/grava_7",
+      "Audio/Pasos/grava_8"
+     ],
+     "inicio": {
+      "min": 0.3,
+      "max": 0.4
+     },
+     "volumen": {
+      "min": 0.32,
+      "max": 0.4
+     },
+     "tono": {
+      "min": 0.6,
+      "max": 0.72
+     },
+     "sentido": "vuelta",
+     "veces": {
+      "min": 3,
+      "max": 3
+     },
+     "cada": {
+      "min": 0.14,
+      "max": 0.2
+     },
+     "dura": 0.25
+    }
+   ]
+  },
+  {
+   "id": "baja",
+   "segundos": {
+    "min": 0.98,
+    "max": 1.15
+   },
+   "sonidos": [
+    {
+     "id": "llave_fuera",
+     "clips": [
+      "Audio/Real/interruptor_1"
+     ],
+     "inicio": {
+      "min": 0.04,
+      "max": 0.1
+     },
+     "volumen": {
+      "min": 0.38,
+      "max": 0.46
+     },
+     "tono": {
+      "min": 0.9,
+      "max": 1.0
+     },
+     "dura": 0.2
+    },
+    {
+     "id": "manilla_baja",
+     "clips": [
+      "Audio/Real/puerta_pestillo_1",
+      "Audio/Real/puerta_pestillo_2",
+      "Audio/Real/puerta_pestillo_3"
+     ],
+     "inicio": {
+      "min": 0.36,
+      "max": 0.46
+     },
+     "volumen": {
+      "min": 0.5,
+      "max": 0.6
+     },
+     "tono": {
+      "min": 0.74,
+      "max": 0.84
+     },
+     "dura": 0.3
+    },
+    {
+     "id": "bisagra_baja",
+     "clips": [
+      "Audio/Inquietante/Crujidos/metal_1",
+      "Audio/Inquietante/Crujidos/metal_2",
+      "Audio/Inquietante/Crujidos/metal_3",
+      "Audio/Inquietante/Crujidos/metal_4",
+      "Audio/Inquietante/Crujidos/metal_5",
+      "Audio/Inquietante/Crujidos/metal_6"
+     ],
+     "inicio": {
+      "min": 0.44,
+      "max": 0.52
+     },
+     "volumen": {
+      "min": 0.2,
+      "max": 0.3
+     },
+     "tono": {
+      "min": 0.9,
+      "max": 1.1
+     },
+     "probabilidad": 0.5,
+     "dura": 0.3
+    },
+    {
+     "id": "pie_piedra",
+     "clips": [
+      "Audio/Pasos/hormigon_1",
+      "Audio/Pasos/hormigon_2",
+      "Audio/Pasos/hormigon_3",
+      "Audio/Pasos/hormigon_4",
+      "Audio/Pasos/hormigon_5",
+      "Audio/Pasos/hormigon_6",
+      "Audio/Pasos/hormigon_7",
+      "Audio/Pasos/hormigon_8"
+     ],
+     "inicio": {
+      "min": 0.62,
+      "max": 0.72
+     },
+     "volumen": {
+      "min": 0.34,
+      "max": 0.44
+     },
+     "tono": {
+      "min": 0.95,
+      "max": 1.05
+     },
+     "sentido": "ida",
+     "dura": 0.25
+    },
+    {
+     "id": "pie_grava",
+     "clips": [
+      "Audio/Pasos/grava_1",
+      "Audio/Pasos/grava_2",
+      "Audio/Pasos/grava_3",
+      "Audio/Pasos/grava_4",
+      "Audio/Pasos/grava_5",
+      "Audio/Pasos/grava_6",
+      "Audio/Pasos/grava_7",
+      "Audio/Pasos/grava_8"
+     ],
+     "inicio": {
+      "min": 0.62,
+      "max": 0.72
+     },
+     "volumen": {
+      "min": 0.34,
+      "max": 0.44
+     },
+     "tono": {
+      "min": 0.95,
+      "max": 1.05
+     },
+     "sentido": "vuelta",
+     "dura": 0.25
+    },
+    {
+     "id": "portazo_baja",
+     "clips": [
+      "Audio/Real/portazo_1",
+      "Audio/Real/portazo_2",
+      "Audio/Real/portazo_3"
+     ],
+     "inicio": {
+      "min": 0.86,
+      "max": 0.96
+     },
+     "volumen": {
+      "min": 0.7,
+      "max": 0.8
+     },
+     "tono": {
+      "min": 0.68,
+      "max": 0.78
+     },
+     "dura": 0.3
+    }
+   ]
+  }
+ ],
+ "bucles": [
+  {
+   "id": "motor",
+   "clip": "Audio/Sint/generador_bucle",
+   "desde": "ralenti",
+   "hasta": "freno",
+   "entra": 0.25,
+   "sale": 0.3,
+   "volumen": {
+    "min": 0.5,
+    "max": 0.55
+   },
+   "tono": {
+    "min": 0.78,
+    "max": 0.84
+   },
+   "tonoPorDia": -0.015,
+   "volumenPorNiebla": -0.03,
+   "claves": [
+    {
+     "tramo": "carretera",
+     "volumen": {
+      "min": 0.6,
+      "max": 0.66
+     },
+     "tono": {
+      "min": 1.12,
+      "max": 1.2
+     }
+    },
+    {
+     "tramo": "niebla",
+     "volumen": {
+      "min": 0.54,
+      "max": 0.6
+     },
+     "tono": {
+      "min": 1.02,
+      "max": 1.08
+     }
+    },
+    {
+     "tramo": "freno",
+     "volumen": {
+      "min": 0.22,
+      "max": 0.28
+     },
+     "tono": {
+      "min": 0.68,
+      "max": 0.74
+     }
+    }
+   ]
+  },
+  {
+   "id": "rodadura",
+   "clip": "Audio/Real/viento_bosque_bucle",
+   "desde": "carretera",
+   "hasta": "freno",
+   "entra": 0.8,
+   "sale": 0.5,
+   "volumen": {
+    "min": 0.1,
+    "max": 0.12
+   },
+   "tono": {
+    "min": 0.68,
+    "max": 0.74
+   },
+   "volumenPorNiebla": -0.02,
+   "claves": [
+    {
+     "tramo": "carretera",
+     "volumen": {
+      "min": 0.3,
+      "max": 0.36
+     },
+     "tono": {
+      "min": 0.8,
+      "max": 0.86
+     }
+    },
+    {
+     "tramo": "niebla",
+     "volumen": {
+      "min": 0.18,
+      "max": 0.24
+     },
+     "tono": {
+      "min": 0.74,
+      "max": 0.8
+     }
+    },
+    {
+     "tramo": "freno",
+     "volumen": {
+      "min": 0.04,
+      "max": 0.06
+     },
+     "tono": {
+      "min": 0.6,
+      "max": 0.66
+     }
+    }
+   ]
+  },
+  {
+   "id": "grave",
+   "clip": "Audio/Sint/subsuelo_bucle",
+   "desde": "carretera",
+   "hasta": "freno",
+   "entra": 0.6,
+   "sale": 0.5,
+   "volumen": {
+    "min": 0.18,
+    "max": 0.24
+   },
+   "tono": {
+    "min": 0.95,
+    "max": 1.05
+   }
+  },
+  {
+   "id": "fondo_niebla",
+   "clip": "Audio/Sint/dron_bucle",
+   "desde": "carretera",
+   "hasta": "freno",
+   "desfase": 0.8,
+   "entra": 0.8,
+   "sale": 0.6,
+   "condiciones": [
+    "niebla>=1"
+   ],
+   "volumen": {
+    "min": 0.02,
+    "max": 0.03
+   },
+   "tono": {
+    "min": 0.95,
+    "max": 1.0
+   },
+   "volumenPorNiebla": 0.035,
+   "claves": [
+    {
+     "tramo": "niebla",
+     "volumen": {
+      "min": 0.1,
+      "max": 0.14
+     },
+     "tono": {
+      "min": 0.95,
+      "max": 1.0
+     }
+    },
+    {
+     "tramo": "freno",
+     "volumen": {
+      "min": 0.03,
+      "max": 0.05
+     },
+     "tono": {
+      "min": 0.9,
+      "max": 0.95
+     }
+    }
+   ]
+  },
+  {
+   "id": "motor_grande",
+   "clip": "Audio/Sint/generador_bucle",
+   "desde": "niebla",
+   "hasta": "niebla",
+   "desfase": 0.2,
+   "entra": 0.7,
+   "sale": 0.8,
+   "dias": [
+    3
+   ],
+   "sentido": "ida",
+   "volumen": {
+    "min": 0.78,
+    "max": 0.86
+   },
+   "tono": {
+    "min": 0.5,
+    "max": 0.56
+   },
+   "paneo": {
+    "min": -0.9,
+    "max": -0.8
+   },
+   "paneoFin": {
+    "min": 0.8,
+    "max": 0.9
+   }
+  },
+  {
+   "id": "motor_grande_grave",
+   "clip": "Audio/Sint/subsuelo_bucle",
+   "desde": "niebla",
+   "hasta": "niebla",
+   "desfase": 0.2,
+   "entra": 0.7,
+   "sale": 0.8,
+   "dias": [
+    3
+   ],
+   "sentido": "ida",
+   "volumen": {
+    "min": 0.5,
+    "max": 0.58
+   },
+   "tono": {
+    "min": 0.8,
+    "max": 0.86
+   },
+   "paneo": {
+    "min": -0.6,
+    "max": -0.5
+   },
+   "paneoFin": {
+    "min": 0.5,
+    "max": 0.6
+   }
+  }
+ ],
+ "senales": [
+  {
+   "id": "voz",
+   "sonidos": [
+    {
+     "id": "asiento",
+     "clips": [
+      "Audio/Inquietante/Ropa/roce_1",
+      "Audio/Inquietante/Ropa/roce_2",
+      "Audio/Inquietante/Ropa/roce_3",
+      "Audio/Inquietante/Ropa/roce_4",
+      "Audio/Inquietante/Ropa/roce_5",
+      "Audio/Inquietante/Ropa/roce_6",
+      "Audio/Inquietante/Ropa/roce_7",
+      "Audio/Inquietante/Ropa/roce_8"
+     ],
+     "inicio": {
+      "min": 0.0,
+      "max": 0.1
+     },
+     "volumen": {
+      "min": 0.28,
+      "max": 0.36
+     },
+     "tono": {
+      "min": 0.9,
+      "max": 1.05
+     },
+     "dura": 0.4,
+     "paneo": {
+      "min": 0.5,
+      "max": 0.7
+     }
+    }
+   ]
+  },
+  {
+   "id": "radio",
+   "sonidos": [
+    {
+     "id": "radio_clic",
+     "clips": [
+      "Audio/Sint/walkie_abrir"
+     ],
+     "inicio": {
+      "min": 0.0,
+      "max": 0.0
+     },
+     "volumen": {
+      "min": 0.5,
+      "max": 0.6
+     },
+     "tono": {
+      "min": 1.0,
+      "max": 1.0
+     },
+     "dura": 0.3,
+     "paneo": {
+      "min": 0.5,
+      "max": 0.7
+     }
+    },
+    {
+     "id": "radio_estatica",
+     "clips": [
+      "Audio/Sint/estatica_radio_bucle"
+     ],
+     "inicio": {
+      "min": 0.15,
+      "max": 0.2
+     },
+     "volumen": {
+      "min": 0.07,
+      "max": 0.1
+     },
+     "tono": {
+      "min": 1.0,
+      "max": 1.0
+     },
+     "dura": 1.0,
+     "paneo": {
+      "min": 0.5,
+      "max": 0.7
+     }
+    },
+    {
+     "id": "radio_voz",
+     "clips": [
+      "Audio/Sint/voz_radio_bucle"
+     ],
+     "inicio": {
+      "min": 0.5,
+      "max": 0.6
+     },
+     "volumen": {
+      "min": 0.4,
+      "max": 0.5
+     },
+     "tono": {
+      "min": 1.0,
+      "max": 1.0
+     },
+     "dura": 1.0,
+     "voz": true,
+     "paneo": {
+      "min": 0.5,
+      "max": 0.7
+     }
+    }
+   ]
+  },
+  {
+   "id": "bulto",
+   "sonidos": [
+    {
+     "id": "golpe_sordo",
+     "clips": [
+      "Audio/Sustos/golpe_1",
+      "Audio/Sustos/golpe_2"
+     ],
+     "inicio": {
+      "min": 0.0,
+      "max": 0.0
+     },
+     "volumen": {
+      "min": 0.42,
+      "max": 0.52
+     },
+     "tono": {
+      "min": 0.75,
+      "max": 0.9
+     },
+     "dura": 0.5,
+     "paneo": {
+      "min": -0.3,
+      "max": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "control",
+   "sonidos": [
+    {
+     "id": "frenazo",
+     "clips": [
+      "Audio/Pasos/grava_1",
+      "Audio/Pasos/grava_2",
+      "Audio/Pasos/grava_3",
+      "Audio/Pasos/grava_4",
+      "Audio/Pasos/grava_5",
+      "Audio/Pasos/grava_6",
+      "Audio/Pasos/grava_7",
+      "Audio/Pasos/grava_8"
+     ],
+     "inicio": {
+      "min": 0.0,
+      "max": 0.0
+     },
+     "volumen": {
+      "min": 0.5,
+      "max": 0.6
+     },
+     "tono": {
+      "min": 0.55,
+      "max": 0.65
+     },
+     "veces": {
+      "min": 4,
+      "max": 4
+     },
+     "cada": {
+      "min": 0.09,
+      "max": 0.13
+     },
+     "dura": 0.2
+    },
+    {
+     "id": "frenazo_chirrido",
+     "clips": [
+      "Audio/Puertas/chirrido_largo"
+     ],
+     "inicio": {
+      "min": 0.0,
+      "max": 0.05
+     },
+     "volumen": {
+      "min": 0.2,
+      "max": 0.28
+     },
+     "tono": {
+      "min": 1.5,
+      "max": 1.7
+     },
+     "dura": 0.5
+    },
+    {
+     "id": "linterna",
+     "clips": [
+      "Audio/Real/interruptor_1"
+     ],
+     "inicio": {
+      "min": 0.9,
+      "max": 1.0
+     },
+     "volumen": {
+      "min": 0.5,
+      "max": 0.6
+     },
+     "tono": {
+      "min": 1.0,
+      "max": 1.1
+     },
+     "dura": 0.2,
+     "paneo": {
+      "min": -0.7,
+      "max": -0.5
+     }
+    },
+    {
+     "id": "botas",
+     "clips": [
+      "Audio/Inquietante/Pasos/grava_pesada_1",
+      "Audio/Inquietante/Pasos/grava_pesada_2",
+      "Audio/Inquietante/Pasos/grava_pesada_3",
+      "Audio/Inquietante/Pasos/grava_pesada_4",
+      "Audio/Inquietante/Pasos/grava_pesada_5",
+      "Audio/Inquietante/Pasos/grava_pesada_6"
+     ],
+     "inicio": {
+      "min": 1.1,
+      "max": 1.2
+     },
+     "volumen": {
+      "min": 0.45,
+      "max": 0.55
+     },
+     "tono": {
+      "min": 0.9,
+      "max": 1.0
+     },
+     "veces": {
+      "min": 3,
+      "max": 3
+     },
+     "cada": {
+      "min": 0.32,
+      "max": 0.42
+     },
+     "dura": 0.3,
+     "paneo": {
+      "min": -0.8,
+      "max": -0.4
+     }
+    }
+   ]
+  }
+ ]
+}
