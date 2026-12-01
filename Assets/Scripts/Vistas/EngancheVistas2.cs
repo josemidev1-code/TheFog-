@@ -252,8 +252,8 @@ namespace TheFog.Entorno
                     Vector3 sitio = FotoEscena.Suelo(e.porche + e.haciaMonte * 17f + lat * 3.5f);
                     copia = UnityEngine.Object.Instantiate(sil.gameObject);
                     copia.name = "VISTAS · silueta para la foto";
-                    foreach (var c in copia.GetComponentsInChildren<Collider>()) c.enabled = false;
-                    foreach (var mb in copia.GetComponentsInChildren<MonoBehaviour>()) mb.enabled = false;
+                    foreach (var c in copia.GetComponentsInChildren<Collider>(true)) c.enabled = false;
+                    foreach (var mb in copia.GetComponentsInChildren<MonoBehaviour>(true)) mb.enabled = false;
                     copia.transform.position = sitio + Vector3.up * 0.02f;
                     Vector3 mira = pos - sitio; mira.y = 0f;
                     float giro = Vector3.SignedAngle(Vector3.ProjectOnPlane(sil.forward, Vector3.up), mira, Vector3.up);
