@@ -196,8 +196,43 @@ Ver la salida completa con `bash tools/musica/comprobar.sh`. Resumen de lo que i
 T = tensión, en dB respecto a un efecto a 1):
 
 ```
-(se rellena al final del hilo con la salida real)
+00:00  entra     juego_manana desde 32 s, fundido 8.0 s
+00:30  suena     total -21 dB  ·  manana B -27 dB M -27 dB T −∞ dB          ← jueves: melodía entera, sin tensión
+02:30  suena     total -39 dB  ·  manana B -45 dB M -45 dB  · baja ×0.12    ← conversación (Salcedo)
+04:00  ·······   La tele (vista con sonido)                                  ← a los 0,8 s, nada
+07:00  cambia    juego_pueblo desde 12 s, fundido 8.0 s                      ← tras el negro del viaje
+09:30  suena     total -59 dB  ·  pueblo … · baja ×0.01                      ← cerca del transistor del bar
+12:00  cambia    juego_tarde (al compás)                                     ← la campana
+15:00  cambia    juego_noche                                                 ← noche encerrado
+16:24  ·······   HUECO (puerta)
+16:28  cambia    juego_puerta desde 12 s                                     ← alguien llama, en el fondo del hueco
+16:30  suena     total -44 dB  ·  puerta … | noche … (saliendo) · baja ×0.05
+17:00  suena     total -39 dB  ·  puerta … · baja ×0.12                      ← conversación en la puerta
+17:32  cambia    juego_noche                                                 ← se fue
+20:30  suena     total -27 dB  ·  madrugada B -27 dB M −∞ dB T −∞ dB         ← viernes, niebla 4: solo la base
+22:30  suena     total -24 dB  ·  pueblo B -27 dB M −∞ T -34 dB · melodía callada a ratos   ← viernes: faltan notas, entra la tensión
+25:30  suena     total -20 dB  ·  noche B -27 dB M -37 dB T -28 dB tono 0.992   ← sábado, ánimo 2: tensión manda, melodía desafinada
+26:00  cambia    juego_caza desde 32 s                                       ← cazador a 20 m
+26:12  ·······   HUECO (mirada)
+26:30  suena     total -19 dB  ·  caza B -25 dB T -26 dB                     ← la caza sube algo más que los demás
+26:44  cambia    juego_noche                                                 ← el cazador se aleja (32 m)
+28:00  cambia    juego_abuelo
+29:00  suena     total -40 dB  ·  abuelo … · baja ×0.12                      ← diálogo en casa del abuelo
+
+En estado normal suena el 100.0 % del tiempo. Caza -16 dB frente a noche -21 dB.
+Tono de la melodía: jueves ±0.0 %, sábado ±1.2 %.
+
+Radio: furgoneta jueves ida → radio_cancion_1 100 %; vuelta → 51 %; viernes → radio_cancion_3 con corte 63 %,
+el truco 37 %; sábado → nada 64 %, el truco 36 %. Bar jueves → radio_cancion_2. En el truco la canción se hunde
+hasta ×0,15 y la estática sube hasta ×1.
 ```
+
+Comprueba en cada una de las 200 partidas (la mitad con todos los temas en capas, la otra con unos enteros, otros con
+capas y otros sin archivo): sin archivos no suena nada ni hay órdenes; en estado normal suena el 100 % del tiempo; en
+una conversación el factor llega a 0,12 en 1,1 s; bajo la radio, la tele o un viaje no queda nada en 0,9 s; en el
+hueco baja a 0,05 en 1,6 s y tarda más de 5 s en volver; con un inquietante baja entre −2 y −4 dB y vuelve sola; con
+niebla 3+ no suena la melodía (ni la tensión, salvo caza y puerta); el jueves la melodía no desafina y el sábado sí;
+cada cambio de tema cae en compás; la caza suena más que la noche; nunca pasa de 0,5. Y los respaldos y la radio.
 
 ---
 
