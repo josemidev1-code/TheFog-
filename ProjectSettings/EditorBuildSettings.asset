@@ -6,22 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: 85a47a840df9fb541a6f69f5cb300160
+  - enabled: 1
     path: Assets/Scenes/Bosque.unity
     guid: 30e76d97dac173648bdfca59b4b7bd72
   - enabled: 1
-    path: Assets/Scenes/TorreDaniel.unity
-    guid: 3b9946e76082a7b4f98bb86167b2659a
-  - enabled: 1
-    path: Assets/Scenes/PuestoDaniel.unity
-    guid: cb34910436c3c6445981db98cd6ce8d0
-  - enabled: 1
-    path: Assets/Scenes/DanielRoom.unity
-    guid: 65f736d6824ed1d49928dc32fd7d43fb
-  - enabled: 1
-    path: Assets/Scenes/FirstPlayable.unity
-    guid: fe30bccf7d8dfe148832ee6ca4dfd2dc
-  - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/Valdara.unity
+    guid: 1a953afebcd0233479329eb312fc76d1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
