@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TheFog.Dialogo;
 using TheFog.Entorno;
+using TheFog.Interfaz;
 using TheFog.Puesto;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -22,6 +23,10 @@ namespace TheFog.Integracion
     /// Hilo diálogos 2: una carta con «imagen» la enseña (Resources/Retratos/, RetratosFog): sale del negro, se ve sola un
     /// momento y luego entra la hoja encima; una «mirilla_…» se ve en el círculo. En la puerta, al mirar, la imagen del
     /// visitante se ve dentro del círculo de la mirilla, con lo que se nota escrito encima. Si falta el archivo, como antes.
+    /// Hilo interfaz: la carta sale en el papel que toca según su origen (cuartilla de Daniel, membrete, papel cebolla,
+    /// cartulina de esquela; PapelFog.PapelDeCarta), a máquina o a mano, girada y con la luz del flexo; las opciones van
+    /// escritas a lápiz en el margen y la elegida queda rodeada. En la puerta, las opciones son líneas a mano sin panel.
+    /// Solo cambia el dibujo: teclas, tiempos y elecciones, como estaban.
     /// </summary>
     public class PantallaPartida : MonoBehaviour
     {
@@ -67,10 +72,28 @@ namespace TheFog.Integracion
 
         // ------------------------------------------------------------ API
 
+        // Hilo interfaz: el papel de la próxima carta (lo pone quien la enseña justo antes de MostrarCarta).
+        TipoPapel papel = TipoPapel.Cuartilla;
+        bool papelPedido;
+        int semillaPapel;
+        string elegidaTexto;
+        readonly OpcionesFog escritas = new OpcionesFog();
+
+        /// <summary>Hilo interfaz: papel de la carta que se va a enseñar (id de la carta y su campo opcional «papel»).</summary>
+        public void PapelDeCarta(string id, string papelDatos)
+        {
+            papel = PapelFog.PapelDeCarta(id, papelDatos);
+            semillaPapel = PapelFog.Semilla(id);
+            papelPedido = true;
+        }
+
         public void MostrarCarta(string origen, string titulo, string cuerpo, IList<string> opciones, IList<bool> disponibles,
                                  string pie, bool alucinacion, string imagen = null)
         {
             Abrir(Modo.Carta);
+            // Hilo interfaz: si nadie pidió papel, cuartilla de Daniel (con la semilla del título, para que no cambie).
+            if (!papelPedido) { papel = TipoPapel.Cuartilla; semillaPapel = PapelFog.Semilla(titulo); }
+            papelPedido = false;
             this.imagen = imagen; tImagen = Time.time;          // Hilo diálogos 2
             this.origen = origen; this.titulo = titulo; this.cuerpo = cuerpo; this.alucinacion = alucinacion;
             PonerOpciones(opciones, disponibles, pie);
@@ -88,6 +111,7 @@ namespace TheFog.Integracion
         public void MostrarPagina(string titulo, string fecha, string cuerpo, string pie)
         {
             Abrir(Modo.Pagina);
+            semillaPapel = PapelFog.Semilla(fecha);      // Hilo interfaz
             this.titulo = titulo; this.fecha = fecha; this.cuerpo = cuerpo; this.pie = pie;
         }
 
@@ -124,6 +148,7 @@ namespace TheFog.Integracion
         void Abrir(Modo m)
         {
             modo = m;
+            elegidaTexto = null;                                 // Hilo interfaz
             resultado = null; mirilla = null; eleccion = -1; seguir = false; queda = -1f;
             tAbierta = Time.time; frameAbierta = Time.frameCount;
             papelClave = null;
@@ -184,7 +209,7 @@ namespace TheFog.Integracion
             int numero = NumeroPulsado();
             if (numero >= 0)
             {
-                if (listo && Disponible(numero)) { marcada = numero; eleccion = numero; }
+                if (listo && Disponible(numero)) { marcada = numero; eleccion = numero; elegidaTexto = opciones[numero]; }   // Hilo interfaz: el texto, para rodearlo
                 return;
             }
             int paso = PInput.AdjustY;                       // arriba = +1
@@ -195,7 +220,7 @@ namespace TheFog.Integracion
                 if (k.sKey.wasPressedThisFrame) paso -= 1;
             }
             if (paso != 0) marcada = Proxima(marcada, -paso);    // arriba sube en la lista
-            else if (listo && PInput.Confirm && Disponible(marcada)) eleccion = marcada;
+            else if (listo && PInput.Confirm && Disponible(marcada)) { eleccion = marcada; elegidaTexto = opciones[marcada]; }   // Hilo interfaz: el texto, para rodearlo
         }
 
         // ------------------------------------------------------------ Estilo (mismos colores que BosqueInterfaz)
@@ -452,7 +477,9 @@ namespace TheFog.Integracion
                 if (RetratosFog.EsMirilla(imagen))
                 {
                     float diam = Mathf.Round(Mathf.Min(h * 0.6f, w * 0.5f));
-                    RetratosFog.Mirilla(R((w - diam) * 0.5f, (h - diam) * 0.5f, diam, diam), tex, ai, 0.1f);
+                    Rect cm = R((w - diam) * 0.5f, (h - diam) * 0.5f, diam, diam);
+                    RetratosFog.Mirilla(cm, tex, ai, 0.1f);
+                    RotulosFog.BordeMirilla(cm, ai);                // Hilo interfaz: la lente sucia
                 }
                 else RetratosFog.Cubrir(new Rect(0, 0, w, h), tex, new Color(1f, 1f, 1f, ai));
                 alfa = resultado != null ? alfa : Mathf.Clamp01((ti - TImagenSola) / 0.3f);
@@ -460,121 +487,149 @@ namespace TheFog.Integracion
                 Caja(new Rect(0, 0, w, h), new Color(0f, 0f, 0f, 0.35f * alfa));
             }
             else Caja(new Rect(0, 0, w, h), new Color(cVelo.r, cVelo.g, cVelo.b, cVelo.a * alfa));
-            float m = 8 * e;
-            float pw = Mathf.Round(Mathf.Min(230 * e, w * 0.56f));
-            float ph = Mathf.Round(Mathf.Min(200 * e, h - 30 * e));
-            float ow = Mathf.Round(Mathf.Min(190 * e, w - pw - 3 * m));
-            bool alLado = ow >= 110 * e;
-            float total = alLado ? pw + m + ow : pw;
-            float x0 = Mathf.Round((w - total) * 0.5f);
-            Rect p = R(x0, Mathf.Max(2 * e, (h - ph) * 0.5f - 6 * e), pw, ph);
 
-            // La hoja.
-            Hoja(p, alucinacion ? cVerdoso : Color.white);
-            float x = p.x + 16 * e, ancho = p.width - 32 * e, y = p.y + 13 * e;
+            // Hilo interfaz: una sola hoja, con el texto y, en su margen, las opciones a lápiz (o debajo si no hay sitio).
+            Letra letra = PapelFog.LetraDe(papel);
+            float wu = w / e, hu = h / e;
+            float pwU = Mathf.Min(312f, wu - 18f), phU = Mathf.Min(206f, hu - 34f);
+            bool margen = pwU >= 250f;
+            Rect p = R((w - pwU * e) * 0.5f, Mathf.Max(2 * e, (h - phU * e) * 0.5f - 8 * e), pwU * e, phU * e);
+            float angulo = ((semillaPapel % 7) - 3) * 0.28f;
+            Color tinte = alucinacion ? cVerdoso : Color.white;
+            Matrix4x4 antes = PapelFog.Hoja(p, papel, semillaPapel, angulo, alfa, tinte);
+
+            float mx = 14 * e;
+            float anchoMargen = margen ? Mathf.Round(p.width * 0.34f) : 0f;
+            float x = p.x + mx, ancho = p.width - 2 * mx - (margen ? anchoMargen + 6 * e : 0f);
+            float y = p.y + (papel == TipoPapel.Membrete ? 26 * e : papel == TipoPapel.Cartulina ? 22 * e : 12 * e);
+            Color tinta = PapelFog.Tinta(letra);
+            PrepararLetra(letra);
+
             if (!string.IsNullOrEmpty(origen))
             {
-                Texto(R(x, y, ancho, Mathf.Ceil(sOrigen.lineHeight)), origen, sOrigen, cLapiz, 0.85f, TextAnchor.UpperLeft, false, false);
-                y += Mathf.Ceil(sOrigen.lineHeight);
+                // El origen: a máquina, en el membrete o como cabecera; en la cuartilla, apuntado a lápiz en la esquina.
+                float ho = Mathf.Ceil(sOrigenPapel.lineHeight);
+                Rect ro = papel == TipoPapel.Membrete ? R(p.x + mx, p.y + 8 * e, p.width - 2 * mx, ho) : R(x, y, ancho, ho);
+                PapelFog.Escribir(ro, letra == Letra.Maquina ? origen.ToUpperInvariant() : origen.ToLowerInvariant(), sOrigenPapel, letra,
+                                  letra == Letra.Maquina ? PapelFog.Hex(0x3F4A42) : PapelFog.GrafitoClaro, 0.9f * alfa,
+                                  papel == TipoPapel.Membrete || papel == TipoPapel.Cartulina ? TextAnchor.UpperCenter : TextAnchor.UpperLeft, false);
+                if (papel != TipoPapel.Membrete) y += ho + e;
             }
-            string tit = string.IsNullOrEmpty(titulo) ? null : titulo.ToUpperInvariant();
+            string tit = string.IsNullOrEmpty(titulo) ? null : (letra == Letra.Maquina ? titulo.ToUpperInvariant() : titulo);
             if (tit != null)
             {
-                float ht = Alto(sPapel, tit, ancho);
-                Texto(R(x, y, ancho, ht), tit, sPapel, cTinta, 1f, TextAnchor.UpperLeft, true, false);
-                y += ht + 2 * e;
-            }
-            Divisor(R(x, y, ancho, 5 * e));
-            y += 8 * e;
-            float alto = p.yMax - 14 * e - y;
-            string texto = resultado == null ? (cuerpo ?? string.Empty) : (cuerpo ?? string.Empty) + "\n\n— " + resultado;
-            AjustaPapel(texto, ancho, alto);
-            if (resultado == null) TintaDoble(R(x, y, ancho, alto), texto, cTinta);
-            else
-            {
-                // El texto de la carta, y debajo el resultado a lápiz: se mide la parte de arriba para colocar la otra.
-                string arriba = (cuerpo ?? string.Empty) + "\n\n";
-                float ha = Alto(sPapelCuerpo, arriba, ancho);
-                TintaDoble(R(x, y, ancho, alto), cuerpo, cTinta);
-                float aparece = Mathf.Clamp01((Time.time - tAbierta) / 0.6f);
-                Texto(R(x, y + ha - Mathf.Ceil(sPapelCuerpo.lineHeight), ancho, alto - ha), "— " + resultado, sPapelCuerpo, cLapiz, aparece, TextAnchor.UpperLeft, true, false);
+                float ht = Alto(sTituloPapel, tit, ancho);
+                bool centrado = papel == TipoPapel.Cartulina;
+                PapelFog.Escribir(R(x, y, ancho, ht), tit, sTituloPapel, letra, tinta, alfa, centrado ? TextAnchor.UpperCenter : TextAnchor.UpperLeft, true);
+                y += ht;
+                if (letra != Letra.Maquina)
+                {
+                    float wt = Mathf.Min(ancho, Ancho(sTituloPapel, tit));
+                    PapelFog.Subrayado(x, x + wt, y, PapelFog.Grafito, 0.7f * alfa, semillaPapel);
+                }
+                else PapelFog.Caja(R(x, y + e, ancho, e), new Color(tinta.r, tinta.g, tinta.b, 0.35f * alfa));
+                y += 6 * e;
             }
 
-            // Las opciones (o el pie de seguir), al lado o debajo si no cabe.
-            Rect zona = alLado ? R(p.xMax + m, p.y, ow, p.height) : R(p.x, p.yMax - 70 * e, p.width, 70 * e);
-            DibujaOpciones(zona, alfa, !alLado);
+            // El cuerpo y, tras elegir, el resultado a lápiz (siempre con la letra de Daniel).
+            float zonaOpc = margen ? 0f : Mathf.Round(Mathf.Min(78 * e, p.height * 0.38f));
+            float alto = p.yMax - 12 * e - y - zonaOpc;
+            string cuerpoTxt = cuerpo ?? string.Empty;
+            if (resultado == null)
+            {
+                AjustaPapel(cuerpoTxt, ancho, alto);
+                TintaDoble(R(x, y, ancho, alto), cuerpoTxt, tinta, letra, alfa);
+            }
+            else
+            {
+                string todo = cuerpoTxt + "\n\n— " + resultado;
+                AjustaPapel(todo, ancho, alto);
+                float ha = Alto(sPapelCuerpo, cuerpoTxt + "\n\n", ancho);
+                TintaDoble(R(x, y, ancho, alto), cuerpoTxt, tinta, letra, alfa);
+                float aparece = Mathf.Clamp01((Time.time - tAbierta) / 0.6f);
+                var sl = sPapelCuerpo;
+                if (letra == Letra.Maquina) { sResultado.fontSize = Mathf.Max(11, Mathf.RoundToInt(sPapelCuerpo.fontSize * PapelFog.Tam(Letra.Daniel))); sl = sResultado; }
+                PapelFog.Escribir(R(x, y + ha - Mathf.Ceil(sPapelCuerpo.lineHeight), ancho, alto - ha + Mathf.Ceil(sPapelCuerpo.lineHeight)), "— " + resultado, sl,
+                                  Letra.Daniel, PapelFog.Grafito, aparece * alfa, TextAnchor.UpperLeft, true);
+            }
+
+            // Las opciones: en el margen derecho, separadas por una raya de lápiz; si no cabe, debajo.
+            Rect zona = margen ? R(p.xMax - mx - anchoMargen, p.y + 16 * e, anchoMargen, p.height - 28 * e)
+                               : R(x, p.yMax - 10 * e - zonaOpc, p.width - 2 * mx, zonaOpc);
+            if (margen) PapelFog.Trazo(new Vector2(zona.x - 5 * e, p.y + 8 * e), new Vector2(zona.x - 6 * e, p.yMax - 8 * e), PapelFog.Grosor, PapelFog.Grafito, 0.25f * alfa);
+            else PapelFog.Trazo(new Vector2(zona.x, zona.y - 3 * e), new Vector2(zona.xMax, zona.y - 4 * e), PapelFog.Grosor, PapelFog.Grafito, 0.25f * alfa);
+            DibujaOpcionesPapel(zona, alfa, margen);
+            GUI.matrix = antes;
+
+            if (!string.IsNullOrEmpty(pie))
+                PapelFog.Pie(R(0, p.yMax + 5 * e, w, PapelFog.LadoTecla(sPie)), pie, sPie, cTexto, 0.85f * alfa, TextAnchor.MiddleCenter, true);
+        }
+
+        // Hilo interfaz: estilos de la carta según la letra que toque.
+        GUIStyle sOrigenPapel, sTituloPapel, sResultado;
+        Letra letraHecha = (Letra)(-1);
+        int altoLetra;
+
+        void PrepararLetra(Letra letra)
+        {
+            if (letra == letraHecha && altoLetra == Screen.height && sOrigenPapel != null) return;
+            letraHecha = letra; altoLetra = Screen.height;
+            float h = Screen.height;
+            var f = PapelFog.Fuente(letra);
+            float k = PapelFog.Tam(letra);
+            tamPapel = Mathf.Max(15, Mathf.RoundToInt(h / 40f * k));
+            sPapel = Estilo(f, tamPapel);
+            sPapelCuerpo = Estilo(f, tamPapel);
+            sTituloPapel = Estilo(f, Mathf.RoundToInt(tamPapel * (letra == Letra.Maquina ? 1f : 1.1f)));
+            sOrigenPapel = Estilo(f, Mathf.Max(11, Mathf.RoundToInt(h / 54f * k)));
+            sResultado = Estilo(PapelFog.Manuscrita, tamPapel);
+            papelClave = null;
         }
 
         /// <summary>Texto en tinta. En una alucinación, un segundo trazo casi invisible que se desplaza despacio.</summary>
-        void TintaDoble(Rect r, string t, Color c)
+        void TintaDoble(Rect r, string t, Color c, Letra letra, float alfa)
         {
             if (alucinacion)
             {
                 float d = Mathf.Round(Mathf.Sin(Time.time * 0.37f) * e);
-                Texto(new Rect(r.x + d + e * 0.5f, r.y + e * 0.5f, r.width, r.height), t, sPapelCuerpo, c, 0.12f, TextAnchor.UpperLeft, true, false);
+                Texto(new Rect(r.x + d + e * 0.5f, r.y + e * 0.5f, r.width, r.height), t, sPapelCuerpo, c, 0.12f * alfa, TextAnchor.UpperLeft, true, false);
             }
-            Texto(r, t, sPapelCuerpo, c, 1f, TextAnchor.UpperLeft, true, false);
+            PapelFog.Escribir(r, t, sPapelCuerpo, letra, c, alfa, TextAnchor.UpperLeft, true);
         }
 
-        void DibujaOpciones(Rect zona, float alfa, bool abajo)
+        /// <summary>Hilo interfaz: las opciones apuntadas a lápiz en el papel; la marcada se va rodeando; tras elegir, la elegida rodeada.</summary>
+        void DibujaOpcionesPapel(Rect zona, float alfa, bool margen)
         {
-            float m = 6 * e;
-            float hPie = string.IsNullOrEmpty(pie) ? 0f : Mathf.Ceil(sPie.lineHeight);
-            bool conTiempo = queda >= 0f;
-            if (opciones.Count == 0)
+            if (resultado != null)
             {
-                if (hPie <= 0f) return;
-                float anchoPie = Mathf.Min(zona.width, Ancho(sPie, pie) + 2 * m + 4 * e);
-                Rect rp = R(zona.x + (abajo ? (zona.width - anchoPie) * 0.5f : 0f), zona.yMax - hPie - 2 * m, anchoPie, hPie + 2 * m);
-                Caja(rp, new Color(0f, 0f, 0f, 0.45f * alfa));
-                Marco("UI/fog/panel", 5, rp, alfa);
-                Texto(R(rp.x, rp.y + m, rp.width, hPie), pie, sPie, cApagado, alfa, TextAnchor.UpperCenter, false, false);
+                if (string.IsNullOrEmpty(elegidaTexto)) return;
+                unaOpcion[0] = elegidaTexto;
+                escritas.Dibujar(zona, unaOpcion, null, 0, 0, -1f, alfa, false, semillaPapel, false);
                 return;
             }
-            float hNum = Mathf.Ceil(sNumero.lineHeight);
-            float anchoNum = Mathf.Max(Ancho(sNumero, "9"), hNum * 0.5f) + 4 * e;
-            float x0 = m + 6 * e;
-            float anchoTexto = zona.width - x0 - anchoNum - m;
-            float alto = m;
-            var altos = new float[opciones.Count];
-            for (int i = 0; i < opciones.Count; i++)
+            if (opciones.Count == 0) return;
+            escritas.Dibujar(zona, opciones, Disponible, marcada, -1, queda, alfa, false, semillaPapel);
+        }
+
+        readonly string[] unaOpcion = new string[1];
+
+        /// <summary>
+        /// Hilo interfaz: opciones sobre oscuro (la puerta): líneas a mano sin panel, la marcada subrayada, y el pie de teclas.
+        /// Sin opciones, solo el pie.
+        /// </summary>
+        void DibujaOpciones(Rect zona, float alfa, bool abajo)
+        {
+            float hPie = string.IsNullOrEmpty(pie) ? 0f : PapelFog.LadoTecla(sPie);
+            if (opciones.Count == 0)
             {
-                altos[i] = Mathf.Max(hNum, Alto(sOpcion, opciones[i], anchoTexto));
-                alto += altos[i] + (i < opciones.Count - 1 ? 3 * e : 0f);
+                if (hPie > 0f) PapelFog.Pie(R(zona.x, zona.yMax - hPie, zona.width, hPie), pie, sPie, cTexto, 0.85f * alfa, TextAnchor.MiddleCenter, true);
+                return;
             }
-            if (hPie > 0f) alto += 4 * e + hPie;
-            if (conTiempo) alto += 4 * e;
-            alto += m;
-            Rect r = abajo ? R(zona.x, zona.yMax - alto, zona.width, alto) : R(zona.x, zona.y + (zona.height - alto) * 0.5f, zona.width, alto);
-            Caja(new Rect(r.x, r.y + e, r.width, r.height - 2 * e), new Color(0f, 0f, 0f, 0.5f * alfa));
-            Marco("UI/fog/panel", 5, r, alfa);
-            float y = r.y + m;
-            int ep = Mathf.Max(1, (e + 1) / 2);
-            for (int i = 0; i < opciones.Count; i++)
-            {
-                bool sel = i == marcada && Disponible(i);
-                bool libre = Disponible(i);
-                if (sel)
-                {
-                    var puntero = UiFog.Textura("UI/fog/pointer");
-                    Rect rp = R(r.x + m, y + (hNum - 11 * ep) * 0.5f, 6 * ep, 11 * ep);
-                    if (puntero != null) { GUI.color = new Color(1f, 1f, 1f, alfa); GUI.DrawTexture(rp, puntero, ScaleMode.StretchToFill, true); GUI.color = Color.white; }
-                    else Caja(R(r.x + m, y + hNum * 0.5f - ep, 4 * ep, 2 * ep), new Color(cRojo.r, cRojo.g, cRojo.b, alfa));
-                }
-                float a = !libre ? alfa * 0.4f : (sel ? alfa : alfa * 0.8f);
-                Texto(R(r.x + x0, y, anchoNum, hNum), (i + 1).ToString(), sNumero, sel ? cAmbar : cApagado, a, TextAnchor.UpperLeft, false, false);
-                Texto(R(r.x + x0 + anchoNum, y, anchoTexto, altos[i]), opciones[i], sOpcion, sel ? cResaltado : cTexto, a, TextAnchor.UpperLeft, true, false);
-                y += altos[i] + 3 * e;
-            }
-            if (hPie > 0f) Texto(R(r.x + m, r.yMax - m - hPie - (conTiempo ? 4 * e : 0f), r.width - 2 * m, hPie), pie, sPie, cApagado, alfa, TextAnchor.UpperCenter, false, false);
-            if (conTiempo)
-            {
-                // La prisa: una raya que se consume hacia el centro. Al final, roja (como en las conversaciones).
-                float total = r.width - 2 * m;
-                float largo = Mathf.Round(total * Mathf.Clamp01(queda));
-                Color c = queda < 0.3f ? cRojo : cApagado;
-                Caja(R(r.x + m + (total - largo) * 0.5f, r.yMax - m - e, largo, e), new Color(c.r, c.g, c.b, alfa * 0.9f));
-            }
+            float ancho = Mathf.Min(zona.width, 200 * e);
+            float alto = escritas.Medir(opciones, ancho) + (queda >= 0f ? 10 * e : 0f);
+            float y = abajo ? zona.yMax - hPie - 4 * e - alto : zona.y + (zona.height - alto) * 0.5f;
+            escritas.Dibujar(R(zona.x + (zona.width - ancho) * 0.5f, y, ancho, alto), opciones, Disponible, marcada, -1, queda, alfa, true, 1114);
+            if (hPie > 0f) PapelFog.Pie(R(zona.x, zona.yMax - hPie, zona.width, hPie), pie, sPie, cTexto, 0.85f * alfa, TextAnchor.MiddleCenter, true);
         }
 
         void DibujaPuerta(float w, float h, float alfa)
@@ -624,6 +679,7 @@ namespace TheFog.Integracion
                     Texto(t, mirilla, sOscuro, cMirilla, alfa, TextAnchor.MiddleCenter, true, true);
                     sOscuro.fontSize = tam0;
                     if (circulo != null) { GUI.color = new Color(1f, 1f, 1f, alfa); GUI.DrawTexture(c, circulo, ScaleMode.StretchToFill, true); GUI.color = Color.white; }
+                    RotulosFog.BordeMirilla(c, alfa);            // Hilo interfaz: la lente sucia y algo deformada
                 }
                 else
                 {
@@ -643,22 +699,26 @@ namespace TheFog.Integracion
 
         void DibujaPagina(float w, float h, float alfa)
         {
+            // Hilo interfaz: la madrugada, apuntada por Daniel a lápiz en una cuartilla.
             Caja(new Rect(0, 0, w, h), new Color(cVelo.r, cVelo.g, cVelo.b, cVelo.a * alfa));
-            float pw = Mathf.Round(Mathf.Min(230 * e, w * 0.9f)), ph = Mathf.Round(Mathf.Min(200 * e, h - 30 * e));
-            Rect p = R((w - pw) * 0.5f, Mathf.Max(2 * e, (h - ph) * 0.5f - 12 * e), pw, ph);
-            Hoja(p, Color.white);
-            float x = p.x + 16 * e, ancho = p.width - 32 * e, y = p.y + 13 * e;
-            float hr = Mathf.Ceil(sPapel.lineHeight);
-            Texto(R(x, y, ancho, hr), titulo, sPapel, cTinta, 1f, TextAnchor.UpperLeft, false, false);
-            Texto(R(x, y, ancho, hr), fecha, sOrigen, cLapiz, 0.85f, TextAnchor.LowerRight, false, false);
-            y += hr + 2 * e;
-            Divisor(R(x, y, ancho, 5 * e));
-            y += 8 * e;
-            float alto = p.yMax - 14 * e - y;
+            float pw = Mathf.Round(Mathf.Min(236 * e, w * 0.9f)), ph = Mathf.Round(Mathf.Min(206 * e, h - 34 * e));
+            Rect p = R((w - pw) * 0.5f, Mathf.Max(2 * e, (h - ph) * 0.5f - 10 * e), pw, ph);
+            Matrix4x4 antes = PapelFog.Hoja(p, TipoPapel.Cuartilla, semillaPapel, ((semillaPapel % 5) - 2) * 0.35f, alfa, Color.white);
+            PrepararLetra(Letra.Daniel);
+            Color tinta = PapelFog.Tinta(Letra.Daniel);
+            float x = p.x + 14 * e, ancho = p.width - 28 * e, y = p.y + 12 * e;
+            float hr = Mathf.Ceil(sTituloPapel.lineHeight);
+            PapelFog.Escribir(R(x, y, ancho, hr), titulo, sTituloPapel, Letra.Daniel, tinta, alfa, TextAnchor.UpperLeft, false);
+            PapelFog.Escribir(R(x, y, ancho, hr), fecha, sOrigenPapel, Letra.Daniel, PapelFog.GrafitoClaro, 0.9f * alfa, TextAnchor.LowerRight, false);
+            y += hr;
+            if (!string.IsNullOrEmpty(titulo)) PapelFog.Subrayado(x, x + Mathf.Min(ancho * 0.6f, Ancho(sTituloPapel, titulo)), y, tinta, 0.7f * alfa, semillaPapel);
+            y += 7 * e;
+            float alto = p.yMax - 12 * e - y;
             AjustaPapel(cuerpo ?? string.Empty, ancho, alto);
-            Texto(R(x, y, ancho, alto), cuerpo, sPapelCuerpo, cTinta, 1f, TextAnchor.UpperLeft, true, false);
+            PapelFog.Escribir(R(x, y, ancho, alto), cuerpo, sPapelCuerpo, Letra.Daniel, tinta, alfa, TextAnchor.UpperLeft, true);
+            GUI.matrix = antes;
             if (!string.IsNullOrEmpty(pie))
-                Texto(R(0, p.yMax + e, w, Mathf.Ceil(sPie.lineHeight)), pie, sPie, cTexto, 0.85f, TextAnchor.UpperCenter, false, true);
+                PapelFog.Pie(R(0, p.yMax + 5 * e, w, PapelFog.LadoTecla(sPie)), pie, sPie, cTexto, 0.85f * alfa, TextAnchor.MiddleCenter, true);
         }
     }
 }

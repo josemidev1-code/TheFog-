@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using TheFog.Entorno;
+using TheFog.Interfaz;
 using UnityEngine;
 
 namespace TheFog.Dialogo
@@ -19,6 +20,9 @@ namespace TheFog.Dialogo
     /// archivo, tarjeta oscura con el nombre del sitio. Mientras hay imagen, subtítulos y pensamientos los pinta este
     /// componente encima de ella (BosqueInterfaz queda debajo, tapado), con su mismo aspecto: caja del kit abajo, hablante
     /// en ámbar, etiqueta de origen y pensamientos sin caja. Sin imagen, todo como antes.
+    /// Hilo interfaz (VISTAS_E_INTERFAZ.md, apartado 4): sin paneles. Las opciones son líneas a mano en el margen
+    /// inferior (la marcada, subrayada a lápiz; la prisa, una línea de lápiz que se borra); los subtítulos, blanco roto con
+    /// sombra fina y el hablante en versalitas; la mirilla lleva la lente sucia. Mismo comportamiento.
     /// </summary>
     public class DialogoPantalla : MonoBehaviour, IDialogoVista, IDialogoVistaImagen
     {
@@ -169,8 +173,9 @@ namespace TheFog.Dialogo
             if (!fuentesBuscadas)
             {
                 fuentesBuscadas = true;
-                fuenteHud = UiFog.Fuente(null, "BarlowCondensed-Medium");
-                fuenteTitulo = UiFog.Fuente(null, "BarlowCondensed-SemiBold");
+                // Hilo interfaz: letra de máquina (la del resto de la interfaz) en lugar de la Barlow.
+                fuenteHud = PapelFog.Maquina != null ? PapelFog.Maquina : UiFog.Fuente(null, "BarlowCondensed-Medium");
+                fuenteTitulo = fuenteHud;
             }
             sOpcion = Estilo(fuenteHud, Mathf.Max(16, Mathf.RoundToInt(h / 34f)));
             sNumero = Estilo(fuenteTitulo, Mathf.Max(16, Mathf.RoundToInt(h / 34f)));
@@ -178,8 +183,8 @@ namespace TheFog.Dialogo
             sHabla = Estilo(fuenteTitulo, Mathf.Max(14, Mathf.RoundToInt(h / 40f)));
             sOrigen = Estilo(fuenteTitulo, Mathf.Max(12, Mathf.RoundToInt(h / 52f)));
             sLugar = Estilo(fuenteTitulo, Mathf.Max(16, Mathf.RoundToInt(h / 30f)));
-            sPensar = Estilo(fuenteHud, Mathf.Max(16, Mathf.RoundToInt(h / 34f)));
-            sPensar.fontStyle = FontStyle.Italic;
+            sPensar = Estilo(PapelFog.Manuscrita, Mathf.Max(17, Mathf.RoundToInt(h / 31f * PapelFog.Tam(Letra.Daniel))));   // Hilo interfaz: letra de Daniel
+            sHabla.fontSize = Mathf.Max(12, Mathf.RoundToInt(h / 46f));
         }
 
         static GUIStyle Estilo(Font fuente, int tam)
@@ -282,72 +287,41 @@ namespace TheFog.Dialogo
             GUI.color = antes;
         }
 
+        readonly OpcionesFog escritas = new OpcionesFog();     // Hilo interfaz
+
+        /// <summary>
+        /// Hilo interfaz: las opciones sin panel, líneas a mano sobre la imagen o el mundo, en el margen inferior; la marcada
+        /// subrayada a lápiz y, con prisa, la línea de lápiz que se va borrando. El pie, con las teclas dibujadas.
+        /// </summary>
         void DibujaOpciones(float w, float h)
         {
             float alfa = Mathf.Clamp01((Time.time - tOpciones) / 0.2f);
-            float ancho = Mathf.Round(Mathf.Min(Mathf.Min(260 * e, 0.66f * w), w - 12 * e));
-            float m = 6 * e;
-            float hNum = Mathf.Ceil(sNumero.lineHeight);
-            float anchoNum = Mathf.Max(Ancho(sNumero, "4"), hNum * 0.5f) + 4 * e;
-            float x0 = m + 6 * e;                       // sangría del puntero
-            float anchoTexto = ancho - x0 - anchoNum - m;
-
-            float alto = m;
-            var altos = new float[opciones.Count];
-            for (int i = 0; i < opciones.Count; i++)
-            {
-                altos[i] = Mathf.Max(hNum, Alto(sOpcion, opciones[i], anchoTexto));
-                alto += altos[i] + (i < opciones.Count - 1 ? 2 * e : 0f);
-            }
-            float hPie = string.IsNullOrEmpty(pie) ? 0f : Mathf.Ceil(sPie.lineHeight);
-            if (hPie > 0f) alto += 3 * e + hPie;
-            bool conTiempo = queda >= 0f;
-            if (conTiempo) alto += 3 * e + e;
-            alto += m;
-
-            float y1 = Mathf.Min(h * bordeInferior, h - 4 * e);
+            float ancho = Mathf.Round(Mathf.Min(Mathf.Min(240 * e, 0.66f * w), w - 12 * e));
+            escritas.escala = BosqueInterfaz.EscalaSubtitulos;
+            float alto = escritas.Medir(opciones, ancho) + (queda >= 0f ? 10 * e : 0f);
+            float hPie = string.IsNullOrEmpty(pie) ? 0f : PapelFog.LadoTecla(sPie) + 3 * e;
+            float y1 = Mathf.Min(h * bordeInferior, h - 4 * e - hPie);
             Rect r = R((w - ancho) * 0.5f, y1 - alto, ancho, alto);
-            Caja(new Rect(r.x, r.y + e, r.width, r.height - 2 * e), new Color(0f, 0f, 0f, 0.45f * alfa));
-            Marco("UI/fog/panel", 5, r, alfa);
-
-            float y = r.y + m;
-            int ep = Mathf.Max(1, (e + 1) / 2);
-            for (int i = 0; i < opciones.Count; i++)
-            {
-                bool sel = i == marcada;
-                if (sel)
-                {
-                    var puntero = UiFog.Textura("UI/fog/pointer");
-                    Rect rp = R(r.x + m, y + (hNum - 11 * ep) * 0.5f, 6 * ep, 11 * ep);
-                    if (puntero != null)
-                    {
-                        GUI.color = new Color(1f, 1f, 1f, alfa);
-                        GUI.DrawTexture(rp, puntero, ScaleMode.StretchToFill, true);
-                        GUI.color = Color.white;
-                    }
-                    else Caja(R(r.x + m, y + hNum * 0.5f - ep, 4 * ep, 2 * ep), new Color(cRojo.r, cRojo.g, cRojo.b, alfa));
-                }
-                Color c = sel ? cAmbar : cTexto;
-                float a = sel ? alfa : alfa * 0.8f;
-                Texto(R(r.x + x0, y, anchoNum, hNum), (i + 1).ToString(), sNumero, sel ? cAmbar : cApagado, a, TextAnchor.UpperLeft, false);
-                Texto(R(r.x + x0 + anchoNum, y, anchoTexto, altos[i]), opciones[i], sOpcion, sel ? cResaltado : c, a, TextAnchor.UpperLeft, true);
-                y += altos[i] + 2 * e;
-            }
-            if (hPie > 0f)
-                Texto(R(r.x + m, r.yMax - m - hPie - (conTiempo ? 4 * e : 0f), r.width - 2 * m, hPie), pie, sPie, cApagado, alfa, TextAnchor.UpperCenter, false);
-            if (conTiempo)
-            {
-                // La prisa: una raya que se consume desde los lados hacia el centro. Al final, roja.
-                float total = r.width - 2 * m;
-                float largo = Mathf.Round(total * Mathf.Clamp01(queda));
-                Color c = queda < 0.3f ? cRojo : cApagado;
-                Caja(R(r.x + m + (total - largo) * 0.5f, r.yMax - m - e, largo, e), new Color(c.r, c.g, c.b, alfa * 0.9f));
-            }
+            // Una sombra muy floja detrás, sin bordes (la letra no se pierde sobre una imagen clara).
+            PapelFog.Penumbra(r, 0.45f * alfa);
+            escritas.Dibujar(r, opciones, null, marcada, -1, queda, alfa, true, 4242);
+            if (hPie > 0f) PapelFog.Pie(R(0, r.yMax + 3 * e, w, PapelFog.LadoTecla(sPie)), pie, sPie, cTexto, 0.85f * alfa, TextAnchor.MiddleCenter, true);
         }
 
         // ------------------------------------------------------------ La imagen (hilo diálogos 2)
 
         static readonly Color cTarjeta = Hex(0x0E0E0C), cPensamiento = Hex(0xDBD4B3);
+        static readonly Color cBlancoRoto = Hex(0xD8D2C4);      // Hilo interfaz
+
+        /// <summary>Hilo interfaz: versalitas del hablante («F R E D»).</summary>
+        static string Versalita(string t)
+        {
+            if (string.IsNullOrEmpty(t)) return t;
+            var u = t.ToUpper(System.Globalization.CultureInfo.GetCultureInfo("es-ES"));
+            var sb = new System.Text.StringBuilder(u.Length * 2);
+            for (int i = 0; i < u.Length; i++) { if (i > 0) sb.Append(u[i] == ' ' ? "  " : " "); if (u[i] != ' ') sb.Append(u[i]); }
+            return sb.ToString();
+        }
 
         /// <summary>Negro de las transiciones (0–1) y si en este momento se ve la imagen (o solo el mundo detrás).</summary>
         float Negro(out bool veImagen)
@@ -394,6 +368,7 @@ namespace TheFog.Dialogo
                 float diam = Mathf.Round(Mathf.Min(h * 0.46f, w * 0.42f));      // arriba: deja sitio a las opciones y al subtítulo
                 Rect c = R((w - diam) * 0.5f, h * 0.28f - diam * 0.5f, diam, diam);
                 RetratosFog.Mirilla(c, t, alfa, 0.1f);
+                RotulosFog.BordeMirilla(c, alfa);              // Hilo interfaz: la lente sucia y algo deformada
                 if (t == null) TextoLugar(lugar, R(0, c.yMax + 4 * e, w, sLugar.lineHeight + 2 * e), alfa);
                 return;
             }
@@ -419,23 +394,23 @@ namespace TheFog.Dialogo
             {
                 float ht = Alto(sPensar, lineaTexto, ancho);
                 Rect rp = R((w - ancho) * 0.5f, h - 24 * e - ht, ancho, ht);
-                Caja(new Rect(rp.x - 4 * e, rp.y - 2 * e, rp.width + 8 * e, rp.height + 4 * e), new Color(0f, 0f, 0f, 0.35f * alfa));
+                PapelFog.Penumbra(rp, 0.4f * alfa);   // Hilo interfaz: sin caja
                 Texto(rp, lineaTexto, sPensar, cPensamiento, alfa, TextAnchor.UpperCenter, true);
                 return;
             }
-            float hHabla = string.IsNullOrEmpty(lineaHabla) ? 0f : Mathf.Ceil(sHabla.lineHeight);
+            // Hilo interfaz: sin caja; blanco roto con sombra fina, hablante en versalitas y una sombra floja detrás.
+            float hHabla = string.IsNullOrEmpty(lineaHabla) ? 0f : Mathf.Ceil(sHabla.lineHeight) + e;
             float hTexto = Alto(sOpcion, lineaTexto, ancho - 2 * m);
             float alto = m + hHabla + hTexto + m;
             Rect r = R((w - ancho) * 0.5f, h - 14 * e - alto, ancho, alto);
+            PapelFog.Penumbra(r, 0.5f * alfa);
             if (!string.IsNullOrEmpty(lineaOrigen))
             {
                 float ho = Mathf.Ceil(sOrigen.lineHeight);
                 Texto(R(r.x, r.y - ho - e, r.width, ho), lineaOrigen, sOrigen, cApagado, alfa, TextAnchor.UpperCenter, false);
             }
-            Caja(new Rect(r.x, r.y + e, r.width, r.height - 2 * e), new Color(0f, 0f, 0f, 0.55f * alfa));
-            Marco("UI/fog/panel", 5, r, alfa);
-            if (hHabla > 0f) Texto(R(r.x + m, r.y + m, r.width - 2 * m, hHabla), lineaHabla, sHabla, cAmbar, alfa, TextAnchor.UpperCenter, false);
-            Texto(R(r.x + m, r.y + m + hHabla, r.width - 2 * m, hTexto), lineaTexto, sOpcion, cResaltado, alfa, TextAnchor.UpperCenter, true);
+            if (hHabla > 0f) Texto(R(r.x + m, r.y + m, r.width - 2 * m, hHabla), Versalita(lineaHabla), sHabla, cAmbar, alfa, TextAnchor.UpperCenter, false);
+            Texto(R(r.x + m, r.y + m + hHabla, r.width - 2 * m, hTexto), lineaTexto, sOpcion, cBlancoRoto, alfa, TextAnchor.UpperCenter, true);
         }
 
         /// <summary>Solo sin BosqueInterfaz: una caja sencilla abajo con el hablante y el texto.</summary>
@@ -443,14 +418,13 @@ namespace TheFog.Dialogo
         {
             float ancho = Mathf.Round(Mathf.Min(300 * e, 0.72f * w));
             float m = 5 * e;
-            float hHabla = string.IsNullOrEmpty(lineaHabla) ? 0f : Mathf.Ceil(sHabla.lineHeight);
+            float hHabla = string.IsNullOrEmpty(lineaHabla) ? 0f : Mathf.Ceil(sHabla.lineHeight) + e;
             float hTexto = Alto(sOpcion, lineaTexto, ancho - 2 * m);
             float alto = m + hHabla + hTexto + m;
             Rect r = R((w - ancho) * 0.5f, h - 22 * e - alto, ancho, alto);
-            Caja(new Rect(r.x, r.y + e, r.width, r.height - 2 * e), new Color(0f, 0f, 0f, 0.5f));
-            Marco("UI/fog/panel", 5, r, 1f);
-            if (hHabla > 0f) Texto(R(r.x + m, r.y + m, r.width - 2 * m, hHabla), lineaHabla, sHabla, cAmbar, 1f, TextAnchor.UpperCenter, false);
-            Texto(R(r.x + m, r.y + m + hHabla, r.width - 2 * m, hTexto), lineaTexto, sOpcion, cResaltado, 1f, TextAnchor.UpperCenter, true);
+            // Hilo interfaz: sin caja.
+            if (hHabla > 0f) Texto(R(r.x + m, r.y + m, r.width - 2 * m, hHabla), Versalita(lineaHabla), sHabla, cAmbar, 1f, TextAnchor.UpperCenter, false);
+            Texto(R(r.x + m, r.y + m + hHabla, r.width - 2 * m, hTexto), lineaTexto, sOpcion, cBlancoRoto, 1f, TextAnchor.UpperCenter, true);
         }
     }
 }

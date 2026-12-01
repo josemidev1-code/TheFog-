@@ -1,4 +1,5 @@
 using TheFog.Entorno;
+using TheFog.Interfaz;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,6 +9,8 @@ namespace TheFog.Menu
     /// Hilo menú: cómo se pinta el menú (IMGUI, como el resto de la interfaz del juego). Nada de paneles ni botones de
     /// serie: letra sobre la imagen, con grano de película, viñeta y un poco de temblor de luz. Paleta de la pausa del
     /// bosque: hueso cálido para lo marcado, gris sucio para lo demás. El título, en serif cursiva del sistema.
+    /// Hilo interfaz (VISTAS_E_INTERFAZ.md, apartado 4): las opciones van en hojas de la libreta de Daniel, a mano, con la
+    /// marcada rodeada a lápiz; el título, a máquina (dos fuentes: máquina y manuscrita).
     /// </summary>
     public static class PintorMenu
     {
@@ -18,6 +21,8 @@ namespace TheFog.Menu
         public static readonly Color Rojo = new Color(0.62f, 0.20f, 0.16f);
 
         public static GUIStyle sTitulo, sOpcion, sDetalle, sPie, sTexto, sCabecera;
+        /// <summary>Hilo interfaz: la letra de Daniel en las hojas del menú.</summary>
+        public static GUIStyle sMano, sManoDetalle, sManoTexto;
         static int altoHecho;
         static Texture2D grano, vineta;
         static readonly System.Random azar = new System.Random(1987);
@@ -33,12 +38,16 @@ namespace TheFog.Menu
             Escala = h / 720f;
             Font barlow = Resources.Load<Font>("Fuentes/BarlowCondensed-Medium");
             Font barlowB = Resources.Load<Font>("Fuentes/BarlowCondensed-SemiBold");
-            Font serif = null;
-            try { serif = Font.CreateDynamicFontFromOSFont(new[] { "Georgia", "Times New Roman", "Liberation Serif", "DejaVu Serif" }, 64); } catch { }
-            sTitulo = Estilo(serif != null ? serif : barlowB, Mathf.RoundToInt(h / 7.5f));
-            sTitulo.fontStyle = FontStyle.Italic;
-            sCabecera = Estilo(serif != null ? serif : barlowB, Mathf.RoundToInt(h / 16f));
-            sCabecera.fontStyle = FontStyle.Italic;
+            // Hilo interfaz: el título, a máquina (antes, serif cursiva del sistema).
+            Font serif = PapelFog.Maquina;
+            sTitulo = Estilo(serif != null ? serif : barlowB, Mathf.RoundToInt(h / 8.5f));
+            sCabecera = Estilo(serif != null ? serif : barlowB, Mathf.RoundToInt(h / 17f));
+            Font mano = PapelFog.Manuscrita;
+            float k = PapelFog.Tam(Letra.Daniel);
+            sMano = Estilo(mano, Mathf.Max(17, Mathf.RoundToInt(h / 24f * k)));
+            sManoDetalle = Estilo(mano, Mathf.Max(13, Mathf.RoundToInt(h / 40f * k)));
+            sManoTexto = Estilo(mano, Mathf.Max(16, Mathf.RoundToInt(h / 28f * k)));
+            sManoTexto.wordWrap = true;
             sOpcion = Estilo(barlowB, Mathf.Max(16, Mathf.RoundToInt(h / 26f)));
             sDetalle = Estilo(barlow, Mathf.Max(13, Mathf.RoundToInt(h / 46f)));
             sPie = Estilo(barlow, Mathf.Max(12, Mathf.RoundToInt(h / 52f)));
@@ -88,6 +97,21 @@ namespace TheFog.Menu
             GUI.color = new Color(c.r, c.g, c.b, a);
             GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
             GUI.color = previo;
+        }
+
+        /// <summary>Hilo interfaz: una hoja de la libreta (cuadriculada, sin girar para que el ratón acierte), con su sombra.</summary>
+        public static void Hoja(Rect r, float a, int semilla)
+        {
+            var antes = PapelFog.Hoja(r, TipoPapel.Libreta, semilla, 0f, a, Color.white);
+            GUI.matrix = antes;
+        }
+
+        /// <summary>Hilo interfaz: escrito a lápiz en la hoja, sin sombra.</summary>
+        public static void Mano(Rect r, string t, GUIStyle s, Color c, float a, TextAnchor ancla = TextAnchor.MiddleLeft)
+        {
+            var al = s.alignment; var envolver = s.wordWrap;
+            PapelFog.Escribir(r, t, s, Letra.Daniel, c, a, ancla, envolver);
+            s.alignment = al;
         }
 
         /// <summary>Una raya fina (la marca de la opción elegida, los separadores).</summary>
