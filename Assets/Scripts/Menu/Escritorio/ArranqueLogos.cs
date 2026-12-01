@@ -272,8 +272,9 @@ namespace TheFog.Menu
             if (tRevelado >= 0f && tt - tRevelado < 1f / 30f && p < 1f) return;
             tRevelado = tt;
             int w = tronk.width, h = tronk.height;
-            // La máscara: ruido que se desplaza despacio (la niebla sigue moviéndose); el umbral baja con el progreso.
-            float k = p * 1.35f - 0.18f;
+            // La máscara: ruido que se desplaza despacio (la niebla sigue moviéndose); el umbral sube con el progreso. El ruido
+            // de varias octavas se queda casi todo entre 0,25 y 0,8: el umbral recorre ese tramo para que se llene parejo.
+            float k = 0.22f + p * 0.62f;
             float colorFiel = Suave(p * 1.25f);
             float du = tt * 0.035f, dv = tt * 0.012f;
             float escalaU = 2.6f / w, escalaV = 0.45f / h;
@@ -288,7 +289,7 @@ namespace TheFog.Menu
                     if (o.a == 0) { pxRevelado[i] = new Color32(0, 0, 0, 0); continue; }
                     int ux = (int)(((x * escalaU + du) % 1f) * LadoRuido) % LadoRuido;
                     float n = ruido[vy * LadoRuido + ux];
-                    float m = p >= 1f ? 1f : Mathf.Clamp01((k - n) / 0.16f + 0.5f);
+                    float m = p >= 1f ? 1f : Mathf.Clamp01((k - n) / 0.12f + 0.5f);
                     pxRevelado[i] = new Color32(
                         (byte)Mathf.Lerp(gris.r, o.r, colorFiel), (byte)Mathf.Lerp(gris.g, o.g, colorFiel), (byte)Mathf.Lerp(gris.b, o.b, colorFiel),
                         (byte)(o.a * m));

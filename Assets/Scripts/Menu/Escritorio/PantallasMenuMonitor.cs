@@ -102,7 +102,7 @@ namespace TheFog.Menu
             float H = Hl(r);
             int detalles = 0;
             for (int i = 0; i < lista.Count; i++) if (!string.IsNullOrEmpty(lista[i].detalle)) detalles++;
-            float huecos = Mathf.Max(1f, lista.Count - 1 + detalles * 0.55f);
+            float huecos = Mathf.Max(1f, lista.Count - 1 + detalles * 0.75f);
             float paso = Mathf.Min(r.height * 0.089f, (r.height * (YLimite - YPrimera)) / huecos);
             float y = r.y + r.height * YPrimera;
             float hd = PintorMonitor.Alto(PintorMonitor.sPequeno);
@@ -114,11 +114,11 @@ namespace TheFog.Menu
                 var zona = caja;
                 if (!string.IsNullOrEmpty(o.detalle))
                 {
-                    float yd = caja.yMax + hd * 0.55f;
+                    float yd = y + PintorMonitor.Alto(PintorMonitor.sOpcion) * 0.5f + hd * 0.55f;
                     PintorMonitor.TextoEspaciado(new Rect(r.x, yd - hd * 0.5f, r.width, hd), o.detalle, PintorMonitor.sPequeno, H * 0.0015f,
                         PintorMonitor.FosforoTenue, a * (m ? 0.9f : 0.6f), TextAnchor.MiddleCenter, 0f);
                     zona = Rect.MinMaxRect(caja.xMin, caja.yMin, caja.xMax, yd + hd * 0.5f);
-                    y += paso * 0.55f;
+                    y += paso * 0.75f;
                 }
                 rects.Add(zona);
                 y += paso;
@@ -134,15 +134,15 @@ namespace TheFog.Menu
             CabeceraMonitor(r, cab == "opciones_titulo" ? d.T("ajustes_titulo") : cab, a);
             var s = PintorMonitor.sTexto;
             float ho = PintorMonitor.Alto(s), sep = H * 0.0035f;
-            float x0 = r.x + r.width * 0.10f, x1 = r.xMax - r.width * 0.10f;
-            float xv = r.x + r.width * 0.53f;
+            float x0 = r.x + r.width * 0.09f, x1 = r.xMax - r.width * 0.08f;
+            float xv = r.x + r.width * 0.51f;
             float paso = r.height * 0.071f;
             float y = r.y + r.height * 0.33f;
             for (int i = 0; i < FilasAjustes; i++)
             {
                 bool m = i == marcada;
                 float am = m ? 1f : 0.8f;
-                if (i == FilasAjustes - 1) y += paso * 0.45f;
+                if (i == FilasAjustes - 1) y += paso * 0.3f;
                 var fila = new Rect(x0 - H * 0.045f, y - H * 0.024f, (x1 - x0) + H * 0.06f, H * 0.048f);
                 if (i == FilasAjustes - 1)
                 {
@@ -164,7 +164,7 @@ namespace TheFog.Menu
             }
             string pie = d.T(entrada.usaMando ? "pie_mando" : "pie_teclado");
             float hp = PintorMonitor.Alto(PintorMonitor.sPequeno);
-            PintorMonitor.TextoEspaciado(new Rect(r.x, r.y + r.height * 0.925f - hp * 0.5f, r.width, hp), pie, PintorMonitor.sPequeno, 0f,
+            PintorMonitor.TextoEspaciado(new Rect(r.x, r.y + r.height * 0.87f - hp * 0.5f, r.width, hp), pie, PintorMonitor.sPequeno, 0f,
                 PintorMonitor.FosforoTenue, a * 0.6f, TextAnchor.MiddleCenter, 0f);
         }
 
@@ -217,7 +217,7 @@ namespace TheFog.Menu
             float H = PintorMonitor.H;
             var c = PintorMonitor.Fosforo;
             float wc = PintorMonitor.AnchoEspaciado(s, "[", 0f);
-            float lado = Mathf.Round(H * 0.0135f), hueco = Mathf.Max(1f, Mathf.Round(H * 0.004f));
+            float lado = Mathf.Round(H * 0.0115f), hueco = Mathf.Max(1f, Mathf.Round(H * 0.0035f));
             float x = r.x;
             PintorMonitor.TextoPantalla(new Rect(x, r.y, wc + 2f, r.height), "[", s, 0f, c, a, TextAnchor.MiddleLeft);
             x += wc + hueco;
@@ -316,38 +316,42 @@ namespace TheFog.Menu
         {
             float H = Hl(r);
             PintorMonitor.Preparar(H);
-            // Se mide primero; si no cabe, se encoge todo un poco.
+            // Se mide primero; si no cabe, se encoge todo (letra incluida) alrededor del centro de arriba.
             float alto = 0f;
-            foreach (var l in lineas) alto += AltoLinea(l, r, 1f);
+            foreach (var l in lineas) alto += AltoLinea(l, r);
             float hv = H * 0.052f;
             float disponible = r.height * 0.84f - hv - H * 0.02f;
             float k = alto > disponible ? disponible / Mathf.Max(1f, alto) : 1f;
-            float y = r.y + r.height * 0.08f + Mathf.Max(0f, (disponible - alto * k) * 0.5f);
+            float y0 = r.y + r.height * 0.07f + Mathf.Max(0f, (disponible - alto * k) * 0.5f);
+            var antes = GUI.matrix;
+            if (k < 0.999f) GUIUtility.ScaleAroundPivot(new Vector2(k, k), new Vector2(r.center.x, y0));
+            float y = y0;
             foreach (var l in lineas)
             {
-                float h = AltoLinea(l, r, k);
-                LineaCreditoMonitor(l, new Rect(r.x, y, r.width, h), H, k, a);
+                float h = AltoLinea(l, r);
+                LineaCreditoMonitor(l, new Rect(r.x, y, r.width, h), H, a);
                 y += h;
             }
+            GUI.matrix = antes;
             return OpcionMonitor(r, r.y + r.height * 0.86f, r.width * 0.3f, d.T("volver"), PintorMonitor.sOpcion, true, true, a);
         }
 
-        static float AltoLinea(LineaCredito l, Rect r, float k)
+        static float AltoLinea(LineaCredito l, Rect r)
         {
             float H = Hl(r);
             switch (l.tipo)
             {
-                case "titulo": return PintorMonitor.Alto(PintorMonitor.sCabecera) * 1.35f * k;
-                case "seccion": return PintorMonitor.Alto(PintorMonitor.sPequeno) * 1.5f * k;
-                case "logo": return r.height * Mathf.Clamp(l.alto, 0.01f, 0.6f) * k + H * 0.012f * k;
-                case "hueco": return H * 0.015f * k;
-                default: return PintorMonitor.Alto(PintorMonitor.sPequeno) * 1.12f * k;
+                case "titulo": return PintorMonitor.Alto(PintorMonitor.sCabecera) * 1.35f;
+                case "seccion": return PintorMonitor.Alto(PintorMonitor.sPequeno) * 1.5f;
+                case "logo": return r.height * Mathf.Clamp(l.alto, 0.01f, 0.6f) + H * 0.012f;
+                case "hueco": return H * 0.015f;
+                default: return PintorMonitor.Alto(PintorMonitor.sPequeno) * 1.12f;
             }
         }
 
         readonly Dictionary<string, Texture2D> logos = new Dictionary<string, Texture2D>();
 
-        void LineaCreditoMonitor(LineaCredito l, Rect r, float H, float k, float a)
+        void LineaCreditoMonitor(LineaCredito l, Rect r, float H, float a)
         {
             switch (l.tipo)
             {
@@ -363,7 +367,7 @@ namespace TheFog.Menu
                     if (!logos.TryGetValue(l.logo ?? "", out tex)) { tex = string.IsNullOrEmpty(l.logo) ? null : Resources.Load<Texture2D>(l.logo); logos[l.logo ?? ""] = tex; }
                     if (tex == null) break;
                     var uv = RuidoMenu.UV(l.recorte);
-                    float h = r.height - H * 0.012f * k;
+                    float h = r.height - H * 0.012f;
                     float w = h * (uv.width * tex.width) / Mathf.Max(1f, uv.height * tex.height);
                     PintorMonitor.Imagen(new Rect(Mathf.Round(r.center.x - w * 0.5f), Mathf.Round(r.y), Mathf.Round(w), Mathf.Round(h)), tex, l.recorte, a);
                     break;

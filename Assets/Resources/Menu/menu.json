@@ -86,9 +86,7 @@
     },
     "creditos": [
       { "tipo": "titulo", "texto": "CRÉDITOS" },
-      { "tipo": "hueco" },
-      { "tipo": "logo", "logo": "Logos/ldf", "recorte": [0.375, 0.065, 0.63, 0.845], "alto": 0.2 },
-      { "tipo": "hueco" },
+      { "tipo": "logo", "logo": "Logos/ldf", "recorte": [0.375, 0.065, 0.63, 0.845], "alto": 0.17 },
       { "tipo": "texto", "texto": "con la participación de" },
       { "tipo": "logo", "logo": "Logos/tronkstudios", "recorte": [0, 0, 1, 1], "alto": 0.05 },
       { "tipo": "hueco" },
