@@ -212,6 +212,14 @@ namespace TheFog.Entorno
             // Hilo vistas 2: si «Alguien» aparece o se va, antes se hace el hueco de silencio (director de silencio).
             if ((comp.figura && figuraAntes != true) || comp.figuraIda)
                 TheFog.Sonido.Silencio.HuecoAntes(2.5f, "ventana");
+            // Hilo fauna: los animales del claro (FAUNA.md 3), solo en la foto real; su línea manda si pesa más.
+            var fauna = TheFog.Vistas.GanchosVentana.Animales;
+            if (fauna != null && !RetratosFog.Existe(comp.fondo))
+            {
+                int prioridadFauna;
+                string lineaFauna = fauna.Preparar(ctx, vtnMiradas, comp.figura || comp.figuraIda, out prioridadFauna);
+                if (!string.IsNullOrEmpty(lineaFauna) && prioridadFauna > TheFog.Vistas.GanchosVentana.PrioridadDe(d, comp.linea)) comp.linea = lineaFauna;
+            }
             if (!string.IsNullOrEmpty(comp.linea)) vtnLinea = comp.linea;
             var p = new PeticionVista { titulo = d.titulo, fondo = comp.fondo, linea = comp.linea, pie = d.pie,
                                         bucle = "Audio/Real/viento_interior_bucle", volumenBucle = 0.22f };

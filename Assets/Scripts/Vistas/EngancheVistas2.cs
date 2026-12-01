@@ -263,12 +263,22 @@ namespace TheFog.Entorno
                 };
                 quitar = () => { if (copia != null) UnityEngine.Object.Destroy(copia); };
             }
+            // Hilo fauna: los animales del claro, puestos solo durante el fotograma de la foto, como la figura.
+            var fauna = GanchosVentana.Animales;
+            if (fauna != null)
+            {
+                System.Action poner0 = poner, quitar0 = quitar;
+                poner = () => { if (poner0 != null) poner0(); fauna.Poner(e, pos); };
+                quitar = () => { if (quitar0 != null) quitar0(); fauna.Quitar(); };
+            }
             var faltan = new List<string>();
             yield return FotoEscena.Tomar(pos, rot, 58f, 0, 16f / 9f, (l, cam) =>
             {
                 if (l == null) return;
                 e.cam = cam;
+                if (fauna != null) fauna.Pintar(l, e, false);           // Hilo fauna: el claro levantado, bajo la niebla
                 CapasVentana.Pintar(l, e, capas, faltan);
+                if (fauna != null) fauna.Pintar(l, e, true);            // Hilo fauna: los ojos que devuelven la luz
                 var t = l.Textura("Vistas · ventana (foto)");
                 p.imagen = t; p.propias.Add(t);
             }, poner, quitar);

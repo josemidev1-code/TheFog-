@@ -24,6 +24,9 @@ namespace TheFog.Sonido
         readonly List<Punto> puntos = new List<Punto>();
         float tBuscar;
 
+        // Hilo fauna: los sueltos que ahora hace sonar la vida del lugar (TheFog.Fauna), para no oírlos dos veces.
+        public static readonly HashSet<string> Cedidos = new HashSet<string>();
+
         void Update()
         {
             try
@@ -45,6 +48,7 @@ namespace TheFog.Sonido
                     if (Time.time < q.proximo) continue;
                     q.proximo = Time.time + Random.Range(Mathf.Max(5f, q.intervalo.x), Mathf.Max(q.intervalo.x + 1f, q.intervalo.y));
                     if (d > q.distancia) continue;
+                    if (Cedidos.Contains(q.id)) continue;                         // Hilo fauna: lo hace sonar la vida del lugar
                     if (q.id == "tarareo_lejano" && d < 12f) continue;           // se calla si te acercas
                     // Hilo sonido y silencio: los sueltos del pueblo son inquietantes: los concede el director (uno cada
                     // 90–180 s entre todos, nunca dos del mismo tipo seguidos, ninguno repetido antes de 10 minutos).

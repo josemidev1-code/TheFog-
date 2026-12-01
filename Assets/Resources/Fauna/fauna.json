@@ -1,0 +1,2018 @@
+{
+ "version": 1,
+ "nota": "Hilo fauna (FAUNA.md). La vida del lugar: no cuenta en el presupuesto de inquietantes del director de silencio, pero calla en su hueco, con niebla >= nieblaCalla y con un cazador cerca. Horas = fases del motor (manana, dia, tarde, noche, madrugada). Clips: cada ruta se prueba tal cual y con _1.._9; los que faltan se avisan una vez y ese sonido no suena. La torre ya tiene su zumbido (emisores de BosqueSonido): aquí no se repite. La música de juego no condiciona nada de esto.",
+ "activo": true,
+ "registrarEnConsola": true,
+ "sonido": {
+  "intervaloMin": 20,
+  "intervaloMax": 50,
+  "multManana": 1.0,
+  "multDia": 1.0,
+  "multTarde": 1.25,
+  "multNoche": 1.7,
+  "multMadrugada": 2.0,
+  "multVolumenDentro": 0.55,
+  "multIntervaloDentro": 1.4,
+  "esperaInicial": 5,
+  "nieblaCalla": 3,
+  "saltarNieblaAlta": 0.65,
+  "radioCazador": 45,
+  "vueltaMin": 25,
+  "vueltaMax": 50,
+  "umbralHueco": 0.92,
+  "sonidos": [
+   {
+    "id": "pajaros_claro",
+    "que": "Pájaros lejanos en las copas (carbonero, arrendajo)",
+    "lugares": [
+     "cabana"
+    ],
+    "horas": [
+     "manana",
+     "dia"
+    ],
+    "clips": [
+     "Audio/Real/carbonero",
+     "Audio/Real/arrendajo"
+    ],
+    "peso": 2,
+    "distancia": {
+     "min": 25,
+     "max": 55
+    },
+    "altura": {
+     "min": 6,
+     "max": 14
+    },
+    "volumen": {
+     "min": 0.1,
+     "max": 0.18
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 77.0,
+    "veces": {
+     "min": 1,
+     "max": 3
+    },
+    "cada": {
+     "min": 0.8,
+     "max": 2.5
+    },
+    "paso": 0,
+    "memoria": 40,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "viento_copas",
+    "que": "Viento en las copas",
+    "lugares": [
+     "cabana",
+     "bosque"
+    ],
+    "horas": [
+     "manana",
+     "dia",
+     "tarde"
+    ],
+    "clips": [
+     "Audio/Real/racha"
+    ],
+    "peso": 1,
+    "distancia": {
+     "min": 20,
+     "max": 40
+    },
+    "altura": {
+     "min": 8,
+     "max": 14
+    },
+    "volumen": {
+     "min": 0.12,
+     "max": 0.2
+    },
+    "tono": {
+     "min": 0.85,
+     "max": 1.0
+    },
+    "alcance": 56.0,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 90,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "pina",
+    "que": "Una piña que cae entre las ramas",
+    "lugares": [
+     "cabana",
+     "bosque"
+    ],
+    "horas": [
+     "manana",
+     "dia"
+    ],
+    "clips": [
+     "Audio/Real/pina_cae"
+    ],
+    "peso": 0.6,
+    "distancia": {
+     "min": 12,
+     "max": 30
+    },
+    "altura": {
+     "min": 0.2,
+     "max": 0.4
+    },
+    "volumen": {
+     "min": 0.18,
+     "max": 0.28
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 42.0,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 120,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "ramas_dia",
+    "que": "Ramas que se mueven, un chasquido seco",
+    "lugares": [
+     "cabana"
+    ],
+    "horas": [
+     "manana",
+     "dia"
+    ],
+    "clips": [
+     "Audio/Real/rama",
+     "Audio/Sint/rama"
+    ],
+    "peso": 0.6,
+    "distancia": {
+     "min": 25,
+     "max": 45
+    },
+    "altura": {
+     "min": 0.5,
+     "max": 3
+    },
+    "volumen": {
+     "min": 0.1,
+     "max": 0.16
+    },
+    "tono": {
+     "min": 1.0,
+     "max": 1.15
+    },
+    "alcance": 62.99999999999999,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 120,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "cuervos_tarde",
+    "que": "Cuervos que se llaman de árbol en árbol",
+    "lugares": [
+     "cabana",
+     "bosque"
+    ],
+    "horas": [
+     "tarde"
+    ],
+    "clips": [
+     "Audio/Real/cuervos"
+    ],
+    "peso": 1.5,
+    "distancia": {
+     "min": 35,
+     "max": 80
+    },
+    "altura": {
+     "min": 8,
+     "max": 16
+    },
+    "volumen": {
+     "min": 0.14,
+     "max": 0.24
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 120,
+    "veces": {
+     "min": 1,
+     "max": 2
+    },
+    "cada": {
+     "min": 1.5,
+     "max": 3.5
+    },
+    "paso": 0,
+    "memoria": 90,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "primer_buho",
+    "que": "El primer búho de la tarde",
+    "lugares": [
+     "cabana"
+    ],
+    "horas": [
+     "tarde"
+    ],
+    "clips": [
+     "Audio/Real/buho"
+    ],
+    "peso": 0.8,
+    "distancia": {
+     "min": 40,
+     "max": 70
+    },
+    "altura": {
+     "min": 5,
+     "max": 10
+    },
+    "volumen": {
+     "min": 0.12,
+     "max": 0.2
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 100,
+    "veces": {
+     "min": 1,
+     "max": 2
+    },
+    "cada": {
+     "min": 2,
+     "max": 4
+    },
+    "paso": 0,
+    "memoria": 180,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "rama_rota",
+    "que": "Una rama que se rompe en la linde",
+    "lugares": [
+     "cabana",
+     "bosque"
+    ],
+    "horas": [
+     "tarde",
+     "noche",
+     "madrugada"
+    ],
+    "clips": [
+     "Audio/Real/rama",
+     "Audio/Sint/rama"
+    ],
+    "peso": 1,
+    "distancia": {
+     "min": 18,
+     "max": 40
+    },
+    "altura": {
+     "min": 0.3,
+     "max": 1.5
+    },
+    "volumen": {
+     "min": 0.18,
+     "max": 0.3
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 56.0,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 150,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "buho_real",
+    "que": "Búho real: dos notas graves",
+    "lugares": [
+     "cabana",
+     "bosque"
+    ],
+    "horas": [
+     "noche",
+     "madrugada"
+    ],
+    "clips": [
+     "Audio/Real/buho_real"
+    ],
+    "peso": 1.4,
+    "distancia": {
+     "min": 45,
+     "max": 90
+    },
+    "altura": {
+     "min": 6,
+     "max": 12
+    },
+    "volumen": {
+     "min": 0.14,
+     "max": 0.22
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 130,
+    "veces": {
+     "min": 1,
+     "max": 3
+    },
+    "cada": {
+     "min": 3,
+     "max": 6
+    },
+    "paso": 0,
+    "memoria": 120,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "carabo",
+    "que": "Cárabo: el ulular largo y tembloroso",
+    "lugares": [
+     "cabana"
+    ],
+    "horas": [
+     "noche",
+     "madrugada"
+    ],
+    "clips": [
+     "Audio/Real/carabo"
+    ],
+    "peso": 1.2,
+    "distancia": {
+     "min": 40,
+     "max": 80
+    },
+    "altura": {
+     "min": 5,
+     "max": 11
+    },
+    "volumen": {
+     "min": 0.12,
+     "max": 0.2
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 120,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 150,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "zorro_chillido",
+    "que": "Un zorro que chilla lejos",
+    "lugares": [
+     "cabana"
+    ],
+    "horas": [
+     "noche",
+     "madrugada"
+    ],
+    "clips": [
+     "Audio/Real/zorro"
+    ],
+    "peso": 0.7,
+    "distancia": {
+     "min": 45,
+     "max": 90
+    },
+    "altura": {
+     "min": 0.3,
+     "max": 0.6
+    },
+    "volumen": {
+     "min": 0.12,
+     "max": 0.2
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 130,
+    "veces": {
+     "min": 1,
+     "max": 2
+    },
+    "cada": {
+     "min": 0.9,
+     "max": 1.8
+    },
+    "paso": 0,
+    "memoria": 300,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "algo_pisa_hojas",
+    "que": "Algo grande que pisa hojas y avanza despacio",
+    "lugares": [
+     "cabana"
+    ],
+    "horas": [
+     "noche",
+     "madrugada"
+    ],
+    "clips": [
+     "Audio/Inquietante/Pasos/hojas_pesada"
+    ],
+    "peso": 0.7,
+    "distancia": {
+     "min": 20,
+     "max": 32
+    },
+    "altura": {
+     "min": 0,
+     "max": 0.2
+    },
+    "volumen": {
+     "min": 0.14,
+     "max": 0.22
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 44.8,
+    "veces": {
+     "min": 3,
+     "max": 5
+    },
+    "cada": {
+     "min": 0.7,
+     "max": 1.3
+    },
+    "paso": 0.8,
+    "memoria": 300,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 1,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "rama_cerca_niebla",
+    "que": "Con niebla: una rama rota cerca, muy de tarde en tarde",
+    "lugares": [
+     "cabana"
+    ],
+    "horas": [],
+    "clips": [
+     "Audio/Real/rama",
+     "Audio/Sint/rama"
+    ],
+    "peso": 1,
+    "distancia": {
+     "min": 10,
+     "max": 16
+    },
+    "altura": {
+     "min": 0.3,
+     "max": 1.2
+    },
+    "volumen": {
+     "min": 0.2,
+     "max": 0.3
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 40,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 420,
+    "conNieblaAlta": true,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": true
+   },
+   {
+    "id": "pajaros_bosque",
+    "que": "Pájaros en el monte, pocos",
+    "lugares": [
+     "bosque"
+    ],
+    "horas": [
+     "manana",
+     "dia"
+    ],
+    "clips": [
+     "Audio/Real/carbonero",
+     "Audio/Real/arrendajo"
+    ],
+    "peso": 2,
+    "distancia": {
+     "min": 25,
+     "max": 60
+    },
+    "altura": {
+     "min": 6,
+     "max": 14
+    },
+    "volumen": {
+     "min": 0.1,
+     "max": 0.18
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 84.0,
+    "veces": {
+     "min": 1,
+     "max": 3
+    },
+    "cada": {
+     "min": 0.8,
+     "max": 2.5
+    },
+    "paso": 0,
+    "memoria": 40,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "picapinos",
+    "que": "Un pájaro carpintero lejos",
+    "lugares": [
+     "bosque"
+    ],
+    "horas": [
+     "manana",
+     "dia"
+    ],
+    "clips": [
+     "Audio/Real/picapinos"
+    ],
+    "peso": 0.8,
+    "distancia": {
+     "min": 50,
+     "max": 90
+    },
+    "altura": {
+     "min": 6,
+     "max": 12
+    },
+    "volumen": {
+     "min": 0.1,
+     "max": 0.16
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 120,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 150,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "corzo_ladra",
+    "que": "Un corzo que ladra entre los pinos",
+    "lugares": [
+     "bosque",
+     "cabana"
+    ],
+    "horas": [
+     "manana",
+     "dia",
+     "tarde"
+    ],
+    "clips": [
+     "Audio/Real/corzo_ladra"
+    ],
+    "peso": 0.8,
+    "distancia": {
+     "min": 45,
+     "max": 90
+    },
+    "altura": {
+     "min": 0.5,
+     "max": 1
+    },
+    "volumen": {
+     "min": 0.14,
+     "max": 0.22
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 130,
+    "veces": {
+     "min": 1,
+     "max": 3
+    },
+    "cada": {
+     "min": 1.2,
+     "max": 2.2
+    },
+    "paso": 0,
+    "memoria": 200,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "arroyo",
+    "que": "El arroyo, abajo, entre las piedras",
+    "lugares": [
+     "bosque"
+    ],
+    "horas": [
+     "manana",
+     "dia"
+    ],
+    "clips": [
+     "Audio/Real/arroyo"
+    ],
+    "peso": 0.6,
+    "distancia": {
+     "min": 40,
+     "max": 70
+    },
+    "altura": {
+     "min": 0,
+     "max": 0.5
+    },
+    "volumen": {
+     "min": 0.08,
+     "max": 0.14
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 100,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 120,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "viento_tarde",
+    "que": "Viento entre los pinos",
+    "lugares": [
+     "bosque"
+    ],
+    "horas": [
+     "tarde"
+    ],
+    "clips": [
+     "Audio/Real/racha"
+    ],
+    "peso": 1,
+    "distancia": {
+     "min": 20,
+     "max": 40
+    },
+    "altura": {
+     "min": 8,
+     "max": 14
+    },
+    "volumen": {
+     "min": 0.12,
+     "max": 0.2
+    },
+    "tono": {
+     "min": 0.85,
+     "max": 1.0
+    },
+    "alcance": 56.0,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 80,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "buho_bosque",
+    "que": "Búho",
+    "lugares": [
+     "bosque"
+    ],
+    "horas": [
+     "noche",
+     "madrugada"
+    ],
+    "clips": [
+     "Audio/Real/buho"
+    ],
+    "peso": 1.2,
+    "distancia": {
+     "min": 40,
+     "max": 80
+    },
+    "altura": {
+     "min": 5,
+     "max": 11
+    },
+    "volumen": {
+     "min": 0.12,
+     "max": 0.2
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 120,
+    "veces": {
+     "min": 1,
+     "max": 2
+    },
+    "cada": {
+     "min": 2,
+     "max": 4
+    },
+    "paso": 0,
+    "memoria": 150,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "jabali_hoza",
+    "que": "Un jabalí que hoza y gruñe bajo",
+    "lugares": [
+     "bosque",
+     "cabana"
+    ],
+    "horas": [
+     "tarde",
+     "noche",
+     "madrugada"
+    ],
+    "clips": [
+     "Audio/Real/jabali"
+    ],
+    "peso": 0.9,
+    "distancia": {
+     "min": 30,
+     "max": 55
+    },
+    "altura": {
+     "min": 0,
+     "max": 0.4
+    },
+    "volumen": {
+     "min": 0.12,
+     "max": 0.2
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 80,
+    "veces": {
+     "min": 1,
+     "max": 3
+    },
+    "cada": {
+     "min": 1.5,
+     "max": 3
+    },
+    "paso": 0,
+    "memoria": 180,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "ramas_noche",
+    "que": "Ramas en el monte",
+    "lugares": [
+     "bosque"
+    ],
+    "horas": [
+     "noche",
+     "madrugada"
+    ],
+    "clips": [
+     "Audio/Real/rama",
+     "Audio/Sint/rama"
+    ],
+    "peso": 0.9,
+    "distancia": {
+     "min": 25,
+     "max": 45
+    },
+    "altura": {
+     "min": 0.5,
+     "max": 2
+    },
+    "volumen": {
+     "min": 0.14,
+     "max": 0.24
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 62.99999999999999,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 120,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "aullido_lejano",
+    "que": "Un aullido muy lejano (una vez por partida)",
+    "lugares": [
+     "bosque"
+    ],
+    "horas": [
+     "noche",
+     "madrugada"
+    ],
+    "clips": [
+     "Audio/Real/aullido_lejano"
+    ],
+    "peso": 0.25,
+    "distancia": {
+     "min": 260,
+     "max": 400
+    },
+    "altura": {
+     "min": 2,
+     "max": 6
+    },
+    "volumen": {
+     "min": 0.1,
+     "max": 0.16
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 520,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 99999,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": true,
+    "diaMin": 1,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "viento_estructura",
+    "que": "Viento en la estructura de la torre",
+    "lugares": [
+     "torre"
+    ],
+    "horas": [
+     "manana",
+     "dia",
+     "tarde",
+     "noche",
+     "madrugada"
+    ],
+    "clips": [
+     "Audio/Real/racha"
+    ],
+    "peso": 1,
+    "distancia": {
+     "min": 6,
+     "max": 14
+    },
+    "altura": {
+     "min": 4,
+     "max": 16
+    },
+    "volumen": {
+     "min": 0.14,
+     "max": 0.22
+    },
+    "tono": {
+     "min": 0.75,
+     "max": 0.9
+    },
+    "alcance": 40,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 60,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "racha_cabina",
+    "que": "Una racha que empuja la chapa y los cristales de la cabina",
+    "lugares": [
+     "torre"
+    ],
+    "horas": [
+     "manana",
+     "dia",
+     "tarde",
+     "noche",
+     "madrugada"
+    ],
+    "clips": [
+     "Audio/Ambiente/racha"
+    ],
+    "peso": 1,
+    "distancia": {
+     "min": 6,
+     "max": 14
+    },
+    "altura": {
+     "min": 4,
+     "max": 16
+    },
+    "volumen": {
+     "min": 0.14,
+     "max": 0.22
+    },
+    "tono": {
+     "min": 0.8,
+     "max": 0.95
+    },
+    "alcance": 40,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 90,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "metal_dilata",
+    "que": "La chapa que se dilata al sol",
+    "lugares": [
+     "torre"
+    ],
+    "horas": [
+     "manana",
+     "dia"
+    ],
+    "clips": [
+     "Audio/Inquietante/Crujidos/metal"
+    ],
+    "peso": 1,
+    "distancia": {
+     "min": 4,
+     "max": 10
+    },
+    "altura": {
+     "min": 6,
+     "max": 18
+    },
+    "volumen": {
+     "min": 0.14,
+     "max": 0.24
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 40,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 80,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "metal_frio",
+    "que": "Metal que cruje con el frío",
+    "lugares": [
+     "torre"
+    ],
+    "horas": [
+     "tarde",
+     "noche",
+     "madrugada"
+    ],
+    "clips": [
+     "Audio/Inquietante/Crujidos/metal"
+    ],
+    "peso": 1,
+    "distancia": {
+     "min": 4,
+     "max": 10
+    },
+    "altura": {
+     "min": 4,
+     "max": 18
+    },
+    "volumen": {
+     "min": 0.14,
+     "max": 0.24
+    },
+    "tono": {
+     "min": 0.85,
+     "max": 0.95
+    },
+    "alcance": 40,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 80,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "perro_lejos",
+    "que": "Un perro lejos, al otro lado del pueblo",
+    "lugares": [
+     "valdara"
+    ],
+    "horas": [
+     "manana",
+     "dia"
+    ],
+    "clips": [
+     "Audio/Real/perro_lejano"
+    ],
+    "peso": 1.4,
+    "distancia": {
+     "min": 60,
+     "max": 110
+    },
+    "altura": {
+     "min": 0.5,
+     "max": 1
+    },
+    "volumen": {
+     "min": 0.16,
+     "max": 0.26
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 150,
+    "veces": {
+     "min": 1,
+     "max": 3
+    },
+    "cada": {
+     "min": 0.8,
+     "max": 1.6
+    },
+    "paso": 0,
+    "memoria": 120,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "gallo",
+    "que": "Un gallo a deshora",
+    "lugares": [
+     "valdara"
+    ],
+    "horas": [
+     "manana",
+     "dia",
+     "tarde"
+    ],
+    "clips": [
+     "Audio/Real/gallo"
+    ],
+    "peso": 0.7,
+    "distancia": {
+     "min": 50,
+     "max": 90
+    },
+    "altura": {
+     "min": 1,
+     "max": 2
+    },
+    "volumen": {
+     "min": 0.12,
+     "max": 0.2
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 130,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 400,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "canalon",
+    "que": "Gotas de un canalón",
+    "lugares": [
+     "valdara"
+    ],
+    "horas": [
+     "manana",
+     "dia",
+     "tarde"
+    ],
+    "clips": [
+     "Audio/Inquietante/Agua/gota"
+    ],
+    "peso": 1,
+    "distancia": {
+     "min": 6,
+     "max": 14
+    },
+    "altura": {
+     "min": 2.5,
+     "max": 5
+    },
+    "volumen": {
+     "min": 0.12,
+     "max": 0.2
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 40,
+    "veces": {
+     "min": 2,
+     "max": 4
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.4
+    },
+    "paso": 0,
+    "memoria": 60,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "contraventana",
+    "que": "Una contraventana que golpea despacio",
+    "lugares": [
+     "valdara"
+    ],
+    "horas": [
+     "manana",
+     "dia"
+    ],
+    "clips": [
+     "Audio/Inquietante/Pueblo/persiana"
+    ],
+    "peso": 1,
+    "distancia": {
+     "min": 15,
+     "max": 35
+    },
+    "altura": {
+     "min": 3,
+     "max": 6
+    },
+    "volumen": {
+     "min": 0.12,
+     "max": 0.2
+    },
+    "tono": {
+     "min": 0.9,
+     "max": 1.0
+    },
+    "alcance": 49.0,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 200,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "campana",
+    "que": "La campana de la iglesia dando la hora",
+    "lugares": [
+     "valdara"
+    ],
+    "horas": [
+     "tarde"
+    ],
+    "clips": [
+     "Audio/Real/campana_iglesia"
+    ],
+    "peso": 0.6,
+    "distancia": {
+     "min": 60,
+     "max": 120
+    },
+    "altura": {
+     "min": 12,
+     "max": 18
+    },
+    "volumen": {
+     "min": 0.14,
+     "max": 0.22
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 160,
+    "veces": {
+     "min": 1,
+     "max": 1
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.2
+    },
+    "paso": 0,
+    "memoria": 600,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "perros_tarde",
+    "que": "Perros que se contestan",
+    "lugares": [
+     "valdara"
+    ],
+    "horas": [
+     "tarde"
+    ],
+    "clips": [
+     "Audio/Real/perro_lejano"
+    ],
+    "peso": 1.4,
+    "distancia": {
+     "min": 50,
+     "max": 100
+    },
+    "altura": {
+     "min": 0.5,
+     "max": 1
+    },
+    "volumen": {
+     "min": 0.16,
+     "max": 0.26
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 150,
+    "veces": {
+     "min": 2,
+     "max": 4
+    },
+    "cada": {
+     "min": 0.6,
+     "max": 1.3
+    },
+    "paso": 0,
+    "memoria": 90,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 0,
+     "max": 0
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "perros_callan",
+    "que": "Perros que ladran y callan de golpe",
+    "lugares": [
+     "valdara"
+    ],
+    "horas": [
+     "noche",
+     "madrugada"
+    ],
+    "clips": [
+     "Audio/Real/perro_lejano"
+    ],
+    "peso": 1,
+    "distancia": {
+     "min": 50,
+     "max": 110
+    },
+    "altura": {
+     "min": 0.5,
+     "max": 1
+    },
+    "volumen": {
+     "min": 0.18,
+     "max": 0.28
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 150,
+    "veces": {
+     "min": 3,
+     "max": 6
+    },
+    "cada": {
+     "min": 0.4,
+     "max": 0.8
+    },
+    "paso": 0,
+    "memoria": 120,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 40,
+     "max": 80
+    },
+    "soloNieblaAlta": false
+   },
+   {
+    "id": "perro_solo_calla",
+    "que": "Un perro solo que ladra dos o tres veces y se corta",
+    "lugares": [
+     "valdara"
+    ],
+    "horas": [
+     "noche",
+     "madrugada"
+    ],
+    "clips": [
+     "Audio/Real/perro_lejano"
+    ],
+    "peso": 0.8,
+    "distancia": {
+     "min": 50,
+     "max": 110
+    },
+    "altura": {
+     "min": 0.5,
+     "max": 1
+    },
+    "volumen": {
+     "min": 0.18,
+     "max": 0.28
+    },
+    "tono": {
+     "min": 0.95,
+     "max": 1.05
+    },
+    "alcance": 150,
+    "veces": {
+     "min": 2,
+     "max": 3
+    },
+    "cada": {
+     "min": 0.4,
+     "max": 0.8
+    },
+    "paso": 0,
+    "memoria": 120,
+    "conNieblaAlta": false,
+    "unaVezPorPartida": false,
+    "diaMin": 0,
+    "silencioTras": {
+     "min": 50,
+     "max": 90
+    },
+    "soloNieblaAlta": false
+   }
+  ],
+  "cederDelSilencio": [
+   "perro_lejano",
+   "arbol",
+   "racha",
+   "metal_torre"
+  ],
+  "cederPuntos": [
+   "perro_lejano"
+  ]
+ },
+ "siluetas": {
+  "activas": true,
+  "intervaloMin": 240,
+  "intervaloMax": 480,
+  "esperaInicial": 90,
+  "probAparicion": 0.33,
+  "distanciaMinima": 25,
+  "distanciaHuida": 29,
+  "acercamientoHuida": 0.6,
+  "nieblaMin": 1,
+  "nieblaMax": 2,
+  "ambiguaDiaMin": 2,
+  "ambiguaHoras": [
+   "noche",
+   "madrugada"
+  ],
+  "ambiguaNieblaMin": 2,
+  "probAmbigua": 0.35,
+  "ambiguaQueda": {
+   "min": 5,
+   "max": 11
+  },
+  "mirada": {
+   "min": 1.8,
+   "max": 2.3
+  },
+  "animales": [
+   {
+    "id": "corzo",
+    "comportamiento": "mira_y_salta",
+    "horas": [
+     "manana",
+     "tarde"
+    ],
+    "lugares": [
+     "cabana",
+     "bosque"
+    ],
+    "peso": 1.4,
+    "alto": 1.15,
+    "distancia": {
+     "min": 32,
+     "max": 48
+    },
+    "cuantos": {
+     "min": 1,
+     "max": 1
+    },
+    "velocidad": 1.1,
+    "velocidadHuida": 6.5,
+    "sonido": "",
+    "sonidoHuida": "corzo_ladra",
+    "unaVezPorPartida": false,
+    "diaMin": 0
+   },
+   {
+    "id": "jabali",
+    "comportamiento": "hoza",
+    "horas": [
+     "tarde",
+     "noche",
+     "madrugada"
+    ],
+    "lugares": [
+     "cabana",
+     "bosque"
+    ],
+    "peso": 1.0,
+    "alto": 0.85,
+    "distancia": {
+     "min": 32,
+     "max": 46
+    },
+    "cuantos": {
+     "min": 1,
+     "max": 3
+    },
+    "velocidad": 0.8,
+    "velocidadHuida": 4.5,
+    "sonido": "jabali_hoza",
+    "sonidoHuida": "algo_pisa_hojas",
+    "unaVezPorPartida": false,
+    "diaMin": 0
+   },
+   {
+    "id": "zorro",
+    "comportamiento": "cruza",
+    "horas": [
+     "tarde",
+     "noche",
+     "madrugada"
+    ],
+    "lugares": [
+     "cabana"
+    ],
+    "peso": 0.9,
+    "alto": 0.5,
+    "distancia": {
+     "min": 31,
+     "max": 42
+    },
+    "cuantos": {
+     "min": 1,
+     "max": 1
+    },
+    "velocidad": 2,
+    "velocidadHuida": 5.5,
+    "sonido": "",
+    "sonidoHuida": "",
+    "unaVezPorPartida": false,
+    "diaMin": 0
+   },
+   {
+    "id": "lobo",
+    "comportamiento": "loma",
+    "horas": [
+     "noche",
+     "madrugada"
+    ],
+    "lugares": [
+     "bosque",
+     "cabana"
+    ],
+    "peso": 0.35,
+    "alto": 0.95,
+    "distancia": {
+     "min": 50,
+     "max": 70
+    },
+    "cuantos": {
+     "min": 1,
+     "max": 1
+    },
+    "velocidad": 1.3,
+    "velocidadHuida": 3,
+    "sonido": "",
+    "sonidoHuida": "",
+    "unaVezPorPartida": true,
+    "diaMin": 1
+   },
+   {
+    "id": "buho",
+    "comportamiento": "rama",
+    "horas": [
+     "noche",
+     "madrugada"
+    ],
+    "lugares": [
+     "cabana",
+     "bosque"
+    ],
+    "peso": 0.8,
+    "alto": 0.55,
+    "distancia": {
+     "min": 30,
+     "max": 45
+    },
+    "cuantos": {
+     "min": 1,
+     "max": 1
+    },
+    "velocidad": 1.2,
+    "velocidadHuida": 5,
+    "sonido": "buho_real",
+    "sonidoHuida": "",
+    "unaVezPorPartida": false,
+    "diaMin": 0
+   },
+   {
+    "id": "cuervos",
+    "comportamiento": "bandada",
+    "horas": [
+     "tarde"
+    ],
+    "lugares": [
+     "bosque",
+     "cabana"
+    ],
+    "peso": 0.9,
+    "alto": 0.35,
+    "distancia": {
+     "min": 31,
+     "max": 42
+    },
+    "cuantos": {
+     "min": 6,
+     "max": 11
+    },
+    "velocidad": 4,
+    "velocidadHuida": 5,
+    "sonido": "cuervos_tarde",
+    "sonidoHuida": "",
+    "unaVezPorPartida": false,
+    "diaMin": 0
+   }
+  ]
+ },
+ "ventana": {
+  "activa": true,
+  "idJabalies": "jabalies_claro",
+  "claroLevantadoProb": 1.0,
+  "lineaClaroLevantado": "",
+  "prioridadClaroLevantado": 40,
+  "nieblaSinAnimales": 2,
+  "animales": [
+   {
+    "id": "corzo_furgoneta",
+    "silueta": "corzo",
+    "postura": 2,
+    "sitio": "furgoneta",
+    "horas": [
+     "manana"
+    ],
+    "prob": 0.3,
+    "cuantos": {
+     "min": 1,
+     "max": 1
+    },
+    "conLuzPorche": false,
+    "sinLuzPorche": false,
+    "soloOjos": false,
+    "linea": "Hay un corzo junto a la furgoneta. Me mira como si el intruso fuera yo.",
+    "prioridad": 45,
+    "soloPrimeraMirada": true,
+    "diaMin": 1
+   },
+   {
+    "id": "corzo_linde",
+    "silueta": "corzo",
+    "postura": 0,
+    "sitio": "linde",
+    "horas": [
+     "manana",
+     "dia"
+    ],
+    "prob": 0.25,
+    "cuantos": {
+     "min": 1,
+     "max": 1
+    },
+    "conLuzPorche": false,
+    "sinLuzPorche": false,
+    "soloOjos": false,
+    "linea": "",
+    "prioridad": 45,
+    "soloPrimeraMirada": false,
+    "diaMin": 1
+   },
+   {
+    "id": "jabalies_claro",
+    "silueta": "jabali",
+    "postura": 0,
+    "sitio": "furgoneta",
+    "horas": [
+     "tarde"
+    ],
+    "prob": 0.3,
+    "cuantos": {
+     "min": 2,
+     "max": 4
+    },
+    "conLuzPorche": false,
+    "sinLuzPorche": false,
+    "soloOjos": false,
+    "linea": "",
+    "prioridad": 45,
+    "soloPrimeraMirada": false,
+    "diaMin": 1
+   },
+   {
+    "id": "ojos_zorro",
+    "silueta": "zorro",
+    "postura": 0,
+    "sitio": "porche",
+    "horas": [
+     "noche",
+     "madrugada"
+    ],
+    "prob": 0.3,
+    "cuantos": {
+     "min": 1,
+     "max": 1
+    },
+    "conLuzPorche": true,
+    "sinLuzPorche": false,
+    "soloOjos": true,
+    "linea": "",
+    "prioridad": 45,
+    "soloPrimeraMirada": true,
+    "diaMin": 1
+   },
+   {
+    "id": "buho_poste",
+    "silueta": "buho",
+    "postura": 0,
+    "sitio": "poste",
+    "horas": [
+     "noche",
+     "madrugada"
+    ],
+    "prob": 0.25,
+    "cuantos": {
+     "min": 1,
+     "max": 1
+    },
+    "conLuzPorche": false,
+    "sinLuzPorche": false,
+    "soloOjos": false,
+    "linea": "",
+    "prioridad": 45,
+    "soloPrimeraMirada": false,
+    "diaMin": 1
+   }
+  ]
+ }
+}

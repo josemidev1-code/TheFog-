@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hilo fauna (copia del de menú, más Assets/Scripts/Fauna y EsbozosFauna.cs): comprobación de TIPOS de los scripts del juego (todo lo que se juega en la demo, más Menu y el
+       constructor de la compilación) contra los esbozos hechos a mano de UnityEngine, del Input System y de UnityEditor
+       (los del hilo integración, los del hilo cabaña y EsbozosMenu.cs). No sustituye a compilar en Unity: solo descarta
+       errores de sintaxis, de nombres y de tipos. Si Unity se queja de algo que aquí compila, el esbozo está mal. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>UNITY_EDITOR</DefineConstants>
+    <NoWarn>CS0067;CS0414;CS0649;CS0169;CS0168;CS0219;CS0162;CS0618;CS0108;CS0109</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    
+    
+    <Compile Include="../../menu/ComprobarUnity/EsbozosMenu*.cs" />
+    <Compile Include="EsbozosFauna*.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/**/*.cs" Exclude="../../../Assets/Scripts/**/Editor/**" />
+    <Compile Include="../../../Assets/Scripts/Dialogo/**/*.cs" Exclude="../../../Assets/Scripts/**/Editor/**" />
+    <Compile Include="../../../Assets/Scripts/Entorno/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Interfaz/**/*.cs" /><!-- Hilo interfaz -->
+    <Compile Include="../../../Assets/Scripts/Integracion/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Sonido/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Valdara/**/*.cs" Exclude="../../../Assets/Scripts/**/Editor/**" />
+    <Compile Include="../../../Assets/Scripts/Cabana/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Infectados/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Muerte/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Menu/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Vistas/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Interfaz/**/*.cs" Condition="Exists('../../../Assets/Scripts/Interfaz')" />
+    <Compile Include="../../../Assets/Scripts/Pixel/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Fauna/**/*.cs" />
+    <Compile Include="../../../Assets/Editor/Build/**/*.cs" />
+    <Compile Include="../../../Assets/Tests/BosquePruebaDriver.cs" />
+  </ItemGroup>
+</Project>

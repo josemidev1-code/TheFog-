@@ -119,6 +119,21 @@ namespace TheFog.Infectados
 
         static EstadoPartida Estado { get { return ServicioPartida.Estado as EstadoPartida; } }
 
+        // Hilo fauna: la vida del lugar (FAUNA.md) se calla cuando un cazador caza cerca. Solo lee; no cambia nada.
+        /// <summary>¿Hay un cazador cazando cerca de este punto? Uno suelto a menos de «radio», uno a punto de soltarse
+        /// (el silencio de antes) o uno en la puerta de la cabaña esta noche.</summary>
+        public static bool CazaCerca(Vector3 punto, float radio)
+        {
+            var d = Instancia;
+            if (d == null) return false;
+            if (d.porSoltar.Count > 0) return true;
+            float r2 = radio * radio;
+            foreach (var c in d.sueltos)
+                if (c != null && (c.transform.position - punto).sqrMagnitude < r2) return true;
+            var e = Estado;
+            return e != null && e.Bandera(EngancheMotorInfectados.CazadorEnPuerta);
+        }
+
         // ------------------------------------------------------------ Cada fotograma
 
         void Update()
