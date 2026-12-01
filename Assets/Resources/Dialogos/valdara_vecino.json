@@ -1,0 +1,518 @@
+{
+ "id": "valdara_vecino",
+ "_nota": "D10 del guion maestro (docs/coordinacion/guion/DIALOGOS.md): Maruja y Eusebio, «la puerta del vecino». PROPUESTA pendiente de aprobar (Maruja y Eusebio, apartado 11.5). Viernes: se habla a través de la puerta; con Eusebio, a través de la de la alcoba. Sábado: los ecos (precintada o entornada; la casa vacía con el cuerpo la lleva la carta valdara_cuerpo). Lo lanza EnganchesPueblo (hilo degradación), que contesta las condiciones «contexto:» con el estado del pueblo: día, versión del sitio y rasgos de semilla. Lee: pueblo, c_abrio, c_no_abrio, elena_te_miro, lena, eusebio_delatado, rasgo eusebio. Escribe: maruja_abrio, lena_maruja, eusebio_con_elena, eusebio_delatado, secreto_maruja, cartilla_artillero, vio_precinto_maruja, eusebio_sabe_cosas, piezas p_pierna y p_voladura. La parada se cobra aquí dentro (cuenta:paradas_hoy+1 al llamar el viernes y en la puerta entornada del sábado; mirar el precinto no gasta parada). Gramática nueva (pieza:, cuenta:) del hilo caminos.",
+ "imagen": "puerta_maruja",
+ "inicio": "llegada",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "llegada",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:pueblo:dia>=3",
+      "contexto:sitio:vecino==precintada"
+     ],
+     "siguiente": "sab_prec1"
+    },
+    {
+     "condiciones": [
+      "contexto:pueblo:dia>=3",
+      "contexto:sitio:vecino==precintada_trato"
+     ],
+     "siguiente": "sab_prec1"
+    },
+    {
+     "condiciones": [
+      "contexto:pueblo:dia>=3",
+      "contexto:sitio:vecino==entornada"
+     ],
+     "siguiente": "sab_ent1"
+    }
+   ],
+   "siguiente": "gatera"
+  },
+  {
+   "id": "gatera",
+   "texto": "Llamo con los nudillos. Nadie. Por la gatera sale calor, como de una boca.",
+   "imagen": "puerta_maruja",
+   "pensamiento": true,
+   "ambiente": "silencio_largo",
+   "siguiente": "pasos",
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ]
+  },
+  {
+   "id": "pasos",
+   "texto": "Unas zapatillas se paran al otro lado. La mirilla no se oscurece: no le hace falta mirar.",
+   "pensamiento": true,
+   "ambiente": "respiracion",
+   "siguiente": "apertura"
+  },
+  {
+   "id": "apertura",
+   "desvios": [
+    {
+     "condiciones": [
+      "medida:pueblo>=2"
+     ],
+     "siguiente": "ap_abre"
+    },
+    {
+     "condiciones": [
+      "cuenta:c_abrio>=1"
+     ],
+     "siguiente": "ap_abre"
+    },
+    {
+     "condiciones": [
+      "cuenta:c_no_abrio>=1"
+     ],
+     "siguiente": "ap_noabre"
+    },
+    {
+     "condiciones": [
+      "bandera:elena_te_miro"
+     ],
+     "siguiente": "ap_medica"
+    }
+   ],
+   "siguiente": "ap_nadie"
+  },
+  {
+   "id": "ap_abre",
+   "hablante": "MUJER",
+   "texto": "Tú eres el que abre. Se dijo ayer en el horno, antes de que se acabara el pan.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "pide"
+  },
+  {
+   "id": "ap_noabre",
+   "hablante": "MUJER",
+   "texto": "Tú tampoco abres. Pues ya somos dos.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "pide"
+  },
+  {
+   "id": "ap_medica",
+   "hablante": "MUJER",
+   "texto": "¿Te manda la médica? Aquí no hay nadie malo. Díselo así.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "pide"
+  },
+  {
+   "id": "ap_nadie",
+   "hablante": "MUJER",
+   "texto": "Estoy yo sola. Si te preguntan, la Maruja está sola.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "pide"
+  },
+  {
+   "id": "pide",
+   "hablante": "MARUJA",
+   "texto": "Los de la torre tenéis leña. Aquí el picón se acabó el miércoles, y el carbonero no baja.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "calor"
+  },
+  {
+   "id": "calor",
+   "texto": "El calor de la gatera viene a golpes. Alguien, ahí dentro, sopla una lumbre.",
+   "pensamiento": true,
+   "ambiente": "respiracion",
+   "siguiente": "decide"
+  },
+  {
+   "id": "decide",
+   "hablante": "MARUJA",
+   "texto": "Lo que te quepa en una mano. No te pido más.",
+   "origen": "TRAS LA PUERTA",
+   "opciones": [
+    {
+     "id": "abrame",
+     "texto": "Ábrame. Puedo traer a la médica",
+     "siguiente": "abrame"
+    },
+    {
+     "id": "lena",
+     "texto": "No le abra a nadie. Tampoco a mí",
+     "condiciones": [
+      "recurso:lena>=1"
+     ],
+     "efectos": [
+      "recurso:lena-1",
+      "bandera:lena_maruja",
+      "medida:pueblo+1"
+     ],
+     "siguiente": "l1"
+    },
+    {
+     "id": "irse",
+     "texto": "[Irse]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "irse"
+    }
+   ]
+  },
+  {
+   "id": "abrame",
+   "desvios": [
+    {
+     "condiciones": [
+      "medida:pueblo>=2"
+     ],
+     "siguiente": "ab1"
+    },
+    {
+     "condiciones": [
+      "bandera:elena_te_miro"
+     ],
+     "siguiente": "ab1"
+    }
+   ],
+   "siguiente": "no_abre"
+  },
+  {
+   "id": "no_abre",
+   "hablante": "MARUJA",
+   "texto": "A la médica la conozco de toda la vida. A ti, de hoy. Con Dios.",
+   "origen": "TRAS LA PUERTA",
+   "siguiente": "no_abre2"
+  },
+  {
+   "id": "no_abre2",
+   "hablante": "MARUJA",
+   "texto": "La leña, si la traes, la dejas en el escalón.",
+   "origen": "TRAS LA PUERTA",
+   "opciones": [
+    {
+     "id": "lena2",
+     "texto": "No le abra a nadie. Tampoco a mí",
+     "condiciones": [
+      "recurso:lena>=1"
+     ],
+     "efectos": [
+      "recurso:lena-1",
+      "bandera:lena_maruja",
+      "medida:pueblo+1"
+     ],
+     "siguiente": "l1"
+    },
+    {
+     "id": "irse2",
+     "texto": "[Irse]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "irse"
+    }
+   ]
+  },
+  {
+   "id": "l1",
+   "texto": "Dejo tres troncos en el escalón. La gatera se abre un palmo y los troncos entran de uno en uno, sin prisa.",
+   "pensamiento": true,
+   "siguiente": "l2"
+  },
+  {
+   "id": "l2",
+   "hablante": "MARUJA",
+   "texto": "Con el brasero se le pasa. Mientras haya brasa, es él.",
+   "origen": "POR LA GATERA",
+   "efectos": [
+    "pieza:p_pierna"
+   ],
+   "siguiente": "l3"
+  },
+  {
+   "id": "l3",
+   "texto": "No pregunto quién. Ella tampoco lo va a decir dos veces.",
+   "pensamiento": true,
+   "siguiente": "l4"
+  },
+  {
+   "id": "l4",
+   "hablante": "MARUJA",
+   "texto": "Tú aquí no has estado. Dios te lo pague, que yo no tengo con qué.",
+   "origen": "POR LA GATERA",
+   "final": "lena",
+   "anotacion": {
+    "fecha": "Viernes, 13 de noviembre. Calle Real",
+    "texto": "Una mujer, Maruja. No abre. Le he dejado leña en el escalón y la ha metido por la gatera.\n\nDentro hay alguien más. Lo tiene con un brasero debajo. «Mientras haya brasa, es él.»\n\nNo he preguntado quién. Tengo un tronco menos y una cosa más que no sé a quién contar."
+   }
+  },
+  {
+   "id": "ab1",
+   "texto": "El cerrojo corre, pero no del todo: la cadena. Un pañuelo negro me mira las botas antes que la cara.",
+   "imagen": "puerta_maruja_abierta",
+   "pensamiento": true,
+   "accion": "cerrojo",
+   "siguiente": "ab2"
+  },
+  {
+   "id": "ab2",
+   "hablante": "MARUJA",
+   "texto": "Límpiate ahí. Y no levantes la voz, que descansa.",
+   "efectos": [
+    "bandera:maruja_abrio",
+    "medida:exposicion+1"
+   ],
+   "siguiente": "ab3"
+  },
+  {
+   "id": "ab3",
+   "texto": "El pasillo huele a picón y a ropa que no se seca. Al fondo, por debajo de una puerta, sale luz de brasa.",
+   "pensamiento": true,
+   "ambiente": "ropa_humeda",
+   "siguiente": "ab4"
+  },
+  {
+   "id": "ab4",
+   "hablante": "MARUJA",
+   "texto": "Es mi Eusebio. Tiene el brasero debajo de la cama desde el miércoles, día y noche.",
+   "siguiente": "ab4b"
+  },
+  {
+   "id": "ab4b",
+   "hablante": "MARUJA",
+   "texto": "Con el brasero se le pasa. Mientras haya brasa, es él.",
+   "efectos": [
+    "pieza:p_pierna"
+   ],
+   "siguiente": "ab5"
+  },
+  {
+   "id": "ab5",
+   "texto": "No me deja tocar el pomo. Le hablo a la madera.",
+   "pensamiento": true,
+   "siguiente": "eu1"
+  },
+  {
+   "id": "eu1",
+   "hablante": "EUSEBIO",
+   "texto": "¿El del puesto? Yo soy artillero. Era.",
+   "origen": "TRAS LA PUERTA DE LA ALCOBA",
+   "ambiente": "respiracion",
+   "siguiente": "eu1b"
+  },
+  {
+   "id": "eu1b",
+   "hablante": "EUSEBIO",
+   "texto": "Pregunta ahora, que de día me acuerdo de todo.",
+   "origen": "TRAS LA PUERTA DE LA ALCOBA",
+   "siguiente": "eu2"
+  },
+  {
+   "id": "eu2",
+   "hablante": "EUSEBIO",
+   "texto": "Carga doble. Sin entibar. Y que saliéramos por la dos, que la siete se iba a venir entera.",
+   "origen": "TRAS LA PUERTA DE LA ALCOBA",
+   "siguiente": "eu3"
+  },
+  {
+   "id": "eu3",
+   "hablante": "EUSEBIO",
+   "texto": "Eso no es abrir una galería, eso es cerrarla.",
+   "origen": "TRAS LA PUERTA DE LA ALCOBA",
+   "efectos": [
+    "pieza:p_voladura"
+   ],
+   "siguiente": "eu4"
+  },
+  {
+   "id": "eu4",
+   "texto": "Lo dice como quien repasa una cuenta que no le sale. Está entero. Le pesa lo que puso, no lo que le pasa en la pierna.",
+   "pensamiento": true,
+   "siguiente": "eu_sabe"
+  },
+  {
+   "id": "eu_sabe",
+   "hablante": "EUSEBIO",
+   "texto": "Tu abuelo decía que la mina respira. ¿A ti también te lo decía, Danielito?",
+   "origen": "TRAS LA PUERTA DE LA ALCOBA",
+   "ambiente": "silencio_largo",
+   "condiciones": [
+    "contexto:rasgo:eusebio==sabe"
+   ],
+   "efectos": [
+    "bandera:eusebio_sabe_cosas"
+   ],
+   "siguiente": "eu_sabe2"
+  },
+  {
+   "id": "eu_sabe2",
+   "texto": "Danielito me llamaba mi abuelo, y nadie más. Este hombre no ha subido a la torre en su vida.",
+   "pensamiento": true,
+   "condiciones": [
+    "contexto:rasgo:eusebio==sabe"
+   ],
+   "siguiente": "eu_sabe3"
+  },
+  {
+   "id": "eu_sabe3",
+   "hablante": "MARUJA",
+   "texto": "No le hagas cuenta. Cuando baja la brasa dice cosas. Ahora le echo.",
+   "condiciones": [
+    "contexto:rasgo:eusebio==sabe"
+   ],
+   "siguiente": "salir"
+  },
+  {
+   "id": "salir",
+   "texto": "Maruja me lleva a la puerta sin soltar la cadena. En el escalón ya sé una cosa de más.",
+   "pensamiento": true,
+   "siguiente": "decide2"
+  },
+  {
+   "id": "decide2",
+   "texto": "Un artillero de Vértice, con la pierna mala, escondido encima de un brasero.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "elena",
+     "texto": "Se lo digo a la médica",
+     "efectos": [
+      "medida:elena+1",
+      "bandera:eusebio_con_elena"
+     ],
+     "siguiente": "e1"
+    },
+    {
+     "id": "salcedo",
+     "texto": "Esto lo tiene que saber Salcedo",
+     "efectos": [
+      "bandera:eusebio_delatado",
+      "medida:lealtad_pueblo-1"
+     ],
+     "siguiente": "s1"
+    },
+    {
+     "id": "nadie",
+     "texto": "No se lo digo a nadie",
+     "efectos": [
+      "bandera:secreto_maruja",
+      "medida:animo-1"
+     ],
+     "siguiente": "n1"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "texto": "Elena no pregunta cómo lo sé. Antes de comer cruza la calle Real con una estufa de butano en una carretilla.",
+   "pensamiento": true,
+   "final": "abrio_elena",
+   "anotacion": {
+    "fecha": "Viernes, 13 de noviembre. Calle Real",
+    "texto": "Maruja me ha abierto. Tiene a su marido, Eusebio, en la alcoba, con un brasero debajo de la cama. Artillero de Vértice.\n\nEl miércoles pusieron carga doble, sin entibar, y los sacaron por la dos. «Eso no es abrir una galería, eso es cerrarla.»\n\nSe lo he dicho a Elena. Ha bajado con una estufa. No me ha dado las gracias; me ha mirado la pierna."
+   }
+  },
+  {
+   "id": "s1",
+   "texto": "Salcedo lo apunta en la libreta de hule, debajo de otros nombres. «Recibido», dice, y no levanta la vista de la hoja.",
+   "pensamiento": true,
+   "final": "abrio_salcedo",
+   "anotacion": {
+    "fecha": "Viernes, 13 de noviembre. Calle Real",
+    "texto": "Maruja me ha abierto. Tiene a su marido, Eusebio, en la alcoba, con un brasero debajo de la cama. Artillero de Vértice.\n\nEl miércoles pusieron carga doble, sin entibar. «Eso no es abrir una galería, eso es cerrarla.»\n\nSe lo he dicho a Salcedo. Lo ha apuntado. Maruja me abrió con la cadena puesta y yo he dado su casa con calle y número."
+   }
+  },
+  {
+   "id": "n1",
+   "texto": "Me lo guardo. Pesa más que la leña que no les he dejado.",
+   "pensamiento": true,
+   "final": "abrio_secreto",
+   "anotacion": {
+    "fecha": "Viernes, 13 de noviembre. Calle Real",
+    "texto": "Maruja me ha abierto. Tiene a su marido, Eusebio, en la alcoba, con un brasero debajo de la cama. Artillero de Vértice.\n\nEl miércoles pusieron carga doble, sin entibar. «Eso no es abrir una galería, eso es cerrarla.»\n\nNo se lo he dicho a nadie. Tampoco les he dejado leña."
+   }
+  },
+  {
+   "id": "irse",
+   "texto": "Me voy. A mi espalda, la gatera se cierra con un golpe pequeño, de pestillo de gato.",
+   "pensamiento": true,
+   "final": "irse"
+  },
+  {
+   "id": "sab_prec1",
+   "texto": "Dos tiras de papel en aspa y un sello del Gobierno Civil. La gatera, clavada con una tabla nueva.",
+   "imagen": "puerta_maruja_precintada",
+   "pensamiento": true,
+   "ambiente": "silencio_largo",
+   "siguiente": "sab_prec2"
+  },
+  {
+   "id": "sab_prec2",
+   "texto": "En mitad de la calle, el brasero. Frío. Lo han sacado para que se vea que ahí no vive nadie.",
+   "pensamiento": true,
+   "efectos": [
+    "bandera:vio_precinto_maruja"
+   ],
+   "siguiente": "sab_prec3"
+  },
+  {
+   "id": "sab_prec3",
+   "texto": "Yo no di esta casa. Cogí unos bidones al pie de un poste, y ellos saben contar a los suyos.",
+   "pensamiento": true,
+   "variantes": [
+    {
+     "condiciones": [
+      "bandera:eusebio_delatado"
+     ],
+     "texto": "Le di un nombre a Salcedo, con calle y número. El nombre ha llegado hasta aquí antes que yo."
+    }
+   ],
+   "final": "precintada",
+   "anotacion": {
+    "fecha": "Sábado, 14 de noviembre. Calle Real",
+    "texto": "La casa de Maruja está precintada. El brasero, frío, en mitad de la calle.\n\nNo sé dónde se los han llevado. Sí sé por qué camino llegaron."
+   }
+  },
+  {
+   "id": "sab_ent1",
+   "texto": "La puerta está entornada un palmo. Dentro huele a brasa vieja, todavía templada.",
+   "imagen": "puerta_maruja_entornada",
+   "pensamiento": true,
+   "siguiente": "sab_ent2",
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ]
+  },
+  {
+   "id": "sab_ent2",
+   "hablante": "MARUJA",
+   "texto": "No entres. Agáchate.",
+   "origen": "POR LA GATERA",
+   "siguiente": "sab_ent3"
+  },
+  {
+   "id": "sab_ent3",
+   "texto": "Por la gatera sale una mano con una libreta de tapas de hule, doblada por la mitad.",
+   "pensamiento": true,
+   "siguiente": "sab_ent4"
+  },
+  {
+   "id": "sab_ent4",
+   "hablante": "MARUJA",
+   "texto": "La cartilla de Eusebio. La carga del miércoles la apuntó él, de su letra. A una vieja no se la van a pedir; a ti puede que tampoco.",
+   "origen": "POR LA GATERA",
+   "efectos": [
+    "bandera:cartilla_artillero"
+   ],
+   "siguiente": "sab_ent5"
+  },
+  {
+   "id": "sab_ent5",
+   "hablante": "MARUJA",
+   "texto": "La leña duró hasta anoche. Hoy ya veremos.",
+   "origen": "POR LA GATERA",
+   "final": "cartilla",
+   "anotacion": {
+    "fecha": "Sábado, 14 de noviembre. Calle Real",
+    "texto": "Maruja me ha pasado por la gatera la cartilla de artillero de su marido. La carga del miércoles, apuntada de su mano: el doble de lo que pide una galería.\n\nLa leña que dejé les duró hasta anoche."
+   }
+  }
+ ]
+}

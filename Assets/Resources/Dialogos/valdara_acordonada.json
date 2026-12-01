@@ -1,0 +1,399 @@
+{
+ "id": "valdara_acordonada",
+ "_nota": "D11 del guion maestro: la zona acordonada de la calle sur, de jueves a sábado. Los hombres se ven a contraluz de unos faros (imágenes cordon_j12, cordon_v13, cordon_s14; corrales al rodear). Una versión por día, por contexto del pueblo. Paradas: obedecer no gasta; rodear por los corrales cuesta la parada (ficha); identificarse y bajar a ver la calle también se cobra (interpretación de este hilo: «Obedecer… no gasta parada» da a entender que lo demás sí; preguntar y aceptar el mensaje, no). Las aperturas sin recuerdo del viernes y el sábado no las da la ficha: van en la misma voz que la del jueves. El mensaje del sábado («el relevo está pedido…») lo escribe este hilo: que lo revise el coordinador, porque lo contesta D18 por el canal 5. Lee: hablo_con_voz, trato_vertice, fred_dijo_nombre, vio_lista_turno (D07), niebla, día. Escribe: vio_cruces, pista_julian_2, mensaje_turno, pieza p_niebla y p_torre (a medias: solo si pregunta «¿lo mío?»). Gramática nueva del hilo caminos (pieza:, cuenta:, a|b).",
+ "imagen": "cordon_j12",
+ "inicio": "llegada",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "llegada",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:pueblo:dia>=3"
+     ],
+     "siguiente": "s1"
+    },
+    {
+     "condiciones": [
+      "contexto:pueblo:dia==2"
+     ],
+     "siguiente": "v1"
+    }
+   ],
+   "siguiente": "j1"
+  },
+  {
+   "id": "j1",
+   "texto": "Un Land Rover cruzado en mitad de la calle sur, con los faros encendidos a mediodía. Delante, un hombre con cazadora de empresa.",
+   "pensamiento": true,
+   "ambiente": "niebla_rendija",
+   "siguiente": "j2"
+  },
+  {
+   "id": "j2",
+   "hablante": "HOMBRE",
+   "texto": "Gas. Media hora.",
+   "origen": "CONTRA LOS FAROS",
+   "siguiente": "j3"
+  },
+  {
+   "id": "j3",
+   "texto": "No huele a gas. Huele a sótano, a piedra mojada que lleva mucho tiempo sin ver el sol.",
+   "pensamiento": true,
+   "siguiente": "j4"
+  },
+  {
+   "id": "j4",
+   "hablante": "HOMBRE",
+   "texto": "Gas, he dicho. ¿O huele usted a otra cosa?",
+   "origen": "CONTRA LOS FAROS",
+   "opciones": [
+    {
+     "id": "obedecer_j",
+     "texto": "[Dar media vuelta]",
+     "siguiente": "obedece"
+    },
+    {
+     "id": "puesto_j",
+     "texto": "Soy el del Puesto 03",
+     "efectos": [
+      "cuenta:paradas_hoy+1",
+      "medida:lealtad_vertice+1",
+      "bandera:vio_cruces"
+     ],
+     "siguiente": "pu1"
+    },
+    {
+     "id": "rodear_j",
+     "texto": "[Rodear por los corrales]",
+     "efectos": [
+      "cuenta:paradas_hoy+1",
+      "medida:exposicion+1",
+      "pieza:p_niebla"
+     ],
+     "siguiente": "ro1"
+    },
+    {
+     "id": "turno_j",
+     "texto": "¿Ha salido el turno de noche?",
+     "condiciones": [
+      "bandera:fred_dijo_nombre|bandera:vio_lista_turno"
+     ],
+     "efectos": [
+      "bandera:pista_julian_2"
+     ],
+     "siguiente": "tu1"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "texto": "Ahora hay cinta, de fachada a fachada. Dos hombres. Uno lleva la máscara colgada del cuello, como una corbata que no se ha puesto.",
+   "pensamiento": true,
+   "imagen": "cordon_v13",
+   "siguiente": "v2"
+  },
+  {
+   "id": "v2",
+   "hablante": "HOMBRE",
+   "texto": "Media hora, le dijeron ayer. Pues otra media.",
+   "origen": "CONTRA LOS FAROS",
+   "variantes": [
+    {
+     "condiciones": [
+      "bandera:hablo_con_voz|bandera:trato_vertice"
+     ],
+     "texto": "El del 03. Usted a lo suyo, que lo suyo es lo importante."
+    }
+   ],
+   "siguiente": "v4"
+  },
+  {
+   "id": "v4",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:hablo_con_voz|bandera:trato_vertice"
+     ],
+     "siguiente": "v5"
+    }
+   ],
+   "siguiente": "v6"
+  },
+  {
+   "id": "v5",
+   "texto": "Lo dice sin mirarme, como quien lee un parte. Sabe de qué furgoneta me he bajado.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "lomio",
+     "texto": "¿Lo mío?",
+     "efectos": [
+      "pieza:p_torre"
+     ],
+     "siguiente": "lm1"
+    },
+    {
+     "id": "obedecer_v",
+     "texto": "[Dar media vuelta]",
+     "siguiente": "obedece"
+    },
+    {
+     "id": "puesto_v",
+     "texto": "Soy el del Puesto 03",
+     "efectos": [
+      "cuenta:paradas_hoy+1",
+      "medida:lealtad_vertice+1",
+      "bandera:vio_cruces"
+     ],
+     "siguiente": "pu1"
+    },
+    {
+     "id": "rodear_v",
+     "texto": "[Rodear por los corrales]",
+     "efectos": [
+      "cuenta:paradas_hoy+1",
+      "medida:exposicion+1",
+      "pieza:p_niebla"
+     ],
+     "siguiente": "ro1"
+    },
+    {
+     "id": "turno_v",
+     "texto": "¿Ha salido el turno de noche?",
+     "condiciones": [
+      "bandera:fred_dijo_nombre|bandera:vio_lista_turno"
+     ],
+     "efectos": [
+      "bandera:pista_julian_2"
+     ],
+     "siguiente": "tu1"
+    }
+   ]
+  },
+  {
+   "id": "v6",
+   "texto": "El de la máscara tose dentro del puño. El otro no se vuelve a mirarle.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "obedecer_v2",
+     "texto": "[Dar media vuelta]",
+     "siguiente": "obedece"
+    },
+    {
+     "id": "puesto_v2",
+     "texto": "Soy el del Puesto 03",
+     "efectos": [
+      "cuenta:paradas_hoy+1",
+      "medida:lealtad_vertice+1",
+      "bandera:vio_cruces"
+     ],
+     "siguiente": "pu1"
+    },
+    {
+     "id": "rodear_v2",
+     "texto": "[Rodear por los corrales]",
+     "efectos": [
+      "cuenta:paradas_hoy+1",
+      "medida:exposicion+1",
+      "pieza:p_niebla"
+     ],
+     "siguiente": "ro1"
+    },
+    {
+     "id": "turno_v2",
+     "texto": "¿Ha salido el turno de noche?",
+     "condiciones": [
+      "bandera:fred_dijo_nombre|bandera:vio_lista_turno"
+     ],
+     "efectos": [
+      "bandera:pista_julian_2"
+     ],
+     "siguiente": "tu1"
+    }
+   ]
+  },
+  {
+   "id": "lm1",
+   "hablante": "HOMBRE",
+   "texto": "La corriente, hombre. Que no le falte a lo de arriba. Lo de abajo ya lo miramos nosotros.",
+   "origen": "CONTRA LOS FAROS",
+   "siguiente": "lm2"
+  },
+  {
+   "id": "lm2",
+   "texto": "Lo de arriba es mi torre. Lo de abajo no es el pueblo. Lo de abajo es lo que mi torre tiene debajo.",
+   "pensamiento": true,
+   "final": "lo_mio",
+   "anotacion": {
+    "fecha": "Viernes, 13 de noviembre. Calle sur",
+    "texto": "«Usted a lo suyo, que lo suyo es lo importante.» Le he preguntado qué es lo mío.\n\nQue no le falte corriente a lo de arriba. Lo de abajo lo miran ellos.\n\nLa torre no vigila nada. La torre hace algo."
+   }
+  },
+  {
+   "id": "s1",
+   "texto": "Soldados, con el fusil cruzado. Los de la cazadora están ahora del lado de fuera de la cinta, como yo.",
+   "pensamiento": true,
+   "imagen": "cordon_s14",
+   "siguiente": "s2"
+  },
+  {
+   "id": "s2",
+   "texto": "El del jueves me reconoce. Se acerca con las manos en los bolsillos y la voz baja, de favor.",
+   "pensamiento": true,
+   "siguiente": "s3"
+  },
+  {
+   "id": "s3",
+   "hablante": "HOMBRE",
+   "texto": "Usted tiene emisora. Nosotros, desde ayer, no. Pásele un recado al turno de noche, por el cinco.",
+   "siguiente": "s4"
+  },
+  {
+   "id": "s4",
+   "hablante": "HOMBRE",
+   "texto": "Solo eso: que el relevo está pedido. Que aguanten en la dos.",
+   "opciones": [
+    {
+     "id": "mensaje",
+     "texto": "Deme el mensaje",
+     "efectos": [
+      "medida:lealtad_vertice+1",
+      "bandera:mensaje_turno"
+     ],
+     "siguiente": "me1"
+    },
+    {
+     "id": "obedecer_s",
+     "texto": "[Dar media vuelta]",
+     "siguiente": "obedece"
+    },
+    {
+     "id": "rodear_s",
+     "texto": "[Rodear por los corrales]",
+     "efectos": [
+      "cuenta:paradas_hoy+1",
+      "medida:exposicion+1",
+      "pieza:p_niebla"
+     ],
+     "siguiente": "ro1"
+    },
+    {
+     "id": "turno_s",
+     "texto": "¿Ha salido el turno de noche?",
+     "condiciones": [
+      "bandera:fred_dijo_nombre|bandera:vio_lista_turno"
+     ],
+     "efectos": [
+      "bandera:pista_julian_2"
+     ],
+     "siguiente": "tu1"
+    }
+   ]
+  },
+  {
+   "id": "me1",
+   "texto": "Me lo repite dos veces, despacio, para que no lo cambie. A un turno que hace tres días que no sale.",
+   "pensamiento": true,
+   "siguiente": "me2"
+  },
+  {
+   "id": "me2",
+   "hablante": "HOMBRE",
+   "texto": "Usted lo dice tal cual. Ellos saben quién lo manda.",
+   "final": "mensaje",
+   "anotacion": {
+    "fecha": "Sábado, 14 de noviembre. Calle sur",
+    "texto": "El hombre del cordón ya no está dentro del cordón. Me ha pedido que pase un recado por el canal cinco: «El relevo está pedido. Que aguanten en la dos.»\n\nLo llevo apuntado. Un turno que no sale desde el miércoles, y alguien al otro lado que espera recados."
+   }
+  },
+  {
+   "id": "obedece",
+   "texto": "Doy media vuelta. A mi espalda los faros siguen encendidos, alumbrando niebla.",
+   "pensamiento": true,
+   "final": "media_vuelta"
+  },
+  {
+   "id": "pu1",
+   "texto": "Le digo quién soy. Se aparta medio paso. Basta para ver la calle de abajo.",
+   "pensamiento": true,
+   "siguiente": "pu2"
+  },
+  {
+   "id": "pu2",
+   "texto": "Persianas bajadas, y en cada una una cruz de tiza. No todas: una sí, dos no, otra sí. Casas contadas.",
+   "pensamiento": true,
+   "siguiente": "pu3"
+  },
+  {
+   "id": "pu3",
+   "hablante": "HOMBRE",
+   "texto": "Ya ha visto que no hay nada. Hala.",
+   "origen": "CONTRA LOS FAROS",
+   "final": "cruces",
+   "anotacion": {
+    "fecha": "Valdara. Calle sur",
+    "texto": "Me he presentado como el del Puesto 03 y me han dejado mirar.\n\nEn la calle de abajo, cruces de tiza en las persianas. No en todas. Alguien está contando casas.\n\nMe han apartado medio paso por ser quien soy. No sé si eso es bueno."
+   }
+  },
+  {
+   "id": "ro1",
+   "texto": "Por los corrales, entre gallineros vacíos y una pila de picón. El barro me llega al tobillo.",
+   "pensamiento": true,
+   "imagen": "corrales",
+   "ambiente": "pasos_cojos",
+   "siguiente": "ro2"
+  },
+  {
+   "id": "ro2",
+   "texto": "Desde la tapia se ve la pista de la mina. La niebla no baja por ella: sube. Contra el viento, como humo que vuelve a la chimenea.",
+   "pensamiento": true,
+   "siguiente": "ro3"
+  },
+  {
+   "id": "ro3",
+   "texto": "Al fondo, en mitad de la niebla, alguien de pie, quieto. No se acerca. Cuando vuelvo a mirar no hay nadie.",
+   "pensamiento": true,
+   "condiciones": [
+    "niebla>=2"
+   ],
+   "ambiente": "tarareo",
+   "siguiente": "ro4"
+  },
+  {
+   "id": "ro4",
+   "texto": "Vuelvo con las botas negras y el olor metido en la ropa. No es gas. No ha sido nunca gas.",
+   "pensamiento": true,
+   "final": "corrales",
+   "anotacion": {
+    "fecha": "Valdara. Los corrales",
+    "texto": "He rodeado el cordón por los corrales. Desde la tapia se ve la pista.\n\nLa niebla no baja de la mina: sube por la pista, contra el viento.\n\nNo es tiempo. Sale de abajo."
+   }
+  },
+  {
+   "id": "tu1",
+   "hablante": "DANIEL",
+   "texto": "¿Ha salido ya el turno de noche?",
+   "siguiente": "tu2"
+  },
+  {
+   "id": "tu2",
+   "texto": "El hombre mira a otro lado. A la pista. Luego a sus botas.",
+   "pensamiento": true,
+   "siguiente": "tu3"
+  },
+  {
+   "id": "tu3",
+   "hablante": "HOMBRE",
+   "texto": "Aquí no hay turnos. Aquí hay gas.",
+   "origen": "CONTRA LOS FAROS",
+   "final": "turno",
+   "anotacion": {
+    "fecha": "Valdara. Calle sur",
+    "texto": "Le he preguntado al del cordón por el turno de noche. Ha mirado hacia la pista antes que a mí.\n\n«Aquí no hay turnos.» Julián era del turno de noche."
+   }
+  }
+ ]
+}

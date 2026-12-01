@@ -1,0 +1,327 @@
+{
+ "id": "valdara_expediente",
+ "_nota": "D12 del guion maestro: el expediente 7/79, en el archivo del ayuntamiento (planta alta, legajos, humedad). Ancla del canon, viernes 13; el sábado lo están cargando en una furgoneta (versión «cargando» del sitio). Imagen: expediente, y expediente_firma en primer plano de la firma de Manuel. Caminos: la llave de Salcedo (llave_archivo, D07; Salcedo se queda en la puerta), la ventana del corral (cuesta la parada; «al atardecer» no se puede medir aquí: la ventana se trata como la última luz), y el sábado una carpeta del montón con tiempo. La copia de Remedios (rasgo copia_expediente) no pasa por aquí: la da D08 (bandera copia_anselmo) y aquí solo hace que Daniel reconozca un nombre tachado. «Si le ven» por la ventana: se interpreta como pueblo <= 0 (el pueblo que no se fía, mira). «Si le pillan» el sábado: con niebla 1 o menos le ven. Las dos son interpretaciones de este hilo: que las confirme el coordinador. Lee: llave_archivo, copia_anselmo, pueblo, niebla, día (contexto). Escribe: tiene_expediente, vio_expediente, copia_nombres, entro_a_escondidas, expediente_falta (Salcedo lo echará en falta: si luego Daniel lo niega, cuenta:c_mintio+1 en otro diálogo), conto_salcedo, salcedo_leyo_expediente, carpeta_del_monton, piezas p_grisu y p_firma. Paradas: 1 al entrar (llave, ventana o carpeta); +1 si copia los nombres. Gramática nueva del hilo caminos.",
+ "imagen": "expediente",
+ "inicio": "llegada",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "llegada",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:pueblo:dia>=3"
+     ],
+     "siguiente": "sab1"
+    },
+    {
+     "condiciones": [
+      "bandera:llave_archivo"
+     ],
+     "siguiente": "ll1"
+    }
+   ],
+   "siguiente": "cerrada"
+  },
+  {
+   "id": "cerrada",
+   "texto": "La puerta del archivo, en la planta alta, tiene candado nuevo. Por el ojo de la cerradura sale olor a papel mojado.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "ventana",
+     "texto": "[Esperar y entrar por la ventana del corral]",
+     "efectos": [
+      "cuenta:paradas_hoy+1",
+      "bandera:entro_a_escondidas",
+      "si(medida:pueblo<=0):medida:pueblo-1"
+     ],
+     "siguiente": "vent1"
+    },
+    {
+     "id": "irse",
+     "texto": "[Irse]",
+     "siguiente": "irse"
+    }
+   ]
+  },
+  {
+   "id": "irse",
+   "texto": "La llave la tiene Salcedo. O alguien que no la necesita.",
+   "pensamiento": true,
+   "final": "sin_entrar"
+  },
+  {
+   "id": "vent1",
+   "texto": "Espero a que la plaza se vacíe. El cristal del corral cede con la navaja; la masilla está blanda de años.",
+   "pensamiento": true,
+   "siguiente": "vent2"
+  },
+  {
+   "id": "vent2",
+   "texto": "Dentro, nadie. Fuera, solo el perro de la argolla, que no ladra.",
+   "pensamiento": true,
+   "variantes": [
+    {
+     "condiciones": [
+      "medida:pueblo<=0"
+     ],
+     "texto": "Al poner el pie dentro, una cortina se mueve en la casa de enfrente."
+    }
+   ],
+   "siguiente": "contenido"
+  },
+  {
+   "id": "ll1",
+   "texto": "Salcedo sube delante, despacio, con el manojo de llaves en la mano como un rosario.",
+   "pensamiento": true,
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ],
+   "siguiente": "ll2"
+  },
+  {
+   "id": "ll2",
+   "hablante": "SALCEDO",
+   "texto": "Yo me quedo en la puerta. Lo que te lleves, lo apunto. No por ti: por la hoja.",
+   "origen": "EN LA PUERTA",
+   "siguiente": "contenido"
+  },
+  {
+   "id": "contenido",
+   "texto": "Legajos atados con balduque, combados de humedad. El 7/79 está donde no debería: encima de todo, como si alguien lo hubiera mirado hace poco.",
+   "pensamiento": true,
+   "ambiente": "silencio_largo",
+   "siguiente": "c1"
+  },
+  {
+   "id": "c1",
+   "texto": "Tres certificados de defunción. La misma hora, las once y diez. La misma letra, la de la médica.",
+   "pensamiento": true,
+   "efectos": [
+    "pieza:p_grisu"
+   ],
+   "siguiente": "c2"
+  },
+  {
+   "id": "c2",
+   "texto": "Debajo, una lista de cinco. Dos nombres tachados a regla, con cuidado, como se tacha en una escuela.",
+   "pensamiento": true,
+   "siguiente": "c2b"
+  },
+  {
+   "id": "c2b",
+   "texto": "Uno de los tachados es Anselmo. El de Remedios. El que se fue andando.",
+   "pensamiento": true,
+   "condiciones": [
+    "bandera:copia_anselmo"
+   ],
+   "siguiente": "c3"
+  },
+  {
+   "id": "c3",
+   "texto": "Y el informe de ventilación. «Conforme.» Conozco la letra antes de leer el nombre.",
+   "pensamiento": true,
+   "imagen": "expediente_firma",
+   "efectos": [
+    "pieza:p_firma",
+    "medida:animo-1"
+   ],
+   "siguiente": "c4"
+  },
+  {
+   "id": "c4",
+   "texto": "Una eme grande, la misma de las postales de Navidad. Faltan hojas: las han arrancado hace poco, el borde aún está blanco.",
+   "pensamiento": true,
+   "siguiente": "c5"
+  },
+  {
+   "id": "c5",
+   "texto": "Tres muertos a las once y diez. Ni en eso se esmeraron.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "llevar",
+     "texto": "Me lo llevo",
+     "efectos": [
+      "bandera:tiene_expediente",
+      "si(bandera:llave_archivo):bandera:expediente_falta"
+     ],
+     "siguiente": "lleva"
+    },
+    {
+     "id": "copiar",
+     "texto": "Copio los nombres a mano",
+     "efectos": [
+      "cuenta:paradas_hoy+1",
+      "bandera:vio_expediente",
+      "bandera:copia_nombres"
+     ],
+     "siguiente": "copia"
+    },
+    {
+     "id": "dejar",
+     "texto": "Lo dejo donde estaba",
+     "efectos": [
+      "bandera:vio_expediente"
+     ],
+     "siguiente": "deja"
+    },
+    {
+     "id": "salcedo",
+     "texto": "Salcedo, lea esto",
+     "condiciones": [
+      "bandera:llave_archivo"
+     ],
+     "efectos": [
+      "bandera:conto_salcedo",
+      "medida:lealtad_pueblo+2",
+      "bandera:salcedo_leyo_expediente"
+     ],
+     "siguiente": "sal1"
+    }
+   ]
+  },
+  {
+   "id": "lleva",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:llave_archivo"
+     ],
+     "siguiente": "lleva_ll"
+    }
+   ],
+   "siguiente": "lleva2"
+  },
+  {
+   "id": "lleva_ll",
+   "texto": "Lo meto bajo la zamarra. Salcedo mira el hueco del estante y luego su libreta, y no apunta nada todavía.",
+   "pensamiento": true,
+   "siguiente": "lleva2"
+  },
+  {
+   "id": "lleva2",
+   "texto": "Pesa menos de lo que debería. Treinta hojas para cinco hombres.",
+   "pensamiento": true,
+   "final": "lo_lleva",
+   "anotacion": {
+    "fecha": "Viernes, 13 de noviembre. El archivo",
+    "texto": "El expediente 7/79 lo llevo encima.\n\nTres certificados a las once y diez, con la letra de Elena. Dos nombres tachados a regla. Y el informe de ventilación, «conforme», con la letra del abuelo.\n\nFaltan hojas. Alguien llegó antes que yo, en octubre."
+   }
+  },
+  {
+   "id": "copia",
+   "texto": "Copio los cinco nombres en el reverso del parte, con el lápiz de la torre. La luz se va mientras escribo el último.",
+   "pensamiento": true,
+   "final": "copia",
+   "anotacion": {
+    "fecha": "Viernes, 13 de noviembre. El archivo",
+    "texto": "He copiado a mano los nombres del 7/79. Tres muertos a las once y diez y dos tachados a regla.\n\nEl informe de ventilación lo firmó el abuelo. «Conforme.»\n\nEl expediente lo he dejado donde estaba. Los nombres no."
+   }
+  },
+  {
+   "id": "deja",
+   "texto": "Lo dejo encima de todo, como estaba. El que lo miró antes que yo sabrá que he venido. O no.",
+   "pensamiento": true,
+   "final": "deja",
+   "anotacion": {
+    "fecha": "Viernes, 13 de noviembre. El archivo",
+    "texto": "He visto el 7/79 y lo he dejado allí.\n\nNo fue grisú. El abuelo firmó la ventilación.\n\nLo sé. No puedo probarlo."
+   }
+  },
+  {
+   "id": "sal1",
+   "hablante": "SALCEDO",
+   "texto": "¿Esto qué es?",
+   "origen": "EN LA PUERTA",
+   "imagen": "expediente",
+   "siguiente": "sal2"
+  },
+  {
+   "id": "sal2",
+   "texto": "Lee de pie, moviendo los labios. Se quita la gorra para la segunda hoja.",
+   "pensamiento": true,
+   "siguiente": "sal3"
+  },
+  {
+   "id": "sal3",
+   "hablante": "SALCEDO",
+   "texto": "A Anselmo le hice yo la guardia de la mina tres noches. Que volviera andando, decían. Y aquí pone grisú.",
+   "siguiente": "sal4"
+  },
+  {
+   "id": "sal4",
+   "hablante": "SALCEDO",
+   "texto": "Esto se queda aquí, Daniel. Y yo con ello, que en mi armario ya ha dormido ocho años.",
+   "efectos": [
+    "bandera:vio_expediente"
+   ],
+   "final": "salcedo",
+   "anotacion": {
+    "fecha": "Viernes, 13 de noviembre. El archivo",
+    "texto": "Le he enseñado el 7/79 a Salcedo. Lo ha leído de pie, quitándose la gorra.\n\nTres muertos a las once y diez. Dos tachados. La firma del abuelo en la ventilación.\n\nMe ha llamado Daniel. Se lo queda él. Desde hoy somos dos los que lo sabemos, y él da parte hacia arriba."
+   }
+  },
+  {
+   "id": "sab1",
+   "texto": "Una furgoneta blanca con la puerta de atrás abierta, al pie del ayuntamiento. Dos monos blancos bajan legajos en brazos, como quien saca leña.",
+   "pensamiento": true,
+   "ambiente": "silencio_largo",
+   "siguiente": "sab2"
+  },
+  {
+   "id": "sab2",
+   "texto": "Suben a por más. El montón queda solo en la acera, al lado de la rueda.",
+   "pensamiento": true,
+   "tiempo": 8,
+   "porDefecto": "nada",
+   "opciones": [
+    {
+     "id": "coger",
+     "texto": "[Coger una carpeta del montón]",
+     "efectos": [
+      "cuenta:paradas_hoy+1",
+      "bandera:carpeta_del_monton",
+      "si(niebla<=1):medida:lealtad_vertice-2"
+     ],
+     "siguiente": "sab3"
+    },
+    {
+     "id": "nada",
+     "texto": "[No decir nada]",
+     "siguiente": "sab_nada"
+    }
+   ]
+  },
+  {
+   "id": "sab3",
+   "texto": "Cojo la de arriba sin mirar. Es la del 7/79: alguien la dejó a mano para que fuera la primera en irse.",
+   "pensamiento": true,
+   "efectos": [
+    "bandera:tiene_expediente",
+    "pieza:p_grisu",
+    "pieza:p_firma",
+    "medida:animo-1"
+   ],
+   "siguiente": "sab4"
+  },
+  {
+   "id": "sab4",
+   "texto": "Tres certificados a las once y diez, y la eme del abuelo en la ventilación. Arriba, una ventana se abre. Si me han visto, lo sabré luego.",
+   "pensamiento": true,
+   "final": "carpeta",
+   "imagen": "expediente_firma",
+   "anotacion": {
+    "fecha": "Sábado, 14 de noviembre. El archivo",
+    "texto": "Estaban cargando el archivo en una furgoneta. He cogido una carpeta del montón: el 7/79.\n\nTres muertos a las once y diez, con la letra de Elena. La ventilación, «conforme», con la del abuelo.\n\nUn día más y no habría habido papel que coger."
+   }
+  },
+  {
+   "id": "sab_nada",
+   "texto": "Vuelven a bajar. El montón se mete en la furgoneta y la puerta de atrás se cierra con un golpe de nevera.",
+   "pensamiento": true,
+   "final": "cargado"
+  }
+ ]
+}

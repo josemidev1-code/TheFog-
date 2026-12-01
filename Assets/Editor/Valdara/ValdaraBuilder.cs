@@ -146,6 +146,8 @@ namespace TheFog.EditorTools.Valdara
             AnclasDelGuion(new GameObject("ANCLAS DEL GUION").transform, pueblo.transform, puertas);
             Limites(new GameObject("LIMITES (invisibles)").transform);
             ColocarDaniel();
+            // Hilo degradación: deja en la escena el director del pueblo por días, las plantillas de sus modelos y las puertas sin marca de estático.
+            TheFog.Valdara.Degradacion.EditorTools.DegradacionEscena.Preparar();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             // En Build Settings, al final (no cambia la primera escena del juego).

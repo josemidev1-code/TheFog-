@@ -1,0 +1,350 @@
+{
+ "id": "matias_surtidor",
+ "_nota": "D14 del guion maestro: Matías en la gasolinera de la carretera, jueves y viernes, si la semilla no lo ha subido ya (rasgo matias_donde del sitio). Imagen surtidor_matias (de espaldas, agachado junto a una Montesa, bombeando a mano); surtidor_matias_infectado. Aperturas de la ficha: fred_vio_cinta o fred_dentro_d1 (habla), trato_vertice o vio_cruces (se calla: hay que ganárselo con las palancas de la ficha, ser de fuera o venir de parte de Fred), no_freno, ninguna. CARTAS_SOFIA: al mandarle a León, si el sobre no se quemó, «¿Me echas esto en un buzón?». Lee: fred_vio_cinta, fred_dentro_d1, fred_dijo_nombre, trato_vertice, vio_cruces, no_freno, Fred dentro, gasolina, carta_quemada, estado de Matías. Escribe: matias_confia, matias_subio (esta noche llama a la puerta con noticias: lo tiene que leer la puerta del motor), matias_acogido (y vecino:matias:entra), matias_salio, carta_sale, matias_repite, pista_julian_2, c_callo, piezas p_voladura y p_niebla. Parada: 1 al llegar. Gramática nueva del hilo caminos.",
+ "imagen": "surtidor_matias",
+ "inicio": "entra",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "entra",
+   "texto": "En la gasolinera de la carretera no hay luz para el surtidor. Un chico agachado junto a una Montesa bombea a mano, de espaldas, contando en voz baja.",
+   "pensamiento": true,
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ],
+   "ambiente": "respiracion",
+   "siguiente": "ap"
+  },
+  {
+   "id": "ap",
+   "desvios": [
+    {
+     "condiciones": [
+      "!contexto:sin_motor",
+      "vecino:matias==infectado"
+     ],
+     "siguiente": "inf1"
+    },
+    {
+     "condiciones": [
+      "bandera:fred_vio_cinta|bandera:fred_dentro_d1"
+     ],
+     "siguiente": "a_fred"
+    },
+    {
+     "condiciones": [
+      "bandera:trato_vertice|bandera:vio_cruces"
+     ],
+     "siguiente": "a_calla"
+    },
+    {
+     "condiciones": [
+      "bandera:no_freno"
+     ],
+     "siguiente": "a_freno"
+    }
+   ],
+   "siguiente": "a0"
+  },
+  {
+   "id": "a_fred",
+   "hablante": "MATÍAS",
+   "texto": "¿Tú eres el que tiene a Fred? Entonces contigo sí hablo.",
+   "efectos": [
+    "bandera:matias_confia"
+   ],
+   "siguiente": "fondo"
+  },
+  {
+   "id": "a_freno",
+   "hablante": "MATÍAS",
+   "texto": "Tú eres el que no para. Te he visto pasar. Bueno, pues aquí tampoco hay nada.",
+   "siguiente": "gana"
+  },
+  {
+   "id": "a0",
+   "hablante": "MATÍAS",
+   "texto": "Está seco. Le saco lo que queda al fondo, a mano, como el que ordeña.",
+   "siguiente": "gana"
+  },
+  {
+   "id": "a_calla",
+   "texto": "No se vuelve. Ha visto la furgoneta. Sigue bombeando, un poco más deprisa.",
+   "pensamiento": true,
+   "siguiente": "gana"
+  },
+  {
+   "id": "gana",
+   "texto": "La manivela chirría. Cuenta las vueltas para no tener que hablar.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "fuera",
+     "texto": "Yo tampoco soy de aquí",
+     "efectos": [
+      "bandera:matias_confia"
+     ],
+     "siguiente": "g_fuera"
+    },
+    {
+     "id": "fred",
+     "texto": "Vengo de parte de Fred",
+     "condiciones": [
+      "bandera:fred_dentro_d1|bandera:fred_manta|bandera:fred_dijo_nombre"
+     ],
+     "efectos": [
+      "bandera:matias_confia"
+     ],
+     "siguiente": "g_fred"
+    },
+    {
+     "id": "olor",
+     "texto": "¿A qué huele aquí?",
+     "siguiente": "olor"
+    },
+    {
+     "id": "callar",
+     "texto": "[No decir nada]",
+     "siguiente": "dec"
+    }
+   ]
+  },
+  {
+   "id": "g_fuera",
+   "hablante": "MATÍAS",
+   "texto": "¿Tú? ¿Con esa furgoneta del Icona? Bueno, yo soy de Ponferrada, y aquí eso es como ser de Francia.",
+   "siguiente": "fondo"
+  },
+  {
+   "id": "g_fred",
+   "hablante": "MATÍAS",
+   "texto": "Fred. Fred me enseñó a no mirar para arriba en la jaula. Venga, pregunta.",
+   "siguiente": "fondo"
+  },
+  {
+   "id": "fondo",
+   "hablante": "MATÍAS",
+   "texto": "El miércoles nos hicieron firmar un papel. Que el turno de noche abandonó el tajo a las diez.",
+   "siguiente": "fondo2"
+  },
+  {
+   "id": "fondo2",
+   "hablante": "MATÍAS",
+   "texto": "Firmé. No sé leer tan deprisa como ellos pasan las hojas.",
+   "efectos": [
+    "pieza:p_voladura",
+    "bandera:pista_julian_2"
+   ],
+   "siguiente": "fondo3"
+  },
+  {
+   "id": "fondo3",
+   "hablante": "MATÍAS",
+   "texto": "A las diez el turno estaba abajo. Yo los vi entrar. Julián me pidió tabaco.",
+   "opciones": [
+    {
+     "id": "olor2",
+     "texto": "¿A qué huele aquí?",
+     "siguiente": "olor"
+    },
+    {
+     "id": "seguir",
+     "texto": "[No decir nada]",
+     "siguiente": "dec"
+    }
+   ]
+  },
+  {
+   "id": "olor",
+   "hablante": "MATÍAS",
+   "texto": "¿Lo notas tú también? Así olía abajo, en la siete. A sótano.",
+   "efectos": [
+    "pieza:p_niebla"
+   ],
+   "siguiente": "olor2b"
+  },
+  {
+   "id": "olor2b",
+   "texto": "Mira la niebla de la cuneta como se mira a un perro que no es tuyo.",
+   "pensamiento": true,
+   "siguiente": "dec"
+  },
+  {
+   "id": "dec",
+   "hablante": "MATÍAS",
+   "texto": "Necesito gasolina. Para subir a por ellos, o para irme. Todavía no sé para qué.",
+   "opciones": [
+    {
+     "id": "bidon",
+     "texto": "Toma. Medio bidón",
+     "condiciones": [
+      "recurso:gasolina>=1"
+     ],
+     "efectos": [
+      "recurso:gasolina-1",
+      "bandera:matias_subio"
+     ],
+     "siguiente": "bidon"
+    },
+    {
+     "id": "conmigo",
+     "texto": "Sube conmigo. Fred está en mi casa",
+     "condiciones": [
+      "vecino:fred:dentro"
+     ],
+     "efectos": [
+      "vecino:matias:entra",
+      "bandera:matias_acogido"
+     ],
+     "siguiente": "conmigo"
+    },
+    {
+     "id": "leon",
+     "texto": "Vete a León mientras puedas",
+     "efectos": [
+      "bandera:matias_salio"
+     ],
+     "siguiente": "leon"
+    },
+    {
+     "id": "callar_d",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "calla"
+    }
+   ]
+  },
+  {
+   "id": "bidon",
+   "texto": "Le echo medio bidón en la Montesa. Arranca a la tercera, con un tubo que suena a escopeta.",
+   "pensamiento": true,
+   "siguiente": "bidon2"
+  },
+  {
+   "id": "bidon2",
+   "hablante": "MATÍAS",
+   "texto": "Esta noche te digo lo que hay arriba. Si hay algo, y si llego.",
+   "final": "subio",
+   "anotacion": {
+    "fecha": "Valdara. La gasolinera",
+    "texto": "Medio bidón para Matías, un chico de Ponferrada. El miércoles le hicieron firmar que el turno de noche abandonó el tajo a las diez.\n\nÉl los vio entrar a esa hora.\n\nHa subido con mi gasolina. Dice que esta noche vendrá a contarme."
+   }
+  },
+  {
+   "id": "conmigo",
+   "hablante": "MATÍAS",
+   "texto": "¿Fred? ¿Arriba, contigo? Pues entonces ya somos tres.",
+   "final": "acogido",
+   "anotacion": {
+    "fecha": "Valdara. La gasolinera",
+    "texto": "Matías sube a la torre. Fred está allí, y con Fred, dice, se puede hablar.\n\nTres. Ya no es solo mi torre."
+   }
+  },
+  {
+   "id": "leon",
+   "hablante": "MATÍAS",
+   "texto": "León. Mi madre está en León. Hace dos años que no la llamo.",
+   "opciones": [
+    {
+     "id": "carta",
+     "texto": "¿Me echas esto en un buzón?",
+     "condiciones": [
+      "!bandera:carta_quemada"
+     ],
+     "efectos": [
+      "bandera:carta_sale",
+      "medida:animo+1"
+     ],
+     "siguiente": "carta"
+    },
+    {
+     "id": "callar_l",
+     "texto": "[No decir nada]",
+     "siguiente": "leon_fin"
+    }
+   ]
+  },
+  {
+   "id": "carta",
+   "texto": "Le doy el sobre de Sofía. Lo mete dentro de la cazadora, contra el pecho, sin mirar el nombre.",
+   "pensamiento": true,
+   "siguiente": "leon_fin"
+  },
+  {
+   "id": "leon_fin",
+   "texto": "La Montesa se va hacia el puerto. La oigo un rato largo. Luego, la niebla se la come.",
+   "pensamiento": true,
+   "final": "salio",
+   "anotacion": {
+    "fecha": "Valdara. La gasolinera",
+    "texto": "Le he dicho a Matías que se vaya a León. Se ha ido.\n\nUn visitante menos esta noche. Uno que sabe lo del papel, lejos de aquí."
+   }
+  },
+  {
+   "id": "calla",
+   "texto": "No digo nada. Él sigue bombeando. Cuando me voy, todavía no ha decidido.",
+   "pensamiento": true,
+   "final": "calla"
+  },
+  {
+   "id": "inf1",
+   "texto": "La Montesa está tirada en la cuneta. Matías, de pie en la niebla, a diez metros del surtidor. No se acerca.",
+   "pensamiento": true,
+   "imagen": "surtidor_matias_infectado",
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ],
+   "siguiente": "inf2"
+  },
+  {
+   "id": "inf2",
+   "hablante": "MATÍAS",
+   "texto": "Nos dijeron que no bajáramos. Nos dijeron que no bajáramos.",
+   "origen": "EN LA NIEBLA",
+   "siguiente": "inf3"
+  },
+  {
+   "id": "inf3",
+   "hablante": "MATÍAS",
+   "texto": "Sube conmigo. Arriba están todos. Se está fresco.",
+   "origen": "EN LA NIEBLA",
+   "opciones": [
+    {
+     "id": "quien",
+     "texto": "¿Quién os lo dijo?",
+     "efectos": [
+      "bandera:matias_repite"
+     ],
+     "siguiente": "inf4"
+    },
+    {
+     "id": "irse",
+     "texto": "[Irse]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "inf5"
+    }
+   ]
+  },
+  {
+   "id": "inf4",
+   "hablante": "MATÍAS",
+   "texto": "Nos dijeron que no bajáramos.",
+   "origen": "EN LA NIEBLA",
+   "siguiente": "inf5"
+  },
+  {
+   "id": "inf5",
+   "texto": "Arranco. Por el retrovisor no se ha movido. Tiene la cabeza ladeada hacia la mina.",
+   "pensamiento": true,
+   "final": "infectado",
+   "anotacion": {
+    "fecha": "Valdara. La gasolinera",
+    "texto": "Matías, de pie en la niebla. Repite lo mismo: «Nos dijeron que no bajáramos.»\n\nQuería que subiera con él. Arriba se está fresco, dice."
+   }
+  }
+ ]
+}

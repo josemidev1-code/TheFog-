@@ -1,0 +1,718 @@
+{
+ "id": "valdara_dispensario",
+ "_nota": "D09 del guion maestro (docs/coordinacion/guion/DIALOGOS.md): Elena en el dispensario. Absorbe las cartas elena_dispensario y elena_manuel. Jueves a sábado, sobre la imagen dispensario_biombo (Elena es una silueta tras el biombo con una lámpara de gas) y dispensario_biombo_cerca cuando sale a mirar a Daniel. Tres temas, uno por visita: (1) la primera consulta, (2) la gasolina (viernes y sábado, con gasolina), (3) Manuel. Orden: 1, luego 3 si Daniel trae el expediente en la mano, luego 2, luego 3 (la ficha dice «el primero que toque»; adelantar el 3 con el expediente es interpretación de este hilo para que el expediente del viernes pueda llegar a su mesa: que lo confirme el coordinador). La versión infectada (nunca en la demo salvo que Daniel la exponga) receta frío. Lee: elena, exposicion, gasolina, plazas, elena_te_miro, vio_elena, maruja_abrio, tiene_expediente, llave_por_elena (D07), d_padre (PASADO_DANIEL), estado de Elena. Escribe: elena_te_miro, vio_elena, elena_sabe_padre, dio_gasolina_elena, medio_dispensario, enfermos_arriba, nego_gasolina_elena, elena_tema_manuel, elena_certificados, elena_dosis, no_pregunto_elena, elena_aliada, elena_cerro_consulta (cierra la consulta y deja de contestar a la emisora), elena_rehuye_luz, piezas p_pierna, p_grisu, p_firma, p_fuga. Parada: 1, al entrar. «enfermos_arriba» pide que el motor suba hasta dos enfermos al cuartel con estado de semilla (no lo hace este diálogo). Gramática nueva (pieza:, cuenta:, si(...)) del hilo caminos. Canon de Elena y de Manuel: propuesta pendiente de Josemi.",
+ "imagen": "dispensario_biombo",
+ "inicio": "entra",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "entra",
+   "texto": "Huele a alcohol de romero y a gasoil. Detrás del biombo, una lámpara de gas y una sombra que no se vuelve.",
+   "pensamiento": true,
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ],
+   "ambiente": "silencio_largo",
+   "siguiente": "tema"
+  },
+  {
+   "id": "tema",
+   "desvios": [
+    {
+     "condiciones": [
+      "!contexto:sin_motor",
+      "vecino:elena==infectado"
+     ],
+     "siguiente": "inf1"
+    },
+    {
+     "condiciones": [
+      "!bandera:elena_te_miro",
+      "!bandera:vio_elena"
+     ],
+     "siguiente": "t1a"
+    },
+    {
+     "condiciones": [
+      "bandera:tiene_expediente",
+      "!bandera:elena_tema_manuel"
+     ],
+     "siguiente": "t3"
+    },
+    {
+     "condiciones": [
+      "contexto:pueblo:dia>=2",
+      "recurso:gasolina>=1",
+      "!bandera:dio_gasolina_elena",
+      "!bandera:medio_dispensario",
+      "!bandera:nego_gasolina_elena",
+      "!bandera:enfermos_arriba"
+     ],
+     "siguiente": "t2a"
+    },
+    {
+     "condiciones": [
+      "medida:elena>=1",
+      "!bandera:elena_tema_manuel"
+     ],
+     "siguiente": "t3"
+    }
+   ],
+   "siguiente": "nada"
+  },
+  {
+   "id": "t1a",
+   "texto": "No saluda. Sale del biombo con una linternita de bolsillo y me la mete en un ojo, luego en el otro.",
+   "pensamiento": true,
+   "imagen": "dispensario_biombo_cerca",
+   "efectos": [
+    "bandera:vio_elena"
+   ],
+   "siguiente": "t1b"
+  },
+  {
+   "id": "t1b",
+   "hablante": "ELENA",
+   "texto": "Anda hasta la puerta. Y vuelve. Sin prisa.",
+   "siguiente": "t1c"
+  },
+  {
+   "id": "t1c",
+   "texto": "Ando. No me mira la cara: me mira las botas, la izquierda y luego la derecha.",
+   "pensamiento": true,
+   "ambiente": "pasos_cojos",
+   "siguiente": "t1d"
+  },
+  {
+   "id": "t1d",
+   "hablante": "ELENA",
+   "texto": "El de la torre. Siéntate y quítate la zamarra, que no muerdo.",
+   "opciones": [
+    {
+     "id": "mirar",
+     "texto": "Mire lo que tenga que mirar",
+     "efectos": [
+      "bandera:elena_te_miro",
+      "medida:elena+1"
+     ],
+     "siguiente": "m1"
+    },
+    {
+     "id": "bien",
+     "texto": "Estoy bien",
+     "efectos": [
+      "medida:elena-1"
+     ],
+     "siguiente": "b1"
+    },
+    {
+     "id": "busca",
+     "texto": "¿Qué busca?",
+     "siguiente": "q1"
+    },
+    {
+     "id": "callar",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "medida:elena+1"
+     ],
+     "siguiente": "c1"
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "texto": "El fonendo, helado, en la espalda. Me aguanto la tos. Me sale igual.",
+   "pensamiento": true,
+   "siguiente": "m2"
+  },
+  {
+   "id": "m2",
+   "hablante": "ELENA",
+   "texto": "¿De pequeño tosías?",
+   "siguiente": "m3"
+  },
+  {
+   "id": "m3",
+   "hablante": "DANIEL",
+   "texto": "En mi casa tosía todo el mundo.",
+   "siguiente": "m4"
+  },
+  {
+   "id": "m4",
+   "hablante": "ELENA",
+   "texto": "Eso no es una respuesta. Es una costumbre.",
+   "opciones": [
+    {
+     "id": "padre",
+     "texto": "Mi padre era barrenero",
+     "condiciones": [
+      "bandera:d_padre"
+     ],
+     "efectos": [
+      "medida:elena+1",
+      "bandera:elena_sabe_padre"
+     ],
+     "siguiente": "m4p"
+    },
+    {
+     "id": "callar2",
+     "texto": "[No decir nada]",
+     "siguiente": "m5"
+    }
+   ]
+  },
+  {
+   "id": "m4p",
+   "hablante": "ELENA",
+   "texto": "Barrenero. Entonces ya sabes por qué te lo pregunto, y no te lo explico.",
+   "siguiente": "m5"
+  },
+  {
+   "id": "m5",
+   "hablante": "ELENA",
+   "texto": "Pulmones, de fumador que no fuma. La pierna, bien. Si un día te cuesta la escalera de la torre, bajas.",
+   "variantes": [
+    {
+     "condiciones": [
+      "medida:exposicion>=2"
+     ],
+     "texto": "Esa pierna la cargas menos. La izquierda. No me digas que es del frío, que el frío no elige."
+    }
+   ],
+   "final": "consulta_miro",
+   "anotacion": {
+    "fecha": "Valdara. El dispensario",
+    "texto": "La médica, Elena, no saluda. Me ha mirado las pupilas, me ha hecho andar hasta la puerta y me ha auscultado.\n\nNo me miraba la cara. Me miraba la pierna.\n\nHe dejado que mire. Ella no ha dicho qué buscaba."
+   }
+  },
+  {
+   "id": "b1",
+   "hablante": "ELENA",
+   "texto": "Eso dicen todos los que vienen andando.",
+   "siguiente": "b2"
+  },
+  {
+   "id": "b2",
+   "texto": "Vuelve detrás del biombo. La sombra se sienta y escribe algo. El plumín rasca como un ratón.",
+   "pensamiento": true,
+   "final": "consulta_bien"
+  },
+  {
+   "id": "q1",
+   "hablante": "ELENA",
+   "texto": "¿Y tú qué crees que busco, mirándote la pierna?",
+   "siguiente": "q1r"
+  },
+  {
+   "id": "q1r",
+   "desvios": [
+    {
+     "condiciones": [
+      "medida:elena>=2"
+     ],
+     "siguiente": "q2"
+    },
+    {
+     "condiciones": [
+      "bandera:maruja_abrio"
+     ],
+     "siguiente": "q2"
+    }
+   ],
+   "siguiente": "q3"
+  },
+  {
+   "id": "q2",
+   "hablante": "ELENA",
+   "texto": "Una pierna que duele sin golpe. La mano fría. Con calor se para, con luz se para, y no me preguntes por qué.",
+   "variantes": [
+    {
+     "condiciones": [
+      "bandera:maruja_abrio"
+     ],
+     "texto": "Tú ya lo has visto, ¿verdad? Una pierna que duele sin golpe. Con brasa se para, y no me preguntes por qué."
+    }
+   ],
+   "efectos": [
+    "pieza:p_pierna"
+   ],
+   "siguiente": "q2b"
+  },
+  {
+   "id": "q2b",
+   "texto": "Lo dice bajando la voz, como quien dice un precio en una feria.",
+   "pensamiento": true,
+   "final": "consulta_pierna",
+   "anotacion": {
+    "fecha": "Valdara. El dispensario",
+    "texto": "La médica me ha mirado la pierna antes que la cara. Le he preguntado qué buscaba.\n\nUna pierna que duele sin golpe. La mano fría. El calor y la luz lo paran.\n\nNo ha dicho qué es. Ha dicho que no le pregunte por qué."
+   }
+  },
+  {
+   "id": "q3",
+   "hablante": "ELENA",
+   "texto": "¿Tienes tú algo que contarme a mí? Pues ya estamos.",
+   "final": "consulta_nada"
+  },
+  {
+   "id": "c1",
+   "texto": "No digo nada. Ella tampoco. Me pasa otra vez la luz por los ojos, y apaga.",
+   "pensamiento": true,
+   "siguiente": "c2"
+  },
+  {
+   "id": "c2",
+   "hablante": "ELENA",
+   "texto": "Bien. Los que callan me dan menos trabajo.",
+   "final": "consulta_callo"
+  },
+  {
+   "id": "t2a",
+   "texto": "El generador del patio tose, se recupera y vuelve a toser. Detrás del biombo hay tres camas. En las tres hay alguien.",
+   "pensamiento": true,
+   "ambiente": "respiracion",
+   "siguiente": "t2b"
+  },
+  {
+   "id": "t2b",
+   "hablante": "ELENA",
+   "texto": "Me queda para esta noche. Si se para, se para la estufa de la sala. Y con la estufa, se me van.",
+   "siguiente": "t2c"
+  },
+  {
+   "id": "t2c",
+   "hablante": "ELENA",
+   "texto": "Tú tienes bidones. Tu furgoneta se oye llegar desde aquí, llena.",
+   "opciones": [
+    {
+     "id": "dos",
+     "texto": "Le bajo dos bidones",
+     "condiciones": [
+      "recurso:gasolina>=2"
+     ],
+     "efectos": [
+      "recurso:gasolina-2",
+      "medida:elena+3",
+      "medida:pueblo+2",
+      "medida:animo+1",
+      "bandera:dio_gasolina_elena"
+     ],
+     "siguiente": "g2"
+    },
+    {
+     "id": "uno",
+     "texto": "Uno. No más",
+     "efectos": [
+      "recurso:gasolina-1",
+      "medida:elena+1",
+      "bandera:medio_dispensario"
+     ],
+     "siguiente": "g1"
+    },
+    {
+     "id": "cuartel",
+     "texto": "Súbalos al cuartel. Hay camas",
+     "condiciones": [
+      "plazas>=2"
+     ],
+     "efectos": [
+      "medida:elena+2",
+      "medida:pueblo+2",
+      "bandera:enfermos_arriba"
+     ],
+     "siguiente": "ga"
+    },
+    {
+     "id": "torre",
+     "texto": "La torre no puede parar",
+     "efectos": [
+      "medida:elena-2",
+      "medida:pueblo-1",
+      "medida:animo-1",
+      "bandera:nego_gasolina_elena"
+     ],
+     "siguiente": "gn"
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "texto": "Bajo dos bidones de la Avia. No da las gracias: abre un tapón y huele, por si es agua.",
+   "pensamiento": true,
+   "siguiente": "g2b"
+  },
+  {
+   "id": "g2b",
+   "hablante": "ELENA",
+   "texto": "Esta noche duermen tres. Mañana te digo si eran tres.",
+   "final": "gasolina_dos",
+   "anotacion": {
+    "fecha": "Valdara. El dispensario",
+    "texto": "Dos bidones para el generador del dispensario. Tres camas, tres personas, una estufa que no puede pararse.\n\nElena ha olido el tapón antes de dar las gracias. No las ha dado.\n\nLa torre va más justa. Ya veré cuánto."
+   }
+  },
+  {
+   "id": "g1",
+   "hablante": "ELENA",
+   "texto": "Uno. Da hasta las cuatro de la mañana. A las cuatro elijo yo.",
+   "final": "gasolina_uno",
+   "anotacion": {
+    "fecha": "Valdara. El dispensario",
+    "texto": "Un bidón para Elena. Le llega hasta las cuatro.\n\n«A las cuatro elijo yo.» No he preguntado entre qué."
+   }
+  },
+  {
+   "id": "ga",
+   "hablante": "ELENA",
+   "texto": "¿A tu cuartel? ¿Con una estufa de leña y una puerta que cierra?",
+   "siguiente": "ga2"
+  },
+  {
+   "id": "ga2",
+   "hablante": "ELENA",
+   "texto": "Te subo dos. Los que andan. A los otros no los muevo, que no llegan a la curva.",
+   "final": "gasolina_cuartel",
+   "anotacion": {
+    "fecha": "Valdara. El dispensario",
+    "texto": "No le he dado gasolina a Elena. Le he dicho que suba enfermos al cuartel.\n\nVienen dos, los que andan. Tengo camas, leña y una puerta que cierra.\n\nNo sé lo que traen. Ella sí, y no lo ha dicho."
+   }
+  },
+  {
+   "id": "gn",
+   "hablante": "ELENA",
+   "texto": "Ya. La torre.",
+   "siguiente": "gn2"
+  },
+  {
+   "id": "gn2",
+   "texto": "Vuelve detrás del biombo. Al salir oigo toser el generador una vez más, y luego ya no lo oigo.",
+   "pensamiento": true,
+   "final": "gasolina_no",
+   "ambiente": "silencio_largo",
+   "anotacion": {
+    "fecha": "Valdara. El dispensario",
+    "texto": "Elena me ha pedido gasolina para el dispensario. Tres camas.\n\nLe he dicho que la torre no puede parar. Es verdad. También es verdad que lo he dicho muy deprisa."
+   }
+  },
+  {
+   "id": "t3",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:llave_por_elena"
+     ],
+     "siguiente": "t3l"
+    }
+   ],
+   "siguiente": "t3a"
+  },
+  {
+   "id": "t3l",
+   "hablante": "ELENA",
+   "texto": "¿Qué le has dicho tú al cabo que yo te he pedido?",
+   "siguiente": "t3l2"
+  },
+  {
+   "id": "t3l2",
+   "texto": "Salcedo ha pasado por aquí antes que yo, con su libreta de hule.",
+   "pensamiento": true,
+   "siguiente": "t3a"
+  },
+  {
+   "id": "t3a",
+   "hablante": "ELENA",
+   "texto": "Siéntate. Hoy no te miro la pierna.",
+   "variantes": [
+    {
+     "condiciones": [
+      "bandera:tiene_expediente"
+     ],
+     "texto": "Siéntate. Traes algo debajo de la zamarra y no es frío."
+    }
+   ],
+   "siguiente": "t3b"
+  },
+  {
+   "id": "t3b",
+   "texto": "En la mesa, un termómetro metido en un vaso de alcohol. Ella le da vueltas sin sacarlo.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "expediente",
+     "texto": "[Dejar el expediente en la mesa]",
+     "condiciones": [
+      "bandera:tiene_expediente"
+     ],
+     "efectos": [
+      "bandera:elena_tema_manuel"
+     ],
+     "siguiente": "x"
+    },
+    {
+     "id": "murio",
+     "texto": "¿De qué murió?",
+     "efectos": [
+      "pieza:p_fuga",
+      "medida:elena-1",
+      "bandera:elena_tema_manuel"
+     ],
+     "siguiente": "f1"
+    },
+    {
+     "id": "setenta",
+     "texto": "¿Y en el 79?",
+     "efectos": [
+      "pieza:p_grisu",
+      "si(pieza:p_grisu):pieza:p_firma",
+      "medida:elena-2",
+      "bandera:elena_certificados",
+      "bandera:elena_tema_manuel"
+     ],
+     "siguiente": "y1"
+    },
+    {
+     "id": "pierna",
+     "texto": "¿Tiene algo para una pierna?",
+     "efectos": [
+      "recurso:dosis+1",
+      "medida:elena+1",
+      "bandera:elena_dosis",
+      "bandera:elena_tema_manuel"
+     ],
+     "siguiente": "d1"
+    },
+    {
+     "id": "nopreg",
+     "texto": "[No preguntar]",
+     "efectos": [
+      "medida:elena+1",
+      "bandera:no_pregunto_elena",
+      "bandera:elena_tema_manuel"
+     ],
+     "siguiente": "n1"
+    }
+   ]
+  },
+  {
+   "id": "x",
+   "desvios": [
+    {
+     "condiciones": [
+      "medida:elena>=3"
+     ],
+     "siguiente": "xa"
+    }
+   ],
+   "siguiente": "xb"
+  },
+  {
+   "id": "xa",
+   "texto": "Lo dejo encima de la mesa. Ella no lo abre. Pone la mano encima, como si le tomara el pulso.",
+   "pensamiento": true,
+   "imagen": "dispensario_biombo_cerca",
+   "siguiente": "xa1"
+  },
+  {
+   "id": "xa1",
+   "hablante": "ELENA",
+   "texto": "Tres, a las once y diez. Me los trajeron tapados y me dijeron la hora. Y la causa.",
+   "efectos": [
+    "pieza:p_grisu"
+   ],
+   "siguiente": "xa2"
+  },
+  {
+   "id": "xa2",
+   "hablante": "ELENA",
+   "texto": "Tu abuelo estaba en la sala cuando firmé. Él ya había firmado lo suyo: ventilación, conforme.",
+   "efectos": [
+    "pieza:p_firma"
+   ],
+   "siguiente": "xa3"
+  },
+  {
+   "id": "xa3",
+   "hablante": "ELENA",
+   "texto": "Este verano vino por la pierna. En el 84 se le había escapado algo en el sótano; me lo contó como quien cuenta una gotera.",
+   "efectos": [
+    "pieza:p_fuga"
+   ],
+   "siguiente": "xa4"
+  },
+  {
+   "id": "xa4",
+   "texto": "Se queda vacía, con las dos manos encima del papel. Ya no me mira como a uno de fuera.",
+   "pensamiento": true,
+   "efectos": [
+    "bandera:elena_aliada"
+   ],
+   "final": "manuel_todo",
+   "anotacion": {
+    "fecha": "Valdara. El dispensario",
+    "texto": "He dejado el expediente en la mesa de Elena. No lo ha abierto: lo conocía.\n\nTres certificados a las once y diez, con la hora y la causa dictadas. El abuelo en la sala, con su «ventilación conforme» ya firmado.\n\nY en el 84 se le escapó algo en el sótano. Ella lo trató este verano. Murió de eso."
+   }
+  },
+  {
+   "id": "xb",
+   "hablante": "ELENA",
+   "texto": "¿De dónde has sacado esto?",
+   "imagen": "dispensario_biombo_cerca",
+   "siguiente": "xb2"
+  },
+  {
+   "id": "xb2",
+   "hablante": "ELENA",
+   "texto": "¿Y tú qué harías con un papel que ya está firmado?",
+   "siguiente": "xb3"
+  },
+  {
+   "id": "xb3",
+   "texto": "No espera respuesta. Corre el biombo y apaga la lámpara. Me quedo a oscuras con el expediente y con la puerta.",
+   "pensamiento": true,
+   "efectos": [
+    "medida:elena-3",
+    "bandera:elena_cerro_consulta"
+   ],
+   "final": "manuel_cierra",
+   "ambiente": "silencio_largo",
+   "anotacion": {
+    "fecha": "Valdara. El dispensario",
+    "texto": "He puesto el expediente en la mesa de Elena. No me lo ha negado. Ha apagado la lámpara.\n\n«¿Y tú qué harías con un papel que ya está firmado?»\n\nLa consulta está cerrada. No sé si esta noche contestará a la emisora."
+   }
+  },
+  {
+   "id": "f1",
+   "hablante": "ELENA",
+   "texto": "Del corazón, pone. Lo puse yo.",
+   "siguiente": "f2"
+  },
+  {
+   "id": "f2",
+   "hablante": "ELENA",
+   "texto": "Tenía la pierna gris hasta la rodilla. En el 84 se le murió todo lo que tenía vivo en aquel sótano. ¿Te vale?",
+   "final": "manuel_murio",
+   "anotacion": {
+    "fecha": "Valdara. El dispensario",
+    "texto": "«Del corazón, pone. Lo puse yo.»\n\nEl abuelo tenía la pierna gris hasta la rodilla. En el 84 se le murió todo lo que tenía vivo en el sótano.\n\nNo me ha dicho qué tenía vivo. No se lo he preguntado."
+   }
+  },
+  {
+   "id": "y1",
+   "hablante": "ELENA",
+   "texto": "En el 79 yo tenía treinta años y una plaza que no era mía.",
+   "siguiente": "y2"
+  },
+  {
+   "id": "y2",
+   "hablante": "ELENA",
+   "texto": "Tres certificados. La hora y la causa me las dieron hechas. Yo puse la letra.",
+   "siguiente": "y3"
+  },
+  {
+   "id": "y3",
+   "hablante": "ELENA",
+   "texto": "¿Y tú qué harías con un papel que ya está firmado?",
+   "final": "manuel_79",
+   "anotacion": {
+    "fecha": "Valdara. El dispensario",
+    "texto": "Le he preguntado por el 79. Tres certificados con la hora y la causa dictadas; ella puso la letra.\n\nNo fue grisú. Y el abuelo andaba en medio.\n\n«¿Y tú qué harías con un papel que ya está firmado?» No he contestado."
+   }
+  },
+  {
+   "id": "d1",
+   "hablante": "ELENA",
+   "texto": "¿Para una pierna?",
+   "siguiente": "d2"
+  },
+  {
+   "id": "d2",
+   "texto": "Me mira la mía, y luego la puerta, como si detrás hubiera otra.",
+   "pensamiento": true,
+   "siguiente": "d3"
+  },
+  {
+   "id": "d3",
+   "hablante": "ELENA",
+   "texto": "Una. No la pierdas, y no se la des al primero que cojee, que aquí cojea medio pueblo.",
+   "final": "manuel_dosis",
+   "anotacion": {
+    "fecha": "Valdara. El dispensario",
+    "texto": "Elena me ha dado una ampolla. «No se la des al primero que cojee.»\n\nHa entendido para quién era antes que yo. Yo todavía no lo sé."
+   }
+  },
+  {
+   "id": "n1",
+   "texto": "No pregunto. Ella deja quieto el termómetro.",
+   "pensamiento": true,
+   "siguiente": "n2"
+  },
+  {
+   "id": "n2",
+   "hablante": "ELENA",
+   "texto": "Gracias.",
+   "final": "manuel_callo"
+  },
+  {
+   "id": "nada",
+   "hablante": "ELENA",
+   "texto": "Hoy no tengo nada para ti. Ni tú para mí, ¿no?",
+   "origen": "TRAS EL BIOMBO",
+   "final": "nada"
+  },
+  {
+   "id": "inf1",
+   "texto": "La lámpara de gas está apagada. Hay una ventana abierta de par en par y la sala está helada.",
+   "pensamiento": true,
+   "ambiente": "niebla_rendija",
+   "siguiente": "inf2"
+  },
+  {
+   "id": "inf2",
+   "hablante": "ELENA",
+   "texto": "Pasa. No cierres, que aquí se respira mal.",
+   "origen": "TRAS EL BIOMBO",
+   "siguiente": "inf3"
+  },
+  {
+   "id": "inf3",
+   "hablante": "ELENA",
+   "texto": "Lo tuyo se cura con frío. Esta noche apagas la estufa y abres. Que te dé el aire.",
+   "origen": "TRAS EL BIOMBO",
+   "opciones": [
+    {
+     "id": "luz",
+     "texto": "[Encender su lámpara]",
+     "efectos": [
+      "bandera:elena_rehuye_luz"
+     ],
+     "siguiente": "inf4"
+    },
+    {
+     "id": "irse",
+     "texto": "[Irse]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "inf5"
+    }
+   ]
+  },
+  {
+   "id": "inf4",
+   "texto": "Prendo la mecha. La sombra del biombo da un paso atrás, fuera del círculo. Luego otro.",
+   "pensamiento": true,
+   "siguiente": "inf5"
+  },
+  {
+   "id": "inf5",
+   "texto": "En la calle, la ventana se cierra sola a mi espalda. O la cierra alguien que no quiere que la vea.",
+   "pensamiento": true,
+   "final": "infectada",
+   "anotacion": {
+    "fecha": "Valdara. El dispensario",
+    "texto": "Elena me ha recetado frío. La estufa apagada, la ventana abierta. «Que te dé el aire.»\n\nLa misma que me miraba la pierna con una linterna."
+   }
+  }
+ ]
+}

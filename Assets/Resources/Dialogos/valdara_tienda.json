@@ -1,0 +1,628 @@
+{
+ "id": "valdara_tienda",
+ "_nota": "D08 del guion maestro: Remedios en la tienda de ultramarinos, jueves a sábado. Imagen tienda_remedios (la reja del mostrador, una vela, un transistor; de Remedios, las manos y el humo); _cerrada con las llaves (Remedios acogida en la cabaña) y _infectada (la vela apagada). Versión por el sitio de degradacion.json (contexto sitio:tienda). Aperturas de la ficha en su orden: acogida (otra decisión: qué hacer con la tienda), remedios_fuera, no_freno, fred_dentro_d1, ninguna. PASADO_DANIEL: Daniel le dice «señora Remedios»; si paga lo justo, el duro de regaliz del 72 (d_marcha). Fondo: con trato justo o las galletas, p_grisu (Anselmo); si ya tenía p_grisu o el expediente, p_firma (el sobre); el sábado, p_fuga (los conejos de la calle de la Fuente). La copia del expediente de Anselmo, si el rasgo de semilla copia_expediente la pone en sus manos, la da al nombrar a Anselmo después de ella (bandera copia_anselmo; la lee D12). Cantidades de «llevarse lo que quiera» y de la venta al doble: de este hilo. Lee: remedios dentro/infectada (sitio), remedios_fuera, no_freno, fred_dentro_d1, pieza p_grisu, tiene_expediente, arranco_esquela, d_marcha, rasgo copia_expediente, día, leña. Escribe: fiado_remedios, galletas_remedios, copia_anselmo, tienda_decidida, tienda_abierta_todos, remedios_rehuye_luz, d_marcha, piezas p_grisu, p_firma, p_fuga. Parada: 1 al entrar. Gramática nueva del hilo caminos.",
+ "imagen": "tienda_remedios",
+ "inicio": "entra",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "entra",
+   "texto": "La campanilla de la puerta suena como si hiciera años. Dentro, la reja del mostrador y una vela; el transistor dice el tiempo de otra provincia.",
+   "pensamiento": true,
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ],
+   "siguiente": "version"
+  },
+  {
+   "id": "version",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:sitio:tienda==llaves"
+     ],
+     "siguiente": "k1"
+    },
+    {
+     "condiciones": [
+      "contexto:sitio:tienda==a_oscuras"
+     ],
+     "siguiente": "inf1"
+    }
+   ],
+   "siguiente": "ap"
+  },
+  {
+   "id": "ap",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:remedios_fuera"
+     ],
+     "siguiente": "af1"
+    },
+    {
+     "condiciones": [
+      "bandera:no_freno"
+     ],
+     "siguiente": "anf"
+    },
+    {
+     "condiciones": [
+      "bandera:fred_dentro_d1"
+     ],
+     "siguiente": "afd"
+    }
+   ],
+   "siguiente": "a0"
+  },
+  {
+   "id": "a0",
+   "hablante": "REMEDIOS",
+   "texto": "¿El nieto de Manuel? A ver que te vea.",
+   "origen": "TRAS LA REJA",
+   "siguiente": "a0b"
+  },
+  {
+   "id": "a0b",
+   "texto": "Acerca la vela a la reja. Unas manos con anillo de casada, sin quitarse el Celtas de la boca.",
+   "pensamiento": true,
+   "siguiente": "a0c"
+  },
+  {
+   "id": "a0c",
+   "hablante": "DANIEL",
+   "texto": "Buenos días, señora Remedios.",
+   "siguiente": "a0d"
+  },
+  {
+   "id": "a0d",
+   "hablante": "REMEDIOS",
+   "texto": "Señora Remedios. Eso ya no me lo llama nadie desde que te fuiste en el coche de las siete.",
+   "origen": "TRAS LA REJA",
+   "siguiente": "esquela"
+  },
+  {
+   "id": "anf",
+   "hablante": "REMEDIOS",
+   "texto": "La furgoneta del guarda tiene prisa, por lo visto. Se ha oído pasar por la carretera sin frenar.",
+   "origen": "TRAS LA REJA",
+   "siguiente": "esquela"
+  },
+  {
+   "id": "afd",
+   "hablante": "REMEDIOS",
+   "texto": "Me han dicho que tienes a Fred arriba. Bien hecho, hijo.",
+   "origen": "TRAS LA REJA",
+   "siguiente": "afd2"
+  },
+  {
+   "id": "afd2",
+   "texto": "Antes de que pida nada, pone un paquete de velas y una lata de sardinas encima del mostrador.",
+   "pensamiento": true,
+   "efectos": [
+    "recurso:comida+1"
+   ],
+   "siguiente": "esquela"
+  },
+  {
+   "id": "esquela",
+   "hablante": "REMEDIOS",
+   "texto": "La esquela de tu abuelo la pagué yo. Ya me han dicho dónde ha ido a parar.",
+   "origen": "TRAS LA REJA",
+   "condiciones": [
+    "bandera:arranco_esquela"
+   ],
+   "siguiente": "trato"
+  },
+  {
+   "id": "trato",
+   "hablante": "REMEDIOS",
+   "texto": "Tú dirás. Pan no hay, que el horno es eléctrico. Latas y pilas, las que quieras pagar.",
+   "origen": "TRAS LA REJA",
+   "variantes": [
+    {
+     "condiciones": [
+      "contexto:pueblo:dia>=2"
+     ],
+     "texto": "Tú dirás. Dinero ya no quiero, que eso ya no vale. Latas y pilas, por lo que traigas."
+    }
+   ],
+   "opciones": [
+    {
+     "id": "pagar",
+     "texto": "Le pago lo que sea",
+     "condiciones": [
+      "contexto:pueblo:dia==1"
+     ],
+     "efectos": [
+      "recurso:comida+2",
+      "recurso:pilas+1",
+      "medida:pueblo+1",
+      "bandera:remedios_trato_justo"
+     ],
+     "siguiente": "pg1"
+    },
+    {
+     "id": "fiado",
+     "texto": "Apúntemelo",
+     "efectos": [
+      "recurso:comida+3",
+      "recurso:pilas+2",
+      "bandera:fiado_remedios"
+     ],
+     "siguiente": "fi1"
+    },
+    {
+     "id": "trueque",
+     "texto": "Leña por pilas",
+     "condiciones": [
+      "recurso:lena>=1"
+     ],
+     "efectos": [
+      "recurso:lena-1",
+      "recurso:pilas+2"
+     ],
+     "siguiente": "tr1"
+    },
+    {
+     "id": "verla",
+     "texto": "Solo venía a verla",
+     "efectos": [
+      "medida:pueblo+1",
+      "bandera:remedios_trato_justo"
+     ],
+     "siguiente": "ve1"
+    }
+   ]
+  },
+  {
+   "id": "pg1",
+   "hablante": "REMEDIOS",
+   "texto": "Lo justo. Como tu abuelo, que contaba las perras dos veces.",
+   "origen": "TRAS LA REJA",
+   "siguiente": "pg2"
+  },
+  {
+   "id": "pg2",
+   "hablante": "REMEDIOS",
+   "texto": "Y tú me debes un duro de regaliz desde el 72. No te creas que se me ha olvidado.",
+   "origen": "TRAS LA REJA",
+   "efectos": [
+    "bandera:d_marcha"
+   ],
+   "siguiente": "galletas"
+  },
+  {
+   "id": "fi1",
+   "hablante": "REMEDIOS",
+   "texto": "Aquí se fía a los de casa. Tú no sé todavía si eres de casa.",
+   "origen": "TRAS LA REJA",
+   "siguiente": "fi2"
+  },
+  {
+   "id": "fi2",
+   "texto": "Lo apunta igual, en un cuaderno de tapas azules, debajo de nombres que llevan tachados desde el verano.",
+   "pensamiento": true,
+   "siguiente": "galletas"
+  },
+  {
+   "id": "tr1",
+   "texto": "Le paso un tronco por debajo de la reja. Lo sopesa como si fuera un pollo.",
+   "pensamiento": true,
+   "siguiente": "tr2"
+  },
+  {
+   "id": "tr2",
+   "hablante": "REMEDIOS",
+   "texto": "Seco. Bueno. Esto vale más que tu dinero.",
+   "origen": "TRAS LA REJA",
+   "siguiente": "galletas"
+  },
+  {
+   "id": "ve1",
+   "hablante": "REMEDIOS",
+   "texto": "¿A verme? Pues ya me has visto. Vieja y con la luz de una vela.",
+   "origen": "TRAS LA REJA",
+   "siguiente": "galletas"
+  },
+  {
+   "id": "galletas",
+   "hablante": "REMEDIOS",
+   "texto": "Toma. Galletas María, que se me ablandan con esta humedad.",
+   "origen": "TRAS LA REJA",
+   "opciones": [
+    {
+     "id": "acepta",
+     "texto": "Gracias, señora Remedios",
+     "efectos": [
+      "bandera:galletas_remedios"
+     ],
+     "siguiente": "fondo"
+    },
+    {
+     "id": "rechaza",
+     "texto": "No hace falta",
+     "siguiente": "fin_rechaza"
+    }
+   ]
+  },
+  {
+   "id": "fin_rechaza",
+   "hablante": "REMEDIOS",
+   "texto": "Como quieras. Tu abuelo tampoco cogía nada. Así le fue.",
+   "origen": "TRAS LA REJA",
+   "final": "trato",
+   "anotacion": {
+    "fecha": "Valdara. La tienda",
+    "texto": "Remedios despacha tras una reja, con una vela. Me ha conocido antes de que dijera nada.\n\nLe he dicho que no a unas galletas. «Tu abuelo tampoco cogía nada. Así le fue.»"
+   }
+  },
+  {
+   "id": "fondo",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:pueblo:dia>=3"
+     ],
+     "siguiente": "fu1"
+    },
+    {
+     "condiciones": [
+      "pieza:p_grisu"
+     ],
+     "siguiente": "fm1"
+    },
+    {
+     "condiciones": [
+      "bandera:tiene_expediente"
+     ],
+     "siguiente": "fm1"
+    }
+   ],
+   "siguiente": "fg1"
+  },
+  {
+   "id": "fg1",
+   "hablante": "REMEDIOS",
+   "texto": "Ahora dirán gas. En el 79 dijeron grisú.",
+   "origen": "TRAS LA REJA",
+   "siguiente": "fg2"
+  },
+  {
+   "id": "fg2",
+   "hablante": "REMEDIOS",
+   "texto": "A Anselmo no lo sacaron. Se fue andando. Yo le vi la espalda.",
+   "origen": "TRAS LA REJA",
+   "efectos": [
+    "pieza:p_grisu"
+   ],
+   "opciones": [
+    {
+     "id": "anselmo",
+     "texto": "¿Anselmo?",
+     "siguiente": "an1"
+    },
+    {
+     "id": "callar",
+     "texto": "[No decir nada]",
+     "siguiente": "fin_grisu"
+    }
+   ]
+  },
+  {
+   "id": "fin_grisu",
+   "texto": "No pregunto. Ella da una calada larga y la vela tiembla.",
+   "pensamiento": true,
+   "final": "grisu",
+   "anotacion": {
+    "fecha": "Valdara. La tienda",
+    "texto": "Remedios: «A Anselmo no lo sacaron. Se fue andando. Yo le vi la espalda.»\n\nEn el 79 dijeron grisú. Ahora dicen gas.\n\nMe ha dado galletas. No se lo he preguntado."
+   }
+  },
+  {
+   "id": "an1",
+   "hablante": "REMEDIOS",
+   "texto": "Mi marido. Bajaba a la siete con tu abuelo, y con Fred.",
+   "origen": "TRAS LA REJA",
+   "siguiente": "an2"
+  },
+  {
+   "id": "an2",
+   "desvios": [
+    {
+     "condiciones": [
+      "rasgo:copia_expediente==remedios"
+     ],
+     "siguiente": "cp1"
+    }
+   ],
+   "siguiente": "an3"
+  },
+  {
+   "id": "an3",
+   "hablante": "REMEDIOS",
+   "texto": "Le guardé la cena caliente hasta la Candelaria. Luego ya no.",
+   "origen": "TRAS LA REJA",
+   "final": "anselmo",
+   "anotacion": {
+    "fecha": "Valdara. La tienda",
+    "texto": "Anselmo era el marido de Remedios. Bajaba a la siete con el abuelo y con Fred. En el 79 no lo sacaron: se fue andando hacia el monte.\n\nLe guardó la cena caliente hasta la Candelaria."
+   }
+  },
+  {
+   "id": "cp1",
+   "texto": "Abre un cajón bajo el mostrador y pasa por la reja un papel doblado en cuatro, amarillo de los bordes.",
+   "pensamiento": true,
+   "siguiente": "cp2"
+  },
+  {
+   "id": "cp2",
+   "hablante": "REMEDIOS",
+   "texto": "Del ayuntamiento. Lo de Anselmo, nada más. Me lo dio una mano amiga y yo ya no lo leo.",
+   "origen": "TRAS LA REJA",
+   "efectos": [
+    "bandera:copia_anselmo",
+    "pieza:p_grisu"
+   ],
+   "final": "copia",
+   "anotacion": {
+    "fecha": "Valdara. La tienda",
+    "texto": "Remedios me ha dado una copia del expediente de Anselmo, su marido. Solo su hoja.\n\n«Desaparecido en el interior.» Y ella le vio la espalda, andando hacia el monte.\n\nLo demás estará en el archivo del ayuntamiento, si sigue allí."
+   }
+  },
+  {
+   "id": "fm1",
+   "hablante": "REMEDIOS",
+   "texto": "Tú ya sabes lo del 79. Se te ve en la cara, como a él.",
+   "origen": "TRAS LA REJA",
+   "siguiente": "fm2"
+  },
+  {
+   "id": "fm2",
+   "hablante": "REMEDIOS",
+   "texto": "El sobre de la empresa me lo trajo tu abuelo. No me miró.",
+   "origen": "TRAS LA REJA",
+   "efectos": [
+    "pieza:p_firma"
+   ],
+   "siguiente": "fm3"
+  },
+  {
+   "id": "fm3",
+   "texto": "Cobró. Firmó callar. Y el que le llevó el dinero a casa fue el abuelo, con la gorra en la mano.",
+   "pensamiento": true,
+   "final": "sobre",
+   "anotacion": {
+    "fecha": "Valdara. La tienda",
+    "texto": "«El sobre de la empresa me lo trajo tu abuelo. No me miró.»\n\nRemedios cobró por callar lo de Anselmo. El dinero se lo llevó el abuelo a casa.\n\nEl abuelo estaba dentro. Del todo."
+   }
+  },
+  {
+   "id": "fu1",
+   "hablante": "REMEDIOS",
+   "texto": "En el 84 se le murieron los conejos a media calle de la Fuente. Todos, en una noche.",
+   "origen": "TRAS LA REJA",
+   "siguiente": "fu2"
+  },
+  {
+   "id": "fu2",
+   "hablante": "REMEDIOS",
+   "texto": "Tu abuelo vivía en la Fuente. No dijo nada, y le dejamos no decir.",
+   "origen": "TRAS LA REJA",
+   "efectos": [
+    "pieza:p_fuga"
+   ],
+   "final": "fuga",
+   "anotacion": {
+    "fecha": "Valdara. La tienda",
+    "texto": "Remedios, el sábado: en el 84 se murieron todos los conejos de media calle de la Fuente en una noche.\n\nEl abuelo vivía en la Fuente.\n\n«No dijo nada, y le dejamos no decir.»"
+   }
+  },
+  {
+   "id": "af1",
+   "hablante": "REMEDIOS",
+   "texto": "Tu abuelo me habría abierto.",
+   "origen": "TRAS LA REJA",
+   "siguiente": "af2"
+  },
+  {
+   "id": "af2",
+   "texto": "No acerca la vela. Las manos se quedan en la sombra, contando monedas que no son mías.",
+   "pensamiento": true,
+   "siguiente": "af3"
+  },
+  {
+   "id": "af3",
+   "hablante": "REMEDIOS",
+   "texto": "Al doble. Y no preguntes, que no estoy para cuentos.",
+   "origen": "TRAS LA REJA",
+   "opciones": [
+    {
+     "id": "pagar_f",
+     "texto": "Lo que pida",
+     "condiciones": [
+      "contexto:pueblo:dia==1"
+     ],
+     "efectos": [
+      "recurso:comida+1"
+     ],
+     "siguiente": "aff"
+    },
+    {
+     "id": "trueque_f",
+     "texto": "Dos de leña por pilas",
+     "condiciones": [
+      "recurso:lena>=2"
+     ],
+     "efectos": [
+      "recurso:lena-2",
+      "recurso:pilas+2"
+     ],
+     "siguiente": "aff"
+    },
+    {
+     "id": "irse_f",
+     "texto": "[Irse]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "aff_irse"
+    }
+   ]
+  },
+  {
+   "id": "aff",
+   "texto": "Despacha sin una palabra. La campanilla suena igual al salir, como si no hubiera entrado nadie.",
+   "pensamiento": true,
+   "final": "fuera",
+   "anotacion": {
+    "fecha": "Valdara. La tienda",
+    "texto": "«Tu abuelo me habría abierto.» Remedios me ha cobrado el doble y no me ha mirado.\n\nLa noche que llamó a mi puerta, yo no abrí."
+   }
+  },
+  {
+   "id": "aff_irse",
+   "texto": "Me voy sin comprar. La vela no se ha movido en todo el rato.",
+   "pensamiento": true,
+   "final": "fuera_irse"
+  },
+  {
+   "id": "k1",
+   "texto": "La persiana a medio bajar y una nota con chincheta: «Cerrado por enfermedad». La letra es de Remedios, y Remedios está en mi cocina.",
+   "pensamiento": true,
+   "imagen": "tienda_remedios_cerrada",
+   "siguiente": "k2"
+  },
+  {
+   "id": "k2",
+   "texto": "Me dio las llaves anoche, envueltas en un pañuelo. «Coge lo que haga falta, hijo.» Dentro huele a lentejas y a lejía.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "llevar",
+     "texto": "[Llevarme lo que haga falta]",
+     "efectos": [
+      "recurso:comida+3",
+      "recurso:pilas+2",
+      "bandera:tienda_decidida"
+     ],
+     "siguiente": "k_llevar"
+    },
+    {
+     "id": "abrir",
+     "texto": "[Dejarla abierta para todos]",
+     "efectos": [
+      "medida:pueblo+2",
+      "bandera:tienda_abierta_todos",
+      "bandera:tienda_decidida"
+     ],
+     "siguiente": "k_abrir"
+    },
+    {
+     "id": "cerrar",
+     "texto": "[Cerrar y no tocar nada]",
+     "efectos": [
+      "bandera:tienda_decidida"
+     ],
+     "siguiente": "k_cerrar"
+    }
+   ]
+  },
+  {
+   "id": "k_llevar",
+   "texto": "Latas, pilas, un saco pequeño de garbanzos. Lo apunto en su cuaderno azul, debajo de los fiados, con mi nombre.",
+   "pensamiento": true,
+   "final": "llaves_llevar",
+   "anotacion": {
+    "fecha": "Valdara. La tienda",
+    "texto": "Remedios está en la cabaña y me dio las llaves. He cogido latas y pilas y lo he apuntado en su cuaderno, con mi nombre.\n\nQue conste. No sé para quién."
+   }
+  },
+  {
+   "id": "k_abrir",
+   "texto": "Subo la persiana y quito la nota. Antes de llegar a la furgoneta ya hay dos mujeres en la puerta, mirando dentro sin atreverse.",
+   "pensamiento": true,
+   "final": "llaves_abierta",
+   "anotacion": {
+    "fecha": "Valdara. La tienda",
+    "texto": "He dejado la tienda de Remedios abierta para quien la necesite. Con sus llaves y sin preguntarle.\n\nSe lo diré esta noche. O no hará falta: en Valdara se sabe todo antes de cenar."
+   }
+  },
+  {
+   "id": "k_cerrar",
+   "texto": "Echo la llave. La nota se queda como estaba: «Cerrado por enfermedad». No pone de quién.",
+   "pensamiento": true,
+   "final": "llaves_cerrada"
+  },
+  {
+   "id": "inf1",
+   "texto": "La vela está apagada y nadie la enciende. Detrás de la reja, la tienda a oscuras, y unas manos quietas encima del mostrador.",
+   "pensamiento": true,
+   "imagen": "tienda_remedios_infectada",
+   "ambiente": "silencio_largo",
+   "siguiente": "inf2"
+  },
+  {
+   "id": "inf2",
+   "hablante": "REMEDIOS",
+   "texto": "Anselmo está arriba, en Las Peñas. No ha cenado desde el miércoles, el pobre.",
+   "origen": "TRAS LA REJA",
+   "siguiente": "inf3"
+  },
+  {
+   "id": "inf3",
+   "hablante": "REMEDIOS",
+   "texto": "Acompáñame a subirle la cena. Tú tienes furgoneta, y de noche se sube mejor.",
+   "origen": "TRAS LA REJA",
+   "opciones": [
+    {
+     "id": "vela",
+     "texto": "Encienda la vela, señora Remedios",
+     "efectos": [
+      "bandera:remedios_rehuye_luz"
+     ],
+     "siguiente": "inf_vela"
+    },
+    {
+     "id": "comprar",
+     "texto": "Deme lo que tenga",
+     "efectos": [
+      "recurso:comida+2"
+     ],
+     "siguiente": "inf_compra"
+    },
+    {
+     "id": "irse",
+     "texto": "[Irse]",
+     "efectos": [
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "inf_fin"
+    }
+   ]
+  },
+  {
+   "id": "inf_vela",
+   "texto": "Le paso el mechero por la reja. Las manos se retiran a la sombra, despacio, y no vuelven.",
+   "pensamiento": true,
+   "siguiente": "inf_fin"
+  },
+  {
+   "id": "inf_compra",
+   "texto": "Me pasa latas frías y una barra de pan del miércoles. El hornillo, la leche, el café: eso no. «Lo caliente no se vende.»",
+   "pensamiento": true,
+   "siguiente": "inf_fin"
+  },
+  {
+   "id": "inf_fin",
+   "texto": "Al salir, la campanilla no suena. Alguien la ha sujetado con un trapo.",
+   "pensamiento": true,
+   "final": "infectada",
+   "anotacion": {
+    "fecha": "Valdara. La tienda",
+    "texto": "Remedios, a oscuras, me ha hablado de Anselmo como si estuviera vivo. Que suba con ella a Las Peñas a llevarle la cena. De noche.\n\nAnselmo se fue al monte en el 79."
+   }
+  }
+ ]
+}
