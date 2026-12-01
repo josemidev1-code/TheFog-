@@ -33,6 +33,8 @@ namespace TheFog.Cabana
         public static string Destino { get { return EnCurso ? Instancia.escena : null; } }
         /// <summary>«ida» o «vuelta» del viaje en curso; null si no hay viaje.</summary>
         public static string Sentido { get { return EnCurso ? Instancia.sentido : null; } }
+        /// <summary>Hilo música: cuánto negro hay ahora (0 = se ve el juego, 1 = negro); la radio de la furgoneta suena con él.</summary>
+        public static float Negro { get { return EnCurso ? Instancia.negro : 0f; } }     // Hilo música:
         /// <summary>Segundos reales que duró el último viaje (para las pruebas).</summary>
         public static float UltimaDuracion { get; private set; }
 

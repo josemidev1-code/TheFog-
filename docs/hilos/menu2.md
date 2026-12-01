@@ -1,4 +1,4 @@
-# Hilo menú 2 (rama `claude/desarrollo`, 2/12/2026)
+# Hilo menú 2 (rama `claude/desarrollo`, 2/12/2026; ampliado el mismo día con el sonido de la lámpara, la niebla y el ambiente)
 
 Petición de Josemi: secuencia de logos al abrir el juego, el menú principal con el diseño de su imagen (escritorio a
 oscuras, flexo, monitor de tubo), un poco de vida que no esté pasando todo el rato, música de tensión y tristeza y
@@ -9,7 +9,7 @@ sonidos de ordenador antiguo. Sustituye al menú de la torre en la niebla. **El 
 |---|---|
 | Código escrito | Todo lo de este informe |
 | Compilado | Contra los esbozos de `tools/menu/ComprobarUnity` (0 errores). No es el compilador de Unity |
-| Probado fuera de Unity | `tools/menu/PruebaGuardado`: la vida del escritorio (`VidaEscritorio`) durante 20 h simuladas con 20 semillas: la lámpara y la niebla nunca a la vez, separación, duraciones, de 1 a 3 chasquidos por fallo. Maquetas en Python con las fuentes reales para comprobar medidas (la lista y OPCIONES caben en el monitor; la revelación del logo de Tronkstudios se llena pareja) |
+| Probado fuera de Unity | `tools/menu/PruebaGuardado`, con el bloque `escritorio` real de `menu.json`: la vida del escritorio (`VidaEscritorio`) durante 20 h simuladas con 20 semillas (la lámpara y la niebla nunca a la vez, separación, duraciones, de 1 a 3 chasquidos por fallo) y el ambiente (`AmbienteEscritorio`) durante 60 h: nunca dos a la vez, nunca el mismo seguido, cada uno respeta su espera, ninguno empieza con la niebla pasando, todos llegan a sonar y hay silencios de más de 40 s. Maquetas en Python con las fuentes reales para comprobar medidas (la lista y OPCIONES caben en el monitor; la revelación del logo de Tronkstudios se llena pareja) |
 | Probado en Unity | **Nada.** Ni Play, ni aspecto, ni sonido, ni mando |
 
 `bash tools/menu/comprobar.sh` acaba en `TODO BIEN`.
@@ -44,10 +44,23 @@ sonidos de ordenador antiguo. Sustituye al menú de la torre en la niebla. **El 
    **Un hilo de niebla** cada 40–90 s, durante 6–12 s: o cruza despacio una parte del escritorio (por delante, debajo
    del monitor) o sube junto al cigarro, fino y semitransparente, y se deshace abriéndose. Nunca la lámpara y la niebla a
    la vez, y al menos 4 s entre una y otra. Nada pisa el texto del monitor.
-6. **Sonidos**: tecla suave al moverse por las opciones (también al pasar el ratón o cambiar un valor), tecla firme y
-   pitido corto y grave del altavoz interno al aceptar, otra tecla más grave al volver. El menú no tiene director de
+6. **Sonidos**: al entrar en otra opción, con teclado, mando o ratón (solo al pasar a una opción nueva, no mientras el
+   ratón se mueve dentro de la misma; también en OPCIONES, las preguntas, VOLVER de los créditos y el pie de los avisos),
+   el mismo «blip» seco y grave del altavoz interno (45 ms, generado por código, con el tono variando ±3,5 % para que no
+   canse). Al aceptar, tecla firme y pitido corto y grave; al volver, una tecla más grave. El menú no tiene director de
    silencio (solo existe en las escenas de juego), así que el siseo y el ventilador no cuentan como ambiente inquietante.
-7. **Música**: callada durante los logos; después, fundido de entrada de 5 s; al empezar o continuar partida, se va con
+7. **La lámpara también se oye** (petición del 2/12): el zumbido de la bombilla, muy bajo, que se corta en cada
+   parpadeo y vuelve, con un «tink» del filamento al recuperarse; a media luz, el zumbido baja de tono un instante.
+8. **La niebla también se oye**: un soplo de aire frío casi inaudible que entra y sale con el hilo de niebla y, en
+   cuatro de cada diez, un crujido leve de la madera en algún momento de su paso, como si la casa se enfriara. Nunca un
+   golpe. Cuando el hilo sube junto al cigarro, suena el papel que se consume (si el ambiente está libre).
+9. **El ambiente de la habitación**, por debajo de la música: el reloj de pared (tic-tac lento, a ratos de 10–22 s),
+   una racha de viento contra la casa, lluvia fina en el cristal algunas veces (18–34 s), el hielo del vaso que cruje
+   cada mucho, un perro muy lejos de vez en cuando y el cigarro con el humo; debajo de todo, el siseo del monitor y el
+   ventilador. **Uno a la vez, nunca el mismo seguido**, cada uno con su espera (el perro, más de 3 minutos), huecos de
+   9–26 s entre uno y otro y, cada 3–5 sonidos, un rato de 40–80 s casi en silencio. Mientras pasa el hilo de niebla no
+   empieza ninguno. Simulado: suena alrededor del 28 % del tiempo.
+10. **Música**: callada durante los logos; después, fundido de entrada de 5 s; al empezar o continuar partida, se va con
    el fundido a negro (0,9 s) junto con el siseo y el ventilador.
 
 Todo lo que hacía el menú sigue: continuar, preguntar antes de una partida nueva, aviso de contenido antes de cada
@@ -74,6 +87,7 @@ Assets/Scripts/Menu/
   Escritorio/RuidoMenu.cs           ruido de valor con semilla fija, nubes de niebla, lectura de píxeles
   Nucleo/DatosEscritorio.cs         lo ajustable (bloque «escritorio» de menu.json)
   Nucleo/VidaEscritorio.cs          cuándo falla la lámpara y cuándo pasa la niebla (sin Unity, probado)
+  Nucleo/AmbienteEscritorio.cs      el reparto del ambiente: uno a la vez, sin repetir, con silencios (sin Unity, probado)
 Assets/Editor/Build/ConstructorMenu.cs       la escena Menu: cámara en negro con el oído y el objeto MenuPrincipal
 Assets/Editor/Build/ImportarImagenesMenu.cs  Resources/Menu y Resources/Logos: sin comprimir, sin mipmaps, legibles
 Assets/Resources/Menu/menu.json              textos nuevos y bloque «escritorio» (tiempos, volúmenes, créditos)
@@ -121,7 +135,7 @@ Sin tocar: `IEstadoPartida`, la pausa (`MenuPausa`, `PantallasMenuPausa`, `Fondo
 5. **El escritorio**: la imagen sin deformar (probar en la vista Game una proporción 4:3 y una 21:9: bandas negras).
    El texto debe caer dentro del monitor como en `menu_referencia.png`. **Ajustar a ojo** si hace falta: medidas
    `YTitulo`, `YPrimera`, `AnchoRecuadro` en `PantallasMenuMonitor.cs` y tamaños de letra en `PintorMonitor.Preparar`.
-6. W/S, ratón y mando: tecla al moverse; E/Intro: tecla firme y pitido; Esc en OPCIONES: tecla de volver. Corte de tubo
+6. W/S, ratón y mando: el «blip» al pasar a otra opción (con el ratón, solo al entrar en una nueva); E/Intro: tecla firme y pitido; Esc en OPCIONES: tecla de volver. Corte de tubo
    al cambiar de pantalla. OPCIONES: cada fila cambia (A/D, clic en la mitad izquierda o derecha de una barra, clic en
    `<` `>`), el brillo se ve, VOLVER. SI LO NECESITAS: la tarjeta del 024 en el monitor (no se cierra antes de 5 s; Esc
    sí). CRÉDITOS: los dos logos y las atribuciones; Esc, E o clic en VOLVER.
@@ -129,10 +143,14 @@ Sin tocar: `IEstadoPartida`, la pausa (`MenuPausa`, `PantallasMenuPausa`, `Fondo
    monitor y el LED no) con su chasquido, y algún hilo de niebla (por el escritorio o subiendo junto al cigarro). Nunca
    a la vez. Si se notan poco o demasiado: `menu.json → escritorio.vida` (`oscuridadMaxima`, `nieblaAlfa`). Para verlo
    antes, bajar temporalmente `lamparaCadaMin/Max` y `nieblaCadaMin/Max`.
-8. **Música**: sin `Audio/Menu/musica_menu`, la nota grave del hilo sonido, que entra tras los logos (no antes). Con el
+8. **Escuchar con cascos 5 minutos sin tocar nada**: el zumbido del flexo que se corta con cada parpadeo y el «tink»
+   al volver; el soplo con la niebla (y a veces un crujido); el reloj, el viento, la lluvia, el hielo y el perro, de uno
+   en uno y con silencios entre medias. Ninguno debe tapar la música ni sonar a la vez que otro. Para oírlos antes,
+   bajar en `menu.json → escritorio.ambiente` `primeroTras`, `huecoMin/Max` y los `cadaMin`.
+9. **Música**: sin `Audio/Menu/musica_menu`, la nota grave del hilo sonido, que entra tras los logos (no antes). Con el
    archivo puesto, la música en bucle. Al pulsar NUEVO JUEGO → aviso de contenido → aceptar: la música y el ordenador se
    van con el fundido y empieza el prólogo. Esc en el aviso de contenido: vuelve al menú sin empezar.
-9. Lo de siempre del menú (apartado 4 de `docs/hilos/guardado-menu.md`, pasos 5 a 9): continuar, nueva partida con
+10. Lo de siempre del menú (apartado 4 de `docs/hilos/guardado-menu.md`, pasos 5 a 9): continuar, nueva partida con
    partida empezada (pregunta, «No» marcado), guardado corrupto (aviso en el monitor, sin CONTINUAR), F8 semilla, volver
    al menú desde la pausa (sin logos).
 
@@ -149,14 +167,24 @@ Sin tocar: `IEstadoPartida`, la pausa (`MenuPausa`, `PantallasMenuPausa`, `Fondo
    sombra solo por distancia, menos fina.
 5. **Espacio de color**: en un proyecto Linear, la copia por RenderTexture (solo si la imagen no fuera legible) puede
    dar el mapa de luz algo más oscuro o claro. Con el importador nuevo no se usa.
-6. **Sonidos provisionales**: las teclas son `Audio/Sint/boton_clic` (tecla suave) e `interruptor_clic` (tecla firme),
+6. **Sonidos del ambiente**: de lo que había se usan `Audio/Ambiente/racha_1` y `racha_2` (viento),
+   `Audio/Real/perro_lejano_1` y `_2`, `Audio/Real/madera_cruje_1..3` (crujido con la niebla),
+   `Audio/Sint/zumbido_electrico_bucle` (zumbido del flexo) y `Audio/Inquietante/Aire/niebla_rendija_bucle` (el soplo frío:
+   es del banco de inquietantes, pero en el menú no hay director de silencio, así que no cuenta como tal). Generados por
+   código: tic-tac (el `reloj_bucle` del proyecto es un despertador a dos golpes por segundo, demasiado deprisa), lluvia
+   en el cristal, hielo del vaso, papel del cigarro y el «tink» del filamento. **Convendría grabar (CC0)**: un reloj de
+   pared de péndulo, lluvia fina en un cristal, hielo crujiendo en un vaso de whisky, un cigarro consumiéndose de cerca,
+   el crujido de una ventana de madera con el frío y una bombilla incandescente zumbando. Todo se cambia en `menu.json →
+   escritorio.sonidos` y `escritorio.ambiente` sin tocar código. Los volúmenes (0,012–0,045) están puestos a ciegas:
+   escucharlos con la música puesta y ajustar.
+7. **Sonidos provisionales**: el «blip» de selección se genera (`menu.json → seleccion*`); las teclas son `Audio/Sint/boton_clic` (volver) e `interruptor_clic` (aceptar),
    sintetizados por `tools/prepara_audio.py`; el siseo es `Audio/Sint/tele_zumbido_bucle`. El pitido, el tubo, la
    estática, el ventilador y el chasquido de la lámpara se generan por código. **Pendiente: grabaciones reales (CC0) de
    un teclado mecánico de los 80** (tecla suave, tecla firme). Se cambian en `menu.json → escritorio.sonidos` sin tocar
    código.
-7. El aviso de contenido en el monitor se acepta con espacio, Intro, E, A o clic en el pie (antes, solo espacio, Intro
+8. El aviso de contenido en el monitor se acepta con espacio, Intro, E, A o clic en el pie (antes, solo espacio, Intro
    o A), y ahora Esc vuelve atrás sin empezar.
-8. `BANDA_SONORA.md` tiene también una pista `creditos`: la pantalla de CRÉDITOS del menú no cambia de música (sigue
+9. `BANDA_SONORA.md` tiene también una pista `creditos`: la pantalla de CRÉDITOS del menú no cambia de música (sigue
    `musica_menu`). Si se quiere, es poco trabajo.
 
 ## 6. Lo que pido al coordinador

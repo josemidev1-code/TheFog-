@@ -158,6 +158,7 @@ namespace TheFog.Entorno
             string canal = d.ruleta[teleRuleta];
             var prog = ProgramacionTele.Elegir(d, canal, ctx);
             var p = new PeticionVista { titulo = d.titulo, pie = d.pie, tubo = true, tele = true };     // Hilo vistas 2: tele = el mueble
+            if (prog == null) TheFog.Sonido.MusicaMundo.Tele(null);     // Hilo música: sin programa, sin canción
             if (prog == null) { if (RetratosFog.Existe(d.nieve)) p.fondo = d.nieve; else p.imagenViva = () => PintorTele.Nieve(Time.unscaledTime); return p; }
             string img = ctx.Rellenar(prog.imagen);
             if (!RetratosFog.Existe(img) && !string.IsNullOrEmpty(prog.respaldo) && RetratosFog.Existe(ctx.Rellenar(prog.respaldo))) img = ctx.Rellenar(prog.respaldo);
@@ -173,6 +174,8 @@ namespace TheFog.Entorno
             p.linea = prog.linea;
             p.bucle = prog.apagada ? null : prog.bucle;
             p.volumenBucle = prog.volumen;
+            // Hilo música: la canción del programa (concurso, dibujos, película, himno) por el altavoz de la tele; la voz de fondo baja.
+            if (TheFog.Sonido.MusicaMundo.Tele(prog.apagada ? null : prog.id)) p.volumenBucle *= TheFog.Sonido.MusicaMundo.FactorVozTele;
             if (girando) { p.golpe = d.golpeRuleta; p.volumenGolpe = 0.45f; }
             foreach (string e in prog.efectos) TheFog.Partida.ServicioPartida.Aplicar(e);
             Debug.Log("[Vistas] Tele: canal «" + canal + "», " + prog.id + " (" + img + ")" + (p.rotulo != null ? " · «" + p.rotulo + "»" : ""));

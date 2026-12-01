@@ -16,6 +16,7 @@ namespace TheFog.Menu
         public DatosVida vida = new DatosVida();
         public DatosMusica musica = new DatosMusica();
         public DatosSonidosEscritorio sonidos = new DatosSonidosEscritorio();
+        public DatosAmbiente ambiente = new DatosAmbiente();
         public List<LineaCredito> creditos = new List<LineaCredito>();
     }
 
@@ -118,6 +119,13 @@ namespace TheFog.Menu
         public string pitidoRecurso = "";
         public string chasquidoRecurso = "";
 
+        // Al moverse por las opciones (teclado, mando o ratón al entrar en una opción nueva): un «blip» seco y grave del
+        // altavoz interno, de 30–60 ms, con una variación mínima de tono. seleccionRecurso vacío: generado por código.
+        public string seleccionRecurso = "";
+        public float seleccionVolumen = 0.07f;
+        public float seleccionFrecuencia = 240f;
+        public float seleccionDuracion = 0.045f;
+        public float seleccionVariacion = 0.035f;   // ± en el tono, para que no canse
         public float teclaVolumen = 0.16f;
         public float teclaFirmeVolumen = 0.22f;
         public float volverTono = 0.82f;           // la tecla de volver, un poco más grave
@@ -129,6 +137,20 @@ namespace TheFog.Menu
         public float siseoVolumen = 0.012f;        // casi imperceptible
         public float ventiladorVolumen = 0.028f;   // lejano
         public float fondoFundido = 3f;
+
+        // La lámpara: el zumbido de la bombilla, que se corta en cada parpadeo, y el «tink» del filamento al volver.
+        public string zumbidoRecurso = "Audio/Sint/zumbido_electrico_bucle";
+        public float zumbidoVolumen = 0.012f;
+        public float zumbidoTonoMediaLuz = 0.88f;  // a media luz, el zumbido baja de tono un instante
+        public string tinkRecurso = "";
+        public float tinkVolumen = 0.02f;
+
+        // El hilo de niebla: un soplo de aire frío que entra y sale con él y, a veces, un crujido de la madera.
+        public string soploRecurso = "Audio/Inquietante/Aire/niebla_rendija_bucle";
+        public float soploVolumen = 0.018f;
+        public string[] crujidoRecursos = { "Audio/Real/madera_cruje_1", "Audio/Real/madera_cruje_2", "Audio/Real/madera_cruje_3" };
+        public float crujidoVolumen = 0.03f;
+        public float crujidoProb = 0.4f;
     }
 
 }

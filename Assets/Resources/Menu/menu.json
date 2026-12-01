@@ -80,9 +80,28 @@
       "teclaRecurso": "Audio/Sint/boton_clic", "teclaFirmeRecurso": "Audio/Sint/interruptor_clic",
       "siseoRecurso": "Audio/Sint/tele_zumbido_bucle", "ventiladorRecurso": "", "tuboRecurso": "",
       "estaticaRecurso": "", "pitidoRecurso": "", "chasquidoRecurso": "",
+      "seleccionRecurso": "", "seleccionVolumen": 0.07, "seleccionFrecuencia": 240, "seleccionDuracion": 0.045, "seleccionVariacion": 0.035,
       "teclaVolumen": 0.16, "teclaFirmeVolumen": 0.22, "volverTono": 0.82,
       "pitidoVolumen": 0.05, "pitidoFrecuencia": 330, "pitidoDuracion": 0.085,
-      "tuboVolumen": 0.14, "estaticaVolumen": 0.06, "siseoVolumen": 0.012, "ventiladorVolumen": 0.028, "fondoFundido": 3
+      "tuboVolumen": 0.14, "estaticaVolumen": 0.06, "siseoVolumen": 0.012, "ventiladorVolumen": 0.028, "fondoFundido": 3,
+      "zumbidoRecurso": "Audio/Sint/zumbido_electrico_bucle", "zumbidoVolumen": 0.012, "zumbidoTonoMediaLuz": 0.88,
+      "tinkRecurso": "", "tinkVolumen": 0.02,
+      "soploRecurso": "Audio/Inquietante/Aire/niebla_rendija_bucle", "soploVolumen": 0.018,
+      "crujidoRecursos": ["Audio/Real/madera_cruje_1", "Audio/Real/madera_cruje_2", "Audio/Real/madera_cruje_3"],
+      "crujidoVolumen": 0.03, "crujidoProb": 0.4
+    },
+    "ambiente": {
+      "nota": "Uno a la vez, nunca el mismo seguido, con huecos de silencio y, cada 3–5 sonidos, un rato casi en silencio. Mientras pasa el hilo de niebla no empieza ninguno. recursos: de Resources (uno al azar); si no hay o no cargan, el generado «sintetico» (tictac, lluvia, hielo, cigarro, soplo). frase: en bucle durante duracionMin–duracionMax s. cadaMin: segundos antes de repetir el mismo. peso 0: solo cuando lo pide otra cosa (el cigarro, con el humo).",
+      "primeroTras": 12, "huecoMin": 9, "huecoMax": 26,
+      "descansoCadaMin": 3, "descansoCadaMax": 5, "descansoMin": 40, "descansoMax": 80,
+      "sonidos": [
+        { "id": "reloj", "recursos": [], "sintetico": "tictac", "volumen": 0.02, "frase": true, "duracionMin": 10, "duracionMax": 22, "cadaMin": 70, "peso": 3 },
+        { "id": "viento", "recursos": ["Audio/Ambiente/racha_1", "Audio/Ambiente/racha_2"], "sintetico": "soplo", "volumen": 0.045, "frase": false, "cadaMin": 50, "peso": 3 },
+        { "id": "lluvia", "recursos": [], "sintetico": "lluvia", "volumen": 0.035, "frase": true, "duracionMin": 18, "duracionMax": 34, "cadaMin": 160, "peso": 1.4 },
+        { "id": "hielo", "recursos": [], "sintetico": "hielo", "volumen": 0.03, "frase": false, "cadaMin": 200, "peso": 0.8 },
+        { "id": "perro", "recursos": ["Audio/Real/perro_lejano_1", "Audio/Real/perro_lejano_2"], "sintetico": "", "volumen": 0.018, "frase": false, "cadaMin": 220, "peso": 0.8 },
+        { "id": "cigarro", "recursos": [], "sintetico": "cigarro", "volumen": 0.012, "frase": true, "duracionMin": 3, "duracionMax": 5, "cadaMin": 30, "peso": 0 }
+      ]
     },
     "creditos": [
       { "tipo": "titulo", "texto": "CRÉDITOS" },

@@ -77,6 +77,7 @@ namespace TheFog.Sonido
             try
             {
                 Silencio.PermitirMusica(true);
+                if (DirectorMusica.PedirCierreDemo(true)) return;     // Hilo música: «cierre_demo» sustituye a la pista de la torre si existe
                 if (sonido != null) sonido.Musica(BosqueSonido.Pista.Torre, Datos.cierreVolumen, 5f);
             }
             catch (System.Exception x) { Debug.LogWarning("[Silencio] Música del cierre: " + x.Message); }
@@ -114,6 +115,7 @@ namespace TheFog.Sonido
                     Debug.Log("[Silencio] " + r);
                 };
                 Silencio.Instalar(nucleo, () => Time.time);
+                DirectorMusica.Asegurar(gameObject);     // Hilo música: el director de música vive al lado del de silencio
             }
             catch (System.Exception x) { Fallo("Awake", x); nucleo = null; }
         }

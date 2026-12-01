@@ -284,6 +284,25 @@ namespace TheFog.Entorno
             }
         }
 
+        /// <summary>
+        /// Hilo música: cuánto se oye un emisor desde «oyente» (0 si no existe, está callado o queda fuera de su alcance). Las
+        /// voces cuentan con VolumenVoces. Lo usa el director de música para apartarse de la tele y de las voces por radio.
+        /// </summary>
+        public float NivelEmisor(string id, Vector3 oyente)
+        {
+            Canal c;
+            if (string.IsNullOrEmpty(id) || !canales.TryGetValue(id, out c) || c == null || c.fuente == null || c.muriendo) return 0f;
+            float n = c.nivel * (c.voz ? Limpio(VolumenVoces) : 1f);
+            if (n <= 0f || !c.fuente.isPlaying) return 0f;
+            if (c.espacial && c.objeto != null)
+            {
+                float d = Vector3.Distance(c.objeto.transform.position, oyente), max = Mathf.Max(0.1f, c.fuente.maxDistance);
+                if (d >= max) return 0f;
+                n *= 1f - d / max;
+            }
+            return n;
+        }
+
         /// <summary>Apaga todos los emisores.</summary>
         public void ApagarTodo(float segundos = 0.4f)
         {
