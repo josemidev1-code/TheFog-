@@ -1,12 +1,151 @@
 # RELEVO — dónde está THE FOG ahora mismo
 
-**Última actualización:** 26/11/2026 (noche). Escrito por Claude (sesión con Josemi).
+**Última actualización:** 27/11/2026. Escrito por Claude (sesión con Josemi).
 
 Este archivo es lo primero que tiene que leer quien continúe el proyecto, sea una persona o una IA.
 Se actualiza **al final de cada tanda de trabajo** y se sube a GitHub con el resto de cambios.
 El detalle de cada día está en el diario: [docs/entorno/README.md](docs/entorno/README.md).
 
-## 0. LO PRIMERO (estado a 26/11, noche): Fred ya está en el juego con su modelo, probado en Play
+## 0. LO PRIMERO (estado a 27/11, noche): todo lo que pidió Josemi tiene una primera versión; NADA se ha visto en Play
+
+Josemi probó el juego y pidió arreglarlo todo: sonido, puerta, cámaras, conversación con Fred, interfaz según su
+guía (`Downloads/The_Fog_Interfaces (1).pdf`, 16 páginas) y más muebles. Hechos el 27/11: **puerta, sonido, tablet de
+cámaras, la llamada de Fred rehecha, la conversación con sus tres decisiones, parte de la interfaz de la guía y dos
+muebles**. **Nada de eso se ha visto en Play: la prueba espera a que Josemi la autorice**, y es lo primero que hay que
+hacer. Son muchos cambios sin ver: lo normal es que la primera pasada saque fallos.
+
+**Cómo probarlo, de menos a más:** `BosquePrueba.EjecutarCamaras` (2 min: la tablet), `BosquePrueba.EjecutarFinal`
+(3 min: Fred y la conversación; con `BOSQUE_FRED=manta|no|nada` las otras salidas) y `BosquePrueba.Ejecutar` (9 min:
+todo, incluida la pausa). Todas con ventana y con Unity Hub abierto.
+
+### Implementado (27/11)
+
+- **La puerta del cuartel se abría como un portón de garaje.** El constructor daba por hecho que el eje Y de la hoja
+  era el vertical; las piezas de `Cabana_Ampliada.fbx` llegan giradas 90 grados y la bisagra salía en el dintel. La
+  prueba no lo veía (Daniel pasaba por debajo). Ahora `BosqueAsentamiento.Puerta()` mide la hoja en el mundo y pone
+  la bisagra derecha, a ras de suelo y en la esquina de la cara de fuera (90 grados en la casa, 100 en la torre), y
+  `PuertaAbatible` gira siempre sobre la vertical, lleva cuerpo cinemático, **aparta a Daniel en vez de atravesarlo**
+  (si no puede, espera) y suena en su momento: pestillo al abrir, madera al encajar, portazo al cerrarse sola
+  (`CerrarDeGolpe`), cerrojo al encerrarse. Las referencias de Fred no se mueven (salen del canto de la bisagra en el
+  centro del grosor, como antes). El menú 3 comprueba ya las bisagras y la prueba de Play mide que la hoja abierta
+  tiene la misma altura que cerrada (foto `10b_puerta_abierta`).
+- **Sonido, medido** (`tools/mide_audio.py`: duración, pico, nivel medio y parecido a ruido blanco; una IA no oye).
+  Lo que Josemi llamó «un sonido blanco muy fuerte» era la nieve de la tele (ruido casi blanco a −16 dBFS, encendida
+  dentro de la casa desde que vuelve la luz hasta el final), la estática de la emisora y las pisadas «sobre hojas»;
+  los pasos iban unos 20 dB por encima del viento. Cambios en `BosqueSonido`:
+  - corrección de nivel por sonido (`ClipDe` devuelve «nivel»): nieve de tele ×0,22, estática ×0,3, tono de llamada
+    ×0,3, pitido del walkie ×0,5, etc.; lechos de viento más bajos; pasos de Daniel a 0,13–0,22 (antes 0,4–0,52);
+  - **lo que suena al otro lado de una pared se oye apagado** (`BajoTecho` + filtro paso bajo): el motor desde
+    dentro, los pasos de Fred en el porche, los lechos de fuera;
+  - **grabaciones reales CC0** en `Assets/Resources/Audio/Real/` (51 archivos, de `tools/prepara_audio_real.py`):
+    pisadas de madera y de tierra, pestillo, cierre, portazo, cerrojo, seis nudillos de una llamada real a una
+    puerta, crujidos de madera, ramas, un árbol que cruje, un perro lejos, viento de fuera y de dentro en bucle y
+    tres rachas. Si existe la grabación sustituye sola a la síntesis; borrarla devuelve el sonido antiguo;
+  - de vez en cuando cruje la casa (dentro) o un árbol, o ladra un perro lejos (fuera).
+- **Fuera la voz desconocida de la emisora** (lo pidió Josemi): la llamada del cabo se corta sola a media frase y
+  el diario ya no la menciona. También fuera la voz sintetizada lejana de después de arrancar el generador.
+- **Sin tocar:** la música (sigue un 80 % más alta), la tele sin locución (`VolumenVoces = 0`), el generador y la
+  estática siguen siendo síntesis (más bajos).
+- **Tablet de cámaras** (tarde; detalle en el diario). Sustituye al monitor con filtro CRT. Se coge en el banco de
+  la cabina cuando el cabo hace el encargo y desde entonces se abre con **C** en cualquier sitio. W/S cámara, A/D
+  pestaña (Cámaras / Avisos), **Espacio reporta**, Esc guarda. El encargo se cumple **reportando** en la cámara del
+  camino de Valdara, no mirándola; reportar a quien está parado en la pista marca `ObservoLaPista`; reportar donde
+  no hay nada es un parte en falso. Avisos con su hora, pilas, imagen limpia aclarada por un sombreador
+  (`Resources/Shaders/TabletCamara.shader`), marco dibujado en 2D. La tablet zumba en el banco al acabar la llamada:
+  hay alguien en la pista de la mina (está en el mundo, no en la pantalla; de cerca, ya no está).
+  Quien toque esto: `BosqueJuego.cs` (bloque «Tablet de cámaras»), `BosqueInterfazPantallas.DibujaTablet`,
+  `BosqueGuion` (apartado «Tablet de cámaras»), `MonitorCamaras` (el puesto del banco) y `TramoDeLaTablet` en la
+  prueba. `Modal.Monitor` conserva el nombre.
+- **La llamada de Fred, rehecha** (tarde; Josemi: «que Fred coja mejor la puerta»). Se planta de frente a la hoja y
+  da con los nudillos, con el puño cerrado, a 0,40 m del canto del pomo y a 1,32 m de alto; antes llamaba de lado, con
+  la mano abierta, casi en el canto. Detalle, medidas y orden de la cadena (con el paso nuevo `tools/fred_puno.py`) en
+  `ArtSource/Blender/Fred/LEEME.md`. La hoja abre hacia fuera y Fred está delante: antes de abrirla hay que apartarlo.
+- **La conversación con Fred** (tarde). Texto en [docs/entorno/CONVERSACION_FRED.md](docs/entorno/CONVERSACION_FRED.md):
+  **borrador de Claude, sin aprobar**; vive en `BosqueGuion` (apartado «La conversación con Fred»). E en la puerta con
+  Fred esperando abre la conversación con la hoja cerrada; lista de opciones (dos preguntas, una solo si se reportó a
+  la figura con la tablet, y tres decisiones); cada decisión tiene su secuencia, su anotación de diario y su tarjeta
+  final. Si Daniel no va a la puerta, Fred vuelve a llamar y se marcha (cuenta como no abrir). Código:
+  `BosqueJuegoFases.cs` (bloque «LA CONVERSACIÓN CON FRED»), `BosqueJuego.ActualizarConversacion`,
+  `BosqueInterfaz.Opciones`, `FredLlegada` (apartarse, volver a llamar, marcharse, entrar) y `LaPuerta` en la prueba.
+- **Interfaz según la guía** (noche; detalle en el diario): reloj ámbar arriba a la derecha, la tecla E en un
+  recuadro junto al objeto y su contorno blanco (`Resources/Shaders/Contorno.shader`), pausa con Esc (Reanudar / Salir
+  del juego) con confirmación de salida, y lectura de notas con la hoja a la izquierda y el texto a la derecha.
+  **Quedan** el mapa a lápiz y el diario como cuaderno.
+- **Muebles** (noche): aparador y cómoda, de modelos que ya estaban en el proyecto, contra la pared de la ventana. Lo
+  demás hay que pedírselo a Josemi: [docs/entorno/MODELOS_PEDIDOS.md](docs/entorno/MODELOS_PEDIDOS.md) (tablet de
+  cámaras, señal del camino de Valdara, manta, armario, butaca y cinco más).
+
+### Probado (27/11)
+
+- `bash tools/compilar_sin_unity.sh`: COMPILA.
+- Unity 6000.6.8f1 sin ventana, `BosqueBuilder.Build`: escena reconstruida y menú 3 con «RESULTADO: todo lo necesario
+  está» (incluidas las dos líneas nuevas de bisagras y la de Fred con su contacto). Registro: bisagra de la casa en
+  (9,66; 0,17; −6,46), abre 90 grados hacia fuera; la de la torre, −100.
+- Con la tablet (tarde): compila, escena reconstruida otra vez, menú 3 sin líneas FALTA (cuatro líneas nuevas de la
+  tablet y del sombreador) y volcado de las cuatro cámaras desde el editor (`docs/capturas/camaras/`).
+
+### Sin probar
+
+- **La prueba de Play entera no se ha pasado con estos cambios.** Hay que lanzarla (`BosquePrueba.Ejecutar`, 9 min,
+  toma el teclado y el ratón): comprueba la puerta nueva, la tablet y que nada se haya roto. Para repetir solo la
+  tablet hay una variante de 2 minutos: `BosquePrueba.EjecutarCamaras` (atajos F9 y F8).
+- **La tablet no se ha visto en Play:** ni el marco, ni si el sombreador aclara lo justo, ni si se distingue a Fred en
+  la pista, ni el texto a 720p. Sus tres sonidos no los ha oído nadie.
+- **La llamada nueva y la conversación no se han visto en Play.** Comprobado sin ventana: la mano toca la madera según
+  el Avatar (-1 mm), el menú 3 y las fotos del editor del sitio de Fred dentro. Las otras tres salidas de la puerta se
+  prueban con `BOSQUE_FRED=manta|no|nada` y `BosquePrueba.EjecutarFinal` (3 minutos cada una).
+- **Nadie ha oído el sonido nuevo.** Las grabaciones se eligieron por título y por medida, no de oído.
+- La puerta empujando a Daniel, el portazo de la que se cierra sola y el cerrojo: solo compilados.
+
+### Propuestas hechas a Josemi el 27/11, pendientes de que diga sí (no hay nada instalado)
+
+- **Un servidor MCP para manejar Unity desde Claude** (del catálogo: `unity-mcp` de CoplayDev, MIT, el más usado;
+  `mcp-unity` de CoderGamester, MIT; `Unity-MCP` de IvanMurzak, Apache-2.0). Es un paquete que se añade al proyecto de
+  Unity y un servidor local. Con él Claude podría entrar en Play, sacar capturas y leer la consola con el editor
+  abierto, sin lanzar cada vez la prueba entera. Sería lo que más acelera el trabajo: hoy todo lo del 27/11 está sin
+  ver. Pide instalar un paquete en el proyecto y dejar el editor abierto. Los avisos de la sección 6 siguen valiendo.
+- **Sonidos generados con `audiocraft`** (AudioGen, de Meta): el código es MIT, pero **los modelos entrenados son de
+  uso no comercial** (CC-BY-NC), pesan varios gigas y piden tarjeta gráfica. Para un juego que se quiera vender no
+  sirve tal cual. Lo más sencillo para los 35 sonidos elegidos en `AssetsDescargados/sonidos_cc0/ORIGEN.md` es que
+  Josemi los baje de Freesound con su cuenta (son CC0 y gratis); `tools/prepara_audio_real.py` es donde se enchufan.
+- **Modelos sin créditos de Tripo:** TRELLIS, TripoSR o Hunyuan3D en local (piden tarjeta gráfica potente). Probar
+  antes con una ficha corta de `MODELOS_PEDIDOS.md` y comparar con uno de Tripo.
+- **Una fuente serif cursiva libre** para el título de la pausa (hoy usa la del sistema).
+
+### Material de relevo para lo que sigue
+
+[docs/entorno/mapas_2026-11-27/LEEME.md](docs/entorno/mapas_2026-11-27/LEEME.md): siete lecturas a fondo del código
+(cámaras, interfaz, Fred, casa, prueba, sonido, puerta), el resumen de la guía de interfaces de Josemi (sus 16
+páginas están como imágenes en `TheFogJuego\referencias\guia_interfaces\`) y las notas de diseño de la tablet, los
+ajustes de Fred, la conversación, la interfaz y los muebles. Leer solo lo del bloque que se vaya a hacer.
+
+### Lo que Josemi decidió el 27/11 (para lo que sigue)
+
+- Cámaras: **tablet portátil** como en su guía (se coge en la torre, lista de cámaras, pilas, avisos, «Reportar
+  anomalía»), sin filtro CRT. Marco en 2D en la primera versión.
+- Fred: hacer **los dos ajustes** (que la mano toque la madera y enderezar la postura al llamar).
+- Conversación con Fred: **la redacta Claude** y Josemi corrige. Twine solo trae una frase de Fred y las tres
+  decisiones (el HTML está en `Documents\Twine\Stories\`, fuera del repositorio).
+- Modelos 3D: de bibliotecas gratuitas lo que haya; **lo que haya que hacer, se le pide a Josemi** con lista.
+- Sonidos: CC0 sí. **Freesound exige cuenta para descargar**: en
+  `AssetsDescargados/sonidos_cc0/ORIGEN.md` quedan apuntados 35 sonidos elegidos allí (viento de pinar, búho,
+  generador…) por si Josemi los baja a mano; `tools/prepara_audio_real.py` es donde se enchufan.
+- Herramientas de Claude instaladas a petición suya en `C:\Users\josem\Desktop\Proyectos\TheFogJuego\.claude\`
+  (fuera de este repositorio), **para usarlas al hacer el juego**:
+  - «Claude Code Game Studios»: selección de 24 agentes y 34 comandos (diseño, sonido, narrativa, interfaz, QA, Unity).
+    Sin sus guiones automáticos (hooks) ni cambios de permisos.
+  - «awesome-gamedev-agent-skills»: 29 skills y su enrutador (`gamedev-router`): las de Unity y las de sonido,
+    cámaras, diálogos, interfaz, IA, guardado, shaders, rendimiento, puzle, publicación… Quedan fuera las de otros
+    motores.
+  - «awesome-ai-game-dev-tools»: es un catálogo de 206 herramientas de IA, no un programa. Copia con índice en
+    `AssetsDescargados/awesome_ai_game_dev_tools/INDICE.md` y skill `ai-gamedev-tools` para consultarlo. Lo más
+    aprovechable: servidores MCP para manejar Unity desde Claude (`unity-mcp`, `mcp-unity`), `audiocraft` para
+    generar efectos de sonido y TRELLIS / TripoSR / Hunyuan3D para modelos sin gastar créditos de Tripo. **No hay
+    ninguna de esas herramientas instalada**: cada una se propone a Josemi antes.
+  - Las copias completas de los tres repositorios están en `AssetsDescargados/`. Ninguno se ha usado aún en el juego.
+- **Cupo de uso:** los flujos de varios agentes agotaron el cupo de la cuenta el 27/11. Trabajar en línea.
+
+## 0 quater. Estado a 26/11 (noche): Fred ya está en el juego con su modelo, probado en Play
 
 Josemi pasó el modelo de Fred el 25/11 (Tripo, 4,9 millones de triángulos). **Ya no es la silueta: la escena lleva el
 personaje con su malla, su esqueleto y sus cuatro animaciones.** Guía con la cadena de guiones y las medidas:
@@ -320,7 +459,9 @@ La versión anterior de la escena (despertar sin luz → garrafa junto a la puer
   los modelos de Josemi; la tabla dice qué archivo es cada uno) y `maqueta/` (maqueta de la cabaña en Blender para
   comprobar colocaciones sin Unity, con las mismas coordenadas que el constructor; ya incluye la tele y la encimera).
   De la primera versión: `prepara_audio.py` (genera `Assets/Resources/Audio/`), `prepara_ui.py` y `genera_mapa.py`
-  (generan `Assets/Resources/UI/`).
+  (generan `Assets/Resources/UI/`). Del 27/11: `mide_audio.py` (mide cualquier sonido: nivel y parecido a ruido
+  blanco) y `prepara_audio_real.py` (grabaciones CC0 → `Assets/Resources/Audio/Real/`; **no relanzar
+  `prepara_audio.py` sin mirar**: no toca `Real/`, pero sí rehace `Sint/`).
 - Modelos: `Assets/Models/Retro/Bosque/` (kit) y `Assets/Models/Retro/Tripo/` (hechos con Tripo).
   Las carpetas `Bosque/Corregidos` y `Bosque/Tendido` las genera el constructor; no editarlas a mano.
 - El pack original está en `ArtSource/Elbolilloduro/Vegetation/` (el `.zip` no se sube: es lo mismo comprimido).
@@ -338,10 +479,21 @@ La versión anterior de la escena (despertar sin luz → garrafa junto a la puer
 
 ## 5. Pendiente
 
+**A 27/11, por este orden** (lo decidido con Josemi está en la sección 0):
+
+0. **Pasar la prueba de Play** con la puerta, el sonido y la tablet nuevos, y que Josemi lo oiga y lo vea.
+0. ~~Tablet de cámaras con «Reportar anomalía»~~: hecha el 27/11 por la tarde, sin ver en Play.
+0. ~~Los dos ajustes de Fred y la conversación con opciones~~: hechos el 27/11 por la tarde, sin ver en Play. **Falta
+   que Josemi corrija el texto** (`docs/entorno/CONVERSACION_FRED.md`).
+0. **Interfaz según la guía:** hechos el 27/11 el reloj ámbar, el aviso junto al objeto con contorno, la pausa con
+   confirmación y las notas (sin ver en Play). **Quedan el mapa a lápiz y el diario como cuaderno.**
+0. **Muebles:** puestos dos con lo que había; la lista para Josemi está en `docs/entorno/MODELOS_PEDIDOS.md`.
+0. **Corregir con Josemi** lo que saque la prueba de Play, el texto de Fred y lo que diga al verlo y oírlo.
+
 **A 25/11, por este orden:**
 
-1. **Fred con su malla: hecho y probado en Play el 26/11** (sección 0). Quedan los ajustes de la sección 0: que
-   Josemi oiga el sonido nuevo, cerrar los 15 mm entre la mano y la hoja si se quiere, y la postura al llamar.
+1. **Fred con su malla: hecho y probado en Play el 26/11** (sección 0 quater). Quedan sus ajustes: cerrar los 15 mm
+   entre la mano y la hoja y la postura al llamar (Josemi los quiere los dos, 27/11).
 2. **La conversación con Fred, las tres decisiones y la anotación del diario** (Twine: «Fred llama», «Fred dentro»,
    «Fred fuera», «Fred se marcha»). `FredLlegada.AlTerminarLlamada` y `BosqueJuego.ObservoLaPista` ya están para eso.
 3. **Una partida a mano y con sonido** de la primera entrega (ver «Sin probar» en la sección 0).

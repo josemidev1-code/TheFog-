@@ -4,6 +4,228 @@ Escena: `Assets/Scenes/TorreDaniel.unity`. Objetivo: la torre de vigilancia, la 
 
 Las entradas van de la más reciente a la más antigua.
 
+## 27/11/2026 (tarde) — Interfaz según la guía (lo que cabe sin sistemas nuevos) y dos muebles
+
+Misma sesión. Referencia: la guía de interfaces de Josemi (páginas 2, 5, 6, 8 y 12).
+
+**Implementado**
+
+- **Reloj ámbar arriba a la derecha** (`DibujaReloj`); la hora ya no va bajo la brújula. La pista pasajera («Nueva
+  entrada en el diario [J]») baja a debajo del reloj.
+- **La tecla E en un recuadro, junto al objeto** (`DibujaAviso`): `BosqueJuego` le dice a la interfaz dónde queda en
+  pantalla el borde derecho del objeto que se ofrece usar (`avisoPunto`, en coordenadas de vista, porque la cámara
+  pinta en una textura) y el rótulo va al lado con mayúscula inicial («Coger la linterna»). Si el objeto no cabe en
+  pantalla, en el centro, donde iba antes. `ui.aviso` no cambia: la prueba lo sigue comparando.
+- **Contorno blanco del objeto que se mira** (`Resources/Shaders/Contorno.shader` y `SenalarLoQueMira` en
+  `BosqueJuegoMundo.cs`): de cada malla del objeto cuelga una copia que crece desde el centro lo mismo por cada lado y
+  enseña solo las caras de dentro, así que asoma alrededor de la silueta. No usa normales (vale para cantos vivos) y
+  su grosor depende de la distancia. No se pone en mallas fundidas en lotes estáticos.
+- **Pausa** (Esc sin ninguna pantalla abierta): para el tiempo y el sonido, niebla desde las esquinas, «PAUSA» en
+  serif cursiva y dos opciones, **Reanudar** y **Salir del juego**. «Opciones» y «Volver al menú principal» de la guía
+  no están: en el bosque no hay opciones ni menú principal. **Confirmación de salida**: «¿Salir del juego?», con
+  Cancelar marcado al abrir; Esc vuelve. En la tarjeta final, Esc o Q abren esa misma pregunta (antes la Q cerraba el
+  juego sin preguntar). Código: `BosqueJuego.AbrirPausa/ActualizarPausa`, `BosqueInterfaz.Pausa/DibujaPausa`.
+- **Lectura de notas:** la hoja mecanografiada a la izquierda, algo ladeada; a la derecha, sobre niebla, el mismo
+  texto en letra clara que baja de tamaño hasta que cabe. Pie: «[ESC] dejar de leer» (la E también cierra).
+- **Muebles** con modelos que ya estaban en el proyecto, los dos contra la pared de la ventana: el aparador de Poly
+  Haven (`painted_wooden_cabinet`) entre la mesa y el radiador, y la cómoda del pack del bosque (`Prop_drawer_01`)
+  entre la mesa y la mesilla. Llevan colisión. La cómoda hace de ropero hasta que exista el armario pedido.
+- **Lista de modelos que hay que pedirle a Josemi:** [MODELOS_PEDIDOS.md](MODELOS_PEDIDOS.md), con el formato de fichas
+  de `/asset-spec`: tablet de cámaras, señal del camino de Valdara y manta (para lo hecho hoy), armario y butaca, y
+  cinco más en corto.
+
+**Probado**
+
+- `bash tools/compilar_sin_unity.sh`: COMPILA.
+- Unity sin ventana: los dos sombreadores se importan sin errores; escena reconstruida y menú 3 con «RESULTADO: todo lo
+  necesario está» (línea nueva: `Shaders/Contorno`).
+- Fotos del editor de los dos muebles (`BosqueInforme.Capturas`): contra la pared, el aparador con el frente hacia la
+  habitación, sin pisar la mesa, las sillas ni el radiador. De la cómoda no se distingue qué cara es el frente.
+
+**Sin probar**
+
+- **Nada de la interfaz nueva se ha visto en Play**: ni el contorno (el sombreador compila, pero no se sabe cómo
+  queda), ni dónde cae la tecla junto a cada objeto, ni la pausa, ni la nota. La serif de la pausa es la del sistema
+  (Georgia o Times): el proyecto no trae ninguna serif cursiva; para dejarla fija habría que añadir una fuente libre.
+- La prueba de Play tiene un tramo nuevo para la pausa (abre, pide confirmación, cancela, reanuda); sin pasar.
+- Que Daniel pase bien junto a los muebles nuevos (la prueba anda a 0,4 m de la cómoda al ir a la cama).
+
+**Queda de este bloque:** el mapa a lápiz y el diario como cuaderno (los dos piden dibujo nuevo y, el diario, una
+letra manuscrita). Mochila, guardado, contador eléctrico, resistencia y sigilo son sistemas que no existen.
+
+## 27/11/2026 (tarde) — Fred llama de frente y con el puño; la conversación con opciones
+
+Misma sesión que la tablet. Josemi, al ver las primeras imágenes de la postura corregida: «la animación tiene que ser
+mejor, que Fred coja mejor la puerta».
+
+**Implementado**
+
+- **La llamada, rehecha** (detalle y medidas en `ArtSource/Blender/Fred/LEEME.md`). Fred se planta de frente a la
+  hoja, casi en su centro, y da con los nudillos a 0,40 m del canto del pomo, a 1,32 m de alto, con el puño cerrado
+  (forma «Puno» de la malla, `tools/fred_puno.py`) y el tronco casi derecho. Antes esperaba al lado del pomo y daba de
+  revés, con la mano abierta, a 7 cm del canto. Cambian `tools/fred_animaciones.py`, `tools/fred_exportar.py`,
+  `FredLlegada` (cierra el puño mientras llama), `FredPersonaje` (importa las formas) y `BosqueAsentamiento.Fred()`
+  (dónde espera y dónde toca; el contacto va sobre la cara de fuera de la madera).
+- **Fred sabe hacer más cosas** (`FredLlegada`): `LlamarOtraVez`, `Apartarse` (unos pasos atrás sin volverse, con el
+  ciclo de andar al revés), `Marcharse` (por «salida»: del porche al camino de Valdara, por delante de la cámara del
+  camino; avisa con `AlMarcharse`) y `PonerDentro` (aparece de pie ante la estufa). Estados nuevos: `Apartado`,
+  `Marchando`, `Dentro`. El constructor le da las referencias «Fred salida 1-4» y «Fred dentro».
+- **La conversación** (texto: [CONVERSACION_FRED.md](CONVERSACION_FRED.md), borrador de Claude para que lo corrija
+  Josemi). Con Fred esperando, E en la puerta ya no acaba la partida: empieza la conversación, **con la hoja
+  cerrada**. Apertura fija (la frase del pan y el recuerdo), y después una lista con dos preguntas que se gastan
+  («¿De dónde viene a estas horas?» y, solo si Daniel reportó a la figura con la tablet, la de la pista de la mina) y
+  las tres decisiones. W/S y E (o 1-5); E pasa a la frase siguiente. Daniel mira y no anda (`walker.sinMover`; no se
+  usa `bloqueado`).
+- **Las tres decisiones** (`BosqueJuego.Decision`: Acogido, Manta, Rechazado):
+  - *Abrir:* Fred se aparta, la puerta se abre y se le ve; fundido corto y está dentro, junto a la estufa, con la
+    puerta cerrada. Cuenta lo del camino de servicio y deja un atajo «al dorso» del mapa (anotación nueva).
+  - *Manta sin abrir:* fundido corto y sonido de ventana (no hay modelo de manta); Fred deja el recado para Salcedo,
+    tarda y se marcha.
+  - *No abrir:* Fred vuelve a llamar; misión «Prueba la radio»; en cuanto Daniel se aparta de la puerta, Fred se va.
+  - *Sin ir a la puerta:* a los 40 s vuelve a llamar y a los 80 s se marcha. Cuenta como Rechazado.
+- **Diario y final:** entrada «Jueves, 12 de noviembre. La puerta», compuesta con lo que se haya preguntado y
+  decidido; si Daniel la abre se le espera; después, fundido lento y una tarjeta por decisión. El corte seco de antes
+  solo queda para la red por tiempo.
+- **Interfaz:** `BosqueInterfaz.Opciones` (lista en el sitio del subtítulo, con triángulo y número), color propio para
+  Fred, etiqueta «AL OTRO LADO DE LA PUERTA».
+- **Prueba de Play:** el final ya no pulsa E y espera el fin: habla con Fred, comprueba la lista (la pregunta de la
+  pista sale solo si se reportó), pregunta y decide. Por defecto abre; con la variable de entorno `BOSQUE_FRED`
+  (`manta`, `no`, `nada`) prueba las otras salidas, también en la variante corta `EjecutarFinal`.
+
+**Probado**
+
+- `bash tools/compilar_sin_unity.sh`: COMPILA.
+- Blender sin ventana: puño, animaciones y exportación sin errores; miradas las tiras de la llamada y las fotos del
+  puño.
+- Unity sin ventana: `FredPersonaje.Preparar` (Avatar válido; la mano a -1 mm de la madera en los dos golpes),
+  `BosqueBuilder.Build` y menú 3 con «RESULTADO: todo lo necesario está» (líneas nuevas: el puño, «sabe por dónde
+  marcharse y dónde quedarse», contacto a 0,0 cm y 0,0 grados).
+- Fotos desde el editor (`BosqueInforme.Capturas`): el sitio de Fred ante la estufa es suelo libre, entre la silla y
+  la alfombra; el porche tiene fondo para que dé los pasos atrás.
+
+**Sin probar**
+
+- **Nada de esto se ha visto en Play**: ni la llamada nueva contra la puerta de verdad, ni el puño cerrándose, ni Fred
+  apartándose con el ciclo al revés, ni la puerta abriéndose con él delante, ni el fundido, ni la lista de opciones en
+  pantalla, ni las cuatro salidas.
+- El texto no está aprobado.
+
+## 27/11/2026 (tarde) — La tablet de cámaras sustituye al monitor con filtro
+
+Segunda tanda del día, en otra sesión. Lo decidió Josemi: tablet portátil como en su guía de interfaces (páginas 3,
+7 y 9), sin filtro CRT, con «Reportar anomalía», pestaña de avisos y pilas.
+
+**Implementado**
+
+- **Se coge y se lleva.** El puesto de cámaras sigue en el banco de la cabina (`MonitorCamaras`, hoy sobre el
+  televisor: falta el modelo de la tablet). Daniel no se la lleva hasta que el cabo le hace el encargo: antes dice
+  «Las cámaras del puesto. Hasta las seis no entro de turno», «Sin corriente las cámaras no dan imagen» o «Antes, la
+  emisora». Desde que la lleva se abre con **C** en cualquier sitio (y sale su acceso en el HUD, que late si hay
+  avisos sin ver).
+- **Dentro:** W/S (o flechas) cambian de cámara, A/D de pestaña, **Espacio reporta**, Esc o C la guardan. Con mando:
+  cruceta, gatillos de arriba, X y B. La E ya no pasa de cámara ni la Q cierra.
+- **Es una mecánica.** Mirar la cámara ya no cumple el encargo: hay que **reportar** en la del camino de Valdara
+  (tarda 1,1 s en anotarse). Reportar en la de la pista con alguien parado en ella marca `ObservoLaPista`. Reportar
+  donde no hay nada es un parte en falso («SIN CONFIRMAR», se cuenta en `PartesEnFalso`). Todo queda en la pestaña
+  **Avisos** con su hora. Daniel ya no dice lo que se ve por la cámara: fuera `CamValdara`, `CamMina1` y `CamMina2`.
+- **La tablet avisa.** Cuatro segundos después de cortarse la llamada anota «Algo ha cambiado en una cámara.
+  Revísalas» y zumba en el banco (cada 20 s hasta que Daniel la coge): desde ese momento hay alguien parado en la
+  pista de la mina. Con la tablet en la mano, vibra (se mueve en pantalla) y suena.
+- **Fred en la pista ya no depende de la pantalla.** Antes aparecía al abrir el monitor y desaparecía al cerrarlo.
+  Ahora está en el mundo desde el aviso hasta que Daniel guarda la tablet con el parte dado (`FredEnLaPista`, que se
+  mira en `Redes()`); si Daniel se acerca a menos de 24 m de la pista, ya no está.
+- **Pilas:** empiezan al 94 % y bajan un 1 % cada 24 s con la pantalla encendida; no pasan del 5 % en el prólogo.
+- **Imagen limpia.** Fuera el tinte verde, las rayas, la banda y el «03:1X REC» falso; hora de verdad
+  (`HoraTexto`). El mundo se ve alrededor, oscurecido un 36 %. La textura de la cámara sube de 320 × 180 a 392 × 220
+  (un punto de cámara = un punto del mundo a 1080p). Como de madrugada la imagen sale casi negra, pasa por un
+  sombreador nuevo, `Assets/Resources/Shaders/TabletCamara.shader`, que la aclara como una cámara de baja luz
+  (ganancia 3,2 con hombro suave), le quita el 70 % del color y la enfría un poco. Si falta, se pinta sin tocar.
+- **Marco en 2D** (primera versión): carcasa con cantos, cantoneras de goma con tornillo y agarres, dibujados con
+  cajas en `BosqueInterfazPantallas.MarcoTablet`. `Barrido()` y `Nieve()` se quedan: los usa la tele.
+- **Textos** en `BosqueGuion` (apartado «Tablet de cámaras»): los nombres de las cámaras pasan del constructor al
+  guion (`CamarasNombres`: SENDERO, CAMINO DE VALDARA, PISTA DE LA MINA, CASA DE DANI). El parte de incidencias decía
+  «Figura en CAM 03, junto a la casa» y la 03 es la pista: ahora dice «en la cámara de la casa, junto al porche».
+- **Sonidos de la tablet** (`tools/prepara_audio_tablet.py`, sintetizados): zumbido de vibración en dos pulsos
+  (−24 dBFS de media), aviso de dos tonos y error grave (−27). Una grabación en `Audio/Real/` con el mismo nombre los
+  sustituye.
+- **Volcado de las cámaras a PNG, sin interfaz:** desde el editor, `BosqueInforme.Camaras` (1280 × 720, en
+  `docs/capturas/camaras/edit_cam*.png`; con la luz de la escena, no la de la madrugada); en la prueba de Play,
+  `VolcarCamaras` (960 × 540, `cam1_sendero.png`… junto a las demás capturas, con la noche y la niebla de verdad).
+- **Atajo F8** (solo editor): deja a Daniel en la cabina con la llamada hecha. Con él, variante corta de la prueba:
+  `BosquePrueba.EjecutarCamaras` (menú 6, unos 2 minutos, escribe `primera_entrega_prueba_camaras.json`).
+- **Hueco para el modelo:** si existe `Assets/Models/Retro/Tripo/tablet_camaras/tablet_camaras.gltf`, el constructor
+  la pone tumbada en el banco, delante del monitor, y es ella lo que se coge (desaparece al llevársela). Sitio escrito
+  a ciegas: (0,22; −2,58) locales de la torre.
+
+**Probado**
+
+- `bash tools/compilar_sin_unity.sh`: COMPILA.
+- Unity sin ventana, `BosqueBuilder.Build`: escena reconstruida, sombreador importado sin errores y menú 3 con
+  «RESULTADO: todo lo necesario está» (cuatro líneas nuevas: tablet con 4 cámaras, un nombre por cámara, el puesto
+  ofrece «coger la tablet de las cámaras», `Shaders/TabletCamara`).
+- Unity sin ventana, `BosqueInforme.Camaras`: cuatro PNG. **En la del camino de Valdara no se distingue un camino**:
+  se ve la ladera con pinos. Una señal de camino («Valdara 4 km») lo arreglaría; va en la lista de modelos.
+
+**Sin probar**
+
+- **Nada de la tablet se ha visto en Play.** No se ha pasado ni la prueba entera ni la corta. En concreto no se
+  sabe: cómo queda el marco dibujado, si el sombreador aclara lo justo (los números salen de una captura antigua), si
+  el texto cabe a 720p, ni si a Fred se le distingue en la pista.
+- Los tres sonidos no los ha oído nadie.
+- El mando.
+
+**Dudas para Josemi**
+
+- ¿Daniel puede andar con la tablet levantada? Ahora se queda quieto.
+- La cuarta cámara se llama «CASA DE DANI», como en tu guía; en el resto del juego la casa es «el cuartel».
+- ¿Las pilas se cambian o se recargan en algún sitio? Ahora solo bajan.
+
+## 27/11/2026 — La puerta, que se abría como un portón, y el sonido rehecho con medidas
+
+Josemi jugó la entrega y pidió arreglarlo todo. Esta tanda: puerta y sonido. El estado y lo decidido con él, en
+[RELEVO.md](../../RELEVO.md), sección 0.
+
+**Implementado**
+
+- **Puerta del cuartel.** Giraba sobre el dintel y se levantaba como un portón: `BosqueAsentamiento.Puerta()` daba por
+  hecho que el eje Y de la hoja era el vertical y las piezas de la cabaña ampliada llegan giradas 90 grados. Ahora
+  mide la hoja en el mundo: bisagra derecha, a ras de suelo, en la esquina de la cara de fuera; 90 grados en la casa
+  (la hoja llena el hueco sin holgura) y 100 en la torre. `PuertaAbatible` gira sobre la vertical del mundo, lleva
+  Rigidbody cinemático, aparta a Daniel con `CharacterController.Move` si lo encuentra en el arco (y, si no puede,
+  espera), y tiene `Abrir`, `Cerrar`, `CerrarDeGolpe` (portazo de la que se cierra sola) y `Poner` (sin movimiento).
+  Suena el pestillo al abrir, la madera cuando la hoja encaja y el cerrojo al encerrarse (`EcharCerrojo`).
+- **Comprobaciones nuevas:** menú 3, una línea por puerta (bisagra vertical y a ras del borde inferior); prueba de
+  Play, la hoja abierta mide de alto lo mismo que cerrada, con foto `10b_puerta_abierta`.
+- **Sonido.** `tools/mide_audio.py` mide cada archivo. Resultado: nieve de la tele, ruido 0,73 de planitud a
+  −16,1 dBFS (a 0,28 de volumen dentro de la casa hasta el final de la partida); estática de radio, 0,60 a −19,8;
+  pisadas sobre hojas, 0,66 con el 74 % de la energía por encima de 3 kHz; tono de llamada de la emisora, −13,5 dBFS;
+  todas las pisadas con pico a −3 dBFS y volumen 0,4–0,52. En `BosqueSonido`: «nivel» por sonido en las tablas
+  `ClipDe`, lechos más bajos (viento 0,22 de tarde y 0,40 de madrugada), tres fuentes de pasos por turnos, filtro
+  paso bajo en las fuentes 3D, emisores y lechos de fuera según `BajoTecho` (1,1 kHz y ×0,6 tras una pared),
+  volúmenes por familia (`VolumenAmbiente`, `VolumenEfectos`, `VolumenPasos`) para el futuro menú de opciones.
+- **Grabaciones reales:** `tools/prepara_audio_real.py` (con Blender, por el decodificador) deja 51 WAV en
+  `Assets/Resources/Audio/Real/`: `paso_madera` (8), `paso_tierra` (5), `puerta_pestillo` (3), `puerta_cerrar` (5),
+  `portazo` (3), `cerrojo` (2), `nudillos` (6, partidos de una llamada real a una puerta), `madera_cruje` (3),
+  `rama` (4), `arbol_cruje`, `interruptor`, `papel` (3), `perro_lejano` (2), `viento_bosque_bucle` (57 s),
+  `viento_interior_bucle` (41 s) y `racha` (3). Origen y licencia: [ASSETS_EXTERNOS.md](ASSETS_EXTERNOS.md).
+- **Ambiente:** cada 28–70 s de madrugada cruje la casa (dentro) o un árbol, o ladra un perro lejos (fuera).
+- **Guion:** fuera la voz desconocida de la llamada (`BosqueGuion.Llamada` acaba cortándose; el diario ya no la
+  cuenta) y la voz sintetizada lejana tras arrancar el generador (ahora, el perro).
+
+**Probado**
+
+- Compila sin Unity. `BosqueBuilder.Build` sin ventana: escena reconstruida, menú 3 «todo lo necesario está».
+
+**Sin probar**
+
+- La prueba de Play entera con estos cambios. Nadie ha oído nada: las grabaciones se eligieron por título y medida.
+
+**Tropiezos**
+
+- Freesound y Kenney rechazan las descargas automáticas (Freesound pide cuenta). Lo bajado es de OpenGameArt y
+  Wikimedia Commons. Quedan apuntados 35 sonidos de Freesound por si Josemi los baja a mano.
+- Dos flujos de agentes en paralelo agotaron el cupo de uso de la cuenta a media sesión.
+
 ## 26/11/2026 (noche) — Fred, con su modelo, en el juego (probado en Play); sonido retocado
 
 Guía con el detalle y las medidas: [ArtSource/Blender/Fred/LEEME.md](../../ArtSource/Blender/Fred/LEEME.md).

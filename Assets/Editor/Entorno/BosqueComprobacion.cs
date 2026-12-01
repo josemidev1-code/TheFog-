@@ -82,12 +82,16 @@ namespace TheFog.EditorTools.Entorno
             Objeto(todos, "Mesa");
             ConAccionable(todos, "Interruptor", "interruptor");
             var mon = todos.Select(t => t.GetComponent<MonitorCamaras>()).FirstOrDefault(m => m != null);
-            if (mon == null) Linea(false, "Monitor de cámaras", "no hay ninguno en la escena");
+            if (mon == null) Linea(false, "Puesto de cámaras (de donde se coge la tablet)", "no hay ninguno en la escena");
             else
             {
                 int n = mon.camaras != null ? mon.camaras.Count(c => c != null) : 0;
-                Linea(n >= 4 && mon.camValdara >= 0 && mon.camMina >= 0, "Monitor con 4 cámaras (camino de Valdara y pista de la mina señaladas)",
+                Linea(n >= 4 && mon.camValdara >= 0 && mon.camMina >= 0, "Tablet con 4 cámaras (camino de Valdara y pista de la mina señaladas)",
                     "tiene " + n + " cámaras, camValdara = " + mon.camValdara + ", camMina = " + mon.camMina + " (escena sin reconstruir: menú 2)");
+                Linea(n == BosqueGuion.CamarasNombres.Length, "Un nombre por cámara en BosqueGuion.CamarasNombres",
+                    "hay " + n + " cámaras y " + BosqueGuion.CamarasNombres.Length + " nombres: la tablet enseñaría los del constructor");
+                Linea(mon.rotulo == BosqueGuion.RotTabletCoger, "El puesto ofrece «" + BosqueGuion.RotTabletCoger + "»" + (mon.seLleva ? " (con el modelo de la tablet)" : " (del monitor: falta el modelo de la tablet)"),
+                    "el rótulo es «" + mon.rotulo + "» (escena sin reconstruir: menú 2)");
             }
             var fred = todos.Select(t => t.GetComponent<FredLlegada>()).FirstOrDefault(f => f != null);
             if (fred == null) Linea(false, "FRED (FredLlegada)", "no está en la escena (escena sin reconstruir: menú 2)");
@@ -98,6 +102,15 @@ namespace TheFog.EditorTools.Entorno
                 Linea(fred.cuerpo != null, "Fred tiene cuerpo", "no tiene ningún modelo colgado");
                 bool personaje = fred.cuerpo != null && fred.cuerpo.GetComponentInChildren<Animator>(true) != null;
                 Opcional(personaje, "Personaje de Fred con Animator", "usa la silueta estática provisional: falta " + FredPersonaje.Carpeta + "/Fred.prefab");
+                if (personaje)
+                {
+                    bool puno = fred.cuerpo.GetComponentsInChildren<SkinnedMeshRenderer>(true).Any(r => r.sharedMesh != null
+                        && Enumerable.Range(0, r.sharedMesh.blendShapeCount).Any(i => r.sharedMesh.GetBlendShapeName(i).EndsWith("Puno", System.StringComparison.OrdinalIgnoreCase)));
+                    Linea(puno, "Fred cierra el puño al llamar (forma «Puno» en su malla)",
+                        "su malla no trae la forma «Puno» y llama con la mano abierta: tools/fred_puno.py, tools/fred_exportar.py y THE FOG → Fred → 1");
+                }
+                Linea(fred.salida != null && fred.salida.Length >= 2 && fred.salida.All(c => c != null) && fred.dentro != null,
+                    "Fred sabe por dónde marcharse y dónde quedarse si Daniel le abre", "le faltan «salida» o «dentro» (escena sin reconstruir: menú 2)");
                 if (refs)
                 {
                     float brazo = Vector3.Distance(new Vector3(fred.espera.position.x, fred.contacto.position.y, fred.espera.position.z), fred.contacto.position);
@@ -108,10 +121,24 @@ namespace TheFog.EditorTools.Entorno
                     Vector3 n = inv * -fred.contacto.forward;
                     float dc = Vector3.Distance(c, FredLlegada.ContactoPrevisto), dn = Vector3.Angle(n, FredLlegada.HojaPrevista);
                     Linea(dc < 0.02f && dn < 3f, "El contacto y la hoja están donde los espera la animación de llamar (a " + (dc * 100f).ToString("0.0") + " cm y " + dn.ToString("0.0") + " grados)",
-                        "visto desde Fred, el contacto está en " + c.ToString("0.000") + " y la hoja mira a " + n.ToString("0.000") + ": hay que poner esos datos en tools/fred_animaciones.py (CONTACTO, HOJA_NORMAL) y en FredLlegada, y rehacer las animaciones");
+                        "visto desde Fred, el contacto está en " + c.ToString("0.000") + " y la hoja mira a " + n.ToString("0.000") + ": hay que poner esos datos en tools/fred_animaciones.py (ACORDADO, HOJA_NORMAL) y en FredLlegada, y rehacer las animaciones");
                 }
             }
             Objeto(todos, "Niebla de la pista");
+
+            // Las puertas giran sobre una bisagra vertical, a ras del borde inferior de la hoja. (Hasta el 27/11 la del
+            // cuartel tenía la bisagra en el dintel y se abría como un portón: ninguna comprobación lo veía.)
+            foreach (var p in todos.Select(t => t.GetComponent<PuertaAbatible>()).Where(p => p != null))
+            {
+                float inclinada = Vector3.Angle(p.transform.up, Vector3.up);
+                var hoja = p.GetComponentInChildren<Renderer>();
+                float alBorde = hoja != null ? Mathf.Abs(p.transform.position.y - hoja.bounds.min.y) : 0f;
+                string donde = p.transform.parent != null ? p.transform.parent.name : "?";
+                Linea(inclinada < 1f && alBorde < 0.05f && Mathf.Abs(p.anguloAbierta) > 60f && Mathf.Abs(p.anguloAbierta) < 120f,
+                    "Puerta de " + donde + ": bisagra vertical y a ras de suelo, abre " + p.anguloAbierta.ToString("0") + " grados",
+                    "la bisagra de la puerta de " + donde + " está inclinada " + inclinada.ToString("0") + " grados y a " + alBorde.ToString("0.00")
+                    + " m del borde inferior de la hoja: se abriría como un portón (escena sin reconstruir: menú 2)");
+            }
 
             var casa = Buscar(todos, "CASA DE DANIEL");
             var garrafa = Buscar(todos, "Garrafa de combustible");
@@ -152,6 +179,14 @@ namespace TheFog.EditorTools.Entorno
                 Linea(Resources.Load<TextAsset>(r) != null, r + ".bytes", "no se carga como TextAsset");
             foreach (var f in new[] { "BarlowCondensed-Medium", "BarlowCondensed-SemiBold", "SpecialElite-Regular", "VT323-Regular" })
                 Linea(Resources.Load<Font>("Fuentes/" + f) != null, "Fuentes/" + f, "no se carga como Font");
+            {
+                var sh = Resources.Load<Shader>("Shaders/TabletCamara");
+                Linea(sh != null && sh.isSupported && !ShaderUtil.ShaderHasError(sh), "Shaders/TabletCamara (aclara la imagen de las cámaras)",
+                    sh == null ? "no se carga: la tablet enseñaría la imagen sin aclarar" : "tiene errores o no lo admite la tarjeta: la tablet enseñaría la imagen sin aclarar");
+                var sc = Resources.Load<Shader>("Shaders/Contorno");
+                Linea(sc != null && sc.isSupported && !ShaderUtil.ShaderHasError(sc), "Shaders/Contorno (contorno blanco del objeto que se mira)",
+                    sc == null ? "no se carga: los objetos no llevarían contorno" : "tiene errores o no lo admite la tarjeta: los objetos no llevarían contorno");
+            }
 
             // ---------------- Vídeo
             sb.AppendLine("VÍDEO DEL INFORMATIVO (opcional)");

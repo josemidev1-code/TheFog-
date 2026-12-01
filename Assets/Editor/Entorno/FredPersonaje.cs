@@ -47,7 +47,7 @@ namespace TheFog.EditorTools.Entorno
             mi.animationType = ModelImporterAnimationType.Human;
             mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
             mi.importAnimation = true;
-            mi.importCameras = false; mi.importLights = false; mi.importBlendShapes = false;
+            mi.importCameras = false; mi.importLights = false; mi.importBlendShapes = true;   // la forma «Puno»: el puño con el que llama
             mi.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
             mi.SaveAndReimport();   // primero el esqueleto: las tomas se leen ya como humanoides
 

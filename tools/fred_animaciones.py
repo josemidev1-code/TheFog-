@@ -6,8 +6,9 @@ Crea (o rehace) cuatro acciones en el armature, a 30 fotogramas por segundo, y g
   Fred_Andar    32 f, bucle. Ciclo in situ a 1,24 m/s (la velocidad de FredLlegada): dos pasos de 0,66 m en 1,067 s.
                 Cojea un poco: la pierna derecha pasa menos tiempo apoyada y el tronco carga sobre la izquierda.
   Fred_Parado   30 f, bucle. De pie, los dos pies plantados (el instante entre llegar y llamar).
-  Fred_Llamar   66 f. Levanta la mano derecha y da dos golpes en la hoja con el dorso, los nudillos por delante:
+  Fred_Llamar   66 f. De frente a la puerta, levanta el puño derecho y da dos golpes en la hoja con los nudillos:
                 contactos en los fotogramas 20 y 33 (0,667 s y 1,100 s), que es donde van los dos eventos «Golpe».
+                El puño es la forma «Puno» de la malla (tools/fred_puno.py); la pone el juego mientras llama.
   Fred_Esperar  225 f, bucle. Descarga el peso de la pierna derecha: cadera caída de ese lado, rodilla floja, talón
                 alzado; hacia el final cambia el peso un momento y vuelve. Es lo que se ve por la cámara de la pista.
 
@@ -30,10 +31,10 @@ Un giro Y positivo en la cadera levanta su lado derecho; en la columna, la incli
 Un giro Z positivo lleva el lado izquierdo hacia atrás.
 
 El punto de contacto con la puerta es el acordado con el constructor de la escena (BosqueAsentamiento.Fred): la mano toca
-0,43 m por delante del centro del cuerpo, 0,12 m a su derecha (delante del hombro) y a 1,42 m del suelo: 0,45 m en
-planta, que es la distancia a la que el constructor planta a Fred. Fred no está de frente a la puerta: espera al lado del
-pomo, fuera del arco de la hoja, y la hoja le queda en diagonal, a su derecha y por delante (HOJA_NORMAL, medida en la
-escena: 56 grados con su frente). Por eso llama de revés, con el dorso de la mano. THE FOG → Bosque → 3 avisa si la
+0,43 m por delante del centro del cuerpo, 0,12 m a su derecha (delante del hombro) y a 1,32 m del suelo. Desde el 27/11
+Fred se planta DE FRENTE a la hoja, casi en su centro, y llama con el puño hacia el lado del pomo, a 0,40 m de ese canto
+(antes esperaba al lado del pomo, con la hoja en diagonal, y daba de revés a 7 cm del canto: Josemi pidió que cogiera
+mejor la puerta). La hoja abre hacia fuera: antes de abrirla hay que apartarlo. THE FOG → Bosque → 3 avisa si la
 escena deja de coincidir con estos datos. Con [carpeta_de_vistas] deja una tira de fotogramas de cada acción (en
 Fred_Llamar, con la hoja dibujada).
 """
@@ -50,17 +51,25 @@ SALIDA = args[0] if args else None
 VISTAS = args[1] if len(args) > 1 else None
 
 FPS = 30
-CONTACTO = Vector((-0.12, -0.43, 1.42))    # respecto al suelo bajo el centro del cuerpo; delante = -Y, la derecha de Fred = -X
-# La hoja, vista desde Fred: el plano que pasa por CONTACTO con esta normal (de la madera hacia él: a su izquierda y atrás).
-HOJA_NORMAL = Vector((0.826, 0.564, 0.0)).normalized()
-HOJA_HACIA_BISAGRA = Vector((0.564, -0.826, 0.0)).normalized()   # la hoja sigue 0,91 m hacia allí y 0,07 m hacia el otro lado
+# Lo acordado con el constructor de la escena (BosqueAsentamiento.Fred y FredLlegada.ContactoPrevisto): respecto al suelo
+# bajo el centro del cuerpo; delante = -Y, la derecha de Fred = -X. Entre el pecho y el hombro: a 1,42 m la mano le
+# tapaba la cara.
+ACORDADO = Vector((-0.12, -0.43, 1.32))
+# La hoja, vista desde Fred, que la tiene de frente: el plano que pasa por CONTACTO con esta normal (de la madera hacia él).
+HOJA_NORMAL = Vector((0.0, 1.0, 0.0))
+# El constructor pone el punto acordado sobre la cara de fuera de la hoja. En Unity el Avatar se queda unos 3-4 mm corto
+# respecto a Blender (26/11): el brazo llega ALCANCE metros más allá. La prueba de Play tolera de -15 a +35 mm.
+ALCANCE = 0.004
+CONTACTO = ACORDADO - HOJA_NORMAL * ALCANCE
+HOJA_HACIA_BISAGRA = Vector((1.0, 0.0, 0.0))     # la bisagra queda a la izquierda de Fred
+HACIA_BISAGRA, HACIA_POMO = 0.58, 0.40           # lo que sigue la hoja desde el contacto hacia cada canto (0,98 m en total)
 GOLPES = (20, 33)
 COLGAR = 11.0          # grados que quedan abiertos los brazos al caer junto al cuerpo
 ABRE_DE_PIE = 3.0      # apertura de cada pierna (cadera → tobillo) estando de pie
 ABRE_ANDANDO = 1.5     # y andando
 INCLINA_MANO = 16.0    # al llamar, la mano apunta hacia arriba inclinada estos grados hacia la hoja: tocan los nudillos
 MANGA = 0.02           # lo menos que debe quedar entre la madera y la manga por la parte del codo (m); el puño basta con que no la atraviese
-RETROCESO = 0.11       # cuánto se aparta la mano de la hoja entre golpe y golpe (m)
+RETROCESO = 0.14       # cuánto se aparta la mano de la hoja entre golpe y golpe (m)
 V_MARCHA = 1.24        # m/s: la de FredLlegada
 CICLO = 32             # fotogramas del ciclo de andar
 APOYO = {"L": 0.66, "R": 0.58}   # parte del ciclo que cada pie pasa en el suelo (la derecha, menos: cojea)
@@ -168,21 +177,22 @@ def codo(lado, gx=0.0, gy=0.0, gz=0.0):
 
 # ---------------------------------------------------------------- Puntos de la malla que importan
 
-def puntos_de(huesos, filtro=None, maximo=400):
+def puntos_de(huesos, filtro=None, maximo=400, forma=None):
     """Vértices de la malla que mueve sobre todo alguno de esos huesos: {hueso: [posición en reposo, en el armature]}.
-    Sin malla, devuelve {}."""
+    Con «forma», las posiciones son las de esa forma de la malla (el puño), si la trae. Sin malla, devuelve {}."""
     if MALLA is None:
         return {}
     a_arm = arm.matrix_world.inverted() @ MALLA.matrix_world
     grupo = {g.index: g.name for g in MALLA.vertex_groups}
     out = {h: [] for h in huesos}
+    bloque = MALLA.data.shape_keys.key_blocks.get(forma) if forma and MALLA.data.shape_keys else None
     for v in MALLA.data.vertices:
         mejor, peso = None, 0.0
         for g in v.groups:
             if g.weight > peso:
                 mejor, peso = grupo.get(g.group), g.weight
         if mejor in out and peso >= 0.5:
-            p = a_arm @ v.co
+            p = a_arm @ (bloque.data[v.index].co if bloque is not None else v.co)
             if filtro is None or filtro(p):
                 out[mejor].append(p)
     for h in out:
@@ -221,7 +231,8 @@ SUELAS = en_hueso(_suelas)
 
 # La mano que llama (para saber qué punto toca la hoja) y la manga de ese brazo, en dos trozos: el del codo (brazo y
 # primera parte del antebrazo), que debe quedar apartado de la madera, y el del puño, que llega con la mano hasta ella.
-MANO_QUE_LLAMA = en_hueso(puntos_de(["hand.R"], None, 600))
+MANO_QUE_LLAMA = en_hueso(puntos_de(["hand.R"], None, 600, forma="Puno"))     # con el puño cerrado, si la malla lo trae
+PUNO_CERRADO = bool(MALLA is not None and MALLA.data.shape_keys and MALLA.data.shape_keys.key_blocks.get("Puno"))
 _manga = en_hueso(puntos_de(["forearm.R", "upper_arm.R"], None, 500))
 if MANO_QUE_LLAMA and _manga:
     _corte = LARGO["forearm.R"] * 0.6
@@ -644,7 +655,7 @@ P_BASE = pose_esperar(0.0)
 accion("Fred_Parado", 30, lambda f: mezcla(P_BASE, dict(P_BASE, chest=rot(gx=7.5)), 0.5 - 0.5 * math.cos(2 * math.pi * f / 30.0)), True)
 
 # --- Llamar
-TRONCO = 6.0
+TRONCO = 2.5       # grados que se inclina el tronco hacia la puerta al llamar (27/11: con 6 se echaba encima)
 angulos, P_TOCA, err = coloca_mano(CONTACTO, TRONCO)
 arriba, P_ARRIBA, err_arriba = coloca_mano(CONTACTO + HOJA_NORMAL * RETROCESO + Vector((0.0, 0.0, 0.025)), TRONCO * 0.5)
 # Para subir y bajar la mano sin barrer la hoja: primero la recoge delante del pecho, con el codo doblado.
@@ -758,9 +769,9 @@ if VISTAS:
             caja.matrix_parent_inverse = Matrix.Identity(4)
             caja.location = (0.0, -b.length * 0.5, 0.0)
     # La hoja de la puerta (solo se enseña en Fred_Llamar) y el suelo.
-    _c = CONTACTO - HOJA_NORMAL * 0.02 + HOJA_HACIA_BISAGRA * 0.42
+    _c = CONTACTO - HOJA_NORMAL * 0.02 + HOJA_HACIA_BISAGRA * (HACIA_BISAGRA - HACIA_POMO) * 0.5
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(_c.x, _c.y, 1.0))
-    hoja = bpy.context.active_object; hoja.name = "vista_hoja"; hoja.scale = (0.98, 0.04, 2.0)
+    hoja = bpy.context.active_object; hoja.name = "vista_hoja"; hoja.scale = (HACIA_BISAGRA + HACIA_POMO, 0.04, 2.0)
     hoja.rotation_euler = (0.0, 0.0, math.atan2(-HOJA_NORMAL.x, HOJA_NORMAL.y))
     bpy.ops.mesh.primitive_plane_add(size=3.0, location=(0.0, 0.0, -0.001))
     bpy.context.active_object.name = "vista_suelo"
@@ -790,15 +801,20 @@ if VISTAS:
     tomas_llamar = [("canto", tuple(_canto), (CONTACTO.x, CONTACTO.y, 0.95), 2.3), ("desde_fred", tuple(_fred), (0.0, 0.0, 0.95), 2.3),
                     ("mano", tuple(_canto + Vector((0.0, 0.0, 0.4))), tuple(_cerca), 0.75),
                     ("mano_arriba", (CONTACTO.x + 0.1, CONTACTO.y + 0.1, 6.0), tuple(_cerca), 0.9)]
+    _puno = MALLA.data.shape_keys.key_blocks.get("Puno") if PUNO_CERRADO else None
     for nombre, fotogramas in tiras.items():
         arm.animation_data.action = bpy.data.actions[nombre]
         hoja.hide_render = nombre != "Fred_Llamar"
+        if _puno is not None:
+            _puno.value = 1.0 if nombre == "Fred_Llamar" else 0.0      # en el juego lo cierra FredLlegada mientras llama
         for vista, desde, hacia, escala in (tomas_llamar if nombre == "Fred_Llamar" else tomas):
             camara(desde, hacia, escala)
             for f in fotogramas:
                 sc.frame_set(f)
                 sc.render.filepath = os.path.join(VISTAS, "%s_%s_%03d.png" % (nombre, vista, f))
                 bpy.ops.render.render(write_still=True)
+    if _puno is not None:
+        _puno.value = 0.0
     for o in [o for o in bpy.data.objects if o.name.startswith("vista_")] + [cam]:
         bpy.data.objects.remove(o, do_unlink=True)
     print("[fred] vistas en", VISTAS)

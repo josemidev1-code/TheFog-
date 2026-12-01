@@ -43,7 +43,7 @@ namespace TheFog.Entorno
         float tTeleLuz;
 
         // ---- Pasos y sucesos
-        float proximaRama, andado, tPuerta = -1f;
+        float proximaRama, proximoAmbiente = 40f, andado, tPuerta = -1f;
         Vector3 ultimaPos;
         bool puertaHecha, puertaSola, puertaDicha;
         bool siluetaVista, ramaSilueta;
@@ -480,16 +480,22 @@ namespace TheFog.Entorno
             else { luzTele.intensity = Random.Range(1.2f, 2.0f); tTeleLuz = Time.time + Random.Range(0.08f, 0.5f); }
         }
 
-        /// <summary>Bajo techo o al aire libre: lo oye el gestor de sonido, y el motor baja dentro (no hay oclusión).</summary>
+        /// <summary>¿Ese punto está dentro del cuartel o de la cabina de la torre?</summary>
+        bool EstaBajoTecho(Vector3 p)
+        {
+            return MundoBosque.DentroDeCasa(casa, p) || MundoBosque.EnCabina(torre, p);
+        }
+
+        /// <summary>
+        /// Bajo techo o al aire libre: lo oye el gestor de sonido, que baja los lechos de fuera y apaga (volumen y agudos)
+        /// todo lo que suena al otro lado de la pared: el motor, los pasos de Fred, la tele desde el porche.
+        /// </summary>
         void Ambiente()
         {
             Vector3 pos = transform.position;
-            bool antes = bajoTecho;
-            bajoTecho = MundoBosque.DentroDeCasa(casa, pos) || MundoBosque.EnCabina(torre, pos);
+            bajoTecho = EstaBajoTecho(pos);
             Seguro(() => CristalesSegunDondeEste(pos));
             sonido.Interior(bajoTecho ? 1f : 0f);
-            if (bajoTecho != antes && arrancando && !finalizando && Time.time - tArranque > 2.6f)
-                sonido.EmisorVolumen("generador", bajoTecho ? 0.28f : 0.55f, 0.6f);
         }
 
         // ------------------------------------------------------------ Pasos
@@ -505,7 +511,9 @@ namespace TheFog.Entorno
             float velocidad = d.magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
             if (andado < Mathf.Lerp(0.8f, 1.55f, Mathf.InverseLerp(2.0f, 4.2f, velocidad))) return;
             andado = 0f;
-            float v = Random.Range(0.4f, 0.52f);
+            // Andando, apenas se oyen sobre el ambiente; corriendo, más. Antes iban a 0,4-0,52: unos 20 dB por encima
+            // del viento (medido), y por eso sonaban «muy fuerte e irreales» (Josemi, 27/11).
+            float v = Mathf.Lerp(0.13f, 0.22f, Mathf.InverseLerp(2.0f, 4.2f, velocidad)) * Random.Range(0.85f, 1.12f);
             sonido.Paso(Suelo(), v);
         }
 
@@ -544,19 +552,42 @@ namespace TheFog.Entorno
                 sonido.SonarEn(BosqueSonido.Efecto.Rama, pos + new Vector3(d.x, 0.5f, d.y), 0.9f, 40f);
             }
 
+            // La noche suena de vez en cuando. Dentro, la madera de la casa, que cruje en alguna pared; fuera, un árbol
+            // que se queja con el viento o un perro muy lejos. Solo con sus grabaciones (Audio/Real): sin ellas, nada.
+            if (fase >= Fase.Madrugada && fase < Fase.Fin && Time.time > proximoAmbiente)
+            {
+                proximoAmbiente = Time.time + Random.Range(28f, 70f);
+                if (bajoTecho)
+                {
+                    Vector2 d = Random.insideUnitCircle.normalized * Random.Range(2.2f, 4.5f);
+                    sonido.SonarEn(BosqueSonido.Efecto.CrujidoCasa, pos + new Vector3(d.x, Random.Range(0.3f, 2.2f), d.y), Random.Range(0.25f, 0.45f), 14f);
+                }
+                else
+                {
+                    Vector2 d = Random.insideUnitCircle.normalized * Random.Range(18f, 34f);
+                    bool perro = Random.value < 0.3f;
+                    sonido.SonarEn(perro ? BosqueSonido.Efecto.PerroLejano : BosqueSonido.Efecto.CrujidoArbol,
+                        pos + new Vector3(d.x, 3f, d.y), perro ? 0.5f : 0.7f, 70f);
+                }
+            }
+
             // La puerta de la cabaña, que se cierra sola al poco de coger el bidón.
             if (!puertaHecha && tPuerta > 0f && Time.time > tPuerta && fase == Fase.Madrugada)
             {
-                puertaHecha = true;
                 if (puertaCasa != null && puertaCasa.abierta)
                 {
-                    if (fuera)
+                    // Solo con Daniel fuera y apartado del vano: si ha vuelto a entrar, se espera a que salga.
+                    if (fuera && Vector3.Distance(pos, posPuerta) > 2.5f)
                     {
-                        puertaCasa.abierta = false; puertaSola = true;
-                        sonido.SonarEn(BosqueSonido.Efecto.PuertaSola, posPuerta, 0.9f, 40f);
+                        puertaHecha = true; puertaSola = true;
+                        puertaCasa.CerrarDeGolpe();     // el portazo suena cuando la hoja da en el marco
                     }
                 }
-                else sonido.SonarEn(BosqueSonido.Efecto.Rama, pos - transform.forward * 9f + Vector3.up * 0.5f, 1f, 30f);
+                else
+                {
+                    puertaHecha = true;
+                    sonido.SonarEn(BosqueSonido.Efecto.Rama, pos - transform.forward * 9f + Vector3.up * 0.5f, 1f, 30f);
+                }
             }
             if (puertaSola && !puertaDicha && Vector3.Distance(pos, posPuerta) < 4f)
             {
@@ -622,6 +653,119 @@ namespace TheFog.Entorno
         /// Lo que Daniel tiene delante para usar. Se busca con algo de holgura (los objetos pequeños no exigen puntería),
         /// pero nunca a través de una pared o un mueble.
         /// </summary>
+        // ------------------------------------------------------------ Lo que Daniel tiene delante: la tecla y el contorno
+        // Guía de interfaces, página 5: un contorno blanco fino señala el objeto que se mira y la tecla E aparece a su lado.
+
+        const string NombreContorno = "Contorno";
+        Interactuable senalado;
+        Collider[] colsSenalado;
+        Material matContorno;
+        bool contornoBuscado;
+        readonly List<GameObject> contornos = new List<GameObject>();
+        readonly List<Renderer> contorneados = new List<Renderer>();
+        static readonly int pCentro = Shader.PropertyToID("_Centro"), pCrece = Shader.PropertyToID("_Crece");
+
+        void LateUpdate()
+        {
+            if (pausa != 0) return;         // en pausa la imagen queda como estaba
+            Seguro(SenalarLoQueMira);
+        }
+
+        /// <summary>
+        /// Dice a la interfaz dónde está en pantalla el objeto que se ofrece usar (para pegarle la tecla) y le pone el
+        /// contorno; lo quita cuando deja de ofrecerse.
+        /// </summary>
+        void SenalarLoQueMira()
+        {
+            Interactuable m = mirando != null && !string.IsNullOrEmpty(ui.aviso) && fase != Fase.Fin ? mirando : null;
+            if (m != senalado)
+            {
+                senalado = m;
+                QuitarContorno();
+                colsSenalado = m != null ? m.GetComponentsInChildren<Collider>() : null;
+                if (m != null) PonerContorno(m);
+            }
+            if (m == null || cam == null) { ui.avisoEnObjeto = false; return; }
+
+            // Lo que ocupa el objeto: por sus mallas si lleva contorno; si no, por sus colliders.
+            Bounds b = new Bounds(m.transform.position, Vector3.zero);
+            bool hay = false;
+            foreach (var r in contorneados)
+            {
+                if (r == null) continue;
+                if (!hay) { b = r.bounds; hay = true; } else b.Encapsulate(r.bounds);
+            }
+            if (!hay && colsSenalado != null)
+                foreach (var c in colsSenalado)
+                {
+                    if (c == null || !c.enabled) continue;
+                    if (!hay) { b = c.bounds; hay = true; } else b.Encapsulate(c.bounds);
+                }
+            if (!hay) { ui.avisoEnObjeto = false; return; }
+
+            float xmax = float.MinValue, ymin = float.MaxValue, ymax = float.MinValue;
+            bool delante = true;
+            for (int i = 0; i < 8 && delante; i++)
+            {
+                Vector3 esquina = b.center + Vector3.Scale(b.extents, new Vector3((i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f));
+                Vector3 v = cam.WorldToViewportPoint(esquina);
+                if (v.z < 0.05f) delante = false;
+                else { xmax = Mathf.Max(xmax, v.x); ymin = Mathf.Min(ymin, v.y); ymax = Mathf.Max(ymax, v.y); }
+            }
+            ui.avisoEnObjeto = delante;
+            if (delante) ui.avisoPunto = new Vector2(xmax, (ymin + ymax) * 0.5f);
+
+            // El contorno crece lo mismo por cada lado: lo justo para verse fino a esa distancia (unos tres puntos del mundo).
+            if (matContorno != null && contornos.Count > 0)
+            {
+                float d = Vector3.Distance(cam.transform.position, b.center);
+                float grosor = Mathf.Clamp(d * 0.006f, 0.004f, 0.03f);
+                Vector3 ex = b.extents;
+                matContorno.SetVector(pCentro, b.center);
+                matContorno.SetVector(pCrece, new Vector4(1f + grosor / Mathf.Max(0.01f, ex.x), 1f + grosor / Mathf.Max(0.01f, ex.y), 1f + grosor / Mathf.Max(0.01f, ex.z), 0f));
+            }
+        }
+
+        /// <summary>Cuelga de cada malla del objeto una copia con el material del contorno (Resources/Shaders/Contorno).</summary>
+        void PonerContorno(Interactuable m)
+        {
+            if (!contornoBuscado)
+            {
+                contornoBuscado = true;
+                var sh = Resources.Load<Shader>("Shaders/Contorno");
+                if (sh != null && sh.isSupported) matContorno = new Material(sh) { hideFlags = HideFlags.HideAndDontSave };
+            }
+            if (matContorno == null) return;
+            foreach (var mf in m.GetComponentsInChildren<MeshFilter>())
+            {
+                if (contornos.Count >= 16) break;
+                var mr = mf.GetComponent<MeshRenderer>();
+                // Las mallas fundidas en un lote estático no valen: su malla es la del lote entero.
+                if (mr == null || !mr.enabled || mr.isPartOfStaticBatch || mf.sharedMesh == null || mf.gameObject.name == NombreContorno) continue;
+                var go = new GameObject(NombreContorno);
+                go.transform.SetParent(mf.transform, false);
+                go.layer = mf.gameObject.layer;
+                go.AddComponent<MeshFilter>().sharedMesh = mf.sharedMesh;
+                var r = go.AddComponent<MeshRenderer>();
+                var mats = new Material[Mathf.Max(1, mf.sharedMesh.subMeshCount)];
+                for (int i = 0; i < mats.Length; i++) mats[i] = matContorno;
+                r.sharedMaterials = mats;
+                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                r.receiveShadows = false;
+                r.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
+                r.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;
+                contornos.Add(go);
+                contorneados.Add(mr);
+            }
+        }
+
+        void QuitarContorno()
+        {
+            foreach (var g in contornos) if (g != null) Destroy(g);
+            contornos.Clear();
+            contorneados.Clear();
+        }
+
         Interactuable Delante()
         {
             if (cam == null) return null;

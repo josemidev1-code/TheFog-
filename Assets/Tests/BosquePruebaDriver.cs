@@ -19,13 +19,17 @@ namespace TheFog.EditorTools
     /// haría un jugador, con un teclado simulado. Daniel anda con la W (el CharacterController choca con todo), gira la
     /// vista hacia donde va y usa las cosas con la E cuando el juego le ofrece el rótulo. Recorre: diario, mapa (M abre,
     /// cierra y devuelve el control), walkie, informativo, cama, apagón (interruptor y ventana), linterna, puerta, bidón,
-    /// generador, sendero hasta la torre, escalera, emisora, cámaras, vuelta al cuartel y llegada de Fred.
+    /// generador, sendero hasta la torre, escalera, emisora, tablet de cámaras, vuelta al cuartel, llegada de Fred y la
+    /// conversación en la puerta. Por defecto Daniel le abre; con la variable de entorno BOSQUE_FRED se prueban las otras
+    /// salidas: «manta», «no» (no abrir) y «nada» (no ir a la puerta). Para repetirlas sin la partida entera: EjecutarFinal.
     /// No pulsa F9, F10, F11 ni F12 y no teletransporta. Deja capturas en docs/capturas/primera_entrega/ y un informe en
     /// docs/entorno/primera_entrega_prueba.json (pasos, subtítulos vistos, medidas de la llegada de Fred, fallos y avisos).
     /// Lanzar con el editor CON ventana (sin -batchmode):
     ///   Unity.exe -projectPath . -executeMethod TheFog.EditorTools.BosquePrueba.Ejecutar
     /// Variante corta para repetir solo el final (usa el atajo F12 y lo dice en el informe):
     ///   Unity.exe -projectPath . -executeMethod TheFog.EditorTools.BosquePrueba.EjecutarFinal
+    /// Variante corta para repetir solo la tablet de cámaras (atajos F9 y F8; unos 2 min; deja primera_entrega_prueba_camaras.json):
+    ///   Unity.exe -projectPath . -executeMethod TheFog.EditorTools.BosquePrueba.EjecutarCamaras
     /// </summary>
     [InitializeOnLoad]
     public static class BosquePrueba
@@ -46,21 +50,27 @@ namespace TheFog.EditorTools
                 }
                 if (estado != PlayModeStateChange.EnteredPlayMode || !SessionState.GetBool(Marca, false)) return;
                 SessionState.SetBool(Marca, false);
-                new GameObject("Prueba automatica del bosque").AddComponent<BosquePruebaDriver>().soloFinal = SessionState.GetBool(Marca + ".final", false);
+                var driver = new GameObject("Prueba automatica del bosque").AddComponent<BosquePruebaDriver>();
+                driver.soloFinal = SessionState.GetBool(Marca + ".final", false);
+                driver.soloCamaras = SessionState.GetBool(Marca + ".camaras", false);
             };
         }
 
         [MenuItem("THE FOG/Bosque/4. Prueba automática sin atajos (Play, ~11 min)")]
-        public static void Ejecutar() { Lanzar(false); }
+        public static void Ejecutar() { Lanzar(false, false); }
 
         [MenuItem("THE FOG/Bosque/5. Prueba solo del final, con atajo F12 (Play, ~3 min)")]
-        public static void EjecutarFinal() { Lanzar(true); }
+        public static void EjecutarFinal() { Lanzar(true, false); }
 
-        static void Lanzar(bool final)
+        [MenuItem("THE FOG/Bosque/6. Prueba solo de la tablet de cámaras, con atajos F9 y F8 (Play, ~2 min)")]
+        public static void EjecutarCamaras() { Lanzar(false, true); }
+
+        static void Lanzar(bool final, bool camaras)
         {
             EditorSceneManager.OpenScene("Assets/Scenes/Bosque.unity");
             SessionState.SetBool(Marca, true);
             SessionState.SetBool(Marca + ".final", final);
+            SessionState.SetBool(Marca + ".camaras", camaras);
             SessionState.SetBool(Marca + ".salir", Environment.GetCommandLineArgs().Contains("-executeMethod"));
             EditorApplication.EnterPlaymode();
         }
@@ -77,7 +87,7 @@ namespace TheFog.EditorTools
             public List<string> fallos = new List<string>(); public List<string> avisos = new List<string>();
         }
 
-        public bool soloFinal;
+        public bool soloFinal, soloCamaras;
         const string Carpeta = "docs/capturas/primera_entrega";
         const string Salida = "docs/entorno/primera_entrega_prueba.json";
         readonly Informe informe = new Informe();
@@ -131,7 +141,7 @@ namespace TheFog.EditorTools
 
         IEnumerator Start()
         {
-            informe.modo = soloFinal ? "solo el final (con atajo F12)" : "partida entera sin atajos";
+            informe.modo = soloFinal ? "solo el final (con atajo F12)" : soloCamaras ? "solo la tablet de cámaras (con atajos F9 y F8)" : "partida entera sin atajos";
             yield return Recorrido();
             Terminar();
         }
@@ -149,6 +159,18 @@ namespace TheFog.EditorTools
         void Paso(string t) { informe.pasos.Add(Reloj() + " " + t); Debug.Log("[Prueba] " + t); }
         void Fallo(string t) { informe.fallos.Add(Reloj() + " " + t); Debug.LogWarning("[Prueba] FALLO: " + t); }
         void Comprobar(bool ok, string siBien, string siMal) { if (ok) Paso("OK  " + siBien); else Fallo(siMal); }
+
+        /// <summary>Lo que ocupa en el mundo un objeto con todos sus hijos (por sus Renderer).</summary>
+        static Bounds CajaMundo(Component c)
+        {
+            var b = new Bounds(c.transform.position, Vector3.zero);
+            bool primero = true;
+            foreach (var r in c.GetComponentsInChildren<Renderer>())
+            {
+                if (primero) { b = r.bounds; primero = false; } else b.Encapsulate(r.bounds);
+            }
+            return b;
+        }
         string Reloj() { return "[" + Time.realtimeSinceStartup.ToString("000") + " s" + (juego != null ? " · " + juego.HoraTexto() + " · " + juego.FaseActual : "") + "]"; }
 
         void Update()
@@ -179,6 +201,7 @@ namespace TheFog.EditorTools
                 return;
             }
             fredPiel = fred.cuerpo.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            // (CajaMundo, más abajo, mide lo que ocupa en el mundo cualquier objeto con sus hijos.)
             fredHorneada = new Mesh();
             if (puerta == null) return;
             // La hoja ocupa, en coordenadas de la casa, esta caja; la puerta mira hacia +x local.
@@ -373,12 +396,27 @@ namespace TheFog.EditorTools
 
             yield return Hasta(() => juego.FaseActual >= BosqueJuego.Fase.Diario && !Campo<bool>(juego, "bloqueado"), 40f, "la partida empieza y da el control");
             if (soloFinal) { yield return SoloElFinal(); yield break; }
+            if (soloCamaras) { yield return SoloLasCamaras(); yield break; }
 
             // ---------------- Noche del 11: diario, mapa, walkie, informativo, cama
             // Los accesos de abajo no salen mientras dura la ayuda inicial de controles (16 s): se espera a que acabe.
             yield return Hasta(() => ui.accesos, 25f, "termina la ayuda inicial y salen los accesos de mapa, diario y walkie");
             yield return Foto("01_inicio_hud");
             Comprobar(!string.IsNullOrEmpty(ui.hora) && ui.accesos, "el HUD lleva brújula, hora (" + ui.hora + ") y los accesos de mapa, diario y walkie", "el HUD no tiene hora o accesos");
+
+            // La pausa: Esc para el tiempo; «Salir del juego» pregunta antes, con Cancelar marcado; Esc devuelve la partida.
+            // (Con el tiempo parado las esperas van por el reloj de verdad.)
+            yield return Pulsar(Key.Escape); yield return new WaitForSecondsRealtime(0.6f);
+            Comprobar(juego.EnPausa && ui.PausaAbierta == 1 && Time.timeScale == 0f, "[ESC] abre el menú de pausa y para el tiempo", "[ESC] no pausa (pantalla " + ui.PausaAbierta + ", tiempo " + Time.timeScale + ")");
+            yield return Foto("01b_pausa");
+            yield return Pulsar(Key.S); yield return new WaitForSecondsRealtime(0.3f);
+            yield return Pulsar(Key.E); yield return new WaitForSecondsRealtime(0.5f);
+            Comprobar(ui.PausaAbierta == 2, "«Salir del juego» pregunta antes de salir", "salir no pide confirmación (pantalla " + ui.PausaAbierta + ")");
+            yield return Foto("01c_salir_del_juego");
+            yield return Pulsar(Key.E); yield return new WaitForSecondsRealtime(0.4f);
+            Comprobar(ui.PausaAbierta == 1, "Cancelar, que es lo marcado al abrir, vuelve al menú de pausa", "Cancelar no vuelve a la pausa (pantalla " + ui.PausaAbierta + ")");
+            yield return Pulsar(Key.Escape); yield return new WaitForSecondsRealtime(0.4f);
+            Comprobar(!juego.EnPausa && ui.PausaAbierta == 0 && Time.timeScale == 1f, "[ESC] reanuda la partida", "la partida no se reanuda (tiempo " + Time.timeScale + ")");
             yield return Pulsar(Key.J); yield return Esperar(1.2f);
             Comprobar(ui.Abierto == BosqueInterfaz.Modal.Diario, "[J] abre el diario", "[J] no abre el diario");
             yield return Foto("02_diario_p1");
@@ -437,7 +475,21 @@ namespace TheFog.EditorTools
             Comprobar(juego.Tiene("linterna"), "lleva la linterna", "no ha cogido la linterna");
             yield return Ruta("ir a la puerta", false, EnCasa(-5.0f, -0.72f), EnCasa(0.1f, -0.72f), EnCasa(0.9f, 0.06f));
             var puerta = casa.GetComponentInChildren<PuertaAbatible>();
-            if (puerta != null && !puerta.abierta) { yield return Usar(puerta, "la puerta del cuartel", "abrir"); yield return Esperar(1.3f); }
+            if (puerta != null && !puerta.abierta)
+            {
+                // La hoja tiene que abrirse de lado, sobre una bisagra vertical: abierta mide de alto lo mismo que cerrada.
+                // (Hasta el 27/11 giraba sobre el dintel y se levantaba como un portón; Daniel pasaba por debajo.)
+                float altoCerrada = CajaMundo(puerta).size.y;
+                yield return Usar(puerta, "la puerta del cuartel", "abrir");
+                yield return Esperar(1.3f);
+                var abiertaCaja = CajaMundo(puerta);
+                Comprobar(puerta.Apertura > 0.99f && Mathf.Abs(abiertaCaja.size.y - altoCerrada) < 0.05f
+                          && Vector3.Angle(puerta.transform.up, Vector3.up) < 1f,
+                    "la puerta del cuartel se abre de lado, como una puerta (hoja de " + abiertaCaja.size.y.ToString("0.00") + " m de alto, abierta y cerrada)",
+                    "la puerta no se abre como una puerta: la hoja mide " + altoCerrada.ToString("0.00") + " m de alto cerrada y " + abiertaCaja.size.y.ToString("0.00")
+                    + " abierta, apertura " + puerta.Apertura.ToString("0.00") + ", bisagra inclinada " + Vector3.Angle(puerta.transform.up, Vector3.up).ToString("0") + " grados");
+                yield return Foto("10b_puerta_abierta");
+            }
             yield return Ruta("salir al porche", false, EnCasa(2.7f, 0.06f), EnCasa(4.6f, 0.06f), EnCasa(6.6f, 0.06f));
             Comprobar(!MundoBosque.DentroDeCasa(casa, juego.transform.position), "sale del cuartel por la puerta", "no consigue salir del cuartel");
             yield return Esperar(1f);
@@ -490,25 +542,7 @@ namespace TheFog.EditorTools
             yield return Hasta(() => juego.FaseActual >= BosqueJuego.Fase.Vigilancia, 170f, "acaba la llamada y queda el encargo: comprobar el camino de Valdara");
             Comprobar(informe.subtitulos.Any(s => s.Contains("Mira si el camino de Valdara sigue abierto")), "el cabo pide comprobar el camino de Valdara", "el cabo no pide comprobar el camino");
             Comprobar(!informe.subtitulos.Any(s => s.Contains("De madrugada") || s.Contains("explosión en la mina. De")), "el cabo no presenta la explosión como algo de esta madrugada", "el cabo sigue situando la explosión de madrugada");
-            yield return Esperar(5f);
-            var monitor = FindAnyObjectByType<MonitorCamaras>();
-            yield return Usar(monitor, "el monitor de cámaras");
-            yield return Esperar(1.5f);
-            Comprobar(ui.Abierto == BosqueInterfaz.Modal.Monitor, "el monitor se abre (hay corriente)", "el monitor no se abre");
-            yield return Foto("19_cam01_sendero");
-            yield return Pulsar(Key.D); yield return Esperar(4f);
-            yield return Foto("20_cam02_camino_de_valdara");
-            Comprobar(juego.CaminoComprobado, "mirando la cámara 02 el camino de Valdara queda comprobado", "la cámara del camino de Valdara no cumple el encargo");
-            yield return Pulsar(Key.D); yield return Esperar(3f);
-            yield return Foto("21_cam03_pista_de_la_mina");
-            yield return Esperar(6f);
-            yield return Foto("22_cam03_alguien_en_la_pista");
-            Comprobar(juego.ObservoLaPista, "aguantando en la cámara 03 Daniel distingue a alguien que descarga el peso de una pierna", "en la cámara de la pista de la mina no se distingue a nadie");
-            yield return Pulsar(Key.D); yield return Esperar(2f);
-            yield return Foto("23_cam04_cuartel");
-            yield return Pulsar(Key.Escape); yield return Esperar(2.5f);
-            Comprobar(juego.FaseActual == BosqueJuego.Fase.Vuelta, "al dejar el monitor toca volver al cuartel", "tras las cámaras la partida no pasa a la vuelta (fase " + juego.FaseActual + ")");
-            Comprobar(fred == null || fred.estado == FredLlegada.Estado.Oculto, "al dejar el monitor ya no hay nadie en la pista", "Fred sigue a la vista tras cerrar el monitor");
+            yield return TramoDeLaTablet();
 
             // ---------------- Vuelta al cuartel, a pie
             float tVuelta = Time.time;
@@ -525,6 +559,129 @@ namespace TheFog.EditorTools
             yield return Foto("25_cuartel_desde_el_cruce");
             Paso("de la cabina a la puerta del cuartel: " + (Time.time - tVuelta).ToString("0") + " s");
             yield return EntrarYEsperarAFred(puerta);
+        }
+
+        /// <summary>
+        /// La primera vigilancia con la tablet: el aviso de que algo ha cambiado, cogerla del banco, buscar la cámara
+        /// del camino y reportar (el encargo del cabo), reportar a quien está parado en la pista, un parte en falso, la
+        /// pestaña de avisos, las pilas, guardarla y volver a abrirla con C. Vuelca además lo que ve cada cámara, sin interfaz.
+        /// </summary>
+        IEnumerator TramoDeLaTablet()
+        {
+            var fred = juego.Fred;
+            var puesto = FindAnyObjectByType<MonitorCamaras>();
+            if (puesto == null || puesto.camaras == null) { Fallo("no hay puesto de cámaras en la escena"); yield break; }
+            yield return Hasta(() => juego.AvisosTablet.Count > 0, 15f, "la tablet avisa de que algo ha cambiado en una cámara");
+            yield return Esperar(0.5f);
+            Comprobar(fred == null || fred.estado == FredLlegada.Estado.EnCamara, "con el aviso hay alguien parado en la pista de la mina",
+                "tras el aviso no hay nadie en la pista de la mina (Fred está " + (fred != null ? fred.estado.ToString() : "ausente") + ")");
+            Comprobar(!juego.TieneTablet, "la tablet sigue en el banco hasta que Daniel la coge", "Daniel lleva la tablet sin haberla cogido");
+            yield return Usar(puesto, "la tablet de las cámaras, en el banco", BosqueGuion.RotTabletCoger);
+            yield return Esperar(1.5f);
+            Comprobar(juego.TieneTablet && ui.Abierto == BosqueInterfaz.Modal.Monitor, "Daniel se lleva la tablet y se abre en la pestaña de cámaras", "la tablet no se coge o no se abre");
+            yield return Foto("19_tablet_sendero");
+            yield return VolcarCamaras(puesto);
+
+            // El encargo: buscar el camino de Valdara y reportar. Mirar no basta.
+            yield return ElegirCamara(puesto, puesto.camValdara, "el camino de Valdara");
+            yield return Esperar(4f);
+            yield return Foto("20_tablet_camino_de_valdara");
+            Comprobar(!juego.CaminoComprobado, "mirar la cámara del camino no basta: el encargo pide reportar", "el encargo se cumple solo con mirar la cámara");
+            yield return Pulsar(Key.Space); yield return Esperar(0.4f);
+            yield return Foto("20b_tablet_anotando");
+            yield return Esperar(1.6f);
+            Comprobar(juego.CaminoComprobado, "[ESPACIO] en la cámara del camino da el parte: encargo cumplido", "reportar en la cámara del camino no cumple el encargo");
+            yield return Foto("20c_tablet_parte_anotado");
+
+            // Quien está parado en la pista de la mina: tampoco se anota solo.
+            yield return ElegirCamara(puesto, puesto.camMina, "la pista de la mina");
+            yield return Esperar(2f);
+            yield return Foto("21_tablet_pista_de_la_mina");
+            Comprobar(!juego.ObservoLaPista, "ver a alguien en la pista no lo anota: hay que reportarlo", "la figura de la pista se anota sola");
+            yield return Pulsar(Key.Space); yield return Esperar(2f);
+            Comprobar(juego.ObservoLaPista, "[ESPACIO] con alguien en la pista de la mina lo deja anotado", "reportar con Fred en la pista no lo anota");
+            yield return Foto("22_tablet_alguien_en_la_pista");
+
+            // Un parte en falso, en una cámara donde no pasa nada.
+            int otra = 0;
+            while (otra < puesto.camaras.Length - 1 && (otra == puesto.camValdara || otra == puesto.camMina)) otra++;
+            int enFalso = juego.PartesEnFalso;
+            yield return ElegirCamara(puesto, otra, "una cámara sin novedad");
+            yield return Pulsar(Key.Space); yield return Esperar(2f);
+            Comprobar(juego.PartesEnFalso == enFalso + 1, "reportar donde no hay nada queda «sin confirmar»", "un parte en falso no se cuenta");
+            yield return Foto("23_tablet_sin_confirmar");
+
+            // La pestaña de avisos y las pilas.
+            yield return Pulsar(Key.D); yield return Esperar(1f);
+            yield return Foto("23b_tablet_avisos");
+            var avisos = juego.AvisosTablet;
+            Comprobar(avisos.Count >= 4 && avisos.All(a => !string.IsNullOrEmpty(a.hora)),
+                "la pestaña Avisos guarda cada cosa con su hora: " + string.Join(" | ", avisos.Select(a => a.hora + " " + a.texto)), "faltan avisos en la tablet (hay " + avisos.Count + ")");
+            Comprobar(juego.Pilas < 0.94f && juego.Pilas > 0.5f, "las pilas bajan despacio con la tablet abierta (quedan al " + (juego.Pilas * 100f).ToString("0.0") + " %)",
+                "las pilas no bajan o se agotan (" + (juego.Pilas * 100f).ToString("0.0") + " %)");
+            yield return Pulsar(Key.A); yield return Esperar(0.5f);
+
+            // Guardarla con el parte dado: toca volver. Y ya no hay nadie en la pista.
+            yield return Pulsar(Key.Escape); yield return Esperar(2.5f);
+            Comprobar(ui.Abierto == BosqueInterfaz.Modal.Ninguno && juego.FaseActual == BosqueJuego.Fase.Vuelta, "al guardar la tablet con el parte dado toca volver al cuartel",
+                "tras la tablet la partida no pasa a la vuelta (fase " + juego.FaseActual + ", pantalla " + ui.Abierto + ")");
+            Comprobar(fred == null || fred.estado == FredLlegada.Estado.Oculto, "al dejar las cámaras ya no hay nadie en la pista", "Fred sigue a la vista tras guardar la tablet");
+            yield return Foto("23c_hud_con_la_tablet");
+
+            // Es portátil: se abre con C sin tocar el banco, y con C se guarda.
+            yield return Pulsar(Key.C); yield return Esperar(1f);
+            Comprobar(ui.Abierto == BosqueInterfaz.Modal.Monitor && walker.congelado, "[C] abre la tablet sin tocar el banco, y Daniel queda quieto", "[C] no abre la tablet");
+            yield return Pulsar(Key.C); yield return Esperar(0.8f);
+            Comprobar(ui.Abierto == BosqueInterfaz.Modal.Ninguno, "[C] la guarda", "la tablet no se guarda con [C]");
+        }
+
+        /// <summary>Baja por la lista de cámaras con la S hasta la que se pide.</summary>
+        IEnumerator ElegirCamara(MonitorCamaras puesto, int objetivo, string que)
+        {
+            for (int i = 0; i < puesto.camaras.Length && juego.CamaraActual != objetivo; i++) { yield return Pulsar(Key.S); yield return Esperar(0.4f); }
+            Comprobar(juego.CamaraActual == objetivo, "[S] lleva la lista hasta " + que, "con [S] no se llega a " + que + " (se queda en la cámara " + juego.CamaraActual + ")");
+        }
+
+        /// <summary>
+        /// Lo que ve cada cámara de la tablet en este momento, a 960 × 540, sin interfaz y sin el aclarado de la pantalla
+        /// (cam1_sendero.png, cam2_camino_de_valdara.png…): para revisar encuadres y lo que da la noche de verdad.
+        /// </summary>
+        IEnumerator VolcarCamaras(MonitorCamaras puesto)
+        {
+            yield return new WaitForEndOfFrame();
+            var rt = new RenderTexture(960, 540, 24);
+            var tex = new Texture2D(960, 540, TextureFormat.RGB24, false);
+            for (int i = 0; i < puesto.camaras.Length; i++)
+            {
+                var cam = puesto.camaras[i];
+                if (cam == null) continue;
+                var antes = cam.targetTexture; bool encendida = cam.enabled;
+                cam.targetTexture = rt;
+                cam.Render();
+                RenderTexture.active = rt;
+                tex.ReadPixels(new Rect(0, 0, 960, 540), 0, 0); tex.Apply();
+                RenderTexture.active = null;
+                cam.targetTexture = antes; cam.enabled = encendida;
+                string nombre = "cam" + (i + 1) + "_" + (i < BosqueGuion.CamarasNombres.Length ? BosqueGuion.CamarasNombres[i] : cam.name).ToLowerInvariant().Replace(' ', '_');
+                File.WriteAllBytes(Carpeta + "/" + nombre + ".png", tex.EncodeToPNG());
+                Paso("cámara volcada sin interfaz: " + nombre + " (en " + cam.transform.position.ToString("0.0") + ")");
+            }
+            Destroy(tex); rt.Release(); Destroy(rt);
+        }
+
+        /// <summary>Variante corta: salta con F9 y F8 a la cabina con la llamada hecha. Solo para repetir el tramo de la tablet.</summary>
+        IEnumerator SoloLasCamaras()
+        {
+            Paso("ATAJOS: F9 (dormir) y F8 (en la cabina con la llamada del cabo hecha). Esta variante no prueba el recorrido.");
+            yield return Pulsar(Key.F9);
+            yield return Hasta(() => juego.FaseActual >= BosqueJuego.Fase.Madrugada && !Campo<bool>(juego, "bloqueado"), 120f, "despierta de madrugada");
+            yield return Esperar(2f);
+            yield return Pulsar(Key.F8);
+            yield return Esperar(3f);
+            Comprobar(juego.FaseActual == BosqueJuego.Fase.Vigilancia && MundoBosque.EnCabina(torre, juego.transform.position),
+                "F8 deja a Daniel en la cabina con el encargo de las cámaras", "F8 no ha funcionado (fase " + juego.FaseActual + ", en " + juego.transform.position.ToString("0.0") + ")");
+            yield return Foto("17_cabina");
+            yield return TramoDeLaTablet();
         }
 
         /// <summary>Variante corta: salta con F12 a la puerta del cuartel con el encargo hecho. Solo para repetir el final.</summary>
@@ -643,12 +800,98 @@ namespace TheFog.EditorTools
                     "esperando, Fred flota o se hunde: su punto más bajo queda entre " + (pieMin * 100f).ToString("0.0") + " y " + (pieMax * 100f).ToString("0.0") + " cm sobre lo que pisa");
             }
 
-            // Fin de la entrega: Daniel va a la puerta.
-            yield return IrA(EnCasa(0.9f, 0.06f), "la puerta, por dentro");
-            yield return Usar(puerta, "la puerta, con Fred esperando", "abrir");
-            yield return Hasta(() => juego.FaseActual == BosqueJuego.Fase.Fin, 15f, "la entrega acaba con Fred esperando en el porche");
-            yield return Esperar(6f);
+            yield return LaPuerta(fred, puerta);
+        }
+
+        /// <summary>
+        /// La conversación con Fred y lo que Daniel decide. Por defecto le abre; con la variable de entorno BOSQUE_FRED se
+        /// prueban las otras salidas: «manta», «no» (no abrir) y «nada» (no ir a la puerta).
+        /// </summary>
+        IEnumerator LaPuerta(FredLlegada fred, PuertaAbatible puerta)
+        {
+            string plan = (Environment.GetEnvironmentVariable("BOSQUE_FRED") ?? "abrir").Trim().ToLowerInvariant();
+            Paso("lo que prueba esta pasada en la puerta: " + plan);
+            if (plan == "nada")
+            {
+                yield return Hasta(() => golpes >= 4 || fred == null, 70f, "sin contestar, Fred vuelve a dar dos golpes");
+                yield return Hasta(() => juego.Decision == BosqueJuego.DecisionFred.Rechazado, 70f, "y, si sigue sin respuesta, se marcha: cuenta como no abrir");
+                yield return Hasta(() => fred == null || fred.estado == FredLlegada.Estado.Oculto, 70f, "Fred se va por el camino de Valdara y deja de verse");
+            }
+            else
+            {
+                yield return IrA(EnCasa(0.9f, 0.06f), "la puerta, por dentro");
+                yield return Usar(puerta, "la puerta, con Fred esperando", "abrir");
+                yield return Hasta(() => juego.Conversando, 3f, "al ir a la puerta empieza la conversación con Fred");
+                Comprobar(puerta != null && !puerta.abierta && walker.sinMover && !walker.congelado, "hablando, la puerta sigue cerrada y Daniel mira pero no anda",
+                    "al hablar la puerta se abre o Daniel no queda como debe (sinMover " + walker.sinMover + ", congelado " + walker.congelado + ")");
+                yield return Hasta(() => juego.OpcionesDeFred != null, 45f, "tras la apertura sale la lista de opciones");
+                Comprobar(informe.subtitulos.Any(s => s.Contains("corteza al pan")), "Fred se da a conocer con la frase del pan", "no ha salido la frase del pan");
+                yield return Foto("29b_opciones");
+                bool hayPista = juego.OpcionesDeFred != null && juego.OpcionesDeFred.Contains(BosqueGuion.OpLaPista);
+                Comprobar(hayPista == juego.ObservoLaPista,
+                    juego.ObservoLaPista ? "como Daniel reportó a la figura con la tablet, puede preguntarle a Fred por la pista de la mina" : "sin haber reportado a la figura, la pregunta de la pista no sale",
+                    "la pregunta de la pista " + (hayPista ? "sale sin haber reportado a la figura" : "no sale aunque Daniel reportó a la figura"));
+                yield return ElegirOpcion(BosqueGuion.OpDeDonde);
+                yield return Hasta(() => juego.OpcionesDeFred != null, 45f, "tras la respuesta vuelve la lista");
+                Comprobar(juego.OpcionesDeFred != null && !juego.OpcionesDeFred.Contains(BosqueGuion.OpDeDonde), "la pregunta hecha ya no está en la lista", "la pregunta hecha se puede repetir");
+                if (hayPista)
+                {
+                    yield return ElegirOpcion(BosqueGuion.OpLaPista);
+                    yield return Hasta(() => juego.OpcionesDeFred != null, 45f, "tras la pregunta de la pista vuelve la lista");
+                }
+                int op = plan == "manta" ? BosqueGuion.OpManta : plan == "no" ? BosqueGuion.OpNoAbrir : BosqueGuion.OpAbrir;
+                var esperada = op == BosqueGuion.OpManta ? BosqueJuego.DecisionFred.Manta : op == BosqueGuion.OpNoAbrir ? BosqueJuego.DecisionFred.Rechazado : BosqueJuego.DecisionFred.Acogido;
+                yield return Foto("29c_decisiones");
+                yield return ElegirOpcion(op);
+                yield return Hasta(() => juego.Decision == esperada, 5f, "queda decidido: " + esperada);
+                if (op == BosqueGuion.OpAbrir)
+                {
+                    yield return Hasta(() => puerta != null && puerta.abierta, 15f, "Fred se aparta y la puerta se abre");
+                    Comprobar(fred == null || fred.estado == FredLlegada.Estado.Apartado, "Fred ha dado unos pasos atrás: la hoja, que abre hacia fuera, no le da",
+                        "Fred no se ha apartado de la hoja (está " + (fred != null ? fred.estado.ToString() : "") + ")");
+                    yield return Esperar(2.2f);
+                    yield return Foto("29d_puerta_abierta_fred_delante");
+                    yield return Hasta(() => fred == null || fred.estado == FredLlegada.Estado.Dentro, 20f, "Fred entra");
+                    yield return Esperar(2.5f);
+                    Comprobar(puerta != null && !puerta.abierta && puerta.bloqueada, "con Fred dentro la puerta vuelve a quedar cerrada", "la puerta no ha quedado cerrada con Fred dentro");
+                    if (fred != null)
+                    {
+                        float d = Vector3.Distance(fred.transform.position, juego.transform.position);
+                        Comprobar(MundoBosque.DentroDeCasa(casa, fred.transform.position) && d > 0.6f, "Fred está dentro del cuartel, junto a la estufa, a " + d.ToString("0.0") + " m de Daniel",
+                            "Fred no ha quedado bien dentro (en local " + casa.InverseTransformPoint(fred.transform.position).ToString("0.00") + ", a " + d.ToString("0.0") + " m de Daniel)");
+                    }
+                    yield return Foto("29e_fred_junto_a_la_estufa");
+                }
+                else if (op == BosqueGuion.OpManta)
+                {
+                    yield return Hasta(() => fred == null || fred.estado == FredLlegada.Estado.Marchando || fred.estado == FredLlegada.Estado.Oculto, 45f, "con la manta, Fred tarda un poco y se marcha");
+                    if (fred != null && fred.estado == FredLlegada.Estado.Marchando) { yield return Esperar(4f); yield return FotoExterior("29d_fred_se_marcha", fred.transform.position + Vector3.up * 1.1f, 6f); }
+                }
+                else
+                {
+                    yield return Hasta(() => golpes >= 4 || fred == null, 25f, "Fred vuelve a llamar una vez");
+                    yield return IrA(EnCasa(1.0f, -1.0f), "la radio del escritorio");
+                    yield return Usar(juego.radioCasa, "la radio de casa");
+                    yield return Hasta(() => fred == null || fred.estado == FredLlegada.Estado.Oculto, 60f, "mientras Daniel prueba la radio, Fred se marcha");
+                }
+            }
+            yield return Hasta(() => juego.EntradasDelDiario.Any(e => e.fecha == BosqueGuion.DiarioPuertaFecha), 150f, "Daniel apunta lo de la puerta en el diario");
+            var entrada = juego.EntradasDelDiario.FirstOrDefault(e => e.fecha == BosqueGuion.DiarioPuertaFecha);
+            Paso("diario, «" + BosqueGuion.DiarioPuertaFecha + "»: " + (entrada.texto ?? "").Replace("\n\n", " / "));
+            yield return Hasta(() => juego.FaseActual == BosqueJuego.Fase.Fin, 60f, "la entrega acaba tras la decisión");
+            yield return Esperar(7f);
             yield return Foto("30_final");
+        }
+
+        /// <summary>Baja por la lista de opciones con la S hasta la que se pide y la decide con la E.</summary>
+        IEnumerator ElegirOpcion(int id)
+        {
+            var ops = juego.OpcionesDeFred;
+            if (ops == null || !ops.Contains(id)) { Fallo("la opción «" + BosqueGuion.FredOpciones[id] + "» no está en la lista"); yield break; }
+            for (int i = 0; i < ops.Count && ops[Mathf.Clamp(juego.OpcionMarcada, 0, ops.Count - 1)] != id; i++) { yield return Pulsar(Key.S); yield return Esperar(0.25f); }
+            yield return Pulsar(Key.E);
+            Paso("elige «" + BosqueGuion.FredOpciones[id] + "»");
+            yield return Esperar(0.5f);
         }
 
         /// <summary>Una foto desde fuera, con una cámara aparte que no toca la partida: para ver a Fred en el porche.</summary>
@@ -688,7 +931,7 @@ namespace TheFog.EditorTools
         {
             informe.segundos = Time.realtimeSinceStartup;
             informe.superada = informe.fallos.Count == 0;
-            File.WriteAllText(soloFinal ? Salida.Replace(".json", "_final.json") : Salida, JsonUtility.ToJson(informe, true));
+            File.WriteAllText(soloFinal ? Salida.Replace(".json", "_final.json") : soloCamaras ? Salida.Replace(".json", "_camaras.json") : Salida, JsonUtility.ToJson(informe, true));
             Application.logMessageReceived -= AlRegistrar;
             if (teclado != null) InputSystem.RemoveDevice(teclado);
             EncenderLosDeVerdad();

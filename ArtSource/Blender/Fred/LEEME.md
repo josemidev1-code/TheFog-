@@ -1,10 +1,41 @@
-# Fred: el personaje (estado a 26/11/2026, noche)
+# Fred: el personaje (estado a 27/11/2026)
 
 Fred sale del modelo que Josemi hizo en Tripo (25/11). Aquí está cómo se convierte en el personaje del juego y qué se
 ha comprobado. **Está en la escena y probado en Play.** Todo se rehace con guiones, sin pasos a mano.
 
 Convención de todos los archivos: Fred en el origen, pies en z = 0, 1,74 m de alto, mira a −Y, su derecha es −X, Z
 arriba (en Unity: local = (−x, z, −y); mira a +Z).
+
+## 27/11: la llamada, rehecha (manda sobre lo que diga más abajo de la llamada)
+
+Josemi pidió que la animación fuera mejor y que Fred «cogiera mejor la puerta». Lo que había: Fred esperaba al lado
+del pomo, con la hoja en diagonal, y daba de revés con la mano abierta a 7 cm del canto. Lo que hay ahora:
+
+- **De frente a la hoja**, casi en su centro (3 cm hacia la bisagra), con el contacto a 0,40 m del canto del pomo.
+  `ACORDADO = (-0,12; -0,43; 1,32)` y `HOJA_NORMAL = (0, 1, 0)` en `tools/fred_animaciones.py`; en Unity,
+  `FredLlegada.ContactoPrevisto = (0,12; 1,32; 0,43)` y `HojaPrevista = (0, 0, -1)`. El constructor pone el contacto
+  **sobre la cara de fuera de la madera** (antes quedaba a 7 mm).
+- **Con el puño cerrado.** El esqueleto no tiene dedos: `tools/fred_puno.py` añade a la malla la forma «Puno», que
+  dobla el bloque de los cuatro dedos por los nudillos (72 grados) y por la mitad (88). El pulgar no se toca. En el
+  juego la lleva de 0 a 100 `FredLlegada` mientras el estado es `Llamando`. Mirada en fotos de la mano: se lee como
+  un puño; por la parte de la palma la geometría queda revuelta (no se ve al llamar).
+- **Más erguido:** `TRONCO` de 6 a 2,5 grados y el contacto de 1,42 a 1,32 m (entre el pecho y el hombro): la mano ya
+  no le tapa la cara. `RETROCESO` de 0,11 a 0,14 m: el golpe se ve más.
+- **Medido en Blender:** hombro 49,5 grados adelante y 29,8 hacia dentro, codo 66,9; la mano toca a 0,2 mm del
+  contacto y no atraviesa la hoja; a la manga le sobran 20 mm.
+- **Medido en Unity** (`THE FOG → Fred → 1`, por el Avatar): en los dos golpes la mano queda a -1 mm de la madera (a
+  1,1 y 0,8 cm del punto acordado). Menú 3: «el contacto y la hoja están donde los espera la animación (0,0 cm y 0,0
+  grados)» y «Fred cierra el puño al llamar».
+- **La hoja abre hacia fuera y Fred está delante:** antes de abrirla hay que apartarlo (`FredLlegada.Apartarse`).
+- **Sin ver en Play.** La prueba mide la mano contra la hoja de verdad (tolera de -15 a +35 mm) y saca las fotos
+  `27b` y `27c`.
+
+Orden de la cadena con el puño: 4 `fred_montar.py` → **4b `fred_puno.py`** → 5 `fred_animaciones.py` → 6
+`fred_exportar.py` (que ya no aplica modificadores, para que salgan las formas) → 7 Unity (`FredPersonaje` importa
+ahora las formas). `fred_montar.py` rehace `Fred.blend` sin formas: tras él hay que volver a pasar el 4b.
+
+Ojo con las rutas de salida de Blender: una ruta relativa («Temp/vistas») la resuelve contra la raíz del disco, no
+contra el proyecto. Pasarlas completas.
 
 ## Estado
 

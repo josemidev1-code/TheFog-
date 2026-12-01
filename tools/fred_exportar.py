@@ -47,7 +47,7 @@ bpy.ops.export_scene.fbx(
     filepath=destino, use_selection=True, object_types={"ARMATURE", "MESH"},
     apply_scale_options="FBX_SCALE_UNITS", axis_forward="-Z", axis_up="Y", bake_space_transform=False,
     use_armature_deform_only=True, add_leaf_bones=False, primary_bone_axis="Y", secondary_bone_axis="X",
-    armature_nodetype="NULL", mesh_smooth_type="FACE", use_mesh_modifiers=True,
+    armature_nodetype="NULL", mesh_smooth_type="FACE", use_mesh_modifiers=False,   # sin aplicar modificadores: así salen las formas (el puño)
     bake_anim=True, bake_anim_use_all_bones=True, bake_anim_use_nla_strips=True, bake_anim_use_all_actions=False,
     bake_anim_force_startend_keying=True, bake_anim_step=1.0, bake_anim_simplify_factor=0.0,
     path_mode="AUTO", embed_textures=False)

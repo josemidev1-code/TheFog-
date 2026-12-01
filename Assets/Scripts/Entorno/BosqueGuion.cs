@@ -5,7 +5,8 @@ namespace TheFog.Entorno
     /// Fechas: llegada el lunes 2/11/1987; la partida empieza la noche del miércoles 11 y acaba la madrugada del jueves 12.
     /// Cronología aprobada (relevo del 25/11/2026): la explosión de la mina ya ha ocurrido cuando sale la noticia (tarde
     /// del 11); el apagón se descubre al despertar, sobre las cuatro; la causa y el vínculo entre ambos se investigan después.
-    /// La entrega acaba con Fred esperando en el porche del cuartel (la casa del guarda).
+    /// La entrega acaba con la conversación con Fred en la puerta del cuartel y lo que Daniel decide: abrirle, pasarle
+    /// una manta sin abrir o no abrir (borrador del 27/11 para que lo corrija Josemi: docs/entorno/CONVERSACION_FRED.md).
     /// No usar aquí los caracteres ● ■ ► ← → ↑ ↓: las fuentes del proyecto no los tienen.
     /// </summary>
     public static class BosqueGuion
@@ -20,11 +21,14 @@ namespace TheFog.Entorno
         }
 
         public const string Locutor = "LOCUTOR", Cabo = "CABO SALCEDO", Daniel = "DANIEL", Voz = "VOZ", Relevo = "RELEVO";
+        /// <summary>Fred, y cómo sale mientras no se ha dado a conocer.</summary>
+        public const string Fred = "FRED", UnHombre = "UN HOMBRE";
         /// <summary>El cabo, mientras no ha dicho quién es (el aviso por el walkie y el principio de la llamada).</summary>
         public const string Municipal = "MUNICIPAL";
         // Etiqueta pequeña sobre la caja del subtítulo: de dónde sale la voz.
         public const string OrigenTele = "TELE · CADENA REGIONAL", OrigenWalkie3 = "WALKIE · CANAL 3",
-                            OrigenWalkie5 = "WALKIE · CANAL 5", OrigenEmisora = "EMISORA · CANAL 5";
+                            OrigenWalkie5 = "WALKIE · CANAL 5", OrigenEmisora = "EMISORA · CANAL 5",
+                            OrigenPuerta = "AL OTRO LADO DE LA PUERTA";
 
         // ------------------------------------------------------------ Tarjetas sobre negro
         public const string InicioTitulo = "VALDARA";
@@ -34,9 +38,13 @@ namespace TheFog.Entorno
         public const string FinTitulo = "THE FOG";
         /// <summary>{0} = la hora de la partida en el momento del corte.</summary>
         public const string FinCuerpo = "Jueves, 12 de noviembre de 1987 · {0}\n\nDos golpes en la puerta.\n\nQuien ha llamado sigue en el porche, esperando.";
+        /// <summary>Las tres tarjetas del final, según lo decidido con Fred. {0} = la hora de la partida.</summary>
+        public const string FinAcogido = "Jueves, 12 de noviembre de 1987 · {0}\n\nFred se calienta las manos en la estufa.\n\nEn el reverso del mapa hay un atajo que no sale en ningún plano.";
+        public const string FinManta = "Jueves, 12 de noviembre de 1987 · {0}\n\nFred se ha ido hacia la carretera con la manta.\n\nSus pasos han tardado en dejar de oírse.";
+        public const string FinRechazado = "Jueves, 12 de noviembre de 1987 · {0}\n\nEl porche está vacío.\n\nNadie sabe por dónde ha tirado.";
         public const string FinPie = "Fin de la primera entrega · Continuará\n\n"
             + "Interfaz: PSX Horror UI Free, heyheythere (CC BY 4.0) · Música: Distant Screams, Rest! (CC BY-SA 4.0)\n\n"
-            + "[ESC] soltar el ratón     [Q] salir";
+            + "[ESC] salir";
 
         // ------------------------------------------------------------ Diario (fecha, texto). Las cuatro primeras están desde el principio.
         public const string DiarioTitulo = "DIARIO";
@@ -97,8 +105,7 @@ namespace TheFog.Entorno
             "Jueves, 12 de noviembre. En la torre",
             "Ha llamado el cabo Salcedo, el municipal. Valdara entera sin luz y sin teléfono desde las cuatro. De la mina sabe lo mismo que yo: lo que dijo anoche el informativo. Arriba no dejan subir a nadie.\n\n"
             + "Me ha pedido que mire por las cámaras si el camino del pueblo sigue abierto, y que luego espere en el cuartel.\n\n"
-            + "Antes de cortarse se metió otra voz en el canal. No dio indicativo. «Mantenga la corriente. No interrumpan.» El cabo no la oyó.\n\n"
-            + "Es lo mismo que me dijo el guarda viejo."
+            + "Iba a decirme algo más y la emisora se cortó a media frase. Desde entonces, solo ruido."
         };
 
         /// <summary>Se añade al dejar el monitor con el camino comprobado. DiarioCamarasFigura, solo si se fijó en la pista de la mina.</summary>
@@ -111,6 +118,115 @@ namespace TheFog.Entorno
         public const string DiarioCamarasFigura =
             "\n\nHabía alguien en la pista. Parado, con el peso en una pierna, como quien espera a que se le pase un dolor. No le he visto la cara.";
         public const string DiarioCamarasFin = "\n\nVuelvo al cuartel.";
+
+        // ------------------------------------------------------------ La conversación con Fred, en la puerta del cuartel
+        // BORRADOR del 27/11 (Claude) para que lo corrija Josemi: docs/entorno/CONVERSACION_FRED.md lleva estas mismas frases
+        // con su nombre de aquí. De Twine solo vienen la frase del pan, el recuerdo y las tres decisiones con su diario.
+        // Fred tutea a Daniel; Daniel le trata de usted. Fred miente: dice que viene del pueblo y baja por la pista de la mina.
+
+        /// <summary>Siempre, al ir Daniel a la puerta con Fred esperando. Antes de FredAperturaRecuerdo Daniel piensa FredRecuerdo.</summary>
+        public static readonly Linea[] FredApertura =
+        {
+            new Linea(Daniel, "¿Quién es?", 2.2f),
+            new Linea(UnHombre, "Abre, anda. Que vengo helado.", 3.4f),
+            new Linea(Daniel, "Dígame quién es.", 2.4f),
+            new Linea(UnHombre, "¿Todavía le quitas la corteza al pan?", 4.0f),
+            new Linea(Daniel, "¿Fred?", 2.0f),
+            new Linea(Fred, "El mismo. Con catorce años más encima.", 3.8f),
+        };
+        public const int FredAperturaRecuerdo = 4;
+        public const string FredRecuerdo = "Bocadillos de chocolate. Al salir del colegio esperaba en su casa hasta que venían a buscarme.";
+
+        /// <summary>
+        /// La lista de opciones, por este orden. Las dos primeras son preguntas y se gastan al usarlas (la segunda solo sale si
+        /// Daniel reportó con la tablet a quien estaba parado en la pista); las tres últimas son las decisiones y están siempre.
+        /// </summary>
+        public static readonly string[] FredOpciones =
+        {
+            "«¿De dónde viene a estas horas?»",
+            "«Había alguien en la pista de la mina. ¿Era usted?»",
+            "Abrirle la puerta",
+            "Pasarle una manta sin abrir",
+            "No abrir",
+        };
+        public const int OpDeDonde = 0, OpLaPista = 1, OpAbrir = 2, OpManta = 3, OpNoAbrir = 4;
+        public const string FredPie = "[W] [S] elegir     [E] decidir";
+
+        public static readonly Linea[] FredDeDonde =
+        {
+            new Linea(Daniel, "¿De dónde viene a estas horas?", 3.0f),
+            new Linea(Fred, "Del pueblo. Abajo está todo a oscuras.", 3.8f),
+            new Linea(Daniel, "El camino de Valdara está cerrado. No se ve ni el firme.", 4.4f),
+            new Linea(Fred, "Yo me lo sé de memoria.", 3.0f),
+        };
+
+        public static readonly Linea[] FredLaPista =
+        {
+            new Linea(Daniel, "Hace un rato había alguien parado en la pista de la mina. ¿Era usted?", 5.0f),
+            new Linea(Fred, "Con esta niebla, cualquier pino parece un hombre.", 4.2f),
+            new Linea(Daniel, "Descargaba el peso en una pierna.", 3.2f),
+            new Linea(Fred, "La rodilla. De eso no tengo yo la culpa.", 3.8f),
+        };
+        public const string FredLaPistaPiensa = "No me ha dicho que no.";
+
+        /// <summary>Decisión A, abrir. FredAbrirFuera: con la puerta aún cerrada y al abrirse. FredAbrirDentro: ya junto a la estufa.</summary>
+        public static readonly Linea[] FredAbrirFuera =
+        {
+            new Linea(Daniel, "Espere. Ya abro.", 2.4f),
+            new Linea(Fred, "Gracias, Daniel.", 2.6f),
+        };
+        public static readonly Linea[] FredAbrirDentro =
+        {
+            new Linea(Daniel, "Siéntese. Ahí tiene la silla.", 3.0f),
+            new Linea(Fred, "Ahora. Deja que entre en calor.", 3.4f),
+            new Linea(Daniel, "¿Qué ha pasado en la mina?", 2.8f),
+            new Linea(Fred, "No he subido por el camino del pueblo. He venido por el de servicio.", 5.2f),
+            new Linea(Fred, "Trae ese mapa. Por aquí hay un atajo. No sale en ningún plano.", 5.0f),
+            new Linea(Fred, "Si cortan la carretera, búscame cerca del control.", 4.4f),
+        };
+        /// <summary>Índice de FredAbrirDentro antes del cual Daniel piensa FredMiraElMapa.</summary>
+        public const int FredAbrirMapa = 3;
+        public const string FredMiraElMapa = "Mira el mapa antes de contestar.";
+        public const string FredAtajoPista = "Nueva anotación en el mapa   [M]";
+
+        /// <summary>Decisión B, la manta por la ventana. Entre las dos partes, un fundido corto y el sonido de la ventana.</summary>
+        public static readonly Linea[] FredMantaAntes =
+        {
+            new Linea(Daniel, "No le voy a abrir, Fred. Esta noche no.", 3.6f),
+            new Linea(Daniel, "Espere ahí. Le paso una manta por la ventana.", 3.8f),
+        };
+        public static readonly Linea[] FredMantaDespues =
+        {
+            new Linea(Fred, "Se agradece.", 2.4f),
+            new Linea(Fred, "Si ves a Salcedo, dile que voy hacia la carretera.", 4.4f),
+        };
+        public const string FredMantaPiensa = "Tarda en irse. Me quedo oyendo sus pasos.";
+
+        /// <summary>Decisión C, no abrir. Después Fred vuelve a llamar una vez y se marcha.</summary>
+        public static readonly Linea[] FredNoAbrir =
+        {
+            new Linea(Daniel, "No puedo abrirle, Fred. Lo siento.", 3.2f),
+            new Linea(Fred, "Ya.", 2.0f),
+        };
+        public const string FredOtraVez = "Vuelve a llamar. La radio: a ver si contesta Salcedo.";
+        public const string FredPorcheVacio = "El porche está vacío. No sé por dónde ha tirado.";
+        /// <summary>Si Daniel no va a la puerta: al volver a llamar Fred y al marcharse.</summary>
+        public const string FredSinContestar1 = "Otra vez. No se va.", FredSinContestar2 = "Pasos. Se va.";
+        public const string PuertaYaEsta = "Ya está. Mejor cerrada.";
+
+        // La entrada del diario se compone con lo que haya pasado (cabecera única: una repetida se descarta en silencio).
+        public const string DiarioPuertaFecha = "Jueves, 12 de noviembre. La puerta";
+        public const string DiarioPuertaInicio = "Han llamado a la puerta del cuartel. Dos golpes. Era Fred.\n\n"
+            + "Al salir del colegio esperaba en su casa hasta que venían a buscarme. Me hacía bocadillos de chocolate.";
+        public const string DiarioPuertaDeDonde = "\n\nDice que viene del pueblo, por el camino de Valdara. Con esta niebla.";
+        public const string DiarioPuertaPista = "\n\nLe pregunté si era él quien estaba en la pista de la mina. No me dijo que no.";
+        public const string DiarioPuertaAbrir = "\n\nLe he dado la silla. Cuando le pregunté por la mina, miró el mapa antes de responder.\n\n"
+            + "Ha dibujado un atajo en el reverso. Si cortan la carretera, que lo busque cerca del control.";
+        public const string DiarioPuertaManta = "\n\nLe he pasado la manta. Me he quedado un rato delante de la puerta.\n\n"
+            + "Si veo a Salcedo, que le diga que va hacia la carretera.";
+        public const string DiarioPuertaNoAbrir = "\n\nNo le he abierto. He vuelto al porche tarde. No sé por dónde ha tirado.";
+        public const string DiarioPuertaSinContestar = "Han llamado a la puerta del cuartel. Dos golpes, y al rato otros dos. No he abierto ni he preguntado quién era.\n\n"
+            + "He vuelto al porche tarde. No sé por dónde ha tirado.";
 
         // ------------------------------------------------------------ Informativo de la tele (cadena inventada)
         public const string TeleCadena = "CADENA REGIONAL";
@@ -152,9 +268,9 @@ namespace TheFog.Entorno
             new Linea(Cabo, "La gente está en la plaza, a oscuras. Y sube una niebla del valle que no… …no se ve ni la fuente.", 7.5f, true),
             new Linea(Daniel, "Aquí también ha entrado. Dígame qué hago.", 4.0f),
             new Linea(Cabo, "Tú tienes las cámaras. Mira si el camino de Valdara sigue abierto. Necesito saberlo.", 6.5f),
-            new Linea(Cabo, "Luego vuelve al cuartel y quédate dentro. Si sube alguien, llamará ahí. Y otra cosa, Daniel…", 7.0f),
-            new Linea(Voz, "…mantenga la corriente… repito… no interrumpan…", 5.0f),
-            new Linea(Daniel, "¿Cabo? Esa no era su voz. ¿Quién más está en este canal?", 5.0f),
+            // La llamada se corta sola a media frase. (Aquí se metía una voz desconocida en el canal: quitada el 27/11.)
+            new Linea(Cabo, "Luego vuelve al cuartel y quédate dentro. Si sube alguien, llamará ahí. Y otra cosa, Daniel… …", 7.0f, true),
+            new Linea(Daniel, "¿Cabo? Se ha cortado. ¿Cabo, me recibe?", 4.5f),
         };
         /// <summary>Índice de Llamada en el que la niebla empieza a espesar.</summary>
         public const int LlamadaNiebla = 8;
@@ -207,9 +323,12 @@ namespace TheFog.Entorno
         public static readonly string[] MArrancar = { "Arranca el generador", "Tira del arranque hasta que prenda." };
         public static readonly string[] MTorre = { "Ve a la torre de control", "Sigue las luces del sendero y sube a la cabina." };
         public static readonly string[] MEmisora = { "Contesta a la emisora", "Alguien llama por el canal de Valdara." };
-        public static readonly string[] MCamaras = { "Comprueba el camino de Valdara", "Mira las cámaras en el monitor de la cabina." };
+        /// <summary>El encargo del cabo. El detalle cambia al coger la tablet (mismo título: no suena «misión nueva»).</summary>
+        public static readonly string[] MCamaras = { "Comprueba el camino de Valdara", "Coge la tablet de las cámaras: está en el banco de la cabina." };
+        public static readonly string[] MCamarasTablet = { "Comprueba el camino de Valdara", "Abre la tablet con [C], busca la cámara del camino y reporta lo que veas." };
         public static readonly string[] MVolver = { "Vuelve al cuartel", "Salcedo te quiere dentro. Las luces del sendero llevan hasta la puerta." };
         public static readonly string[] MPuerta = { "Llaman a la puerta", "Hay alguien en el porche." };
+        public static readonly string[] MRadio = { "Prueba la radio", "Está en el escritorio. A ver si contesta Salcedo." };
 
         // ------------------------------------------------------------ Pensamientos de Daniel: tarde-noche
         public const string Inicio1 = "Ya es de noche. Mañana, a las seis, la torre.";
@@ -277,15 +396,16 @@ namespace TheFog.Entorno
         public const string Cabina = "La emisora está encendida. Alguien llama por el canal de Valdara.";
         public const string EmisoraSinLuz = "Muerta. Sin el generador aquí arriba no funciona nada.";
         public const string EmisoraCoges = "Cojo el micrófono.";
-        public const string MonitorSinLuz = "Pantalla negra. No hay corriente.";
+        public const string MonitorSinLuz = "Sin corriente las cámaras no dan imagen. Antes, el generador.";
+        /// <summary>La tablet de las cámaras no se coge hasta que el cabo hace el encargo.</summary>
+        public const string TabletTarde = "Las cámaras del puesto. Hasta las seis no entro de turno.";
+        public const string TabletAntes = "Antes, la emisora. Alguien llama.";
         public const string TrasLlamada = "Solo ruido. Las cámaras: el camino de Valdara.";
         public const string EmisoraRuido = "Solo ruido. Nadie contesta.";
 
         // ------------------------------------------------------------ Pensamientos: las cámaras, la vuelta y la puerta
-        public const string CamValdara = "El camino de Valdara. Niebla cerrada: no se ve ni el firme.";
-        public const string CamMina1 = "La pista de la mina. La niebla la cruza de lado a lado.";
-        public const string CamMina2 = "Hay alguien ahí. Quieto. Descarga el peso de una pierna.";
-        public const string CamSinMirar = "Aún no he visto el camino de Valdara.";
+        // (Daniel ya no dice lo que se ve por las cámaras: lo mira el jugador y lo reporta. Lo anotado queda en Avisos.)
+        public const string CamSinMirar = "Aún no he dado parte del camino de Valdara.";
         public const string TrasCamaras = "Por ahí no baja nadie esta noche. Al cuartel.";
         public const string TrasCamarasFigura = "Había alguien en la pista de la mina. Al cuartel.";
         public const string EsperaDentro = "Salcedo dijo dentro. Mejor espero en casa.";
@@ -311,15 +431,43 @@ namespace TheFog.Entorno
                             RotCuadro = "abrir el cuadro", RotDiario = "abrir el diario", RotMapa = "mirar el mapa", RotWalkie = "coger el walkie",
                             RotLinterna = "coger la linterna", RotBidon = "coger el bidón";
         public const string RotGenRepostar = "repostar", RotGenArrancar = "tirar del arranque", RotGenerador = "generador";
+        public const string RotTabletCoger = "coger la tablet de las cámaras", RotTabletMirar = "mirar las cámaras";
 
         // ------------------------------------------------------------ Pies de pantalla y ayuda
-        public const string NotaPie = "[E] dejar";
-        public const string MonitorPie = "[E] cámara   [ESC] salir";
-        /// <summary>Añadida por C: nombre de una cámara del monitor que no trae el suyo (va seguido de su número).</summary>
+        public const string NotaPie = "[ESC] dejar de leer";
+        // Pausa y confirmación de salida (guía de interfaces, páginas 2 y 12). En el bosque no hay opciones ni menú principal.
+        public const string PausaTitulo = "PAUSA", PausaReanudar = "REANUDAR", PausaSalir = "SALIR DEL JUEGO";
+        public const string PausaPie = "[W] [S] elegir     [E] aceptar     [ESC] reanudar";
+        public const string SalirPregunta = "¿Salir del juego?", SalirCancelar = "Cancelar", SalirSi = "Salir", SalirVolver = "Volver", TeclaEsc = "Esc";
+        /// <summary>La tecla de usar, en su recuadro junto al objeto.</summary>
+        public const string TeclaUsar = "E";
+        /// <summary>Nombre de una cámara que no trae el suyo (va seguido de su número).</summary>
         public const string MonitorCamara = "CAM";
-        public const string Ayuda = "WASD  andar     RATÓN  mirar     MAYÚS  correr     E  usar     F  linterna     J  diario     M  mapa     T  walkie     F1  ayuda";
+        public const string Ayuda = "WASD  andar     RATÓN  mirar     MAYÚS  correr     E  usar     F  linterna     J  diario     M  mapa     T  walkie     C  cámaras     F1  ayuda";
         // Accesos de la esquina inferior derecha (nombre bajo la tecla) y rumbos de la brújula, de 45 en 45 grados desde el norte.
-        public const string HudMapa = "Mapa", HudDiario = "Diario", HudWalkie = "Walkie";
+        public const string HudMapa = "Mapa", HudDiario = "Diario", HudWalkie = "Walkie", HudTablet = "Cámaras";
+
+        // ------------------------------------------------------------ Tablet de cámaras (guía de interfaces, páginas 3, 7 y 9)
+        /// <summary>Las cámaras del puesto, en el orden en que las crea el constructor (BosqueAsentamiento): la segunda es el encargo del cabo.</summary>
+        public static readonly string[] CamarasNombres = { "SENDERO", "CAMINO DE VALDARA", "PISTA DE LA MINA", "CASA DE DANI" };
+        public const string TabletCamaras = "CÁMARAS", TabletAvisos = "AVISOS", TabletDirecto = "EN DIRECTO", TabletPilas = "PILAS",
+                            TabletReportar = "REPORTAR ANOMALÍA", TabletSinSenal = "SIN SEÑAL", TabletSinAvisos = "Sin avisos.";
+        // Lo que dice el botón mientras se anota un parte y al resolverse.
+        public const string TabletAnotando = "ANOTANDO…", TabletAnotado = "ANOMALÍA ANOTADA", TabletSinConfirmar = "SIN CONFIRMAR",
+                            TabletYaAnotado = "YA ESTÁ ANOTADO";
+        public const string TabletPie = "[W] [S] cámara     [A] [D] pestaña     [ESPACIO] reportar     [ESC] guardar";
+        public const string TabletPieAvisos = "[A] [D] pestaña     [ESC] guardar";
+        /// <summary>Arriba a la derecha, al guardar la tablet por primera vez y cuando llega un aviso con ella guardada.</summary>
+        public const string TabletTecla = "[C] tablet de cámaras";
+        public const string TabletAvisoNuevo = "Tablet: aviso nuevo   [C]";
+        /// <summary>Indicación sobre la tablet durante la primera vigilancia (el tutorial de la guía).</summary>
+        public const string TabletGuia = "Busca el camino de Valdara y reporta lo que veas.";
+        public const string TabletGuiaHecho = "Parte anotado. Guarda la tablet y vuelve al cuartel.";
+        // Avisos (pestaña Avisos, cada uno con su hora). {0} = nombre de la cámara.
+        public const string TabletMovimiento = "Algo ha cambiado en una cámara. Revísalas.";
+        public const string TabletParteCamino = "Camino de Valdara: niebla cerrada, no se ve el firme. Anotado en el parte.";
+        public const string TabletPartePista = "Pista de la mina: una persona parada en la pista. Anotado en el parte.";
+        public const string TabletParteNada = "{0}: sin confirmar. Nada que anotar.";
         public static readonly string[] Rumbos = { "N", "NE", "E", "SE", "S", "SO", "O", "NO" };
 
         // ------------------------------------------------------------ Mapa
@@ -332,7 +480,7 @@ namespace TheFog.Entorno
         // Anotaciones a lápiz de Daniel, según avanza la noche.
         public const string MapaNotaSinLuz = "sin luz", MapaNotaLuces = "luces: funcionan",
                             MapaNotaValdara = "Valdara: sin luz, sin teléfono", MapaNotaExplosion = "explosión. cerrada",
-                            MapaNotaCamino = "camino: niebla cerrada";
+                            MapaNotaCamino = "camino: niebla cerrada", MapaNotaAtajo = "al dorso: el atajo de Fred";
 
         // ------------------------------------------------------------ Reservado para la versión siguiente (no se usa en el prólogo)
         public const string RadioMunicipal = "«Atención a los vecinos de Valdara.\n\nSe recomienda permanecer en los domicilios hasta recibir nuevas indicaciones.\n\nEl personal sanitario solicita que no se traslade a los enfermos por cuenta propia.\n\nRogamos que dejen libre la carretera de la mina.\n\nRepetimos: la carretera de la mina debe permanecer libre.»";

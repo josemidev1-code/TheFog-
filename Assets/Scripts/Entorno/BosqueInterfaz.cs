@@ -17,20 +17,30 @@ namespace TheFog.Entorno
         { this.nombre = nombre; this.estado = estado; this.texto = texto; this.alerta = alerta; }
     }
 
+    /// <summary>Un aviso de la tablet de cámaras, con la hora de la partida en que llegó. alerta = algo que mirar (se pinta en ámbar).</summary>
+    public struct AvisoTablet
+    {
+        public string hora, texto;
+        public bool alerta;
+        public AvisoTablet(string hora, string texto, bool alerta) { this.hora = hora; this.texto = texto; this.alerta = alerta; }
+    }
+
     /// <summary>
-    /// Toda la pantalla del bosque, en IMGUI: brújula y hora arriba, misión, aviso de interacción, accesos de mapa, diario
-    /// y walkie abajo, pensamientos, subtítulos con hablante, fundidos y tarjetas, y las pantallas modales (nota, diario,
-    /// mapa, walkie, tele, monitor de cámaras). La referencia visual del HUD es interfaz.jpeg (25/11/2026).
+    /// Toda la pantalla del bosque, en IMGUI: brújula y hora arriba, misión, aviso de interacción, accesos de mapa, diario,
+    /// walkie y tablet abajo, pensamientos, subtítulos con hablante, fundidos y tarjetas, y las pantallas modales (nota,
+    /// diario, mapa, walkie, tele y tablet de cámaras). La referencia visual del HUD es interfaz.jpeg (25/11/2026) y la de
+    /// la tablet, la guía de interfaces de Josemi (17/11/2026, páginas 3, 7 y 9).
     /// No decide nada de la partida: BosqueJuego le dice qué enseñar. No reproduce sonido.
     /// Solo lee el teclado dentro de ProcesarEntrada().
     /// (Este archivo: API, estado, teclas, HUD, tarjeta, pensamientos y subtítulos. Las pantallas, en BosqueInterfazPantallas.cs.)
     /// </summary>
     public partial class BosqueInterfaz : MonoBehaviour
     {
+        /// <summary>Monitor = la tablet de cámaras (conserva el nombre de cuando era el monitor de la cabina).</summary>
         public enum Modal { Ninguno, Nota, Diario, Mapa, Walkie, Tele, Monitor }
 
         [System.Flags]
-        public enum NotaMapa { Nada = 0, SinLuz = 1, LucesFuncionan = 2, ValdaraSinLuz = 4, Explosion = 8, CaminoCerrado = 16 }
+        public enum NotaMapa { Nada = 0, SinLuz = 1, LucesFuncionan = 2, ValdaraSinLuz = 4, Explosion = 8, CaminoCerrado = 16, Atajo = 32 }
 
         /// <summary>Añade el componente al anfitrión (Daniel) o devuelve el que ya tenga. Nunca devuelve null.</summary>
         public static BosqueInterfaz Crear(GameObject anfitrion)
@@ -45,16 +55,36 @@ namespace TheFog.Entorno
         public Transform jugador;
 
         // ---- HUD
-        /// <summary>Rótulo de lo que se tiene delante («abrir», «coger la linterna»); null o vacío = nada. Se pinta como «[E]  rótulo».</summary>
+        /// <summary>
+        /// Rótulo de lo que se tiene delante («abrir», «coger la linterna»); null o vacío = nada. Se pinta como la tecla E
+        /// en un recuadro y, a su lado, el rótulo con mayúscula inicial (guía de interfaces, página 5).
+        /// </summary>
         public string aviso;
+        /// <summary>
+        /// Dónde está el objeto en pantalla: borde derecho y media altura, en coordenadas de vista (0-1, origen abajo a la
+        /// izquierda). Con avisoEnObjeto la tecla se pinta ahí, pegada al objeto; sin él, en el centro de la pantalla.
+        /// </summary>
+        public bool avisoEnObjeto;
+        public Vector2 avisoPunto;
         /// <summary>Rumbo de Daniel en grados (0 = norte = +z del mundo, 90 = este): mueve la brújula de arriba.</summary>
         public float rumbo;
-        /// <summary>Hora de la partida («04:17»), bajo la brújula; null = sin hora.</summary>
+        /// <summary>Hora de la partida («04:17»): reloj ámbar arriba a la derecha (guía, página 6); null = sin hora.</summary>
         public string hora;
         /// <summary>Accesos de mapa [M], diario [J] y walkie [T], abajo a la derecha.</summary>
         public bool accesos;
         /// <summary>Resaltan su acceso: hay una entrada del diario sin leer; alguien llama por el walkie.</summary>
         public bool diarioNuevo, walkieLlama;
+        /// <summary>Daniel lleva la tablet de cámaras: sale su acceso [C]. tabletAviso = hay avisos sin ver (lo resalta).</summary>
+        public bool tablet, tabletAviso;
+        // ---- Tablet de cámaras (lo actualiza BosqueJuego mientras está abierta)
+        /// <summary>Pilas de 0 a 1; hay señal de las cámaras; avisos sin ver (número junto a la pestaña).</summary>
+        public float tabletPilas = 1f;
+        public bool tabletSenal = true;
+        public int tabletSinVer;
+        /// <summary>Indicación en un recuadro sobre la tablet («Busca el camino de Valdara y reporta lo que veas.»); null = nada.</summary>
+        public string tabletGuia;
+        /// <summary>El botón de reportar, encendido y latiendo: es el paso que toca (primera vigilancia, sin parte del camino).</summary>
+        public bool tabletResalta;
         /// <summary>Fundido a negro, de 0 a 1. Tapa el mundo y el HUD; no tapa tarjeta, subtítulos ni pensamientos.</summary>
         public float negro;
         /// <summary>Rótulos de la pantalla de la tele cuando no hay vídeo; teleCabecera null = nieve sin señal.</summary>
@@ -70,9 +100,8 @@ namespace TheFog.Entorno
                               cRojo = Hex(0xD63929), cAmbar = Hex(0xE8B565), cSombra = Hex(0x0A0A09, 0.85f), cTinta = Hex(0x392921),
                               cLapiz = Hex(0x842921), cFosforo = Hex(0xB8F2B8), cVelo = new Color(0f, 0f, 0f, 0.72f),
                               cLocutor = Hex(0xC6AD94), cRelevo = Hex(0xA5947B), cRespaldo = Hex(0x181810, 0.9f), cFilete = Hex(0xC6AD94),
-                              cPapel = Hex(0xDECEA5);
+                              cPapel = Hex(0xDECEA5), cFred = Hex(0xCFA27A);
 
-        const string TeclaUsar = "[E]  ";
 
         // ------------------------------------------------------------ Estado
         struct Pensamiento { public string texto; public float entra, sale; }
@@ -121,6 +150,45 @@ namespace TheFog.Entorno
         {
             if (subTexto != null) subSale = Mathf.Min(subSale, Time.time + 0.25f);
         }
+
+        // ---- Opciones de una conversación
+        string[] opTextos;
+        int opElegida;
+        string opPie;
+        float opEntra;
+
+        /// <summary>
+        /// Lista de opciones de una conversación, en el sitio del subtítulo. Solo dibuja: las teclas las lleva BosqueJuego.
+        /// La marcada lleva un triángulo, fondo y letra más clara (no se distingue solo por el color). pie = renglón de
+        /// teclas bajo la lista. Sustituye a la que hubiera. No es una pantalla modal: Daniel sigue pudiendo mirar.
+        /// </summary>
+        public void Opciones(string[] textos, int marcada, string pie)
+        {
+            opTextos = textos != null && textos.Length > 0 ? textos : null;
+            opElegida = marcada; opPie = pie; opEntra = Time.time;
+        }
+
+        public void OpcionMarcada(int marcada) { opElegida = marcada; }
+
+        public void QuitarOpciones() { opTextos = null; }
+
+        public bool HayOpciones { get { return opTextos != null; } }
+
+        // ---- Pausa y confirmación de salida
+        int pausaPantalla, pausaMarcada;
+        float pausaEntra;
+
+        /// <summary>
+        /// La pausa, por encima de todo: 0 = nada, 1 = menú (Reanudar / Salir del juego), 2 = «¿Salir del juego?»
+        /// (Cancelar / Salir). Solo dibuja: las teclas y el tiempo los lleva BosqueJuego. Usa el reloj sin escalar.
+        /// </summary>
+        public void Pausa(int pantalla, int marcada)
+        {
+            if (pantalla != 0 && pausaPantalla == 0) pausaEntra = Time.unscaledTime;
+            pausaPantalla = pantalla; pausaMarcada = marcada;
+        }
+
+        public int PausaAbierta { get { return pausaPantalla; } }
 
         /// <summary>
         /// Misión en pantalla. Título distinto del actual: la anterior se marca «HECHO» 1,2 s y entra la nueva con «NUEVA MISIÓN».
@@ -281,18 +349,39 @@ namespace TheFog.Entorno
             this.imagen = imagen;
         }
 
-        /// <summary>Monitor de cámaras: solo dibuja. Las teclas las lleva BosqueJuego, que cierra con Cerrar().</summary>
-        public void AbrirMonitor(Texture imagen, string nombre)
+        /// <summary>
+        /// Tablet de cámaras: solo dibuja. Las teclas las lleva BosqueJuego, que cierra con Cerrar().
+        /// imagen = lo que ve la cámara elegida; nombres = la lista de la izquierda; actual = la elegida.
+        /// </summary>
+        public void AbrirMonitor(Texture imagen, string[] nombres, int actual)
         {
             Abrir(Modal.Monitor, null);
             this.imagen = imagen;
-            monitorNombre = nombre;
+            tabNombres = nombres ?? new string[0];
+            tabCamara = actual; tabPestana = 0;
+            tabEstado = null; tabVibra = -10f;
         }
 
-        public void MonitorNombre(string nombre)
+        public void TabletCamara(int actual) { tabCamara = actual; }
+
+        /// <summary>0 = Cámaras, 1 = Avisos.</summary>
+        public void TabletPestana(int pestana) { tabPestana = pestana; }
+
+        /// <summary>La lista de avisos (el más nuevo, el primero) y cuántos de arriba se pintan como recién llegados.</summary>
+        public void TabletAvisos(IList<AvisoTablet> lista, int nuevos) { tabAvisos = lista; tabNuevos = nuevos; }
+
+        /// <summary>
+        /// Lo que dice el botón de reportar durante «segundos»: «ANOTANDO…» con su barra (progreso = true) y, después, el
+        /// resultado. alerta = en rojo (sin confirmar).
+        /// </summary>
+        public void TabletEstado(string texto, bool alerta, float segundos, bool progreso = false)
         {
-            monitorNombre = nombre;
+            tabEstado = texto; tabEstadoAlerta = alerta; tabEstadoBarra = progreso;
+            tabEstadoEntra = Time.time; tabEstadoSale = Time.time + Mathf.Max(0.2f, segundos);
         }
+
+        /// <summary>La tablet vibra un momento: ha llegado un aviso con ella en la mano.</summary>
+        public void TabletVibra() { tabVibra = Time.unscaledTime; }
 
         // ------------------------------------------------------------ Interno: abrir, llamar, tiempos
 
@@ -335,7 +424,9 @@ namespace TheFog.Entorno
         {
             estilosHechos = false;
             UiFog.Vaciar();
-            barrido = null; ruido = null; flecha = null; iconos = null;
+            barrido = null; ruido = null; flecha = null; iconos = null; bruma = null;
+            if (matCamara != null) { Destroy(matCamara); matCamara = null; }
+            matCamaraBuscado = false;
         }
 
         // ------------------------------------------------------------ Estilos y medidas
@@ -344,6 +435,9 @@ namespace TheFog.Entorno
         int anchoHecho, altoHecho;
         bool estilosHechos;
         GUIStyle sHud, sMisTitulo, sPeq, sSub, sSubHabla, sVtG, sVtP, sTarTitulo, sTarCuerpo, sTarPie, sPapel, sPapelCuerpo, sMapa, sBarra;
+        GUIStyle sPausaTitulo, sPausaOpcion, sPregunta, sLectura;
+        Font serif;                      // del sistema (Georgia o Times): la guía pide serif cursiva y el proyecto no trae ninguna
+        Texture2D bruma;
         int tamPapel;
         Texture2D barrido, ruido, flecha;
         readonly System.Random azar = new System.Random(1987);
@@ -355,7 +449,7 @@ namespace TheFog.Entorno
             if (estilosHechos && anchoHecho == Screen.width && altoHecho == Screen.height && sHud != null) return;
             anchoHecho = Screen.width; altoHecho = Screen.height;
             UiFog.Vaciar();
-            barrido = null; ruido = null; flecha = null; iconos = null;
+            barrido = null; ruido = null; flecha = null; iconos = null; bruma = null;
             float h = Screen.height;
             e = Mathf.Max(1, Mathf.FloorToInt(h / 240f));
 
@@ -384,7 +478,18 @@ namespace TheFog.Entorno
             sPapel = Estilo(nota, tamPapel);
             sPapelCuerpo = Estilo(nota, tamPapel);
             sMapa = Estilo(nota, Mathf.Max(11, Mathf.RoundToInt(h / 60f)));
-            papelClave = null;
+            // Pausa: serif cursiva del sistema para el título y las opciones (si no la hay, la de títulos del proyecto).
+            if (serif == null)
+            {
+                try { serif = Font.CreateDynamicFontFromOSFont(new[] { "Georgia", "Times New Roman", "Liberation Serif", "DejaVu Serif" }, 32); }
+                catch (System.Exception) { serif = null; }
+            }
+            sPausaTitulo = Estilo(serif != null ? serif : tit, Mathf.Max(30, Mathf.RoundToInt(h / 11f)));
+            sPausaTitulo.fontStyle = FontStyle.Italic;
+            sPausaOpcion = Estilo(serif != null ? serif : tit, Mathf.Max(15, Mathf.RoundToInt(h / 30f)));
+            sPregunta = Estilo(hud, Mathf.Max(20, Mathf.RoundToInt(h / 20f)));
+            sLectura = Estilo(hud, Mathf.Max(16, Mathf.RoundToInt(h / 34f)));
+            papelClave = null; lecturaClave = null;
             estilosHechos = true;
         }
 
@@ -502,7 +607,8 @@ namespace TheFog.Entorno
             Color color = GUI.color;
             GUI.color = Color.white;
 
-            bool lectura = abierto == Modal.Nota || abierto == Modal.Diario || abierto == Modal.Mapa;
+            // Con papel o con la tablet delante no se pintan pensamientos, y el subtítulo va compacto, pegado abajo.
+            bool lectura = abierto == Modal.Nota || abierto == Modal.Diario || abierto == Modal.Mapa || abierto == Modal.Monitor;
 
             // 1. HUD
             if (negro <= 0.01f && (abierto == Modal.Ninguno || abierto == Modal.Walkie)) DibujaHud(w, h, ahora);
@@ -515,7 +621,7 @@ namespace TheFog.Entorno
                 case Modal.Mapa: DibujaMapa(w, h, ahora); break;
                 case Modal.Walkie: DibujaWalkie(w, h, ahora); break;
                 case Modal.Tele: DibujaTele(w, h, ahora); break;
-                case Modal.Monitor: DibujaMonitor(w, h, ahora); break;
+                case Modal.Monitor: DibujaTablet(w, h, ahora); break;
             }
 
             // 3. Negro
@@ -530,15 +636,23 @@ namespace TheFog.Entorno
 
             bool haySub = subTexto != null && ahora < subSale;
 
-            // La caja del subtítulo se mide antes: los pensamientos se apoyan encima de ella.
+            // La caja del subtítulo se mide antes: los pensamientos se apoyan encima de ella (y de la lista de opciones).
             float techoSub = h;
             if (haySub) techoSub = MideSubtitulo(w, h, lectura, zonaX, zonaAncho);
+            bool hayOp = opTextos != null && negro < 0.99f && abierto == Modal.Ninguno;
+            if (hayOp) techoSub = Mathf.Min(techoSub, RectOpciones(w, h).y);
 
             // 5. Pensamientos
-            if (!lectura && pensamientos.Count > 0) DibujaPensamientos(w, h, ahora, haySub, techoSub, zonaX, zonaAncho);
+            if (!lectura && pensamientos.Count > 0) DibujaPensamientos(w, h, ahora, haySub || hayOp, techoSub, zonaX, zonaAncho);
 
             // 6. Subtítulo
             if (haySub) DibujaSubtitulo(ahora);
+
+            // 7. Opciones de la conversación
+            if (hayOp) DibujaOpciones(w, h, ahora);
+
+            // 8. Pausa y confirmación de salida, por encima de todo
+            if (pausaPantalla != 0) DibujaPausa(w, h);
 
             GUI.matrix = matriz;
             GUI.color = color;
@@ -556,33 +670,70 @@ namespace TheFog.Entorno
                              nueva ? cRojo : cApagado, Mathf.Clamp01((ahora - misEntra) / 0.6f));
             }
 
-            // ---- Aviso «[E]  rótulo»
-            if (!string.IsNullOrEmpty(aviso))
-            {
-                string t = TeclaUsar + aviso;
-                float tw = Ancho(sHud, t), th = Renglon(sHud);
-                Rect r = R(w * 0.5f - tw * 0.5f - 5 * e, h * 0.60f - th * 0.5f - 3 * e, tw + 10 * e, th + 6 * e);
-                Marco("UI/fog/tooltip", 4, 4, 4, 4, r, 1f);
-                Texto(new Rect(r.x, r.y, r.width, r.height), t, sHud, cResaltado, 1f, TextAnchor.MiddleCenter, false, true);
-            }
+            // ---- Aviso: la tecla E en su recuadro, junto al objeto, y el rótulo al lado (no mientras se elige en una conversación)
+            if (!string.IsNullOrEmpty(aviso) && opTextos == null) DibujaAviso(w, h);
 
-            // ---- Pista
+            // ---- Reloj ámbar, arriba a la derecha; la pista pasajera va debajo
+            float bajoReloj = DibujaReloj(w);
             if (pistaTexto != null && ahora < pistaSale)
             {
                 float a = Mathf.Clamp01((pistaSale - ahora) / 0.5f);
-                Texto(R(w * 0.3f, 6 * e, w * 0.7f - 6 * e, Renglon(sPeq)), pistaTexto, sPeq, cAmbar, a, TextAnchor.UpperRight, false, true);
+                Texto(R(w * 0.3f, bajoReloj + 2 * e, w * 0.7f - 8 * e, Renglon(sPeq)), pistaTexto, sPeq, cAmbar, a, TextAnchor.UpperRight, false, true);
             }
 
-            // ---- Brújula y hora, arriba en el centro
+            // ---- Brújula, arriba en el centro
             DibujaBrujula(w, ahora);
 
             // ---- Accesos (con el walkie abierto no: el aparato ocupa esa esquina)
             if (accesos && abierto == Modal.Ninguno) DibujaAccesos(w, h, ahora);
         }
 
+        string avisoDe, avisoMayus;      // el rótulo con mayúscula inicial (se rehace solo cuando cambia)
+
+        /// <summary>
+        /// La tecla de usar en un recuadro fino, pegada al borde derecho del objeto que se mira, y el rótulo a su lado
+        /// («Coger la linterna»). Si el objeto no cabe en pantalla o no se sabe dónde está, en el centro, donde iba antes.
+        /// </summary>
+        void DibujaAviso(float w, float h)
+        {
+            if (!ReferenceEquals(avisoDe, aviso))
+            {
+                avisoDe = aviso;
+                avisoMayus = aviso.Length > 0 ? char.ToUpper(aviso[0], System.Globalization.CultureInfo.GetCultureInfo("es-ES")) + aviso.Substring(1) : aviso;
+            }
+            float th = Renglon(sHud), lado = th + 4 * e, tw = Ancho(sHud, avisoMayus);
+            float total = lado + 4 * e + tw;
+            float fino = Mathf.Max(1f, Mathf.Round(e * 0.5f));
+            float x, y;
+            if (avisoEnObjeto)
+            {
+                x = Mathf.Clamp(avisoPunto.x * w + 5 * e, w * 0.30f, w * 0.72f - total * 0.5f);
+                y = Mathf.Clamp((1f - avisoPunto.y) * h - lado * 0.5f, h * 0.30f, h * 0.68f);
+            }
+            else { x = w * 0.5f - total * 0.5f; y = h * 0.60f - lado * 0.5f; }
+            Rect t = R(x, y, lado, lado);
+            Caja(t, new Color(0.04f, 0.04f, 0.04f, 0.72f));
+            Color blanco = new Color(cResaltado.r, cResaltado.g, cResaltado.b, 0.95f);
+            Caja(new Rect(t.x, t.y, t.width, fino), blanco); Caja(new Rect(t.x, t.yMax - fino, t.width, fino), blanco);
+            Caja(new Rect(t.x, t.y + fino, fino, t.height - 2 * fino), blanco); Caja(new Rect(t.xMax - fino, t.y + fino, fino, t.height - 2 * fino), blanco);
+            Texto(t, BosqueGuion.TeclaUsar, sHud, cResaltado, 1f, TextAnchor.MiddleCenter, false, false);
+            Texto(R(t.xMax + 4 * e, t.y, tw + 2 * e, lado), avisoMayus, sHud, cResaltado, 1f, TextAnchor.MiddleLeft, false, true);
+        }
+
+        /// <summary>Reloj digital ámbar arriba a la derecha (guía, página 6). Devuelve la y donde acaba.</summary>
+        float DibujaReloj(float w)
+        {
+            if (string.IsNullOrEmpty(hora)) return 6 * e;
+            float tw = Ancho(sVtG, hora), th = Renglon(sVtG);
+            Rect r = R(w - 8 * e - tw - 8 * e, 6 * e, tw + 8 * e, th + 2 * e);
+            Caja(r, new Color(0.05f, 0.05f, 0.06f, 0.6f));
+            Texto(r, hora, sVtG, cAmbar, 1f, TextAnchor.MiddleCenter, false, false);
+            return r.yMax;
+        }
+
         /// <summary>
         /// Cinta de rumbos: se ven 150 grados, con una marca cada 15 y letra cada 45 (N, NE, E…). El norte es +z del mundo,
-        /// igual que en el mapa. Debajo, la hora. No señala objetivos: orientarse es cosa del sendero, los postes y las luces.
+        /// igual que en el mapa. No señala objetivos: orientarse es cosa del sendero, los postes y las luces.
         /// </summary>
         void DibujaBrujula(float w, float ahora)
         {
@@ -612,16 +763,15 @@ namespace TheFog.Entorno
             }
             // El índice: una muesca fija en el centro, por encima de la cinta.
             Caja(R(cx - e * 0.5f, yLinea - 5 * e, e, 3 * e), cResaltado);
-            if (!string.IsNullOrEmpty(hora))
-                Texto(R(cx - 40 * e, yLinea + e + hHud + e, 80 * e, hHud), hora, sHud, cTexto, 0.9f, TextAnchor.UpperCenter, false, true);
         }
 
-        // Iconos de 11×11, dibujados por código (el kit no trae): mapa plegado, cuaderno y walkie de antena.
+        // Iconos de 11×11, dibujados por código (el kit no trae): mapa plegado, cuaderno, walkie de antena y tablet.
         static readonly string[][] IconoFilas =
         {
             new[] { "###########", "#..#...#..#", "#..#...#..#", "#..#.#.#..#", "#..#...#..#", "#..#...#..#", "#.##...#..#", "#..#...##.#", "#..#...#..#", "#..#...#..#", "###########" },
             new[] { "..########.", ".#########.", ".##......#.", ".##.####.#.", ".##......#.", ".##.####.#.", ".##......#.", ".##......#.", ".##......#.", ".#########.", ".########.." },
             new[] { "...#.......", "...#.......", "...#.......", "..#######..", "..#.....#..", "..#.###.#..", "..#.....#..", "..#.###.#..", "..#.....#..", "..#######..", "..#######.." },
+            new[] { "...........", ".#########.", "###########", "##.......##", "##.......##", "##...#...##", "##.......##", "##.......##", "###########", ".#########.", "..........." },
         };
         Texture2D[] iconos;
 
@@ -639,16 +789,20 @@ namespace TheFog.Entorno
             return iconos[cual];
         }
 
-        /// <summary>Tres accesos discretos abajo a la derecha: icono, tecla y nombre. Se avivan si hay algo nuevo que ver.</summary>
+        /// <summary>
+        /// Accesos discretos abajo a la derecha: icono, tecla y nombre. Se avivan si hay algo nuevo que ver. El de la
+        /// tablet sale cuando Daniel ya la lleva.
+        /// </summary>
         void DibujaAccesos(float w, float h, float ahora)
         {
             float paso = 26 * e, lado = 11 * e, hl = Renglon(sPeq);
             // A 3e del borde inferior: así quedan por debajo de la caja de subtítulos (que acaba a 22e del borde) y no la pisan.
-            float x = w - 8 * e - 3 * paso, y = h - 3 * e - hl - e - lado;
+            float x = w - 8 * e - (tablet ? 4 : 3) * paso, y = h - 3 * e - hl - e - lado;
             bool late = Mathf.Repeat(ahora * 2f, 1f) < 0.5f;
             Acceso(x, y, paso, lado, hl, 0, "M", BosqueGuion.HudMapa, false, late);
             Acceso(x + paso, y, paso, lado, hl, 1, "J", BosqueGuion.HudDiario, diarioNuevo, late);
             Acceso(x + 2 * paso, y, paso, lado, hl, 2, "T", BosqueGuion.HudWalkie, walkieLlama, late);
+            if (tablet) Acceso(x + 3 * paso, y, paso, lado, hl, 3, "C", BosqueGuion.HudTablet, tabletAviso, late);
         }
 
         void Acceso(float x, float y, float paso, float lado, float hl, int icono, string tecla, string nombre, bool aviso, bool late)
@@ -730,8 +884,145 @@ namespace TheFog.Entorno
             if (hablante == BosqueGuion.Relevo) return cRelevo;
             if (hablante == BosqueGuion.Daniel) return cTexto;
             if (hablante == BosqueGuion.Voz) return cRojo;
+            if (hablante == BosqueGuion.Fred) return cFred;
+            if (hablante == BosqueGuion.UnHombre) return cApagado;
             return cResaltado;
         }
+
+        // ------------------------------------------------------------ Opciones de una conversación
+
+        /// <summary>La caja de la lista: centrada, apoyada donde se apoya el subtítulo (a 22e del borde inferior).</summary>
+        Rect RectOpciones(float w, float h)
+        {
+            int n = opTextos != null ? opTextos.Length : 0;
+            float ancho = Mathf.Round(Mathf.Min(300 * e, 0.72f * w));
+            float alto = 8 * e + n * (Renglon(sSub) + 3 * e);
+            return R((w - ancho) * 0.5f, h - 22 * e - alto, ancho, alto);
+        }
+
+        void DibujaOpciones(float w, float h, float ahora)
+        {
+            float a = Mathf.Clamp01((ahora - opEntra) / 0.2f);
+            if (a <= 0.003f) return;
+            Rect r = RectOpciones(w, h);
+            Caja(new Rect(r.x, r.y + e, r.width, r.height - 2 * e), new Color(0f, 0f, 0f, 0.55f * a));
+            Marco("UI/fog/dialogue", 12, 4, 12, 4, r, a);
+            float fila = Renglon(sSub) + 3 * e, y = r.y + 4 * e;
+            float xNum = r.x + 14 * e, xTexto = r.x + 24 * e;
+            for (int i = 0; i < opTextos.Length; i++, y += fila)
+            {
+                bool marcada = i == opElegida;
+                if (marcada)
+                {
+                    Caja(new Rect(r.x + 4 * e, y, r.width - 8 * e, fila), new Color(1f, 1f, 1f, 0.07f * a));
+                    for (int j = 0; j < 3; j++)       // triángulo de 3e × 5e que señala la opción
+                        Caja(R(r.x + 7 * e + j * e, y + fila * 0.5f - (5 - 2 * j) * e * 0.5f, e, (5 - 2 * j) * e), new Color(cAmbar.r, cAmbar.g, cAmbar.b, a));
+                }
+                Texto(R(xNum, y, 8 * e, fila), Cifra(i + 1), sSub, cApagado, a * (marcada ? 1f : 0.7f), TextAnchor.MiddleLeft, false, true);
+                Texto(R(xTexto, y, r.xMax - 8 * e - xTexto, fila), opTextos[i], sSub, marcada ? cResaltado : cTexto, a * (marcada ? 1f : 0.72f), TextAnchor.MiddleLeft, false, true);
+            }
+            if (!string.IsNullOrEmpty(opPie))
+                Texto(R(r.x, r.yMax + e, r.width, Renglon(sPeq)), opPie, sPeq, cTexto, 0.85f * a, TextAnchor.UpperCenter, false, true);
+        }
+
+        // ------------------------------------------------------------ Pausa y confirmación de salida
+
+        static readonly Color cPausa = Hex(0xD9B58E);
+        static readonly Dictionary<string, string> espaciados = new Dictionary<string, string>();
+
+        /// <summary>«PAUSA» → «P A U S A»: las mayúsculas espaciadas de la guía (IMGUI no tiene interletrado).</summary>
+        static string Espaciado(string t)
+        {
+            string r;
+            if (espaciados.TryGetValue(t, out r)) return r;
+            var sb = new System.Text.StringBuilder(t.Length * 2);
+            for (int i = 0; i < t.Length; i++) { if (i > 0) sb.Append(' '); if (t[i] == ' ') sb.Append("  "); else sb.Append(t[i]); }
+            r = sb.ToString();
+            espaciados[t] = r;
+            return r;
+        }
+
+        /// <summary>Niebla que entra desde las esquinas: una textura pequeña, suavizada, más cerrada cuanto más lejos del centro.</summary>
+        Texture2D Bruma()
+        {
+            if (bruma != null) return bruma;
+            const int bw = 48, bh = 27;
+            var px = new Color32[bw * bh];
+            var rnd = new System.Random(12);
+            for (int j = 0; j < bh; j++)
+                for (int i = 0; i < bw; i++)
+                {
+                    float u = (i + 0.5f) / bw * 2f - 1f, v = (j + 0.5f) / bh * 2f - 1f;
+                    float d = Mathf.Clamp01(Mathf.Sqrt(u * u * 0.85f + v * v * 0.95f));
+                    float a = Mathf.Clamp01(0.10f + 0.80f * d * d + ((float)rnd.NextDouble() - 0.5f) * 0.10f);
+                    px[j * bw + i] = new Color32(52, 62, 70, (byte)(a * 255f));
+                }
+            bruma = UiFog.Nueva(bw, bh, px, TextureWrapMode.Clamp);
+            bruma.filterMode = FilterMode.Bilinear;
+            return bruma;
+        }
+
+        void DibujaBruma(float w, float h, float alfa)
+        {
+            GUI.color = new Color(1f, 1f, 1f, alfa);
+            GUI.DrawTexture(new Rect(0, 0, w, h), Bruma(), ScaleMode.StretchToFill, true);
+            GUI.color = Color.white;
+        }
+
+        /// <summary>Una opción de menú: letra beige; la marcada, dentro de un marco fino y con un triángulo delante.</summary>
+        void OpcionDeMenu(Rect r, string texto, GUIStyle estilo, bool marcada, float a)
+        {
+            float fino = Mathf.Max(1f, Mathf.Round(e * 0.5f));
+            if (marcada)
+            {
+                Color c = new Color(cPausa.r, cPausa.g, cPausa.b, a);
+                Caja(new Rect(r.x, r.y, r.width, fino), c); Caja(new Rect(r.x, r.yMax - fino, r.width, fino), c);
+                Caja(new Rect(r.x, r.y + fino, fino, r.height - 2 * fino), c); Caja(new Rect(r.xMax - fino, r.y + fino, fino, r.height - 2 * fino), c);
+                float u = Mathf.Max(1f, Mathf.Round(e * 0.75f));
+                for (int j = 0; j < 4; j++)       // triángulo que apunta a la derecha
+                    Caja(R(r.x + 6 * e + j * u, r.center.y - (7 - 2 * j) * u * 0.5f, u, (7 - 2 * j) * u), c);
+            }
+            Texto(r, texto, estilo, cPausa, a * (marcada ? 1f : 0.85f), TextAnchor.MiddleCenter, false, true);
+        }
+
+        void DibujaPausa(float w, float h)
+        {
+            float a = Mathf.Clamp01((Time.unscaledTime - pausaEntra) / 0.25f);
+            Caja(new Rect(0, 0, w, h), new Color(0.03f, 0.04f, 0.05f, 0.45f * a));
+            DibujaBruma(w, h, a);
+            if (pausaPantalla == 1)
+            {
+                // Menú de pausa (página 2 de la guía). En el bosque no hay opciones ni menú principal: Reanudar y Salir.
+                float ht = Renglon(sPausaTitulo);
+                Texto(R(0, h * 0.37f - ht * 0.5f, w, ht), Espaciado(BosqueGuion.PausaTitulo), sPausaTitulo, cPausa, a, TextAnchor.MiddleCenter, false, true);
+                float ancho = Mathf.Round(Mathf.Min(0.42f * w, 190 * e)), alto = Renglon(sPausaOpcion) + 6 * e, x = (w - ancho) * 0.5f;
+                OpcionDeMenu(R(x, h * 0.50f - alto * 0.5f, ancho, alto), Espaciado(BosqueGuion.PausaReanudar), sPausaOpcion, pausaMarcada == 0, a);
+                OpcionDeMenu(R(x, h * 0.50f - alto * 0.5f + alto + 4 * e, ancho, alto), Espaciado(BosqueGuion.PausaSalir), sPausaOpcion, pausaMarcada == 1, a);
+                Texto(R(0, h - 10 * e - Renglon(sPeq), w, Renglon(sPeq)), BosqueGuion.PausaPie, sPeq, cTexto, 0.8f * a, TextAnchor.MiddleCenter, false, true);
+            }
+            else
+            {
+                // «¿Salir del juego?» (página 12): Cancelar, marcada al abrir, y Salir; debajo, Esc vuelve.
+                float hq = Renglon(sPregunta);
+                Texto(R(0, h * 0.40f - hq * 0.5f, w, hq), BosqueGuion.SalirPregunta, sPregunta, cResaltado, a, TextAnchor.MiddleCenter, false, true);
+                float alto = Renglon(sPregunta) + 5 * e, ancho = Mathf.Round(Mathf.Max(Ancho(sPregunta, BosqueGuion.SalirCancelar), Ancho(sPregunta, BosqueGuion.SalirSi)) + 28 * e);
+                float y = h * 0.50f - alto * 0.5f, hueco = 8 * e;
+                OpcionDeMenu(R(w * 0.5f - hueco * 0.5f - ancho, y, ancho, alto), BosqueGuion.SalirCancelar, sPregunta, pausaMarcada == 0, a);
+                OpcionDeMenu(R(w * 0.5f + hueco * 0.5f, y, ancho, alto), BosqueGuion.SalirSi, sPregunta, pausaMarcada == 1, a);
+                // «Esc  Volver»
+                float th = Renglon(sHud), lado = th + 2 * e, tw = Ancho(sHud, BosqueGuion.TeclaEsc) + 4 * e, vw = Ancho(sHud, BosqueGuion.SalirVolver);
+                float fino = Mathf.Max(1f, Mathf.Round(e * 0.5f));
+                Rect t = R(w * 0.5f - (tw + 4 * e + vw) * 0.5f, h * 0.60f, tw, lado);
+                Color c = new Color(cResaltado.r, cResaltado.g, cResaltado.b, 0.9f * a);
+                Caja(new Rect(t.x, t.y, t.width, fino), c); Caja(new Rect(t.x, t.yMax - fino, t.width, fino), c);
+                Caja(new Rect(t.x, t.y + fino, fino, t.height - 2 * fino), c); Caja(new Rect(t.xMax - fino, t.y + fino, fino, t.height - 2 * fino), c);
+                Texto(t, BosqueGuion.TeclaEsc, sHud, cResaltado, a, TextAnchor.MiddleCenter, false, false);
+                Texto(R(t.xMax + 4 * e, t.y, vw + 2 * e, lado), BosqueGuion.SalirVolver, sHud, cResaltado, a, TextAnchor.MiddleLeft, false, true);
+            }
+        }
+
+        static readonly string[] Cifras = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" };
+        static string Cifra(int n) { return n >= 0 && n < Cifras.Length ? Cifras[n] : n.ToString(); }
 
         const string Separador = "  ·  ";
 

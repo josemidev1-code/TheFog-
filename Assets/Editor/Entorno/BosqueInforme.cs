@@ -13,6 +13,7 @@ namespace TheFog.EditorTools.Entorno
     ///   Informe  — lista las piezas de un objeto de la escena con su centro y tamaño en coordenadas locales de ese objeto
     ///              (las mismas que usan Dentro/Encima/Recolocar en BosqueAsentamiento).
     ///   Capturas — saca fotos con una luz de trabajo desde los puntos que se le pidan.
+    ///   Camaras  — vuelca a PNG lo que encuadra cada cámara de la tablet, sin interfaz (docs/capturas/camaras/).
     /// Variables de entorno:
     ///   BOSQUE_REF     objeto de referencia (por defecto «CASA DE DANIEL»).
     ///   BOSQUE_SALIDA  archivo de texto del informe o carpeta de las capturas.
@@ -98,6 +99,41 @@ namespace TheFog.EditorTools.Entorno
             cam.targetTexture = null;
             Object.DestroyImmediate(camGo); Object.DestroyImmediate(rt); Object.DestroyImmediate(tex);
             if (luz != null) Object.DestroyImmediate(luz);
+        }
+
+        /// <summary>
+        /// Lo que encuadra cada cámara de la tablet, sin interfaz, a 1280 × 720 en BOSQUE_SALIDA (por defecto
+        /// docs/capturas/camaras). Sale con la luz de la escena tal como la deja el constructor: la madrugada, la niebla
+        /// cerrada y a Fred en la pista los pone el juego en marcha, y eso lo vuelca la prueba de Play (cam*_*.png).
+        /// </summary>
+        public static void Camaras()
+        {
+            Referencia();
+            string dir = Env("BOSQUE_SALIDA", "docs/capturas/camaras");
+            Directory.CreateDirectory(dir);
+            var puesto = Object.FindObjectsByType<TheFog.Entorno.MonitorCamaras>(FindObjectsInactive.Include).FirstOrDefault();
+            if (puesto == null || puesto.camaras == null) throw new System.Exception("[Bosque] No hay puesto de cámaras en la escena");
+            var rt = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
+            var tex = new Texture2D(1280, 720, TextureFormat.RGB24, false);
+            var sb = new StringBuilder();
+            for (int i = 0; i < puesto.camaras.Length; i++)
+            {
+                var cam = puesto.camaras[i];
+                if (cam == null) continue;
+                string nombre = i < TheFog.Entorno.BosqueGuion.CamarasNombres.Length ? TheFog.Entorno.BosqueGuion.CamarasNombres[i] : cam.name;
+                var antes = cam.targetTexture;
+                cam.targetTexture = rt;
+                cam.Render();
+                RenderTexture.active = rt;
+                tex.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0); tex.Apply();
+                RenderTexture.active = null;
+                cam.targetTexture = antes;
+                string archivo = "edit_cam" + (i + 1) + "_" + nombre.ToLowerInvariant().Replace(' ', '_') + ".png";
+                File.WriteAllBytes(Path.Combine(dir, archivo), tex.EncodeToPNG());
+                sb.AppendLine(archivo + " | cámara en " + V(cam.transform.position) + " | mira hacia " + V(cam.transform.forward) + " | campo " + cam.fieldOfView.ToString("0", Inv));
+            }
+            Object.DestroyImmediate(rt); Object.DestroyImmediate(tex);
+            Debug.Log("[Bosque] CÁMARAS DE LA TABLET volcadas en " + dir + ":\n" + sb);
         }
 
         static Vector3 P(string s) { var c = s.Split(',').Select(x => float.Parse(x, Inv)).ToArray(); return new Vector3(c[0], c[1], c[2]); }

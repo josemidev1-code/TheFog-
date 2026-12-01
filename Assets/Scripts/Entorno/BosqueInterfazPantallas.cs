@@ -4,7 +4,7 @@ using UnityEngine;
 namespace TheFog.Entorno
 {
     /// <summary>
-    /// Las pantallas modales de BosqueInterfaz: nota, diario, mapa, walkie, tele y monitor de cámaras. Solo dibujo:
+    /// Las pantallas modales de BosqueInterfaz: nota, diario, mapa, walkie, tele y tablet de cámaras. Solo dibujo:
     /// aquí no se lee el teclado ni se cambia el estado (salvo el ajuste del tamaño de letra del papel, que es una caché).
     /// </summary>
     public partial class BosqueInterfaz
@@ -21,13 +21,26 @@ namespace TheFog.Entorno
         int canal;
         System.Action<int> alSintonizar;
         Texture imagen;
-        string monitorNombre;
+        // Tablet de cámaras
+        string[] tabNombres;
+        int tabCamara, tabPestana, tabNuevos;
+        IList<AvisoTablet> tabAvisos;
+        string tabEstado;
+        bool tabEstadoAlerta, tabEstadoBarra;
+        float tabEstadoEntra, tabEstadoSale, tabVibra = -10f;
+        Material matCamara;
+        bool matCamaraBuscado;
 
         string papelClave;   // texto para el que ya se ajustó el tamaño de letra del cuerpo
         float papelAncho, papelAlto;
+        string lecturaClave; // lo mismo para la columna de lectura de la nota
+        float lecturaAncho, lecturaAlto;
 
-        static readonly Color cFiloClaro = Hex(0x7B6B52), cFiloOscuro = Hex(0x080808), cVerdeMonitor = new Color(0.62f, 0.85f, 0.62f);
-        const string GrabandoReloj = "03:1", GrabandoRotulo = "   REC", Barra = "/";
+        static readonly Color cFiloClaro = Hex(0x7B6B52), cFiloOscuro = Hex(0x080808);
+        // Tablet de cámaras: carcasa, canto con luz, canto en sombra, goma de las cantoneras, cristal, filetes y texto.
+        static readonly Color cTabCarcasa = Hex(0x2A2620), cTabCanto = Hex(0x4D463A), cTabHondo = Hex(0x100F0D), cTabGoma = Hex(0x1B1916),
+                              cTabPantalla = Hex(0x0A0C0C), cTabLinea = Hex(0x5E5647), cTabTexto = Hex(0xD9CFB8);
+        const string Barra = "/";
 
         // ------------------------------------------------------------ Papel (nota y diario)
 
@@ -87,17 +100,28 @@ namespace TheFog.Entorno
             Texto(R(0, y, w, Renglon(sPeq)), texto, sPeq, cTexto, 0.85f, TextAnchor.UpperCenter, false, true);
         }
 
+        /// <summary>
+        /// Lectura de una nota (guía de interfaces, página 8): la hoja mecanografiada a la izquierda, algo ladeada, como en
+        /// la mano; a la derecha, sobre niebla, el mismo texto en letra clara para leerlo sin esfuerzo. Esc (o E) cierra.
+        /// </summary>
         void DibujaNota(float w, float h)
         {
             Caja(new Rect(0, 0, w, h), cVelo);
+            DibujaBruma(w, h, 0.55f);
+
+            // ---- La hoja, a la izquierda
             Rect p = RectSubido(w, h, 230, 200);
+            p.x = Mathf.Max(2 * e, Mathf.Round(w * 0.255f - p.width * 0.5f));
+            Matrix4x4 antes = GUI.matrix;
+            GUIUtility.RotateAroundPivot(-1.6f, p.center);
             Hoja(p);
             float x = p.x + 16 * e, ancho = 198 * e;
             float y = p.y + 16 * e;
-            if (!string.IsNullOrEmpty(notaTitulo))
+            string titulo = string.IsNullOrEmpty(notaTitulo) ? null : notaTitulo.ToUpperInvariant();
+            if (titulo != null)
             {
-                float ht = Alto(sPapel, notaTitulo.ToUpperInvariant(), ancho);
-                Texto(R(x, y, ancho, ht), notaTitulo.ToUpperInvariant(), sPapel, cTinta, 1f, TextAnchor.UpperLeft, true, false);
+                float ht = Alto(sPapel, titulo, ancho);
+                Texto(R(x, y, ancho, ht), titulo, sPapel, cTinta, 1f, TextAnchor.UpperLeft, true, false);
                 y += ht + 2 * e;
                 Divisor(R(x, y, ancho, 5 * e));
                 y += 8 * e;
@@ -106,7 +130,32 @@ namespace TheFog.Entorno
             string cuerpo = notaTexto ?? string.Empty;
             AjustaPapel(cuerpo, ancho, alto);
             Texto(R(x, y, ancho, alto), cuerpo, sPapelCuerpo, cTinta, 1f, TextAnchor.UpperLeft, true, false);
-            PieDePantalla(w, p.yMax + e, BosqueGuion.NotaPie);
+            GUI.matrix = antes;
+
+            // ---- El texto, a la derecha, sobre la niebla
+            float lx = Mathf.Round(Mathf.Max(p.xMax + 10 * e, w * 0.54f)), lw = Mathf.Round(w - 12 * e - lx);
+            if (lw > 60 * e)
+            {
+                float ly = Mathf.Round(h * 0.16f), lfin = h - 20 * e;
+                if (titulo != null)
+                {
+                    float ht = Alto(sMisTitulo, titulo, lw);
+                    Texto(R(lx, ly, lw, ht), titulo, sMisTitulo, cAmbar, 1f, TextAnchor.UpperLeft, true, true);
+                    ly += ht + 3 * e;
+                    Caja(new Rect(lx, ly, lw, Mathf.Max(1f, Mathf.Round(e * 0.5f))), new Color(cFilete.r, cFilete.g, cFilete.b, 0.6f));
+                    ly += 5 * e;
+                }
+                // La letra baja de uno en uno hasta que el texto quepa (mínimo 12).
+                if (!ReferenceEquals(lecturaClave, cuerpo) || lecturaAncho != lw || lecturaAlto != lfin - ly)
+                {
+                    int tam = Mathf.Max(16, Mathf.RoundToInt(h / 34f));
+                    sLectura.fontSize = tam;
+                    while (tam > 12 && Alto(sLectura, cuerpo, lw) > lfin - ly) { tam--; sLectura.fontSize = tam; }
+                    lecturaClave = cuerpo; lecturaAncho = lw; lecturaAlto = lfin - ly;
+                }
+                Texto(R(lx, ly, lw, lfin - ly), cuerpo, sLectura, cTexto, 1f, TextAnchor.UpperLeft, true, true);
+            }
+            PieDePantalla(w, h - 12 * e, BosqueGuion.NotaPie);
         }
 
         void DibujaDiario(float w, float h)
@@ -182,6 +231,7 @@ namespace TheFog.Entorno
                 Texto(R(m.x + (5 + 139) * e, m.y + (18 + 171) * e, 56 * e, 16 * e), BosqueGuion.MapaNotaValdara, sMapa, cLapiz, 1f, TextAnchor.UpperLeft, true, false);
             if ((mapaNotas & NotaMapa.Explosion) != 0) Rotulo(m, 140, 17, BosqueGuion.MapaNotaExplosion, cLapiz);
             if ((mapaNotas & NotaMapa.CaminoCerrado) != 0) Rotulo(m, 62, 150, BosqueGuion.MapaNotaCamino, cLapiz);
+            if ((mapaNotas & NotaMapa.Atajo) != 0) Rotulo(m, 8, 182, BosqueGuion.MapaNotaAtajo, cLapiz);
 
             // Objetivo de la misión: marca que parpadea a 2 Hz.
             if (mapaHayObjetivo && Mathf.Repeat(ahora * 2f, 1f) < 0.5f)
@@ -266,7 +316,7 @@ namespace TheFog.Entorno
             Texto(R(r.x, r.yMax + e, r.width, Renglon(sPeq)), BosqueGuion.WalkiePie, sPeq, cTexto, 0.85f, TextAnchor.UpperCenter, false, true);
         }
 
-        // ------------------------------------------------------------ Tele y monitor
+        // ------------------------------------------------------------ Tele
 
         /// <summary>Líneas de barrido con una sola textura de 1×4 repetida, y la banda clara que baja.</summary>
         void Barrido(Rect r, float h, float ahora)
@@ -333,26 +383,249 @@ namespace TheFog.Entorno
             Texto(R(w * 0.3f, h - 2 * e - ht, w * 0.7f - 6 * e, ht), BosqueGuion.TelePieTeclas, sPeq, cApagado, 1f, TextAnchor.LowerRight, false, true);
         }
 
-        void DibujaMonitor(float w, float h, float ahora)
+        // ------------------------------------------------------------ Tablet de cámaras
+
+        /// <summary>
+        /// La pantalla de la tablet (lo de dentro del marco): 286e × 158e, centrada y algo baja, como la sostiene Daniel en
+        /// la guía de interfaces. Alrededor va el marco (9e) y, debajo, el renglón de teclas.
+        /// </summary>
+        Rect RectTablet(float w, float h)
         {
-            Caja(new Rect(0, 0, w, h), Color.black);
-            Rect r = R(w * 0.06f, h * 0.06f, w * 0.88f, h * 0.88f);
-            if (imagen != null)
+            float aw = 286 * e, ah = 158 * e;
+            float y = Mathf.Min((h - ah) * 0.5f + 5 * e, h - ah - 15 * e - Renglon(sPeq));
+            return R((w - aw) * 0.5f, Mathf.Max(11 * e, y), aw, ah);
+        }
+
+        /// <summary>
+        /// La imagen de las cámaras pasa por un sombreador que la aclara y le quita color (Resources/Shaders/TabletCamara):
+        /// de madrugada y con niebla, tal cual sale casi negra. Si el sombreador falta, se pinta sin tocar.
+        /// </summary>
+        Material MaterialCamara()
+        {
+            if (!matCamaraBuscado)
             {
-                GUI.color = cVerdeMonitor;
-                GUI.DrawTexture(r, imagen, ScaleMode.StretchToFill, false);
-                GUI.color = Color.white;
+                matCamaraBuscado = true;
+                var sh = Resources.Load<Shader>("Shaders/TabletCamara");
+                if (sh != null && sh.isSupported) matCamara = new Material(sh) { hideFlags = HideFlags.HideAndDontSave };
             }
-            Barrido(r, h, ahora);
-            float hg = Renglon(sVtG);
-            Texto(R(w * 0.08f, h * 0.08f, w * 0.8f, hg), monitorNombre, sVtG, cFosforo, 1f, TextAnchor.UpperLeft, false, true);
-            string reloj = GrabandoReloj + (int)Mathf.Repeat(ahora / 60f, 10f) + GrabandoRotulo;
-            float yPie = h * 0.92f - hg;
-            Texto(R(w * 0.08f, yPie, w * 0.5f, hg), reloj, sVtG, cFosforo, 1f, TextAnchor.UpperLeft, false, true);
-            // El piloto de grabación: un cuadradito rojo dibujado (la fuente no tiene el círculo).
-            float lado = Mathf.Round(hg * 0.34f);
-            Caja(R(w * 0.08f + Ancho(sVtG, reloj) + 3 * e, yPie + (hg - lado) * 0.5f, lado, lado), cRojo);
-            Texto(R(w * 0.3f, yPie, w * 0.62f, hg), BosqueGuion.MonitorPie, sVtG, cFosforo, 1f, TextAnchor.UpperRight, false, true);
+            return matCamara;
+        }
+
+        /// <summary>Rectángulo hueco: cuatro filetes del grosor dado.</summary>
+        void Hueco(Rect r, float grosor, Color c)
+        {
+            Caja(new Rect(r.x, r.y, r.width, grosor), c);
+            Caja(new Rect(r.x, r.yMax - grosor, r.width, grosor), c);
+            Caja(new Rect(r.x, r.y + grosor, grosor, r.height - 2 * grosor), c);
+            Caja(new Rect(r.xMax - grosor, r.y + grosor, grosor, r.height - 2 * grosor), c);
+        }
+
+        /// <summary>
+        /// La tablet de cámaras de la guía de interfaces: el mundo se sigue viendo alrededor (algo oscurecido), pestañas
+        /// Cámaras y Avisos, pilas, lista de cámaras, imagen limpia, botón de reportar y la hora de la partida.
+        /// El marco es un dibujo en 2D (primera versión; el modelo en las manos de Daniel está pedido).
+        /// </summary>
+        void DibujaTablet(float w, float h, float ahora)
+        {
+            Caja(new Rect(0, 0, w, h), new Color(0f, 0f, 0f, 0.36f));
+
+            Rect quieta = RectTablet(w, h), s = quieta;
+            // Vibración al llegar un aviso: medio segundo, amortiguada.
+            float tv = Time.unscaledTime - tabVibra;
+            if (tv >= 0f && tv < 0.5f)
+            {
+                float k = (1f - tv / 0.5f) * 2f * e;
+                s.x += Mathf.Round(Mathf.Sin(tv * 95f) * k);
+                s.y += Mathf.Round(Mathf.Cos(tv * 71f) * k * 0.5f);
+            }
+            float fino = Mathf.Max(1f, Mathf.Round(e * 0.5f));
+            MarcoTablet(s);
+
+            // Cabecera: pestañas a la izquierda, pilas a la derecha y un filete debajo.
+            float y0 = s.y + 4 * e, hCab = 12 * e;
+            float x = Pestana(s.x + 10 * e, y0, hCab, BosqueGuion.TabletCamaras, tabPestana == 0, 0, ahora);
+            Pestana(x + 12 * e, y0, hCab, BosqueGuion.TabletAvisos, tabPestana == 1, tabPestana == 1 ? 0 : tabletSinVer, ahora);
+            Bateria(s.xMax - 10 * e, y0, hCab, fino);
+            Caja(new Rect(s.x + 6 * e, s.y + 18 * e, s.width - 12 * e, fino), cTabLinea);
+
+            if (tabPestana == 0) TabletCamaras(s, fino, ahora);
+            else TabletAvisosLista(s, fino);
+
+            // Teclas, bajo la tablet; y encima, la indicación del momento (el tutorial de la guía).
+            Texto(R(quieta.x - 9 * e, quieta.yMax + 13 * e, quieta.width + 18 * e, Renglon(sPeq)),
+                  tabPestana == 0 ? BosqueGuion.TabletPie : BosqueGuion.TabletPieAvisos, sPeq, cTexto, 0.85f, TextAnchor.UpperCenter, false, true);
+            if (!string.IsNullOrEmpty(tabletGuia))
+            {
+                float tw = Ancho(sHud, tabletGuia), th = Renglon(sHud);
+                Rect g = R(w * 0.5f - tw * 0.5f - 6 * e, Mathf.Max(2 * e, quieta.y - 14 * e - th - 6 * e), tw + 12 * e, th + 6 * e);
+                Marco("UI/fog/tooltip", 4, 4, 4, 4, g, 1f);
+                Texto(g, tabletGuia, sHud, cResaltado, 1f, TextAnchor.MiddleCenter, false, true);
+            }
+        }
+
+        /// <summary>El cuerpo de la tablet: carcasa con cantos, cantoneras de goma con su tornillo, agarres y el cristal.</summary>
+        void MarcoTablet(Rect s)
+        {
+            float b = 9 * e;
+            Rect c = new Rect(s.x - b, s.y - b, s.width + 2 * b, s.height + 2 * b);
+            Caja(new Rect(c.x + 3 * e, c.y + 4 * e, c.width, c.height), new Color(0f, 0f, 0f, 0.45f));   // sombra
+            Caja(c, cTabCarcasa);
+            Caja(new Rect(c.x, c.y, c.width, e), cTabCanto);                    // cantos de arriba y de la izquierda, con luz
+            Caja(new Rect(c.x, c.y, e, c.height), cTabCanto);
+            Caja(new Rect(c.x, c.yMax - e, c.width, e), cTabHondo);             // cantos de abajo y de la derecha, en sombra
+            Caja(new Rect(c.xMax - e, c.y, e, c.height), cTabHondo);
+            // Cantoneras: tapan la esquina del marco y sobresalen 2e.
+            float g = b + 2 * e;
+            for (int i = 0; i < 4; i++)
+            {
+                bool der = (i & 1) != 0, aba = (i & 2) != 0;
+                Rect r = new Rect(der ? s.xMax : c.x - 2 * e, aba ? s.yMax : c.y - 2 * e, g, g);
+                Caja(r, cTabGoma);
+                Caja(new Rect(r.x, r.y, r.width, e), new Color(cTabCanto.r, cTabCanto.g, cTabCanto.b, 0.6f));
+                Caja(new Rect(r.x + (g - 2 * e) * 0.5f, r.y + (g - 2 * e) * 0.5f, 2 * e, 2 * e), cTabLinea);   // tornillo
+            }
+            // Agarres: tres costillas a media altura en cada lado.
+            for (int j = 0; j < 3; j++)
+            {
+                float y = Mathf.Round(c.center.y - 9 * e + j * 7 * e);
+                Caja(new Rect(c.x + 3 * e, y, 3 * e, 4 * e), cTabHondo);
+                Caja(new Rect(c.xMax - 6 * e, y, 3 * e, 4 * e), cTabHondo);
+            }
+            // El cristal, hundido un píxel.
+            Caja(new Rect(s.x - e, s.y - e, s.width + 2 * e, s.height + 2 * e), cTabHondo);
+            Caja(s, cTabPantalla);
+        }
+
+        /// <summary>Una pestaña de la cabecera. La elegida va subrayada (no se distingue solo por el color). Devuelve dónde acaba.</summary>
+        float Pestana(float x, float y, float alto, string texto, bool elegida, int sinVer, float ahora)
+        {
+            string t = sinVer > 0 ? texto + " (" + sinVer + ")" : texto;
+            float tw = Ancho(sVtP, t);
+            bool late = Mathf.Repeat(ahora * 2f, 1f) < 0.5f;
+            Color c = elegida || sinVer > 0 ? cAmbar : cApagado;
+            Texto(R(x, y, tw, alto), t, sVtP, c, sinVer > 0 && !late ? 0.55f : 1f, TextAnchor.MiddleLeft, false, false);
+            if (elegida) Caja(R(x, y + alto, tw, e), cAmbar);
+            return x + tw;
+        }
+
+        /// <summary>«PILAS 68%» con su dibujo, acabando en xDer. Por debajo del 20 %, en rojo.</summary>
+        void Bateria(float xDer, float y, float alto, float fino)
+        {
+            float nivel = Mathf.Clamp01(tabletPilas);
+            string t = BosqueGuion.TabletPilas + " " + Mathf.RoundToInt(nivel * 100f) + "%";
+            float tw = Ancho(sVtP, t);
+            bool baja = nivel < 0.2f;
+            Color c = baja ? cRojo : cAmbar;
+            Texto(R(xDer - tw, y, tw, alto), t, sVtP, baja ? cRojo : cTabTexto, 1f, TextAnchor.MiddleLeft, false, false);
+            float bw = 14 * e, bh = 7 * e;
+            float bx = Mathf.Round(xDer - tw - 6 * e - bw), by = Mathf.Round(y + (alto - bh) * 0.5f);
+            Hueco(new Rect(bx, by, bw, bh), fino, c);
+            Caja(new Rect(bx + bw, by + 2 * e, Mathf.Max(1f, Mathf.Round(1.5f * e)), 3 * e), c);      // el borne
+            Caja(new Rect(bx + 2 * fino, by + 2 * fino, Mathf.Round((bw - 4 * fino) * nivel), bh - 4 * fino), c);
+        }
+
+        void TabletCamaras(Rect s, float fino, float ahora)
+        {
+            float hp = Renglon(sVtP);
+            // ---- Lista de cámaras, a la izquierda. La elegida: marco ámbar, fondo y un triángulo que la señala.
+            float lx = s.x + 10 * e, ly = s.y + 24 * e, lw = 68 * e, lh = 14 * e, hueco = 4 * e;
+            int n = tabNombres != null ? tabNombres.Length : 0;
+            for (int i = 0; i < n; i++)
+            {
+                Rect r = R(lx, ly + i * (lh + hueco), lw, lh);
+                bool sel = i == tabCamara;
+                Hueco(r, fino, sel ? cAmbar : cTabLinea);
+                if (sel)
+                {
+                    Caja(new Rect(r.x + fino, r.y + fino, r.width - 2 * fino, r.height - 2 * fino), new Color(cAmbar.r, cAmbar.g, cAmbar.b, 0.10f));
+                    for (int j = 0; j < 3; j++)       // triángulo de 3e × 5e, apuntando a la casilla
+                        Caja(R(r.x - 5 * e + j * e, r.y + r.height * 0.5f - (5 - 2 * j) * e * 0.5f, e, (5 - 2 * j) * e), cAmbar);
+                }
+                Texto(r, tabNombres[i], sVtP, sel ? cAmbar : cTabTexto, sel ? 1f : 0.8f, TextAnchor.MiddleCenter, false, false);
+            }
+
+            // ---- La imagen, limpia: sin tinte ni rayas. 196e × 110e (la textura de la cámara es de 392 × 220).
+            Rect im = R(s.x + 84 * e, s.y + 24 * e, 196 * e, 110 * e);
+            Caja(new Rect(im.x - fino, im.y - fino, im.width + 2 * fino, im.height + 2 * fino), cTabLinea);
+            Caja(im, Color.black);
+            if (imagen != null && tabletSenal)
+            {
+                var m = MaterialCamara();
+                if (m != null) Graphics.DrawTexture(im, imagen, m);
+                else { GUI.color = Color.white; GUI.DrawTexture(im, imagen, ScaleMode.StretchToFill, false); }
+                // «EN DIRECTO», con su piloto, en la esquina de la imagen.
+                float tw = Ancho(sVtP, BosqueGuion.TabletDirecto);
+                Rect et = R(im.x + 3 * e, im.y + 3 * e, tw + 11 * e, hp + 2 * e);
+                Caja(et, new Color(0f, 0f, 0f, 0.55f));
+                if (Mathf.Repeat(ahora, 1.6f) < 1.1f) Caja(R(et.x + 3 * e, et.y + (et.height - 3 * e) * 0.5f, 3 * e, 3 * e), cRojo);
+                Texto(R(et.x + 8 * e, et.y, tw, et.height), BosqueGuion.TabletDirecto, sVtP, cTabTexto, 1f, TextAnchor.MiddleLeft, false, false);
+            }
+            else
+            {
+                Nieve(im, 0.22f);
+                Texto(im, BosqueGuion.TabletSinSenal, sVtG, cTabTexto, 0.9f, TextAnchor.MiddleCenter, false, true);
+            }
+
+            // ---- Abajo: el botón de reportar y, tras un filete, la hora de la partida.
+            float by = s.y + 138 * e, bh = 14 * e, hw = 30 * e;
+            Caja(new Rect(im.xMax - hw - 4 * e, by + 2 * e, fino, bh - 4 * e), cTabLinea);
+            if (!string.IsNullOrEmpty(hora)) Texto(R(im.xMax - hw, by, hw, bh), hora, sVtP, cTabTexto, 1f, TextAnchor.MiddleRight, false, false);
+            Rect bt = R(im.x + 19 * e, by, 120 * e, bh);
+            bool hayEstado = tabEstado != null && ahora < tabEstadoSale;
+            if (hayEstado && tabEstadoBarra)
+            {
+                // Anotando: la barra se llena.
+                float k = Mathf.Clamp01((ahora - tabEstadoEntra) / Mathf.Max(0.05f, tabEstadoSale - tabEstadoEntra));
+                Hueco(bt, fino, cAmbar);
+                Caja(new Rect(bt.x + fino, bt.y + fino, Mathf.Round((bt.width - 2 * fino) * k), bt.height - 2 * fino), new Color(cAmbar.r, cAmbar.g, cAmbar.b, 0.35f));
+                Texto(bt, tabEstado, sVtP, cAmbar, 1f, TextAnchor.MiddleCenter, false, false);
+            }
+            else if (hayEstado)
+            {
+                Color c = tabEstadoAlerta ? cRojo : cAmbar;
+                Hueco(bt, fino, c);
+                Texto(bt, tabEstado, sVtP, c, 1f, TextAnchor.MiddleCenter, false, false);
+            }
+            else if (tabletResalta && tabletSenal)
+            {
+                // El paso del tutorial: el botón, encendido y latiendo.
+                float late = 0.22f + 0.10f * Mathf.Sin(ahora * 4f);
+                Caja(bt, new Color(cAmbar.r, cAmbar.g, cAmbar.b, late));
+                Hueco(bt, fino, cAmbar);
+                Texto(bt, BosqueGuion.TabletReportar, sVtP, cResaltado, 1f, TextAnchor.MiddleCenter, false, false);
+            }
+            else
+            {
+                Hueco(bt, fino, new Color(cTabTexto.r, cTabTexto.g, cTabTexto.b, tabletSenal ? 0.9f : 0.35f));
+                Texto(bt, BosqueGuion.TabletReportar, sVtP, cTabTexto, tabletSenal ? 1f : 0.4f, TextAnchor.MiddleCenter, false, false);
+            }
+        }
+
+        /// <summary>Pestaña Avisos: cada aviso con su hora, el más nuevo arriba; los recién llegados, en ámbar. Los que no caben se quedan fuera.</summary>
+        void TabletAvisosLista(Rect s, float fino)
+        {
+            float hp = Renglon(sVtP);
+            float x = s.x + 12 * e, ancho = s.width - 24 * e, y = s.y + 23 * e, fin = s.yMax - 6 * e;
+            float xTexto = x + 36 * e, anchoTexto = ancho - 36 * e;
+            int n = tabAvisos != null ? tabAvisos.Count : 0;
+            if (n == 0)
+            {
+                Texto(R(x, y + 2 * e, ancho, hp), BosqueGuion.TabletSinAvisos, sVtP, cApagado, 1f, TextAnchor.UpperLeft, false, false);
+                return;
+            }
+            for (int i = 0; i < n; i++)
+            {
+                AvisoTablet a = tabAvisos[i];
+                float alto = Mathf.Max(hp, Alto(sVtP, a.texto, anchoTexto));
+                if (y + alto + 5 * e > fin) break;
+                bool nuevo = i < tabNuevos;
+                Color c = nuevo ? cAmbar : cTabTexto;
+                if (a.alerta) Caja(R(x - 5 * e, y + 2 * e + (hp - 3 * e) * 0.5f, 3 * e, 3 * e), cAmbar);      // marca de «hay algo que mirar»
+                Texto(R(x, y + 2 * e, 34 * e, hp), a.hora, sVtP, c, nuevo ? 1f : 0.7f, TextAnchor.UpperLeft, false, false);
+                Texto(R(xTexto, y + 2 * e, anchoTexto, alto), a.texto, sVtP, c, nuevo ? 1f : 0.85f, TextAnchor.UpperLeft, true, false);
+                y += alto + 5 * e;
+                Caja(new Rect(x, y - e, ancho, fino), new Color(cTabLinea.r, cTabLinea.g, cTabLinea.b, 0.7f));
+            }
         }
     }
 }

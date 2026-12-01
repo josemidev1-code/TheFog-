@@ -39,6 +39,35 @@ pista de menú y la de amenaza, ni la fuente de mapa de bits del kit de interfaz
 Las imágenes de la interfaz van como PNG con extensión `.bytes` a propósito: así Unity no las reimporta ni las
 comprime, y el juego las carga tal cual con el píxel nítido.
 
+## Grabaciones reales CC0 (bajadas y usadas el 27/11/2026)
+
+Los originales están en `Desktop/Proyectos/TheFogJuego/AssetsDescargados/sonidos_cc0/` (fuera del proyecto y de git),
+con su lista en `ORIGEN.md`. `tools/prepara_audio_real.py` los recorta, los nivela y los deja en
+`Assets/Resources/Audio/Real/`. **Todo es CC0 o dominio público: no obliga a acreditar.** Elegidos por título y por
+medida (`tools/mide_audio.py`); nadie los ha oído aún.
+
+| En el juego (`Audio/Real/`) | Sale de | Origen | Licencia |
+|---|---|---|---|
+| `paso_madera_*` | `wood01-03.ogg` y `footstep02, 04, 05, 06, 09.ogg` | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) y [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney) | CC0 |
+| `paso_tierra_*` | `footstep00, 01, 03, 07, 08.ogg` | 50 RPG sound effects (Kenney) | CC0 |
+| `puerta_pestillo_*`, `puerta_cerrar_*`, `portazo_*`, `cerrojo_*`, `rama_*`, `interruptor_1`, `papel_*` | `door_open`, `door_close_03/04`, `slam_02/03`, `switch_01`, `paper_01/02`; `door_open_01`, `wood_close_01/02`, `wood_slam_04`, `lock_open_01`, `wood_cracking_01-04`; `metalLatch`, `doorClose_4`, `metalClick`, `bookFlip2` | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) y [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (rubberduck); 50 RPG sound effects (Kenney) | CC0 |
+| `nudillos_*` (seis golpes sueltos) | `Knocking_on_wood_or_door.ogg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Knocking_on_wood_or_door.ogg) | Dominio público |
+| `madera_cruje_*` | `creak1-3.ogg` | 50 RPG sound effects (Kenney) | CC0 |
+| `arbol_cruje_1` | `tree_creak.flac` | [Tree Creaking](https://opengameart.org/content/tree-creaking) | CC0 |
+| `perro_lejano_*` | `dog_barking.wav`, `dog_barking_mono.wav` | [Dog barking mono](https://opengameart.org/content/dog-barking-mono) | CC0 |
+| `viento_bosque_bucle`, `viento_interior_bucle` | `wind1.wav`, `wind4.wav` | [wind1](https://opengameart.org/content/wind1) | CC0 |
+| `racha_*` | `Howling_wind.ogg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Howling_wind.ogg) | CC0 |
+
+Bajado y sin usar: `loop_generator_1.mp3` ([Generator (loop)](https://opengameart.org/content/generator-loop); casi todo
+por debajo de 100 Hz), `Knock_on_door.wav` y `20090610_0_ambience.ogg` (Commons), el montaje de puertas, los otros
+vientos y el resto de los tres paquetes.
+
+**No se pudo bajar:** Freesound (exige cuenta) y Kenney directo (rechaza descargas automáticas). En `ORIGEN.md` quedan
+apuntados 35 sonidos CC0 elegidos en Freesound (viento en pinar y en bosque de invierno, viento oído desde dentro de
+una casa, búho, perro en la lejanía, tirón de arranque, fuego de estufa…). Si Josemi los baja con su cuenta a
+`sonidos_cc0/freesound/`, se enchufan en `tools/prepara_audio_real.py`. Siguen siendo síntesis: generador, gasolina,
+estática de radio, nieve de la tele, walkie y avisos de misión.
+
 ## Fuentes
 
 Las cuatro fuentes del proyecto (Barlow Condensed Medium y SemiBold, Special Elite y VT323) **tienen todos los

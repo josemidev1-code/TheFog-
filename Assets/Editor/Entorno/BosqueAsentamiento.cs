@@ -95,7 +95,8 @@ namespace TheFog.EditorTools.Entorno
             Vector3 quiero = new Vector3(-CasaPos.x, 0f, -CasaPos.y).normalized; // la puerta mira al cruce de senderos
             casa.transform.rotation = Quaternion.FromToRotation(frente, quiero);
             Colisiones(casa);
-            Puerta(casa, puertaCasa);
+            // 90 grados justos: la hoja llena el hueco sin holgura y, pasando de ahí, se metería en la esquina del muro.
+            Puerta(casa, puertaCasa, 90f);
             // Una sola bombilla, sobre la mesa: el rincón de dormir del fondo queda en penumbra.
             var lInterior = Luz("Luz interior", casa.transform, casa.transform.TransformPoint(new Vector3(ampliada ? -2.2f : 0f, 2.3f, 0f)),
                 new Color(1f, 0.70f, 0.40f), ampliada ? 3.9f : 3.4f, ampliada ? 10.5f : 8f, true);
@@ -146,6 +147,18 @@ namespace TheFog.EditorTools.Entorno
                 Physics.SyncTransforms();
                 Encima(EdifDir + "Prop_dishes.fbx", dentro, casa, new Vector3(-3.05f, 1.6f, 0.85f), 10f, null);
                 Encima(EdifDir + "Prop_Cup.fbx", dentro, casa, new Vector3(-3.32f, 1.6f, 1.02f), 70f, null);
+
+                // Muebles para la mitad del fondo con modelos que ya estaban en el proyecto (27/11), los dos contra la pared
+                // de la ventana (z+): el aparador de Poly Haven, entre la mesa y el radiador, y la cómoda del pack, entre la
+                // mesa y la mesilla. La cómoda hace de ropero hasta que exista el armario pedido a Josemi, que va en su sitio.
+                foreach (var mueble in new[]
+                {
+                    Apoyado(PolyDir + "painted_wooden_cabinet/painted_wooden_cabinet_1k.gltf", dentro, casa, new Vector3(-2.50f, SueloCasa, 1.99f), 180f, "Aparador"),
+                    Apoyado(EdifDir + "Prop_drawer_01.fbx", dentro, casa, new Vector3(-4.70f, SueloCasa, 2.02f), 0f, "Comoda"),
+                })
+                    if (mueble != null)
+                        foreach (var mf in mueble.GetComponentsInChildren<MeshFilter>())
+                            if (mf.sharedMesh != null && mf.GetComponent<Collider>() == null) mf.gameObject.AddComponent<BoxCollider>();
             }
             Physics.SyncTransforms();
             // El televisor, sobre el tramo liso de la encimera (el otro tramo es el fregadero). Mientras Josemi no haga
@@ -236,16 +249,22 @@ namespace TheFog.EditorTools.Entorno
             string em = emPropia ? Tripo("emisora") : PolyDir + "vintage_radio_transceiver/vintage_radio_transceiver_1k.gltf";
             radioTorre = Usable<RadioBosque>(Encima(em, puesto, torre, new Vector3(0.58f, 20.2f, -2.85f), emPropia ? 90f : 0f, "Emisora de la torre"), BosqueGuion.RotEmisoraUsar);
             if (radioTorre != null) radioTorre.deTorre = true;
-            var monitor = Usable<MonitorCamaras>(Encima(PolyDir + "television_02/television_02_1k.gltf", puesto, torre, new Vector3(-0.12f, 20.2f, -2.9f), 0f, "Monitor de camaras"), "mirar las cámaras");
+            // El puesto de cámaras: el monitor fijo del banco y, con él, la tablet que Daniel se lleva. Cuando exista el
+            // modelo de Josemi («tablet_camaras»), la tablet va tumbada en el banco, delante del monitor, y es ella lo
+            // que se coge; mientras tanto se coge del propio monitor (no se pone nada en su lugar).
+            var teleCabina = Encima(PolyDir + "television_02/television_02_1k.gltf", puesto, torre, new Vector3(-0.12f, 20.2f, -2.9f), 0f, "Monitor de camaras");
+            GameObject tabletGo = Hay(Tripo("tablet_camaras")) ? Encima(Tripo("tablet_camaras"), puesto, torre, new Vector3(0.22f, 20.2f, -2.58f), 15f, "Tablet de camaras") : null;
+            var monitor = Usable<MonitorCamaras>(tabletGo != null ? tabletGo : teleCabina, BosqueGuion.RotTabletCoger);
+            if (monitor != null) monitor.seLleva = tabletGo != null;
             var parte = torre.transform.Cast<Transform>().FirstOrDefault(t => t.name.StartsWith("Documents"));
             if (parte != null) Nota(parte.gameObject, "leer el parte", "Parte de incidencias",
-                "PUESTO FORESTAL 03 — turno de noche\n\n22:40  Sin novedad.\n01:15  Niebla en el sendero. Sin novedad.\n03:10  Figura en CAM 03, junto a la casa. No la reconozco.\n03:12  Ya no está.\n\nLa letra es tuya. La fecha, de hace tres noches.", false);
+                "PUESTO FORESTAL 03 — turno de noche\n\n22:40  Sin novedad.\n01:15  Niebla en el sendero. Sin novedad.\n03:10  Figura en la cámara de la casa, junto al porche. No la reconozco.\n03:12  Ya no está.\n\nLa letra es tuya. La fecha, de hace tres noches.", false);
             var archivador = torre.transform.Cast<Transform>().FirstOrDefault(t => t.name.StartsWith("Archivist"));
             if (archivador != null) Nota(archivador.gameObject, "abrir el archivador", "Hoja de mantenimiento",
                 "PUESTO FORESTAL 03\n\nCircuito A: iluminación y vigilancia.\nCircuito B: sensores y equipo auxiliar de captación.\n\nEn caso de avería, mantener la alimentación de emergencia mientras se evalúa el estado de los filtros.\n\nADVERTENCIA: no accionar la purga manual sin autorización del responsable técnico.", false);
             Encima(EdifDir + "Prop_flashlight.fbx", puesto, torre, new Vector3(1.0f, 20.2f, -2.5f), 60f, null);
             var puertaTorre = torre.transform.Cast<Transform>().FirstOrDefault(t => t.name.StartsWith("Door"));
-            if (puertaTorre != null) Puerta(torre, puertaTorre);
+            if (puertaTorre != null) Puerta(torre, puertaTorre, 100f);
             var cabina = torre.transform.Cast<Transform>().First(t => t.name == "Cube_022"); // los cristales de la cabina
             var cb = Limites(cabina.gameObject);
             var lCabina = Luz("Luz cabina", torre.transform, new Vector3(cb.center.x, cb.max.y + 0.2f, cb.center.z), new Color(1f, 0.72f, 0.42f), 7f, 12f, true);
@@ -277,8 +296,9 @@ namespace TheFog.EditorTools.Entorno
             zonaSilueta = Suelo(new Vector2(-34f, 7.5f), 0f);
             figuraSendero = Figura(root, new Vector2(-52f, 10.8f), 0f, "Silueta del sendero");
 
-            // Cámaras del monitor: el sendero del tendido, el camino de Valdara (sur), la pista de la mina (norte) y el cuartel.
+            // Cámaras de la tablet: el sendero del tendido, el camino de Valdara (sur), la pista de la mina (norte) y el cuartel.
             // La segunda es el encargo del cabo; en la tercera se ve la niebla cruzar la pista y, parado en ella, a Fred.
+            // Sus nombres están en BosqueGuion.CamarasNombres, en este mismo orden.
             var cams = Group(root, "Camaras");
             var c1 = Camara(cams, "CAM 01", Suelo(new Vector2(-48f, 13.5f), 0f) + Vector3.up * 4.2f, Suelo(new Vector2(-20f, 5f), 0f) + Vector3.up);
             var c2 = Camara(cams, "CAM 02", Suelo(new Vector2(1.5f, -9f), 0f) + Vector3.up * 4.4f, Suelo(new Vector2(-4.5f, -34f), 0f) + Vector3.up * 0.8f);
@@ -287,7 +307,7 @@ namespace TheFog.EditorTools.Entorno
             if (monitor != null)
             {
                 monitor.camaras = new[] { c1, c2, c3, c4 };
-                monitor.nombres = new[] { "CAM 01 · SENDERO", "CAM 02 · CAMINO DE VALDARA", "CAM 03 · PISTA DE LA MINA", "CAM 04 · CUARTEL" };
+                monitor.nombres = BosqueGuion.CamarasNombres.ToArray();
                 monitor.camValdara = 1; monitor.camMina = 2;
             }
 
@@ -407,7 +427,7 @@ namespace TheFog.EditorTools.Entorno
         ///   · «Fred espera»   — dónde planta los pies y hacia dónde mira: en el porche, al lado del pomo y fuera del arco
         ///                       de la hoja (la puerta abre hacia fuera), con la madera a 0,45 m del centro del cuerpo.
         ///   · «Fred contacto» — el punto de la hoja que toca la mano derecha: a 7 cm del canto del pomo y 1,42 m del suelo.
-        ///                       (0,45 m y 1,42 m son también los datos de tools/fred_animaciones.py: cambiarlos a la vez.)
+        ///                       (0,45 m y 1,28 m son también los datos de tools/fred_animaciones.py, ACORDADO: cambiarlos a la vez.)
         /// Más los puntos de paso del camino y «Fred en camara», donde se le ve parado desde la cámara de la pista.
         /// El cuerpo es el personaje de Fred (FredPrefab) cuando exista; mientras tanto, la silueta estática del pack de figuras,
         /// que FredLlegada mece para que descargue el peso de una pierna. No se usa «taken» ni Random: no mueve el bosque.
@@ -419,29 +439,35 @@ namespace TheFog.EditorTools.Entorno
             Physics.SyncTransforms();
             var refs = Group(root, "FRED (referencias)");
 
-            // La hoja: de la bisagra al canto del pomo.
+            // La hoja: de la bisagra al canto del pomo. La bisagra está en la esquina de la cara de fuera; las medidas de
+            // Fred salen del canto de la bisagra en el centro del grosor (donde estuvo siempre), para que no se muevan.
             Transform bisagra = puerta.transform;
             Vector3 centroHoja = Limites(bisagra.gameObject).center;
-            Vector3 alPomo = Vector3.ProjectOnPlane(centroHoja - bisagra.position, Vector3.up);
+            Vector3 caraFuera = Vector3.ProjectOnPlane(bisagra.forward, Vector3.up).normalized;
+            Vector3 pieHoja = bisagra.position - caraFuera * Vector3.Dot(bisagra.position - centroHoja, caraFuera);
+            Vector3 alPomo = Vector3.ProjectOnPlane(centroHoja - pieHoja, Vector3.up);
             float media = alPomo.magnitude;                     // media hoja (unos 0,49 m)
             alPomo.Normalize();
-            Vector3 pieHoja = bisagra.position;                 // canto de la bisagra, a ras de suelo
 
-            // Suelo del porche delante de la puerta. La bisagra puede no estar a ras de suelo (depende de los ejes de la
-            // hoja): la altura se toma del borde inferior de la hoja y el rayo sale de la cintura, por debajo del dintel.
-            Vector3 delante = pieHoja + alPomo * (2f * media + 0.22f) + quiero * 0.38f;
+            // Fred se planta DE FRENTE a la hoja, casi en su centro, y llama con el puño a su derecha (27/11: antes esperaba
+            // al lado del pomo, con la hoja en diagonal, y daba de revés casi en el canto). El contacto va sobre la cara de
+            // fuera de la madera. Los números son los de FredLlegada.ContactoPrevisto y tools/fred_animaciones.py (ACORDADO).
+            Vector3 fuera = Vector3.Dot(caraFuera, quiero) >= 0f ? caraFuera : -caraFuera;      // la normal de la hoja, hacia el porche
+            Vector3 derecha = Vector3.Cross(Vector3.up, -fuera).normalized;                     // la derecha de Fred, mirando a la hoja
+            float mitadGrosor = Mathf.Abs(Vector3.Dot(bisagra.position - centroHoja, fuera));
+            Vector3 contacto = pieHoja + alPomo * media + derecha * (media - FredLlegada.ContactoAlPomo) + fuera * mitadGrosor;
+            Vector3 espera = contacto - derecha * FredLlegada.ContactoPrevisto.x + fuera * FredLlegada.ContactoPrevisto.z;
+            // Suelo del porche donde pisa: la altura se toma del borde inferior de la hoja y el rayo sale de la cintura,
+            // por debajo del dintel.
             float ySuelo = Limites(bisagra.gameObject).min.y;
             RaycastHit h;
-            if (Physics.Raycast(new Vector3(delante.x, ySuelo + 0.9f, delante.z), Vector3.down, out h, 2.5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) ySuelo = h.point.y;
+            if (Physics.Raycast(new Vector3(espera.x, ySuelo + 0.9f, espera.z), Vector3.down, out h, 2.5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) ySuelo = h.point.y;
+            contacto.y = ySuelo + FredLlegada.ContactoPrevisto.y;       // entre el pecho y el hombro (1,32 m)
+            espera.y = ySuelo;
+            if (Vector3.Dot(derecha, alPomo) < 0f) Debug.LogWarning("[Bosque] La bisagra de la puerta del cuartel queda a la derecha de Fred: la animación de llamar la espera a su izquierda.");
 
-            Vector3 contacto = pieHoja + alPomo * (2f * media - 0.07f) + quiero * 0.04f;
-            contacto.y = ySuelo + 1.42f;
-            Vector3 espera = new Vector3(delante.x, ySuelo, delante.z);
-            // Fred no mira al punto exacto: lo deja 0,12 m a su derecha, delante del hombro con el que llama (15,6 grados).
-            Vector3 mira = Quaternion.AngleAxis(-15.6f, Vector3.up) * Vector3.ProjectOnPlane(contacto - espera, Vector3.up).normalized;
-
-            var tEspera = Referencia(refs, "Fred espera", espera, Quaternion.LookRotation(mira));
-            var tContacto = Referencia(refs, "Fred contacto", contacto, Quaternion.LookRotation(-quiero));
+            var tEspera = Referencia(refs, "Fred espera", espera, Quaternion.LookRotation(-fuera));
+            var tContacto = Referencia(refs, "Fred contacto", contacto, Quaternion.LookRotation(-fuera));
 
             // El camino: baja por la pista de la mina hasta el cruce, tuerce hacia la casa y sube al porche de frente.
             Vector2 c = CasaPos;
@@ -461,6 +487,20 @@ namespace TheFog.EditorTools.Entorno
                 if (Physics.Raycast(p + Vector3.up * 1.5f, Vector3.down, out h, 5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) p.y = h.point.y;
                 camino[i] = Referencia(refs, i == 0 ? "Fred inicio" : "Fred paso " + i, p, Quaternion.identity);
             }
+
+            // Por dónde se marcha: del porche al camino de Valdara, hasta perderse en la niebla (pasa por delante de la
+            // cámara del camino). Y dónde se queda si Daniel le abre: de pie ante la estufa, de cara a ella.
+            var fuga = new[] { c + fr * 6.6f, new Vector2(-1f, -6f), new Vector2(-2.5f, -15f), new Vector2(-5f, -30f) };
+            var salida = new Transform[fuga.Length];
+            for (int i = 0; i < fuga.Length; i++)
+            {
+                Vector3 p = Suelo(fuga[i], 0f);
+                if (Physics.Raycast(p + Vector3.up * 1.5f, Vector3.down, out h, 5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) p.y = h.point.y;
+                salida[i] = Referencia(refs, "Fred salida " + (i + 1), p, Quaternion.identity);
+            }
+            Vector3 anteLaEstufa = casa.transform.TransformPoint(new Vector3(0.35f, SueloCasa, 0.62f));
+            Vector3 haciaLaEstufa = Vector3.ProjectOnPlane(casa.transform.TransformPoint(new Vector3(1.02f, SueloCasa, 1.74f)) - anteLaEstufa, Vector3.up);
+            var tDentro = Referencia(refs, "Fred dentro", anteLaEstufa, Quaternion.LookRotation(haciaLaEstufa));
 
             // Donde se le ve por la cámara 03: en la pista, de cara al cruce, a unos 8 m de la cámara. Más lejos, con la
             // niebla de después de la llamada, no se le distinguía (comprobado en Play: a 15 m era una mancha).
@@ -500,6 +540,7 @@ namespace TheFog.EditorTools.Entorno
             cap.direction = 1; cap.radius = 0.24f; cap.height = 1.74f; cap.center = new Vector3(0f, 0.87f, 0f);
             var llegada = fred.AddComponent<FredLlegada>();
             llegada.camino = camino; llegada.espera = tEspera; llegada.contacto = tContacto; llegada.enCamara = tCamara;
+            llegada.salida = salida; llegada.dentro = tDentro;
             llegada.cuerpo = cuerpo.transform;
             cuerpo.SetActive(false);    // no se le ve hasta que el juego lo saca (por la cámara o al llegar)
 
@@ -880,27 +921,56 @@ namespace TheFog.EditorTools.Entorno
             }
         }
 
-        /// <summary>Cuelga la hoja de una bisagra en su canto y le pone el giro con la E.</summary>
-        static void Puerta(GameObject edificio, Transform hoja)
+        /// <summary>
+        /// Cuelga la hoja de una bisagra vertical en su canto y le pone el giro con la E.
+        /// No depende de cómo vengan los ejes de la malla: la hoja se mide en el mundo (las piezas de la cabaña ampliada
+        /// llegan giradas 90 grados y, dando por hecho que su Y era la vertical, la bisagra salía en el dintel y la puerta
+        /// se levantaba como un portón). La bisagra queda derecha, mirando hacia fuera, a ras del borde inferior de la hoja y
+        /// en la esquina de la cara hacia la que abre, para que al girar no se meta en la jamba. El canto de la bisagra es
+        /// el mínimo del eje del ancho en local de la hoja: el mismo de siempre, del que salen las referencias de Fred.
+        /// </summary>
+        static void Puerta(GameObject edificio, Transform hoja, float angulo)
         {
             var mf = hoja.GetComponent<MeshFilter>();
             var b = mf.sharedMesh.bounds; // en local de la hoja
-            bool anchoEnX = b.size.x > b.size.z;
-            Vector3 eje = anchoEnX ? Vector3.right : Vector3.forward;
-            Vector3 canto = b.center - eje * (anchoEnX ? b.extents.x : b.extents.z); canto.y = b.min.y;
+            // Los tres ejes locales con su tamaño en el mundo: el más vertical es el alto; de los otros dos, el mayor
+            // es el ancho y el menor el grosor.
+            var dir = new Vector3[3]; var tam = new float[3];
+            int iAlto = 0; float masVertical = -1f;
+            for (int i = 0; i < 3; i++)
+            {
+                Vector3 eje = i == 0 ? Vector3.right : i == 1 ? Vector3.up : Vector3.forward;
+                Vector3 v = hoja.TransformVector(eje * b.size[i]);
+                tam[i] = v.magnitude; dir[i] = v.normalized;
+                float vert = Mathf.Abs(Vector3.Dot(dir[i], Vector3.up));
+                if (vert > masVertical) { masVertical = vert; iAlto = i; }
+            }
+            int i1 = (iAlto + 1) % 3, i2 = (iAlto + 2) % 3;
+            int iAncho = tam[i1] >= tam[i2] ? i1 : i2, iGrosor = iAncho == i1 ? i2 : i1;
+            Vector3 centro = hoja.TransformPoint(b.center);
+            Vector3 dAncho = Vector3.ProjectOnPlane(dir[iAncho], Vector3.up).normalized;      // hacia el máximo local del ancho
+            Vector3 dGrosor = Vector3.ProjectOnPlane(dir[iGrosor], Vector3.up).normalized;
+            // Hacia fuera: el lado del grosor que se aleja del centro del edificio.
+            Vector3 desdeCentro = Vector3.ProjectOnPlane(centro - Limites(edificio).center, Vector3.up);
+            Vector3 fuera = Vector3.Dot(dGrosor, desdeCentro) >= 0f ? dGrosor : -dGrosor;
+
+            Vector3 pie = centro - dAncho * (tam[iAncho] * 0.5f) + fuera * (tam[iGrosor] * 0.5f);
+            pie.y = centro.y - tam[iAlto] * 0.5f;
             var bisagra = new GameObject("Bisagra " + hoja.name).transform;
             bisagra.SetParent(hoja.parent, false);
-            bisagra.SetPositionAndRotation(hoja.TransformPoint(canto), hoja.rotation);
+            bisagra.SetPositionAndRotation(pie, Quaternion.LookRotation(fuera, Vector3.up));
             hoja.SetParent(bisagra, true);
             hoja.gameObject.isStatic = false;
             hoja.gameObject.AddComponent<BoxCollider>();
-            // Abre hacia fuera: el lado al que la hoja se aleja del centro del edificio.
-            Vector3 centro = Limites(edificio).center, libre = hoja.TransformPoint(b.center);
-            float mejor = 100f;
-            float dMas = Vector3.Distance(bisagra.position + Quaternion.AngleAxis(100f, Vector3.up) * (libre - bisagra.position), centro);
-            float dMenos = Vector3.Distance(bisagra.position + Quaternion.AngleAxis(-100f, Vector3.up) * (libre - bisagra.position), centro);
-            if (dMenos > dMas) mejor = -100f;
-            bisagra.gameObject.AddComponent<PuertaAbatible>().anguloAbierta = mejor;
+            var rb = bisagra.gameObject.AddComponent<Rigidbody>();
+            rb.isKinematic = true; rb.useGravity = false;
+            // Abre hacia fuera: el sentido de giro (alrededor de la vertical) que saca el canto libre.
+            Vector3 libre = dAncho * tam[iAncho];
+            float mas = Vector3.Dot(Quaternion.AngleAxis(angulo, Vector3.up) * libre, fuera);
+            float menos = Vector3.Dot(Quaternion.AngleAxis(-angulo, Vector3.up) * libre, fuera);
+            bisagra.gameObject.AddComponent<PuertaAbatible>().anguloAbierta = mas >= menos ? angulo : -angulo;
+            Debug.Log("[Bosque] Puerta «" + hoja.name + "» de " + edificio.name + ": hoja de " + tam[iAncho].ToString("0.00") + " x " + tam[iAlto].ToString("0.00")
+                      + " x " + tam[iGrosor].ToString("0.000") + " m, bisagra en " + pie.ToString("0.00") + ", abre " + (mas >= menos ? angulo : -angulo).ToString("0") + " grados hacia fuera.");
         }
 
         static GameObject Prop(string path, Transform parent, Vector2 xz, float yaw, float scale, bool caja, float radio)

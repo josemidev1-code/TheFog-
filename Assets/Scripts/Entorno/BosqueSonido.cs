@@ -7,6 +7,12 @@ namespace TheFog.Entorno
     /// Todo el sonido del bosque: efectos sueltos, pasos por superficie, bucles colocados en el mundo («emisores»),
     /// ambiente de interior/exterior y música. Carga los clips de Assets/Resources/Audio/ y, si falta alguno,
     /// usa la síntesis de SintesisBosque o se queda en silencio. Nunca lanza una excepción.
+    ///
+    /// Mezcla del 27/11 (medida con tools/mide_audio.py, porque una IA no oye):
+    ///   · Las grabaciones de verdad van en Resources/Audio/Real/ y sustituyen solas a la síntesis (ver «Real»).
+    ///   · Cada sonido antiguo lleva una corrección de nivel (Ganancia): la nieve de la tele, la estática de la radio y
+    ///     el tono de llamada eran ruido casi blanco a -16/-13 dBFS de media.
+    ///   · Lo que suena al otro lado de una pared se oye apagado (BajoTecho + filtro paso bajo), no igual de nítido.
     /// </summary>
     public class BosqueSonido : MonoBehaviour
     {
@@ -14,7 +20,12 @@ namespace TheFog.Entorno
         {
             Clic, Boton, Interruptor, Papel, PuertaAbrir, PuertaChirrido, PuertaSola, Liquido, Tiron, Rama,
             Apagon, Explosion, LuzEnciende, WalkieAbrir, WalkiePitido, MisionNueva, MisionHecha,
-            Susto1, Susto2, Racha, Sintonia, VozLejana, GolpePuerta
+            Susto1, Susto2, Racha, Sintonia, VozLejana, GolpePuerta,
+            PuertaCerrar, Cerrojo,
+            // Ambiente de la noche: solo suenan si existe su grabación en Audio/Real (no tienen síntesis).
+            Buho, PerroLejano, CrujidoCasa, Hojarasca, CrujidoArbol,
+            // La tablet de cámaras.
+            TabletZumbido, TabletAviso, TabletError
         }
         public enum Bucle
         {
@@ -29,6 +40,14 @@ namespace TheFog.Entorno
         /// <summary>Lo que se sube la música sobre el volumen que pide cada fase. Con 1 apenas se oía bajo el viento (Josemi, 26/11).</summary>
         public static float GananciaMusica = 1.8f;
         public static float VolumenVoces = 0f, VolumenMusica = 1f;   // voces de fondo apagadas: a Josemi no le gustan (20/11)
+        /// <summary>Volumen por familia (1 = como está mezclado), para el menú de opciones.</summary>
+        public static float VolumenAmbiente = 1f, VolumenEfectos = 1f, VolumenPasos = 1f;
+
+        /// <summary>
+        /// ¿Ese punto del mundo está bajo techo? Lo pone BosqueJuego. Con ello, lo que suena al otro lado de una pared
+        /// (el generador desde dentro, los pasos de Fred en el porche, la tele desde fuera) se oye apagado.
+        /// </summary>
+        public System.Func<Vector3, bool> BajoTecho;
 
         /// <summary>
         /// Crea (o devuelve, si ya existe) el gestor como hijo «SONIDO» del oyente (Daniel). Nunca devuelve null.
@@ -50,14 +69,14 @@ namespace TheFog.Entorno
             try
             {
                 Preparar();
-                float tono;
-                var clip = ClipDe(e, out tono);
+                float tono, nivel;
+                var clip = ClipDe(e, out tono, out nivel);
                 if (clip == null) return;
                 // Los efectos con tono propio (Boton) van por otra fuente para no desafinar lo que ya esté sonando.
                 var f = Mathf.Approximately(tono, 1f) ? efectos : efectosTono;
                 if (f == null) return;
                 f.pitch = tono;
-                f.PlayOneShot(clip, Mathf.Clamp01(volumen));
+                f.PlayOneShot(clip, Mathf.Clamp01(volumen * nivel * VolumenEfectos));
             }
             catch (System.Exception x) { Fallo("Sonar", x); }
         }
@@ -68,12 +87,9 @@ namespace TheFog.Entorno
             try
             {
                 Preparar();
-                CargarPasos();
-                int k = (int)s;
-                AudioClip clip = null;
-                if (k >= 0 && k < pisadas.Length && pisadas[k].Count > 0) clip = pisadas[k][Random.Range(0, pisadas[k].Count)];
-                if (clip == null) clip = Sintetico("pa_paso");
-                TocarEn(clip, Random.Range(0.9f, 1.02f), donde, volumen, alcance);
+                bool real;
+                var clip = ClipPaso(s, out real);
+                TocarEn(clip, Random.Range(0.9f, 1.02f), donde, volumen * VolumenPasos, alcance, !real && s == Superficie.Hojas ? CorteHojas : 22000f);
             }
             catch (System.Exception x) { Fallo("PasoEn", x); }
         }
@@ -84,14 +100,32 @@ namespace TheFog.Entorno
             try
             {
                 Preparar();
-                float tono;
-                var clip = ClipDe(e, out tono);
-                TocarEn(clip, tono, donde, volumen, alcance);
+                float tono, nivel;
+                var clip = ClipDe(e, out tono, out nivel);
+                TocarEn(clip, tono, donde, volumen * nivel * VolumenEfectos, alcance, 22000f);
             }
             catch (System.Exception x) { Fallo("SonarEn", x); }
         }
 
-        void TocarEn(AudioClip clip, float tono, Vector3 donde, float volumen, float alcance)
+        /// <summary>
+        /// 0 = el sonido y Daniel están al mismo lado de la pared (los dos dentro o los dos fuera); 1 = uno dentro y otro fuera.
+        /// </summary>
+        float Tapado(Vector3 donde)
+        {
+            if (BajoTecho == null) return 0f;
+            bool dentro;
+            try { dentro = BajoTecho(donde); }
+            catch (System.Exception) { return 0f; }
+            return Mathf.Abs(techo - (dentro ? 1f : 0f));
+        }
+
+        /// <summary>Frecuencia de corte del paso bajo según lo tapado que esté (22 kHz al aire, 1,1 kHz tras la pared).</summary>
+        static float Corte(float tapado, float abierto = 22000f)
+        {
+            return abierto * Mathf.Pow(CorteTrasPared / abierto, Mathf.Clamp01(tapado));
+        }
+
+        void TocarEn(AudioClip clip, float tono, Vector3 donde, float volumen, float alcance, float corte)
         {
             try
             {
@@ -106,42 +140,63 @@ namespace TheFog.Entorno
                 }
                 if (k < 0) return;
                 var f = puntuales[k];
+                float tapado = Tapado(donde);
                 f.Stop();
                 f.transform.position = donde;
                 f.maxDistance = Mathf.Max(alcance, MinDistancia + 0.1f);
                 f.pitch = tono;
                 f.clip = clip;
-                f.volume = Mathf.Clamp01(volumen);
+                f.volume = Mathf.Clamp01(volumen * Mathf.Lerp(1f, VolumenTrasPared, tapado));
+                if (puntualFiltro[k] != null) puntualFiltro[k].cutoffFrequency = Corte(tapado, corte);
                 f.Play();
                 puntualInicio[k] = Time.unscaledTime;
             }
             catch (System.Exception x) { Fallo("SonarEn", x); }
         }
 
-        /// <summary>Una pisada: variante al azar de la superficie, sin repetir la anterior, tono 0,94-1,06. Sin posición.</summary>
+        /// <summary>
+        /// Una pisada de Daniel: variante al azar de la superficie, sin repetir la anterior, tono 0,94-1,06. Sin posición.
+        /// Tres fuentes por turnos: cada pisada suena entera y con su tono, sin torcer la anterior.
+        /// </summary>
         public void Paso(Superficie s, float volumen = 1f)
         {
             try
             {
                 Preparar();
-                if (fuentePasos == null) return;
-                CargarPasos();
-                int k = (int)s;
-                AudioClip clip = null;
-                if (k >= 0 && k < pisadas.Length && pisadas[k].Count > 0)
-                {
-                    var lista = pisadas[k];
-                    int i = Random.Range(0, lista.Count);
-                    if (lista.Count > 1 && i == ultimaPisada[k]) i = (i + 1 + Random.Range(0, lista.Count - 1)) % lista.Count;
-                    ultimaPisada[k] = i;
-                    clip = lista[i];
-                }
-                if (clip == null) clip = Sintetico("pa_paso");
+                bool real;
+                var clip = ClipPaso(s, out real);
                 if (clip == null) return;
-                fuentePasos.pitch = Random.Range(0.94f, 1.06f);
-                fuentePasos.PlayOneShot(clip, Mathf.Clamp01(volumen));
+                turnoPaso = (turnoPaso + 1) % fuentesPasos.Length;
+                var f = fuentesPasos[turnoPaso];
+                if (f == null) return;
+                f.Stop();
+                f.pitch = Random.Range(0.94f, 1.06f);
+                f.clip = clip;
+                f.volume = Mathf.Clamp01(volumen * VolumenPasos);
+                // Las pisadas sobre hojas del pack antiguo son un soplo de ruido blanco: sin los agudos suenan a suelo.
+                if (filtrosPasos[turnoPaso] != null) filtrosPasos[turnoPaso].cutoffFrequency = !real && s == Superficie.Hojas ? CorteHojas : 22000f;
+                f.Play();
             }
             catch (System.Exception x) { Fallo("Paso", x); }
+        }
+
+        /// <summary>Clip de una pisada: la grabación real de esa superficie si existe; si no, la del pack antiguo.</summary>
+        AudioClip ClipPaso(Superficie s, out bool real)
+        {
+            int k = (int)s;
+            var clip = k >= 0 && k < RealPaso.Length ? Real(RealPaso[k]) : null;
+            real = clip != null;
+            if (real) return clip;
+            CargarPasos();
+            if (k >= 0 && k < pisadas.Length && pisadas[k].Count > 0)
+            {
+                var lista = pisadas[k];
+                int i = Random.Range(0, lista.Count);
+                if (lista.Count > 1 && i == ultimaPisada[k]) i = (i + 1 + Random.Range(0, lista.Count - 1)) % lista.Count;
+                ultimaPisada[k] = i;
+                clip = lista[i];
+            }
+            return clip != null ? clip : Sintetico("pa_paso");
         }
 
         /// <summary>
@@ -177,7 +232,9 @@ namespace TheFog.Entorno
                 {
                     c.bucle = b;
                     c.voz = b == Bucle.TeleVoz || b == Bucle.VozRadio || b == Bucle.VozIntrusa;
-                    var clip = ClipDe(b);
+                    float nivel;
+                    var clip = ClipDe(b, out nivel);
+                    c.ganancia = nivel;
                     c.fuente.Stop();
                     c.fuente.clip = clip;
                     if (clip != null)
@@ -297,12 +354,19 @@ namespace TheFog.Entorno
         // ================================================================== de aquí abajo, todo privado
 
         const float MinDistancia = 1.5f, Minimo = 0.0001f;
-        const int NLechos = 4;                              // 0 viento exterior, 1 viento interior, 2 grillos, 3 dron
+        const int NLechos = 5;                              // 0 viento exterior, 1 viento interior, 2 grillos, 3 dron, 4 la noche en el monte
+        // Tras una pared: lo que queda de volumen y hasta dónde se cortan los agudos. Los lechos de fuera, oídos desde
+        // dentro, se quedan en un rumor. CorteHojas: las pisadas sobre hojas del pack antiguo, sin su siseo.
+        const float VolumenTrasPared = 0.6f, CorteTrasPared = 1100f, CorteLechoDentro = 700f, CorteHojas = 2600f;
 
         static readonly string[] RutaLecho =
         {
-            "Audio/Ambiente/viento_bucle", "Audio/Ambiente/viento_interior_bucle", "Audio/Ambiente/grillos_bucle", "Audio/Sint/dron_bucle"
+            "Audio/Ambiente/viento_bucle", "Audio/Ambiente/viento_interior_bucle", "Audio/Ambiente/grillos_bucle", "Audio/Sint/dron_bucle", null
         };
+        /// <summary>Grabación real que sustituye a cada lecho (Audio/Real), si existe.</summary>
+        static readonly string[] RealLecho = { "viento_bosque_bucle", "viento_interior_bucle", null, null, "noche_bosque_bucle" };
+        /// <summary>Grabación real de las pisadas de cada Superficie (Madera, Grava, Hojas, Metal, Hormigon).</summary>
+        static readonly string[] RealPaso = { "paso_madera", "paso_grava", "paso_tierra", "paso_metal", "paso_hormigon" };
         static readonly string[] RutasChirrido = { "Audio/Puertas/chirrido_corto_1", "Audio/Puertas/chirrido_corto_2" };
         static readonly string[] RutasRama = { "Audio/Sint/rama_1", "Audio/Sint/rama_2" };
         static readonly string[] RutasRacha = { "Audio/Ambiente/racha_1", "Audio/Ambiente/racha_2", "Audio/Ambiente/aullido_tonal" };
@@ -315,11 +379,17 @@ namespace TheFog.Entorno
             public Bucle bucle;
             public bool voz, muriendo;
             public float nivel, objetivo, vel;              // vel en unidades de volumen por segundo
+            public float ganancia = 1f;                     // corrección de nivel del clip (ver Ganancia)
+            public bool espacial, dentro;                   // 3D, y si su sitio está bajo techo
+            public AudioLowPassFilter filtro;               // para oírlo apagado al otro lado de una pared
         }
 
         bool preparado;
         Transform mundo;                                    // «SONIDO MUNDO»: raíz, en el origen, no se mueve con Daniel
-        AudioSource efectos, efectosTono, fuentePasos;      // 2D, hijas de «SONIDO»
+        AudioSource efectos, efectosTono;                   // 2D, hijas de «SONIDO»
+        readonly AudioSource[] fuentesPasos = new AudioSource[3];
+        readonly AudioLowPassFilter[] filtrosPasos = new AudioLowPassFilter[3];
+        int turnoPaso;
         readonly AudioSource[] musica = new AudioSource[2];
         readonly float[] musicaNivel = new float[2], musicaObjetivo = new float[2], musicaVel = new float[2];
         int musicaActiva;
@@ -329,11 +399,18 @@ namespace TheFog.Entorno
         readonly AudioSource[] lechos = new AudioSource[NLechos];
         readonly float[] lechoNivel = new float[NLechos], lechoObjetivo = new float[NLechos], lechoVel = new float[NLechos];
         readonly bool[] lechoCargado = new bool[NLechos];
+        readonly AudioLowPassFilter[] lechoFiltro = new AudioLowPassFilter[NLechos];   // solo los lechos de fuera
         Momento momento = Momento.Silencio;
         float techo, techoObjetivo, esperaRacha = 60f;
 
         readonly AudioSource[] puntuales = new AudioSource[8];   // 3D, hijas de «SONIDO MUNDO»
+        readonly AudioLowPassFilter[] puntualFiltro = new AudioLowPassFilter[8];
         readonly float[] puntualInicio = new float[8];
+
+        // Grabaciones reales (Audio/Real), agrupadas por nombre sin el número final.
+        readonly Dictionary<string, List<AudioClip>> reales = new Dictionary<string, List<AudioClip>>();
+        readonly Dictionary<string, int> ultimaReal = new Dictionary<string, int>();
+        bool realesCargadas;
 
         readonly Dictionary<string, Canal> canales = new Dictionary<string, Canal>();
         readonly List<string> sobran = new List<string>();
@@ -367,7 +444,12 @@ namespace TheFog.Entorno
             preparado = true;
             efectos = Plana("Efectos", false);
             efectosTono = Plana("Efectos con tono", false);
-            fuentePasos = Plana("Pasos", false);
+            for (int i = 0; i < fuentesPasos.Length; i++)
+            {
+                fuentesPasos[i] = Plana("Pasos " + i, false);
+                filtrosPasos[i] = fuentesPasos[i].gameObject.AddComponent<AudioLowPassFilter>();
+                filtrosPasos[i].cutoffFrequency = 22000f;
+            }
             musica[0] = Plana("Música A", true);
             musica[1] = Plana("Música B", true);
             musica[0].priority = 64; musica[1].priority = 64;
@@ -375,10 +457,18 @@ namespace TheFog.Entorno
             lechos[1] = Plana("Lecho viento interior", true);
             lechos[2] = Plana("Lecho grillos", true);
             lechos[3] = Plana("Lecho dron", true);
-            for (int i = 0; i < NLechos; i++) lechos[i].volume = 0f;
+            lechos[4] = Plana("Lecho noche", true);
+            for (int i = 0; i < NLechos; i++)
+            {
+                lechos[i].volume = 0f;
+                if (i == 1 || i == 3) continue;             // el viento interior y el dron no pasan por ninguna pared
+                lechoFiltro[i] = lechos[i].gameObject.AddComponent<AudioLowPassFilter>();
+                lechoFiltro[i].cutoffFrequency = 22000f;
+            }
             musica[0].volume = 0f; musica[1].volume = 0f;
             Mundo();
             for (int i = 0; i < puntuales.Length; i++) Puntual(i);
+            CargarReales();
         }
 
         /// <summary>El objeto raíz del que cuelga todo lo que suena en un punto del mundo. Se rehace si alguien lo destruye.</summary>
@@ -415,6 +505,8 @@ namespace TheFog.Entorno
             Basica(f, false);
             f.spatialBlend = 1f;
             puntuales[i] = f;
+            puntualFiltro[i] = go.AddComponent<AudioLowPassFilter>();
+            puntualFiltro[i].cutoffFrequency = 22000f;
             puntualInicio[i] = -1f;
         }
 
@@ -438,6 +530,26 @@ namespace TheFog.Entorno
             else c.objeto.transform.localPosition = Vector3.zero;
             c.fuente.spatialBlend = espacial ? 1f : 0f;
             c.fuente.maxDistance = espacial ? Mathf.Max(alcance, MinDistancia + 0.1f) : 500f;
+            c.espacial = espacial;
+            c.dentro = false;
+            if (espacial)
+            {
+                if (c.filtro == null) c.filtro = c.objeto.AddComponent<AudioLowPassFilter>();
+                if (BajoTecho != null)
+                {
+                    try { c.dentro = BajoTecho(donde); }
+                    catch (System.Exception) { c.dentro = false; }
+                }
+            }
+            else if (c.filtro != null) c.filtro.cutoffFrequency = 22000f;
+        }
+
+        /// <summary>Volumen real de un emisor: su nivel, la corrección del clip, su familia y lo que le quita la pared.</summary>
+        float VolumenDe(Canal c)
+        {
+            float tapado = c.espacial ? Mathf.Abs(techo - (c.dentro ? 1f : 0f)) : 0f;
+            if (c.filtro != null) c.filtro.cutoffFrequency = Corte(tapado);
+            return Mathf.Clamp01(c.nivel * c.ganancia * (c.voz ? Limpio(VolumenVoces) : Limpio(VolumenEfectos)) * Mathf.Lerp(1f, VolumenTrasPared, tapado));
         }
 
         static float Limpio(float v) { return float.IsNaN(v) ? 0f : Mathf.Clamp01(v); }
@@ -448,7 +560,7 @@ namespace TheFog.Entorno
             if (segundos <= 0f)
             {
                 c.nivel = c.objetivo; c.vel = 0f;
-                if (c.fuente != null) c.fuente.volume = c.nivel * (c.voz ? Limpio(VolumenVoces) : 1f);
+                if (c.fuente != null) c.fuente.volume = VolumenDe(c);
             }
             else c.vel = Mathf.Abs(c.objetivo - c.nivel) / segundos;
         }
@@ -468,10 +580,14 @@ namespace TheFog.Entorno
 
         // ------------------------------------------------------------------ mezcla (7.4)
 
+        /// <summary>
+        /// Nivel de cada lecho. Los archivos están a -24 dBFS de media (los grillos, a -27 y muy agudos): con estos
+        /// valores el viento queda entre -37 y -32 dBFS, por debajo de todo lo demás. Antes iba a -30 con los pasos a -10.
+        /// </summary>
         static float NivelLecho(Momento m, int i)
         {
-            if (m == Momento.Tarde) return i == 0 ? 0.30f : i == 1 ? 0.18f : i == 2 ? 0.18f : 0f;
-            if (m == Momento.Madrugada) return i == 0 ? 0.50f : i == 1 ? 0.22f : i == 2 ? 0f : 0.10f;
+            if (m == Momento.Tarde) return i == 0 ? 0.22f : i == 1 ? 0.16f : i == 2 ? 0.07f : i == 3 ? 0f : 0.16f;
+            if (m == Momento.Madrugada) return i == 0 ? 0.40f : i == 1 ? 0.20f : i == 2 ? 0f : i == 3 ? 0.10f : 0.22f;
             return 0f;
         }
 
@@ -479,7 +595,7 @@ namespace TheFog.Entorno
         {
             if (i == 1) return c;                           // el viento interior solo se oye bajo techo
             if (i == 3) return 1f - 0.4f * c;               // el dron pasa casi entero
-            return 1f - 0.75f * c;                          // viento exterior y grillos
+            return 1f - 0.7f * c;                           // viento exterior, grillos y noche: dentro, un rumor
         }
 
         void ArrancarLecho(int i)
@@ -489,7 +605,9 @@ namespace TheFog.Entorno
             if (!lechoCargado[i])
             {
                 lechoCargado[i] = true;
-                f.clip = Cargar(RutaLecho[i], i == 0) ?? (i == 0 ? Sintetico("viento") : null);
+                var clip = RealLecho[i] != null ? Real(RealLecho[i]) : null;
+                if (clip == null && RutaLecho[i] != null) clip = Cargar(RutaLecho[i], i == 0);
+                f.clip = clip ?? (i == 0 ? Sintetico("viento") : null);
             }
             if (f.clip != null && !f.isPlaying)
             {
@@ -512,12 +630,15 @@ namespace TheFog.Entorno
             techo = Mathf.MoveTowards(techo, techoObjetivo, dt / 0.6f);
 
             // Lechos.
+            float va = Limpio(VolumenAmbiente);
             for (int i = 0; i < NLechos; i++)
             {
                 var f = lechos[i];
                 if (f == null) continue;
                 lechoNivel[i] = Hacia(lechoNivel[i], lechoObjetivo[i], lechoVel[i], dt);
-                f.volume = lechoNivel[i] * FactorTecho(i, techo);
+                f.volume = lechoNivel[i] * FactorTecho(i, techo) * va;
+                // Lo de fuera, oído desde dentro, pierde los agudos: queda el rumor.
+                if (lechoFiltro[i] != null) lechoFiltro[i].cutoffFrequency = 22000f * Mathf.Pow(CorteLechoDentro / 22000f, techo);
                 if (lechoNivel[i] <= Minimo && lechoObjetivo[i] <= Minimo && f.isPlaying) f.Stop();
             }
 
@@ -528,7 +649,7 @@ namespace TheFog.Entorno
                 if (esperaRacha <= 0f)
                 {
                     esperaRacha = Random.Range(35f, 80f);
-                    Sonar(Efecto.Racha, 0.25f * (1f - 0.75f * techo));
+                    Sonar(Efecto.Racha, 0.25f * (1f - 0.75f * techo) * va);
                 }
             }
 
@@ -544,14 +665,13 @@ namespace TheFog.Entorno
             }
 
             // Emisores.
-            float vv = Limpio(VolumenVoces);
             sobran.Clear();
             foreach (var par in canales)
             {
                 var c = par.Value;
                 if (c == null || c.objeto == null || c.fuente == null) { sobran.Add(par.Key); continue; }
                 c.nivel = Hacia(c.nivel, c.objetivo, c.vel, dt);
-                c.fuente.volume = c.nivel * (c.voz ? vv : 1f);
+                c.fuente.volume = VolumenDe(c);
                 if (c.muriendo && c.nivel <= Minimo)
                 {
                     Destroy(c.objeto);
@@ -632,59 +752,130 @@ namespace TheFog.Entorno
             return clip != null ? clip : Sintetico(respaldo);
         }
 
-        /// <summary>Tabla Efecto → clip (7.3). «tono» es el pitch con el que debe sonar.</summary>
-        AudioClip ClipDe(Efecto e, out float tono)
+        // ------------------------------------------------------------------ grabaciones reales (Audio/Real)
+
+        /// <summary>
+        /// Las grabaciones de verdad viven en Resources/Audio/Real/ (las prepara tools/prepara_audio_real.py, que las deja
+        /// todas al mismo nivel). Se agrupan por nombre sin el número final: «puerta_cerrar_1» y «puerta_cerrar_2» son
+        /// variantes de «puerta_cerrar». La que existe sustituye a la síntesis; la que falta deja sonar lo de siempre.
+        /// </summary>
+        void CargarReales()
         {
-            tono = 1f;
+            if (realesCargadas) return;
+            realesCargadas = true;
+            AudioClip[] todos = null;
+            try { todos = Resources.LoadAll<AudioClip>("Audio/Real"); }
+            catch (System.Exception) { todos = null; }
+            if (todos == null) return;
+            for (int i = 0; i < todos.Length; i++)
+            {
+                var clip = todos[i];
+                if (clip == null || string.IsNullOrEmpty(clip.name)) continue;
+                string n = clip.name.ToLowerInvariant();
+                int raya = n.LastIndexOf('_'), numero;
+                string clave = raya > 0 && int.TryParse(n.Substring(raya + 1), out numero) ? n.Substring(0, raya) : n;
+                List<AudioClip> lista;
+                if (!reales.TryGetValue(clave, out lista)) { lista = new List<AudioClip>(); reales[clave] = lista; }
+                lista.Add(clip);
+            }
+        }
+
+        /// <summary>Una variante al azar de una grabación real (sin repetir la anterior), o null si no hay ninguna.</summary>
+        AudioClip Real(string clave)
+        {
+            if (string.IsNullOrEmpty(clave)) return null;
+            CargarReales();
+            List<AudioClip> lista;
+            if (!reales.TryGetValue(clave, out lista) || lista.Count == 0) return null;
+            int i = Random.Range(0, lista.Count), ultima;
+            if (lista.Count > 1 && ultimaReal.TryGetValue(clave, out ultima) && i == ultima) i = (i + 1 + Random.Range(0, lista.Count - 1)) % lista.Count;
+            ultimaReal[clave] = i;
+            return lista[i];
+        }
+
+        /// <summary>¿Hay grabación real de esto? (Para lo que solo tiene sentido con grabación.)</summary>
+        public bool HayReal(string clave)
+        {
+            CargarReales();
+            List<AudioClip> lista;
+            return !string.IsNullOrEmpty(clave) && reales.TryGetValue(clave, out lista) && lista.Count > 0;
+        }
+
+        /// <summary>
+        /// Tabla Efecto → clip. «tono» es el pitch con el que debe sonar y «nivel» la corrección de volumen del archivo:
+        /// 1 en las grabaciones reales (ya vienen niveladas) y la medida con tools/mide_audio.py en los sonidos antiguos.
+        /// </summary>
+        AudioClip ClipDe(Efecto e, out float tono, out float nivel)
+        {
+            tono = 1f; nivel = 1f;
+            AudioClip r;
             switch (e)
             {
-                case Efecto.Clic: return Con("Audio/Sint/boton_clic", "clic");
-                case Efecto.Boton: tono = 0.9f; return Con("Audio/Sint/boton_clic", "clic");
-                case Efecto.Interruptor: return Con("Audio/Sint/interruptor_clic", "clic");
-                case Efecto.Papel: return Con("Audio/Sint/papel", "papel");
-                // Las puertas ya no chirrían (Josemi, 26/11): un golpe sordo de madera, el mismo de los nudillos pero grave.
-                // Los cuatro chirridos de bisagra siguen en Audio/Puertas/ sin usar.
-                case Efecto.PuertaAbrir: tono = 0.62f; return Con("Audio/Sint/golpe_puerta", "puerta");
+                case Efecto.Clic: return Real("clic") ?? Con("Audio/Sint/boton_clic", "clic");
+                case Efecto.Boton: r = Real("boton"); if (r != null) return r; tono = 0.9f; return Con("Audio/Sint/boton_clic", "clic");
+                case Efecto.Interruptor: return Real("interruptor") ?? Con("Audio/Sint/interruptor_clic", "clic");
+                case Efecto.Papel: return Real("papel") ?? Con("Audio/Sint/papel", "papel");
+                // Las puertas no chirrían (Josemi, 26 y 27/11). Tres sonidos distintos: el pestillo al abrir, la madera al
+                // encajar y el portazo; los nudillos de Fred tienen el suyo. Sin grabación, salen del clic y del golpe sordo.
+                case Efecto.PuertaAbrir: r = Real("puerta_pestillo"); if (r != null) return r; tono = 1.25f; nivel = 0.7f; return Con("Audio/Sint/interruptor_clic", "clic");
+                case Efecto.PuertaCerrar: r = Real("puerta_cerrar"); if (r != null) return r; tono = 0.62f; nivel = 0.6f; return Con("Audio/Sint/golpe_puerta", "puerta");
                 case Efecto.PuertaChirrido: return AlAzar(RutasChirrido, false);
-                case Efecto.PuertaSola: tono = 0.5f; return Con("Audio/Sint/golpe_puerta", "puerta");   // portazo
-                case Efecto.Liquido: return Con("Audio/Sint/gasolina", "liquido");
-                case Efecto.Tiron: return Con("Audio/Sint/generador_tiron", "tiron");
-                case Efecto.Rama: { var c = AlAzar(RutasRama, true); return c != null ? c : Sintetico("rama"); }
+                case Efecto.PuertaSola: r = Real("portazo"); if (r != null) return r; tono = 0.5f; return Con("Audio/Sint/golpe_puerta", "puerta");
+                case Efecto.Cerrojo: r = Real("cerrojo"); if (r != null) return r; tono = 0.7f; return Con("Audio/Sint/interruptor_clic", "clic");
+                case Efecto.Liquido: return Real("gasolina") ?? Con("Audio/Sint/gasolina", "liquido");
+                case Efecto.Tiron: r = Real("generador_tiron"); if (r != null) return r; nivel = 0.7f; return Con("Audio/Sint/generador_tiron", "tiron");
+                case Efecto.Rama:
+                {
+                    tono = Random.Range(0.88f, 1.08f);      // la misma rama no cruje dos veces igual
+                    r = Real("rama"); if (r != null) return r;
+                    var c = AlAzar(RutasRama, true); return c != null ? c : Sintetico("rama");
+                }
                 case Efecto.Apagon: return Con("Audio/Sint/apagon", "pa_clic");
                 case Efecto.Explosion: return Con("Audio/Sint/explosion_lejana", "pa_golpe");
                 case Efecto.LuzEnciende: return Con("Audio/Sint/luz_enciende", "pa_clic");
                 case Efecto.WalkieAbrir: return Con("Audio/Sint/walkie_abrir", "pa_clic");
-                case Efecto.WalkiePitido: return Con("Audio/Sint/walkie_pitido", "pa_pitido");
+                case Efecto.WalkiePitido: nivel = 0.5f; return Con("Audio/Sint/walkie_pitido", "pa_pitido");   // -15,5 dBFS de media: tapaba todo
                 case Efecto.MisionNueva: return Con("Audio/Sint/mision_nueva", "mision");
                 case Efecto.MisionHecha: return Con("Audio/Sint/mision_hecha", null);
                 case Efecto.Susto1: return Con("Audio/Sustos/golpe_1", "pa_golpe");
                 case Efecto.Susto2: return Con("Audio/Sustos/golpe_2", "pa_golpe");
-                case Efecto.Racha: return AlAzar(RutasRacha, false);
-                case Efecto.Sintonia: return Con("Audio/Sint/sintonia_informativo", null);
-                case Efecto.VozLejana: return Sintetico("voz");
-                case Efecto.GolpePuerta: return Con("Audio/Sint/golpe_puerta", "puerta");
+                case Efecto.Racha: r = Real("racha"); if (r != null) return r; nivel = 0.65f; return AlAzar(RutasRacha, false);
+                case Efecto.Sintonia: nivel = 0.55f; return Con("Audio/Sint/sintonia_informativo", null);
+                case Efecto.VozLejana: return null;         // era una voz sintetizada a lo lejos: fuera (Josemi, 27/11)
+                case Efecto.GolpePuerta: return Real("nudillos") ?? Con("Audio/Sint/golpe_puerta", "puerta");
+                case Efecto.Buho: return Real("buho");
+                case Efecto.PerroLejano: return Real("perro_lejano");
+                case Efecto.CrujidoCasa: tono = Random.Range(0.9f, 1.06f); return Real("madera_cruje");
+                case Efecto.Hojarasca: tono = Random.Range(0.92f, 1.06f); return Real("hojarasca");
+                case Efecto.CrujidoArbol: tono = Random.Range(0.9f, 1.05f); return Real("arbol_cruje");
+                case Efecto.TabletZumbido: r = Real("tablet_zumbido"); if (r != null) return r; r = Cargar("Audio/Sint/tablet_zumbido", true); if (r != null) return r; nivel = 0.5f; return Sintetico("pa_zumbido");
+                case Efecto.TabletAviso: r = Real("tablet_aviso"); if (r != null) return r; r = Cargar("Audio/Sint/tablet_aviso", true); if (r != null) return r; tono = 1.3f; nivel = 0.35f; return Con("Audio/Sint/walkie_pitido", "pa_pitido");
+                case Efecto.TabletError: r = Real("tablet_error"); if (r != null) return r; r = Cargar("Audio/Sint/tablet_error", true); if (r != null) return r; tono = 0.6f; return Con("Audio/Sint/boton_clic", "clic");
             }
             return null;
         }
 
-        /// <summary>Tabla Bucle → clip (7.3).</summary>
-        AudioClip ClipDe(Bucle b)
+        /// <summary>Tabla Bucle → clip, con la misma corrección de nivel que los efectos.</summary>
+        AudioClip ClipDe(Bucle b, out float nivel)
         {
+            nivel = 1f;
+            AudioClip r;
             switch (b)
             {
-                case Bucle.Generador: return Con("Audio/Sint/generador_bucle", "motor");
+                case Bucle.Generador: r = Real("generador_bucle"); if (r != null) return r; nivel = 0.6f; return Con("Audio/Sint/generador_bucle", "motor");
                 case Bucle.TeleVoz: return Con("Audio/Sint/voz_tele_bucle", "voz");
-                case Bucle.TeleNieve: return Con("Audio/Sint/tele_nieve_bucle", "estatica");
-                case Bucle.TeleZumbido: return Con("Audio/Sint/tele_zumbido_bucle", "pa_zumbido");
-                case Bucle.EstaticaRadio: return Con("Audio/Sint/estatica_radio_bucle", "estatica");
+                // Ruido casi blanco a -16 dBFS de media: era lo más fuerte de la casa. Ahora es un siseo de fondo.
+                case Bucle.TeleNieve: nivel = 0.22f; return Con("Audio/Sint/tele_nieve_bucle", "estatica");
+                case Bucle.TeleZumbido: nivel = 0.6f; return Con("Audio/Sint/tele_zumbido_bucle", "pa_zumbido");
+                case Bucle.EstaticaRadio: r = Real("estatica_radio_bucle"); if (r != null) return r; nivel = 0.3f; return Con("Audio/Sint/estatica_radio_bucle", "estatica");
                 case Bucle.VozRadio: return Con("Audio/Sint/voz_radio_bucle", "voz");
                 case Bucle.VozIntrusa: return Con("Audio/Sint/voz_intrusa_bucle", "voz");
-                case Bucle.LlamadaEmisora: return Con("Audio/Sint/emisora_llamada_bucle", "estatica");
+                case Bucle.LlamadaEmisora: nivel = 0.3f; return Con("Audio/Sint/emisora_llamada_bucle", "estatica");   // -13,5 dBFS de media
                 case Bucle.ZumbidoElectrico: return Con("Audio/Sint/zumbido_electrico_bucle", "pa_zumbido");
                 case Bucle.Dron: return Con("Audio/Sint/dron_bucle", null);
                 case Bucle.Subsuelo: return Con("Audio/Sint/subsuelo_bucle", "pa_zumbido");
-                case Bucle.Reloj: return Con("Audio/Sint/reloj_bucle", null);
-                case Bucle.Brasas: return Con("Audio/Sint/brasas_bucle", null);
+                case Bucle.Reloj: r = Real("reloj_bucle"); if (r != null) return r; return Con("Audio/Sint/reloj_bucle", null);
+                case Bucle.Brasas: r = Real("brasas_bucle"); if (r != null) return r; nivel = 1.8f; return Con("Audio/Sint/brasas_bucle", null);   // a -35 dBFS no se oían
             }
             return null;
         }

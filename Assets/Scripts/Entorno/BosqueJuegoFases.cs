@@ -260,7 +260,7 @@ namespace TheFog.Entorno
 
         void Despertar()   // sin yield; cada línea con su guarda
         {
-            if (puertaCasa != null) puertaCasa.abierta = false;
+            if (puertaCasa != null) puertaCasa.Poner(false);          // cerrada ya, sin verla moverse ni oírla
             if (tele != null) tele.rotulo = BosqueGuion.RotTeleEncender;
             if (radioCasa != null) radioCasa.rotulo = BosqueGuion.RotRadioEncender;
             if (walker != null && casa != null) { walker.Teleport(casa.TransformPoint(MundoBosque.LocalDespertar)); walker.LookAtPoint(posPuerta); }
@@ -322,15 +322,16 @@ namespace TheFog.Entorno
         {
             // 1. El motor.
             hayCorriente = true;
-            sonido.Emisor("generador", BosqueSonido.Bucle.Generador, posGenerador, 0f, 60f, 0f);
+            // El motor se oye hasta 45 m; desde dentro de la casa llega apagado por la pared (lo hace BosqueSonido).
+            sonido.Emisor("generador", BosqueSonido.Bucle.Generador, posGenerador, 0f, 45f, 0f);
             Decir(BosqueGuion.Arranca, 2.5f);
             for (float t = 0f; t < 1f; t += Time.deltaTime / 2.5f)
             {
-                sonido.EmisorVolumen("generador", (bajoTecho ? 0.28f : 0.55f) * t, 0f);
+                sonido.EmisorVolumen("generador", 0.55f * t, 0f);
                 sonido.EmisorTono("generador", Mathf.Lerp(0.55f, 1f, t));
                 yield return null;
             }
-            sonido.EmisorVolumen("generador", bajoTecho ? 0.28f : 0.55f, 0f);
+            sonido.EmisorVolumen("generador", 0.55f, 0f);
             sonido.EmisorTono("generador", 1f);
             sonido.Musica(BosqueSonido.Pista.Ninguna, 0f, 2f);
 
@@ -376,10 +377,11 @@ namespace TheFog.Entorno
             Decir(BosqueGuion.Luces2, 4f);
             yield return Espera(4.5f);
 
-            // 4. Algo responde desde el bosque, tapado por el motor.
+            // 4. Algo responde desde el bosque, tapado por el motor: un perro, lejos (solo si existe la grabación; antes
+            //    era una voz sintetizada, que Josemi no quiere).
             Vector3 lejos = posGenerador - transform.position; lejos.y = 0f;
             lejos = lejos.sqrMagnitude > 0.01f ? lejos.normalized : Vector3.forward;
-            sonido.SonarEn(BosqueSonido.Efecto.VozLejana, posGenerador + lejos * 30f + Vector3.up * 2f, 1f, 60f);
+            sonido.SonarEn(BosqueSonido.Efecto.PerroLejano, posGenerador + lejos * 30f + Vector3.up * 2f, 0.8f, 70f);
             yield return Espera(2.5f);
 
             // 5. La llamada, rota, por el walkie.
@@ -448,31 +450,22 @@ namespace TheFog.Entorno
                     sonido.Sonar(BosqueSonido.Efecto.WalkiePitido, 0.3f);
                     yield return Espera(0.35f);
                 }
-                else if (l.hablante == BosqueGuion.Voz)
-                {
-                    // La voz que se mete en el canal: limpia, sin estática, y la luz de la cabina tiembla.
-                    sonido.Apagar("voz", 0.05f);
-                    sonido.EmisorVolumen("emisora", 0f, 0.15f);
-                    yield return Espera(0.8f);
-                    for (int k = 0; k < 4; k++)
-                    {
-                        Seguro(() => AlternarLuz(luzCabina));
-                        yield return Espera(0.1f);
-                    }
-                    Seguro(() => EncenderLuz(luzCabina, true));
-                    sonido.Sonar(BosqueSonido.Efecto.Susto2, 0.3f);
-                    ui.Subtitulo(BosqueGuion.Voz, l.texto, l.segundos, BosqueGuion.OrigenEmisora);
-                    sonido.Emisor("voz", BosqueSonido.Bucle.VozIntrusa, posEmisora, 0.8f, 14f, 0.05f);
-                    yield return Espera(l.segundos);
-                    sonido.Apagar("voz", 0.1f);
-                    sonido.EmisorVolumen("emisora", 0.5f, 0.1f);
-                    yield return Espera(0.4f);
-                }
                 else
                 {
                     // El cabo («MUNICIPAL» hasta que dice su nombre), por la emisora.
                     yield return PorRadio(l, BosqueGuion.OrigenEmisora, posEmisora, 14f, 0.7f);
                     sonido.SonarEn(BosqueSonido.Efecto.WalkiePitido, posEmisora, 0.4f, 14f);
+                    // La llamada no se despide: la señal se cae a media frase y la luz de la cabina tiembla un momento.
+                    // (Aquí entraba una voz desconocida en el canal; Josemi la quitó el 27/11.)
+                    if (i == BosqueGuion.Llamada.Length - 2 && l.corte)
+                    {
+                        for (int k = 0; k < 4; k++)
+                        {
+                            Seguro(() => AlternarLuz(luzCabina));
+                            yield return Espera(0.1f);
+                        }
+                        Seguro(() => EncenderLuz(luzCabina, true));
+                    }
                 }
             }
 
@@ -519,12 +512,17 @@ namespace TheFog.Entorno
         void CerrarPorDentro()   // sin yield
         {
             if (puertaCasa == null) return;
-            if (puertaCasa.abierta)
-            {
-                puertaCasa.abierta = false;
-                sonido.SonarEn(BosqueSonido.Efecto.PuertaAbrir, posPuerta, 0.7f, 20f);
-            }
+            puertaCasa.Cerrar();                // la madera suena sola cuando la hoja encaja
             puertaCasa.bloqueada = true;
+            StartCoroutine(EcharCerrojo());
+        }
+
+        /// <summary>El cerrojo suena cuando la hoja ya está en el marco.</summary>
+        IEnumerator EcharCerrojo()
+        {
+            for (float t = 0f; t < 3f && puertaCasa != null && puertaCasa.EnMovimiento; t += Time.deltaTime) yield return null;
+            yield return Espera(0.25f);
+            if (fase != Fase.Fin) sonido.SonarEn(BosqueSonido.Efecto.Cerrojo, posPuerta, 0.5f, 12f);
         }
 
         // ------------------------------------------------------------ FRED
@@ -568,27 +566,328 @@ namespace TheFog.Entorno
             Decir(BosqueGuion.FredGolpes, 4f);
             Mision(BosqueGuion.MPuerta);
             yield return Espera(10f);
-            if (!finalizando) Decir(BosqueGuion.FredSigue, 4f);
+            if (!finalizando && !conversando && decisionFred == DecisionFred.Pendiente) Decir(BosqueGuion.FredSigue, 4f);
+        }
+
+        // ------------------------------------------------------------ LA CONVERSACIÓN CON FRED
+        // Con la puerta cerrada, por subtítulos (nadie tiene voz). La apertura es fija; después, una lista con las preguntas
+        // que queden y las tres decisiones. Lo que cada opción deja apuntado (pregunta hecha, decisión) se escribe al
+        // elegirla. No usa «bloqueado»: a los 90 s el guardián de cinemáticas acabaría la partida. Daniel mira y no anda.
+
+        /// <summary>Espera «segundos», o hasta que el jugador pulse E (como poco, 0,35 s).</summary>
+        IEnumerator EsperaSaltable(float segundos)
+        {
+            saltar = false;
+            for (float t = 0f; t < segundos; t += Time.deltaTime)
+            {
+                if (saltar && t > 0.35f) break;
+                yield return null;
+            }
+            saltar = false;
+        }
+
+        /// <summary>
+        /// Unas frases seguidas. «origen» va sobre la caja en las que no son de Daniel (null: cara a cara).
+        /// Antes de la frase «piensaAntesDe», Daniel piensa «piensa».
+        /// </summary>
+        IEnumerator Frases(BosqueGuion.Linea[] frases, string origen, int piensaAntesDe = -1, string piensa = null)
+        {
+            for (int i = 0; i < frases.Length; i++)
+            {
+                var l = frases[i];
+                tConversa = Time.time;
+                if (i == piensaAntesDe && !string.IsNullOrEmpty(piensa))
+                {
+                    ui.QuitarSubtitulo();
+                    Decir(piensa, 4.2f);
+                    yield return EsperaSaltable(3.4f);
+                    tConversa = Time.time;
+                }
+                ui.Subtitulo(l.hablante, l.texto, l.segundos + 0.4f, l.hablante == BosqueGuion.Daniel ? null : origen);
+                yield return EsperaSaltable(l.segundos);
+            }
+            ui.QuitarSubtitulo();
+            yield return Espera(0.3f);
+        }
+
+        /// <summary>Enseña la lista de «opciones» y espera a que ActualizarConversacion fije la elegida (queda en opcionElegida).</summary>
+        IEnumerator Elegir()
+        {
+            var textos = new string[opciones.Count];
+            for (int i = 0; i < textos.Length; i++) textos[i] = BosqueGuion.FredOpciones[opciones[i]];
+            opcion = 0; opcionElegida = -1;
+            frameOpciones = Time.frameCount;
+            eligiendo = true;
+            ui.Opciones(textos, 0, BosqueGuion.FredPie);
+            while (opcionElegida < 0) { tConversa = Time.time; yield return null; }
+            eligiendo = false;
+            ui.QuitarOpciones();
+            sonido.Sonar(BosqueSonido.Efecto.Clic, 0.5f);
+        }
+
+        IEnumerator ConversacionFred()
+        {
+            if (conversando || finalizando || decisionFred != DecisionFred.Pendiente) yield break;
+            conversando = true; tConversa = Time.time;
+            if (walker != null) walker.sinMover = true;
+            QuitarMision();
+            yield return Frases(BosqueGuion.FredApertura, BosqueGuion.OrigenPuerta, BosqueGuion.FredAperturaRecuerdo, BosqueGuion.FredRecuerdo);
+            hablado = true;
+
+            while (decisionFred == DecisionFred.Pendiente)
+            {
+                opciones.Clear();
+                if (!preguntoDeDonde) opciones.Add(BosqueGuion.OpDeDonde);
+                if (observoPista && !preguntoPista) opciones.Add(BosqueGuion.OpLaPista);       // solo si reportó a la figura con la tablet
+                opciones.Add(BosqueGuion.OpAbrir); opciones.Add(BosqueGuion.OpManta); opciones.Add(BosqueGuion.OpNoAbrir);
+                yield return Elegir();
+                switch (opcionElegida)
+                {
+                    case BosqueGuion.OpDeDonde:
+                        preguntoDeDonde = true;
+                        yield return Frases(BosqueGuion.FredDeDonde, BosqueGuion.OrigenPuerta);
+                        break;
+                    case BosqueGuion.OpLaPista:
+                        preguntoPista = true;
+                        yield return Frases(BosqueGuion.FredLaPista, BosqueGuion.OrigenPuerta);
+                        Decir(BosqueGuion.FredLaPistaPiensa, 3.6f);
+                        yield return EsperaSaltable(2.6f);
+                        break;
+                    case BosqueGuion.OpAbrir: decisionFred = DecisionFred.Acogido; break;
+                    case BosqueGuion.OpManta: decisionFred = DecisionFred.Manta; break;
+                    default: decisionFred = DecisionFred.Rechazado; break;
+                }
+            }
+
+            if (decisionFred == DecisionFred.Acogido) yield return FredEntra();
+            else if (decisionFred == DecisionFred.Manta) yield return FredRecibeLaManta();
+            else yield return FredNoEntra();
+        }
+
+        /// <summary>Gira la vista de Daniel hacia un punto, sin saltos.</summary>
+        IEnumerator MirarHacia(System.Func<Vector3> donde, float segundos)
+        {
+            if (walker == null || walker.head == null) yield break;
+            Vector3 desde = walker.head.forward;
+            for (float t = 0f; t < 1f; t += Time.deltaTime / Mathf.Max(0.1f, segundos))
+            {
+                Vector3 hacia = donde() - walker.head.position;
+                if (hacia.sqrMagnitude < 0.01f) yield break;
+                Vector3 d = Vector3.Slerp(desde, hacia.normalized, Mathf.SmoothStep(0f, 1f, t));
+                walker.LookAtPoint(walker.head.position + d * 5f);
+                yield return null;
+            }
+        }
+
+        Vector3 CaraDeFred() { return fred != null ? fred.transform.position + Vector3.up * 1.58f : posPuerta + Vector3.up * 0.4f; }
+
+        void AbrirAFred()   // sin yield
+        {
+            if (puertaCasa == null) return;
+            puertaCasa.bloqueada = false;
+            puertaCasa.Abrir();
+        }
+
+        void MeterAFred()   // sin yield
+        {
+            if (puertaCasa != null) { puertaCasa.Poner(false); puertaCasa.bloqueada = true; }
+            if (fred == null) return;
+            fred.PonerDentro();
+            // Que Daniel no quede encima de él: si está a menos de un paso, se le deja junto a la puerta.
+            if (fred.dentro != null && walker != null && casa != null)
+            {
+                Vector3 d = transform.position - fred.dentro.position; d.y = 0f;
+                if (d.magnitude < 0.9f) walker.Teleport(casa.TransformPoint(new Vector3(1.05f, 0.15f, -0.3f)));
+            }
+        }
+
+        /// <summary>Espera a que Fred deje de verse, como mucho «tope» segundos.</summary>
+        IEnumerator HastaQueSeVaya(float tope)
+        {
+            for (float t = 0f; t < tope && fred != null && fred.estado != FredLlegada.Estado.Oculto; t += Time.deltaTime)
+            {
+                tConversa = Time.time;
+                yield return null;
+            }
+        }
+
+        /// <summary>Dos golpes más en la hoja. Sin Fred en la escena (sin reconstruir), suenan igual.</summary>
+        IEnumerator DosGolpesMas()
+        {
+            bool llama = false;
+            Seguro(() => llama = fred != null && fred.LlamarOtraVez());
+            if (llama) yield break;
+            sonido.SonarEn(BosqueSonido.Efecto.GolpePuerta, posPuerta, 1f, 40f);
+            yield return Espera(0.45f);
+            sonido.SonarEn(BosqueSonido.Efecto.GolpePuerta, posPuerta, 1f, 40f);
+        }
+
+        /// <summary>
+        /// Decisión A, abrir. Fred da unos pasos atrás (la hoja abre hacia fuera y él está delante), la puerta se abre y se
+        /// le ve; tras un fundido corto está dentro, de pie junto a la estufa, con la puerta otra vez cerrada.
+        /// </summary>
+        IEnumerator FredEntra()
+        {
+            yield return Frases(new[] { BosqueGuion.FredAbrirFuera[0] }, BosqueGuion.OrigenPuerta);
+            for (float t = 0f; t < 4f && fred != null && fred.estado == FredLlegada.Estado.Llamando; t += Time.deltaTime) yield return null;
+            tConversa = Time.time;
+            sonido.SonarEn(BosqueSonido.Efecto.Cerrojo, posPuerta, 0.5f, 12f);
+            Seguro(() => { if (fred != null) fred.Apartarse(0.95f); });
+            yield return Espera(1.7f);
+            Seguro(AbrirAFred);
+            yield return Espera(0.9f);
+            yield return MirarHacia(CaraDeFred, 0.8f);
+            yield return Frases(new[] { BosqueGuion.FredAbrirFuera[1] }, null);
+
+            yield return Fundido(0f, 1f, 0.5f);
+            tConversa = Time.time;
+            Seguro(MeterAFred);
+            sonido.SonarEn(BosqueSonido.Efecto.PuertaCerrar, posPuerta, 0.6f, 22f);
+            yield return Espera(0.9f);
+            Seguro(() => { if (walker != null) walker.LookAtPoint(CaraDeFred()); });
+            yield return Fundido(1f, 0f, 0.7f);
+
+            yield return Frases(BosqueGuion.FredAbrirDentro, null, BosqueGuion.FredAbrirMapa, BosqueGuion.FredMiraElMapa);
+            mapaAtajo = true;
+            sonido.Sonar(BosqueSonido.Efecto.Papel, 0.5f);
+            ui.Pista(BosqueGuion.FredAtajoPista, 6f);
+            yield return CierreDeLaPuerta();
+        }
+
+        /// <summary>
+        /// Decisión B, la manta sin abrir. No hay modelo de manta ni por dónde pasarla con la hoja cerrada: va por la
+        /// ventana, con un fundido corto y su sonido. Después Fred tarda en irse y se le oye alejarse.
+        /// </summary>
+        IEnumerator FredRecibeLaManta()
+        {
+            yield return Frases(BosqueGuion.FredMantaAntes, BosqueGuion.OrigenPuerta);
+            yield return Fundido(0f, 1f, 0.5f);
+            tConversa = Time.time;
+            sonido.SonarEn(BosqueSonido.Efecto.PuertaAbrir, posPuerta, 0.5f, 14f);      // el pestillo de la ventana
+            yield return Espera(1.4f);
+            sonido.SonarEn(BosqueSonido.Efecto.PuertaCerrar, posPuerta, 0.45f, 14f);
+            yield return Espera(0.6f);
+            yield return Fundido(1f, 0f, 0.6f);
+            yield return Frases(BosqueGuion.FredMantaDespues, BosqueGuion.OrigenPuerta);
+            yield return Espera(4.5f);                                                  // tarda en irse
+            tConversa = Time.time;
+            Seguro(() => { if (fred != null) fred.Marcharse(); });
+            Decir(BosqueGuion.FredMantaPiensa, 5.5f);
+            yield return HastaQueSeVaya(16f);
+            yield return CierreDeLaPuerta();
+        }
+
+        /// <summary>
+        /// Decisión C, no abrir. Fred vuelve a llamar una vez. Daniel ya puede andar: mientras prueba la radio (o pasado un
+        /// rato), Fred se marcha; al volver, el porche está vacío.
+        /// </summary>
+        IEnumerator FredNoEntra()
+        {
+            yield return Frases(BosqueGuion.FredNoAbrir, BosqueGuion.OrigenPuerta);
+            conversando = false;
+            if (walker != null) walker.sinMover = false;
+            yield return Espera(3.5f);
+            yield return DosGolpesMas();
+            yield return Espera(3.2f);
+            Decir(BosqueGuion.FredOtraVez, 5f);
+            Mision(BosqueGuion.MRadio);
+
+            float t0 = Time.time; bool yendose = false;
+            while (Time.time - t0 < 45f)
+            {
+                bool lejos = Vector3.Distance(transform.position, posPuerta) > 2.6f;
+                if (!yendose && (lejos || radioProbada || Time.time - t0 > 14f))
+                {
+                    yendose = true;
+                    Seguro(() => { if (fred != null) fred.Marcharse(); });
+                }
+                bool ido = fred == null || fred.estado == FredLlegada.Estado.Oculto;
+                if (yendose && ido && (radioProbada || Time.time - t0 > 28f)) break;
+                yield return null;
+            }
+            yield return Espera(2f);
+            Decir(BosqueGuion.FredPorcheVacio, 5f);
+            yield return CierreDeLaPuerta();
+        }
+
+        /// <summary>Daniel no ha ido a la puerta: a los 40 s Fred vuelve a dar dos golpes.</summary>
+        IEnumerator FredInsiste()
+        {
+            yield return DosGolpesMas();
+            yield return Espera(3f);
+            if (!conversando && !finalizando && decisionFred == DecisionFred.Pendiente) Decir(BosqueGuion.FredSinContestar1, 4f);
+        }
+
+        /// <summary>Y a los 80 s se marcha: cuenta como no abrir, sin haber sabido quién era.</summary>
+        IEnumerator FredSeVaSinRespuesta()
+        {
+            if (fredSeMarcha || conversando || finalizando) yield break;
+            fredSeMarcha = true; sinContestar = true;
+            decisionFred = DecisionFred.Rechazado;
+            Seguro(() => { if (fred != null) fred.Marcharse(); });
+            yield return Espera(2f);
+            Decir(BosqueGuion.FredSinContestar2, 4f);
+            yield return HastaQueSeVaya(32f);
+            yield return Espera(1.5f);
+            Decir(BosqueGuion.FredPorcheVacio, 5f);
+            yield return CierreDeLaPuerta();
+        }
+
+        /// <summary>Lo que Daniel apunta de la puerta, según lo que haya pasado.</summary>
+        string DiarioDeLaPuerta()
+        {
+            if (sinContestar || !hablado) return BosqueGuion.DiarioPuertaSinContestar;
+            string t = BosqueGuion.DiarioPuertaInicio;
+            if (preguntoDeDonde) t += BosqueGuion.DiarioPuertaDeDonde;
+            if (preguntoPista) t += BosqueGuion.DiarioPuertaPista;
+            if (decisionFred == DecisionFred.Acogido) t += BosqueGuion.DiarioPuertaAbrir;
+            else if (decisionFred == DecisionFred.Manta) t += BosqueGuion.DiarioPuertaManta;
+            else t += BosqueGuion.DiarioPuertaNoAbrir;
+            return t;
+        }
+
+        /// <summary>Tras la decisión: Daniel lo apunta en el diario y la entrega acaba con la tarjeta que le toca.</summary>
+        IEnumerator CierreDeLaPuerta()
+        {
+            conversando = false; eligiendo = false;
+            if (walker != null) walker.sinMover = false;
+            QuitarMision();
+            yield return Espera(2.5f);
+            NuevaEntrada(new[] { BosqueGuion.DiarioPuertaFecha, DiarioDeLaPuerta() });
+            // Tiempo para leerla: si abre el diario se le espera (hasta cuatro minutos); si no, la entrega acaba sola.
+            for (float t = 0f; t < 12f || (ui.Abierto != BosqueInterfaz.Modal.Ninguno && t < 240f); t += Time.deltaTime) yield return null;
+            yield return Espera(1.5f);
+            StartCoroutine(Final());
         }
 
         // ------------------------------------------------------------ FINAL
 
-        /// <summary>Fin de la primera entrega: Fred espera en el porche y Daniel va a la puerta. Corte a negro y tarjeta.</summary>
+        /// <summary>
+        /// Fin de la primera entrega. Con lo de Fred ya decidido, la imagen se va a negro despacio y la tarjeta dice lo
+        /// que pasó; sin decidir (solo llega aquí una red por tiempo), el corte seco de antes.
+        /// </summary>
         IEnumerator Final()
         {
             if (finalizando) yield break;
             finalizando = true;
             bloqueado = true;
+            conversando = false; eligiendo = false;
+            ui.QuitarOpciones();
             if (walker != null) walker.sinMover = false;
             if (monitor != null) CerrarMonitor();
             if (ui.Abierto != BosqueInterfaz.Modal.Ninguno) ui.Cerrar();
             string hora = HoraTexto();
-            sonido.Sonar(BosqueSonido.Efecto.Interruptor, 0.6f);    // la mano en el cerrojo
-            yield return Espera(0.4f);
+            bool decidido = decisionFred != DecisionFred.Pendiente;
+            if (decidido) yield return Fundido(ui.negro, 1f, 2.2f);
+            else
+            {
+                sonido.Sonar(BosqueSonido.Efecto.Cerrojo, 0.5f);        // la mano en el cerrojo
+                yield return Espera(0.4f);
+            }
 
             fase = Fase.Fin;
-            ui.negro = 1f;                  // corte seco
-            sonido.Sonar(BosqueSonido.Efecto.Susto2, 0.6f);
+            ui.negro = 1f;
+            if (!decidido) sonido.Sonar(BosqueSonido.Efecto.Susto2, 0.6f);
             ui.aviso = null; ui.accesos = false; ui.hora = null;
             ultimaMision = null; ultimoDetalle = null;
             ui.Mision(null, null);
@@ -597,7 +896,10 @@ namespace TheFog.Entorno
             sonido.Escena(BosqueSonido.Momento.Silencio, 2f);
             yield return Espera(2.5f);
             sonido.Musica(BosqueSonido.Pista.Torre, 0.50f, 4f);
-            ui.Tarjeta(BosqueGuion.FinTitulo, string.Format(BosqueGuion.FinCuerpo, hora), BosqueGuion.FinPie);
+            string cuerpo = decisionFred == DecisionFred.Acogido ? BosqueGuion.FinAcogido
+                          : decisionFred == DecisionFred.Manta ? BosqueGuion.FinManta
+                          : decisionFred == DecisionFred.Rechazado ? BosqueGuion.FinRechazado : BosqueGuion.FinCuerpo;
+            ui.Tarjeta(BosqueGuion.FinTitulo, string.Format(cuerpo, hora), BosqueGuion.FinPie);
         }
     }
 }

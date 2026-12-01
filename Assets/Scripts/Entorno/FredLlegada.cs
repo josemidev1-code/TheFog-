@@ -5,32 +5,39 @@ using UnityEngine;
 namespace TheFog.Entorno
 {
     /// <summary>
-    /// La llegada de Fred al cuartel: viene andando por el sendero, se detiene ante la puerta, da dos golpes en la hoja
-    /// y se queda esperando en el porche. Antes, mientras Daniel mira el monitor de la torre, se le ve parado en la pista
-    /// de la mina, descargando el peso de una pierna.
+    /// La llegada de Fred al cuartel: viene andando por el sendero, se planta de frente a la puerta, da dos golpes en la
+    /// hoja con los nudillos y se queda esperando en el porche. Antes, durante la primera vigilancia, se le ve parado en
+    /// la pista de la mina por la cámara de la tablet, descargando el peso de una pierna.
     ///
-    /// Va en el objeto raíz «FRED». El constructor de la escena le da las tres referencias acordadas con la ficha de
+    /// Va en el objeto raíz «FRED». El constructor de la escena le da las referencias acordadas con la ficha de
     /// producción: inicio del sendero (camino[0]), posición y orientación de espera («espera») y punto de contacto de
-    /// la mano en la hoja («contacto»). La llegada se activa una sola vez (Llegar) y deja a Fred en Estado.Esperando,
-    /// disponible para la conversación. No decide nada de la partida ni reproduce sonido: avisa con eventos.
+    /// la mano en la hoja («contacto»), más por dónde se marcha («salida») y dónde se queda si entra («dentro»).
+    /// La llegada se activa una sola vez (Llegar) y deja a Fred en Estado.Esperando, disponible para la conversación;
+    /// después puede volver a llamar (LlamarOtraVez), apartarse de la hoja (Apartarse), entrar (PonerDentro) o
+    /// marcharse (Marcharse). No decide nada de la partida ni reproduce sonido: avisa con eventos.
     ///
     /// El cuerpo es el hijo «cuerpo». Con Animator (el personaje de Fred, con su Avatar) se le pasan «Velocidad» (m/s),
     /// «Ritmo» (velocidad del ciclo de andar, 1 = normal), «Llamar» (disparo) y «Esperando» (bool), y los dos golpes
-    /// llegan por eventos de animación (FredEventos.Golpe).
+    /// llegan por eventos de animación (FredEventos.Golpe). Mientras llama cierra el puño: es la forma «Puno» de su
+    /// malla (tools/fred_puno.py), que este componente lleva de 0 a 100.
     /// Sin Animator (malla provisional) el gesto se marca por tiempo y el cuerpo se mece para descargar la pierna.
     /// </summary>
     public class FredLlegada : MonoBehaviour
     {
-        public enum Estado { Oculto, EnCamara, Andando, Llamando, Esperando }
+        /// <summary>Apartado = un paso atrás, dejando sitio a la hoja; Marchando = se va; Dentro = en el cuartel, junto a la estufa.</summary>
+        public enum Estado { Oculto, EnCamara, Andando, Llamando, Esperando, Apartado, Marchando, Dentro }
 
         /// <summary>
-        /// Lo que la animación de llamar da por hecho (tools/fred_animaciones.py: CONTACTO y HOJA_NORMAL), en el marco de
+        /// Lo que la animación de llamar da por hecho (tools/fred_animaciones.py: ACORDADO y HOJA_NORMAL), en el marco de
         /// Fred plantado en «espera» (x = su derecha, y = arriba, z = delante): dónde toca la mano y hacia dónde mira la
-        /// madera. Fred no está de frente a la puerta: espera junto al pomo y la hoja le queda en diagonal, a su derecha.
+        /// madera. Desde el 27/11 Fred se planta de frente a la hoja (antes esperaba junto al pomo, con la hoja en
+        /// diagonal, y daba de revés casi en el canto). El contacto está sobre la cara de fuera de la hoja.
         /// El constructor de la escena lo cumple; THE FOG → Bosque → 3 y la prueba en Play lo comprueban.
         /// </summary>
-        public static readonly Vector3 ContactoPrevisto = new Vector3(0.12f, 1.42f, 0.43f);
-        public static readonly Vector3 HojaPrevista = new Vector3(-0.826f, 0f, -0.564f);
+        public static readonly Vector3 ContactoPrevisto = new Vector3(0.12f, 1.32f, 0.43f);
+        public static readonly Vector3 HojaPrevista = new Vector3(0f, 0f, -1f);
+        /// <summary>Cuánto sigue la hoja desde el contacto hacia el canto del pomo (tools/fred_animaciones.py: HACIA_POMO).</summary>
+        public const float ContactoAlPomo = 0.40f;
 
         [Header("Referencias de la escena (las pone el constructor)")]
         [Tooltip("De «Fred inicio» al pie del porche, en orden. El último tramo acaba en «espera».")]
@@ -41,6 +48,10 @@ namespace TheFog.Entorno
         public Transform contacto;
         [Tooltip("Dónde se le ve por la cámara de la pista de la mina.")]
         public Transform enCamara;
+        [Tooltip("Por dónde se marcha, en orden: del porche al camino de Valdara. Al llegar al último punto deja de verse.")]
+        public Transform[] salida;
+        [Tooltip("Dónde se queda si Daniel le abre: de pie junto a la estufa, mirando hacia donde mire este punto.")]
+        public Transform dentro;
         public Transform cuerpo;
 
         [Header("Marcha")]
@@ -65,9 +76,18 @@ namespace TheFog.Entorno
         public event Action AlTerminarLlamada;
         /// <summary>Cada pisada: dónde y si es sobre las tablas del porche.</summary>
         public event Action<Vector3, bool> AlPaso;
+        /// <summary>Se ha marchado: ya no se le ve.</summary>
+        public event Action AlMarcharse;
+        /// <summary>¿Trae su malla la forma del puño cerrado?</summary>
+        public bool TienePuno { get { return formaPuno >= 0; } }
+        /// <summary>Cuánto tiene cerrado el puño, de 0 a 1.</summary>
+        public float Puno { get { return puno; } }
 
         Animator animator;
         Collider propio;
+        SkinnedMeshRenderer piel;          // la malla que lleva la forma del puño
+        int formaPuno = -1;
+        float puno;
         float andado, tEstado, fase;
         Vector3 cuerpoPos0;
         Quaternion cuerpoRot0;
@@ -87,6 +107,14 @@ namespace TheFog.Entorno
                 animator = cuerpo.GetComponentInChildren<Animator>(true);
                 if (animator != null && animator.runtimeAnimatorController == null) animator = null;
                 cuerpoPos0 = cuerpo.localPosition; cuerpoRot0 = cuerpo.localRotation; cuerpoGuardado = true;
+                foreach (var r in cuerpo.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                {
+                    var m = r.sharedMesh;
+                    if (m == null) continue;
+                    for (int i = 0; i < m.blendShapeCount && formaPuno < 0; i++)
+                        if (m.GetBlendShapeName(i).EndsWith("Puno", StringComparison.OrdinalIgnoreCase)) { piel = r; formaPuno = i; }
+                    if (formaPuno >= 0) break;
+                }
             }
             propio = GetComponent<Collider>();
             Ver(estado != Estado.Oculto);
@@ -103,7 +131,7 @@ namespace TheFog.Entorno
             estado = e; tEstado = 0f;
             if (animator != null && animator.isActiveAndEnabled)
             {
-                animator.SetBool(pEsperando, e == Estado.Esperando || e == Estado.EnCamara);
+                animator.SetBool(pEsperando, e == Estado.Esperando || e == Estado.EnCamara || e == Estado.Apartado || e == Estado.Dentro);
                 if (e != Estado.Andando) animator.SetFloat(pVelocidad, 0f);
             }
         }
@@ -185,6 +213,16 @@ namespace TheFog.Entorno
 
             // Dos golpes con la derecha.
             Poner(Estado.Llamando);
+            yield return Gesto();
+
+            Poner(Estado.Esperando);
+            var fin = AlTerminarLlamada;
+            if (fin != null) fin();
+        }
+
+        /// <summary>El gesto de llamar: dos golpes. El estado ya es Llamando.</summary>
+        IEnumerator Gesto()
+        {
             Golpes = 0;
             if (animator != null)
             {
@@ -202,10 +240,110 @@ namespace TheFog.Entorno
                 Golpe();
                 yield return new WaitForSeconds(Mathf.Max(0.2f, finDelGesto - segundoGolpe));
             }
+        }
 
+        /// <summary>
+        /// Vuelve a dar dos golpes (Daniel no contesta, o le ha dicho que no abre). Solo si está esperando ante la hoja.
+        /// No avisa con AlTerminarLlamada: ese aviso es el de la llegada.
+        /// </summary>
+        public bool LlamarOtraVez()
+        {
+            if (estado != Estado.Esperando) return false;
+            StartCoroutine(OtraLlamada());
+            return true;
+        }
+
+        IEnumerator OtraLlamada()
+        {
+            // Sin tocar el parámetro «Esperando» del Animator: así la toma de llamar vuelve sola a la de esperar.
+            estado = Estado.Llamando; tEstado = 0f;
+            yield return Gesto();
             Poner(Estado.Esperando);
-            var fin = AlTerminarLlamada;
+        }
+
+        /// <summary>
+        /// Da unos pasos atrás, sin volverse, para dejar sitio a la hoja (abre hacia fuera y él está delante).
+        /// Devuelve false si no está esperando ante la puerta. Al acabar queda en Estado.Apartado.
+        /// </summary>
+        public bool Apartarse(float metros)
+        {
+            if (estado != Estado.Esperando) return false;
+            StartCoroutine(Retroceso(Mathf.Max(0.1f, metros)));
+            return true;
+        }
+
+        IEnumerator Retroceso(float metros)
+        {
+            Poner(Estado.Apartado);
+            Vector3 atras = -Plano(transform.forward).normalized;
+            const float v = 0.7f;
+            for (float hecho = 0f; hecho < metros;)
+            {
+                float paso = Mathf.Min(v * Time.deltaTime, metros - hecho);
+                Vector3 p = transform.position + atras * paso;
+                p.y = Mathf.MoveTowards(transform.position.y, AlSuelo(p).y, 2.2f * Time.deltaTime);
+                transform.position = p;
+                if (animator != null) { animator.SetFloat(pVelocidad, v); animator.SetFloat(pRitmo, -0.6f); }   // el ciclo de andar, al revés
+                hecho += paso; andado += paso;
+                if (andado >= zancada * 0.6f)
+                {
+                    andado = 0f;
+                    var ap = AlPaso;
+                    if (ap != null) ap(transform.position, SobreTablas);
+                }
+                yield return null;
+            }
+            if (animator != null) { animator.SetFloat(pVelocidad, 0f); animator.SetFloat(pRitmo, 1f); }
+        }
+
+        /// <summary>
+        /// Se marcha por «salida» (sin ella, por donde vino) y deja de verse al llegar al último punto. Avisa con
+        /// AlMarcharse. Devuelve false si no está en el porche (esperando o apartado).
+        /// </summary>
+        public bool Marcharse()
+        {
+            if (estado != Estado.Esperando && estado != Estado.Apartado) return false;
+            StopAllCoroutines();
+            if (animator != null) animator.SetFloat(pRitmo, 1f);
+            StartCoroutine(Marcha());
+            return true;
+        }
+
+        IEnumerator Marcha()
+        {
+            Poner(Estado.Marchando);
+            andado = 0f;
+            bool hayRuta = salida != null && salida.Length > 0;
+            int n = hayRuta ? salida.Length : (camino != null ? camino.Length : 0);
+            for (int i = 0; i < n; i++)
+            {
+                Transform punto = hayRuta ? salida[i] : camino[n - 1 - i];
+                if (punto == null) continue;
+                float tope = Time.time + 90f;
+                while (Time.time < tope)
+                {
+                    Vector3 a = Plano(punto.position - transform.position);
+                    float d = a.magnitude;
+                    if (d < 0.3f) break;
+                    Avanzar(a / d, Mathf.Min(velocidad * Time.deltaTime, d), velocidad);
+                    yield return null;
+                }
+            }
+            Ver(false);
+            Poner(Estado.Oculto);
+            var fin = AlMarcharse;
             if (fin != null) fin();
+        }
+
+        /// <summary>Daniel le ha abierto: aparece dentro del cuartel, en el punto «dentro» (o donde se le diga), y se queda de pie.</summary>
+        public void PonerDentro()
+        {
+            if (dentro == null) return;
+            StopAllCoroutines();
+            if (animator != null) { animator.SetFloat(pVelocidad, 0f); animator.SetFloat(pRitmo, 1f); }
+            transform.SetPositionAndRotation(dentro.position, Quaternion.Euler(0f, dentro.eulerAngles.y, 0f));
+            Ver(true);
+            Poner(Estado.Dentro);
         }
 
         /// <summary>Un nudillo en la hoja. Lo llama el evento de la animación (FredEventos) o, sin ella, el gesto por tiempo.</summary>
@@ -269,19 +407,29 @@ namespace TheFog.Entorno
         void Update()
         {
             tEstado += Time.deltaTime;
+            // El puño: se cierra al levantar la mano para llamar y se abre al bajarla.
+            if (formaPuno >= 0 && piel != null)
+            {
+                float meta = estado == Estado.Llamando ? 1f : 0f;
+                if (puno != meta)
+                {
+                    puno = Mathf.MoveTowards(puno, meta, Time.deltaTime / (meta > puno ? 0.28f : 0.5f));
+                    piel.SetBlendShapeWeight(formaPuno, puno * 100f);
+                }
+            }
             if (animator != null || cuerpo == null || !cuerpoGuardado) return;
 
             // Malla provisional, sin huesos: el cuerpo entero se mece. Al andar, un cabeceo por paso (más corto sobre la
             // pierna que le duele); parado, descarga el peso de esa pierna y cada tanto lo cambia un momento.
             Vector3 pos = cuerpoPos0; Quaternion rot = cuerpoRot0;
-            if (estado == Estado.Andando)
+            if (estado == Estado.Andando || estado == Estado.Marchando)
             {
                 fase += Time.deltaTime * velocidad / zancada * Mathf.PI;
                 float s = Mathf.Sin(fase);
                 pos += new Vector3(0f, Mathf.Abs(s) * 0.022f, 0f);
                 rot = cuerpoRot0 * Quaternion.Euler(1.2f, 0f, s > 0f ? s * 2.4f : s * 1.1f);
             }
-            else if (estado == Estado.Esperando || estado == Estado.EnCamara)
+            else if (estado == Estado.Esperando || estado == Estado.EnCamara || estado == Estado.Apartado || estado == Estado.Dentro)
             {
                 float ciclo = Mathf.Repeat(tEstado, 7.5f);
                 // 0-6 s cargado sobre la izquierda; de 6 a 7,5 s prueba la otra pierna y vuelve.
