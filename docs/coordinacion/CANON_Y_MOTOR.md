@@ -16,6 +16,13 @@ Juego de terror psicológico en primera persona, Unity 6000.6.8f1 + URP. España
 - Cabo Salcedo: Policía Municipal, habla con Daniel por la emisora. Honrado.
 - La voz de la emisora («mantenga la corriente… no interrumpan») es el turno de noche de Vértice.
 
+## Decisiones de Josemi (1/12/2026)
+- **Día jugable, noche encerrado.** Cada día empieza siempre en el mismo sitio: la cabaña de Daniel. Allí puede hacer cosas antes de salir (mirar las noticias en la tele, la radio, el diario…). Después sube a la furgoneta. De noche Daniel está encerrado en la cabaña: la noche es la puerta (visitantes y decisiones). Solo se cruza con cazadores si la noche le pilla fuera o si abre a quien no debía.
+- **Viaje en furgoneta: pantalla en negro con sonido.** Al subir a la furgoneta, la pantalla se queda en negro unos segundos y solo se oye el motor, la carretera y la niebla. Es la carga del pueblo y un momento de tensión (homenaje a las puertas de Resident Evil, sin copiarlas): el jugador no sabe qué se va a encontrar al llegar. Sustituye a la cinemática del viaje.
+- **El pueblo se va a la mierda día a día.** El jueves Valdara está casi normal. Cada día peor: casas cerradas, cuerpos de gente asesinada por infectados por la noche, hombres de Vértice con trajes y máscaras vaciando casas para tapar lo que pasó, y el ejército acordonando calles y precintando puertas. Da para decisiones de lealtad (vertice/gobierno/pueblo).
+- **Infectados: dos fases.** De día parecen personas normales; el parásito los maneja, conservan los recuerdos y pueden hablar con Daniel, pero hay algo que permite saber si alguien está infectado (señales del canon y el detector; la señal fija está por decidir). De noche, o en un interior a oscuras, pasan a **fase cazadora** (ver CALIDAD.md §3). La luz cálida los frena, como ya decía el canon.
+- **Encuentros con cazadores.** Hay un número máximo de infectados sueltos a la vez (unos cuantos, nunca decenas). La probabilidad de cruzarse con uno sube con los días. No aparecen de día al aire libre.
+
 ## Estructura
 - El juego NO se divide en actos: avanza por días (miércoles 11 noche a lunes 16) y por el estado de Daniel.
 - Daniel puede morir en cualquier momento por un error o una mala decisión (pantalla de muerte y vuelta al último guardado).
