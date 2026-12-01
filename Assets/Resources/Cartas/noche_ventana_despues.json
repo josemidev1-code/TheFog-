@@ -1,0 +1,305 @@
+{
+  "id": "noche_ventana_despues",
+  "tipo": "casa",
+  "titulo": "«Aquí hace mucho calor»",
+  "tipoDecision": "dilema",
+  "fases": [
+    "noche",
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "dentro:infectado>=1"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Sigue junto a la ventana, de pie.\n\nYa sé lo que es. Sabe que lo sé.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Esperar a que sea de día",
+      "condiciones": [],
+      "efectos": [
+        "bandera:inf_espera_dia"
+      ],
+      "resultado": "Me siento entre la ventana y la puerta, con la estufa al lado. No duermo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La estufa. La respiración de alguien despierto que finge dormir.",
+  "ambiente": "El cuarto con la ventana ya cerrada. La silla vacía junto a la estufa.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md F · noche_ventana, «Después, si lo sabe». «Vete. Ahora»: vecino:<id>:sale · testigo:t_echo_a_alguien · animo-2 (de noche, echarle es saber lo que le espera). «A la torre»: cuarentena con luz, pueblo+1, vale mientras haya gasolina (caminos: vecino:<id>:torre, si hay cama). «Esperar a que sea de día»: pasa la noche; si falta leña o luz, decide la etapa.",
+  "variantes": [
+    {
+      "condiciones": [
+        "vecino:elena:dentro&vecino:elena==infectado&bandera:sabe_de_elena"
+      ],
+      "texto": "Elena sigue junto a la ventana, de pie, con las manos metidas en las mangas.\n\nYa sé lo que es. Sabe que lo sé.",
+      "opciones": [
+        {
+          "texto": "Vete. Ahora",
+          "condiciones": [],
+          "efectos": [
+            "testigo:t_echo_a_alguien",
+            "vecino:elena:sale",
+            "medida:animo-2"
+          ],
+          "resultado": "Abro la puerta. Elena coge el abrigo sin discutir y sale a la niebla. No se vuelve.\n\nCierro. Sé lo que hay ahí fuera de noche.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "A la torre. Hay dos camas",
+          "condiciones": [
+            "torre:alguien<=1"
+          ],
+          "efectos": [
+            "vecino:elena:torre",
+            "medida:pueblo+1"
+          ],
+          "resultado": "Subimos a la torre. Le dejo la bombilla encendida y la puerta con el candado por fuera.\n\nMientras haya gasolina, habrá luz.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que sea de día",
+          "condiciones": [],
+          "efectos": [
+            "bandera:inf_espera_dia"
+          ],
+          "resultado": "Me siento entre Elena y la puerta, con la estufa al lado.\n\nNinguno de los dos duerme.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:fred:dentro&vecino:fred==infectado&bandera:sabe_de_fred"
+      ],
+      "texto": "Fred sigue junto a la ventana, de pie, con las manos metidas en las mangas.\n\nYa sé lo que es. Sabe que lo sé.",
+      "opciones": [
+        {
+          "texto": "Vete. Ahora",
+          "condiciones": [],
+          "efectos": [
+            "testigo:t_echo_a_alguien",
+            "vecino:fred:sale",
+            "medida:animo-2"
+          ],
+          "resultado": "Abro la puerta. Fred coge el abrigo sin discutir y sale a la niebla. No se vuelve.\n\nCierro. Sé lo que hay ahí fuera de noche.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "A la torre. Hay dos camas",
+          "condiciones": [
+            "torre:alguien<=1"
+          ],
+          "efectos": [
+            "vecino:fred:torre",
+            "medida:pueblo+1"
+          ],
+          "resultado": "Subimos a la torre. Le dejo la bombilla encendida y la puerta con el candado por fuera.\n\nMientras haya gasolina, habrá luz.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que sea de día",
+          "condiciones": [],
+          "efectos": [
+            "bandera:inf_espera_dia"
+          ],
+          "resultado": "Me siento entre Fred y la puerta, con la estufa al lado.\n\nNinguno de los dos duerme.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:matias:dentro&vecino:matias==infectado&bandera:sabe_de_matias"
+      ],
+      "texto": "Matías sigue junto a la ventana, de pie, con las manos metidas en las mangas.\n\nYa sé lo que es. Sabe que lo sé.",
+      "opciones": [
+        {
+          "texto": "Vete. Ahora",
+          "condiciones": [],
+          "efectos": [
+            "testigo:t_echo_a_alguien",
+            "vecino:matias:sale",
+            "medida:animo-2"
+          ],
+          "resultado": "Abro la puerta. Matías coge el abrigo sin discutir y sale a la niebla. No se vuelve.\n\nCierro. Sé lo que hay ahí fuera de noche.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "A la torre. Hay dos camas",
+          "condiciones": [
+            "torre:alguien<=1"
+          ],
+          "efectos": [
+            "vecino:matias:torre",
+            "medida:pueblo+1"
+          ],
+          "resultado": "Subimos a la torre. Le dejo la bombilla encendida y la puerta con el candado por fuera.\n\nMientras haya gasolina, habrá luz.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que sea de día",
+          "condiciones": [],
+          "efectos": [
+            "bandera:inf_espera_dia"
+          ],
+          "resultado": "Me siento entre Matías y la puerta, con la estufa al lado.\n\nNinguno de los dos duerme.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:pilar:dentro&vecino:pilar==infectado&bandera:sabe_de_pilar"
+      ],
+      "texto": "Pilar sigue junto a la ventana, de pie, con las manos metidas en las mangas.\n\nYa sé lo que es. Sabe que lo sé.",
+      "opciones": [
+        {
+          "texto": "Vete. Ahora",
+          "condiciones": [],
+          "efectos": [
+            "testigo:t_echo_a_alguien",
+            "vecino:pilar:sale",
+            "medida:animo-2"
+          ],
+          "resultado": "Abro la puerta. Pilar coge el abrigo sin discutir y sale a la niebla. No se vuelve.\n\nCierro. Sé lo que hay ahí fuera de noche.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "A la torre. Hay dos camas",
+          "condiciones": [
+            "torre:alguien<=1"
+          ],
+          "efectos": [
+            "vecino:pilar:torre",
+            "medida:pueblo+1"
+          ],
+          "resultado": "Subimos a la torre. Le dejo la bombilla encendida y la puerta con el candado por fuera.\n\nMientras haya gasolina, habrá luz.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que sea de día",
+          "condiciones": [],
+          "efectos": [
+            "bandera:inf_espera_dia"
+          ],
+          "resultado": "Me siento entre Pilar y la puerta, con la estufa al lado.\n\nNinguno de los dos duerme.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:remedios:dentro&vecino:remedios==infectado&bandera:sabe_de_remedios"
+      ],
+      "texto": "Remedios sigue junto a la ventana, de pie, con las manos metidas en las mangas.\n\nYa sé lo que es. Sabe que lo sé.",
+      "opciones": [
+        {
+          "texto": "Vete. Ahora",
+          "condiciones": [],
+          "efectos": [
+            "testigo:t_echo_a_alguien",
+            "vecino:remedios:sale",
+            "medida:animo-2"
+          ],
+          "resultado": "Abro la puerta. Remedios coge el abrigo sin discutir y sale a la niebla. No se vuelve.\n\nCierro. Sé lo que hay ahí fuera de noche.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "A la torre. Hay dos camas",
+          "condiciones": [
+            "torre:alguien<=1"
+          ],
+          "efectos": [
+            "vecino:remedios:torre",
+            "medida:pueblo+1"
+          ],
+          "resultado": "Subimos a la torre. Le dejo la bombilla encendida y la puerta con el candado por fuera.\n\nMientras haya gasolina, habrá luz.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que sea de día",
+          "condiciones": [],
+          "efectos": [
+            "bandera:inf_espera_dia"
+          ],
+          "resultado": "Me siento entre Remedios y la puerta, con la estufa al lado.\n\nNinguno de los dos duerme.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "condiciones": [
+        "vecino:tomas:dentro&vecino:tomas==infectado&bandera:sabe_de_tomas"
+      ],
+      "texto": "Tomás sigue junto a la ventana, de pie, con las manos metidas en las mangas.\n\nYa sé lo que es. Sabe que lo sé.",
+      "opciones": [
+        {
+          "texto": "Vete. Ahora",
+          "condiciones": [],
+          "efectos": [
+            "testigo:t_echo_a_alguien",
+            "vecino:tomas:sale",
+            "medida:animo-2"
+          ],
+          "resultado": "Abro la puerta. Tomás coge el abrigo sin discutir y sale a la niebla. No se vuelve.\n\nCierro. Sé lo que hay ahí fuera de noche.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "A la torre. Hay dos camas",
+          "condiciones": [
+            "torre:alguien<=1"
+          ],
+          "efectos": [
+            "vecino:tomas:torre",
+            "medida:pueblo+1"
+          ],
+          "resultado": "Subimos a la torre. Le dejo la bombilla encendida y la puerta con el candado por fuera.\n\nMientras haya gasolina, habrá luz.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Esperar a que sea de día",
+          "condiciones": [],
+          "efectos": [
+            "bandera:inf_espera_dia"
+          ],
+          "resultado": "Me siento entre Tomás y la puerta, con la estufa al lado.\n\nNinguno de los dos duerme.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    }
+  ]
+}

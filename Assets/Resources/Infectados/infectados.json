@@ -19,7 +19,7 @@
       { "id": "noche_fuera", "ajuste": 0.15, "nota": "tarde_ultima_parada «Una más» o quedarse en Valdara al irse la luz" },
       { "id": "generador", "ajuste": 0.0, "nota": "noche_generador «Salir a arrancarlo» (desde el viernes y con niebla)" },
       { "id": "luz_baja", "ajuste": 0.0, "nota": "noche_luz_baja «Salir a echar gasolina»: decide la etapa del que está en la puerta" },
-      { "id": "porche", "ajuste": -0.05, "nota": "noche_tejado «Salir al porche con la linterna»: no ve nada" },
+      { "id": "puerta", "ajuste": 0.0, "nota": "noche con la bombilla apagada y niebla 2 o más: ¿llega un cazador a la puerta? (noche_mirilla)" },
       { "id": "interior_oscuro", "ajuste": 0.0, "nota": "un interior sin luz (sótano, casa a oscuras, apagón)" }
     ],
     "segundosMirada": 2.0,

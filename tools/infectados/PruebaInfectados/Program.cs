@@ -393,6 +393,9 @@ static partial class Programa
         return d.FullName;
     }
 
+    static readonly string[] CartasDelHilo = { "noche_mirilla", "noche_mirilla_golpe", "noche_luz_baja", "noche_generador", "noche_tejado",
+                                               "noche_perro", "noche_cama_vacia", "noche_ventana", "noche_ventana_despues" };
+
     static CatalogoPartida Cargar(string raiz)
     {
         var cat = new CatalogoPartida();
@@ -401,6 +404,9 @@ static partial class Programa
         {
             string nombre = Path.GetFileNameWithoutExtension(f);
             if (nombre == "_motor") cat.PonerMotor(JsonSerializer.Deserialize<DatosMotor>(File.ReadAllText(f), Opciones), nombre);
+            // Las cartas noche_* de este hilo usan la gramática de caminos: aquí (motor de este repositorio) no se cargan;
+            // las prueba PruebaCartas con el motor de caminos.
+            else if (Array.IndexOf(CartasDelHilo, nombre) >= 0) continue;
             else if (!nombre.StartsWith("_")) cat.AgregarCarta(JsonSerializer.Deserialize<CartaDatos>(File.ReadAllText(f), Opciones), nombre);
         }
         foreach (var f in Directory.GetFiles(Path.Combine(raiz, "Assets", "Resources", "Vecinos"), "*.json").OrderBy(x => x, StringComparer.Ordinal))

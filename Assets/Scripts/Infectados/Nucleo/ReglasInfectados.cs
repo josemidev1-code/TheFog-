@@ -127,7 +127,7 @@ namespace TheFog.Infectados
             new AjusteOcasion { id = Ocasion.NocheFuera, ajuste = 0.15f, nota = "tarde_ultima_parada «Una más» o quedarse en Valdara al irse la luz" },
             new AjusteOcasion { id = Ocasion.Generador, ajuste = 0f, nota = "noche_generador «Salir a arrancarlo» (desde el viernes y con niebla)" },
             new AjusteOcasion { id = Ocasion.LuzBaja, ajuste = 0f, nota = "noche_luz_baja «Salir a echar gasolina»: decide la etapa del que está en la puerta" },
-            new AjusteOcasion { id = Ocasion.Porche, ajuste = -0.05f, nota = "noche_tejado «Salir al porche con la linterna»: no ve nada" },
+            new AjusteOcasion { id = Ocasion.Puerta, ajuste = 0f, nota = "noche con la bombilla apagada y niebla 2 o más: ¿llega un cazador a la puerta? (noche_mirilla)" },
             new AjusteOcasion { id = Ocasion.InteriorOscuro, ajuste = 0f, nota = "un interior sin luz (sótano, casa a oscuras, apagón)" },
         };
     }
@@ -147,7 +147,7 @@ namespace TheFog.Infectados
         public const string NocheFuera = "noche_fuera";
         public const string Generador = "generador";
         public const string LuzBaja = "luz_baja";
-        public const string Porche = "porche";
+        public const string Puerta = "puerta";
         public const string InteriorOscuro = "interior_oscuro";
     }
 
