@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hilo cabaña: comprobación de TIPOS de los scripts del juego que toca este hilo (Cabana y todo aquello de lo que
+       depende) contra los esbozos de UnityEngine del hilo de integración (tools/integracion/ComprobarUnity/Esbozos*.cs)
+       más los que faltaban (EsbozosCabana.cs). No sustituye a compilar en Unity: solo descarta errores de sintaxis, de
+       nombres y de tipos. Si Unity se queja de algo que aquí compila, el esbozo está mal: corregir el esbozo. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>UNITY_EDITOR</DefineConstants>
+    <NoWarn>CS0067;CS0414;CS0649;CS0169;CS0168;CS0219;CS0162;CS0618;CS0108;CS0109</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../integracion/ComprobarUnity/Esbozos*.cs" />
+    <Compile Include="EsbozosCabana*.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Dialogo/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Entorno/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Integracion/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Sonido/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Valdara/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Cabana/**/*.cs" />
+  </ItemGroup>
+</Project>

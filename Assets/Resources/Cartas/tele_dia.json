@@ -1,0 +1,67 @@
+{
+  "id": "tele_dia",
+  "tipo": "casa",
+  "titulo": "El informativo",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La tele del cuartel tarda en calentarse. Primero el pitido, luego la raya, luego el locutor con la corbata torcida hacia el lado de siempre.",
+  "matices": [
+    {
+      "condiciones": [
+        "dia==1"
+      ],
+      "texto": "«Explosión controlada en la antigua mina de plomo de Valdara, sin heridos. Una avería en la línea deja sin luz la comarca.»\n\nControlada. Lo dice sin levantar la vista del papel."
+    },
+    {
+      "condiciones": [
+        "dia==2"
+      ],
+      "texto": "«Normalidad en Valdara.»\n\nLuego sale un señor de Vértice Prospecciones al que llaman Varela. Traje gris, voz de sala de espera. Dice «incidencia» tres veces. «Explosión», ninguna."
+    },
+    {
+      "condiciones": [
+        "dia==3"
+      ],
+      "texto": "De Valdara, hoy, nada. Ni la mina, ni la luz, ni el nombre. Pasan a los deportes: el fútbol de mañana."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Verla entera",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "",
+      "abre": "tele_dia_resto",
+      "retraso": 0
+    },
+    {
+      "texto": "Apagarla a medias",
+      "condiciones": [],
+      "efectos": [
+        "cuenta:c_apago_tele+1"
+      ],
+      "resultado": "Giro la rueda. El punto blanco tarda en irse del centro de la pantalla.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Pitido de tubo al calentarse. La sintonía del informativo. Una voz sin palabras detrás del cristal.",
+  "ambiente": "La cocina del cuartel con la luz azulada de la tele; por la ventana, la niebla.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md B · tele_dia. La versión oficial, cada día peor encajada con la ventana. «Verla entera» abre tele_dia_resto (el caso que sigue la tele y los ecos del sábado); quien la apaga a medias los pierde. A la tercera vez que la apaga (cuenta:c_apago_tele>=3) el hilo cabaña ya no la saca. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

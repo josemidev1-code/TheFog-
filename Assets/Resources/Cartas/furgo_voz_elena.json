@@ -1,0 +1,44 @@
+{
+  "id": "furgo_voz_elena",
+  "tipo": "personaje",
+  "titulo": "A oscuras",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:viaja_elena",
+    "vecino:elena!=infectado"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Elena va a mi lado, con el maletín entre los pies. No ha dicho nada desde que cerró la puerta.\n\n«Para. Para un momento.»",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Dentro del negro: el motor, y una voz muy cerca, del lado del acompañante.",
+  "ambiente": "Pantalla en negro. Solo sonido y una línea de texto.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md C · furgo_voz (Elena). No es una decisión. Sale si la bandera viaja_elena está puesta: la pone el diálogo que sube a alguien a la furgoneta y la quita el hilo cabaña al llegar. Con Elena sana, la frase da paso a furgo_bulto (lo encadena cabana.json). Con Elena infectada no hay frase. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

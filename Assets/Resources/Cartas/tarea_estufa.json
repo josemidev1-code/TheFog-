@@ -1,0 +1,81 @@
+{
+  "id": "tarea_estufa",
+  "tipo": "casa",
+  "titulo": "La estufa",
+  "tipoDecision": "recursos",
+  "fases": [
+    "manana",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La estufa del cuartel. Abro la portezuela con el gancho. Dentro queda un rescoldo del tamaño de un puño.",
+  "matices": [
+    {
+      "condiciones": [
+        "recurso:lena==0"
+      ],
+      "texto": "El cajón de la leña está vacío. Queda la corteza del fondo."
+    },
+    {
+      "condiciones": [
+        "recurso:lena==1"
+      ],
+      "texto": "En el cajón de la leña se ve el fondo."
+    },
+    {
+      "condiciones": [
+        "recurso:lena==2"
+      ],
+      "texto": "En el cajón queda para esta noche y poco más."
+    },
+    {
+      "condiciones": [
+        "ocupantes>=1"
+      ],
+      "texto": "Detrás de mí alguien arrima la silla un poco, sin decir nada."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Cargarla hasta arriba",
+      "condiciones": [
+        "recurso:lena>=1"
+      ],
+      "efectos": [
+        "recurso:lena-1",
+        "bandera:!estufa_brasas"
+      ],
+      "resultado": "Tres troncos de encina, cruzados. A los diez minutos la chapa canta.\n\nEsta noche, aquí dentro, no tirita nadie.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejar solo brasas",
+      "condiciones": [],
+      "efectos": [
+        "bandera:estufa_brasas"
+      ],
+      "resultado": "Junto el rescoldo con el gancho y cierro el tiro. Aguanta tibia hasta la madrugada.\n\nTibia.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La portezuela de hierro. El gancho en la ceniza. Las brasas, o su falta.",
+  "ambiente": "Luz cálida y pequeña en la esquina de la cocina; el resto, en penumbra.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md B · tarea_estufa (si hay poca leña o hay alguien dentro; la condición «o» la lleva el hilo cabaña en cabana.json). Bandera de apoyo estufa_brasas (la ficha describe la consecuencia sin nombrarla): con ella puesta, la noche es de brasas («ahorra»; con un infectado de etapa 2 dentro, noche_cama_vacia); sin ella, quien esté expuesto dentro no empeora. PENDIENTE DEL MOTOR: la madrugada gasta hoy leña por su cuenta; debe leer estufa_brasas. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

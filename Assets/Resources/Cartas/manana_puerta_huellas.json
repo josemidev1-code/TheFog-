@@ -1,0 +1,74 @@
+{
+  "id": "manana_puerta_huellas",
+  "tipo": "casa",
+  "titulo": "El porche",
+  "tipoDecision": "identidad",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:anoche_fuera_sin_nada"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Abro. En el barro del porche hay pisadas. Llegan hasta la puerta y se quedan: muchas en el mismo sitio, de alguien que se cambió de pie durante horas.\n\nLuego salen del porche. Una de las dos arrastra.",
+  "matices": [
+    {
+      "condiciones": [
+        "dia==1",
+        "bandera:dejo_fuera_fred"
+      ],
+      "texto": "Junto al escalón, un Ducados sin encender, deshecho por la humedad."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Seguirlas con la linterna",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1",
+        "medida:exposicion+1",
+        "medida:verdad+0"
+      ],
+      "resultado": "Las sigo hasta el tercer poste. Ahí tuercen: ni al pueblo ni al camino. Monte arriba, hacia la mina.\n\nVuelvo con la linterna más floja y sabiendo por dónde se fue.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Barrer el porche",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Barro hasta que no queda una. Al cerrar los ojos las sigo viendo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No hacer nada]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:dejo_las_huellas"
+      ],
+      "resultado": "Las dejo. Cada vez que salgo a por leña las piso sin querer.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Silencio de mañana. El goteo del canalón.",
+  "ambiente": "Luz plana y gris. Barro oscuro en las tablas del porche.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md B · manana_puerta, variante 5 (alguien se quedó fuera sin nada). Absorbe la carta manana_huellas, de la que conserva el arranque del texto. «medida:verdad+0» va tal cual lo da la ficha: no suma, pero Daniel sabe hacia dónde fue. La condición recurso:pilas>=1 es el requisito del coste. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

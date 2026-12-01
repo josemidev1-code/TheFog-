@@ -1,0 +1,45 @@
+{
+  "id": "furgo_bulto_marca",
+  "tipo": "exterior",
+  "titulo": "El parachoques",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:no_freno"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La furgoneta, por delante. En el parachoques hay una marca que ayer no estaba: un abollón a la altura de mi rodilla, con algo oscuro y seco en el borde.\n\nEn el pueblo ya lo saben. Aquí las cosas se saben antes de preguntarlas.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo-1",
+        "medida:animo-1"
+      ],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Chapa fría bajo los dedos. Nada más.",
+  "ambiente": "El morro de la furgoneta con la escarcha de la mañana.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md C · furgo_bulto, consecuencia de [Seguir] al día siguiente: lo sabe el pueblo (medida:pueblo-1) y la marca en el parachoques (medida:animo-1). No es una decisión. La abre furgo_bulto_* con retraso de un día y la reparte el motor como eslabón de cadena en la mañana."
+}

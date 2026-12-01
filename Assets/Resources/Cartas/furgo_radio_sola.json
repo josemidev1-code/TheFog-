@@ -1,0 +1,54 @@
+{
+  "id": "furgo_radio_sola",
+  "tipo": "radio",
+  "titulo": "«03, confirme posición»",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:hablo_con_voz"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Un clic. La emisora portátil, en el asiento de al lado. Yo no la he encendido.\n\n«03, confirme posición.»\n\nLa misma voz. Tranquila. Sabe que no estoy en la torre.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Contestar",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_vertice+1",
+        "bandera:voz_sabe_salidas"
+      ],
+      "resultado": "«Carretera de Valdara. Vuelvo antes de la noche.» Un silencio corto. «Recibido, 03. Anotado.»\n\nAnotado dónde.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Dejarla sonar]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Lo repite una vez, igual, con la respiración en el mismo sitio. Luego el clic.\n\nDe día no vuelve a llamar.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 5,
+  "opcionPorDefecto": 1,
+  "sonido": "Dentro del negro: un clic de interruptor, estática corta y la voz de protocolo. Debajo, el motor.",
+  "ambiente": "Pantalla en negro. El piloto verde de la emisora no se ve: se oye.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md C · furgo_radio_sola (una vez, si hablo_con_voz). Con tiempo límite de 5 s; si se agota, [Dejarla sonar]. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

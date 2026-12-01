@@ -1,0 +1,70 @@
+{
+  "id": "furgo_control_cojea",
+  "tipo": "exterior",
+  "titulo": "«Papeles»",
+  "tipoDecision": "identidad",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    3
+  ],
+  "condiciones": [
+    "medida:exposicion>=3"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Frenazo. Una linterna en la cara, del lado del conductor. Botas en la grava, más de dos pares.\n\n«Papeles. ¿De dónde viene?»",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Del Puesto 03",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "«Del Puesto Forestal 03. Soy el guarda.» La linterna baja a una carpeta. Alguien escribe despacio, apoyado en el capó.\n\n«Circule.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "De casa de mi abuelo",
+      "condiciones": [
+        "bandera:abuelo_decidido"
+      ],
+      "efectos": [],
+      "resultado": "«De casa de mi abuelo. En la calle de la Fuente.» La linterna se queda quieta un segundo de más.\n\n«Circule.» Pero el de la carpeta ha escrito más que antes.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "De por leña",
+      "condiciones": [],
+      "efectos": [
+        "cuenta:c_mintio+1",
+        "bandera:registro_furgoneta"
+      ],
+      "resultado": "«De por leña.» «Baje.» Bajo. Al apoyar la pierna se me nota, y la linterna se queda ahí, en la rodilla.\n\nAbren la caja, la guantera, el hueco de la rueda. Tardan. Lo apuntan todo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No decir nada]",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "cuenta:c_callo+1"
+      ],
+      "resultado": "No contesto. Me abren la puerta desde fuera. Diez minutos de pie bajo un foco, con las manos donde las vean. Nadie me pregunta nada más.\n\nLuego alguien dice «circule» sin mirarme.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 8,
+  "opcionPorDefecto": 3,
+  "sonido": "Dentro del negro: frenazo en grava, un motor grande al ralentí, botas, el clic de una linterna.",
+  "ambiente": "Pantalla en negro; si acaso, un fogonazo blanco al empezar.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md C · furgo_control (sábado, a la vuelta). Variante en la que la mentira falla porque medida:exposicion>=3 (se le nota la pierna). «De casa de mi abuelo» solo sale si fue (bandera abuelo_decidido). Con tiempo límite de 8 s; si se agota, [No decir nada]. La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}

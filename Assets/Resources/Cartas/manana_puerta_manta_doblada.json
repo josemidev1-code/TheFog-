@@ -1,0 +1,54 @@
+{
+  "id": "manana_puerta_manta_doblada",
+  "tipo": "casa",
+  "titulo": "La manta",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:anoche_manta_sano"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Abro. En el escalón está la manta. Doblada en cuatro, con una piedra encima para que no se la lleve el aire.\n\nEstá mejor doblada que cuando la saqué.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Recogerla",
+      "condiciones": [],
+      "efectos": [
+        "recurso:mantas+1"
+      ],
+      "resultado": "La sacudo y la subo al arcón. Huele a humo de leña. No es el de mi estufa.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarla ahí",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo+1"
+      ],
+      "resultado": "La dejo con su piedra. Si vuelve esta noche, que vea que sigue siendo suya.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Tela áspera. La piedra contra la tabla.",
+  "ambiente": "El escalón del porche con escarcha; la manta, un cuadrado oscuro y seco.",
+  "alucinacion": false,
+  "nota": "EVENTOS.md B · manana_puerta, variante 3 (alguien se quedó fuera con manta y estaba sano). La bandera anoche_manta_sano la calcula cada mañana el hilo cabaña a partir de mantaDia y del estado del vecino (expuesto cuenta como sano). La enseña el hilo cabaña en su sitio (soloEncadenada: el motor no la reparte por su cuenta)."
+}
