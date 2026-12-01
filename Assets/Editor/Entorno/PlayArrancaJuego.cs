@@ -16,7 +16,8 @@ namespace TheFog.EditorTools.Entorno
         const string Menu = "THE FOG/Play arranca el juego";
 
         // Escenas de entorno que se prueban tal cual: con una de estas abierta, Play arranca en ella.
-        static readonly string[] Propias = { "Assets/Scenes/Bosque.unity" };
+        // Hilo mapa: se añade Valdara.unity para que Play pruebe el pueblo en vez de saltar a TorreDaniel.
+        static readonly string[] Propias = { "Assets/Scenes/Bosque.unity", "Assets/Scenes/Valdara.unity" };
 
         static PlayArrancaJuego()
         {
