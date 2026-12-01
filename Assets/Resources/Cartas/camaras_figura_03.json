@@ -19,7 +19,14 @@
   "obligatoria": false,
   "soloEncadenada": false,
   "texto": "Cámara 03, la del camino de abajo. 03:10.\n\nUna figura entra por el borde del encuadre. Cojea. Se para justo debajo de la cámara y levanta la cara. A esta resolución la cara es una mancha.\n\nNo se mueve. La niebla pasa a su alrededor como agua alrededor de una piedra.",
-  "matices": [],
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:fred_vio_cinta"
+      ],
+      "texto": "Fred se ha visto en esa cinta, y yo le vi verse. Sé cómo se planta: el peso en la izquierda, la derecha suelta.\n\nEsta carga el peso en la derecha. No es Fred."
+    }
+  ],
   "opciones": [
     {
       "texto": "Mirarla hasta que se vaya",
@@ -59,5 +66,5 @@
   "sonido": "Zumbido del monitor. La cinta corriendo. Fuera, los grillos se callan todos a la vez.",
   "ambiente": "Monitor en blanco y negro, grano grueso. La figura casi nunca entera: borde del encuadre.",
   "alucinacion": false,
-  "nota": "Canon: la figura de la cámara 03 es Fred. Silenciosa: Fred sabrá si alguien miró (eco_figura_03)."
+  "nota": "Canon: la figura de la cámara 03 es Fred. Silenciosa: Fred sabrá si alguien miró (eco_figura_03). Guion maestro (tabla A): si Fred ya vio la cinta, Daniel sabe cómo se planta y esta figura carga el peso en la otra pierna: no es Fred."
 }

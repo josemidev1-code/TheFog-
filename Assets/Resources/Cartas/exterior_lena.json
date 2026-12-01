@@ -56,7 +56,24 @@
       ],
       "resultado": "Tres viajes. En el último, en la niebla, alguien tararea entre los pinos. Cuando paro, para.",
       "abre": "",
-      "retraso": 0
+      "retraso": 0,
+      "variantes": [
+        {
+          "condiciones": [
+            "bandera:tomas_aviso_collado"
+          ],
+          "texto": "",
+          "resultado": "Tomás dijo que no subiera. Subo. En el último viaje, el tarareo. Esta vez no paro, y entonces lo veo: un hombre de pie entre los pinos, de espaldas, a una pedrada. Carga el peso en una pierna. Mira hacia la mina. No se vuelve. Bajo con la leña sin correr. No sé por qué no corro.",
+          "efectos": [
+            "recurso:lena+3",
+            "medida:exposicion+2",
+            "bandera:vio_quieto"
+          ],
+          "sustituyeEfectos": true,
+          "abre": "",
+          "retraso": 0
+        }
+      ]
     },
     {
       "texto": "Hoy no",
@@ -72,5 +89,5 @@
   "sonido": "Hachazos que suenan apagados, sin eco. En el Collado, un tarareo que se calla cuando paras.",
   "ambiente": "Linde del bosque, niebla a media distancia. Siluetas de pinos que podrían ser otra cosa.",
   "alucinacion": false,
-  "nota": "Cotidiana y de recursos menores."
+  "nota": "Cotidiana y de recursos menores. Guion maestro (tabla A): si Tomás avisó («No subas al Collado», bandera tomas_aviso_collado, que pondrá D17) y Daniel sube, la exposición es +2 y ve por qué (vio_quieto)."
 }

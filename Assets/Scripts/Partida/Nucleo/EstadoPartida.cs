@@ -56,6 +56,14 @@ namespace TheFog.Partida
         public readonly List<CartaPendiente> pendientes = new List<CartaPendiente>();
         public readonly List<VecinoEstado> vecinos = new List<VecinoEstado>();
 
+        // Hilo caminos: contadores («cuenta:<id>»), el libro de memoria en datos (rasgos y banderas derivadas) y si
+        // esta partida ya tiene repartidos sus rasgos de semilla.
+        public readonly Dictionary<string, int> contadores = new Dictionary<string, int>();
+        public DatosMemoria Memoria { get; private set; }
+        public bool rasgosRepartidos;
+        public const string ContadorParadas = "paradas_hoy";
+        public const string BanderaNocheFuera = "noche_fuera";
+
         /// <summary>Se llama tras aplicar cada efecto (para la depuración y el diario de la partida).</summary>
         public event Action<string> EfectoAplicado;
 
@@ -109,6 +117,38 @@ namespace TheFog.Partida
 
         // ------------------------------------------------------------ Consultas
 
+        // Hilo caminos: valor de un contador (0 si nunca se tocó).
+        public int Cuenta(string id) { int v; return contadores.TryGetValue(id, out v) ? v : 0; }
+
+        /// <summary>Hilo caminos: cuántos vecinos hay en ese refugio ("dentro" = cuartel y torre) que sean «quién»
+        /// (alguien, sano, expuesto, infectado, etapa2 = infectados de etapa 2 o más, etapa3).</summary>
+        public int CuentaDentro(string refugio, string quien)
+        {
+            int n = 0;
+            foreach (var v in vecinos)
+            {
+                if (!v.Dentro || (refugio != "dentro" && v.refugio != refugio)) continue;
+                bool vale;
+                switch (quien)
+                {
+                    case "alguien": vale = true; break;
+                    case "etapa2": vale = v.Etapa >= 2; break;
+                    case "etapa3": vale = v.Etapa >= 3; break;
+                    default: vale = v.estado == quien; break;
+                }
+                if (vale) n++;
+            }
+            return n;
+        }
+
+        /// <summary>Hilo caminos: valor que tomó un rasgo de semilla en esta partida ("" si no tiene).</summary>
+        public string Rasgo(string id)
+        {
+            string prefijo = "rasgo_" + id + "_";
+            foreach (string b in banderas) if (b.StartsWith(prefijo, StringComparison.Ordinal)) return b.Substring(prefijo.Length);
+            return "";
+        }
+
         public int Medida(string n) { int v; return medidas.TryGetValue(n, out v) ? v : 0; }
         public int Recurso(string n) { int v; return recursos.TryGetValue(n, out v) ? v : 0; }
         public bool Bandera(string id) { return banderas.Contains(id); }
@@ -143,12 +183,36 @@ namespace TheFog.Partida
         {
             Gramatica.Condicion c;
             string error;
+            // Hilo caminos: "a|b" (basta una) y "a&b" (las dos).
+            if (Gramatica.EsCompuesta(condicion))
+            {
+                List<Gramatica.Condicion[]> alternativas;
+                if (!Gramatica.LeerExpresion(condicion, out alternativas, out error))
+                {
+                    Avisa(error);
+                    return false;
+                }
+                return Evalua(alternativas);
+            }
             if (!Gramatica.LeerCondicion(condicion, out c, out error))
             {
                 Avisa(error);
                 return false;
             }
             return Evalua(c);
+        }
+
+        // Hilo caminos: basta con que se cumpla entera una de las alternativas.
+        bool Evalua(List<Gramatica.Condicion[]> alternativas)
+        {
+            for (int a = 0; a < alternativas.Count; a++)
+            {
+                bool todas = true;
+                var juntas = alternativas[a];
+                for (int i = 0; i < juntas.Length && todas; i++) todas = Evalua(juntas[i]);
+                if (todas) return true;
+            }
+            return false;
         }
 
         public bool CumpleTodas(List<string> condiciones)
@@ -190,6 +254,29 @@ namespace TheFog.Partida
                     var v = Vecino(c.nombre);
                     if (v == null) { Avisa("vecino desconocido: " + c.nombre); return false; }
                     r = v.ido; break;
+                }
+                // Hilo caminos: condiciones del guion maestro (apartado 10).
+                case Gramatica.TipoCondicion.Pieza: r = Bandera("sabe_" + c.nombre); break;
+                case Gramatica.TipoCondicion.Cuenta: return Gramatica.Compara(Cuenta(c.nombre), c.op, c.numero);
+                case Gramatica.TipoCondicion.Testigo:
+                    r = Bandera("testigo_" + c.nombre + (Texto.Vacio(c.valor) ? "" : "_" + c.valor)); break;
+                case Gramatica.TipoCondicion.Rasgo:
+                {
+                    bool igual = Bandera("rasgo_" + c.nombre + "_" + c.valor);
+                    return c.op == "==" ? igual : !igual;
+                }
+                case Gramatica.TipoCondicion.Refugio: return Gramatica.Compara(CuentaDentro(c.nombre, c.valor), c.op, c.numero);
+                case Gramatica.TipoCondicion.VecinoEtapa:
+                {
+                    var v = Vecino(c.nombre);
+                    if (v == null) { Avisa("vecino desconocido: " + c.nombre); return false; }
+                    return Gramatica.Compara(v.Etapa, c.op, c.numero);
+                }
+                case Gramatica.TipoCondicion.VecinoTorre:
+                {
+                    var v = Vecino(c.nombre);
+                    if (v == null) { Avisa("vecino desconocido: " + c.nombre); return false; }
+                    r = v.refugio == "torre"; break;
                 }
                 default: return false;
             }
@@ -264,8 +351,132 @@ namespace TheFog.Partida
                     v.gravedad = Math.Max(0, v.gravedad - 2);
                     break;
                 }
+                // Hilo caminos: efectos del guion maestro (apartado 10).
+                case Gramatica.TipoEfecto.Si:
+                    // Efecto condicional: el de dentro se aplica (y se avisa) solo si la condición se cumple ahora.
+                    if (Cumple(e.nombre)) Aplicar(e.valor);
+                    return;
+                case Gramatica.TipoEfecto.Pieza:
+                    // Una pieza de la verdad se cobra una sola vez: la segunda vez no suma.
+                    if (banderas.Add("sabe_" + e.nombre)) medidas["verdad"] = LimitaMedida("verdad", Medida("verdad") + 1);
+                    break;
+                case Gramatica.TipoEfecto.Cuenta:
+                {
+                    int v = Math.Max(0, Opera(Cuenta(e.nombre), e.signo, e.numero));
+                    contadores[e.nombre] = v;
+                    // Paradas de Valdara: la cuarta ya es de noche (guion maestro, apartado 1).
+                    if (e.nombre == ContadorParadas && v > reglas.paradasConLuz) banderas.Add(BanderaNocheFuera);
+                    break;
+                }
+                case Gramatica.TipoEfecto.Testigo:
+                    // «Lo que supo Manuel, lo sabe la niebla»: se apunta el hecho y quién había en la cabaña al ocurrir.
+                    // Si lo vio un infectado una vez, queda visto aunque el hecho se repita luego a solas.
+                    banderas.Add("testigo_" + e.nombre);
+                    if (CuentaDentro("cuartel", "alguien") > 0) banderas.Add("testigo_" + e.nombre + "_alguien");
+                    if (CuentaDentro("cuartel", "infectado") > 0) banderas.Add("testigo_" + e.nombre + "_infectado");
+                    break;
+                case Gramatica.TipoEfecto.VecinoTorre:
+                {
+                    var v = Vecino(e.nombre);
+                    if (v == null) { Avisa("vecino desconocido: " + e.nombre); return; }
+                    if (!v.ido && v.refugio != "torre" && PlazasLibres("torre") > 0) v.refugio = "torre";
+                    break;
+                }
             }
+            ActualizarDerivadas();   // Hilo caminos
             if (EfectoAplicado != null) EfectoAplicado(efecto);
+        }
+
+        // ------------------------------------------------------------ Hilo caminos: memoria (rasgos y banderas derivadas)
+
+        /// <summary>Pone el libro de memoria en datos (Cartas/_memoria.json). Lo hace el motor al recibir el estado.</summary>
+        public void PonerMemoria(DatosMemoria m)
+        {
+            Memoria = m;
+            derivadas = null;
+            ActualizarDerivadas();
+        }
+
+        class Derivada
+        {
+            public string bandera;
+            public bool fija;
+            public List<Gramatica.Condicion[]>[] condiciones;   // todas deben cumplirse; cada una, con sus alternativas
+        }
+
+        List<Derivada> derivadas;
+
+        void PrepararDerivadas()
+        {
+            derivadas = new List<Derivada>();
+            if (Memoria == null) return;
+            foreach (var d in Lista.De(Memoria.derivadas))
+            {
+                if (d == null || Texto.Vacio(d.bandera)) continue;
+                var l = Lista.De(d.condiciones);
+                var x = new Derivada { bandera = d.bandera, fija = d.fija, condiciones = new List<Gramatica.Condicion[]>[l.Count] };
+                bool bien = true;
+                for (int i = 0; i < l.Count && bien; i++)
+                {
+                    string error;
+                    bien = Gramatica.LeerExpresion(l[i], out x.condiciones[i], out error);
+                    if (!bien) Avisa("bandera derivada " + d.bandera + ": " + error);
+                }
+                if (bien) derivadas.Add(x);
+            }
+        }
+
+        /// <summary>
+        /// Pone (y, si no son fijas, quita) las banderas derivadas según el estado de ahora. Se llama tras cada efecto y
+        /// cuando el motor cambia a los vecinos por su cuenta (puerta, madrugada). Varias pasadas, por si unas dependen de otras.
+        /// </summary>
+        public void ActualizarDerivadas()
+        {
+            if (Memoria == null) return;
+            if (derivadas == null) PrepararDerivadas();
+            if (derivadas.Count == 0) return;
+            for (int pasada = 0; pasada < 4; pasada++)
+            {
+                bool cambio = false;
+                for (int k = 0; k < derivadas.Count; k++)
+                {
+                    var d = derivadas[k];
+                    bool tiene = banderas.Contains(d.bandera);
+                    if (tiene && d.fija) continue;
+                    bool cumple = true;
+                    for (int i = 0; i < d.condiciones.Length && cumple; i++) cumple = Evalua(d.condiciones[i]);
+                    if (cumple && !tiene) { banderas.Add(d.bandera); cambio = true; }
+                    else if (!cumple && tiene) { banderas.Remove(d.bandera); cambio = true; }
+                }
+                if (!cambio) break;
+            }
+        }
+
+        /// <summary>
+        /// Rasgos de semilla: un valor por rasgo, sorteado por peso con un azar propio que sale de la semilla (así no se
+        /// mueve ni una tirada del azar de la partida). Deja la bandera «rasgo_&lt;id&gt;_&lt;valor&gt;» y aplica los efectos del valor.
+        /// Solo una vez por partida (rasgosRepartidos se guarda).
+        /// </summary>
+        public void RepartirRasgos()
+        {
+            if (rasgosRepartidos) return;
+            rasgosRepartidos = true;
+            if (Memoria == null || Azar == null) return;
+            var azar = new AzarPartida(unchecked(Azar.Semilla * 486187739 + 1987));
+            var pesos = new List<float>();
+            var posibles = new List<ValorRasgo>();
+            foreach (var r in Lista.De(Memoria.rasgos))
+            {
+                pesos.Clear();
+                posibles.Clear();
+                if (r != null && r.activo && !Texto.Vacio(r.id))
+                    foreach (var v in Lista.De(r.valores))
+                        if (v != null && !Texto.Vacio(v.valor) && v.peso > 0f && CumpleTodas(v.condiciones)) { posibles.Add(v); pesos.Add(v.peso); }
+                int i = azar.PorPeso(pesos);   // se tira siempre: que un rasgo esté o no activo no cambia los siguientes
+                if (i < 0) continue;
+                Aplicar("bandera:rasgo_" + r.id + "_" + posibles[i].valor);
+                AplicarTodos(posibles[i].efectos);
+            }
         }
 
         public void AplicarTodos(List<string> efectos)

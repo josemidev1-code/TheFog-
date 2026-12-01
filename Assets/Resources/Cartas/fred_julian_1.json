@@ -58,7 +58,8 @@
       "efectos": [
         "medida:fred-1",
         "bandera:mintio_fred",
-        "vecino:fred:sale"
+        "vecino:fred:sale",
+        "cuenta:c_mintio+1"
       ],
       "resultado": "«Ya.» Mira la pila de cintas etiquetadas encima de la mesa. «Ya.»",
       "abre": "fred_julian_2",
@@ -70,7 +71,8 @@
       "efectos": [
         "medida:fred-1",
         "bandera:callo_fred",
-        "vecino:fred:sale"
+        "vecino:fred:sale",
+        "cuenta:c_callo+1"
       ],
       "resultado": "Me quedo callado. Fred asiente como si le hubiera contestado. Se va sin despedirse.",
       "abre": "fred_julian_2",
@@ -82,5 +84,5 @@
   "sonido": "El zumbido de los monitores. La cinta rebobinando, chirriante. Fred respira por la boca.",
   "ambiente": "Torre, luz de tarde gris por los cristales. Los monitores en blanco y negro con rayas.",
   "alucinacion": false,
-  "nota": "Canon: Fred es la figura de la cámara 03; Julián, turno de noche de Vértice, no volvió."
+  "nota": "Canon: Fred es la figura de la cámara 03; Julián, turno de noche de Vértice, no volvió. Libro de memoria: mentir suma a c_mintio y callar a c_callo (como en D02, que sustituirá a esta carta)."
 }

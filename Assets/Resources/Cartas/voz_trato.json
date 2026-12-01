@@ -7,10 +7,13 @@
     "noche"
   ],
   "dias": [],
-  "condiciones": [],
+  "condiciones": [
+    "!bandera:voz_tratada",
+    "!bandera:voz_perdida"
+  ],
   "peso": 10,
   "modificadores": [],
-  "unaVez": true,
+  "unaVez": false,
   "obligatoria": false,
   "soloEncadenada": true,
   "texto": "Canal 5 otra vez. Hoy la voz habla más despacio, como a un niño.\n\n«Torre. Hay tres bidones al pie del poste cuatro. Son suyos. La torre no puede parar.» Pausa. «No suba a nadie más a la torre. No hable con la municipal.»\n\nEspera. Oigo cómo espera.",
@@ -23,15 +26,37 @@
     },
     {
       "condiciones": [
-        "bandera:torre_se_paro"
+        "bandera:torre_sin_corriente",
+        "!bandera:apunto_voz"
       ],
-      "texto": "«La otra noche interrumpieron. No vuelva a pasar.»"
+      "texto": "«Anoche tuvimos doce minutos sin depresión, 03.» Lo dice como quien lee un contador. «No vuelva a pasar.»"
+    },
+    {
+      "condiciones": [
+        "bandera:torre_se_paro",
+        "!bandera:torre_sin_corriente",
+        "!bandera:apunto_voz"
+      ],
+      "texto": "«La otra noche tuvimos doce minutos sin depresión, 03.» Lo dice como quien lee un contador. «No vuelva a pasar.»"
+    },
+    {
+      "condiciones": [
+        "bandera:torre_se_paro",
+        "bandera:apunto_voz"
+      ],
+      "texto": "«Tuvimos doce minutos sin depresión, 03. No vuelva a pasar.» No dice cuándo."
     },
     {
       "condiciones": [
         "bandera:ignoro_voz"
       ],
       "texto": "«Anoche no contestó, torre.»"
+    },
+    {
+      "condiciones": [
+        "bandera:apunto_voz"
+      ],
+      "texto": "Desde que lo apunté en el parte, la voz no da una hora. Ni un «anoche». Habla como si me viera el bolígrafo."
     }
   ],
   "opciones": [
@@ -42,7 +67,9 @@
         "recurso:gasolina+3",
         "medida:lealtad_vertice+3",
         "medida:pueblo-1",
-        "bandera:trato_vertice"
+        "bandera:trato_vertice",
+        "bandera:voz_tratada",
+        "testigo:t_trato_voz"
       ],
       "resultado": "«Bien.» Al amanecer hay tres bidones rojos al pie del poste cuatro, sin una huella alrededor. Están fríos como si llevaran allí una semana.",
       "abre": "",
@@ -52,33 +79,82 @@
       "texto": "Preguntar por el turno de noche",
       "condiciones": [],
       "efectos": [
-        "medida:verdad+1",
-        "bandera:pregunto_turno"
+        "pieza:p_voladura",
+        "bandera:pregunto_turno",
+        "bandera:voz_tratada"
       ],
       "resultado": "La voz tarda. «El turno de noche está en su puesto.» Se le oye respirar. Luego, muy bajo, alguien tararea detrás. Corta.",
       "abre": "",
-      "retraso": 0
+      "retraso": 0,
+      "variantes": [
+        {
+          "condiciones": [
+            "bandera:fred_dijo_nombre"
+          ],
+          "texto": "Preguntar por Julián",
+          "resultado": "«Julián. Turno de noche. ¿Está con ustedes?» La voz no contesta. Cuento hasta nueve. Luego otra voz, más joven, pegada al micro: «Está en la dos.» Y se corta. No sé si era para mí.",
+          "efectos": [
+            "bandera:julian_vivo_pista"
+          ],
+          "sustituyeEfectos": false,
+          "abre": "",
+          "retraso": 0
+        }
+      ]
     },
     {
       "texto": "Rechazar",
       "condiciones": [],
       "efectos": [
         "medida:lealtad_pueblo+1",
-        "bandera:rechazo_trato"
+        "bandera:rechazo_trato",
+        "bandera:voz_tratada"
       ],
       "resultado": "«No.» Silencio. «Como quiera, torre.» Por primera vez, el generador cambia de ruido. Solo un segundo.",
       "abre": "",
-      "retraso": 0
+      "retraso": 0,
+      "variantes": [
+        {
+          "condiciones": [
+            "bandera:hablo_con_voz"
+          ],
+          "texto": "",
+          "resultado": "«No.» La voz no me deja acabar. «Su abuelo respondió por usted.» Tardo en entenderlo: la plaza. No me la dieron a mí. «Como quiera, torre.» Por primera vez, el generador cambia de ruido. Solo un segundo.",
+          "efectos": [
+            "pieza:p_elegido"
+          ],
+          "sustituyeEfectos": false,
+          "abre": "",
+          "retraso": 0
+        }
+      ]
     },
     {
       "texto": "[Silencio]",
       "condiciones": [],
       "efectos": [
-        "bandera:silencio_voz"
+        "bandera:silencio_voz",
+        "bandera:voz_tratada"
       ],
       "resultado": "No digo nada. La voz espera. «Torre.» Espera. «Torre.» Luego corta. No sé qué ha entendido.",
       "abre": "",
       "retraso": 0
+    },
+    {
+      "texto": "«¿Qué depresión?»",
+      "condiciones": [],
+      "efectos": [
+        "pieza:p_torre",
+        "bandera:pregunto_depresion",
+        "bandera:voz_tratada"
+      ],
+      "resultado": "La voz tarda. «La de las galerías, 03. La mantiene usted.» Corta. Me quedo con el micro en la mano. Debajo del suelo, el zumbido. No es el generador. Nunca ha sido solo el generador.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "bandera:torre_se_paro"
+      ],
+      "variantes": []
     }
   ],
   "presionSegundos": 30,
@@ -86,5 +162,97 @@
   "sonido": "Voz plana. Detrás, muy al fondo, una respiración que no es la suya y un tarareo. El generador vacila un segundo.",
   "ambiente": "Cocina, dial verde. Por la ventana, el poste cuatro apenas se adivina en la niebla.",
   "alucinacion": false,
-  "nota": "Dilema: gasolina segura a cambio de abandonar al pueblo. Presión: la voz espera. Canon: el turno de noche quiere la corriente (contención)."
+  "nota": "Dilema: gasolina segura a cambio de abandonar al pueblo. Presión: la voz espera. Canon: el turno de noche quiere la corriente (contención). Guion maestro (tabla A y D18): si la torre se paró, la voz lo dice en su idioma («doce minutos sin depresión») y preguntar da p_torre; con fred_dijo_nombre se puede preguntar por Julián (julian_vivo_pista); preguntar por el turno da p_voladura; si rechaza quien ya le contestó, la voz aprieta con el abuelo (p_elegido); con apunto_voz deja de dar horas; si Salcedo sabe lo de la voz (salcedo_sabe_voz), ha cambiado de canal y hay que buscarla (pilas) o no vuelve (voz_perdida); aceptar deja testigo:t_trato_voz. Por la búsqueda, la carta puede salir dos veces: deja de salir con voz_tratada. PENDIENTE: la dependencia de mensaje_turno (falta la palabra que contestan).",
+  "variantes": [
+    {
+      "condiciones": [
+        "bandera:salcedo_sabe_voz",
+        "!bandera:voz_encontrada"
+      ],
+      "titulo": "El canal 5, vacío",
+      "texto": "Canal 5. Soplido y nada más. Ni la respiración.\n\nA Salcedo le conté lo de la voz. Alguien más lo ha oído contar.\n\nSi sigue ahí, está en otro canal. La portátil tiene cuarenta y las pilas no dan para dos barridos.",
+      "matices": [],
+      "opciones": [
+        {
+          "texto": "Buscarla por el dial",
+          "condiciones": [
+            "recurso:pilas>=1"
+          ],
+          "efectos": [
+            "recurso:pilas-1",
+            "bandera:voz_encontrada"
+          ],
+          "resultado": "Canal por canal, con la rueda entre dos dedos. En el 19, la respiración. Me estaba esperando.",
+          "abre": "voz_trato",
+          "retraso": 0
+        },
+        {
+          "texto": "[Dejar el dial quieto]",
+          "condiciones": [],
+          "efectos": [
+            "bandera:voz_perdida"
+          ],
+          "resultado": "Dejo el dial en el 5. No vuelve. Ni esta noche ni las siguientes. Los bidones, tampoco.",
+          "abre": "",
+          "retraso": 0
+        }
+      ],
+      "opcionPorDefecto": 1,
+      "sonido": "Soplido limpio, sin nadie dentro. La rueda del dial, canal a canal.",
+      "ambiente": ""
+    },
+    {
+      "condiciones": [
+        "bandera:voz_encontrada"
+      ],
+      "titulo": "",
+      "texto": "Canal 19. La voz habla más despacio que la otra noche, como a un niño.\n\n«Torre. Hay tres bidones al pie del poste cuatro. Son suyos. La torre no puede parar.» Pausa. «No suba a nadie más a la torre. No hable con la municipal.» Eso último lo repite.\n\nEspera. Oigo cómo espera.",
+      "matices": [
+        {
+          "condiciones": [
+            "bandera:hablo_con_voz"
+          ],
+          "texto": "«Daniel.» Sabe mi nombre. «Su abuelo también mantenía la corriente.»"
+        },
+        {
+          "condiciones": [
+            "bandera:torre_sin_corriente",
+            "!bandera:apunto_voz"
+          ],
+          "texto": "«Anoche tuvimos doce minutos sin depresión, 03.» Lo dice como quien lee un contador. «No vuelva a pasar.»"
+        },
+        {
+          "condiciones": [
+            "bandera:torre_se_paro",
+            "!bandera:torre_sin_corriente",
+            "!bandera:apunto_voz"
+          ],
+          "texto": "«La otra noche tuvimos doce minutos sin depresión, 03.» Lo dice como quien lee un contador. «No vuelva a pasar.»"
+        },
+        {
+          "condiciones": [
+            "bandera:torre_se_paro",
+            "bandera:apunto_voz"
+          ],
+          "texto": "«Tuvimos doce minutos sin depresión, 03. No vuelva a pasar.» No dice cuándo."
+        },
+        {
+          "condiciones": [
+            "bandera:ignoro_voz"
+          ],
+          "texto": "«Anoche no contestó, torre.»"
+        },
+        {
+          "condiciones": [
+            "bandera:apunto_voz"
+          ],
+          "texto": "Desde que lo apunté en el parte, la voz no da una hora. Ni un «anoche». Habla como si me viera el bolígrafo."
+        }
+      ],
+      "opciones": [],
+      "opcionPorDefecto": 0,
+      "sonido": "",
+      "ambiente": ""
+    }
+  ]
 }

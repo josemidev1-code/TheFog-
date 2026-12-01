@@ -38,6 +38,11 @@ namespace TheFog.Partida
         /// <summary>Acciones hechas desde el inicio de la fase (k continuar, o:N opción, t tiempo agotado, s:N comprobar,
         /// a abrir, m manta, n no abrir). Al cargar se repiten en orden: así se guarda tras cada decisión sin vuelta atrás.</summary>
         public List<string> acciones = new List<string>();
+        // Hilo caminos: contadores («cuenta:<id>») y si los rasgos de semilla ya se repartieron. Se añaden sin subir la
+        // versión: un guardado anterior carga con los contadores a cero y reparte sus rasgos al cargar (salen de la semilla).
+        // Las piezas, los testigos y los rasgos son banderas: ya iban en «banderas».
+        public List<ParClaveValor> contadores = new List<ParClaveValor>();
+        public bool rasgosRepartidos;
 
         public PartidaGuardada Copia()
         {
@@ -64,6 +69,11 @@ namespace TheFog.Partida
             g.cartasVistas = new List<string>(e.cartasVistas);
             foreach (var p in e.pendientes) g.pendientes.Add(new CartaPendiente { id = p.id, desdeDia = p.desdeDia });
             foreach (var v in e.vecinos) g.vecinos.Add(Copia(v));
+            // Hilo caminos: contadores (ordenados, para que el archivo salga siempre igual) y rasgos.
+            var ids = new List<string>(e.contadores.Keys);
+            ids.Sort(StringComparer.Ordinal);
+            foreach (string id in ids) g.contadores.Add(new ParClaveValor { clave = id, valor = e.contadores[id] });
+            g.rasgosRepartidos = e.rasgosRepartidos;
             return g;
         }
 
@@ -88,6 +98,9 @@ namespace TheFog.Partida
             e.cartasVistas.AddRange(Lista.De(cartasVistas));
             foreach (var p in Lista.De(pendientes)) e.pendientes.Add(new CartaPendiente { id = p.id, desdeDia = p.desdeDia });
             foreach (var v in Lista.De(vecinos)) e.vecinos.Add(Copia(v));
+            // Hilo caminos: contadores y rasgos.
+            foreach (var p in Lista.De(contadores)) if (p != null && !Texto.Vacio(p.clave)) e.contadores[p.clave] = p.valor;
+            e.rasgosRepartidos = rasgosRepartidos;
             return e;
         }
 

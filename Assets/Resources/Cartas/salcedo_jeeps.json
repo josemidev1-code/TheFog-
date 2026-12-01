@@ -37,6 +37,12 @@
         "bandera:eco_salcedo_llamo"
       ],
       "texto": "«Esta vez contesta, haz el favor.»"
+    },
+    {
+      "condiciones": [
+        "bandera:trato_gobierno"
+      ],
+      "texto": "«¿Son de los tuyos?» Los míos. Lo dice sin mala idea, y por eso pesa."
     }
   ],
   "opciones": [
@@ -49,7 +55,8 @@
         "medida:lealtad_pueblo+2",
         "medida:verdad+1",
         "medida:animo+1",
-        "bandera:conto_salcedo"
+        "bandera:conto_salcedo",
+        "si(carta:voz_canal5):bandera:salcedo_sabe_voz"
       ],
       "resultado": "Se lo cuento todo, en orden. Salcedo no interrumpe. Al final: «Recibido.» Y luego, más bajo: «Gracias.»",
       "abre": "",
@@ -60,7 +67,8 @@
       "condiciones": [],
       "efectos": [
         "medida:lealtad_vertice+1",
-        "bandera:mintio_salcedo"
+        "bandera:mintio_salcedo",
+        "cuenta:c_mintio+1"
       ],
       "resultado": "«Recibido.» No me cree. Lo sé porque no dice «cambio».",
       "abre": "",
@@ -71,7 +79,8 @@
       "condiciones": [],
       "efectos": [
         "medida:pueblo-1",
-        "bandera:callo_salcedo"
+        "bandera:callo_salcedo",
+        "cuenta:c_callo+1"
       ],
       "resultado": "Dejo el micrófono en la mesa. «¿Torre? ¿Daniel?» Lo oigo tres veces. Luego corta.",
       "abre": "",
@@ -83,5 +92,5 @@
   "sonido": "Emisora. Al fondo de la voz de Salcedo, la sirena del ayuntamiento probándose, desafinada.",
   "ambiente": "Torre con poca luz. En el monitor de la cámara 01, niebla a media altura.",
   "alucinacion": false,
-  "nota": "Identidad: qué cuenta Daniel y a quién. Alimenta lealtad_pueblo / lealtad_vertice."
+  "nota": "Identidad: qué cuenta Daniel y a quién. Alimenta lealtad_pueblo / lealtad_vertice. Guion maestro (tabla A): lo que Daniel cuente aquí (conto_salcedo) lo sabrá Mara Ríos (D16); con trato_gobierno, Salcedo pregunta «¿Son de los tuyos?». Si Daniel ya había oído la voz del canal 5, contarlo incluye la voz: salcedo_sabe_voz (D18: la voz cambia de canal)."
 }

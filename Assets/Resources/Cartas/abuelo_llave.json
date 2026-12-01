@@ -33,9 +33,15 @@
   "matices": [
     {
       "condiciones": [
-        "bandera:abuelo_aplazado"
+        "cuenta:c_aplazo_llave==1"
       ],
       "texto": "Otra vez. La llave. Ya tiene la forma de mi bolsillo."
+    },
+    {
+      "condiciones": [
+        "cuenta:c_aplazo_llave>=2"
+      ],
+      "texto": "Dos veces la he guardado ya en el cajón. El cordel rojo está negro de mi mano. Hoy pesa como dos llaves."
     },
     {
       "condiciones": [
@@ -59,7 +65,8 @@
       "texto": "Hoy no",
       "condiciones": [],
       "efectos": [
-        "bandera:abuelo_aplazado"
+        "bandera:abuelo_aplazado",
+        "cuenta:c_aplazo_llave+1"
       ],
       "resultado": "La guardo en el cajón. Lo cierro. Luego vuelvo a abrirlo para ver si sigue ahí.",
       "abre": "",
@@ -71,5 +78,5 @@
   "sonido": "El despertador de cuerda. Fuera, nada: ni pájaros.",
   "ambiente": "Cuarto pequeño, luz gris de amanecer. Una bombilla de 40 que no llega a las esquinas.",
   "alucinacion": false,
-  "nota": "Silenciosa: aplazarla tiene coste (abuelo_casa_vaciada). Canon: Daniel tiene la llave y no ha entrado (BosqueGuion, diario)."
+  "nota": "Silenciosa: aplazarla tiene coste (abuelo_casa_vaciada). Canon: Daniel tiene la llave y no ha entrado (BosqueGuion, diario). Guion maestro (tabla A): el texto cambia con las veces que se aplazó (c_aplazo_llave): la llave pesa más cada día."
 }

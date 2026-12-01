@@ -34,7 +34,8 @@
       "efectos": [
         "medida:verdad+2",
         "medida:exposicion+1",
-        "diario:abuelo_cuaderno"
+        "diario:abuelo_cuaderno",
+        "bandera:cuaderno_daniel"
       ],
       "resultado": "Letra de capataz. Caudales de aire, horas, la galería 7 subrayada dos veces. Lo leeré esta noche, junto a la estufa.",
       "abre": "abuelo_cuaderno",
@@ -58,5 +59,5 @@
   "sonido": "Pasos propios en la tarima, que no acaban de coincidir con el eco. Abajo, un goteo.",
   "ambiente": "Interior de techos bajos, cal desconchada, humedad negra en las esquinas. Linterna amarillenta.",
   "alucinacion": false,
-  "nota": "Canon: Manuel investigó en el sótano con un fragmento robado. Propuesta: el detector y la lata."
+  "nota": "Canon: Manuel investigó en el sótano con un fragmento robado. Propuesta: el detector y la lata. Libro de memoria: llevarse el cuaderno deja cuaderno_daniel (lo leen abuelo_cuaderno y los finales). Entrar deja sotano_abierto (bandera derivada)."
 }

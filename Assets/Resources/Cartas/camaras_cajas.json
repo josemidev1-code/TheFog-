@@ -38,7 +38,6 @@
       "texto": "Apuntar hora y matrícula",
       "condiciones": [],
       "efectos": [
-        "medida:verdad+1",
         "diario:camara_vertice",
         "bandera:apunto_cajas"
       ],
@@ -63,7 +62,8 @@
       "efectos": [
         "medida:lealtad_gobierno+2",
         "medida:verdad+1",
-        "bandera:cinta_guardada"
+        "bandera:cinta_guardada",
+        "testigo:t_cinta"
       ],
       "resultado": "Saco la cinta, la meto en una bolsa de plástico y la escondo detrás del contador de la luz. Delante pongo la estampa de la Virgen del calendario.",
       "abre": "",
@@ -85,5 +85,5 @@
   "sonido": "Monitor. La cinta. En la torre, el zumbido de debajo del suelo, más fuerte que otras noches.",
   "ambiente": "Grano grueso, contraste quemado. Las figuras nunca enteras.",
   "alucinacion": false,
-  "nota": "Identidad: guardar o borrar pruebas. Canon: Vértice entierra pruebas."
+  "nota": "Identidad: guardar o borrar pruebas. Canon: Vértice entierra pruebas. Guion maestro (tabla A): apuntar la matrícula ya no da verdad por sí solo; la pieza p_voladura llega cuando Daniel ve esa misma matrícula tapada en valdara_trajes (si(bandera:apunto_cajas):pieza:p_voladura). Guardar la cinta deja testigo:t_cinta."
 }
