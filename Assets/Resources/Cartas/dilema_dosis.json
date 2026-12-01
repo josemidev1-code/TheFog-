@@ -33,6 +33,12 @@
         "bandera:daniel_pierna"
       ],
       "texto": "Al ponerme de pie, la pierna tarda en obedecer."
+    },
+    {
+      "condiciones": [
+        "bandera:sabe_crio"
+      ],
+      "texto": "Sé cuál es. El de los dibujos: el que pintaba al señor que mira desde el camino. Elena dice que cojea desde la cena. En el cuaderno de Pilar cojeaba desde septiembre."
     }
   ],
   "opciones": [
@@ -44,7 +50,8 @@
         "medida:elena+2",
         "medida:pueblo+2",
         "medida:animo+1",
-        "bandera:dosis_al_crio"
+        "bandera:dosis_al_crio",
+        "testigo:t_dosis"
       ],
       "resultado": "Bajo con la niebla por la cintura. Elena me abre antes de que llame. El crío tiene los ojos demasiado húmedos. Vuelvo cojeando. No sé si cojeo por el frío.",
       "abre": "",
@@ -59,7 +66,8 @@
         "medida:elena-3",
         "medida:pueblo-1",
         "medida:animo-1",
-        "bandera:dosis_para_mi"
+        "bandera:dosis_para_mi",
+        "testigo:t_dosis"
       ],
       "resultado": "Me la pongo yo, en el muslo, con la aguja de coser hervida. El dolor se va en una hora. La emisora no vuelve a sonar en toda la noche.",
       "abre": "",
@@ -83,5 +91,5 @@
   "sonido": "«Cambio» repetido, cada vez más bajo. El soplido de la emisora. El reloj de cuerda.",
   "ambiente": "Cocina a oscuras salvo la luz verde del dial. La caja de las pilas encima de la mesa.",
   "alucinacion": false,
-  "nota": "Dilema sin salida buena. Presión: Elena repite la llamada; si se agota, no se contesta. Propuesta: el crío de los Peña."
+  "nota": "Dilema sin salida buena. Presión: Elena repite la llamada; si se agota, no se contesta. Propuesta: el crío de los Peña. Guion maestro (tabla A): con sabe_crio (los cuadernos de Pilar) Daniel sabe quién es el crío. Lo que haga con la ampolla deja testigo:t_dosis. PENDIENTE: el guion dice que el texto «lo nombra» y no da el nombre del crío."
 }

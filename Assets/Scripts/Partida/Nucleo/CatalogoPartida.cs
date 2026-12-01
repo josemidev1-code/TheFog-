@@ -118,6 +118,8 @@ namespace TheFog.Partida
                     ValidaCondiciones(v.condiciones, pv, errores);
                     if (Texto.Vacio(v.texto) && Texto.Vacio(v.titulo) && Lista.Vacia(v.opciones)) errores.Add(pv + "no cambia nada (ni título, ni texto, ni opciones)");
                     if (!Lista.Vacia(v.opciones)) ValidaOpciones(c, v.opciones, v.opcionPorDefecto, pv, errores);
+                    foreach (var m in Lista.De(v.matices)) ValidaCondiciones(m.condiciones, pv + "matiz: ", errores);
+                    if (Texto.Vacio(v.texto) && !Lista.Vacia(v.matices)) errores.Add(pv + "trae matices pero no texto (no se usarían)");
                 }
             }
             foreach (var v in vecinos)

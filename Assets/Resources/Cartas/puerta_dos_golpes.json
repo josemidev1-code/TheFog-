@@ -34,7 +34,13 @@
       "condiciones": [
         "vecino:fred:dentro"
       ],
-      "texto": "Fred está sentado en mi cocina. Me mira. No se mueve."
+      "texto": "Fred está sentado en mi cocina. Mira la puerta. «Así llamo yo.» No se levanta."
+    },
+    {
+      "condiciones": [
+        "vecino:fred:ido"
+      ],
+      "texto": "A Fred no lo he vuelto a ver. Nadie me ha dicho que no sea él."
     },
     {
       "condiciones": [
@@ -85,5 +91,5 @@
   "sonido": "Dos golpes idénticos a los de Fred. La misma pausa. Un tarareo que no sale de ningún sitio concreto.",
   "ambiente": "Cocina, solo la estufa. La puerta como única barrera.",
   "alucinacion": false,
-  "nota": "Confianza sin nadie a quien comprobar. Casi ningún susto: lo que inquieta es que el ritmo es el de Fred."
+  "nota": "Confianza sin nadie a quien comprobar. Casi ningún susto: lo que inquieta es que el ritmo es el de Fred. Guion maestro (tabla A): dos golpes es como llama Fred. Si está dentro, mira la puerta («Así llamo yo»); si se fue, puede ser él."
 }

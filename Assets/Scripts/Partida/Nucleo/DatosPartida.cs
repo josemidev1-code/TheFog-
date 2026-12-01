@@ -116,7 +116,8 @@ namespace TheFog.Partida
         public string nota;
         // Hilo caminos: variantes de la carta entera según el estado (guion maestro, apartado 10.8).
         /// <summary>Gana la PRIMERA cuyas condiciones se cumplan: cambia el título, el texto y, si trae opciones, las opciones.
-        /// Los matices se siguen añadiendo detrás. Sin variantes (o si ninguna cumple), la carta sale como está.</summary>
+        /// Si la variante trae texto, lleva sus propios matices; si no, se siguen añadiendo los de la carta.
+        /// Sin variantes (o si ninguna cumple), la carta sale como está.</summary>
         public List<VarianteCarta> variantes = new List<VarianteCarta>();
 
         // Hilo caminos: copia superficial (la carta «efectiva» que se enseña no toca los datos cargados).
@@ -130,7 +131,11 @@ namespace TheFog.Partida
     {
         public List<string> condiciones = new List<string>();
         public string titulo;
+        /// <summary>Si trae texto, es otra escena: sustituye al de la carta y los matices de la carta ya no se añaden
+        /// (se añaden los de la variante).</summary>
         public string texto;
+        /// <summary>Matices propios de la variante. Solo cuentan si la variante trae texto.</summary>
+        public List<MatizTexto> matices = new List<MatizTexto>();
         /// <summary>Si trae alguna, sustituyen a las opciones de la carta.</summary>
         public List<OpcionCarta> opciones = new List<OpcionCarta>();
         /// <summary>Opción por defecto (tiempo agotado) dentro de las opciones de la variante. Solo cuenta si la variante trae opciones.</summary>

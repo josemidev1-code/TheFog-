@@ -325,7 +325,9 @@ public static class PruebasGramatica
                         new OpcionCarta { texto = "[Y]", efectos = new List<string> { "bandera:eligio_y" }, resultado = "RY" },
                     }
                 },
-                new VarianteCarta { condiciones = new List<string> { "bandera:v2" }, titulo = "T2", texto = "V2" },
+                new VarianteCarta { condiciones = new List<string> { "bandera:v2" }, titulo = "T2", texto = "V2",
+                                    matices = new List<MatizTexto> { new MatizTexto { condiciones = new List<string> { "bandera:m" }, texto = "MATIZ2" } } },
+                new VarianteCarta { condiciones = new List<string> { "bandera:v3" }, titulo = "T3" },
             }
         };
     }
@@ -353,16 +355,19 @@ public static class PruebasGramatica
         Comprueba(ef.opciones[2].texto == "C" && ef.opciones[2].resultado == "RC3" && ef.opciones[2].efectos.Count == 1 && ef.opciones[2].efectos[0] == "bandera:c3", "variante de opción: sustituyeEfectos y texto vacío = el de la opción");
         e.Aplicar("bandera:v2"); e.Aplicar("bandera:m");
         ef = m.Baraja.Efectiva(carta);
-        Comprueba(ef.titulo == "T2" && ef.texto == "V2" && ef.opciones.Count == 4 && m.Baraja.TextoDe(ef) == "V2\n\nMATIZ", "variante de carta: cambia título y texto, deja las opciones y los matices se añaden detrás");
+        Comprueba(ef.titulo == "T2" && ef.texto == "V2" && ef.opciones.Count == 4 && m.Baraja.TextoDe(ef) == "V2\n\nMATIZ2", "variante de carta con texto: cambia título y texto, deja las opciones y lleva sus propios matices");
+        e.Aplicar("bandera:!v2"); e.Aplicar("bandera:v3");
+        ef = m.Baraja.Efectiva(carta);
+        Comprueba(ef.titulo == "T3" && m.Baraja.TextoDe(ef) == "BASE\n\nMATIZ", "variante de carta sin texto: solo cambia el título y se quedan el texto y los matices de la carta");
         e.Aplicar("bandera:v1");
         ef = m.Baraja.Efectiva(carta);
         Comprueba(ef.texto == "V1" && ef.titulo == "T" && ef.opciones.Count == 2 && ef.opciones[0].texto == "X" && ef.opcionPorDefecto == 1, "variante de carta: gana la primera que cumple y trae sus opciones");
-        Comprueba(carta.texto == "BASE" && carta.opciones.Count == 4 && carta.opciones[2].texto == "C" && carta.variantes.Count == 2, "variantes: los datos cargados no se tocan");
+        Comprueba(carta.texto == "BASE" && carta.opciones.Count == 4 && carta.opciones[2].texto == "C" && carta.variantes.Count == 3 && carta.matices.Count == 1, "variantes: los datos cargados no se tocan");
 
         // Por el motor: la carta que se enseña es la efectiva, y los índices son los suyos.
         m.Empezar();
         m.Continuar();
-        Comprueba(m.CartaActual != null && m.CartaActual.id == "c1" && m.CartaActualTexto == "V1\n\nMATIZ" && m.CartaActual.opciones.Count == 2, "motor: enseña la carta efectiva");
+        Comprueba(m.CartaActual != null && m.CartaActual.id == "c1" && m.CartaActualTexto == "V1" && m.CartaActual.opciones.Count == 2, "motor: enseña la carta efectiva");
         m.AgotarTiempo();
         Comprueba(e.Bandera("eligio_y") && m.UltimoTexto == "RY", "motor: el tiempo agotado aplica la opción por defecto de la variante");
 

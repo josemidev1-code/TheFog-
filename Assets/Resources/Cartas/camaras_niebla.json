@@ -74,6 +74,21 @@
       "retraso": 0
     },
     {
+      "texto": "Mirar de dónde sale",
+      "condiciones": [],
+      "efectos": [
+        "pieza:p_niebla"
+      ],
+      "resultado": "Paso las cámaras hacia atrás, una por una. En la 02 sube por el sendero. En la 01 baja por el camino de la mina. No viene del río ni del cielo. Sale de la pista, a ras de suelo, como el vaho de una boca.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "niebla>=3",
+        "!pieza:p_niebla"
+      ],
+      "variantes": []
+    },
+    {
       "texto": "Esperar",
       "condiciones": [],
       "efectos": [],
@@ -87,5 +102,5 @@
   "sonido": "El generador. La niebla no suena; lo que se oye es que todo lo demás deja de sonar.",
   "ambiente": "Niebla gris amarillenta en el monitor, moviéndose contra la veleta.",
   "alucinacion": false,
-  "nota": "Canon: los extractores bajo la torre aspiran el aire de las galerías; sin corriente, la niebla baja."
+  "nota": "Canon: los extractores bajo la torre aspiran el aire de las galerías; sin corriente, la niebla baja. Guion maestro (tabla A): con niebla 3 o más, «Mirar de dónde sale» da la pieza p_niebla (solo aparece si Daniel aún no la tiene)."
 }

@@ -12,8 +12,8 @@ using TheFog.Partida;
 // Hilo caminos: además mide la VARIEDAD (Variedad.cs: huellas de cartas, visitantes y decisiones; qué pone la semilla y
 // qué el jugador; cuánto se parecen dos partidas) y los FINALES (Finales.cs y Rutas.cs: qué final sale, por cuántas
 // rutas de decisiones, cuáles no se pueden alcanzar y qué banderas faltan).
-// Uso (desde tools/simulador_partida):  dotnet run --project Simulador -c Release -- [partidas] [raíz] [--borradores]
-//   --borradores  activa también los rasgos de partida marcados como borrador (activo: false) para medir su efecto.
+// Uso (desde tools/simulador_partida):  dotnet run --project Simulador -c Release -- [partidas] [raíz]
+//   --traza=<semilla>[:<jugador>]  escribe una partida entera en texto y sale (jugadores: azar, aislado, primera, ultima, cauto, abretodo).
 public static class Programa
 {
     class SerializadorSim : ISerializadorJson
@@ -26,6 +26,12 @@ public static class Programa
     static readonly SerializadorSim json = new SerializadorSim();
     static readonly List<string> avisos = new List<string>();
     static Finales finales;
+
+    // Hilo caminos: cobertura de matices, variantes y opciones condicionadas (solo con el jugador al azar).
+    static bool midiendoCobertura, trazando;
+    public static readonly Dictionary<string, int> cobertura = new Dictionary<string, int>(StringComparer.Ordinal);
+    public static readonly Dictionary<string, int> apariciones = new Dictionary<string, int>(StringComparer.Ordinal);
+    static void Cubre(string clave, bool si) { cobertura.TryGetValue(clave, out int n); cobertura[clave] = n + (si ? 1 : 0); }
 
     /// <summary>Cómo decide el jugador simulado.</summary>
     public enum Jugador
@@ -52,6 +58,20 @@ public static class Programa
         EstadoPartida.Aviso = s => { lock (avisos) avisos.Add(s); };
 
         var cat = Cargar(raiz);
+        // Hilo caminos: «--traza=<semilla>[:<jugador>]» escribe una partida entera en texto (cartas con su texto efectivo,
+        // opciones, lo elegido y su resultado, visitantes, madrugadas) y sale. Jugadores: azar, aislado, primera, ultima, cauto, abretodo.
+        string traza = args.FirstOrDefault(a => a.StartsWith("--traza="));
+        if (traza != null)
+        {
+            finales = Finales.Cargar(raiz);
+            string[] t = traza.Substring(8).Split(':');
+            Jugador j = t.Length > 1 ? (Jugador)Enum.Parse(typeof(Jugador), t[1], true) : Jugador.Azar;
+            trazando = true;
+            var r = Jugar(cat, int.Parse(t[0]), -1, null, j);
+            Console.WriteLine("\n=== FIN · final " + (r.final ?? "?") + " · " + r.huellaCierre);
+            Console.WriteLine(r.resumenFinal);
+            return 0;
+        }
         var errores = cat.Validar();
         Console.WriteLine($"== Datos: {cat.cartas.Count} cartas, {cat.vecinos.Count} vecinos, {errores.Count} errores");
         foreach (var e in errores) Console.WriteLine("   ERROR " + e);
@@ -64,7 +84,9 @@ public static class Programa
         Rutas.ValidaOtrosDatos(cat, raiz);
 
         var st = new Estadisticas(cat);
+        midiendoCobertura = true;
         for (int s = 1; s <= partidas; s++) st.Sumar(Jugar(cat, s, -1, null));
+        midiendoCobertura = false;
         st.Informe(partidas);
 
         // Jugador que se aísla de forma sostenida: nunca abre, nunca da mantas, el resto al azar. El ánimo muy bajo debería salir aquí, no arriba.
@@ -93,6 +115,7 @@ public static class Programa
             mismaSemilla.Add(l);
         }
         Variedad.Informe(cat, st.Todos, primera, ultima, mismaSemilla);
+        InformeCobertura(cat, raiz);
 
         if (finales != null)
         {
@@ -385,8 +408,27 @@ public static class Programa
             l.Add(c.id);
             r.maticesVistos += Lista.De(c.matices).Count(m => m != null && !Texto.Vacio(m.texto) && e.CumpleTodas(m.condiciones));
             r.textosCarta.Add(c.id + "#" + (motor.CartaActualTexto ?? "").GetHashCode());
+            if (midiendoCobertura) MideCobertura(motor.Catalogo.Carta(c.id), e);
         };
-        motor.CartaResuelta += (c, o, t) => { r.tipos[c.tipoDecision] = (r.tipos.TryGetValue(c.tipoDecision, out int n) ? n : 0) + 1; };
+        motor.CartaResuelta += (c, o, t) =>
+        {
+            r.tipos[c.tipoDecision] = (r.tipos.TryGetValue(c.tipoDecision, out int n) ? n : 0) + 1;
+            if (trazando) Console.WriteLine("   → «" + o.texto + "» [" + string.Join(", ", Lista.De(o.efectos)) + "]\n     " + (t ?? "").Replace("\n", "\n     "));
+        };
+        if (trazando)
+        {
+            motor.FaseEmpezada += (dia, fase) => Console.WriteLine("\n──────── día " + dia + " · " + fase + " · niebla " + motor.Estado.niebla + " · " + string.Join(" ", Gramatica.Recursos.Select(x => x + "=" + motor.Estado.Recurso(x))));
+            motor.CartaMostrada += c =>
+            {
+                Console.WriteLine("\n■ " + c.id + " — " + c.titulo + " [" + c.tipoDecision + (c.presionSegundos > 0 ? ", " + c.presionSegundos + " s" : "") + "]");
+                Console.WriteLine("  " + (motor.CartaActualTexto ?? "").Replace("\n", "\n  "));
+                for (int i = 0; i < c.opciones.Count; i++)
+                    Console.WriteLine("   " + (i + 1) + ". " + c.opciones[i].texto + (motor.Baraja.OpcionDisponible(c.opciones[i]) ? "" : "  (apagada)"));
+            };
+            motor.VisitanteEnPuerta += v => Console.WriteLine("\n● PUERTA: " + v.datos.nombre + " (" + v.estado.estado + (v.estado.estado == "infectado" ? ", etapa " + v.estado.Etapa : "") + ") · señales: " + string.Join(", ", v.senales.Select(x => x.senal)));
+            motor.PuertaResuelta += (v, t) => Console.WriteLine("   → " + v.decision + ": " + t);
+            motor.MadrugadaResuelta += l => { foreach (string x in l) Console.WriteLine("  · " + x); };
+        }
         motor.VisitanteEnPuerta += v =>
         {
             r.visitantes++;
@@ -395,6 +437,56 @@ public static class Programa
             r.secVisitantesVistos.Add(motor.Estado.dia + ":" + v.datos.id + "[" + string.Join("+", v.senales.Select(s => s.senal)) + "]");
         };
         motor.Estado.EfectoAplicado += r.Efecto;
+    }
+
+    /// <summary>Hilo caminos: cada vez que sale una carta, qué matices, variantes y opciones condicionadas le tocan.</summary>
+    static void MideCobertura(CartaDatos b, EstadoPartida e)
+    {
+        if (b == null) return;
+        apariciones.TryGetValue(b.id, out int n); apariciones[b.id] = n + 1;
+        Func<List<string>, string> txt = l => string.Join(" y ", Lista.De(l));
+        foreach (var m in Lista.De(b.matices)) Cubre(b.id + " · matiz · " + txt(m.condiciones), e.CumpleTodas(m.condiciones));
+        bool ganada = false;
+        foreach (var v in Lista.De(b.variantes))
+        {
+            bool si = !ganada && e.CumpleTodas(v.condiciones);
+            Cubre(b.id + " · variante de carta · " + txt(v.condiciones), si);
+            if (si) ganada = true;
+        }
+        foreach (var o in Lista.De(b.opciones))
+        {
+            if (!Lista.Vacia(o.visibleSi)) Cubre(b.id + " · opción «" + o.texto + "» visible · " + txt(o.visibleSi), e.CumpleTodas(o.visibleSi));
+            foreach (var v in Lista.De(o.variantes)) Cubre(b.id + " · opción «" + o.texto + "», variante · " + txt(v.condiciones), e.CumpleTodas(v.condiciones));
+        }
+    }
+
+    /// <summary>Hilo caminos: qué matices, variantes y opciones condicionadas llegan a salir, y cuáles no pueden todavía.</summary>
+    static void InformeCobertura(CatalogoPartida cat, string raiz)
+    {
+        var mapa = Rutas.Recorre(cat, raiz);
+        Console.WriteLine("\n-- 6. Matices, variantes y opciones que dependen del pasado (jugador al azar): de las veces que sale la carta, cuántas le toca cada uno");
+        int nunca = 0, sinQuien = 0;
+        foreach (var k in cobertura.OrderBy(k => k.Key.Split(new[] { " · " }, StringSplitOptions.None)[0], StringComparer.Ordinal).ThenByDescending(k => k.Value))
+        {
+            string carta = k.Key.Split(new[] { " · " }, StringSplitOptions.None)[0];
+            int veces = apariciones.TryGetValue(carta, out int a) ? a : 0;
+            string condiciones = k.Key.Substring(k.Key.LastIndexOf(" · ", StringComparison.Ordinal) + 3);
+            var huerfanas = condiciones.Split(new[] { " y " }, StringSplitOptions.None).SelectMany(c => c.TrimStart().StartsWith("!") ? new List<string>() : Rutas.BanderasLeidas(c))
+                                       .Where(b => mapa.Productores(b) == 0).Distinct().ToList();
+            // Banderas que solo pone un diálogo u otro dato que el simulador no juega (no una carta, la puerta ni el motor).
+            var deFuera = condiciones.Split(new[] { " y " }, StringSplitOptions.None).SelectMany(c => c.TrimStart().StartsWith("!") ? new List<string>() : Rutas.BanderasLeidas(c))
+                                     .Where(b => mapa.Productores(b) > 0 && mapa.QuienPone(b).All(q => q.Contains(".json"))).Distinct().ToList();
+            string marca = "";
+            if (k.Value == 0)
+            {
+                nunca++;
+                if (huerfanas.Count > 0) { sinQuien++; marca = "  <- todavía no puede salir: nadie pone " + string.Join(", ", huerfanas); }
+                else if (deFuera.Count > 0) { sinQuien++; marca = "  <- el simulador no puede verlo: " + string.Join(", ", deFuera) + " solo la pone un diálogo"; }
+                else marca = "  <- NO HA SALIDO NUNCA";
+            }
+            Console.WriteLine($"   {(veces > 0 ? (100.0 * k.Value / veces).ToString("0.0") + " %" : "-"),8}  {k.Key}{marca}");
+        }
+        Console.WriteLine($"   RESUMEN: {cobertura.Count} matices, variantes y opciones condicionadas; {nunca} no han salido ninguna vez ({sinQuien} de ellos, porque dependen de una bandera que pone un diálogo o un evento que aún no existe o que el simulador no juega)");
     }
 
     public class Estadisticas

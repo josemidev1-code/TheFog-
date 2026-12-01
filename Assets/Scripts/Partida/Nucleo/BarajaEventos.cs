@@ -82,8 +82,8 @@ namespace TheFog.Partida
         // ------------------------------------------------------------ Hilo caminos: variantes
 
         /// <summary>
-        /// La carta tal como hay que enseñarla AHORA: con la primera variante que cumple (título, texto y, si las trae,
-        /// opciones), sin las opciones cuyo «visibleSi» no se cumple y con la variante de cada opción ya aplicada.
+        /// La carta tal como hay que enseñarla AHORA: con la primera variante que cumple (título, texto con sus matices
+        /// y, si las trae, opciones), sin las opciones cuyo «visibleSi» no se cumple y con la variante de cada opción ya aplicada.
         /// Si la carta no usa nada de eso, devuelve la misma carta. Si no, una copia: los datos cargados no se tocan.
         /// Los índices de opción que usan la interfaz y el guardado son los de esta carta efectiva.
         /// </summary>
@@ -106,7 +106,7 @@ namespace TheFog.Partida
             if (v != null)
             {
                 if (!Texto.Vacio(v.titulo)) e.titulo = v.titulo;
-                if (!Texto.Vacio(v.texto)) e.texto = v.texto;
+                if (!Texto.Vacio(v.texto)) { e.texto = v.texto; e.matices = Lista.De(v.matices); }   // otra escena: sus matices
                 if (!Texto.Vacio(v.sonido)) e.sonido = v.sonido;
                 if (!Texto.Vacio(v.ambiente)) e.ambiente = v.ambiente;
                 if (opcionesDeVariante) porDefecto = v.opcionPorDefecto;

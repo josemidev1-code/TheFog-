@@ -198,6 +198,7 @@ public static class Rutas
             n++;
             if (v == null) continue;
             foreach (string s in Lista.De(v.condiciones)) m.Condicion(s, "carta " + c.id + " (variante)");
+            foreach (var ma in Lista.De(v.matices)) foreach (string s in Lista.De(ma.condiciones)) m.Condicion(s, "carta " + c.id + " (matiz)");
             for (int i = 0; i < Lista.De(v.opciones).Count; i++)
             {
                 var o = v.opciones[i];
