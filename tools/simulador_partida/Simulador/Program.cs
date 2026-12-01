@@ -9,7 +9,12 @@ using TheFog.Partida;
 // Simulador de partidas: carga cartas y vecinos de Assets/Resources y juega N partidas de 5 días con decisiones al azar.
 // Informa: cartas que nunca salen, recursos que se agotan siempre o nunca, niebla final, tipos de decisión por partida,
 // y comprueba que guardar y cargar (foto de fase + acciones) reproduce la partida exacta.
-static class Programa
+// Hilo caminos: además mide la VARIEDAD (Variedad.cs: huellas de cartas, visitantes y decisiones; qué pone la semilla y
+// qué el jugador; cuánto se parecen dos partidas) y los FINALES (Finales.cs y Rutas.cs: qué final sale, por cuántas
+// rutas de decisiones, cuáles no se pueden alcanzar y qué banderas faltan).
+// Uso (desde tools/simulador_partida):  dotnet run --project Simulador -c Release -- [partidas] [raíz] [--borradores]
+//   --borradores  activa también los rasgos de partida marcados como borrador (activo: false) para medir su efecto.
+public static class Programa
 {
     class SerializadorSim : ISerializadorJson
     {
@@ -20,11 +25,30 @@ static class Programa
 
     static readonly SerializadorSim json = new SerializadorSim();
     static readonly List<string> avisos = new List<string>();
+    static Finales finales;
+
+    /// <summary>Cómo decide el jugador simulado.</summary>
+    public enum Jugador
+    {
+        /// <summary>Todo al azar: abre el 45 %, manta el 25 %, deja pasar el tiempo el 15 % de las veces que hay prisa.</summary>
+        Azar,
+        /// <summary>Cartas al azar; nunca abre ni da mantas.</summary>
+        Aislado,
+        /// <summary>Siempre la primera opción disponible; abre siempre que puede. Sin azar: toda la variedad es de la semilla.</summary>
+        Primera,
+        /// <summary>Siempre la última opción disponible (suele ser callar o no hacer nada); nunca abre. Sin azar.</summary>
+        Ultima,
+        /// <summary>Cartas al azar; en la puerta comprueba lo que puede y solo abre a quien enseña una señal o ninguna.</summary>
+        Cauto,
+        /// <summary>Cartas al azar; abre a todo el mundo sin mirar.</summary>
+        AbreTodo
+    }
 
     static int Main(string[] args)
     {
-        int partidas = args.Length > 0 ? int.Parse(args[0]) : 1000;
-        string raiz = args.Length > 1 ? args[1] : BuscarRaiz();
+        var posicionales = args.Where(a => !a.StartsWith("--")).ToList();
+        int partidas = posicionales.Count > 0 ? int.Parse(posicionales[0]) : 1000;
+        string raiz = posicionales.Count > 1 ? posicionales[1] : BuscarRaiz();
         EstadoPartida.Aviso = s => { lock (avisos) avisos.Add(s); };
 
         var cat = Cargar(raiz);
@@ -33,14 +57,53 @@ static class Programa
         foreach (var e in errores) Console.WriteLine("   ERROR " + e);
         if (errores.Count > 0) return 1;
 
+        finales = Finales.Cargar(raiz);
+
         var st = new Estadisticas(cat);
         for (int s = 1; s <= partidas; s++) st.Sumar(Jugar(cat, s, -1, null));
         st.Informe(partidas);
 
         // Jugador que se aísla de forma sostenida: nunca abre, nunca da mantas, el resto al azar. El ánimo muy bajo debería salir aquí, no arriba.
         var aislado = new Estadisticas(cat);
-        for (int s = 1; s <= partidas; s++) aislado.Sumar(Jugar(cat, s, -1, null, true));
+        for (int s = 1; s <= partidas; s++) aislado.Sumar(Jugar(cat, s, -1, null, Jugador.Aislado));
         aislado.InformeAnimo(partidas, "Jugador que nunca abre ni da mantas");
+
+        // Hilo caminos: variedad y finales.
+        var primera = new List<Resultado>();
+        var ultima = new List<Resultado>();
+        var cauto = new List<Resultado>();
+        var abreTodo = new List<Resultado>();
+        for (int s = 1; s <= partidas; s++)
+        {
+            primera.Add(Jugar(cat, s, -1, null, Jugador.Primera));
+            ultima.Add(Jugar(cat, s, -1, null, Jugador.Ultima));
+            cauto.Add(Jugar(cat, s, -1, null, Jugador.Cauto));
+            abreTodo.Add(Jugar(cat, s, -1, null, Jugador.AbreTodo));
+        }
+        var mismaSemilla = new List<List<Resultado>>();
+        int jugadores = Math.Min(200, partidas);
+        foreach (int s in new[] { 3, 17, 101, 512, 907 })
+        {
+            var l = new List<Resultado>();
+            for (int j = 1; j <= jugadores; j++) l.Add(Jugar(cat, s, -1, null, Jugador.Azar, 50000 + j * 31 + s));
+            mismaSemilla.Add(l);
+        }
+        Variedad.Informe(cat, st.Todos, primera, ultima, mismaSemilla);
+
+        if (finales != null)
+        {
+            var porJugador = new List<KeyValuePair<string, List<Resultado>>>
+            {
+                new KeyValuePair<string, List<Resultado>>("azar", st.Todos),
+                new KeyValuePair<string, List<Resultado>>("cauto", cauto),
+                new KeyValuePair<string, List<Resultado>>("abre todo", abreTodo),
+                new KeyValuePair<string, List<Resultado>>("aislado", aislado.Todos),
+                new KeyValuePair<string, List<Resultado>>("primera", primera),
+                new KeyValuePair<string, List<Resultado>>("última", ultima),
+            };
+            Rutas.Informe(cat, finales, raiz, porJugador);
+        }
+        else Console.WriteLine("\n== FINALES: no encuentro Assets/Resources/Finales/finales.json; no se miden rutas.");
 
         // Guardar y cargar: a mitad de partida, guardar, serializar a JSON, cargar en otro motor y seguir con las mismas decisiones.
         int fallos = 0, pruebas = Math.Min(200, partidas);
@@ -102,14 +165,62 @@ static class Programa
         public int vecinosIdos, infectadosFinal, alucinaciones;
         public bool incidente, torreParada, pierna;
         public int animoMinimo = 10;
+
+        // Hilo caminos: huellas de la partida.
+        public int semilla;
+        public string repartoInicial = "";
+        public List<string> rasgos = new List<string>();
+        public List<string> secCartas = new List<string>();             // «2t:elena_manuel» (día, inicial de la fase, carta)
+        public List<string> secVisitantes = new List<string>();         // «2:remedios»
+        public List<string> secVisitantesVistos = new List<string>();   // «2:remedios[tos+olor_tierra]»
+        public List<string> secDecisiones = new List<string>();         // «elena_manuel=1», «remedios=abrir»
+        public Dictionary<string, List<string>> porHueco = new Dictionary<string, List<string>>();   // «2/tarde» -> cartas
+        public HashSet<string> vecinosVistos = new HashSet<string>();
+        public HashSet<string> textosCarta = new HashSet<string>();
+        public int maticesVistos, puntosDecision, decisionesCarta, decisionesPuerta;
+        public double log10Arbol;
+        public string huellaCierre = "";
+        public string HuellaCompleta { get { return string.Join(">", secCartas) + "|" + string.Join(">", secVisitantesVistos) + "|" + string.Join(">", secDecisiones); } }
+
+        // Hilo caminos: finales y rutas.
+        public string desenlace, final, perdicion, tarjetas = "";
+        public int diaPerdicion;
+        public bool umbralPosible;
+        public HashSet<string> banderasFin = new HashSet<string>();
+        /// <summary>Quién puso cada bandera que sigue puesta (carta:opción, puerta:vecino:acción, motor).</summary>
+        public Dictionary<string, string> origen = new Dictionary<string, string>();
+        /// <summary>Quién subió cada medida.</summary>
+        public Dictionary<string, List<string>> aportes = new Dictionary<string, List<string>>();
+        public string contexto = "motor";
+
+        public void Efecto(string efecto)
+        {
+            Gramatica.Efecto e; string error;
+            if (!Gramatica.LeerEfecto(efecto, out e, out error)) return;
+            if (e.tipo == Gramatica.TipoEfecto.Bandera)
+            {
+                if (e.quitar) origen.Remove(e.nombre);
+                else if (!origen.ContainsKey(e.nombre)) origen[e.nombre] = contexto;
+            }
+            else if (e.tipo == Gramatica.TipoEfecto.Medida && e.signo == '+' && e.numero > 0)
+            {
+                List<string> l;
+                if (!aportes.TryGetValue(e.nombre, out l)) aportes[e.nombre] = l = new List<string>();
+                l.Add(contexto);
+            }
+        }
     }
 
-    /// <summary>Juega una partida con decisiones al azar. Cada decisión depende solo de (semilla, paso): así se puede repetir tras cargar.
-    /// Si corte ≥ 0, en ese paso guarda, pasa el guardado por JSON y sigue en un motor nuevo.</summary>
-    static Resultado Jugar(CatalogoPartida cat, int semilla, int corte, SerializadorSim ser, bool aislado = false)
+    /// <summary>Juega una partida. Cada decisión depende solo de (semillaDecisiones, paso): así se puede repetir tras cargar.
+    /// Si corte ≥ 0, en ese paso guarda, pasa el guardado por JSON y sigue en un motor nuevo.
+    /// semillaDecisiones distinta de la semilla sirve para medir qué cambia el jugador con la misma partida repartida.</summary>
+    static Resultado Jugar(CatalogoPartida cat, int semilla, int corte, SerializadorSim ser, Jugador jugador = Jugador.Azar, int semillaDecisiones = int.MinValue)
     {
-        var r = new Resultado();
+        if (semillaDecisiones == int.MinValue) semillaDecisiones = semilla;
+        bool aislado = jugador == Jugador.Aislado;
+        var r = new Resultado { semilla = semilla };
         var motor = new MotorPartida(cat, EstadoPartida.Nueva(cat.Reglas, cat.vecinos, semilla));
+        r.repartoInicial = string.Join(",", motor.Estado.vecinos.Select(v => v.id + "=" + v.estado));
         Conectar(motor, r);
         motor.Empezar();
         int paso = 0;
@@ -125,7 +236,7 @@ static class Programa
                 motor = nuevo;
                 Conectar(motor, r);
             }
-            var azar = new Random(semilla * 1000003 + paso * 7919);
+            var azar = new Random(semillaDecisiones * 1000003 + paso * 7919);
             paso++;
             foreach (string rec in Gramatica.Recursos) if (rec != "dosis" && motor.Estado.Recurso(rec) == 0) r.agotados.Add(rec);
             r.animoMinimo = Math.Min(r.animoMinimo, motor.Estado.Medida("animo"));
@@ -133,25 +244,83 @@ static class Programa
             if (motor.CartaActual != null)
             {
                 var c = motor.CartaActual;
-                if (c.presionSegundos > 0 && azar.NextDouble() < 0.15) { motor.AgotarTiempo(); r.tiemposAgotados++; continue; }
                 var libres = Enumerable.Range(0, c.opciones.Count).Where(i => motor.Baraja.OpcionDisponible(c.opciones[i])).ToList();
-                motor.ElegirOpcion(libres[azar.Next(libres.Count)]);
+                r.puntosDecision++; r.decisionesCarta++;
+                r.log10Arbol += Math.Log10(Math.Max(1, libres.Count));
+                if (jugador == Jugador.Primera || jugador == Jugador.Ultima)
+                {
+                    int i = jugador == Jugador.Primera ? libres[0] : libres[libres.Count - 1];
+                    r.contexto = c.id + ":" + i;
+                    r.secDecisiones.Add(c.id + "=" + i);
+                    motor.ElegirOpcion(i);
+                }
+                else if (c.presionSegundos > 0 && azar.NextDouble() < 0.15)
+                {
+                    r.contexto = c.id + ":" + c.opcionPorDefecto;
+                    r.secDecisiones.Add(c.id + "=t");
+                    motor.AgotarTiempo();
+                    r.tiemposAgotados++;
+                }
+                else
+                {
+                    int i = libres[azar.Next(libres.Count)];
+                    r.contexto = c.id + ":" + i;
+                    r.secDecisiones.Add(c.id + "=" + i);
+                    motor.ElegirOpcion(i);
+                }
             }
             else if (motor.VisitanteActual != null)
             {
                 var v = motor.VisitanteActual;
-                if (azar.NextDouble() < 0.5)
+                string id = v.datos.id;
+                bool comprueba = jugador == Jugador.Cauto || ((jugador == Jugador.Azar || jugador == Jugador.Aislado) && azar.NextDouble() < 0.5);
+                if (comprueba)
                 {
                     var posibles = Enumerable.Range(0, v.senales.Count).Where(i => motor.Puerta.PuedeComprobar(v, i)).ToList();
-                    if (posibles.Count > 0) { motor.Comprobar(posibles[azar.Next(posibles.Count)]); r.comprobaciones++; continue; }
+                    if (posibles.Count > 0)
+                    {
+                        int i = posibles[azar.Next(posibles.Count)];
+                        r.contexto = "puerta:" + id + ":comprobar";
+                        r.secDecisiones.Add(id + "?" + v.senales[i].senal);
+                        motor.Comprobar(i);
+                        r.comprobaciones++;
+                        continue;
+                    }
                 }
+                bool puedeAbrir = motor.Puerta.PuedeAbrir(v), puedeManta = motor.Puerta.PuedeDarManta(v);
+                r.puntosDecision++; r.decisionesPuerta++;
+                r.log10Arbol += Math.Log10(1 + (puedeAbrir ? 1 : 0) + (puedeManta ? 1 : 0));
                 double t = azar.NextDouble();
-                if (aislado) motor.NoAbrir();
-                else if (t < 0.45 && motor.Puerta.PuedeAbrir(v)) { motor.Abrir(); r.abiertos++; }
-                else if (t < 0.70 && motor.Puerta.PuedeDarManta(v)) motor.DarManta();
+                string que;
+                switch (jugador)
+                {
+                    case Jugador.Aislado:
+                    case Jugador.Ultima: que = "no_abrir"; break;
+                    case Jugador.Primera:
+                    case Jugador.AbreTodo: que = puedeAbrir ? "abrir" : (puedeManta ? "manta" : "no_abrir"); break;
+                    case Jugador.Cauto: que = v.senales.Count <= 1 && puedeAbrir ? "abrir" : (puedeManta ? "manta" : "no_abrir"); break;
+                    default: que = t < 0.45 && puedeAbrir ? "abrir" : (t < 0.70 && puedeManta ? "manta" : "no_abrir"); break;
+                }
+                r.contexto = "puerta:" + id + ":" + que;
+                r.secDecisiones.Add(id + "=" + que);
+                if (que == "abrir") { motor.Abrir(); r.abiertos++; }
+                else if (que == "manta") motor.DarManta();
                 else motor.NoAbrir();
             }
-            else motor.Continuar();
+            else
+            {
+                r.contexto = "motor";
+                motor.Continuar();
+            }
+
+            // Hilo caminos: finales de perdición (los comprueba quien integre las muertes; aquí solo se mide si se dan).
+            if (finales != null && corte < 0)
+            {
+                var e2 = motor.Estado;
+                if (!r.umbralPosible && e2.fase == "noche" && finales.UmbralPosible(e2.Cumple)) r.umbralPosible = true;
+                string p = finales.Perdicion(e2.Cumple);
+                if (p != null) { r.perdicion = p; r.diaPerdicion = e2.dia; break; }
+            }
         }
         var e = motor.Estado;
         r.animoMinimo = Math.Min(r.animoMinimo, e.Medida("animo"));
@@ -165,17 +334,51 @@ static class Programa
         r.torreParada = e.Bandera("torre_se_paro");
         r.pierna = e.Bandera("daniel_pierna");
         r.resumenFinal = motor.Resumen() + "\nVistas: " + string.Join(",", e.cartasVistas) + "\nAzar: " + e.Azar.Tiradas;
+
+        foreach (string b in e.banderas) r.banderasFin.Add(b);
+        if (finales != null)
+        {
+            if (r.perdicion != null) { r.desenlace = "P"; r.final = r.perdicion; }
+            else
+            {
+                var sel = finales.Elegir(e.Cumple);
+                if (sel != null) { r.desenlace = sel.Value.Key; r.final = sel.Value.Value; }
+            }
+            r.tarjetas = string.Join(",", (finales.datos.epilogo ?? new PersonajeDatos[0]).Select(p => p.id + finales.Tarjeta(p, e.Cumple, r.desenlace, r.final)));
+        }
+        r.huellaCierre = (r.final ?? "-") + "|idos:" + string.Join("+", e.vecinos.Where(v => v.ido).Select(v => v.id))
+                         + "|dentro:" + string.Join("+", e.vecinos.Where(v => v.Dentro).Select(v => v.id))
+                         + "|niebla:" + e.niebla + (r.pierna ? "|pierna" : "") + (r.incidente ? "|incidente" : "");
         return r;
     }
 
     static void Conectar(MotorPartida motor, Resultado r)
     {
-        motor.CartaMostrada += c => { r.cartas.Add(c.id); if (c.alucinacion) r.alucinaciones++; };
+        motor.CartaMostrada += c =>
+        {
+            r.cartas.Add(c.id);
+            if (c.alucinacion) r.alucinaciones++;
+            var e = motor.Estado;
+            r.secCartas.Add(e.dia + e.fase.Substring(0, 1) + ":" + c.id);
+            string hueco = e.dia + "/" + e.fase;
+            List<string> l;
+            if (!r.porHueco.TryGetValue(hueco, out l)) r.porHueco[hueco] = l = new List<string>();
+            l.Add(c.id);
+            r.maticesVistos += Lista.De(c.matices).Count(m => m != null && !Texto.Vacio(m.texto) && e.CumpleTodas(m.condiciones));
+            r.textosCarta.Add(c.id + "#" + (motor.CartaActualTexto ?? "").GetHashCode());
+        };
         motor.CartaResuelta += (c, o, t) => { r.tipos[c.tipoDecision] = (r.tipos.TryGetValue(c.tipoDecision, out int n) ? n : 0) + 1; };
-        motor.VisitanteEnPuerta += v => r.visitantes++;
+        motor.VisitanteEnPuerta += v =>
+        {
+            r.visitantes++;
+            r.vecinosVistos.Add(v.datos.id);
+            r.secVisitantes.Add(motor.Estado.dia + ":" + v.datos.id);
+            r.secVisitantesVistos.Add(motor.Estado.dia + ":" + v.datos.id + "[" + string.Join("+", v.senales.Select(s => s.senal)) + "]");
+        };
+        motor.Estado.EfectoAplicado += r.Efecto;
     }
 
-    class Estadisticas
+    public class Estadisticas
     {
         public void InformeAnimo(int n, string quien)
         {
@@ -191,6 +394,7 @@ static class Programa
 
         readonly CatalogoPartida cat;
         readonly List<Resultado> todos = new List<Resultado>();
+        public List<Resultado> Todos { get { return todos; } }
         public Estadisticas(CatalogoPartida cat) { this.cat = cat; }
         public void Sumar(Resultado r) { todos.Add(r); }
 
