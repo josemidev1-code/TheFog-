@@ -1,0 +1,59 @@
+{
+  "id": "eco_salcedo_llamo",
+  "tipo": "radio",
+  "titulo": "A las dos y cuarto",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "manana"
+  ],
+  "dias": [],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "«Le llamé a las dos y cuarto. No contestó nadie.»\n\nSalcedo habla despacio. «Había un hombre en la carretera del puente, descalzo, andando hacia arriba. Le dije que subiera a la torre, que allí había luz.» Pausa. «¿Ha llegado alguien, Daniel?»\n\nNo ha llegado nadie.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "«Me dormí»",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo-1",
+        "bandera:eco_salcedo_llamo"
+      ],
+      "resultado": "«Ya.» Una pausa. «Yo tampoco duermo.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "«La emisora falla»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:eco_salcedo_llamo",
+        "bandera:mintio_salcedo"
+      ],
+      "resultado": "«Recibido.» No pregunta más. Eso es peor.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No decir nada]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:eco_salcedo_llamo",
+        "medida:pueblo-1"
+      ],
+      "resultado": "Silencio en las dos puntas. Lo corta él.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La emisora, limpia por una vez. Se oye a Salcedo encender un cigarro.",
+  "ambiente": "Cocina de mañana, la emisora en la repisa. Luz de bombilla todavía encendida.",
+  "alucinacion": false,
+  "nota": "Eco de radio_noche (apagar la emisora). Consecuencia rastreable."
+}

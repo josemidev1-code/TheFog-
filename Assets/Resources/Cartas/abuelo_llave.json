@@ -1,0 +1,75 @@
+{
+  "id": "abuelo_llave",
+  "tipo": "casa",
+  "titulo": "La llave",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "condiciones": [
+    "!bandera:abuelo_decidido",
+    "!carta:abuelo_casa_vaciada"
+  ],
+  "peso": 12,
+  "modificadores": [
+    {
+      "condiciones": [
+        "dia>=3"
+      ],
+      "suma": 10,
+      "multiplica": 0
+    }
+  ],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La llave de la casa del abuelo está en la mesilla, encima del diario. Es grande, de hierro, con un cordel rojo.\n\nNo recuerdo haberla sacado del bolsillo.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:abuelo_aplazado"
+      ],
+      "texto": "Otra vez. La llave. Ya tiene la forma de mi bolsillo."
+    },
+    {
+      "condiciones": [
+        "dia>=3"
+      ],
+      "texto": "Por la emisora dicen que han visto un Land Rover blanco aparcado en la calle del abuelo."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Ir hoy a casa del abuelo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:abuelo_decidido"
+      ],
+      "resultado": "Me pongo el chaquetón. La llave pesa más de lo que debería.",
+      "abre": "abuelo_sotano",
+      "retraso": 0
+    },
+    {
+      "texto": "Hoy no",
+      "condiciones": [],
+      "efectos": [
+        "bandera:abuelo_aplazado"
+      ],
+      "resultado": "La guardo en el cajón. Lo cierro. Luego vuelvo a abrirlo para ver si sigue ahí.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El despertador de cuerda. Fuera, nada: ni pájaros.",
+  "ambiente": "Cuarto pequeño, luz gris de amanecer. Una bombilla de 40 que no llega a las esquinas.",
+  "alucinacion": false,
+  "nota": "Silenciosa: aplazarla tiene coste (abuelo_casa_vaciada). Canon: Daniel tiene la llave y no ha entrado (BosqueGuion, diario)."
+}

@@ -1,0 +1,64 @@
+{
+  "id": "casa_luz_porche",
+  "tipo": "casa",
+  "titulo": "La bombilla del porche",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "condiciones": [],
+  "peso": 7,
+  "modificadores": [],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Anochece a las seis. La bombilla del porche es de sesenta, amarilla. Desde el sendero se ve la casa entera por ella. Desde el monte, también.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:luz_porche"
+      ],
+      "texto": "Anoche la dejé encendida. Por la mañana había mosquitos muertos pegados al cristal. En noviembre."
+    },
+    {
+      "condiciones": [
+        "niebla>=3"
+      ],
+      "texto": "Con esta niebla la luz no llega ni al primer escalón. Se queda en una bola."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Dejarla encendida",
+      "condiciones": [],
+      "efectos": [
+        "bandera:luz_porche"
+      ],
+      "resultado": "La dejo. Que se vea que aquí hay alguien.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apagarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:!luz_porche"
+      ],
+      "resultado": "La apago. La casa desaparece. Yo también.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El zumbido fino de la bombilla. Una polilla golpeándola.",
+  "ambiente": "Porche al anochecer, luz cálida diminuta contra el gris infinito.",
+  "alucinacion": false,
+  "nota": "Silenciosa: con la luz encendida llama un visitante más esa noche (reglas.banderaVisitanteExtra)."
+}

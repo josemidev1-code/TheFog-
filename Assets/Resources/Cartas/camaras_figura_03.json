@@ -1,0 +1,63 @@
+{
+  "id": "camaras_figura_03",
+  "tipo": "camaras",
+  "titulo": "Cámara 03",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [
+    "!vecino:fred:dentro"
+  ],
+  "peso": 25,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Cámara 03, la del camino de abajo. 03:10.\n\nUna figura entra por el borde del encuadre. Cojea. Se para justo debajo de la cámara y levanta la cara. A esta resolución la cara es una mancha.\n\nNo se mueve. La niebla pasa a su alrededor como agua alrededor de una piedra.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Mirarla hasta que se vaya",
+      "condiciones": [],
+      "efectos": [
+        "medida:verdad+1",
+        "bandera:miro_03"
+      ],
+      "resultado": "Veintidós minutos. Luego se va por donde vino. El piloto rojo de la cámara ha estado encendido todo el rato. Desde abajo se ve.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apagar el monitor",
+      "condiciones": [],
+      "efectos": [
+        "bandera:no_miro_03"
+      ],
+      "resultado": "Apago. En la pantalla negra me veo yo, con la lámpara detrás. Me quedo un rato mirándome.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Grabar encima de la cinta",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_vertice+1",
+        "bandera:borro_03"
+      ],
+      "resultado": "Pulso grabar. Rebobino. En la cinta ahora solo hay niebla. Y la hora.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Zumbido del monitor. La cinta corriendo. Fuera, los grillos se callan todos a la vez.",
+  "ambiente": "Monitor en blanco y negro, grano grueso. La figura casi nunca entera: borde del encuadre.",
+  "alucinacion": false,
+  "nota": "Canon: la figura de la cámara 03 es Fred. Silenciosa: Fred sabrá si alguien miró (eco_figura_03)."
+}

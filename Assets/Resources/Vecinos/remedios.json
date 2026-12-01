@@ -1,0 +1,130 @@
+{
+  "id": "remedios",
+  "nombre": "Remedios",
+  "pesoVisita": 10,
+  "primerDia": 1,
+  "biografia": "La de la tienda de ultramarinos de la plaza. Sesenta años. Fuma Celtas sin filtro. Viuda de Anselmo, picador de la galería 7, uno de los tres muertos del 79.",
+  "llegada": "Golpes con la palma abierta, muchos, sin ritmo. «¡Daniel! ¡Hijo!»",
+  "sinSenales": "Remedios, con la bata de la tienda debajo del abrigo y una bolsa de plástico de Galerías. Nada raro.",
+  "senales": [
+    {
+      "senal": "tos",
+      "texto": "Tose hondo, de Celtas. Escupe a un lado del porche.",
+      "mostrarSi": [
+        "sano",
+        "expuesto",
+        "infectado"
+      ],
+      "probabilidad": 0.9,
+      "etapaMinima": 0,
+      "falsa": true,
+      "comprobar": {
+        "metodo": "Preguntarle si ha estado en la niebla",
+        "condiciones": [],
+        "coste": [
+          "medida:pueblo-1"
+        ],
+        "resultadoSano": "«¿Yo? Yo no salgo de la tienda desde el jueves.» Se ofende. Tose otra vez, la tos de siempre.",
+        "resultadoExpuesto": "«Bajé al Cerro a por mi hermana. Una hora, no más.» Se mira las zapatillas, empapadas.",
+        "resultadoInfectado": "«¿Qué niebla?» Me mira con una sonrisa que le dura un segundo de más."
+      }
+    },
+    {
+      "senal": "olor_tierra",
+      "texto": "Huele a tierra recién removida. A huerto después de llover.",
+      "mostrarSi": [
+        "expuesto",
+        "infectado"
+      ],
+      "probabilidad": 0.7,
+      "etapaMinima": 1,
+      "falsa": false,
+      "comprobar": {
+        "metodo": "Abrir un palmo y acercarle el quinqué",
+        "condiciones": [],
+        "coste": [
+          "medida:exposicion+1"
+        ],
+        "resultadoSano": "Con el calor, el olor se va. Solo queda el tabaco y el jabón Lagarto.",
+        "resultadoExpuesto": "Con el calor, el olor sube. Tierra, y algo dulce debajo.",
+        "resultadoInfectado": "Con el calor, el olor sube. Tierra, y algo dulce debajo. Ella se aparta del quinqué."
+      }
+    },
+    {
+      "senal": "cojera",
+      "texto": "Al subir los escalones del porche se apoya en la barandilla. Arrastra el pie izquierdo.",
+      "mostrarSi": [
+        "infectado"
+      ],
+      "probabilidad": 0.8,
+      "etapaMinima": 1,
+      "falsa": false,
+      "comprobar": {
+        "metodo": "Alumbrarle la cara con la linterna",
+        "condiciones": [],
+        "coste": [
+          "recurso:pilas-1"
+        ],
+        "resultadoSano": "Lleva el tobillo vendado de cualquier manera. «Me torcí en la escalera de la tienda.» La venda está seca.",
+        "resultadoExpuesto": "Lleva el tobillo vendado. La venda está mojada, y no ha llovido.",
+        "resultadoInfectado": "No hay venda. La media está húmeda hasta la rodilla y la piel de debajo tiene un gris de ceniza."
+      }
+    },
+    {
+      "senal": "repite_frases",
+      "texto": "«Anselmo no ha vuelto del turno.» Anselmo lleva ocho años en el cementerio.",
+      "mostrarSi": [
+        "infectado"
+      ],
+      "probabilidad": 0.9,
+      "etapaMinima": 2,
+      "falsa": false,
+      "comprobar": {
+        "metodo": "Preguntar a Elena por la emisora",
+        "condiciones": [
+          "medida:elena>=1"
+        ],
+        "coste": [
+          "medida:elena-1"
+        ],
+        "resultadoSano": "Elena: «Remedios hace eso cuando no duerme. Desde el 79.»",
+        "resultadoExpuesto": "Elena: «Remedios hace eso cuando no duerme. Desde el 79.»",
+        "resultadoInfectado": "Elena: «¿Te lo ha dicho igual dos veces? ¿Con las mismas palabras?» Le digo que sí. Se queda callada."
+      }
+    },
+    {
+      "senal": "tararea",
+      "texto": "Ha dejado de llamar. Está quieta en el último escalón, de espaldas, tarareando un pasodoble.",
+      "mostrarSi": [
+        "infectado"
+      ],
+      "probabilidad": 0.9,
+      "etapaMinima": 3,
+      "falsa": false,
+      "comprobar": {
+        "metodo": "Pasarle el aparato del abuelo",
+        "condiciones": [
+          "bandera:detector"
+        ],
+        "coste": [
+          "recurso:pilas-1"
+        ],
+        "resultadoSano": "La aguja no se mueve. El aparato zumba bajito, como una nevera.",
+        "resultadoExpuesto": "La aguja tiembla, sube un poco y vuelve. Otra vez. Y vuelve.",
+        "resultadoInfectado": "La aguja se va al fondo y se queda allí. El zumbido sube de tono."
+      }
+    }
+  ],
+  "efectosAbrir": [
+    "medida:pueblo+1"
+  ],
+  "efectosManta": [],
+  "efectosNoAbrir": [
+    "medida:pueblo-1",
+    "bandera:dejo_fuera_alguien"
+  ],
+  "textoAbrir": "Remedios entra, me da dos besos que huelen a Celtas y saca de la bolsa un paquete de galletas María. «Para el chico.» El chico soy yo.",
+  "textoManta": "«Gracias, hijo.» Se envuelve en la manta y se queda en el porche, mirando la luz de la ventana.",
+  "textoNoAbrir": "«Tu abuelo me habría abierto.» Lo dice sin enfado. Después se va.",
+  "nota": "Propuesta (no canon): Remedios y su marido Anselmo, uno de los tres muertos del 79."
+}

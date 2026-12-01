@@ -1,0 +1,113 @@
+{
+  "id": "elena",
+  "nombre": "Elena",
+  "siempreSano": true,
+  "pesoVisita": 4,
+  "primerDia": 2,
+  "biografia": "Médica del dispensario de la calle Mayor. Treinta y tantos. Firma los partes de defunción del valle desde el 78.",
+  "llegada": "Tres golpes cortos, con los nudillos. Luego su voz, bajita: «Daniel, soy Elena.»",
+  "sinSenales": "Elena, con el maletín de cuero agarrado con las dos manos. Ojeras. Nada más.",
+  "senales": [
+    {
+      "senal": "manos_frias",
+      "texto": "Lleva los guantes en el bolsillo del abrigo. Las manos, moradas.",
+      "mostrarSi": [
+        "sano",
+        "expuesto",
+        "infectado"
+      ],
+      "probabilidad": 0.6,
+      "etapaMinima": 0,
+      "falsa": true,
+      "comprobar": {
+        "metodo": "Preguntarle de dónde viene",
+        "condiciones": [],
+        "coste": [
+          "medida:elena-1"
+        ],
+        "resultadoSano": "«De El Cerro. Un parto. Andando, que la Avia no arranca.» Mira la estufa por encima de mi hombro.",
+        "resultadoExpuesto": "«De casa de los Peña. El crío.» Tose al final, tapándose con el codo.",
+        "resultadoInfectado": "«De por ahí.» No dice más. Tampoco mira la estufa."
+      }
+    },
+    {
+      "senal": "tos",
+      "texto": "Tose seco. Se disculpa como se disculpan los médicos: como si la tos fuera de otro.",
+      "mostrarSi": [
+        "expuesto",
+        "infectado"
+      ],
+      "probabilidad": 0.8,
+      "etapaMinima": 0,
+      "falsa": false,
+      "comprobar": {
+        "metodo": "Abrir un palmo y acercarle el quinqué",
+        "condiciones": [],
+        "coste": [
+          "medida:exposicion+1"
+        ],
+        "resultadoSano": "Se calienta las manos en el cristal del quinqué. Respira hondo. La tos no vuelve.",
+        "resultadoExpuesto": "Se calienta las manos en el cristal del quinqué. Respira hondo y la tos vuelve, más abajo, en el pecho.",
+        "resultadoInfectado": "Retrocede un paso. «Apaga eso, que me da en los ojos.» Lo dice con su voz de siempre."
+      }
+    },
+    {
+      "senal": "rechazo_luz",
+      "texto": "Se queda fuera del cuadro de luz del porche. Un paso atrás. Siempre.",
+      "mostrarSi": [
+        "infectado"
+      ],
+      "probabilidad": 0.8,
+      "etapaMinima": 2,
+      "falsa": false,
+      "comprobar": {
+        "metodo": "Pasarle el aparato del abuelo",
+        "condiciones": [
+          "bandera:detector"
+        ],
+        "coste": [
+          "recurso:pilas-1"
+        ],
+        "resultadoSano": "La aguja no se mueve. El aparato zumba bajito, como una nevera.",
+        "resultadoExpuesto": "La aguja tiembla, sube un poco y vuelve. Otra vez. Y vuelve.",
+        "resultadoInfectado": "La aguja se va al fondo y se queda allí. El zumbido sube de tono."
+      }
+    },
+    {
+      "senal": "tararea",
+      "texto": "Tararea con la boca cerrada mientras espera. Una nana. Ella no tiene hijos.",
+      "mostrarSi": [
+        "infectado"
+      ],
+      "probabilidad": 0.9,
+      "etapaMinima": 3,
+      "falsa": false,
+      "comprobar": {
+        "metodo": "Alumbrarle la cara con la linterna",
+        "condiciones": [],
+        "coste": [
+          "recurso:pilas-1"
+        ],
+        "resultadoSano": "«¿Qué haces?» Se tapa con el antebrazo. Se ríe un poco, nerviosa.",
+        "resultadoExpuesto": "«¿Qué haces?» Se tapa con el antebrazo. Se ríe un poco, nerviosa.",
+        "resultadoInfectado": "No se tapa. Sigue con la nana, con la cabeza un poco ladeada, hacia el ruido del generador."
+      }
+    }
+  ],
+  "efectosAbrir": [
+    "medida:elena+2",
+    "bandera:elena_entro"
+  ],
+  "efectosManta": [
+    "medida:elena+1"
+  ],
+  "efectosNoAbrir": [
+    "medida:elena-2",
+    "bandera:dejo_fuera_alguien",
+    "bandera:dejo_fuera_elena"
+  ],
+  "textoAbrir": "Elena entra y lo primero que hace es mirarme las pupilas con una linternita de bolsillo. Luego, solo luego, se quita el abrigo.",
+  "textoManta": "Coge la manta. «¿Así estamos ya?» No espera a que conteste.",
+  "textoNoAbrir": "No dice nada. Oigo el maletín golpearle la pierna al bajar el sendero.",
+  "nota": "Canon: Elena sana al empezar. La tos de la exposición es suya; el resto, propuesta de señales."
+}

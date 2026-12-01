@@ -1,0 +1,77 @@
+{
+  "id": "fred_porche",
+  "tipo": "puerta",
+  "titulo": "Dos golpes",
+  "tipoDecision": "confianza",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "Las cuatro y media. Dos golpes. Una pausa. Otros dos.\n\nPor el cristal de la puerta: un hombre en el porche, con gorra, de espaldas a la casa. Mira hacia la mina. Cuando se vuelve, arrastra la pierna derecha.\n\nLa niebla le llega a las rodillas. Es amarilla con la luz de la bombilla.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Abrir",
+      "condiciones": [],
+      "efectos": [
+        "vecino:fred:entra",
+        "medida:fred+2",
+        "bandera:fred_dentro_d1"
+      ],
+      "resultado": "Se llama Fred. Fue minero. Se sienta junto a la estufa sin quitarse la gorra y pide un cigarro. No lo enciende.",
+      "abre": "fred_julian_1",
+      "retraso": 0
+    },
+    {
+      "texto": "Pasarle una manta por el ventanuco",
+      "condiciones": [],
+      "efectos": [
+        "recurso:mantas-1",
+        "medida:fred+1",
+        "bandera:fred_manta"
+      ],
+      "resultado": "Coge la manta sin mirarme. «Ya.» Se la echa por los hombros y se queda en el escalón hasta que clarea.",
+      "abre": "fred_julian_1",
+      "retraso": 0
+    },
+    {
+      "texto": "No abrir",
+      "condiciones": [],
+      "efectos": [
+        "medida:fred-2",
+        "bandera:dejo_fuera_alguien",
+        "bandera:dejo_fuera_fred"
+      ],
+      "resultado": "No abro. Espera un rato largo. Luego oigo la pierna mala bajar los escalones, uno a uno.",
+      "abre": "fred_julian_1",
+      "retraso": 0
+    },
+    {
+      "texto": "[No hacer nada]",
+      "condiciones": [],
+      "efectos": [
+        "medida:fred-1",
+        "bandera:dejo_fuera_alguien",
+        "bandera:dejo_fuera_fred",
+        "bandera:fred_espero"
+      ],
+      "resultado": "Me quedo quieto detrás de la puerta. Los golpes no se repiten. Cuando me asomo, en el escalón solo hay una colilla sin encender.",
+      "abre": "fred_julian_1",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 40,
+  "opcionPorDefecto": 3,
+  "sonido": "Dos golpes secos, pausa, otros dos. Entre medias, el zumbido del generador recién arrancado. Nada más.",
+  "ambiente": "Cocina a oscuras, solo la bombilla del porche. Niebla amarilla contra el cristal. Sin música.",
+  "alucinacion": false,
+  "nota": "Canon: Fred llama a la puerta al final de la primera entrega. Decisión planificada: abrir / manta sin abrir / no abrir. Aquí, además, no hacer nada."
+}

@@ -1,0 +1,86 @@
+{
+  "id": "fred_julian_1",
+  "tipo": "personaje",
+  "titulo": "La cinta de la 03",
+  "tipoDecision": "confianza",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Por la tarde Fred sube conmigo a la torre. Se queda en la puerta mirando los monitores.\n\n«¿Esto graba?» No espero a contestar. «Mi chico tenía turno de noche. El miércoles.» Dice «mi chico». No dice el nombre.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:fred_manta"
+      ],
+      "texto": "Lleva mi manta doblada debajo del brazo. No me la devuelve. No se la pido."
+    },
+    {
+      "condiciones": [
+        "bandera:dejo_fuera_fred"
+      ],
+      "texto": "Tiene la cara gris de frío. No me mira a mí: mira los monitores."
+    },
+    {
+      "condiciones": [
+        "bandera:fred_dentro_d1"
+      ],
+      "texto": "Ha dormido en mi silla. Me ha dejado la cafetera puesta."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Enseñarle la cinta de la 03",
+      "condiciones": [],
+      "efectos": [
+        "medida:verdad+1",
+        "medida:fred+1",
+        "bandera:fred_vio_cinta",
+        "diario:fred_julian",
+        "vecino:fred:sale"
+      ],
+      "resultado": "03:10 del jueves. Una figura entra por el borde del encuadre, cojeando, y se para debajo de la cámara. Fred la mira mucho rato. «Ese soy yo.» No dice qué hacía allí.",
+      "abre": "fred_julian_2",
+      "retraso": 1
+    },
+    {
+      "texto": "Decirle que no graban",
+      "condiciones": [],
+      "efectos": [
+        "medida:fred-1",
+        "bandera:mintio_fred",
+        "vecino:fred:sale"
+      ],
+      "resultado": "«Ya.» Mira la pila de cintas etiquetadas encima de la mesa. «Ya.»",
+      "abre": "fred_julian_2",
+      "retraso": 1
+    },
+    {
+      "texto": "[No decir nada]",
+      "condiciones": [],
+      "efectos": [
+        "medida:fred-1",
+        "bandera:callo_fred",
+        "vecino:fred:sale"
+      ],
+      "resultado": "Me quedo callado. Fred asiente como si le hubiera contestado. Se va sin despedirse.",
+      "abre": "fred_julian_2",
+      "retraso": 2
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El zumbido de los monitores. La cinta rebobinando, chirriante. Fred respira por la boca.",
+  "ambiente": "Torre, luz de tarde gris por los cristales. Los monitores en blanco y negro con rayas.",
+  "alucinacion": false,
+  "nota": "Canon: Fred es la figura de la cámara 03; Julián, turno de noche de Vértice, no volvió."
+}

@@ -1,0 +1,84 @@
+{
+  "id": "dilema_dosis",
+  "tipo": "radio",
+  "titulo": "La ampolla",
+  "tipoDecision": "dilema",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "recurso:dosis>=1",
+    "medida:exposicion>=3"
+  ],
+  "peso": 40,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Elena, a las once. «El crío de los Peña cojea desde la cena. La pierna izquierda. Fría.» Respira. «Tú tienes lo de tu abuelo.»\n\nMe duele la pierna desde ayer. Un dolor sordo, por dentro. No se lo he dicho a nadie.\n\n«Daniel. Cambio.»",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:dio_gasolina_elena"
+      ],
+      "texto": "«El generador aguanta, gracias a ti.» Lo dice ahora. Justo ahora."
+    },
+    {
+      "condiciones": [
+        "bandera:daniel_pierna"
+      ],
+      "texto": "Al ponerme de pie, la pierna tarda en obedecer."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Bajarle la ampolla",
+      "condiciones": [],
+      "efectos": [
+        "recurso:dosis-1",
+        "medida:elena+2",
+        "medida:pueblo+2",
+        "bandera:dosis_al_crio"
+      ],
+      "resultado": "Bajo con la niebla por la cintura. Elena me abre antes de que llame. El crío tiene los ojos demasiado húmedos. Vuelvo cojeando. No sé si cojeo por el frío.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Quedármela",
+      "condiciones": [],
+      "efectos": [
+        "recurso:dosis-1",
+        "medida:exposicion-3",
+        "medida:elena-3",
+        "medida:pueblo-1",
+        "bandera:dosis_para_mi"
+      ],
+      "resultado": "Me la pongo yo, en el muslo, con la aguja de coser hervida. El dolor se va en una hora. La emisora no vuelve a sonar en toda la noche.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No contestar]",
+      "condiciones": [],
+      "efectos": [
+        "medida:elena-2",
+        "bandera:no_contesto_dosis"
+      ],
+      "resultado": "«Daniel. Cambio.» Lo repite cuatro veces. Luego solo el soplido. La ampolla sigue en la caja de las pilas.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 45,
+  "opcionPorDefecto": 2,
+  "sonido": "«Cambio» repetido, cada vez más bajo. El soplido de la emisora. El reloj de cuerda.",
+  "ambiente": "Cocina a oscuras salvo la luz verde del dial. La caja de las pilas encima de la mesa.",
+  "alucinacion": false,
+  "nota": "Dilema sin salida buena. Presión: Elena repite la llamada; si se agota, no se contesta. Propuesta: el crío de los Peña."
+}

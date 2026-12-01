@@ -1,0 +1,64 @@
+{
+  "id": "abuelo_casa_vaciada",
+  "tipo": "radio",
+  "titulo": "La casa del abuelo, abierta",
+  "tipoDecision": "identidad",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:abuelo_aplazado",
+    "!bandera:abuelo_decidido"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "Salcedo, por la emisora: «La puerta de la casa de su abuelo está forzada. Esta noche. Un Land Rover blanco, sin matrícula. Cambio.»\n\nBajo. El candado del sótano está en el suelo, cortado. Abajo no hay nada. Huele a lejía nueva. En la pared, los contornos limpios de las estanterías.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Pedirle a Salcedo que levante acta",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_pueblo+1",
+        "bandera:acta_casa_abuelo"
+      ],
+      "resultado": "«Recibido.» Una pausa. «Lo siento, Daniel.» Se le ha escapado el tú.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Buscar algo que se dejaran",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "medida:verdad+1"
+      ],
+      "resultado": "Detrás del banco, en el suelo, un tornillo de latón y un trozo de pañuelo con media M bordada.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No decir nada]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:abuelo_perdido"
+      ],
+      "resultado": "Subo, cierro la puerta de la calle con la llave. Para qué.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La emisora con ruido de fondo. En la casa vacía, el grifo de la cocina goteando.",
+  "ambiente": "Sótano vacío y limpio, demasiado limpio. Luz de linterna rebotando en la cal.",
+  "alucinacion": false,
+  "nota": "Consecuencia retardada de aplazar abuelo_llave. Propuesta: Vértice vacía el sótano."
+}

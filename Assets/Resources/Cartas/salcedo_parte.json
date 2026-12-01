@@ -1,0 +1,61 @@
+{
+  "id": "salcedo_parte",
+  "tipo": "radio",
+  "titulo": "El cabo Salcedo",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "La emisora, a las ocho. «Torre del monte, aquí Policía Municipal de Valdara, cabo Salcedo. ¿Me recibe? Cambio.»\n\nEl puente de La Carbonera está cortado por la niebla, el teléfono no da línea y el coche de línea de las siete no ha subido. «Esta noche la luz de la torre se apagó. A las cuatro. ¿Incidencias? Cambio.»",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Contarle lo del apagón",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo+1",
+        "medida:lealtad_pueblo+1",
+        "bandera:salcedo_sabe_apagon"
+      ],
+      "resultado": "Se lo cuento: el despertador, el silencio, el generador. «Recibido.» Lo oigo escribir. «¿Y por qué tiene que estar encendida la torre, Daniel?» No lo sé. Se lo digo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "«Sin novedad»",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_vertice+1",
+        "bandera:dije_sin_novedad"
+      ],
+      "resultado": "«Recibido. Sin novedad.» Tarda en cortar. Como si esperara otra cosa.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Preguntar por el coche de línea",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_linea"
+      ],
+      "resultado": "«No sube desde el miércoles. El conductor es de Ponferrada.» Una pausa. «Bueno. Era.»",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La emisora con soplido. La voz de Salcedo, demasiado alta, de quien no se fía del aparato.",
+  "ambiente": "Torre, mañana gris. Por los cristales, el valle tapado como un cuenco de leche agria.",
+  "alucinacion": false,
+  "nota": "Canon: Salcedo, Policía Municipal, honrado, habla con Daniel por la emisora."
+}

@@ -1,0 +1,90 @@
+{
+  "id": "fred_julian_2",
+  "tipo": "cadena",
+  "titulo": "La lámpara",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3,
+    4
+  ],
+  "condiciones": [
+    "!vecino:fred:ido"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Fred me espera en el sendero con algo envuelto en un trapo. Una lámpara de carburo. Tiene una J grabada con punta de navaja.\n\n«Colgada de la alambrada de Vértice. Por fuera.» Le da vueltas. «Como si la hubieran puesto para que la viera.»\n\nPregunta dos veces si yo creo que la puso él. Las dos veces igual.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:mintio_fred"
+      ],
+      "texto": "«Tus cámaras no graban, ¿no?» Lo dice sin mirarme."
+    },
+    {
+      "condiciones": [
+        "bandera:fred_manta"
+      ],
+      "texto": "Sigue con mi manta. Ya huele a él."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Ir mañana con él a la valla",
+      "condiciones": [],
+      "efectos": [
+        "medida:fred+1",
+        "bandera:fred_valla"
+      ],
+      "resultado": "«A las siete. Antes de que suba el turno.» Se va sin dar las gracias. Es su forma.",
+      "abre": "fred_valla",
+      "retraso": 1
+    },
+    {
+      "texto": "Avisar a Salcedo",
+      "condiciones": [],
+      "efectos": [
+        "medida:fred-1",
+        "medida:lealtad_pueblo+1",
+        "bandera:salcedo_sabe_lampara"
+      ],
+      "resultado": "Salcedo lo apunta. «Recibido.» Fred escupe en el sendero. «La municipal no sube a la mina. Nunca ha subido.»",
+      "abre": "fred_valla",
+      "retraso": 1
+    },
+    {
+      "texto": "Pedirle que me deje la lámpara",
+      "condiciones": [],
+      "efectos": [
+        "medida:fred-2",
+        "medida:verdad+1",
+        "bandera:tengo_lampara"
+      ],
+      "resultado": "Me la da. Le cuesta abrir la mano. La cuelgo en el clavo de la puerta y ya no sé dejar de mirarla.",
+      "abre": "fred_valla",
+      "retraso": 1
+    },
+    {
+      "texto": "[No decir nada]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:fred_va_solo"
+      ],
+      "resultado": "Fred espera. Luego guarda la lámpara en el chaquetón. «Pues iré yo.»",
+      "abre": "fred_valla",
+      "retraso": 1
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Viento en los pinos, flojo. Un perro lejos, en el pueblo. Se calla de golpe.",
+  "ambiente": "Sendero con niebla baja, luz plana de mediodía sin sol. Ocres y verdes enfermos.",
+  "alucinacion": false,
+  "nota": "Propuesta: la lámpara con la J es invención de este hilo. No dice qué le pasó a Julián."
+}

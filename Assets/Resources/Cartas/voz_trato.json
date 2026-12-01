@@ -1,0 +1,90 @@
+{
+  "id": "voz_trato",
+  "tipo": "radio",
+  "titulo": "Un bidón al pie del poste",
+  "tipoDecision": "dilema",
+  "fases": [
+    "noche"
+  ],
+  "dias": [],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Canal 5 otra vez. Hoy la voz habla más despacio, como a un niño.\n\n«Torre. Hay tres bidones al pie del poste cuatro. Son suyos. La torre no puede parar.» Pausa. «No suba a nadie más a la torre. No hable con la municipal.»\n\nEspera. Oigo cómo espera.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:hablo_con_voz"
+      ],
+      "texto": "«Daniel.» Sabe mi nombre. «Su abuelo también mantenía la corriente.»"
+    },
+    {
+      "condiciones": [
+        "bandera:torre_se_paro"
+      ],
+      "texto": "«La otra noche interrumpieron. No vuelva a pasar.»"
+    },
+    {
+      "condiciones": [
+        "bandera:ignoro_voz"
+      ],
+      "texto": "«Anoche no contestó, torre.»"
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Aceptar",
+      "condiciones": [],
+      "efectos": [
+        "recurso:gasolina+3",
+        "medida:lealtad_vertice+3",
+        "medida:pueblo-1",
+        "bandera:trato_vertice"
+      ],
+      "resultado": "«Bien.» Al amanecer hay tres bidones rojos al pie del poste cuatro, sin una huella alrededor. Están fríos como si llevaran allí una semana.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Preguntar por el turno de noche",
+      "condiciones": [],
+      "efectos": [
+        "medida:verdad+1",
+        "bandera:pregunto_turno"
+      ],
+      "resultado": "La voz tarda. «El turno de noche está en su puesto.» Se le oye respirar. Luego, muy bajo, alguien tararea detrás. Corta.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Rechazar",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_pueblo+1",
+        "bandera:rechazo_trato"
+      ],
+      "resultado": "«No.» Silencio. «Como quiera, torre.» Por primera vez, el generador cambia de ruido. Solo un segundo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Silencio]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:silencio_voz"
+      ],
+      "resultado": "No digo nada. La voz espera. «Torre.» Espera. «Torre.» Luego corta. No sé qué ha entendido.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 30,
+  "opcionPorDefecto": 3,
+  "sonido": "Voz plana. Detrás, muy al fondo, una respiración que no es la suya y un tarareo. El generador vacila un segundo.",
+  "ambiente": "Cocina, dial verde. Por la ventana, el poste cuatro apenas se adivina en la niebla.",
+  "alucinacion": false,
+  "nota": "Dilema: gasolina segura a cambio de abandonar al pueblo. Presión: la voz espera. Canon: el turno de noche quiere la corriente (contención)."
+}

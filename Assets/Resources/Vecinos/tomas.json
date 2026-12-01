@@ -1,0 +1,130 @@
+{
+  "id": "tomas",
+  "nombre": "Tomás",
+  "pesoVisita": 9,
+  "primerDia": 1,
+  "biografia": "Tomás Lera, pastor. Sube el ganado a Las Peñas todo el año. Duerme más en la majada que en su casa. Habla poco y siempre del tiempo.",
+  "llegada": "Un golpe solo, con el cayado. Luego nada. Cuando miro, está en el porche con el perro atado de una cuerda.",
+  "sinSenales": "Tomás, con la zamarra de borrego y el perro pegado a las botas. Huele a oveja. Lo normal.",
+  "senales": [
+    {
+      "senal": "habla_monte",
+      "texto": "Habla del monte. Que las ovejas no quieren subir. Que algo en Las Peñas zumba.",
+      "mostrarSi": [
+        "sano",
+        "expuesto",
+        "infectado"
+      ],
+      "probabilidad": 0.8,
+      "etapaMinima": 0,
+      "falsa": true,
+      "comprobar": {
+        "metodo": "Preguntarle por las ovejas",
+        "condiciones": [],
+        "coste": [
+          "medida:pueblo-1"
+        ],
+        "resultadoSano": "«Desde el martes no suben. Se arriman al pueblo como si las llamaran.» Se rasca la barba. «Eso no lo había visto nunca.»",
+        "resultadoExpuesto": "«Subí a buscarlas al Collado. Había niebla hasta el pecho.» Tose. «Tres horas, estuve.»",
+        "resultadoInfectado": "«Ya suben. Ya suben todas.» Sonríe. El perro gime y tira de la cuerda hacia atrás."
+      }
+    },
+    {
+      "senal": "ropa_humeda",
+      "texto": "La zamarra le chorrea. Los pantalones también.",
+      "mostrarSi": [
+        "sano",
+        "expuesto",
+        "infectado"
+      ],
+      "probabilidad": 0.6,
+      "etapaMinima": 0,
+      "falsa": true,
+      "comprobar": {
+        "metodo": "Alumbrarle la cara con la linterna",
+        "condiciones": [],
+        "coste": [
+          "recurso:pilas-1"
+        ],
+        "resultadoSano": "Agua de río: trae barro en las rodilleras y una pluma de pato. Ha cruzado por el vado.",
+        "resultadoExpuesto": "No es agua de río. La tela está húmeda por igual, como ropa tendida en noviembre.",
+        "resultadoInfectado": "No es agua de río. Le gotea por dentro de la manga, y la manga está seca por fuera."
+      }
+    },
+    {
+      "senal": "cojera",
+      "texto": "Se apoya en el cayado más de la cuenta.",
+      "mostrarSi": [
+        "infectado"
+      ],
+      "probabilidad": 0.8,
+      "etapaMinima": 1,
+      "falsa": false,
+      "comprobar": {
+        "metodo": "Abrir un palmo y acercarle el quinqué",
+        "condiciones": [],
+        "coste": [
+          "medida:exposicion+1"
+        ],
+        "resultadoSano": "Se arrima al quinqué y estira la pierna. «Las rodillas. Sesenta inviernos.»",
+        "resultadoExpuesto": "Se arrima al quinqué y estira la pierna. «Las rodillas.» Le cruje todo.",
+        "resultadoInfectado": "No se arrima. Mira la llama. El perro se esconde detrás de mis piernas."
+      }
+    },
+    {
+      "senal": "piel_gris",
+      "texto": "Lleva la pernera rajada. Debajo, la piel tiene un gris de ceniza, con líneas como raíces.",
+      "mostrarSi": [
+        "infectado"
+      ],
+      "probabilidad": 0.9,
+      "etapaMinima": 2,
+      "falsa": false,
+      "comprobar": {
+        "metodo": "Pasarle el aparato del abuelo",
+        "condiciones": [
+          "bandera:detector"
+        ],
+        "coste": [
+          "recurso:pilas-1"
+        ],
+        "resultadoSano": "La aguja no se mueve. El aparato zumba bajito, como una nevera.",
+        "resultadoExpuesto": "La aguja tiembla, sube un poco y vuelve. Otra vez. Y vuelve.",
+        "resultadoInfectado": "La aguja se va al fondo y se queda allí. El zumbido sube de tono."
+      }
+    },
+    {
+      "senal": "tararea",
+      "texto": "Está de pie al borde del porche, con la cabeza ladeada hacia la mina, tarareando. El perro ya no está.",
+      "mostrarSi": [
+        "infectado"
+      ],
+      "probabilidad": 0.9,
+      "etapaMinima": 3,
+      "falsa": false,
+      "comprobar": {
+        "metodo": "Preguntar a Elena por la emisora",
+        "condiciones": [
+          "medida:elena>=1"
+        ],
+        "coste": [
+          "medida:elena-1"
+        ],
+        "resultadoSano": "Elena: «Tomás canta cuando cuenta ovejas. Siempre.»",
+        "resultadoExpuesto": "Elena: «Tomás canta cuando cuenta ovejas. Siempre.»",
+        "resultadoInfectado": "Elena: «¿Y el perro? Tomás no se separa del perro.» Se oye cómo deja el micrófono en la mesa."
+      }
+    }
+  ],
+  "efectosAbrir": [
+    "medida:pueblo+1"
+  ],
+  "efectosManta": [],
+  "efectosNoAbrir": [
+    "bandera:dejo_fuera_alguien"
+  ],
+  "textoAbrir": "Tomás entra con el perro. Los dos se tumban junto a la estufa. El perro no deja de mirar la puerta.",
+  "textoManta": "Coge la manta y se la echa al perro, no a él.",
+  "textoNoAbrir": "Asiente como si ya lo supiera. Se va hacia el monte, no hacia el pueblo.",
+  "nota": "Propuesta (no canon). Sus señales del monte y la ropa mojada son falsas: es pastor."
+}

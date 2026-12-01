@@ -1,0 +1,113 @@
+{
+  "id": "elena_manuel",
+  "tipo": "personaje",
+  "titulo": "Manuel",
+  "tipoDecision": "confianza",
+  "fases": [
+    "tarde",
+    "noche"
+  ],
+  "dias": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "medida:elena>=1"
+  ],
+  "peso": 8,
+  "modificadores": [
+    {
+      "condiciones": [
+        "bandera:elena_sabe_cuaderno"
+      ],
+      "suma": 30,
+      "multiplica": 0
+    },
+    {
+      "condiciones": [
+        "medida:verdad>=4"
+      ],
+      "suma": 10,
+      "multiplica": 0
+    }
+  ],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Elena sube a la torre con una tartera de lentejas. Come de pie, mirando los monitores.\n\n«Tu abuelo vino a la consulta en septiembre.» Rebaña con pan. «Por la pierna.»\n\nNo dice más. Espera a que yo pregunte.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:elena_sabe_cuaderno"
+      ],
+      "texto": "Ha leído en mi cara lo del cuaderno. Mira el colchón, donde lo guardé, aunque no puede saberlo."
+    },
+    {
+      "condiciones": [
+        "bandera:nego_gasolina_elena"
+      ],
+      "texto": "No habla del dispensario. Se ha traído su propia linterna."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "¿De qué murió?",
+      "condiciones": [],
+      "efectos": [
+        "medida:verdad+1",
+        "medida:elena-1"
+      ],
+      "resultado": "«Del corazón.» Pausa. «Eso puse.» Recoge la tartera.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "¿Y en el 79?",
+      "condiciones": [
+        "medida:verdad>=4"
+      ],
+      "efectos": [
+        "medida:verdad+2",
+        "medida:elena-2",
+        "diario:elena_1979",
+        "bandera:elena_certificados"
+      ],
+      "resultado": "Se queda quieta. «¿Quién te lo ha dicho?» No contesto. «Tres certificados. Grisú. No me dejaron ver los cuerpos.» Baja la escalera sin despedirse.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Pedirle algo para la pierna",
+      "condiciones": [
+        "bandera:daniel_pierna"
+      ],
+      "efectos": [
+        "recurso:dosis+1",
+        "medida:elena+1",
+        "bandera:elena_dosis"
+      ],
+      "resultado": "Me mira la pierna sin tocarla. Del maletín saca una ampolla envuelta en algodón. «Me la dejó él. Dijo que era para ti.» No sabía si dármela.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No preguntar]",
+      "condiciones": [],
+      "efectos": [
+        "medida:elena+1",
+        "bandera:no_pregunto_elena"
+      ],
+      "resultado": "No pregunto. Elena asiente, como agradecida. Se va con la tartera vacía.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La cuchara contra la tartera de aluminio. El viento silbando en las juntas de la torre.",
+  "ambiente": "Torre, anochecer. Monitores con nieve. La luz cálida de la lámpara de mesa, pequeña.",
+  "alucinacion": false,
+  "nota": "Canon: Elena firmó los certificados del 79 bajo presión y trató a Manuel. Propuesta: la ampolla guardada para Daniel."
+}

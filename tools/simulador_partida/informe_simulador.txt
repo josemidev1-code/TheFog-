@@ -1,0 +1,86 @@
+== Datos: 32 cartas, 6 vecinos, 0 errores
+
+== 1000 partidas de 5 días, decisiones al azar
+
+-- Cartas (partidas en que sale):
+      7.7 %  abuelo_casa_vaciada    [radio/identidad]
+     15.1 %  puerta_dos_golpes      [puerta/confianza]
+     20.0 %  camaras_niebla         [camaras/recursos]
+     23.2 %  alu_voz_abuelo         [radio/cotidiana]
+     23.4 %  alu_camara             [camaras/cotidiana]
+     32.9 %  dilema_dosis           [radio/dilema]
+     36.5 %  eco_salcedo_llamo      [radio/cotidiana]
+     39.4 %  abuelo_cuaderno        [cadena/identidad]
+     42.3 %  eco_figura_03          [personaje/identidad]
+     48.0 %  alu_foto               [casa/identidad]
+     63.0 %  radio_noche            [radio/silenciosa]
+     66.5 %  camaras_figura_03      [camaras/silenciosa]
+     69.6 %  elena_manuel           [personaje/confianza]
+     75.6 %  voz_trato              [radio/dilema]
+     81.5 %  voz_canal5             [radio/silenciosa]
+     87.2 %  camaras_cajas          [camaras/identidad]
+     87.6 %  exterior_pueblo        [exterior/recursos]
+     92.3 %  abuelo_sotano          [cadena/recursos]
+     95.8 %  exterior_gasolinera    [exterior/recursos]
+     96.8 %  manana_huellas         [casa/identidad]
+     98.0 %  casa_ventana           [casa/silenciosa]
+     99.1 %  elena_dispensario      [radio/dilema]
+     99.3 %  salcedo_jeeps          [radio/identidad]
+    100.0 %  abuelo_llave           [casa/silenciosa]
+    100.0 %  casa_luz_porche        [casa/silenciosa]
+    100.0 %  cierre_parte           [casa/identidad]
+    100.0 %  exterior_lena          [exterior/cotidiana]
+    100.0 %  fred_julian_1          [personaje/confianza]
+    100.0 %  fred_julian_2          [cadena/confianza]
+    100.0 %  fred_porche            [puerta/confianza]
+    100.0 %  fred_valla             [cadena/dilema]
+    100.0 %  salcedo_parte          [radio/cotidiana]
+   Media de cartas por partida: 23.0
+
+-- Recursos (partidas en que llega a 0 alguna vez · media final · mín–máx final):
+   gasolina    85.1 % · 0.3 · 0–4
+   pilas       19.6 % · 2.1 · 0–6
+   lena        28.0 % · 2.7 · 0–9
+   comida      64.4 % · 0.8 · 0–6
+   mantas      52.3 % · 0.8 · 0–3
+   dosis        -     · 0.2 · 0–1
+
+-- Niebla final:
+   0:    0.0 %  
+   1:   29.5 %  ##############
+   2:   37.4 %  ##################
+   3:   16.1 %  ########
+   4:   17.0 %  ########
+   5:    0.0 %  
+   Torre parada alguna noche: 70.8 %
+
+-- Tipos de decisión (partidas con al menos una):
+   cotidiana    100.0 %   media 4.4 por partida
+   recursos     100.0 %   media 3.0 por partida
+   confianza    100.0 %   media 3.8 por partida
+   silenciosa   100.0 %   media 6.7 por partida
+   dilema       100.0 %   media 3.1 por partida
+   identidad    100.0 %   media 6.6 por partida
+   MÉTRICA: al menos un dilema y una silenciosa: 100.0 %
+   Los seis tipos en la misma partida: 100.0 %
+   Partidas con alguna alucinación: 48.0 %
+
+-- Puerta y vecinos:
+   Visitantes por partida: 9.5 · abiertos 4.3 · comprobaciones 4.1
+   Vecinos idos al final: 1.61 · infectados al final: 1.77
+   Incidente dentro del refugio: 52.1 % · Daniel con la pierna: 40.7 %
+   Presión de tiempo agotada (15 % de las veces que hay prisa): 0.38 por partida
+
+-- Medidas finales (media · mín–máx):
+   verdad              6.8 · 1–8
+   exposicion          6.7 · 0–10
+   pueblo             -0.9 · -9–6
+   fred               -1.7 · -10–5
+   elena               0.9 · -10–10
+   lealtad_vertice     2.5 · 0–10
+   lealtad_gobierno    0.7 · 0–3
+   lealtad_pueblo      1.9 · 0–6
+
+== Guardar/cargar (JSON) a mitad de partida: 200/200 partidas idénticas
+
+== Avisos de datos en juego: 0
