@@ -39,7 +39,8 @@ Ninguna se tira. Unas se quedan igual, otras ganan dependencias y otras pasan a 
 | `exterior_gasolinera` | Se queda | Si Matías está, primero D14 |
 | `exterior_lena` | Se queda | Si Tomás avisó («No subas al Collado») y Daniel sube: `medida:exposicion+2` y ve por qué |
 | `exterior_pueblo` | Se recoloca como `valdara_casa_puesta` (grupo D) | — |
-| `noche_sola_cena` · `noche_sola_espejo` · `noche_sola_sofia` | Se quedan | Las cartas de pensamientos se rediseñan en la versión 2 |
+| `noche_sola_cena` · `noche_sola_espejo` | Se quedan | Las cartas de pensamientos se rediseñan en la versión 2. `noche_sola_cena` lleva una frase del pasado (`PASADO_DANIEL.md`) |
+| `noche_sola_sofia` | Se queda y pasa a ser **la posdata**: lo que Daniel añade a la carta sin echar sale de las decisiones del jugador | Ver `CARTAS_SOFIA.md`, apartado 5 |
 | `puerta_dos_golpes` | Se queda | Dos golpes es como llama Fred. Si Fred está dentro cuando suenan, mira la puerta: «Así llamo yo.» Si Fred se fue al monte, puede ser él |
 | `cierre_parte` | Se queda (lunes, fuera de la demo) | — |
 

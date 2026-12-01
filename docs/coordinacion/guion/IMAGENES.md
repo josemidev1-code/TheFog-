@@ -58,8 +58,14 @@ Prioridad 1 = hace falta para que la demo se entienda. Prioridad 2 = mejora much
 | `cuerpo_portal` | Un portal, una manta, una mano | — | `valdara_cuerpo` | 2 |
 | `bar_velas` | El bar a oscuras, con velas | `bar_sillas` (todas las sillas mirando a la puerta) | `valdara_bar` | 3 |
 | `esquelas` | La puerta de la iglesia con esquelas | — | `valdara_iglesia` | 3 |
+| `carta_sofia_1` · `carta_sofia_3` · `carta_sofia_4` | Tres hojas escritas a mano con la letra de Sofía (redonda, rápida). El texto está en `CARTAS_SOFIA.md` | — | Escritorio | 1 |
+| `carta_daniel_2` | Hoja de libreta de campo, letra pequeña y recta, con tachones que se leen | — | Escritorio | 1 |
+| `sobre_sellado` | Un sobre cerrado, con sello y dirección, de pie contra un flexo | `carta_daniel_5` (la hoja de dentro) · `_posdata` (hueco para la posdata de cada partida) | Escritorio · `demo_cierre` | 1 |
+| `casete` | Una casete: «Para el monte. Cara B: para cuando no cojas el teléfono» | — | Escritorio | 2 |
+| `postales_abuelo` | Un taco de postales de Navidad con goma; la de encima empieza «Danielito:» | `_1979` («Este año no vengas») · `_1986` | Cajón | 2 |
+| `foto_escuela` | Foto escolar, «Valdara, curso 1971–72», y el reverso con nombres a lápiz | — | Manual del capataz | 2 |
 
-**Total:** 26 imágenes base y unas 20 variantes. Con las 15 de prioridad 1 y sus variantes de infectado la demo ya se
+**Total:** 34 imágenes base y unas 25 variantes. Con las 20 de prioridad 1 y sus variantes de infectado la demo ya se
 entiende.
 
 **Quién las hace.** Una persona: no se generan aquí. Antes de hacer las 26, conviene hacer dos de prueba
