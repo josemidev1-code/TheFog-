@@ -24,6 +24,7 @@
       "efectos": [
         "vecino:fred:entra",
         "medida:fred+2",
+        "medida:animo+1",
         "bandera:fred_dentro_d1"
       ],
       "resultado": "Se llama Fred. Fue minero. Se sienta junto a la estufa sin quitarse la gorra y pide un cigarro. No lo enciende.",

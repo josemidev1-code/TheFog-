@@ -214,7 +214,17 @@ namespace TheFog.Partida
         public int exposicionSalidaNiebla = 1;     // al salir de día con niebla alta
         public int nieblaSalidaPeligrosa = 3;
         public int exposicionSintoma = 7;          // Daniel: a partir de aquí, primer síntoma
-        public int exposicionNoFiable = 5;         // Daniel: a partir de aquí, bandera daniel_no_fiable (cartas con alucinacion)
+        public int exposicionNoFiable = 5;
+
+        // Ánimo de Daniel (0–10). En la madrugada: compañía o noche solo, rechazar a todos, luz y estufa, muertes.
+        public int animoInicial = 7;
+        public int animoPorNoche = 1;      // la noche pesa: se resta siempre
+        public int animoCompania = 1;      // durmió alguien más en el cuartel o la torre
+        public int animoSolo = 1;          // noche solo (resta)
+        public int animoAislado = 1;       // llamaron y no abrió a nadie (resta, además de la noche solo)
+        public int animoLuzYEstufa = 1;    // la torre con corriente y la estufa encendida toda la noche
+        public int animoMuerte = 2;        // alguien se fue al monte desde dentro, o tras dejarlo fuera esa noche (resta)
+        public int animoMuyBajo = 2;       // a partir de aquí (o menos), bandera animo_muy_bajo         // Daniel: a partir de aquí, bandera daniel_no_fiable (cartas con alucinacion)
     }
 
     /// <summary>Raíz de Cartas/_motor.json: reglas, textos del motor y entradas de diario.</summary>

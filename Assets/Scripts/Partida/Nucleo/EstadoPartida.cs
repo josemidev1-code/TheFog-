@@ -81,6 +81,7 @@ namespace TheFog.Partida
             e.recursos["comida"] = r.comida;
             e.recursos["mantas"] = r.mantas;
             e.recursos["dosis"] = r.dosis;
+            e.medidas["animo"] = Limita(r.animoInicial, 0, 10);
             e.RepartirVecinos(datosVecinos);
             return e;
         }
@@ -298,6 +299,7 @@ namespace TheFog.Partida
             switch (nombre)
             {
                 case "verdad": return Limita(v, 0, 8);
+                case "animo": return Limita(v, 0, 10);
                 case "exposicion": return Limita(v, 0, 10);
                 case "lealtad_vertice":
                 case "lealtad_gobierno":

@@ -80,6 +80,7 @@ namespace TheFog.Partida
             e.dia = dia;
             e.fase = Gramatica.Contiene(Gramatica.Fases, fase) ? fase : "manana";
             e.niebla = EstadoPartida.Limita(niebla, 0, EstadoPartida.NieblaMax);
+            e.medidas["animo"] = reglas != null ? reglas.animoInicial : 7;   // guardados anteriores al ánimo
             foreach (var p in Lista.De(medidas)) if (Gramatica.Contiene(Gramatica.Medidas, p.clave)) e.medidas[p.clave] = p.valor;
             foreach (var p in Lista.De(recursos)) if (Gramatica.Contiene(Gramatica.Recursos, p.clave)) e.recursos[p.clave] = p.valor;
             foreach (var b in Lista.De(banderas)) e.banderas.Add(b);

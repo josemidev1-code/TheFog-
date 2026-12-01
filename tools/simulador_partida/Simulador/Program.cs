@@ -37,6 +37,11 @@ static class Programa
         for (int s = 1; s <= partidas; s++) st.Sumar(Jugar(cat, s, -1, null));
         st.Informe(partidas);
 
+        // Jugador que se aísla de forma sostenida: nunca abre, nunca da mantas, el resto al azar. El ánimo muy bajo debería salir aquí, no arriba.
+        var aislado = new Estadisticas(cat);
+        for (int s = 1; s <= partidas; s++) aislado.Sumar(Jugar(cat, s, -1, null, true));
+        aislado.InformeAnimo(partidas, "Jugador que nunca abre ni da mantas");
+
         // Guardar y cargar: a mitad de partida, guardar, serializar a JSON, cargar en otro motor y seguir con las mismas decisiones.
         int fallos = 0, pruebas = Math.Min(200, partidas);
         for (int s = 1; s <= pruebas; s++)
@@ -96,11 +101,12 @@ static class Programa
         public Dictionary<string, int> medidaFinal = new Dictionary<string, int>();
         public int vecinosIdos, infectadosFinal, alucinaciones;
         public bool incidente, torreParada, pierna;
+        public int animoMinimo = 10;
     }
 
     /// <summary>Juega una partida con decisiones al azar. Cada decisión depende solo de (semilla, paso): así se puede repetir tras cargar.
     /// Si corte ≥ 0, en ese paso guarda, pasa el guardado por JSON y sigue en un motor nuevo.</summary>
-    static Resultado Jugar(CatalogoPartida cat, int semilla, int corte, SerializadorSim ser)
+    static Resultado Jugar(CatalogoPartida cat, int semilla, int corte, SerializadorSim ser, bool aislado = false)
     {
         var r = new Resultado();
         var motor = new MotorPartida(cat, EstadoPartida.Nueva(cat.Reglas, cat.vecinos, semilla));
@@ -122,6 +128,7 @@ static class Programa
             var azar = new Random(semilla * 1000003 + paso * 7919);
             paso++;
             foreach (string rec in Gramatica.Recursos) if (rec != "dosis" && motor.Estado.Recurso(rec) == 0) r.agotados.Add(rec);
+            r.animoMinimo = Math.Min(r.animoMinimo, motor.Estado.Medida("animo"));
 
             if (motor.CartaActual != null)
             {
@@ -139,13 +146,15 @@ static class Programa
                     if (posibles.Count > 0) { motor.Comprobar(posibles[azar.Next(posibles.Count)]); r.comprobaciones++; continue; }
                 }
                 double t = azar.NextDouble();
-                if (t < 0.45 && motor.Puerta.PuedeAbrir(v)) { motor.Abrir(); r.abiertos++; }
+                if (aislado) motor.NoAbrir();
+                else if (t < 0.45 && motor.Puerta.PuedeAbrir(v)) { motor.Abrir(); r.abiertos++; }
                 else if (t < 0.70 && motor.Puerta.PuedeDarManta(v)) motor.DarManta();
                 else motor.NoAbrir();
             }
             else motor.Continuar();
         }
         var e = motor.Estado;
+        r.animoMinimo = Math.Min(r.animoMinimo, e.Medida("animo"));
         r.pasos = paso;
         r.nieblaFinal = e.niebla;
         foreach (string rec in Gramatica.Recursos) r.recursoFinal[rec] = e.Recurso(rec);
@@ -168,6 +177,18 @@ static class Programa
 
     class Estadisticas
     {
+        public void InformeAnimo(int n, string quien)
+        {
+            int muyBajo = cat.Reglas.animoMuyBajo;
+            Console.WriteLine($"\n-- Ánimo final ({quien}):");
+            for (int i = 0; i <= 10; i++)
+            {
+                int k = todos.Count(r => r.medidaFinal["animo"] == i);
+                if (k > 0) Console.WriteLine($"   {i,2}: {Pct(k, n),8}  {new string('#', (int)(50.0 * k / n))}");
+            }
+            Console.WriteLine($"   Media final {todos.Average(r => r.medidaFinal["animo"]):0.0} · llega a ánimo muy bajo (≤ {muyBajo}) alguna vez: {Pct(todos.Count(r => r.animoMinimo <= muyBajo), n)}");
+        }
+
         readonly CatalogoPartida cat;
         readonly List<Resultado> todos = new List<Resultado>();
         public Estadisticas(CatalogoPartida cat) { this.cat = cat; }
@@ -216,6 +237,8 @@ static class Programa
             Console.WriteLine($"   Vecinos idos al final: {todos.Average(r => r.vecinosIdos):0.00} · infectados al final: {todos.Average(r => r.infectadosFinal):0.00}");
             Console.WriteLine($"   Incidente dentro del refugio: {Pct(todos.Count(r => r.incidente), n)} · Daniel con la pierna: {Pct(todos.Count(r => r.pierna), n)}");
             Console.WriteLine($"   Presión de tiempo agotada (15 % de las veces que hay prisa): {todos.Average(r => r.tiemposAgotados):0.00} por partida");
+
+            InformeAnimo(n, "Jugador al azar");
 
             Console.WriteLine("\n-- Medidas finales (media · mín–máx):");
             foreach (string m in Gramatica.Medidas)

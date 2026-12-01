@@ -23,6 +23,7 @@
         "recurso:dosis+1",
         "medida:elena+2",
         "medida:verdad+1",
+        "medida:animo-1",
         "bandera:elena_sabe_cuaderno"
       ],
       "resultado": "Elena escucha sin interrumpir. Cuando acabo, tarda. «Guárdala. No la uses sin decírmelo.» No pregunta qué es. Ya lo sabe.",
@@ -34,6 +35,7 @@
       "condiciones": [],
       "efectos": [
         "recurso:dosis+1",
+        "medida:animo-1",
         "bandera:callo_cuaderno"
       ],
       "resultado": "Meto el cuaderno debajo del colchón y la ampolla en la caja de las pilas. Esta noche duermo encima de lo que sé.",
@@ -46,6 +48,7 @@
       "efectos": [
         "recurso:dosis+1",
         "medida:lealtad_gobierno+2",
+        "medida:animo-1",
         "bandera:cuaderno_para_autoridades"
       ],
       "resultado": "Lo envuelvo en papel de periódico y lo ato con cuerda. Le escribo encima: «Para entregar». No sé a quién.",

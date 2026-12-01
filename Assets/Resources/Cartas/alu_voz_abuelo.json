@@ -27,6 +27,7 @@
       "condiciones": [],
       "efectos": [
         "medida:exposicion+1",
+        "medida:animo-1",
         "bandera:hablo_con_abuelo"
       ],
       "resultado": "«¿Abuelo?» La voz sigue, sin oírme: «No dejes que pare.» Igual. Como una cinta.",

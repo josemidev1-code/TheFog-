@@ -26,7 +26,9 @@ Assets/Resources/Vecinos/*.json  un vecino por archivo
 tools/simulador_partida/         Nucleo (comprueba netstandard2.1 y C# 9), ComprobarUnity (stubs), Simulador
 ```
 
-**Ciclo de un día.** Mañana → Día → Tarde → Noche → Madrugada, cinco días (12–16 de noviembre). En cada fase `MotorPartida.Continuar()` saca, por este orden:
+**Sin actos: días y estado de Daniel.** El juego va del miércoles 11 por la noche al lunes 16. La noche del 11 es la primera entrega (escena del bosque). El motor empieza el jueves 12, día 1, a las 04:30, con Fred en el porche (`fred_porche`), y termina en la madrugada del lunes 16, día 5 (`cierre_parte`). Ninguna carta ni condición habla de actos: todo depende del día, de la fase y del estado (medidas, recursos, banderas, niebla y vecinos).
+
+**Ciclo de un día.** Mañana → Día → Tarde → Noche → Madrugada. En cada fase `MotorPartida.Continuar()` saca, por este orden:
 1. Cartas forzadas, dos como máximo: las pendientes de una cadena cuyo día ha llegado y las `obligatoria` que cumplen sus condiciones.
 2. Los visitantes, solo de noche.
 3. Cartas por sorteo, según `reglas.cartasManana`… (1, 1, 1, 1, 0).
@@ -45,6 +47,12 @@ Si no queda nada, pasa a la fase siguiente. Al entrar en Día con niebla ≥ 3, 
 - **Daniel:**
   - Con exposición ≥ 8 aparece la pierna (`daniel_pierna` y su entrada de diario).
   - Con exposición ≥ 6 se activa `daniel_no_fiable`, que permite las cartas `alucinacion`.
+- **Ánimo de Daniel:**
+  - Noche solo: −1. Si además llamaron a la puerta y no abrió a nadie: −1 más.
+  - Torre con corriente y estufa encendida toda la noche: +1.
+  - Cada persona que se va al monte desde dentro, o tras dejarla en el porche esa misma noche: −2.
+  - `animoPorNoche` (desgaste fijo) y `animoCompania` (bonificación por compañía) existen en las reglas, pero están a 0.
+  - Con ánimo ≤ 2 se activa `animo_muy_bajo`.
 - **Informe:** solo cuenta lo que Daniel puede notar. Nunca dice quién está infectado.
 
 **Etapas de los infectados** (CALIDAD.md §3). Etapa = gravedad + 1:
@@ -75,14 +83,26 @@ La del contrato funciona entera: medidas, recursos, banderas, niebla, diario, `d
   - `vecino:<id>:dentro` y `vecino:<id>:ido`, con o sin `!`.
   - `ocupantes<op>N` y `plazas<op>N`.
 
-Rangos: verdad 0–8; exposición 0–10; lealtades 0–10; pueblo, fred y elena −10 a 10; recursos ≥ 0; dosis 2 como máximo. La niebla va de 0 a 5.
+**Medida `animo`.** Va de 0 a 10 y empieza en 7 (`reglas.animoInicial`). No está en la lista del contrato, pero la gramática la acepta (`medida:animo+1`, `medida:animo<=3`) y los diálogos pueden usarla igual.
+- **Sube con:** abrir a alguien (`efectosAbrir` de cada vecino), ayudar (gasolina a Elena, la ampolla al crío), hablar por la emisora con Salcedo, la radio de la cocina, escribir a Sofía, afeitarse, y dormir con luz y estufa.
+- **Baja con:**
+  - lo que el cuaderno revela de la culpa del abuelo (−1);
+  - las decisiones propias que hieren: dejar a Fred bajar solo (−2), sacarlo a la fuerza (−1), negar la gasolina (−1), quedarse la ampolla (−1), no contestar a Elena (−2);
+  - hablar con la voz del abuelo (−1);
+  - tapar el espejo (−1);
+  - quedarse mirando la puerta (−1);
+  - las noches solo, el aislamiento y las muertes (madrugada).
+- **Dónde se ve:** el ánimo nunca se enseña como número. Se nota en tres cartas de pensamientos a solas (`noche_sola_cena`, `noche_sola_espejo`, `noche_sola_sofia`). Solo salen de noche y con `ocupantes==0`, y sus matices cambian por tramos: ≥ 7, 4–6 y ≤ 3.
+- Los guardados anteriores sin ánimo cargan con el valor inicial.
+
+Rangos: verdad 0–8; ánimo 0–10; exposición 0–10; lealtades 0–10; pueblo, fred y elena −10 a 10; recursos ≥ 0; dosis 2 como máximo. La niebla va de 0 a 5.
 
 Si una cadena está mal escrita, el motor avisa por `EstadoPartida.Aviso` (en Unity, `Debug.LogWarning`) y no hace nada. Nunca lanza una excepción.
 
 **Banderas automáticas que pueden usar los diálogos:**
 - Torre y madrugada: `torre_sin_corriente`, `torre_se_paro`, `paso_hambre`.
 - Vecinos: `hubo_incidente`, `incidente_<id>`, `se_fue_<id>`, `quieto_en_niebla_<id>`.
-- Daniel: `daniel_pierna`, `daniel_no_fiable`.
+- Daniel: `daniel_pierna`, `daniel_no_fiable`, `animo_muy_bajo`.
 - Puerta: `dejo_fuera_alguien`, `dejo_fuera_<id>` (en Fred y Elena).
 
 ## 3. Formato de carta (ejemplo resumido)
@@ -130,7 +150,7 @@ Si una cadena está mal escrita, el motor avisa por `EstadoPartida.Aviso` (en Un
 ## 5. Cómo probarlo en Unity
 
 1. Abre cualquier escena (sirve una vacía) → `THE FOG → Partida → Añadir motor de partida a la escena`. Crea «MotorPartida» con `ArranquePartida` y `DepuracionPartida` y deja la escena sin guardar. No reconstruye nada.
-2. En la consola deberían aparecer 32 cartas, 6 vecinos y 0 avisos.
+2. En la consola deberían aparecer 35 cartas, 6 vecinos y 0 avisos.
 3. Entra en Play. Se abre el panel de la derecha (F9 lo cierra y lo abre). Teclas: [Espacio] continuar, [1]–[4] elegir opción, [G] guardar, [L] cargar. También hay botones para empezar una partida nueva y para saltar la fase.
 4. Para repetir siempre la misma partida, pon un valor en `semilla` de `ArranquePartida`. Con 0 se usa el reloj.
 5. Comprueba esto:
@@ -140,16 +160,16 @@ Si una cadena está mal escrita, el motor avisa por `EstadoPartida.Aviso` (en Un
 
 ## 6. Contenido
 
-**32 cartas:**
+**35 cartas:**
 
 | Tipo de decisión | Cartas | Cuántas |
 |---|---|---|
 | Dilemas | fred_valla, elena_dispensario, dilema_dosis, voz_trato | 4 |
 | Silenciosas | abuelo_llave, casa_luz_porche, casa_ventana, camaras_figura_03, radio_noche, voz_canal5 | 6 |
 | Confianza | fred_porche, fred_julian_1, fred_julian_2, elena_manuel, puerta_dos_golpes | 5 |
-| Identidad | abuelo_cuaderno, abuelo_casa_vaciada, salcedo_jeeps, camaras_cajas, eco_figura_03, manana_huellas, alu_foto, cierre_parte | 8 |
+| Identidad | abuelo_cuaderno, abuelo_casa_vaciada, salcedo_jeeps, camaras_cajas, eco_figura_03, manana_huellas, alu_foto, cierre_parte, noche_sola_espejo, noche_sola_sofia | 10 |
 | Recursos | abuelo_sotano, camaras_niebla, exterior_gasolinera, exterior_pueblo | 4 |
-| Cotidianas | salcedo_parte, eco_salcedo_llamo, exterior_lena, alu_voz_abuelo, alu_camara | 5 |
+| Cotidianas | salcedo_parte, eco_salcedo_llamo, exterior_lena, alu_voz_abuelo, alu_camara, noche_sola_cena | 6 |
 
 - **Alucinaciones** (piden `daniel_no_fiable`): alu_foto, alu_voz_abuelo y alu_camara.
 - **Presión de tiempo:**
@@ -203,6 +223,7 @@ El informe completo está en `tools/simulador_partida/informe_simulador.txt`.
 
 **Cartas.**
 - Ninguna carta se queda sin salir.
+- Las tres de pensamientos a solas salen poco con este jugador (1–2 %), porque abre la puerta el 45 % de las veces y casi nunca está solo. Con un jugador que se aísla saldrán mucho más. Es lo buscado: son de soledad.
 - Las menos frecuentes son abuelo_casa_vaciada (8 %; solo si se aplaza la llave hasta el día 4) y puerta_dos_golpes (15 %; pide niebla ≥ 2).
 - Las alucinaciones salen en un 23–48 % de las partidas. Las cadenas largas y las cartas fijas, en el 100 %.
 - Media: 23 cartas por partida.
@@ -232,6 +253,20 @@ La torre se para alguna noche en el 71 % de las partidas.
 **Tipos de decisión.**
 - **Métrica pedida:** el 100 % de las partidas tiene al menos un dilema y una decisión silenciosa.
 - Los seis tipos aparecen en la misma partida en el 100 %.
+
+**Ánimo final.**
+
+| Ánimo | Jugador al azar | Jugador que nunca abre ni da mantas |
+|---|---|---|
+| 10 | 42 % | 0 % |
+| 8–9 | 35 % | 0 % |
+| 5–7 | 19 % | 0,3 % |
+| 3–4 | 3 % | 3 % |
+| 0–2 | 2 % | 97 % |
+| Media | 8,5 | 0,3 |
+| Llega a ≤ 2 alguna vez | 3,3 % | 96,8 % |
+
+Con decisiones normales, el ánimo muy bajo es raro. Solo aparece si Daniel se aísla de forma sostenida. Ajuste: probé un desgaste fijo de −1 por noche más una bonificación por compañía, y el jugador al azar llegaba a ≤ 2 en el 8 % de las partidas. Lo quité.
 
 **Puerta y vecinos.**
 - Media de 9,5 visitantes por partida.

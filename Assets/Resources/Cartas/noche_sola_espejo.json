@@ -1,0 +1,97 @@
+{
+  "id": "noche_sola_espejo",
+  "tipo": "casa",
+  "titulo": "El espejo",
+  "tipoDecision": "identidad",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "ocupantes==0"
+  ],
+  "peso": 7,
+  "modificadores": [
+    {
+      "condiciones": [
+        "medida:animo<=4"
+      ],
+      "suma": 6,
+      "multiplica": 0
+    }
+  ],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El espejo del baño tiene una mancha de azogue en una esquina. Me lavo la cara con agua del cubo.",
+  "matices": [
+    {
+      "condiciones": [
+        "medida:animo>=7"
+      ],
+      "texto": "Tengo cara de no dormir, pero es mi cara. Me peino con los dedos. Mañana me afeito."
+    },
+    {
+      "condiciones": [
+        "medida:animo>=4",
+        "medida:animo<=6"
+      ],
+      "texto": "Llevo tres días sin afeitarme. No lo he decidido. Ha pasado."
+    },
+    {
+      "condiciones": [
+        "medida:animo<=3"
+      ],
+      "texto": "El que me mira tiene la barba del abuelo en la foto de la boda. Los mismos ojos hundidos. Aparto la vista antes que él."
+    },
+    {
+      "condiciones": [
+        "medida:exposicion>=5"
+      ],
+      "texto": "Al quitarme el pantalón, la piel de la pantorrilla tiene un tono raro con esta luz. Será la bombilla."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Afeitarme",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "bandera:se_afeito"
+      ],
+      "resultado": "Me afeito despacio, con la navaja del abuelo que encontré en el cajón. Me corto en la barbilla. Sangra poco y rojo. Eso me alivia.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Tapar el espejo con una toalla",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:espejo_tapado"
+      ],
+      "resultado": "Lo tapo con la toalla. En casa del abuelo los espejos también estaban tapados. Por el luto, me dije.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Apagar la luz]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Apago. En el cristal, un momento, queda la forma de mi cara, más clara que la pared.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Gotas del grifo en la palangana. El generador, lejos, a través de la pared.",
+  "ambiente": "Baño estrecho, azulejos verdes de los setenta, bombilla desnuda.",
+  "alucinacion": false,
+  "nota": "Pensamientos a solas. Eco: espejo tapado como en la casa del abuelo (abuelo_sotano)."
+}

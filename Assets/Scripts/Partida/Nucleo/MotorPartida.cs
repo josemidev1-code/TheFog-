@@ -323,6 +323,10 @@ namespace TheFog.Partida
             var l = new List<string>();
             var e = Estado;
             var cat = Catalogo;
+            int llamaronHoy = 0, abiertosHoy = 0;
+            foreach (var v in e.vecinos)
+                if (v.ultimaVisita == e.dia) { llamaronHoy++; if (v.Dentro) abiertosHoy++; }
+            int muertes = 0;
 
             // 1. La torre: el generador gasta gasolina. Sin gasolina se paran los extractores y la niebla baja (canon).
             if (e.Recurso("gasolina") >= R.gasolinaTorrePorNoche)
@@ -341,6 +345,7 @@ namespace TheFog.Partida
             }
 
             // 2. La estufa: leña. El calor frena la infección (canon).
+            bool luz = !e.Bandera("torre_sin_corriente");
             bool calor = e.Recurso("lena") >= R.lenaPorNoche;
             if (calor) e.Aplicar("recurso:lena-" + R.lenaPorNoche);
             else
@@ -380,6 +385,7 @@ namespace TheFog.Partida
                     if (v.gravedad >= R.gravedadIncidente && !incidente)
                     {
                         incidente = true;
+                        muertes++;
                         v.refugio = "";
                         v.ido = true;
                         e.Aplicar("medida:exposicion+2");
@@ -415,6 +421,7 @@ namespace TheFog.Partida
                     if (v.gravedad >= R.gravedadSeVa)
                     {
                         v.ido = true;
+                        if (v.rechazadoDia == e.dia) muertes++;
                         e.Aplicar("bandera:se_fue_" + v.id);
                         l.Add(cat.T("madrugada_se_fue", Nombre(v)));
                     }
@@ -429,7 +436,17 @@ namespace TheFog.Partida
                 l.Add(cat.T("madrugada_pierna"));
             }
 
-            // 7. Daniel deja de ser fiable: desde aquí pueden salir cartas que mienten (alucinacion).
+            // 7. Ánimo: se ve en las cartas de pensamientos (noche_sola_*), nunca como número.
+            int animo = -R.animoPorNoche;
+            if (e.Ocupantes() > 0) animo += R.animoCompania; else animo -= R.animoSolo;
+            if (llamaronHoy > 0 && abiertosHoy == 0 && e.Ocupantes() == 0) animo -= R.animoAislado;
+            if (luz && calor) animo += R.animoLuzYEstufa;
+            animo -= R.animoMuerte * muertes;
+            if (animo != 0) e.Aplicar("medida:animo" + (animo > 0 ? "+" : "-") + Math.Abs(animo));
+            if (e.Medida("animo") <= R.animoMuyBajo) e.Aplicar("bandera:animo_muy_bajo");
+            else e.Aplicar("bandera:!animo_muy_bajo");
+
+            // 8. Daniel deja de ser fiable: desde aquí pueden salir cartas que mienten (alucinacion).
             if (e.Medida("exposicion") >= R.exposicionNoFiable) e.Aplicar("bandera:daniel_no_fiable");
 
             l.Add(cat.T("madrugada_niebla_" + e.niebla));

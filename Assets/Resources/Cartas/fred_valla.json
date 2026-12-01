@@ -60,6 +60,7 @@
       "condiciones": [],
       "efectos": [
         "medida:verdad+1",
+        "medida:animo-2",
         "bandera:fred_bajo_solo",
         "vecino:fred:ido"
       ],
@@ -72,6 +73,7 @@
       "condiciones": [],
       "efectos": [
         "medida:fred-3",
+        "medida:animo-1",
         "bandera:fred_arrastrado"
       ],
       "resultado": "Le agarro del chaquetón. Pesa poco. No se defiende. En el camino de vuelta no dice nada. En la puerta de casa: «Tú no tienes hijos.»",

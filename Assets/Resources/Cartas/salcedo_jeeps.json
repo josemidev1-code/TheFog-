@@ -48,6 +48,7 @@
       "efectos": [
         "medida:lealtad_pueblo+2",
         "medida:verdad+1",
+        "medida:animo+1",
         "bandera:conto_salcedo"
       ],
       "resultado": "Se lo cuento todo, en orden. Salcedo no interrumpe. Al final: «Recibido.» Y luego, más bajo: «Gracias.»",

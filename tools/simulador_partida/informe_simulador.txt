@@ -1,31 +1,34 @@
-== Datos: 32 cartas, 6 vecinos, 0 errores
+== Datos: 35 cartas, 6 vecinos, 0 errores
 
 == 1000 partidas de 5 días, decisiones al azar
 
 -- Cartas (partidas en que sale):
-      7.7 %  abuelo_casa_vaciada    [radio/identidad]
-     15.1 %  puerta_dos_golpes      [puerta/confianza]
-     20.0 %  camaras_niebla         [camaras/recursos]
-     23.2 %  alu_voz_abuelo         [radio/cotidiana]
-     23.4 %  alu_camara             [camaras/cotidiana]
-     32.9 %  dilema_dosis           [radio/dilema]
-     36.5 %  eco_salcedo_llamo      [radio/cotidiana]
-     39.4 %  abuelo_cuaderno        [cadena/identidad]
-     42.3 %  eco_figura_03          [personaje/identidad]
-     48.0 %  alu_foto               [casa/identidad]
-     63.0 %  radio_noche            [radio/silenciosa]
-     66.5 %  camaras_figura_03      [camaras/silenciosa]
-     69.6 %  elena_manuel           [personaje/confianza]
-     75.6 %  voz_trato              [radio/dilema]
-     81.5 %  voz_canal5             [radio/silenciosa]
-     87.2 %  camaras_cajas          [camaras/identidad]
-     87.6 %  exterior_pueblo        [exterior/recursos]
-     92.3 %  abuelo_sotano          [cadena/recursos]
+      1.2 %  noche_sola_sofia       [casa/identidad]
+      1.9 %  noche_sola_cena        [casa/cotidiana]
+      2.3 %  noche_sola_espejo      [casa/identidad]
+      7.6 %  abuelo_casa_vaciada    [radio/identidad]
+     14.6 %  puerta_dos_golpes      [puerta/confianza]
+     20.4 %  camaras_niebla         [camaras/recursos]
+     22.9 %  alu_voz_abuelo         [radio/cotidiana]
+     23.2 %  alu_camara             [camaras/cotidiana]
+     33.1 %  dilema_dosis           [radio/dilema]
+     36.1 %  eco_salcedo_llamo      [radio/cotidiana]
+     39.5 %  abuelo_cuaderno        [cadena/identidad]
+     41.7 %  eco_figura_03          [personaje/identidad]
+     47.7 %  alu_foto               [casa/identidad]
+     62.4 %  radio_noche            [radio/silenciosa]
+     66.2 %  camaras_figura_03      [camaras/silenciosa]
+     69.4 %  elena_manuel           [personaje/confianza]
+     74.6 %  voz_trato              [radio/dilema]
+     80.4 %  voz_canal5             [radio/silenciosa]
+     86.8 %  camaras_cajas          [camaras/identidad]
+     87.4 %  exterior_pueblo        [exterior/recursos]
+     92.4 %  abuelo_sotano          [cadena/recursos]
      95.8 %  exterior_gasolinera    [exterior/recursos]
      96.8 %  manana_huellas         [casa/identidad]
-     98.0 %  casa_ventana           [casa/silenciosa]
+     97.7 %  casa_ventana           [casa/silenciosa]
      99.1 %  elena_dispensario      [radio/dilema]
-     99.3 %  salcedo_jeeps          [radio/identidad]
+     99.1 %  salcedo_jeeps          [radio/identidad]
     100.0 %  abuelo_llave           [casa/silenciosa]
     100.0 %  casa_luz_porche        [casa/silenciosa]
     100.0 %  cierre_parte           [casa/identidad]
@@ -39,18 +42,18 @@
 
 -- Recursos (partidas en que llega a 0 alguna vez · media final · mín–máx final):
    gasolina    85.1 % · 0.3 · 0–4
-   pilas       19.6 % · 2.1 · 0–6
-   lena        28.0 % · 2.7 · 0–9
+   pilas       19.2 % · 2.1 · 0–6
+   lena        27.6 % · 2.7 · 0–9
    comida      64.4 % · 0.8 · 0–6
-   mantas      52.3 % · 0.8 · 0–3
+   mantas      52.0 % · 0.8 · 0–3
    dosis        -     · 0.2 · 0–1
 
 -- Niebla final:
    0:    0.0 %  
    1:   29.5 %  ##############
-   2:   37.4 %  ##################
-   3:   16.1 %  ########
-   4:   17.0 %  ########
+   2:   37.5 %  ##################
+   3:   15.8 %  #######
+   4:   17.2 %  ########
    5:    0.0 %  
    Torre parada alguna noche: 70.8 %
 
@@ -63,13 +66,27 @@
    identidad    100.0 %   media 6.6 por partida
    MÉTRICA: al menos un dilema y una silenciosa: 100.0 %
    Los seis tipos en la misma partida: 100.0 %
-   Partidas con alguna alucinación: 48.0 %
+   Partidas con alguna alucinación: 47.7 %
 
 -- Puerta y vecinos:
    Visitantes por partida: 9.5 · abiertos 4.3 · comprobaciones 4.1
-   Vecinos idos al final: 1.61 · infectados al final: 1.77
-   Incidente dentro del refugio: 52.1 % · Daniel con la pierna: 40.7 %
-   Presión de tiempo agotada (15 % de las veces que hay prisa): 0.38 por partida
+   Vecinos idos al final: 1.60 · infectados al final: 1.78
+   Incidente dentro del refugio: 51.7 % · Daniel con la pierna: 40.9 %
+   Presión de tiempo agotada (15 % de las veces que hay prisa): 0.37 por partida
+
+-- Ánimo final (Jugador al azar):
+    0:    0.4 %  
+    1:    0.6 %  
+    2:    0.7 %  
+    3:    0.5 %  
+    4:    2.0 %  #
+    5:    2.9 %  #
+    6:    6.2 %  ###
+    7:    9.5 %  ####
+    8:   18.2 %  #########
+    9:   17.2 %  ########
+   10:   41.8 %  ####################
+   Media final 8.5 · llega a ánimo muy bajo (≤ 2) alguna vez: 3.3 %
 
 -- Medidas finales (media · mín–máx):
    verdad              6.8 · 1–8
@@ -79,7 +96,17 @@
    elena               0.9 · -10–10
    lealtad_vertice     2.5 · 0–10
    lealtad_gobierno    0.7 · 0–3
-   lealtad_pueblo      1.9 · 0–6
+   lealtad_pueblo      1.8 · 0–6
+   animo               8.5 · 0–10
+
+-- Ánimo final (Jugador que nunca abre ni da mantas):
+    0:   84.9 %  ##########################################
+    1:    7.6 %  ###
+    2:    4.3 %  ##
+    3:    1.7 %  
+    4:    1.2 %  
+    5:    0.3 %  
+   Media final 0.3 · llega a ánimo muy bajo (≤ 2) alguna vez: 96.8 %
 
 == Guardar/cargar (JSON) a mitad de partida: 200/200 partidas idénticas
 

@@ -95,6 +95,7 @@
     }
   ],
   "efectosAbrir": [
+    "medida:animo+1",
     "medida:elena+2",
     "bandera:elena_entro"
   ],

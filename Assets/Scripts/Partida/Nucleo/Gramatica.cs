@@ -5,7 +5,7 @@ namespace TheFog.Partida
 {
     /// <summary>
     /// Lee las cadenas de efectos y condiciones. La gramática base es la del contrato (Contrato/IEstadoPartida.cs);
-    /// el motor añade unas pocas extensiones que solo usan las cartas y los vecinos (los diálogos no las necesitan):
+    /// el motor añade unas pocas extensiones (además de la medida «animo», 0–10, ver ReglasPartida) que solo usan las cartas y los vecinos (los diálogos no las necesitan):
     ///   Efectos:     "medida:n=N"  "recurso:n=N" (fijar)   "niebla=N"
     ///                "vecino:&lt;id&gt;=&lt;sano|expuesto|infectado&gt;"   "vecino:&lt;id&gt;:entra" (al cuartel o, si está lleno, a la torre)
     ///                "vecino:&lt;id&gt;:sale"   "vecino:&lt;id&gt;:ido" (se va al monte / desaparece)   "vecino:&lt;id&gt;:cura" (gravedad -2)
@@ -17,7 +17,7 @@ namespace TheFog.Partida
     public static class Gramatica
     {
         public static readonly string[] Medidas =
-            { "verdad", "exposicion", "pueblo", "fred", "elena", "lealtad_vertice", "lealtad_gobierno", "lealtad_pueblo" };
+            { "verdad", "exposicion", "pueblo", "fred", "elena", "lealtad_vertice", "lealtad_gobierno", "lealtad_pueblo", "animo" };
         public static readonly string[] Recursos = { "gasolina", "pilas", "lena", "comida", "mantas", "dosis" };
         public static readonly string[] Fases = { "manana", "dia", "tarde", "noche", "madrugada" };
         public static readonly string[] EstadosVecino = { "sano", "expuesto", "infectado" };

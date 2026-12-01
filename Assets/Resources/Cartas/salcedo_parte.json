@@ -24,6 +24,7 @@
       "efectos": [
         "medida:pueblo+1",
         "medida:lealtad_pueblo+1",
+        "medida:animo+1",
         "bandera:salcedo_sabe_apagon"
       ],
       "resultado": "Se lo cuento: el despertador, el silencio, el generador. «Recibido.» Lo oigo escribir. «¿Y por qué tiene que estar encendida la torre, Daniel?» No lo sé. Se lo digo.",
@@ -45,6 +46,7 @@
       "texto": "Preguntar por el coche de línea",
       "condiciones": [],
       "efectos": [
+        "medida:animo+1",
         "bandera:pregunto_linea"
       ],
       "resultado": "«No sube desde el miércoles. El conductor es de Ponferrada.» Una pausa. «Bueno. Era.»",

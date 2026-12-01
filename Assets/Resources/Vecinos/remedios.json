@@ -116,6 +116,7 @@
     }
   ],
   "efectosAbrir": [
+    "medida:animo+1",
     "medida:pueblo+1"
   ],
   "efectosManta": [],

@@ -45,6 +45,7 @@
         "recurso:gasolina-2",
         "medida:elena+3",
         "medida:pueblo+2",
+        "medida:animo+1",
         "bandera:dio_gasolina_elena"
       ],
       "resultado": "Bajo con los dos bidones. Elena no da las gracias: me pone la mano en el brazo un segundo. El crío duerme. El zumbido del dispensario se oye desde la plaza.",
@@ -69,6 +70,7 @@
       "efectos": [
         "medida:elena-2",
         "medida:pueblo-1",
+        "medida:animo-1",
         "bandera:nego_gasolina_elena"
       ],
       "resultado": "Silencio. Luego: «Ya.» Corta. Por la ventana, abajo, la luz del dispensario parpadea dos veces.",

@@ -43,7 +43,15 @@
     "exposicionSalidaNiebla": 1,
     "nieblaSalidaPeligrosa": 3,
     "exposicionSintoma": 8,
-    "exposicionNoFiable": 6
+    "exposicionNoFiable": 6,
+    "animoInicial": 7,
+    "animoPorNoche": 0,
+    "animoCompania": 0,
+    "animoSolo": 1,
+    "animoAislado": 1,
+    "animoLuzYEstufa": 1,
+    "animoMuerte": 2,
+    "animoMuyBajo": 2
   },
   "textos": [
     {
@@ -206,6 +214,11 @@
       "id": "parte_verdad",
       "fecha": "Parte de incidencias",
       "texto": "Lo he escrito todo. Las horas, la voz del canal 5, las cajas. Si alguien lo lee, que sepa que lo vi."
+    },
+    {
+      "id": "carta_sofia",
+      "fecha": "Carta sin sello",
+      "texto": "Le he escrito a Sofía. Del tiempo y del pueblo. Lo demás no se escribe. El sobre está en la mesa, sin sello, apoyado en el bote de los lápices."
     },
     {
       "id": "fred_julian",

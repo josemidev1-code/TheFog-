@@ -116,6 +116,7 @@
     }
   ],
   "efectosAbrir": [
+    "medida:animo+1",
     "medida:verdad+1",
     "bandera:matias_hablo"
   ],

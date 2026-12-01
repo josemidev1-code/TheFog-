@@ -117,6 +117,7 @@
     }
   ],
   "efectosAbrir": [
+    "medida:animo+1",
     "medida:fred+1",
     "bandera:fred_entro"
   ],

@@ -43,6 +43,7 @@
         "recurso:dosis-1",
         "medida:elena+2",
         "medida:pueblo+2",
+        "medida:animo+1",
         "bandera:dosis_al_crio"
       ],
       "resultado": "Bajo con la niebla por la cintura. Elena me abre antes de que llame. El crío tiene los ojos demasiado húmedos. Vuelvo cojeando. No sé si cojeo por el frío.",
@@ -57,6 +58,7 @@
         "medida:exposicion-3",
         "medida:elena-3",
         "medida:pueblo-1",
+        "medida:animo-1",
         "bandera:dosis_para_mi"
       ],
       "resultado": "Me la pongo yo, en el muslo, con la aguja de coser hervida. El dolor se va en una hora. La emisora no vuelve a sonar en toda la noche.",
@@ -68,6 +70,7 @@
       "condiciones": [],
       "efectos": [
         "medida:elena-2",
+        "medida:animo-2",
         "bandera:no_contesto_dosis"
       ],
       "resultado": "«Daniel. Cambio.» Lo repite cuatro veces. Luego solo el soplido. La ampolla sigue en la caja de las pilas.",
