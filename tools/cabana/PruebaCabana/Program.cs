@@ -56,6 +56,14 @@ static class Programa
         Console.WriteLine("Gramática nueva que el motor aún no entiende y el puente sí: " + pendientes.Count + " usos ("
                           + string.Join(", ", pendientes.Select(p => p.Substring(p.LastIndexOf(": ", StringComparison.Ordinal) + 2).Split(':')[0]).Distinct().OrderBy(x => x)) + ")");
         Console.WriteLine("Errores que da hoy el validador del motor (esperados hasta que entre la gramática de «caminos»): " + delMotor.Count);
+        // El escritorio (cartas de Sofía y cosas de Daniel): datos y una lectura de prueba con el motor real.
+        var esc = JsonSerializer.Deserialize<DatosEscritorio>(File.ReadAllText(Path.Combine(dir, "escritorio.json")), Opciones);
+        foreach (string e in esc.Validar(c => PuenteGramatica.MotorEntiendeCondicion(c) || PuenteGramatica.PuenteEntiendeCondicion(c),
+                                         e => PuenteGramatica.MotorEntiendeEfecto(e) || PuenteGramatica.PuenteEntiendeEfecto(e)))
+            errores.Add("escritorio: " + e);
+        errores.AddRange(ProbarEscritorio(esc, datos, cat));
+        Console.WriteLine("Escritorio: " + esc.cartas.Count + " cartas, " + esc.cosas.Count + " objetos, "
+                          + DatosEscritorio.Trozos(esc.Carta("carta_daniel_2")?.texto).Count(t => t.tachado) + " tachados en el borrador");
         foreach (var e in errores) Console.WriteLine("DATOS: " + e);
 
         // ---------------------------------------------------------------- 2. Viajes
@@ -380,4 +388,32 @@ static class Programa
         cat.Ordenar();
         return cat;
     }
+    /// <summary>Lo del apartado 4 de CARTAS_SOFIA.md y la hoja de PASADO_DANIEL.md, sobre un estado real del motor.</summary>
+    static List<string> ProbarEscritorio(DatosEscritorio esc, DatosCabana datos, CatalogoPartida cat)
+    {
+        var l = new List<string>();
+        var e = EstadoPartida.Nueva(cat.Reglas, cat.vecinos, 7);
+        void Aplicar(IEnumerable<string> efectos) { foreach (string x in efectos ?? new List<string>()) PuenteGramatica.Aplicar(e, x, datos); }
+        bool Bandera(string b) => e.Bandera(b);
+        int animo0 = e.Medida("animo");
+        Aplicar(esc.Carta("carta_sofia_4").efectos);
+        Aplicar(esc.Carta("carta_sofia_4").efectos);
+        if (e.Medida("animo") != animo0 - 1) l.Add("leer dos veces la carta 4 debe bajar el ánimo una sola vez (" + animo0 + " → " + e.Medida("animo") + ")");
+        var linea = esc.diario[0];
+        if (PuenteGramatica.CumpleTodas(e, linea.condiciones, datos)) l.Add("la línea del diario sale sin haber leído las tres cartas");
+        Aplicar(esc.Carta("carta_sofia_1").efectos);
+        Aplicar(esc.Carta("carta_sofia_3").efectos);
+        if (!PuenteGramatica.CumpleTodas(e, linea.condiciones, datos)) l.Add("con las tres cartas leídas no sale la línea del diario");
+        var casete = esc.Cosa("casete").opciones[0];
+        int animo1 = e.Medida("animo");
+        Aplicar(casete.efectos); Aplicar(casete.efectos);
+        if (e.Medida("animo") != animo1 + 1 || !Bandera("oyo_cinta")) l.Add("la casete debe subir el ánimo solo la primera vez");
+        string vacia = esc.HojaCosas(Bandera);
+        if (vacia.Split(new[] { "\n\n" }, StringSplitOptions.None).Count(r => r == esc.cosasVacio) != 10) l.Add("«Cosas que no cuento» no empieza con diez renglones en blanco");
+        foreach (var c in esc.cosas) if (string.IsNullOrEmpty(c.lee) && Lista.Vacia(c.opciones)) Aplicar(c.efectos);
+        string llena = esc.HojaCosas(Bandera);
+        if (llena.Contains(esc.cosasVacio)) l.Add("mirando los diez objetos queda algún renglón en blanco: " + llena.Replace("\n\n", " | "));
+        return l;
+    }
+
 }
