@@ -18,6 +18,23 @@ namespace TheFog.Sonido
         AudioSource fuente;
         float objetivo, fundido = 4f;
 
+        // Hilo menú 2: la música de verdad del menú (la hace Josemi) y lo que pide el menú del escritorio. Lo ponen
+        // MenuPrincipal (en Awake, antes de este Start) y el menú al empezar partida; sin menú, todo como estaba.
+        /// <summary>Hilo menú 2: Resources/Audio/Menu/musica_menu (.ogg o .wav). Si existe, suena esta en vez de la nota.</summary>
+        public static string RecursoMusica = "Audio/Menu/musica_menu";
+        /// <summary>Hilo menú 2: volumen de musica_menu (la nota sigue con el de silencio.json).</summary>
+        public static float VolumenMusica = 0.22f;
+        /// <summary>Hilo menú 2: true mientras la secuencia de logos (silencio casi total: no suena nada).</summary>
+        public static bool EnEspera;
+        static float fundidoPedido = -1f;
+        static bool saliendo;
+
+        /// <summary>Hilo menú 2: empieza (o vuelve) a sonar con un fundido de entrada de «segundos».</summary>
+        public static void Entrar(float segundos) { EnEspera = false; saliendo = false; fundidoPedido = Mathf.Max(0.1f, segundos); }
+        /// <summary>Hilo menú 2: se va con un fundido de salida de «segundos» (al empezar o continuar partida).</summary>
+        public static void Salir(float segundos) { saliendo = true; fundidoPedido = Mathf.Max(0.05f, segundos); }
+        bool esMusica;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void AlArrancar()
         {
@@ -53,7 +70,11 @@ namespace TheFog.Sonido
         {
             var cfg = DirectorSilencio.Datos;
             AudioClip c = null;
-            try { c = Resources.Load<AudioClip>(cfg.menuClip); } catch (System.Exception) { c = null; }
+            // Hilo menú 2: primero la música del menú, si Josemi la ha puesto; si no, la nota de siempre.
+            try { c = string.IsNullOrEmpty(RecursoMusica) ? null : Resources.Load<AudioClip>(RecursoMusica); } catch (System.Exception) { c = null; }
+            esMusica = c != null;
+            if (esMusica) Debug.Log("[Silencio] Música del menú: Resources/" + RecursoMusica);
+            if (c == null) { try { c = Resources.Load<AudioClip>(cfg.menuClip); } catch (System.Exception) { c = null; } }
             if (c == null) { Debug.LogWarning("[Silencio] Falta Resources/" + cfg.menuClip + ": el menú queda en silencio."); enabled = false; return; }
             fuente = gameObject.AddComponent<AudioSource>();
             fuente.clip = c;
@@ -63,9 +84,12 @@ namespace TheFog.Sonido
             fuente.bypassReverbZones = true;
             fuente.priority = 32;
             fuente.volume = 0f;
-            var lp = gameObject.AddComponent<AudioLowPassFilter>();
-            lp.cutoffFrequency = Mathf.Clamp(cfg.menuCorte, 60f, 22000f);
-            objetivo = Mathf.Clamp01(cfg.menuVolumen);
+            if (!esMusica)      // Hilo menú 2: el paso bajo es para la nota; la música va tal cual
+            {
+                var lp = gameObject.AddComponent<AudioLowPassFilter>();
+                lp.cutoffFrequency = Mathf.Clamp(cfg.menuCorte, 60f, 22000f);
+            }
+            objetivo = Mathf.Clamp01(esMusica ? VolumenMusica : cfg.menuVolumen);
             fundido = Mathf.Max(0.1f, cfg.menuFundido);
             fuente.Play();
         }
@@ -74,7 +98,11 @@ namespace TheFog.Sonido
         {
             if (fuente == null) return;
             // Tiempo real: el menú puede tener el juego en pausa (timeScale 0).
-            fuente.volume = Mathf.MoveTowards(fuente.volume, objetivo, objetivo / fundido * Time.unscaledDeltaTime);
+            // Hilo menú 2: callada durante los logos, fundido de entrada tras ellos y de salida al empezar partida.
+            if (fundidoPedido > 0f) { fundido = fundidoPedido; fundidoPedido = -1f; }
+            float meta = EnEspera || saliendo ? 0f : objetivo;
+            if (EnEspera) { fuente.volume = 0f; return; }
+            fuente.volume = Mathf.MoveTowards(fuente.volume, meta, Mathf.Max(objetivo, 0.001f) / fundido * Time.unscaledDeltaTime);
         }
     }
 }

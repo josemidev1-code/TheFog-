@@ -6,11 +6,13 @@ using UnityEngine;
 namespace TheFog.Menu
 {
     /// <summary>
-    /// Hilo menú: el menú principal (escena Menu, la genera THE FOG → Compilar → Construir escena del menú). La imagen es
-    /// la escena 3D de detrás (la torre en la niebla); aquí solo va la letra: Continuar (si hay partida), Nueva partida
-    /// (pregunta si hay partida y enseña el aviso de contenido), Ajustes, «Si lo necesitas» (tarjeta 024 / 112) y Salir.
-    /// Si el guardado está dañado o es de otra versión, lo avisa al entrar y ofrece empezar de nuevo.
-    /// F8: semilla fija para depurar (ajuste oculto).
+    /// Hilo menú: el menú principal (escena Menu, la genera THE FOG → Compilar → Construir escena del menú).
+    /// Hilo menú 2: ahora es el escritorio a oscuras de la imagen de Josemi (EscritorioMenu), con todo lo del menú pintado
+    /// en la pantalla del monitor (PantallasMenuMonitor). Al abrir el juego, antes, la secuencia de logos (ArranqueLogos),
+    /// en silencio; después, el tubo se enciende, entra la música (Sonido/MusicaMenu) y el fondo del ordenador.
+    /// Opciones: CONTINUAR (si hay partida), NUEVO JUEGO (pregunta si hay partida y enseña el aviso de contenido), OPCIONES,
+    /// SI LO NECESITAS (la tarjeta del 024 y el 112), CRÉDITOS y SALIR. Si el guardado está dañado o es de otra versión, lo
+    /// avisa al entrar y ofrece empezar de nuevo. F8: semilla fija para depurar (ajuste oculto).
     /// </summary>
     public class MenuPrincipal : MonoBehaviour
     {
@@ -18,6 +20,30 @@ namespace TheFog.Menu
         LecturaGuardado guardado;
         float negro = 1f, tInicio;
         bool saliendo;
+
+        // Hilo menú 2
+        enum Extra { Ninguna, Creditos, AvisoLargo }
+        static bool arranqueHecho;              // la secuencia de logos, una vez por sesión
+        DatosEscritorio datos;
+        ArranqueLogos arranque;
+        EscritorioMenu escritorio;
+        SonidoEscritorio sonido;
+        readonly EntradaMenu entradaExtra = new EntradaMenu();
+        Extra extra = Extra.Ninguna;
+        Aviso avisoLargo;
+        System.Action alAceptarAviso;
+        float tExtra;
+        Rect zonaExtra;
+        int claveAntes = -1;
+
+        void Awake()
+        {
+            // Hilo menú 2: antes del Start de la música del menú (que la pone el hilo sonido al cargar la escena).
+            datos = DatosMenu.Cargar().escritorio ?? new DatosEscritorio();
+            TheFog.Sonido.MusicaMenu.RecursoMusica = datos.musica.recurso;
+            TheFog.Sonido.MusicaMenu.VolumenMusica = datos.musica.volumen;
+            TheFog.Sonido.MusicaMenu.EnEspera = !arranqueHecho;
+        }
 
         void Start()
         {
@@ -30,7 +56,10 @@ namespace TheFog.Menu
             if (TheFog.Cabana.ViajeFurgoneta.Instancia != null) Destroy(TheFog.Cabana.ViajeFurgoneta.Instancia.gameObject);
             TheFog.Partida.ServicioPartida.Estado = null;
             menu = new PantallasMenu(PantallasMenu.Modo.Principal);
-            tInicio = Time.unscaledTime;
+            sonido = new SonidoEscritorio(gameObject, datos.sonidos);
+            escritorio = new EscritorioMenu(datos, sonido);
+            if (!arranqueHecho) arranque = new ArranqueLogos(datos.arranque);
+            else Encender();
             Rehacer();
             if (guardado.estado == EstadoArchivo.Corrupto || guardado.estado == EstadoArchivo.OtraVersion)
             {
@@ -40,6 +69,19 @@ namespace TheFog.Menu
             }
         }
 
+        /// <summary>Hilo menú 2: después de los logos (o al volver al menú): el tubo se enciende y entra la música.</summary>
+        void Encender()
+        {
+            arranqueHecho = true;
+            arranque = null;
+            tInicio = Time.unscaledTime;
+            negro = 1f;
+            escritorio.Encender();
+            sonido.Encender();
+            TheFog.Sonido.MusicaMenu.Entrar(datos.musica.fundidoEntrada);
+            claveAntes = -1;
+        }
+
         void Rehacer()
         {
             guardado = GestorGuardado.Leer();
@@ -47,9 +89,11 @@ namespace TheFog.Menu
             var l = new List<PantallasMenu.Opcion>();
             if (guardado.HayPartida)
                 l.Add(new PantallasMenu.Opcion { texto = d.T("continuar"), detalle = guardado.Actual.resumen, accion = Continuar });
-            l.Add(new PantallasMenu.Opcion { texto = d.T("nueva"), accion = Nueva });
-            l.Add(new PantallasMenu.Opcion { texto = d.T("ajustes"), accion = () => menu.AbrirAjustes() });
-            l.Add(new PantallasMenu.Opcion { texto = d.T("ayuda"), accion = PantallasMenu.Ayuda });
+            // Hilo menú 2: los nombres de la referencia de Josemi (NUEVO JUEGO, OPCIONES) y CRÉDITOS.
+            l.Add(new PantallasMenu.Opcion { texto = d.T("menu_nueva"), accion = Nueva });
+            l.Add(new PantallasMenu.Opcion { texto = d.T("menu_opciones"), accion = () => menu.AbrirAjustes() });
+            l.Add(new PantallasMenu.Opcion { texto = d.T("ayuda"), accion = () => AbrirAviso("ayuda_024", null) });
+            l.Add(new PantallasMenu.Opcion { texto = d.T("creditos"), accion = () => AbrirExtra(Extra.Creditos) });
             l.Add(new PantallasMenu.Opcion { texto = d.T("salir"), accion = () => menu.Preguntar(d.T("pregunta_salir_menu"), d.T("si_salir"), Salir) });
             menu.PonerLista(l, 0);
         }
@@ -57,7 +101,15 @@ namespace TheFog.Menu
         void Continuar()
         {
             menu.Ocupado = true;
-            StartCoroutine(AFundido(() => { if (!GestorGuardado.Continuar()) { menu.Ocupado = false; negro = 0f; Rehacer(); } }));
+            Irse();
+            StartCoroutine(AFundido(() =>
+            {
+                if (!GestorGuardado.Continuar())
+                {
+                    menu.Ocupado = false; negro = 0f; Rehacer();
+                    TheFog.Sonido.MusicaMenu.Entrar(1.5f); sonido.Encender();
+                }
+            }));
         }
 
         void Nueva()
@@ -69,9 +121,21 @@ namespace TheFog.Menu
 
         void EmpezarNueva()
         {
-            menu.Ocupado = true;
             // El aviso de contenido antes de cada partida nueva (canon: decisión del umbral). Texto en finales.json.
-            StartCoroutine(AFundido(() => PantallaAviso.Mostrar("aviso_contenido", () => GestorGuardado.NuevaPartida(AjustesJuego.SemillaFija))));
+            // Hilo menú 2: en el monitor; con [ESC] se vuelve al menú sin empezar.
+            AbrirAviso("aviso_contenido", () =>
+            {
+                menu.Ocupado = true;
+                Irse();
+                StartCoroutine(AFundido(() => GestorGuardado.NuevaPartida(AjustesJuego.SemillaFija)));
+            });
+        }
+
+        /// <summary>Hilo menú 2: al empezar o continuar partida, la música y el ordenador se van con el fundido.</summary>
+        void Irse()
+        {
+            TheFog.Sonido.MusicaMenu.Salir(datos.musica.fundidoSalida);
+            sonido.Apagar();
         }
 
         void Salir()
@@ -91,21 +155,127 @@ namespace TheFog.Menu
             if (luego != null) luego();
         }
 
+        // ------------------------------------------------------------ Hilo menú 2: créditos y avisos largos en el monitor
+
+        void AbrirExtra(Extra e)
+        {
+            extra = e;
+            tExtra = Time.unscaledTime;
+        }
+
+        void AbrirAviso(string id, System.Action alAceptar)
+        {
+            var cat = CargaDatos.Finales;
+            var a = cat != null ? cat.BuscarAviso(id) : null;
+            if (a == null)
+            {
+                Debug.LogWarning("[Menú] No hay ningún aviso «" + id + "» en finales.json.");
+                if (alAceptar != null) alAceptar();
+                return;
+            }
+            avisoLargo = a;
+            alAceptarAviso = alAceptar;
+            AbrirExtra(Extra.AvisoLargo);
+        }
+
+        void CerrarExtra(bool aceptado)
+        {
+            var accion = extra == Extra.AvisoLargo && aceptado ? alAceptarAviso : null;
+            extra = Extra.Ninguna;
+            avisoLargo = null; alAceptarAviso = null;
+            if (aceptado) sonido.Aceptar(); else sonido.Volver();
+            if (accion != null) accion();
+        }
+
+        void ActualizarExtra()
+        {
+            entradaExtra.Leer(false);
+            if (Time.unscaledTime - tExtra < 0.15f) return;
+            var k = UnityEngine.InputSystem.Keyboard.current;
+            bool clic = entradaExtra.clic && zonaExtra.Contains(entradaExtra.raton);
+            if (extra == Extra.Creditos)
+            {
+                if (entradaExtra.volver) CerrarExtra(false);
+                else if (entradaExtra.aceptar || clic) CerrarExtra(true);
+                return;
+            }
+            // Aviso largo: no se puede aceptar antes de sus segundos mínimos (como PantallaAviso); [ESC] vuelve atrás.
+            bool listo = Time.unscaledTime - tExtra >= Mathf.Max(1f, avisoLargo.segundosMinimos);
+            if (entradaExtra.volver) { CerrarExtra(false); return; }
+            if (listo && (entradaExtra.aceptar || clic || (k != null && k.enterKey.wasPressedThisFrame))) CerrarExtra(true);
+        }
+
+        // ------------------------------------------------------------ Bucle
+
         void Update()
         {
             if (saliendo) return;
+            if (arranque != null)
+            {
+                arranque.Actualizar();
+                if (arranque.Terminado) Encender();
+                return;
+            }
+            escritorio.Actualizar();
             if (!menu.Ocupado && negro > 0f) negro = Mathf.Max(0f, 1f - (Time.unscaledTime - tInicio) / 2.5f);
-            menu.Actualizar();
+
+            if (extra != Extra.Ninguna) { if (!menu.Ocupado) ActualizarExtra(); }
+            else
+            {
+                // Las teclas del ordenador: se mira qué ha cambiado con la entrada de este fotograma.
+                int clave = menu.ClavePantalla, marcada = menu.Marcada;
+                float valores = AjustesJuego.Volumen + AjustesJuego.Sensibilidad * 7f + (AjustesJuego.PantallaCompleta ? 3f : 0f) + AjustesJuego.AnchoPantalla * 0.001f
+                              + AjustesJuego.AltoPantalla * 0.0001f + AjustesJuego.Brillo * 11f + AjustesJuego.Subtitulos * 13f;
+                bool sobre = menu.RatonSobreAlgo;
+                bool ocupadoAntes = menu.Ocupado;
+                menu.Actualizar();
+                var e = menu.Entrada;
+                if (!ocupadoAntes)
+                {
+                    float valoresDespues = AjustesJuego.Volumen + AjustesJuego.Sensibilidad * 7f + (AjustesJuego.PantallaCompleta ? 3f : 0f) + AjustesJuego.AnchoPantalla * 0.001f
+                                         + AjustesJuego.AltoPantalla * 0.0001f + AjustesJuego.Brillo * 11f + AjustesJuego.Subtitulos * 13f;
+                    if (e.aceptar || (e.clic && sobre)) sonido.Aceptar();
+                    else if (e.volver && menu.ClavePantalla != clave) sonido.Volver();
+                    else if (menu.Marcada != marcada || Mathf.Abs(valoresDespues - valores) > 0.00001f) sonido.Mover();
+                }
+            }
+            // El corte de tubo al cambiar de pantalla en el monitor.
+            int ahora = (int)extra * 10 + menu.ClavePantalla;
+            if (claveAntes >= 0 && ahora != claveAntes) escritorio.Corte();
+            claveAntes = ahora;
         }
 
         void OnGUI()
         {
             GUI.depth = -100;
+            if (arranque != null) { arranque.Dibujar(); return; }
+            escritorio.Medir();
+            escritorio.DibujarEscritorio();
+
+            // Lo del monitor, encogido en vertical durante el corte de tubo.
+            var pantalla = escritorio.Pantalla;
+            float a = 1f - escritorio.Parpadeo();
+            var antes = GUI.matrix;
+            float k = escritorio.EscalaCorte;
+            if (k < 0.999f) GUIUtility.ScaleAroundPivot(new Vector2(1f, k), pantalla.center);
+            switch (extra)
+            {
+                case Extra.Creditos: zonaExtra = menu.DibujarCreditos(pantalla, datos.creditos, a); break;
+                case Extra.AvisoLargo:
+                    if (avisoLargo != null)
+                        zonaExtra = menu.DibujarAvisoLargo(pantalla, avisoLargo.titulo, avisoLargo.texto, avisoLargo.pie,
+                            Time.unscaledTime - tExtra >= Mathf.Max(1f, avisoLargo.segundosMinimos), a);
+                    break;
+                default:
+                    menu.Monitor = pantalla;
+                    menu.Dibujar(menu.Datos.titulo, true, a);
+                    break;
+            }
+            GUI.matrix = antes;
+            escritorio.DibujarCristal();
+
             PintorMenu.Preparar();
-            // La letra sobre la escena; abajo a la izquierda, un poco más oscuro para que se lea.
-            PintorMenu.Velo(0.18f, Color.black);
-            menu.Dibujar(menu.Datos.titulo, true, 1f - negro * 0.9f);
-            PintorMenu.Grano(0.10f);
+            PintorMenu.Grano(0.05f);
             PintorMenu.Velo(negro, Color.black);
         }
     }

@@ -15,6 +15,8 @@ namespace TheFog.Menu
         public int version = 1;
         public string titulo = "THE FOG";
         public List<TextoClave> textos = new List<TextoClave>();
+        /// <summary>Hilo menú 2: el menú del escritorio (arranque, vida, música, sonidos, créditos).</summary>
+        public DatosEscritorio escritorio = new DatosEscritorio();
 
         static DatosMenu cargados;
 

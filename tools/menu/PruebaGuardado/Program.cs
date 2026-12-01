@@ -51,6 +51,7 @@ static class Program
         PruebaSemilla();
         int cargas = PruebaPartidas(cat, partidas);
         PruebasCierre.Ejecutar(raiz, cat, json, Comprueba);
+        PruebaVida.Ejecutar(Comprueba);      // Hilo menú 2
 
         Console.WriteLine(pruebas + " comprobaciones, " + cargas + " cargas a mitad de partida, " + fallos + " fallos.");
         return fallos == 0 ? 0 : 1;

@@ -216,6 +216,7 @@ namespace UnityEngine
     public struct Matrix4x4
     {
         public static Matrix4x4 identity;
+        public float m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23, m30, m31, m32, m33;   // Hilo menú 2
         public Vector3 MultiplyPoint3x4(Vector3 p) { return p; }
         public Vector3 MultiplyPoint(Vector3 p) { return p; }
         public Vector3 MultiplyVector(Vector3 p) { return p; }
@@ -229,6 +230,7 @@ namespace UnityEngine
         public Rect(float x, float y, float w, float h) { this.x = x; this.y = y; width = w; height = h; xMin = x; yMin = y; xMax = x + w; yMax = y + h; center = default(Vector2); position = default(Vector2); size = default(Vector2); min = default(Vector2); max = default(Vector2); }
         public Rect(Vector2 p, Vector2 s) : this(0, 0, 0, 0) { }
         public bool Contains(Vector2 p) { return false; }
+        public static Rect MinMaxRect(float a, float b, float c, float d) { return new Rect(a, b, c - a, d - b); }   // Hilo menú 2
         public bool Overlaps(Rect r) { return false; }
     }
     public struct RectInt { public int x, y, width, height; }
