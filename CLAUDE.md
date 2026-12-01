@@ -7,7 +7,8 @@ Responde y escribe todo en español: código, comentarios, textos del juego, com
 ## Antes de tocar nada
 1. Lee `RELEVO.md`: estado actual, cómo está montado el proyecto (sección 3) y avisos para IAs (sección 6).
 2. Lee `docs/coordinacion/CANON_Y_MOTOR.md` (historia canon y diseño del motor de partida) y `docs/coordinacion/CALIDAD.md` (listón de calidad: diálogos, decisiones, terror psicológico por estética). Todo lo que hagas se mide contra ellos.
-3. Mira en `docs/coordinacion/HILOS.md` qué ramas existen y qué hace cada una, para no repetir ni pisar trabajo.
+3. Lee `docs/coordinacion/GUION_MAESTRO.md` y sus partes (`docs/coordinacion/guion/`): la estrategia de cada diálogo y de cada evento. **Ningún hilo inventa diálogos ni eventos: se construye lo que está en el guion.** Si te falta algo, pídelo al coordinador en tu informe.
+4. Mira en `docs/coordinacion/HILOS.md` qué ramas existen y qué hace cada una, para no repetir ni pisar trabajo.
 
 ## Cómo está montado
 - Escena jugable principal: `Assets/Scenes/Bosque.unity`. **No se edita a mano**: la genera el código de `Assets/Editor/Entorno/` (menú `THE FOG → Bosque → 2`). Si mueves algo en el editor y se reconstruye, se pierde.
