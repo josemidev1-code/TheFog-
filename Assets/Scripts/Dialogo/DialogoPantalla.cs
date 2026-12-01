@@ -100,6 +100,7 @@ namespace TheFog.Dialogo
         public void PonerImagen(string id, string lugar)
         {
             if (string.IsNullOrEmpty(id)) return;
+            TheFog.Vistas.TransicionNegro.PorImagen(id);     // Hilo vistas: bajar al sótano del abuelo, en negro con sonido
             var i = Ui;
             if (i != null) i.QuitarSubtitulo();     // lo que hubiera en BosqueInterfaz quedaría debajo, a medias
             if (imgId == null || imgSaliendo)

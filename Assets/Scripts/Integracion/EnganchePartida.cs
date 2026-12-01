@@ -229,6 +229,7 @@ namespace TheFog.Entorno
             bloqueado = true;             // cinemática corta (< 10 s: el guardián de BosqueJuego salta a los 90)
             QuitarMision();
             yield return Fundido(Mathf.Clamp01(ui.negro), 1f, 1.2f);
+            yield return NegroFaseVistas(p);     // Hilo vistas: dormir → despertar, en negro con sonido
             var amb = datosInt.Fase(p.fase);
             horaFase = amb != null && !string.IsNullOrEmpty(amb.hora) ? amb.hora : "00:00";
             tFaseDias = Time.time;
@@ -369,6 +370,7 @@ namespace TheFog.Entorno
             }
             if (r == null) return;
             sonido.Sonar(BosqueSonido.Efecto.Papel, 0.4f);
+            Seguro(() => NegroTrasCartaVistas(c.id, i));     // Hilo vistas: lo que sigue a la elección, en negro (salir a arrancar el generador)
             if (c.presionSegundos > 0f && datosInt.Fase(flujo.Estado.fase) != null)
             {
                 var f = datosInt.Fase(flujo.Estado.fase);
