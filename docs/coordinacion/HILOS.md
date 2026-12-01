@@ -7,8 +7,8 @@ Estado a 1/12/2026 (revisión del coordinador). PR abiertos sin fusionar: #4 coo
 | `claude/dialogos` | Sistema de conversaciones por datos (opciones, tiempo límite, condiciones, variantes, ambiente) y conversación de Fred en el porche con 4 salidas, diario y tarjeta final por rama | `Assets/Scripts/Dialogo/`, `Assets/Resources/Dialogos/` (+ cambios mínimos en `BosqueJuego.cs`, `BosqueJuegoFases.cs`, `BosquePruebaDriver.cs`) | Escrito, compilado contra esbozos. Falta Unity | `docs/hilos/dialogos.md` |
 | `claude/motor-eventos` | Estado de partida (medidas, recursos, niebla, semilla, guardado), baraja de cartas de evento, puerta con 6 vecinos, madrugada, 32 cartas y simulador de 1.000 partidas | `Assets/Scripts/Partida/` (menos `Contrato/`), `Assets/Resources/Cartas/`, `Assets/Resources/Vecinos/`, `tools/simulador_partida/` | Núcleo compilado y simulado con .NET 8 (35 cartas, medida `animo` incluida). Falta Unity y conectarlo a la interfaz | `docs/hilos/motor.md` |
 | `claude/valdara` | Constructor de la escena Valdara (apagón, niebla, sodio, vida detenida, puertas llamables, anclas, siluetas, puntos de sonido) y comprobación | `Assets/Editor/Valdara/`, `Assets/Scripts/Valdara/` (+ una línea en `PlayArrancaJuego.cs`) | Escrito, compilado contra esbozos. Modelos colocados sin verlos | `docs/hilos/valdara.md` |
-| `claude/finales-muertes` | Guion de los 20 finales + finales de perdición de Daniel, cinta del abuelo, sistema de pantallas de muerte y 15–20 muertes | `Assets/Scripts/Muerte/`, `Assets/Editor/Muerte/`, `Assets/Resources/Finales/`, `Assets/Resources/Muertes/` | En curso. **No está en GitHub**: no hay rama en el remoto; si existe, está solo en otra sesión o en un PC | `docs/hilos/finales.md` |
-| `claude/sonido` | Pasos con reverberación por espacio y capas, «pasos que no coinciden», silencio dinámico, 82 sonidos generados, ganchos de ambiente | `Assets/Scripts/Sonido/`, `Assets/Resources/Audio/Inquietante/`, `tools/prepara_audio_inquietante.py` (+ mínimo en `BosqueSonido.cs`) | En curso. **No está en GitHub**: los audios van por Git LFS y la subida de LFS desde la nube falla por autorización; hay que subir esta rama desde un PC con el repositorio | `docs/hilos/sonido.md` |
+| `claude/finales-muertes` | Guion de los 20 finales + finales de perdición de Daniel, cinta del abuelo, sistema de pantallas de muerte y 15–20 muertes | `Assets/Scripts/Muerte/`, `Assets/Editor/Muerte/`, `Assets/Resources/Finales/`, `Assets/Resources/Muertes/` | En curso en la sesión que montó el Project; se subirá al terminar | `docs/hilos/finales.md` |
+| `claude/sonido` | Pasos con reverberación por espacio y capas, «pasos que no coinciden», silencio dinámico, 82 sonidos generados, ganchos de ambiente | `Assets/Scripts/Sonido/`, `Assets/Resources/Audio/Inquietante/`, `tools/prepara_audio_inquietante.py` (+ mínimo en `BosqueSonido.cs`) | Terminado y subido (sin PR todavía). Escrito, compilado contra esbozos; nadie lo ha oído. **Los 82 audios no están en la rama**: se generan idénticos con `python tools/prepara_audio_inquietante.py` en un PC y se suben por LFS (ver su informe) | `docs/hilos/sonido.md` |
 | `claude/coordinacion` | `CLAUDE.md`, canon, listón de calidad y este archivo | `CLAUDE.md`, `docs/coordinacion/` | Hecho | — |
 
 ## Orden recomendado para fusionar
@@ -21,7 +21,12 @@ Estado a 1/12/2026 (revisión del coordinador). PR abiertos sin fusionar: #4 coo
 `Assets/Scripts/Partida/Contrato/IEstadoPartida.cs` va idéntico en varias ramas: no debería dar conflicto.
 
 ## Pendiente de una persona
-- Subir `claude/sonido` desde un PC con el repositorio (LFS).
-- Localizar `claude/finales-muertes` y subirla.
+- Generar los audios de `claude/sonido` en un PC (`python tools/prepara_audio_inquietante.py`) y subirlos por LFS.
 - Probar en Unity los PR #5, #6 y #7 (pasos en cada PR) y fusionar en orden.
 - Aprobar el canon de `CANON_Y_MOTOR.md`.
+
+## Integraciones pendientes entre ramas
+- Diálogos → sonido: que `AlAmbiente` del reproductor de diálogos llame a `SonidoAmbiente.Reproducir(etiqueta, posición de la puerta)`.
+- Sonido → torre: reproducir `extractores` bajo la torre mientras haya corriente.
+- Motor → interfaz: mostrar cartas y visitantes, y llamar a `Continuar()` / `AgotarTiempo()`.
+- Valdara → diálogos y cartas: enganchar `PuertaLlamable.AlLlamar` y las anclas.
