@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hilo vistas: comprobación de TIPOS de los scripts del juego (Partida, Dialogo, Entorno, Integracion, Sonido,
+       Valdara, Cabana y la prueba del bosque) contra los esbozos de UnityEngine de los hilos de integración y de la
+       cabaña, más los que faltan aquí (EsbozosDialogos2.cs, si hace falta). No sustituye a compilar en Unity: solo
+       descarta errores de sintaxis, de nombres y de tipos. Las carpetas Editor no entran (no hay esbozos de EditorWindow). -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>UNITY_EDITOR</DefineConstants>
+    <NoWarn>CS0067;CS0414;CS0649;CS0169;CS0168;CS0219;CS0162;CS0618;CS0108;CS0109</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../integracion/ComprobarUnity/Esbozos*.cs" />
+    <Compile Include="../../cabana/ComprobarUnity/EsbozosCabana*.cs" />
+    <Compile Include="../../dialogos_2/ComprobarUnity/EsbozosDialogos2*.cs" />
+    <Compile Include="EsbozosVistas*.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Dialogo/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Entorno/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Integracion/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Sonido/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Valdara/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Cabana/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Vistas/**/*.cs" />
+    <Compile Remove="../../../Assets/Scripts/**/Editor/**/*.cs" />
+    <Compile Include="../../../Assets/Tests/BosquePruebaDriver.cs" />
+  </ItemGroup>
+</Project>
