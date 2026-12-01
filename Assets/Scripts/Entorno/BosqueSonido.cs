@@ -219,6 +219,7 @@ namespace TheFog.Entorno
                 if (nuevo)
                 {
                     c = new Canal();
+                    c.id = id;                           // Hilo sonido: el director ajusta cada emisor por su id
                     c.objeto = new GameObject("Emisor " + id);
                     c.fuente = c.objeto.AddComponent<AudioSource>();
                     Basica(c.fuente, true);
@@ -297,6 +298,8 @@ namespace TheFog.Entorno
             {
                 Preparar();
                 if (musica[0] == null || musica[1] == null) return;
+                // Hilo sonido: en el juego no hay música de fondo (SONIDO_Y_SILENCIO.md, regla 9). Solo el cierre de la demo la abre.
+                if (p != Pista.Ninguna && !TheFog.Sonido.Silencio.MusicaPermitida) p = Pista.Ninguna;
                 volumen = Limpio(volumen * GananciaMusica);
                 if (p == pistaActual)
                 {
@@ -346,6 +349,9 @@ namespace TheFog.Entorno
             catch (System.Exception x) { Fallo("Escena", x); }
         }
 
+        /// <summary>Hilo sonido: el lecho que está puesto (Tarde, Madrugada o Silencio). Lo lee el director de silencio en el prólogo.</summary>
+        public Momento MomentoActual { get { return momento; } }
+
         /// <summary>0 = al aire libre, 1 = bajo techo. Se llama cada frame; el gestor suaviza el cambio (0,6 s).</summary>
         public void Interior(float cuanto)
         {
@@ -377,6 +383,7 @@ namespace TheFog.Entorno
         {
             public GameObject objeto;
             public AudioSource fuente;
+            public string id;                               // Hilo sonido
             public Bucle bucle;
             public bool voz, muriendo;
             public float nivel, objetivo, vel;              // vel en unidades de volumen por segundo
@@ -557,7 +564,8 @@ namespace TheFog.Entorno
         {
             float tapado = c.espacial ? Mathf.Abs(techo - (c.dentro ? 1f : 0f)) : 0f;
             if (c.filtro != null) c.filtro.cutoffFrequency = Corte(tapado);
-            return Mathf.Clamp01(c.nivel * c.ganancia * (c.voz ? Limpio(VolumenVoces) : Limpio(VolumenEfectos)) * Mathf.Lerp(1f, VolumenTrasPared, tapado));
+            return Mathf.Clamp01(c.nivel * c.ganancia * (c.voz ? Limpio(VolumenVoces) : Limpio(VolumenEfectos)) * Mathf.Lerp(1f, VolumenTrasPared, tapado)
+                                 * TheFog.Sonido.Silencio.FactorEmisor(c.id, c.voz));   // Hilo sonido: base casi muda y el hueco antes
         }
 
         static float Limpio(float v) { return float.IsNaN(v) ? 0f : Mathf.Clamp01(v); }
@@ -650,8 +658,9 @@ namespace TheFog.Entorno
                 if (lechoNivel[i] <= Minimo && lechoObjetivo[i] <= Minimo && f.isPlaying) f.Stop();
             }
 
-            // Rachas sueltas: solo de madrugada.
-            if (momento == Momento.Madrugada)
+            // Rachas sueltas: solo de madrugada. Hilo sonido: ahora las reparte el director de silencio (silencio.json, «racha»),
+            // dentro del presupuesto; este temporizador solo suena si no hay director.
+            if (momento == Momento.Madrugada && !TheFog.Sonido.Silencio.Activo)
             {
                 esperaRacha -= Time.deltaTime;
                 if (esperaRacha <= 0f)

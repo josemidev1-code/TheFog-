@@ -35,8 +35,8 @@ namespace TheFog.Sonido
         [Range(0f, 1f)] public float probRopa = 0.55f;
         [Range(0f, 1f)] public float volRopa = 0.16f;
         [Tooltip("Segundos mínimos entre dos crujidos de estructura provocados por los pasos.")]
-        public float crujidoIntervaloMin = 7f;
-        [Range(0f, 1f)] public float probCrujido = 0.16f;
+        public float crujidoIntervaloMin = 30f;     // Hilo sonido y silencio: antes 7 (sonaba todo el rato)
+        [Range(0f, 1f)] public float probCrujido = 0.08f;   // antes 0,16
         [Range(0f, 1f)] public float volCrujido = 0.32f;
 
         [Header("Pasos que no coinciden")]
@@ -98,9 +98,11 @@ namespace TheFog.Sonido
         /// <summary>Multiplicador de cada lecho de BosqueSonido (0 viento, 1 viento interior, 2 grillos, 3 dron).</summary>
         public float FactorLecho(int i)
         {
-            if (i == 2) return nivelGrillos;
-            if (i == 0 || i == 1) return nivelViento;
-            return 1f;
+            // Hilo sonido y silencio: encima, lo que diga el director (hora, niebla, el hueco antes).
+            float d = TheFog.Sonido.Silencio.FactorLecho(i);
+            if (i == 2) return nivelGrillos * d;
+            if (i == 0 || i == 1) return nivelViento * d;
+            return d;
         }
 
         /// <summary>Espacio en el que está el oyente ahora (para depurar y para otros hilos).</summary>
@@ -118,7 +120,8 @@ namespace TheFog.Sonido
                 ultimoPaso = Time.time;
                 ultimaSuperficie = s;
                 if (capasActivas) Capas(s, volumen);
-                if (PuedeFalso() && Random.value < ProbFalso(falsosProbBase)) ProgramarFalso(s, volumen, false);
+                // Hilo sonido y silencio: el paso que no coincide es un inquietante: pasa por el presupuesto del director.
+                if (PuedeFalso() && Random.value < ProbFalso(falsosProbBase) && TheFog.Sonido.Silencio.Pedir("paso", "paso_falso")) ProgramarFalso(s, volumen, false);
             }
             catch (System.Exception x) { Fallo("AlPisar", x); }
         }
@@ -251,7 +254,7 @@ namespace TheFog.Sonido
         class BucleVivo
         {
             public AudioSource fuente;
-            public float objetivo, hasta;
+            public float objetivo, hasta, nivel;            // nivel: el volumen propio, antes del director
         }
 
         class Tarea
@@ -335,6 +338,9 @@ namespace TheFog.Sonido
             capa2D = Plana("Capa pisada");
             ropa2D = Plana("Capa ropa");
             ropa2D.reverbZoneMix = 0.5f;                     // la ropa está pegada al cuerpo: poca sala
+
+            try { DirectorSilencio.Asegurar(this); }         // Hilo sonido y silencio: el director, al lado de la capa
+            catch (System.Exception x) { Fallo("Director de silencio", x); }
         }
 
         AudioSource Plana(string nombre)
@@ -541,7 +547,8 @@ namespace TheFog.Sonido
             // 3) Crujido de la estructura: solo en tablas o chapa, espaciado, en un punto de la sala (no en los pies).
             bool estructura = s == BosqueSonido.Superficie.Madera || s == BosqueSonido.Superficie.Metal
                               || espacio == EspacioAcustico.Cuartel || espacio == EspacioAcustico.CabinaTorre || espacio == EspacioAcustico.EscaleraTorre;
-            if (estructura && Time.time - ultimoCrujido > crujidoIntervaloMin * Random.Range(1f, 1.8f) && Random.value < probCrujido)
+            if (estructura && TheFog.Sonido.Silencio.FactorHueco > 0.95f       // Hilo sonido y silencio: nada en el hueco antes
+                && Time.time - ultimoCrujido > crujidoIntervaloMin * Random.Range(1f, 1.8f) && Random.value < probCrujido)
             {
                 ultimoCrujido = Time.time;
                 bool metal = espacio == EspacioAcustico.CabinaTorre || espacio == EspacioAcustico.EscaleraTorre || (s == BosqueSonido.Superficie.Metal && espacio != EspacioAcustico.Cuartel);
@@ -619,7 +626,8 @@ namespace TheFog.Sonido
             paradaEvaluada = true;
             int dados = pasosSeguidos;
             pasosSeguidos = 0;
-            if (dados >= 6 && PuedeFalso() && Random.value < ProbFalso(falsosProbParada)) ProgramarFalso(ultimaSuperficie, 0.5f, true);
+            if (dados >= 6 && PuedeFalso() && Random.value < ProbFalso(falsosProbParada) && TheFog.Sonido.Silencio.Pedir("paso", "paso_falso"))   // Hilo sonido y silencio
+                ProgramarFalso(ultimaSuperficie, 0.5f, true);
         }
 
         // ------------------------------------------------------------------ tareas con retraso y bucles
@@ -656,9 +664,11 @@ namespace TheFog.Sonido
                 var b = par.Value;
                 if (b == null || b.fuente == null) { sobran.Add(par.Key); continue; }
                 float o = Time.time >= b.hasta ? 0f : b.objetivo;
-                b.fuente.volume = Mathf.MoveTowards(b.fuente.volume, o, dt / 1.5f);
+                b.nivel = Mathf.MoveTowards(b.nivel, o, dt / 1.5f);
+                b.fuente.volume = b.nivel * TheFog.Sonido.Silencio.FactorBucle(par.Key);   // Hilo sonido y silencio: más bajos y con el hueco
+                if (o <= 0f && b.nivel <= 0.0001f) b.fuente.volume = 0f;
                 Apagar(b.fuente);
-                if (o <= 0f && b.fuente.volume <= 0.0001f)
+                if (o <= 0f && b.nivel <= 0.0001f)
                 {
                     Destroy(b.fuente.gameObject);
                     sobran.Add(par.Key);
