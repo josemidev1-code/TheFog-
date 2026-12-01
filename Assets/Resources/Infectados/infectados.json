@@ -44,7 +44,10 @@
     "retrasoMaxAparicion": 25.0,
     "banderaAlcanzado": "alcanzado_cazador",
     "muertesCandidatas": [ "cazador_noche", "exposicion_noche", "niebla_sin_linterna", "tarareo_monte", "camara03" ],
-    "muertePorDefecto": "cazador_noche"
+    "muertePorDefecto": "cazador_noche",
+    "muertesDentro": [ "infectado_dentro" ],
+    "muerteDentroPorDefecto": "infectado_dentro",
+    "luzBajaAlcanza": true
   },
   "sonidos": {
     "respiracion": [ "Audio/Inquietante/Cuerpos/respiracion_1", "Audio/Inquietante/Cuerpos/respiracion_2", "Audio/Inquietante/Cuerpos/respiracion_3" ],

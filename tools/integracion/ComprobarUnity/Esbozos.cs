@@ -603,6 +603,7 @@ namespace UnityEngine
     {
         public RuntimeAnimatorController runtimeAnimatorController; public Avatar avatar; public float speed; public bool applyRootMotion; public AnimatorCullingMode cullingMode;
         public bool isHuman; public AnimatorUpdateMode updateMode;
+        public AnimatorControllerParameter[] parameters = new AnimatorControllerParameter[0];   // Hilo infectados
         public void SetTrigger(string n) { }
         public void SetTrigger(int n) { }
         public void ResetTrigger(string n) { }
@@ -626,6 +627,7 @@ namespace UnityEngine
         public bool IsInTransition(int l) { return false; }
         public static int StringToHash(string s) { return 0; }
     }
+    public class AnimatorControllerParameter { public string name; public int nameHash; }   // Hilo infectados
     public enum AnimatorCullingMode { AlwaysAnimate, CullUpdateTransforms, CullCompletely }
     public enum AnimatorUpdateMode { Normal, AnimatePhysics, UnscaledTime }
     public struct AnimatorStateInfo { public float normalizedTime, length; public int shortNameHash, fullPathHash; public bool IsName(string n) { return false; } public bool loop; }

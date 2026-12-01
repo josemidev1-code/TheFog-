@@ -102,6 +102,11 @@ namespace TheFog.Infectados
         public List<string> muertesCandidatas = new List<string> { "cazador_noche", "exposicion_noche", "niebla_sin_linterna", "tarareo_monte", "camara03" };
         /// <summary>La que se enseña si ninguna candidata cumple sus condiciones.</summary>
         public string muertePorDefecto = "cazador_noche";
+        /// <summary>Lo mismo cuando le alcanza un infectado DENTRO de la cabaña (noche_ventana, «Esperar a que sea de día»).</summary>
+        public List<string> muertesDentro = new List<string> { "infectado_dentro" };
+        public string muerteDentroPorDefecto = "infectado_dentro";
+        /// <summary>Si es false, «Salir a echar gasolina» con un cazador en la puerta no mata (solo deja la bandera).</summary>
+        public bool luzBajaAlcanza = true;
 
         public float ProbabilidadOcasion(string ocasion)
         {

@@ -1,0 +1,140 @@
+using UnityEngine;
+
+namespace TheFog.Infectados
+{
+    /// <summary>
+    /// Lo que se oye de un cazador, que pesa más que lo que se ve (CALIDAD §3):
+    ///   · A lo suyo: respiración baja de vez en cuando, pasos arrastrando un pie si anda, y (etapa 3 o más) un tarareo
+    ///     lejano muy de tarde en tarde.
+    ///   · Mirada: silencio. Todo se corta. Los dos segundos de mirada son el miedo.
+    ///   · Transición: ropa mojada y un primer apoyo.
+    ///   · Carrera: apoyos de cuatro en cuatro, rápidos y desiguales (no del todo humano), y la ropa.
+    ///   · Retrocede: un roce y pasos que se alejan. Pierde el rastro: respiración, nada más.
+    /// Nada de golpes de música. Con la distancia y la niebla el sonido se apaga (filtro de paso bajo).
+    /// Los intervalos salen de un System.Random con la semilla del cazador.
+    /// </summary>
+    [RequireComponent(typeof(AudioSource))]
+    public class SonidoCazador : MonoBehaviour
+    {
+        AudioSource fuente;
+        AudioLowPassFilter filtro;
+        System.Random azar;
+        SonidosCazador s;
+        AudioClip[] respiracion, tarareo, pasosPie, apoyos, ropa, retroceso, unas, golpe;
+        float proxRespiracion, proxTarareo, proxPaso, proxApoyo;
+        int apoyoEnGrupo;
+        EstadoCazador anterior = EstadoCazador.Normal;
+        int etapa;
+
+        /// <summary>Lo deja CazadorInfectado cada fotograma.</summary>
+        [HideInInspector] public float niebla01;
+
+        public void Preparar(int semilla, int etapaInfectado)
+        {
+            azar = new System.Random(semilla);
+            etapa = etapaInfectado;
+            s = CargaInfectados.Sonidos;
+            fuente = GetComponent<AudioSource>();
+            fuente.playOnAwake = false;
+            fuente.loop = false;
+            fuente.spatialBlend = 1f;
+            fuente.rolloffMode = AudioRolloffMode.Linear;
+            fuente.minDistance = s.distanciaMin;
+            fuente.maxDistance = s.distanciaMax;
+            fuente.dopplerLevel = 0f;
+            fuente.volume = s.volumen;
+            filtro = GetComponent<AudioLowPassFilter>();
+            if (filtro == null) filtro = gameObject.AddComponent<AudioLowPassFilter>();
+            respiracion = CargaInfectados.Clips(s.respiracion);
+            tarareo = CargaInfectados.Clips(s.tarareo);
+            pasosPie = CargaInfectados.Clips(s.pasosPie);
+            apoyos = CargaInfectados.Clips(s.apoyos);
+            ropa = CargaInfectados.Clips(s.ropa);
+            retroceso = CargaInfectados.Clips(s.retroceso);
+            unas = CargaInfectados.Clips(s.unas);
+            golpe = CargaInfectados.Clips(s.golpePuerta);
+            proxRespiracion = Rango(2f, 6f);
+            proxTarareo = Rango(18f, 40f);
+        }
+
+        float Rango(float a, float b) { return a + (float)azar.NextDouble() * (b - a); }
+
+        AudioClip Uno(AudioClip[] l) { return l == null || l.Length == 0 ? null : l[azar.Next(l.Length)]; }
+
+        void Suena(AudioClip[] l, float volumen = 1f, float tono = 1f)
+        {
+            var c = Uno(l);
+            if (c == null || fuente == null) return;
+            fuente.pitch = tono;
+            fuente.PlayOneShot(c, volumen);
+        }
+
+        /// <summary>Un sonido suelto desde el cazador (la carga contra una puerta, las uñas).</summary>
+        public void Golpe() { Suena(golpe, 1f, Rango(0.9f, 1.0f)); }
+        public void Unas() { Suena(unas, 0.7f, Rango(1.1f, 1.3f)); }
+
+        /// <summary>Lo llama CazadorInfectado cada fotograma con el estado y la velocidad a la que va.</summary>
+        public void Actualizar(MaquinaCazador m, float velocidad, float distanciaADaniel, float dt)
+        {
+            if (fuente == null || azar == null) return;
+            // La niebla y la distancia apagan el sonido (dentro de la niebla el sonido se apaga).
+            float lejos = Mathf.Clamp01(distanciaADaniel / Mathf.Max(1f, s.distanciaMax));
+            filtro.cutoffFrequency = Mathf.Lerp(16000f, 900f, Mathf.Clamp01(lejos * 0.8f + niebla01 * 0.45f));
+
+            var e = m.Estado;
+            if (e != anterior)
+            {
+                if (e == EstadoCazador.Mirada || e == EstadoCazador.Alcanzado) fuente.Stop();     // silencio
+                if (e == EstadoCazador.Carrera) { Suena(ropa, 0.8f); proxApoyo = 0.12f; apoyoEnGrupo = 0; }
+                if (e == EstadoCazador.Retrocede) Suena(retroceso, 0.7f);
+                anterior = e;
+            }
+
+            switch (e)
+            {
+                case EstadoCazador.Normal:
+                case EstadoCazador.PierdeRastro:
+                    proxRespiracion -= dt;
+                    if (proxRespiracion <= 0f) { Suena(respiracion, 0.55f, Rango(0.85f, 0.95f)); proxRespiracion = Rango(5f, 11f); }
+                    if (velocidad > 0.1f)
+                    {
+                        proxPaso -= dt;
+                        if (proxPaso <= 0f) { Suena(pasosPie, 0.6f, Rango(0.9f, 1.0f)); proxPaso = Rango(1.05f, 1.35f); }
+                    }
+                    if (etapa >= 3 && e == EstadoCazador.Normal && distanciaADaniel > 12f)
+                    {
+                        proxTarareo -= dt;
+                        if (proxTarareo <= 0f) { Suena(tarareo, 0.35f); proxTarareo = Rango(25f, 50f); }
+                    }
+                    break;
+
+                case EstadoCazador.Carrera:
+                    if (m.EnTransicion) break;
+                    proxApoyo -= dt;
+                    if (proxApoyo <= 0f)
+                    {
+                        // Cuatro apoyos desiguales y una pausa: mano, mano, pie… pie. Más deprisa cuanto más corre.
+                        Suena(apoyos, 0.9f, Rango(1.0f, 1.15f));
+                        apoyoEnGrupo = (apoyoEnGrupo + 1) % 4;
+                        float ritmo = Mathf.Clamp(6.2f / Mathf.Max(1f, velocidad), 0.7f, 1.6f);
+                        float hueco;
+                        switch (apoyoEnGrupo)
+                        {
+                            case 1: hueco = 0.07f; break;
+                            case 2: hueco = 0.12f; break;
+                            case 3: hueco = 0.05f; break;
+                            default: hueco = 0.21f; break;
+                        }
+                        proxApoyo = hueco * ritmo + Rango(-0.01f, 0.02f);
+                        if (apoyoEnGrupo == 0 && azar.NextDouble() < 0.25) Suena(ropa, 0.4f);
+                    }
+                    break;
+
+                case EstadoCazador.Retrocede:
+                    proxPaso -= dt;
+                    if (proxPaso <= 0f) { Suena(pasosPie, 0.45f, Rango(0.95f, 1.05f)); proxPaso = Rango(0.5f, 0.7f); }
+                    break;
+            }
+        }
+    }
+}

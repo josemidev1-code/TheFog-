@@ -198,7 +198,7 @@ namespace TheFog.Infectados
             var v = string.IsNullOrEmpty(ultimoFuera) ? null : e.Vecino(ultimoFuera);
             if (v == null || v.estado != "infectado") return;
             // Daniel sale del cuadro de luz para llegar al generador: de noche, fuera, sin luz cálida.
-            if (EtapasCaza.PuedeCazar(v.Etapa, Situacion.NocheFuera(false), reglas)) Alcanza(e, v.id, "luz_baja");
+            if (reglas.luzBajaAlcanza && EtapasCaza.PuedeCazar(v.Etapa, Situacion.NocheFuera(false), reglas)) Alcanza(e, v.id, "luz_baja");
         }
 
         void SalirAlGenerador(EstadoPartida e)
