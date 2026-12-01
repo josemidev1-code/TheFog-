@@ -1,0 +1,350 @@
+{
+ "version": 1,
+ "escenaPueblo": "Valdara",
+ "escenaCabana": "Bosque",
+ "paradasConLuz": 3,
+ "segundosTrasCampana": 120.0,
+ "luzPorParada": [
+  1.0,
+  0.94,
+  0.86,
+  0.74
+ ],
+ "confirmarSegundos": 6.0,
+ "maxEventosViaje": 2,
+ "cartasDelMotorEnPueblo": true,
+ "primeraCartaPueblo": 40.0,
+ "entreCartasPueblo": 55.0,
+ "anclas": [
+  {
+   "clave": "estufa",
+   "nombres": [
+    "oven_003",
+    "oven",
+    "Prop_oven"
+   ]
+  },
+  {
+   "clave": "furgoneta",
+   "nombres": [
+    "Coche",
+    "Furgoneta"
+   ]
+  }
+ ],
+ "familias": [
+  {
+   "id": "tele_dia",
+   "variantes": [
+    "tele_dia"
+   ],
+   "origen": "LA TELE",
+   "momentos": [
+    "manana"
+   ],
+   "ancla": "tele",
+   "auto": "inicio",
+   "continuaciones": [
+    "tele_dia_resto"
+   ],
+   "dias": [
+    1,
+    2,
+    3
+   ],
+   "ninguna": [
+    "cuenta:c_apago_tele>=3"
+   ],
+   "rotulo": "rotulo_tele",
+   "sonido": "sintonia"
+  },
+  {
+   "id": "manana_puerta",
+   "variantes": [
+    "manana_puerta_aranazos",
+    "manana_puerta_fred",
+    "manana_puerta_manta_doblada",
+    "manana_puerta_manta_monte",
+    "manana_puerta_huellas",
+    "manana_puerta_escarcha"
+   ],
+   "origen": "EL PORCHE",
+   "momentos": [
+    "manana"
+   ],
+   "ancla": "puerta",
+   "pensamiento": [
+    "manana_puerta_escarcha"
+   ],
+   "absorbe": [
+    "manana_huellas"
+   ],
+   "sonido": "puerta"
+  },
+  {
+   "id": "tarea_generador",
+   "variantes": [
+    "tarea_generador"
+   ],
+   "origen": "EL CUARTEL",
+   "momentos": [
+    "manana",
+    "tarde"
+   ],
+   "ancla": "generador",
+   "auto": "salida",
+   "reabre": [
+    {
+     "carta": "tarea_generador",
+     "opcion": 2
+    }
+   ],
+   "rotulo": "rotulo_generador",
+   "sonido": "papel"
+  },
+  {
+   "id": "tarea_estufa",
+   "variantes": [
+    "tarea_estufa"
+   ],
+   "origen": "EL CUARTEL",
+   "momentos": [
+    "manana",
+    "tarde"
+   ],
+   "ancla": "estufa",
+   "unaVezDia": true,
+   "alguna": [
+    {
+     "condiciones": [
+      "recurso:lena<=2"
+     ]
+    },
+    {
+     "condiciones": [
+      "ocupantes>=1"
+     ]
+    }
+   ],
+   "rotulo": "rotulo_estufa",
+   "sonido": "papel"
+  },
+  {
+   "id": "furgo_voz",
+   "variantes": [
+    "furgo_voz_fred",
+    "furgo_voz_pilar",
+    "furgo_voz_matias",
+    "furgo_voz_elena"
+   ],
+   "momentos": [
+    "ida",
+    "vuelta"
+   ],
+   "pensamiento": [
+    "furgo_voz_fred",
+    "furgo_voz_pilar",
+    "furgo_voz_matias",
+    "furgo_voz_elena"
+   ],
+   "sigue": [
+    {
+     "variante": "furgo_voz_elena",
+     "familia": "furgo_bulto"
+    }
+   ],
+   "sonido": "voz"
+  },
+  {
+   "id": "furgo_radio_sola",
+   "variantes": [
+    "furgo_radio_sola"
+   ],
+   "momentos": [
+    "ida"
+   ],
+   "unaVezPartida": true,
+   "sonido": "radio"
+  },
+  {
+   "id": "furgo_bulto",
+   "variantes": [
+    "furgo_bulto_oveja",
+    "furgo_bulto_hombre",
+    "furgo_bulto_nada"
+   ],
+   "momentos": [
+    "ida",
+    "vuelta"
+   ],
+   "porSemilla": true,
+   "condiciones": [
+    "niebla>=1"
+   ],
+   "probabilidad": 0.25,
+   "porNiebla": 0.12,
+   "unaVezPartida": true,
+   "sonido": "bulto"
+  },
+  {
+   "id": "furgo_control",
+   "variantes": [
+    "furgo_control_cojea",
+    "furgo_control_lata",
+    "furgo_control"
+   ],
+   "momentos": [
+    "vuelta"
+   ],
+   "dias": [
+    3
+   ],
+   "sonido": "control"
+  },
+  {
+   "id": "tarde_campana",
+   "variantes": [
+    "tarde_campana"
+   ],
+   "origen": "VALDARA",
+   "momentos": [
+    "pueblo"
+   ],
+   "auto": "campana",
+   "dias": [
+    1,
+    2
+   ],
+   "pensamiento": [
+    "tarde_campana"
+   ],
+   "sonido": "campana"
+  },
+  {
+   "id": "tarde_campana_silencio",
+   "variantes": [
+    "tarde_campana_silencio"
+   ],
+   "origen": "VALDARA",
+   "momentos": [
+    "pueblo"
+   ],
+   "auto": "campana",
+   "dias": [
+    3
+   ],
+   "pensamiento": [
+    "tarde_campana_silencio"
+   ],
+   "sonido": "silencio"
+  },
+  {
+   "id": "tarde_ultima_parada",
+   "variantes": [
+    "tarde_ultima_parada"
+   ],
+   "origen": "VALDARA",
+   "momentos": [
+    "pueblo"
+   ],
+   "auto": "tras_campana",
+   "sonido": "papel"
+  }
+ ],
+ "rasgosRespaldo": [
+  {
+   "id": "caso_tele",
+   "valores": [
+    "ganado",
+    "desaparecido",
+    "nube"
+   ]
+  }
+ ],
+ "textos": [
+  {
+   "clave": "pie_opciones",
+   "texto": "[número] elegir     [W] [S] mover     [E] decidir"
+  },
+  {
+   "clave": "pie_seguir",
+   "texto": "[E] seguir"
+  },
+  {
+   "clave": "mision_manana_titulo",
+   "texto": "La mañana"
+  },
+  {
+   "clave": "mision_manana_detalle",
+   "texto": "A la furgoneta, cuando esté todo"
+  },
+  {
+   "clave": "mision_pueblo_titulo",
+   "texto": "Valdara"
+  },
+  {
+   "clave": "mision_pueblo_detalle",
+   "texto": "Volver antes de que se vaya la luz"
+  },
+  {
+   "clave": "mision_pueblo_noche",
+   "texto": "Volver a la furgoneta"
+  },
+  {
+   "clave": "mision_vuelta_titulo",
+   "texto": "El cuartel"
+  },
+  {
+   "clave": "mision_vuelta_detalle",
+   "texto": "Entrar antes de que cierre la noche"
+  },
+  {
+   "clave": "rotulo_tele",
+   "texto": "encender la tele"
+  },
+  {
+   "clave": "rotulo_generador",
+   "texto": "mirar el bidón"
+  },
+  {
+   "clave": "rotulo_estufa",
+   "texto": "mirar la estufa"
+  },
+  {
+   "clave": "rotulo_furgoneta",
+   "texto": "subir a la furgoneta"
+  },
+  {
+   "clave": "rotulo_furgoneta_arrancar",
+   "texto": "arrancar · bajar a Valdara"
+  },
+  {
+   "clave": "rotulo_furgoneta_volver",
+   "texto": "arrancar · volver al cuartel"
+  },
+  {
+   "clave": "furgo_confirmar",
+   "texto": "Si arranco, la mañana se queda aquí."
+  },
+  {
+   "clave": "furgo_confirmar_vuelta",
+   "texto": "Si arranco, lo que no haya visto hoy se queda sin ver."
+  },
+  {
+   "clave": "furgo_hoy_no",
+   "texto": "Hoy ya he bajado."
+  },
+  {
+   "clave": "furgo_no_es_hora",
+   "texto": "A estas horas no se baja al pueblo."
+  },
+  {
+   "clave": "pueblo_noche",
+   "texto": "Se ha hecho de noche. Aquí. Conmigo en la calle."
+  },
+  {
+   "clave": "vuelta_de_noche",
+   "texto": "El porche está a cuarenta pasos. De noche son más."
+  }
+ ]
+}
