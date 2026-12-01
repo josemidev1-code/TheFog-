@@ -39,6 +39,9 @@ fallos, avisos = [], []
 
 def condicion_ok(c, dialogo):
     s = c.strip()
+    # Alternativas del hilo caminos: «a|b» (basta una) y «a&b» (las dos).
+    if "|" in s: return all(condicion_ok(x, dialogo) for x in s.split("|"))
+    if "&" in s: return all(condicion_ok(x, dialogo) for x in s.split("&"))
     neg = s.startswith("!")
     if neg: s = s[1:]
     if dialogo and s.startswith("contexto:"):
@@ -86,7 +89,7 @@ def frases(texto):
 
 def banderas_de(conds):
     r = set()
-    for c in conds or []:
+    for c in [x for y in (conds or []) for x in re.split(r"[|&]", y)]:
         s = c.strip().lstrip("!")
         if s.startswith("contexto:"): continue
         m = re.match(r"(bandera|pieza|cuenta|carta|medida|recurso|vecino|rasgo|testigo):(%s)" % ID, s)
