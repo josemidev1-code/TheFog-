@@ -13,8 +13,8 @@ tres días con el motor real). No se ha abierto en Play ni una vez.
 | Viaje en furgoneta en negro con sonido (`ViajeFurgoneta`) | sí | sí | composición de 4.500 viajes | no |
 | Enganche con el bosque y el motor (`EngancheCabana`, parte de `BosqueJuego`) | sí | sí | — | no |
 | Estancia en Valdara (`EstanciaValdara`) | sí | sí | — (su reloj, `DiaValdara`, sí) | no |
-| Cartas de Sofía (escritorio) | ver apartado 7 | | | no |
-| Pasado de Daniel (diez objetos y «Cosas que no cuento») | ver apartado 7 | | | no |
+| Cartas de Sofía (escritorio: `EscritorioCabana`, `HojaCabana`, `escritorio.json`) | sí | sí | efectos y validación | no |
+| Pasado de Daniel (diez objetos, «Cosas que no cuento», frases de `tarea_generador` y `furgo_voz`) | sí | sí | efectos y validación | no |
 
 ## 1. Qué hace
 
@@ -64,11 +64,20 @@ cabaña → noche encerrado.
    furgoneta». A la vuelta, «El porche está a cuarenta pasos. De noche son más.»
 10. Prueba automática del bosque (`THE FOG → Bosque → 4`): no baja al pueblo (pone `CabanaSinViaje`); debe seguir
     pasando como antes.
-11. Sin Unity: `bash tools/cabana/comprobar.sh 300` (debe acabar en `TODO BIEN`).
+11. Escritorio (cualquier mañana, tarde o noche de los días): mirar la lata, la libreta, el sobre y la casete sobre el
+    escritorio de la radio; leer una carta (sin imágenes, sale sobre papel; en el borrador se tienen que leer los
+    tachados). Leer las tres de Sofía: aviso de entrada nueva en el diario. Echar el sobre a la estufa: desaparece.
+    Poner la casete con el generador parado: la opción sale apagada.
+12. Cosas de Daniel: petate (detrás de la puerta), cajón del escritorio, manual (librería), mochila, postal junto a la
+    ventana, cartera y despertador (mesilla), tubo (encima de la cómoda), maleta (asomando bajo la cama). Cada una dice
+    su frase. Abrir el diario (J): la última hoja es «Cosas que no cuento», con renglones rellenos por lo mirado.
+    **Comprobar que cada punto queda donde debe y no dentro de otro mueble** (si queda dentro, el rayo coge el mueble):
+    las posiciones están en `escritorio.json` (`local`, coordenadas de la cabaña) y se pueden corregir sin tocar código.
+13. Sin Unity: `bash tools/cabana/comprobar.sh 300` (debe acabar en `TODO BIEN`).
 
 ## 3. Archivos tocados
 
-Propios: `Assets/Scripts/Cabana/` (todo), `Assets/Resources/Cabana/` (`cabana.json`, `viaje.json`), las 25 cartas de
+Propios: `Assets/Scripts/Cabana/` (todo), `Assets/Resources/Cabana/` (`cabana.json`, `viaje.json`, `escritorio.json`), las 25 cartas de
 `Assets/Resources/Cartas/` de los grupos B, C y E y `furgo_voz_solo.json`, `tools/cabana/`.
 
 Compartidos, con el comentario `// Hilo cabaña:` y lo mínimo:
@@ -142,7 +151,45 @@ de otra manera, `PuenteGramatica.Cuenta` le pregunta a él primero.
 
 ## 7. Cartas de Sofía y pasado de Daniel
 
-En curso (pasos 3 y 4 del encargo). Se completa este apartado al terminar.
+Diseño en la rama `claude/guion` (`CARTAS_SOFIA.md`, `PASADO_DANIEL.md`). Datos en
+`Assets/Resources/Cabana/escritorio.json`; código en `EscritorioCabana.cs` (parte de `BosqueJuego`), `HojaCabana.cs` y
+`Nucleo/DatosEscritorio.cs`. Solo durante los días (después del prólogo, para no tocar su recorrido ni su prueba).
+
+**Las cartas.** El texto de las cinco cartas y de la casete está copiado tal cual del guion (generado desde el
+markdown: solo se han juntado los renglones que el markdown partía a 120 columnas). Lo tachado va entre `~~` y en
+pantalla se escribe y se raya, así que se lee. Cada carta sale sobre su imagen 2D (`Resources/Retratos/<id>`) con la
+transcripción al lado; si falta la imagen, sobre la hoja de papel del juego (`UI/papel`).
+
+| Objeto | Dónde (punto sin malla) | Qué hace |
+|---|---|---|
+| Lata | Escritorio | Elegir carta 1, 3 o 4 (por su fecha), la foto de la feria o cerrarla. Leer pone `leyo_sofia_<n>`; la 4, `medida:animo-1` solo la primera vez (`si(!bandera:leyo_sofia_4):…`). Con las tres leídas, la línea «Tiene razón en casi todo. En el casi me he venido a vivir.» entra en el diario |
+| Foto de la feria | Dentro de la lata | Las opciones de `alu_foto`: «Guardarla con la otra» (`dos_fotos`) · «Romperla» (`rompio_foto`) · «[Dejarla boca abajo]» (`foto_boca_abajo`). Guardada o rota, ya no está en la lata |
+| Libreta | Escritorio | El borrador (carta 2): `leyo_borrador` |
+| Sobre cerrado | Escritorio, al fondo | «Abrirlo y leerlo» (`abrio_carta5`, `animo+1`; luego se relee) · «Dejarlo donde está» (sigue ahí cada mañana) · «Echarlo a la estufa» (`carta_quemada`, `animo-1`; desaparece) |
+| Casete | Junto a la radio | La etiqueta y «Poner la casete» (solo con corriente): `oyo_cinta`, `animo+1` la primera vez; la voz de Sofía si existe `Audio/Cabana/cinta_sofia`, y si no, su frase escrita |
+
+La posdata (apartado 5) es de los hilos `animo` y `guardado-menu`: quedan puestas las banderas que lee
+(`abrio_carta5`, `carta_quemada`, `leyo_sofia_*`, `oyo_cinta`…). Las opciones «¿Me echas esto en un buzón?» de D13 y
+D14 son de `valdara-degrada`; deben comprobar `!bandera:carta_quemada`.
+
+**El pasado de Daniel.** Los diez objetos del apartado 3, cada uno con su frase exacta (lo que dice Daniel, como
+pensamiento) y, si es un papel, la hoja con lo que pone. Banderas: petate `d_mili` · postales `d_postales` y
+`d_respira` (hoja con las de 1979 y 1986) · foto escolar en el manual `d_juli` · giro en la cartilla `d_padre` ·
+postal de su madre `d_madre` y `d_padre` · finiquito en la cartera `d_puesto` · tubo del título `d_titulo` · maleta
+`d_titulo` · despertador `d_noche`; mirado una vez, el mismo punto abre la tapa: billete `d_marcha`.
+Frases sueltas de mis eventos: «He dejado un puesto una vez. Una.» (`tarea_generador`, «Aguantar hasta la noche»,
+`d_puesto`) y «Mi madre dice que conduzco como él. No sé cómo conducía él.» (`furgo_voz` cuando va solo, la primera vez,
+`d_padre`). Cada una sale una sola vez.
+
+**«Cosas que no cuento».** Hoja al final del diario (se mantiene la última aunque entren entradas nuevas), con diez
+renglones en blanco. Cuando se sabe un hecho, su renglón se rellena y la hoja queda como no leída. El guion no dice qué
+frase va en cada renglón; he puesto una frase del propio guion para cada hecho (la del objeto o la frase suelta; para
+`d_madre`, «Bajo tierra ya tuvimos bastante.», de la postal). **Pido al coordinador que lo revise.**
+
+**Decisiones de sitio que el guion no fija** (para revisar): la cartilla militar va en la mochila; la cartera, en la
+mesilla (ojo: `alu_foto` dice que Daniel la lleva encima); el título, encima de la cómoda que hace de ropero mientras
+no haya armario; la maleta asoma por el lado del cuarto de la cama. Las dos hojas «que empiezan igual» bajo el
+borrador no tienen texto en el guion: no se enseñan.
 
 ## 8. Lo que no he podido comprobar y lo que queda
 
@@ -153,4 +200,8 @@ En curso (pasos 3 y 4 del encargo). Se completa este apartado al terminar.
 - Valdara no tiene interfaz propia: `EstanciaValdara` pinta lo mínimo (misión, rótulo de la furgoneta, lo que piensa
   Daniel) y las cartas con la pantalla del hilo de integración.
 - Textos de servicio nuevos que pido al coordinador que revise: «Todavía no.» (`furgo_aun_no`, la furgoneta antes de
-  tiempo) y los rótulos «[E] …» de los objetos del escritorio.
+  tiempo), los rótulos «[E] …» de los objetos, los títulos pequeños de las hojas («Postales», «Finiquito», «Coche de
+  línea»…) y las opciones de la lata, que son las fechas de las cartas.
+- Los puntos del escritorio y de las cosas de Daniel son cajas de colisión sin malla colocadas a ojo con las
+  coordenadas del constructor: nadie las ha visto. Si una cae dentro de un mueble con su propia acción (la cama, la
+  radio), el jugador no podrá mirarla.
