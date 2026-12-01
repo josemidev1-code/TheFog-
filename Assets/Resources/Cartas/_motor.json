@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "reglas": {
+    "dias": 5,
+    "capacidadCuartel": 4,
+    "capacidadTorre": 2,
+    "cartasManana": 1,
+    "cartasDia": 1,
+    "cartasTarde": 1,
+    "cartasNoche": 1,
+    "cartasMadrugada": 0,
+    "gasolina": 4,
+    "pilas": 3,
+    "lena": 4,
+    "comida": 8,
+    "mantas": 3,
+    "dosis": 0,
+    "dosisMaximas": 2,
+    "nieblaInicial": 1,
+    "probSano": 0.45,
+    "probExpuesto": 0.35,
+    "alMenosUnInfectado": true,
+    "visitantesMin": 1,
+    "visitantesMax": 3,
+    "diaSegundoVisitante": 3,
+    "nieblaVisitanteExtra": 3,
+    "probVisitanteAzar": 0.25,
+    "comprobacionesPorVisitante": 2,
+    "factorVisitaEnfermo": 1.5,
+    "gasolinaTorrePorNoche": 1,
+    "lenaPorNoche": 1,
+    "personasPorRacion": 2,
+    "probSanoAExpuesto": 0.08,
+    "probExpuestoAInfectado": 0.1,
+    "probExpuestoAInfectadoNiebla": 0.06,
+    "factorManta": 0.5,
+    "factorRechazado": 1.5,
+    "probRecuperarConCalor": 0.5,
+    "probEmpeorarConCalor": 0.5,
+    "gravedadIncidente": 3,
+    "gravedadSeVa": 3,
+    "exposicionSinLena": 1,
+    "exposicionSalidaNiebla": 1,
+    "nieblaSalidaPeligrosa": 3,
+    "exposicionSintoma": 8,
+    "exposicionNoFiable": 6,
+    "animoInicial": 7,
+    "animoPorNoche": 0,
+    "animoCompania": 0,
+    "animoSolo": 1,
+    "animoAislado": 1,
+    "animoLuzYEstufa": 1,
+    "animoMuerte": 2,
+    "animoMuyBajo": 2
+  },
+  "textos": [
+    {
+      "clave": "dia_1",
+      "texto": "Jueves, 12 de noviembre de 1987"
+    },
+    {
+      "clave": "dia_2",
+      "texto": "Viernes, 13 de noviembre"
+    },
+    {
+      "clave": "dia_3",
+      "texto": "Sábado, 14 de noviembre"
+    },
+    {
+      "clave": "dia_4",
+      "texto": "Domingo, 15 de noviembre"
+    },
+    {
+      "clave": "dia_5",
+      "texto": "Lunes, 16 de noviembre"
+    },
+    {
+      "clave": "fase_manana",
+      "texto": "Mañana"
+    },
+    {
+      "clave": "fase_dia",
+      "texto": "Día"
+    },
+    {
+      "clave": "fase_tarde",
+      "texto": "Tarde"
+    },
+    {
+      "clave": "fase_noche",
+      "texto": "Noche"
+    },
+    {
+      "clave": "fase_madrugada",
+      "texto": "Madrugada"
+    },
+    {
+      "clave": "puerta_abrir",
+      "texto": "Quito el pestillo. {0} entra sin decir nada y se queda junto a la estufa."
+    },
+    {
+      "clave": "puerta_a_la_torre",
+      "texto": "En el cuartel ya no cabe nadie. Subo a {0} a la torre. Allí hay corriente y dos catres."
+    },
+    {
+      "clave": "puerta_manta",
+      "texto": "Le paso una manta por el ventanuco. {0} la coge. No da las gracias. Tampoco se va."
+    },
+    {
+      "clave": "puerta_no_abrir",
+      "texto": "No abro. {0} espera un rato largo en el porche. Luego oigo los pasos alejarse."
+    },
+    {
+      "clave": "puerta_cuartel_lleno",
+      "texto": "No queda sitio. Ni en el cuartel ni en la torre."
+    },
+    {
+      "clave": "madrugada_torre_ok",
+      "texto": "El generador ha tirado toda la noche. La luz de la torre sigue encendida."
+    },
+    {
+      "clave": "madrugada_torre_parada",
+      "texto": "Me despierta el silencio. El generador se ha quedado seco. Sin el zumbido, la casa cruje como un barco. La torre está a oscuras."
+    },
+    {
+      "clave": "madrugada_sin_lena",
+      "texto": "No queda leña. La estufa se apagó de madrugada. En la esquina de la cocina, la mancha de humedad ha crecido. Tiene puntos negros."
+    },
+    {
+      "clave": "madrugada_hambre",
+      "texto": "No hay nada que comer. Me acuesto con el estómago vacío."
+    },
+    {
+      "clave": "madrugada_hambre_varios",
+      "texto": "No llega la comida para todos. Nadie se queja en voz alta."
+    },
+    {
+      "clave": "madrugada_incidente",
+      "texto": "Me despierta el frío. La puerta está abierta de par en par y la niebla entra a ras de suelo, amarilla, hasta la estufa. {0} no está. En el barro del porche, pisadas descalzas. Van despacio. Van hacia la mina."
+    },
+    {
+      "clave": "madrugada_etapa2_dentro",
+      "texto": "{0} ha pasado la noche junto a la ventana. Mira hacia Las Peñas. Le hablo y contesta lo mismo que ayer, con las mismas palabras."
+    },
+    {
+      "clave": "madrugada_etapa3_dentro",
+      "texto": "A las cuatro oigo tararear. {0} está de pie en medio de la cocina, a oscuras, con la cabeza ladeada. No sé cuánto tiempo lleva así."
+    },
+    {
+      "clave": "madrugada_se_fue",
+      "texto": "Salcedo, por la emisora: la casa de {0} tiene la puerta abierta y la mesa puesta. Nadie. «Cambio.» Tarda en decirlo."
+    },
+    {
+      "clave": "madrugada_pierna",
+      "texto": "Me levanto con un dolor sordo en la pierna. No me he dado ningún golpe. La piel está fría al tacto."
+    },
+    {
+      "clave": "madrugada_niebla_0",
+      "texto": "Al amanecer no hay niebla. Se ve el pueblo entero, las chimeneas, la torre de la iglesia. Ninguna chimenea echa humo."
+    },
+    {
+      "clave": "madrugada_niebla_1",
+      "texto": "Niebla en el fondo del valle, quieta como agua de pozo. Aquí arriba se respira."
+    },
+    {
+      "clave": "madrugada_niebla_2",
+      "texto": "La niebla llega al sendero. Es de un gris amarillento, sucio. Los postes del tendido se pierden a partir del tercero."
+    },
+    {
+      "clave": "madrugada_niebla_3",
+      "texto": "La niebla rodea la casa a la altura de las rodillas. Se mete por debajo de la puerta. Desde el porche no se ve la torre, solo se oye."
+    },
+    {
+      "clave": "madrugada_niebla_4",
+      "texto": "La niebla se pega a los cristales. La linterna rebota en ella como en una pared. Dentro de casa huele a tierra mojada."
+    },
+    {
+      "clave": "madrugada_niebla_5",
+      "texto": "No se ve la barandilla del porche. Las cámaras enseñan un verde sucio. No se oye nada: ni pájaros, ni el río."
+    }
+  ],
+  "diario": [
+    {
+      "id": "abuelo_cartas",
+      "fecha": "Casa del abuelo",
+      "texto": "Cartas de la mina en el escritorio. Nóminas, un aviso de Vértice por «ausencias». Ninguna personal. Ni una mía."
+    },
+    {
+      "id": "abuelo_cuaderno",
+      "fecha": "Cuaderno del abuelo",
+      "texto": "Letra de capataz. Caudales de aire, horas, galerías. La 7 subrayada dos veces. Al margen: «Si paran los extractores, baja.» No dice qué."
+    },
+    {
+      "id": "elena_1979",
+      "fecha": "Lo que dijo Elena",
+      "texto": "Marzo del 79. Tres certificados de grisú que firmó sin ver los cuerpos. Me lo ha dicho sin mirarme. Luego ha cortado la emisora."
+    },
+    {
+      "id": "voz_canal5",
+      "fecha": "Parte de incidencias",
+      "texto": "Canal 5, noche. Voz de hombre, sin indicativo: «Mantenga la corriente. No interrumpan.» Lo he apuntado con la hora. No sé a quién dárselo."
+    },
+    {
+      "id": "camara_vertice",
+      "fecha": "Parte de incidencias",
+      "texto": "Cámara 01. Un todoterreno sin luces sube al camino de la mina. Cuatro hombres bajan cajas. Ninguno lleva casco de Vértice. Todos llevan mascarilla."
+    },
+    {
+      "id": "daniel_pierna",
+      "fecha": "Sin fecha",
+      "texto": "Me duele la pierna. Un dolor sordo, por dentro, como cuando cambia el tiempo. No le he dicho nada a nadie."
+    },
+    {
+      "id": "parte_verdad",
+      "fecha": "Parte de incidencias",
+      "texto": "Lo he escrito todo. Las horas, la voz del canal 5, las cajas. Si alguien lo lee, que sepa que lo vi."
+    },
+    {
+      "id": "carta_sofia",
+      "fecha": "Carta sin sello",
+      "texto": "Le he escrito a Sofía. Del tiempo y del pueblo. Lo demás no se escribe. El sobre está en la mesa, sin sello, apoyado en el bote de los lápices."
+    },
+    {
+      "id": "fred_julian",
+      "fecha": "Fred",
+      "texto": "Fred busca a su hijo. Julián, turno de noche en Vértice. No volvió el miércoles. Fred dice que la mina no se lo ha tragado. Lo dice como quien reza."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "salcedo_jeeps",
+  "tipo": "radio",
+  "titulo": "Luces sin luces",
+  "tipoDecision": "identidad",
+  "fases": [
+    "tarde",
+    "noche"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 18,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Salcedo, por la emisora. Ya no dice «cabo». «Esta madrugada han subido dos Land Rover por el camino de la mina. Sin luces. Uno llevaba algo tapado con lona.»\n\nUna pausa larga. «¿Qué ve tu cámara uno, Daniel?»\n\nSe le ha escapado el tú.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:dije_sin_novedad"
+      ],
+      "texto": "«El jueves me dijiste sin novedad. ¿Seguimos sin novedad?»"
+    },
+    {
+      "condiciones": [
+        "bandera:salcedo_sabe_lampara"
+      ],
+      "texto": "«Lo de la lámpara del chico de Fred lo tengo apuntado. No sé a quién dárselo.»"
+    },
+    {
+      "condiciones": [
+        "bandera:eco_salcedo_llamo"
+      ],
+      "texto": "«Esta vez contesta, haz el favor.»"
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Contarle lo que he visto",
+      "condiciones": [
+        "medida:verdad>=2"
+      ],
+      "efectos": [
+        "medida:lealtad_pueblo+2",
+        "medida:verdad+1",
+        "medida:animo+1",
+        "bandera:conto_salcedo"
+      ],
+      "resultado": "Se lo cuento todo, en orden. Salcedo no interrumpe. Al final: «Recibido.» Y luego, más bajo: «Gracias.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "«Niebla. Solo niebla»",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_vertice+1",
+        "bandera:mintio_salcedo"
+      ],
+      "resultado": "«Recibido.» No me cree. Lo sé porque no dice «cambio».",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No decir nada]",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo-1",
+        "bandera:callo_salcedo"
+      ],
+      "resultado": "Dejo el micrófono en la mesa. «¿Torre? ¿Daniel?» Lo oigo tres veces. Luego corta.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Emisora. Al fondo de la voz de Salcedo, la sirena del ayuntamiento probándose, desafinada.",
+  "ambiente": "Torre con poca luz. En el monitor de la cámara 01, niebla a media altura.",
+  "alucinacion": false,
+  "nota": "Identidad: qué cuenta Daniel y a quién. Alimenta lealtad_pueblo / lealtad_vertice."
+}

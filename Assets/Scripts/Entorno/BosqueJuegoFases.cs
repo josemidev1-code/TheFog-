@@ -1,4 +1,5 @@
 using System.Collections;
+using TheFog.Dialogo;   // Hilo diálogos: DialogoResultado en Final
 using UnityEngine;
 
 namespace TheFog.Entorno
@@ -46,6 +47,7 @@ namespace TheFog.Entorno
         IEnumerator Start()
         {
             bloqueado = true;
+            Seguro(PrepararPartida);   // Hilo integración: el motor de partida, antes de que la conversación con Fred aplique efectos
             tAyuda = Time.unscaledTime + 16f;
             proximaRama = Time.time + 25f;
             Seguro(() => Corriente(true, false));
@@ -866,7 +868,7 @@ namespace TheFog.Entorno
         /// Fin de la primera entrega. Con lo de Fred ya decidido, la imagen se va a negro despacio y la tarjeta dice lo
         /// que pasó; sin decidir (solo llega aquí una red por tiempo), el corte seco de antes.
         /// </summary>
-        IEnumerator Final()
+        IEnumerator Final(DialogoResultado rama = null)
         {
             if (finalizando) yield break;
             finalizando = true;
@@ -877,7 +879,7 @@ namespace TheFog.Entorno
             if (monitor != null) CerrarMonitor();
             if (ui.Abierto != BosqueInterfaz.Modal.Ninguno) ui.Cerrar();
             string hora = HoraTexto();
-            bool decidido = decisionFred != DecisionFred.Pendiente;
+            bool decidido = decisionFred != DecisionFred.Pendiente || rama != null;
             if (decidido) yield return Fundido(ui.negro, 1f, 2.2f);
             else
             {
@@ -899,7 +901,16 @@ namespace TheFog.Entorno
             string cuerpo = decisionFred == DecisionFred.Acogido ? BosqueGuion.FinAcogido
                           : decisionFred == DecisionFred.Manta ? BosqueGuion.FinManta
                           : decisionFred == DecisionFred.Rechazado ? BosqueGuion.FinRechazado : BosqueGuion.FinCuerpo;
-            ui.Tarjeta(BosqueGuion.FinTitulo, string.Format(cuerpo, hora), BosqueGuion.FinPie);
+            ui.Tarjeta(TituloFinal(rama), rama == null ? string.Format(cuerpo, hora) : CuerpoFinal(rama, hora),
+                PieSiSigue() ?? PieFinal(rama));
+            if (rama != null) SeguirConLosDias(rama.final, DialogoFred);
+            else
+            {
+                string salida = decisionFred == DecisionFred.Acogido ? "abrir"
+                              : decisionFred == DecisionFred.Manta ? "manta"
+                              : decisionFred == DecisionFred.Rechazado && !sinContestar ? "rechazado" : null;
+                SeguirConLosDias(salida, "fred_porche_escena");
+            }
         }
     }
 }

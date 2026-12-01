@@ -1,0 +1,81 @@
+{
+  "id": "exterior_pueblo",
+  "tipo": "exterior",
+  "titulo": "La tienda de la plaza",
+  "tipoDecision": "recursos",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3,
+    4
+  ],
+  "condiciones": [],
+  "peso": 18,
+  "modificadores": [
+    {
+      "condiciones": [
+        "recurso:comida<=2"
+      ],
+      "suma": 20,
+      "multiplica": 0
+    }
+  ],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La tienda de ultramarinos está abierta y no hay nadie. En la balanza, un kilo de lentejas pesado y sin envolver. Dinero en el mostrador. Todas las sillas del bar de enfrente miran hacia la puerta.",
+  "matices": [
+    {
+      "condiciones": [
+        "vecino:remedios:dentro"
+      ],
+      "texto": "Remedios está en mi cocina. Me dio la llave. «Coge lo que haga falta, hijo.»"
+    },
+    {
+      "condiciones": [
+        "vecino:remedios:ido"
+      ],
+      "texto": "En la puerta, la esquela de Remedios no está. No hay esquela. Solo la persiana a medio bajar."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Coger lo necesario y dejar dinero",
+      "condiciones": [],
+      "efectos": [
+        "recurso:comida+3"
+      ],
+      "resultado": "Latas de sardinas, pan duro, leche condensada. Dejo un billete de mil debajo de la balanza.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Llevarse también las pilas del escaparate",
+      "condiciones": [],
+      "efectos": [
+        "recurso:comida+3",
+        "recurso:pilas+3",
+        "medida:pueblo-1"
+      ],
+      "resultado": "Me lo llevo. Al salir, una cortina se mueve en la casa de enfrente. Nadie sale.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "No tocar nada",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "No toco nada. Las lentejas siguen en la balanza cuando cierro.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La campanilla de la puerta. Un reloj de pared. En el bar, la tele encendida con nieve, sin volumen.",
+  "ambiente": "España de 1987 congelada: azulejos, cortina de tiras, calendario de la Caja de Ahorros.",
+  "alucinacion": false,
+  "nota": "Recursos. Propuesta: la tienda de Remedios."
+}

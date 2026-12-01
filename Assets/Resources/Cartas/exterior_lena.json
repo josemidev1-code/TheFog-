@@ -1,0 +1,76 @@
+{
+  "id": "exterior_lena",
+  "tipo": "exterior",
+  "titulo": "Leña",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia"
+  ],
+  "dias": [],
+  "condiciones": [],
+  "peso": 9,
+  "modificadores": [
+    {
+      "condiciones": [
+        "recurso:lena<=1"
+      ],
+      "suma": 15,
+      "multiplica": 0
+    }
+  ],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Queda poca leña en el porche. El hacha está donde la dejó el guarda anterior, clavada en el tocón, con el mango negro de manos.",
+  "matices": [
+    {
+      "condiciones": [
+        "niebla>=3"
+      ],
+      "texto": "La niebla está en el linde. Los pinos de más allá son siluetas, todos iguales."
+    },
+    {
+      "condiciones": [
+        "carta:exterior_lena"
+      ],
+      "texto": "En el tocón, un corte que no he hecho yo. Reciente."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Cortar junto a la casa",
+      "condiciones": [],
+      "efectos": [
+        "recurso:lena+1"
+      ],
+      "resultado": "Leña verde, de la que humea. Algo es algo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Subir a por leña seca al Collado",
+      "condiciones": [],
+      "efectos": [
+        "recurso:lena+3",
+        "medida:exposicion+1"
+      ],
+      "resultado": "Tres viajes. En el último, en la niebla, alguien tararea entre los pinos. Cuando paro, para.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Hoy no",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Hoy no. Me quedo mirando el hacha un rato.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Hachazos que suenan apagados, sin eco. En el Collado, un tarareo que se calla cuando paras.",
+  "ambiente": "Linde del bosque, niebla a media distancia. Siluetas de pinos que podrían ser otra cosa.",
+  "alucinacion": false,
+  "nota": "Cotidiana y de recursos menores."
+}

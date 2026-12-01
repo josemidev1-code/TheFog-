@@ -1,0 +1,90 @@
+{
+  "id": "fred_valla",
+  "tipo": "cadena",
+  "titulo": "La valla de Vértice",
+  "tipoDecision": "dilema",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "!vecino:fred:ido"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La alambrada nueva de Vértice corta el camino viejo de la mina. Detrás, en la bocamina de la 7, hay luz de carburo. Hombres con mascarillas de papel cargan algo en la jaula. No hablan.\n\nFred conoce el pozo de ventilación viejo, a cien metros, tapado con chapa. «Por ahí bajábamos a echar un pitillo.» Ya está levantando la chapa.\n\nDel agujero sale un aire tibio que huele a tierra mojada.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:fred_va_solo"
+      ],
+      "texto": "Fred vino solo. Lo encuentro por la cámara 01 y bajo corriendo. Cuando llego ya tiene medio cuerpo dentro."
+    },
+    {
+      "condiciones": [
+        "bandera:salcedo_sabe_lampara"
+      ],
+      "texto": "En el camino, el Seat 131 de la municipal, vacío, con la puerta abierta."
+    },
+    {
+      "condiciones": [
+        "bandera:fred_manta"
+      ],
+      "texto": "Lleva mi manta atada a la cintura con un cordel."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Bajar con él",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+3",
+        "medida:verdad+2",
+        "medida:fred+2",
+        "bandera:entro_galeria",
+        "vecino:fred=expuesto"
+      ],
+      "resultado": "Bajamos. Veinte metros de escalera de hierro. Abajo, el aire zumba. Fred encuentra un casco en el suelo y lo deja donde estaba. Subimos sin hablar. Me duele el pecho.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarle bajar solo",
+      "condiciones": [],
+      "efectos": [
+        "medida:verdad+1",
+        "medida:animo-2",
+        "bandera:fred_bajo_solo",
+        "vecino:fred:ido"
+      ],
+      "resultado": "Le sujeto la linterna hasta que la luz se pierde. Espero una hora. La chapa se queda levantada. Fred no sube.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Sacarle de allí a la fuerza",
+      "condiciones": [],
+      "efectos": [
+        "medida:fred-3",
+        "medida:animo-1",
+        "bandera:fred_arrastrado"
+      ],
+      "resultado": "Le agarro del chaquetón. Pesa poco. No se defiende. En el camino de vuelta no dice nada. En la puerta de casa: «Tú no tienes hijos.»",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Bajo la chapa, un zumbido grave, constante, como el del generador pero más hondo. Dentro de la niebla, el sonido se apaga.",
+  "ambiente": "Niebla verdosa pegada al suelo. Luz de carburo naranja, lejos, a media distancia. Sin música.",
+  "alucinacion": false,
+  "nota": "Dilema: las tres salidas hieren a alguien. No resuelve qué le pasó a Julián (canon abierto)."
+}

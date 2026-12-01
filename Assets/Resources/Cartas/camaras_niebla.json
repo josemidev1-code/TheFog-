@@ -1,0 +1,91 @@
+{
+  "id": "camaras_niebla",
+  "tipo": "camaras",
+  "titulo": "Contra el viento",
+  "tipoDecision": "recursos",
+  "fases": [
+    "noche"
+  ],
+  "dias": [],
+  "condiciones": [
+    "niebla>=2"
+  ],
+  "peso": 6,
+  "modificadores": [
+    {
+      "condiciones": [
+        "bandera:torre_sin_corriente"
+      ],
+      "suma": 25,
+      "multiplica": 0
+    },
+    {
+      "condiciones": [
+        "niebla>=4"
+      ],
+      "suma": 10,
+      "multiplica": 0
+    }
+  ],
+  "unaVez": false,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En la cámara 02 la niebla sube por el sendero. La veleta del poste marca viento del norte. La niebla sube desde el sur.\n\nSe pega al suelo. Se mete entre los tablones del porche.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:torre_sin_corriente"
+      ],
+      "texto": "La torre se paró anoche. Desde entonces la niebla no ha dejado de subir."
+    },
+    {
+      "condiciones": [
+        "carta:camaras_niebla"
+      ],
+      "texto": "Otra vez. Hoy ha llegado al tercer poste antes de las doce."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Echar un bidón al generador ahora",
+      "condiciones": [
+        "recurso:gasolina>=1"
+      ],
+      "efectos": [
+        "recurso:gasolina-1",
+        "niebla-1",
+        "bandera:!torre_sin_corriente"
+      ],
+      "resultado": "Vacío el bidón en el generador. El zumbido sube de tono. En el monitor, la niebla se para. Luego, despacio, baja.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Tapar la rendija de la puerta con una manta",
+      "condiciones": [
+        "recurso:mantas>=1"
+      ],
+      "efectos": [
+        "recurso:mantas-1",
+        "medida:exposicion-1"
+      ],
+      "resultado": "Meto la manta enrollada contra la rendija. Por la mañana está húmeda por un lado y tiene un cerco amarillo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Esperar",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Espero. A las tres la niebla toca la puerta. No hace ruido. Lo sé por el frío en los pies.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El generador. La niebla no suena; lo que se oye es que todo lo demás deja de sonar.",
+  "ambiente": "Niebla gris amarillenta en el monitor, moviéndose contra la veleta.",
+  "alucinacion": false,
+  "nota": "Canon: los extractores bajo la torre aspiran el aire de las galerías; sin corriente, la niebla baja."
+}

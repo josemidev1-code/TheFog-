@@ -1,0 +1,87 @@
+{
+  "id": "elena_dispensario",
+  "tipo": "radio",
+  "titulo": "El dispensario",
+  "tipoDecision": "dilema",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3,
+    4
+  ],
+  "condiciones": [
+    "recurso:gasolina>=1"
+  ],
+  "peso": 30,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Elena, por la emisora. Habla bajo, como en la consulta.\n\n«El generador del dispensario se para esta noche. Tengo al crío de los Peña con fiebre y la nevera de las vacunas.» Pausa. «Tú tienes gasolina.»\n\nNo es una pregunta. Miro los bidones. Miro la torre.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:elena_entro"
+      ],
+      "texto": "La noche que durmió aquí contó mis bidones. Lo vi."
+    },
+    {
+      "condiciones": [
+        "bandera:torre_se_paro"
+      ],
+      "texto": "La otra noche la torre se paró. La niebla llegó al pueblo antes de amanecer. Elena lo sabe."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Bajarle dos bidones",
+      "condiciones": [
+        "recurso:gasolina>=2"
+      ],
+      "efectos": [
+        "recurso:gasolina-2",
+        "medida:elena+3",
+        "medida:pueblo+2",
+        "medida:animo+1",
+        "bandera:dio_gasolina_elena"
+      ],
+      "resultado": "Bajo con los dos bidones. Elena no da las gracias: me pone la mano en el brazo un segundo. El crío duerme. El zumbido del dispensario se oye desde la plaza.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Uno. No más",
+      "condiciones": [],
+      "efectos": [
+        "recurso:gasolina-1",
+        "medida:elena+1",
+        "bandera:medio_dispensario"
+      ],
+      "resultado": "«Uno.» Lo coge. «Hasta las cuatro, entonces.» Lo dice como se dice la hora de una muerte.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "La torre no puede parar",
+      "condiciones": [],
+      "efectos": [
+        "medida:elena-2",
+        "medida:pueblo-1",
+        "medida:animo-1",
+        "bandera:nego_gasolina_elena"
+      ],
+      "resultado": "Silencio. Luego: «Ya.» Corta. Por la ventana, abajo, la luz del dispensario parpadea dos veces.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Emisora con soplido de fondo. Al otro lado, un niño tosiendo y una nevera que zumba y se para.",
+  "ambiente": "Torre de tarde. Los bidones rojos en la esquina, bajo la bombilla.",
+  "alucinacion": false,
+  "nota": "Dilema: gasolina para la torre (niebla) o para el dispensario (un niño). Ninguna sale bien. Propuesta: los Peña."
+}

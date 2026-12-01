@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "diaFinDemo": 3,
+  "pausaInicioFase": 2.5,
+  "pausaEntrePasos": 1.2,
+  "respiroFinFase": 4,
+  "minutosPorSegundo": 0.5,
+  "golpesCada": 22,
+  "golpesRepeticiones": 3,
+  "puertaSinAtender": 95,
+  "golpesEnPuertaCada": 14,
+  "maxMatices": 3,
+  "puentes": [
+    {
+      "dialogo": "fred_porche",
+      "carta": "fred_porche",
+      "ramaSinConversacion": "sin_conversacion",
+      "ramas": [
+        { "rama": "abrir", "opcionCarta": 0, "efectos": ["vecino:fred:entra", "medida:animo+1", "bandera:fred_dentro_d1"] },
+        { "rama": "manta", "opcionCarta": 1, "efectos": [] },
+        { "rama": "rechazado", "opcionCarta": 2, "efectos": ["bandera:dejo_fuera_alguien", "bandera:dejo_fuera_fred"] },
+        { "rama": "silencio", "opcionCarta": 3, "efectos": ["bandera:dejo_fuera_alguien", "bandera:dejo_fuera_fred", "bandera:fred_espero"] },
+        { "rama": "sin_conversacion", "opcionCarta": 3, "efectos": ["medida:fred-1", "bandera:dejo_fuera_alguien", "bandera:dejo_fuera_fred", "bandera:fred_espero"] }
+      ]
+    },
+    {
+      "dialogo": "fred_porche_escena",
+      "carta": "fred_porche",
+      "ramaSinConversacion": "sin_conversacion",
+      "ramas": [
+        { "rama": "abrir", "opcionCarta": 0, "efectos": ["vecino:fred:entra", "medida:fred+2", "medida:animo+1", "bandera:fred_dentro", "bandera:fred_dentro_d1"] },
+        { "rama": "manta", "opcionCarta": 1, "efectos": ["recurso:mantas-1", "medida:fred+1", "bandera:fred_manta"] },
+        { "rama": "rechazado", "opcionCarta": 2, "efectos": ["medida:fred-2", "bandera:fred_rechazado", "bandera:dejo_fuera_alguien", "bandera:dejo_fuera_fred"] },
+        { "rama": "sin_conversacion", "opcionCarta": 3, "efectos": ["medida:fred-1", "bandera:dejo_fuera_alguien", "bandera:dejo_fuera_fred", "bandera:fred_espero"] }
+      ]
+    }
+  ],
+  "fases": [
+    { "fase": "manana", "hora": "08:10", "luz": 1.5, "niebla": 1.0, "colorNiebla": "#7C7E6D", "luna": 1.6, "sonido": "Madrugada", "musica": "Ninguna", "volumenMusica": 0.0, "puertaCerrada": false },
+    { "fase": "dia", "hora": "12:40", "luz": 1.7, "niebla": 0.9, "colorNiebla": "#878573", "luna": 1.8, "sonido": "Madrugada", "musica": "Ninguna", "volumenMusica": 0.0, "puertaCerrada": false },
+    { "fase": "tarde", "hora": "17:25", "luz": 1.1, "niebla": 1.0, "colorNiebla": "#6B5E48", "luna": 1.0, "sonido": "Tarde", "musica": "Calma", "volumenMusica": 0.18, "puertaCerrada": false },
+    { "fase": "noche", "hora": "22:15", "luz": 0.7, "niebla": 1.3, "colorNiebla": "", "luna": 0.6, "sonido": "Tarde", "musica": "Calma", "volumenMusica": 0.14, "puertaCerrada": true },
+    { "fase": "madrugada", "hora": "04:30", "luz": 0.5, "niebla": 1.6, "colorNiebla": "#2D3128", "luna": 0.4, "sonido": "Madrugada", "musica": "Ninguna", "volumenMusica": 0.0, "puertaCerrada": true }
+  ],
+  "golpes": [
+    { "vecino": "", "veces": 2, "intervalo": 0.45, "grupos": 1, "pausaGrupos": 0.9, "volumen": 0.9 },
+    { "vecino": "fred", "veces": 2, "intervalo": 0.45, "grupos": 2, "pausaGrupos": 1.1, "volumen": 1.0 },
+    { "vecino": "remedios", "veces": 6, "intervalo": 0.21, "grupos": 1, "pausaGrupos": 0.9, "volumen": 1.0 },
+    { "vecino": "tomas", "veces": 1, "intervalo": 0.5, "grupos": 1, "pausaGrupos": 0.9, "volumen": 0.85 },
+    { "vecino": "elena", "veces": 3, "intervalo": 0.24, "grupos": 1, "pausaGrupos": 0.9, "volumen": 0.65 },
+    { "vecino": "matias", "veces": 4, "intervalo": 0.17, "grupos": 1, "pausaGrupos": 0.9, "volumen": 1.0 },
+    { "vecino": "pilar", "veces": 2, "intervalo": 0.55, "grupos": 1, "pausaGrupos": 0.9, "volumen": 0.6 }
+  ],
+  "textos": [
+    { "clave": "origen_puerta", "texto": "LA PUERTA" },
+    { "clave": "origen_radio", "texto": "LA EMISORA" },
+    { "clave": "origen_camaras", "texto": "LAS CÁMARAS" },
+    { "clave": "origen_casa", "texto": "EL CUARTEL" },
+    { "clave": "origen_exterior", "texto": "FUERA" },
+    { "clave": "origen_personaje", "texto": "" },
+    { "clave": "origen_cadena", "texto": "" },
+    { "clave": "pie_opciones", "texto": "[número] elegir     [W] [S] mover     [E] decidir" },
+    { "clave": "pie_seguir", "texto": "[E] seguir" },
+    { "clave": "pie_tras_fred", "texto": "[E] seguir" },
+    { "clave": "puerta_cabecera", "texto": "TRAS LA PUERTA" },
+    { "clave": "puerta_alguien", "texto": "Alguien llama" },
+    { "clave": "mirilla_cabecera", "texto": "POR LA MIRILLA" },
+    { "clave": "op_mirar", "texto": "Mirar por la mirilla" },
+    { "clave": "op_abrir", "texto": "Abrir" },
+    { "clave": "op_abrir_lleno", "texto": "Abrir (no cabe nadie más)" },
+    { "clave": "op_manta", "texto": "Pasarle una manta por el ventanuco" },
+    { "clave": "op_manta_sin", "texto": "Pasarle una manta (no quedan)" },
+    { "clave": "op_no_abrir", "texto": "No abrir" },
+    { "clave": "llaman_1", "texto": "Llaman a la puerta." },
+    { "clave": "llaman_2", "texto": "Otra vez. Los mismos golpes." },
+    { "clave": "llaman_3", "texto": "Siguen ahí. Esperan a que abra." },
+    { "clave": "mision_puerta_titulo", "texto": "La puerta" },
+    { "clave": "mision_puerta_detalle", "texto": "Alguien llama" },
+    { "clave": "puerta_nadie", "texto": "Ahí fuera no hay nadie. Que siga así." },
+    { "clave": "puerta_no_atendida", "texto": "Dejan de llamar. Al rato, pasos en la grava, alejándose. No me he movido." },
+    { "clave": "reaccion_abrir", "texto": "Cierro en cuanto pasa. La niebla se ha colado igual, a ras de suelo." },
+    { "clave": "reaccion_manta", "texto": "Cierro el ventanuco. Se me queda el frío en los dedos." },
+    { "clave": "reaccion_no_abrir", "texto": "Me quedo con la mano en el pestillo un rato largo." },
+    { "clave": "madrugada_titulo", "texto": "De madrugada" },
+    { "clave": "fin_titulo", "texto": "THE FOG" },
+    { "clave": "fin_cuerpo", "texto": "Sábado, 14 de noviembre de 1987 · {0}" },
+    { "clave": "fin_partida_cuerpo", "texto": "Lunes, 16 de noviembre de 1987 · {0}" },
+    { "clave": "fin_pie", "texto": "Fin de la demo · Continuará\n\nInterfaz: PSX Horror UI Free, heyheythere (CC BY 4.0) · Música: Distant Screams, Rest! (CC BY-SA 4.0)\n\n[ESC] soltar el ratón     [Q] salir" }
+  ],
+  "finMatices": [
+    { "condiciones": ["vecino:fred:dentro"], "texto": "Fred duerme junto a la estufa, con la gorra puesta." },
+    { "condiciones": ["bandera:fred_manta", "!vecino:fred:dentro", "!vecino:fred:ido"], "texto": "Fred no ha vuelto a llamar. La manta tampoco ha vuelto." },
+    { "condiciones": ["vecino:fred:ido"], "texto": "Nadie llama dos veces, una pausa y otras dos." },
+    { "condiciones": ["bandera:hubo_incidente"], "texto": "La cerradura sigue rota. La sujeto con una silla." },
+    { "condiciones": ["ocupantes>=2"], "texto": "En el cuartel respiran más personas que sillas hay." },
+    { "condiciones": ["ocupantes==0"], "texto": "Duermo solo. Con el quinqué encendido hasta que clarea." },
+    { "condiciones": ["bandera:torre_sin_corriente"], "texto": "La torre está a oscuras. Por la emisora no se queja nadie, y eso es lo peor." },
+    { "condiciones": ["!bandera:torre_sin_corriente"], "texto": "El generador sigue tirando. Ese zumbido es lo único que me deja dormir." },
+    { "condiciones": ["bandera:daniel_pierna"], "texto": "La pierna ya no me duele. No sé si eso es bueno." }
+  ]
+}

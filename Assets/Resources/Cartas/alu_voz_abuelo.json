@@ -1,0 +1,65 @@
+{
+  "id": "alu_voz_abuelo",
+  "tipo": "radio",
+  "titulo": "Danielito",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:daniel_no_fiable"
+  ],
+  "peso": 16,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Canal 5. No es la voz de siempre.\n\n«Danielito. No dejes que pare.»\n\nEs el abuelo. Es su forma de decir la ese, con la lengua entre los dientes. Lleva un mes muerto.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Contestarle",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "medida:animo-1",
+        "bandera:hablo_con_abuelo"
+      ],
+      "resultado": "«¿Abuelo?» La voz sigue, sin oírme: «No dejes que pare.» Igual. Como una cinta.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Grabarlo en una casete",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1",
+        "bandera:grabo_abuelo"
+      ],
+      "resultado": "Pulso grabar en la radiocasete. Rebobino. En la cinta hay estática y mi propia respiración. Nada más.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apagar la emisora",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Clic. El piloto se apaga. La voz dice una palabra más.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La voz del abuelo, cálida, con un siseo propio. Debajo, el zumbido de la torre.",
+  "ambiente": "Dial verde en la oscuridad. La foto del abuelo que no hay en la pared.",
+  "alucinacion": true,
+  "nota": "Alucinación. Canon: Manuel murió en octubre de 1987."
+}

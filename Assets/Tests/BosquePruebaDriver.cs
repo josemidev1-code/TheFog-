@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using TheFog.Entorno;
+using TheFog.Integracion;   // Hilo integración: TipoPaso
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -881,6 +882,88 @@ namespace TheFog.EditorTools
             yield return Hasta(() => juego.FaseActual == BosqueJuego.Fase.Fin, 60f, "la entrega acaba tras la decisión");
             yield return Esperar(7f);
             yield return Foto("30_final");
+            yield return LosDias(puerta);   // Hilo integración: y sigue la partida por días hasta el final de la demo
+        }
+
+        // Hilo integración: tras la tarjeta de Fred, la partida por días (motor de partida) hasta el final de la demo.
+        // En cada carta elige la primera opción que se pueda; en la puerta va andando, usa la puerta, mira por la mirilla y
+        // abre si cabe (si no, no abre); las madrugadas las pasa con E. Comprueba el puente con la conversación de Fred, el
+        // orden de días y fases y que se llega a la tarjeta final.
+        IEnumerator LosDias(PuertaAbatible puerta)
+        {
+            if (!juego.PartidaLista) { Paso("sin motor de partida (falta integracion.json o las cartas): la entrega acaba en la tarjeta"); yield break; }
+            yield return Pulsar(Key.E);
+            yield return Hasta(() => juego.EnDias, 25f, "tras la tarjeta de Fred empieza la partida por días");
+            var motor = TheFog.Partida.ArranquePartida.Motor;
+            if (motor == null) { Fallo("no hay motor de partida en la escena"); yield break; }
+            var fredMotor = motor.Estado.Vecino("fred");
+            bool acogido = juego.Decision == BosqueJuego.DecisionFred.Acogido;
+            Comprobar(fredMotor != null && fredMotor.Dentro == acogido, "el motor conserva si Fred entró al cuartel",
+                "el estado de Fred dentro del cuartel no coincide con la decisión");
+            if (juego.Decision == BosqueJuego.DecisionFred.Manta)
+                Comprobar(motor.Estado.Cumple("bandera:fred_manta"), "el motor registra la manta", "el motor no registra la manta");
+            Comprobar(motor.Estado.CartaVista("fred_porche"), "la carta fred_porche queda vista: no saldrá repetida", "la carta fred_porche no queda vista");
+            var fases = new List<string>();
+            var vistos = new HashSet<object>();
+            int cartas = 0, puertas = 0, madrugadas = 0;
+            bool fotoCarta = false, fotoPuerta = false, fotoMirilla = false, fotoMadrugada = false, fotoFase = false;
+            for (float t0 = Time.time; !juego.FinDeLaDemo && Time.time - t0 < 1500f; )
+            {
+                var p = juego.PasoActual;
+                var pan = juego.Pantalla;
+                if (p != null && vistos.Add(p))
+                {
+                    if (p.tipo == TipoPaso.Fase) { fases.Add(p.dia + ":" + p.fase); Paso("fase del motor: día " + p.dia + ", " + p.fase); }
+                    if (p.tipo == TipoPaso.Carta) { cartas++; Paso("carta: " + p.carta.id); if (p.carta.id == "fred_porche") Fallo("sale la carta fred_porche después de la conversación"); }
+                    if (p.tipo == TipoPaso.Madrugada) madrugadas++;
+                }
+                if (!fotoFase && p != null && p.tipo == TipoPaso.Fase && ui.negro > 0.9f) { fotoFase = true; yield return Esperar(1f); yield return Foto("31_dias_titulo_fase"); }
+                if (pan != null && pan.Abierta)
+                {
+                    yield return Esperar(0.8f);
+                    if (pan.EsperandoEleccion)
+                    {
+                        int elegir = -1;
+                        if (pan.ModoActual == TheFog.Integracion.PantallaPartida.Modo.Carta)
+                        {
+                            if (!fotoCarta) { fotoCarta = true; yield return Foto("32_dias_carta"); }
+                            for (int i = 0; i < pan.Opciones && elegir < 0; i++) if (pan.Disponible(i)) elegir = i;
+                        }
+                        else if (pan.Mirilla == null) { if (!fotoPuerta) { fotoPuerta = true; yield return Foto("33_dias_puerta"); } elegir = 0; }   // mirar
+                        else
+                        {
+                            if (!fotoMirilla) { fotoMirilla = true; yield return Foto("34_dias_mirilla"); }
+                            elegir = pan.Disponible(pan.Opciones - 3) ? pan.Opciones - 3 : pan.Opciones - 1;    // abrir, o no abrir
+                        }
+                        if (elegir < 0) { Fallo("una pantalla del motor sin ninguna opción que se pueda elegir"); elegir = 0; }
+                        yield return Pulsar((Key)((int)Key.Digit1 + elegir));
+                    }
+                    else
+                    {
+                        if (pan.ModoActual == TheFog.Integracion.PantallaPartida.Modo.Pagina && !fotoMadrugada) { fotoMadrugada = true; yield return Foto("35_dias_madrugada"); }
+                        yield return Pulsar(Key.E);
+                    }
+                    yield return Esperar(0.4f);
+                }
+                else if (juego.LlamanALaPuerta && !juego.Pantalla.Abierta)
+                {
+                    puertas++;
+                    Comprobar(walker != null && !walker.congelado, "llaman a la puerta y Daniel puede ir andando", "llaman a la puerta y Daniel no se puede mover");
+                    yield return Ruta("ir a la puerta, llaman", false, EnCasa(-5.0f, -0.72f), EnCasa(0.1f, -0.72f), EnCasa(0.9f, 0.06f));
+                    yield return Usar(puerta, "la puerta, llaman de noche", "abrir");
+                    yield return Hasta(() => juego.Pantalla.Abierta || !juego.LlamanALaPuerta, 5f, "al usar la puerta se abre la pantalla de la puerta");
+                }
+                else yield return null;
+            }
+            Comprobar(juego.FinDeLaDemo, "la demo llega a su final (" + cartas + " cartas, " + puertas + " veces a la puerta, " + madrugadas + " madrugadas)",
+                "la partida por días no llega al final en 25 minutos (se queda en " + juego.EstadoDiasTexto + ")");
+            var esperadas = new List<string>();
+            int dias = juego.Flujo != null ? juego.Flujo.DiaFin : 3;
+            foreach (int d in Enumerable.Range(1, dias)) foreach (string f in TheFog.Partida.Gramatica.Fases) esperadas.Add(d + ":" + f);
+            Comprobar(fases.SequenceEqual(esperadas), "las fases salen en orden: " + string.Join(" ", fases), "las fases no salen en orden: " + string.Join(" ", fases));
+            Comprobar(madrugadas == dias, "una hoja de madrugada por día", "hojas de madrugada: " + madrugadas + " (esperadas " + dias + ")");
+            yield return Esperar(7f);
+            yield return Foto("40_fin_demo");
         }
 
         /// <summary>Baja por la lista de opciones con la S hasta la que se pide y la decide con la E.</summary>

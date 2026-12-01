@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Simulador de partidas del motor de THE FOG. Compila el MISMO núcleo que Unity
+       (Assets/Scripts/Partida/Nucleo y Contrato) y lee los MISMOS JSON de Assets/Resources.
+       Uso (desde tools/simulador_partida):  dotnet run (proyecto Simulador) con argumentos [partidas] [raíz del proyecto] -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/Nucleo/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Partida/Contrato/**/*.cs" />
+  </ItemGroup>
+</Project>

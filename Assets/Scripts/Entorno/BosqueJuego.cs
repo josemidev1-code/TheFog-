@@ -21,7 +21,7 @@ namespace TheFog.Entorno
     public partial class BosqueJuego : MonoBehaviour
     {
         public enum Sonido { Clic, Puerta, Liquido, Tiron, Rama, Papel, Paso, PuertaAbrir, PuertaCerrar, Portazo, Cerrojo }
-        public enum Fase { Inicio, Diario, Noticia, Acostarse, Durmiendo, Madrugada, Llamada, Vigilancia, Vuelta, Fred, Fin }
+        public enum Fase { Inicio, Diario, Noticia, Acostarse, Durmiendo, Madrugada, Llamada, Vigilancia, Vuelta, Fred, Fin, Dias }
         /// <summary>Lo que Daniel decide con Fred en la puerta (los mismos valores que $fred en Twine). No contestar es Rechazado.</summary>
         public enum DecisionFred { Pendiente, Acogido, Manta, Rechazado }
 
@@ -313,7 +313,9 @@ namespace TheFog.Entorno
         /// <summary>La puerta del cuartel está cerrada por dentro (PuertaAbatible.bloqueada) y Daniel intenta abrirla.</summary>
         public void PuertaBloqueada(PuertaAbatible p)
         {
-            if (bloqueado || fase == Fase.Fin || finalizando || conversando) return;
+            if (bloqueado || fase == Fase.Fin || conversando) return;
+            if (fase == Fase.Dias) { PuertaDias(); return; }
+            if (finalizando) return;
             // Con Fred esperando en el porche, ir a la puerta es contestar: empieza la conversación, con la hoja cerrada.
             if (fredLlamo && decisionFred == DecisionFred.Pendiente && !fredSeMarcha) conversacion = StartCoroutine(ConversacionFred());
             else if (fredLlamo) Decir(BosqueGuion.PuertaYaEsta, 3.5f);
@@ -390,6 +392,7 @@ namespace TheFog.Entorno
         /// <summary>La hora de la partida: 22:31 al empezar (6 min de juego por minuto real) y 04:17 al despertar (4 por minuto).</summary>
         public string HoraTexto()
         {
+            if (fase == Fase.Dias) return HoraDias();   // Hilo integración: la hora de la fase del motor
             float minutos = fase < Fase.Madrugada
                 ? 22f * 60f + 31f + Mathf.Min(86f, Mathf.Max(0f, Time.time - tInicio) * 0.1f)
                 : 4f * 60f + 17f + Mathf.Min(160f, Mathf.Max(0f, Time.time - tMadrugada) / 15f);
@@ -885,6 +888,7 @@ namespace TheFog.Entorno
 
         void OnDestroy()
         {
+            if (flujo != null) flujo.Soltar();
             // Salir de la partida con la pausa puesta no puede dejar el tiempo ni el sonido parados.
             if (pausa != 0 && !salidaDesdeElFinal) { Time.timeScale = 1f; AudioListener.pause = false; }
         }
@@ -944,7 +948,8 @@ namespace TheFog.Entorno
             if (monitor == null && ui.Abierto == BosqueInterfaz.Modal.Monitor) ui.Cerrar();
 
             // 2. Con pantalla abierta o en una cinemática, Daniel ni anda ni mira.
-            if (walker != null) walker.congelado = bloqueado || monitor != null || ui.Abierto != BosqueInterfaz.Modal.Ninguno;
+            // Hilo integración: y con una carta, la puerta o la madrugada en pantalla.
+            if (walker != null) walker.congelado = bloqueado || conversandoPorDatos || PantallaDiasAbierta || monitor != null || ui.Abierto != BosqueInterfaz.Modal.Ninguno;
 
             // 3. Mundo que se mueve solo y línea de teclas.
             TeleLuz();
@@ -971,7 +976,7 @@ namespace TheFog.Entorno
             {
                 tBloqueo = 0f;
                 Debug.LogWarning("[Bosque] Cinemática atascada: se libera al jugador.");
-                if (llamadaHecha)
+                if (llamadaHecha && fase != Fase.Dias)   // Hilo integración: en los días solo se libera al jugador
                 {
                     string hora = HoraTexto();
                     fase = Fase.Fin;
@@ -998,6 +1003,8 @@ namespace TheFog.Entorno
             if (ui.ProcesarEntrada()) { ui.aviso = null; Redes(); return; }
             // 6b. Esc sin ninguna pantalla abierta: pausa (también en mitad de una secuencia o de la conversación).
             if (PInput.Pause) { AbrirPausa(); return; }
+            if (conversandoPorDatos) { mirando = null; ui.aviso = null; VigilarConversacion(); return; }
+            if (ActualizarDias()) { mirando = null; ui.aviso = null; return; }
             // 7. Cinemática.
             if (bloqueado) { ui.aviso = null; return; }
 
