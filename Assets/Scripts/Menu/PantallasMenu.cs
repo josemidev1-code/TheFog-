@@ -14,7 +14,7 @@ namespace TheFog.Menu
     /// Hilo interfaz: cada pantalla es una hoja de la libreta de Daniel, escrita a lápiz, con la opción marcada rodeada; las
     /// que no se pueden elegir, tachadas. Los rectángulos del ratón salen de lo que se pinta. Entradas, como estaban.
     /// </summary>
-    public class PantallasMenu
+    public partial class PantallasMenu     // Hilo vistas 2: partial (la pausa sobria va en PantallasMenuPausa.cs)
     {
         public enum Modo { Principal, Pausa }
         enum Pantalla { Lista, Ajustes, Pregunta, Aviso, Semilla }
@@ -282,6 +282,7 @@ namespace TheFog.Menu
         /// <summary>titulo: lo de arriba («THE FOG» o «PAUSA»). alfa: fundido de toda la pantalla.</summary>
         public void Dibujar(string titulo, bool tituloGrande, float alfa)
         {
+            if (modo == Modo.Pausa) { DibujarPausa(titulo, alfa); return; }     // Hilo vistas 2: la pausa, sin papel
             PintorMenu.Preparar();
             float W = Screen.width, H = Screen.height, e = PintorMenu.Escala;
             float x = Mathf.Round(W * 0.11f);

@@ -203,8 +203,12 @@ namespace TheFog.Entorno
             string clave = ctx.semilla + ":" + ctx.dia + ":" + ctx.hora;
             if (clave != vtnClave) { vtnClave = clave; vtnMiradas = 0; vtnFigura = null; }
             vtnMiradas++;
+            bool? figuraAntes = vtnFigura;
             var comp = CompositorVentana.Componer(d, ctx, vtnMiradas, vtnFigura, vtnLinea);
             vtnFigura = comp.figura;
+            // Hilo vistas 2: si «Alguien» aparece o se va, antes se hace el hueco de silencio (director de silencio).
+            if ((comp.figura && figuraAntes != true) || comp.figuraIda)
+                TheFog.Sonido.Silencio.HuecoAntes(2.5f, "ventana");
             if (!string.IsNullOrEmpty(comp.linea)) vtnLinea = comp.linea;
             var p = new PeticionVista { titulo = d.titulo, fondo = comp.fondo, linea = comp.linea, pie = d.pie,
                                         bucle = "Audio/Real/viento_interior_bucle", volumenBucle = 0.22f };
