@@ -140,6 +140,7 @@ namespace TheFog.Entorno
                 if (clip == null) return;
                 fuentePasos.pitch = Random.Range(0.94f, 1.06f);
                 fuentePasos.PlayOneShot(clip, Mathf.Clamp01(volumen));
+                if (inquietante != null) inquietante.AlPisar(s, volumen);   // Hilo sonido: peso, ropa, crujidos y pasos que no coinciden
             }
             catch (System.Exception x) { Fallo("Paso", x); }
         }
@@ -348,6 +349,7 @@ namespace TheFog.Entorno
         };
         readonly int[] ultimaPisada = { -1, -1, -1, -1, -1 };
         bool pasosCargados;
+        TheFog.Sonido.SonidoInquietante inquietante;        // Hilo sonido: reverberación por espacio, capas de pisada y silencio dinámico
 
         void Awake()
         {
@@ -379,6 +381,12 @@ namespace TheFog.Entorno
             musica[0].volume = 0f; musica[1].volume = 0f;
             Mundo();
             for (int i = 0; i < puntuales.Length; i++) Puntual(i);
+            // Hilo sonido: la sala (AudioReverbZone que sigue al oyente) no debe mojar la música, los lechos ni la interfaz.
+            musica[0].reverbZoneMix = 0f; musica[1].reverbZoneMix = 0f;
+            for (int i = 0; i < NLechos; i++) lechos[i].reverbZoneMix = 0f;
+            efectos.reverbZoneMix = 0f; efectosTono.reverbZoneMix = 0f;
+            try { inquietante = TheFog.Sonido.SonidoInquietante.Enganchar(this); }   // Hilo sonido
+            catch (System.Exception x) { inquietante = null; Fallo("Hilo sonido", x); }
         }
 
         /// <summary>El objeto raíz del que cuelga todo lo que suena en un punto del mundo. Se rehace si alguien lo destruye.</summary>
@@ -517,7 +525,7 @@ namespace TheFog.Entorno
                 var f = lechos[i];
                 if (f == null) continue;
                 lechoNivel[i] = Hacia(lechoNivel[i], lechoObjetivo[i], lechoVel[i], dt);
-                f.volume = lechoNivel[i] * FactorTecho(i, techo);
+                f.volume = lechoNivel[i] * FactorTecho(i, techo) * (inquietante != null ? inquietante.FactorLecho(i) : 1f);   // Hilo sonido: silencio dinámico
                 if (lechoNivel[i] <= Minimo && lechoObjetivo[i] <= Minimo && f.isPlaying) f.Stop();
             }
 
