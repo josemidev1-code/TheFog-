@@ -201,7 +201,8 @@ namespace TheFog.Valdara.Degradacion
         /// <summary>Se miran con el estado de la partida EN ESE MOMENTO (gramática del motor, la nueva incluida) y con
         /// las del pueblo («pueblo:», «casa:», «sitio:», «veces»). Gana el primero de la lista que las cumple.</summary>
         public List<string> condiciones = new List<string>();
-        /// <summary>Paradas que cuesta solo por lanzarlo (cuenta:paradas_hoy). Si depende de la opción, 0 y va en el JSON.</summary>
+        /// <summary>Paradas que cuesta solo por lanzarlo (cuenta:paradas_hoy). Los diálogos y cartas de este hilo la cobran
+        /// dentro de su JSON (así cuenta igual los lance quien los lance), y aquí van con 0 para no cobrarla dos veces.</summary>
         public int paradas;
         /// <summary>No se repite el mismo día (el guion permite volver otro día con otra apertura).</summary>
         public bool unaVezAlDia = true;

@@ -17,8 +17,8 @@ namespace TheFog.Valdara.Degradacion
     /// cumplen EN ESTE MOMENTO (banderas, medidas, día, vecinos, contadores, el estado del pueblo…) y se lanza:
     ///   · diálogo → DialogoReproductor (Resources/Dialogos/&lt;id&gt;.json);
     ///   · carta   → PantallaPartida, y se resuelve con la baraja del motor (Resources/Cartas/&lt;id&gt;.json).
-    /// Cada parada suma «cuenta:paradas_hoy+1» tantas veces como diga el enganche (lo que depende de la opción elegida va
-    /// en el propio JSON). Mientras dura, Daniel no se mueve. Lo que aún no está escrito se salta y se dice en la consola.
+    /// Cada parada suma «cuenta:paradas_hoy+1»: los diálogos y las cartas de este hilo la cobran en su propio JSON (en la
+    /// opción o el nodo que cuesta tiempo), y el campo «paradas» del enganche queda para lo que no la lleve dentro. Mientras dura, Daniel no se mueve. Lo que aún no está escrito se salta y se dice en la consola.
     ///
     /// A los diálogos se les pasa un contexto: «contexto:&lt;condición del pueblo&gt;» (ver CondicionPueblo), p. ej.
     /// «contexto:pueblo:dia==2», «contexto:sitio:vecino==precintada», «contexto:casa:cerrada», «contexto:veces>=1»;

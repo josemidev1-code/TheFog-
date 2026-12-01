@@ -1,6 +1,6 @@
 {
  "id": "valdara_vecino",
- "_nota": "D10 del guion maestro (docs/coordinacion/guion/DIALOGOS.md): Maruja y Eusebio, «la puerta del vecino». PROPUESTA pendiente de aprobar (Maruja y Eusebio, apartado 11.5). Viernes: se habla a través de la puerta; con Eusebio, a través de la de la alcoba. Sábado: los ecos (precintada o entornada; la casa vacía con el cuerpo la lleva la carta valdara_cuerpo). Lo lanza EnganchesPueblo (hilo degradación), que contesta las condiciones «contexto:» con el estado del pueblo: día, versión del sitio y rasgos de semilla. Lee: pueblo, c_abrio, c_no_abrio, elena_te_miro, lena, eusebio_delatado, rasgo eusebio. Escribe: maruja_abrio, lena_maruja, eusebio_con_elena, eusebio_delatado, secreto_maruja, cartilla_artillero, vio_precinto_maruja, eusebio_sabe_cosas, piezas p_pierna y p_voladura. Gramática nueva (pieza:, cuenta:) pendiente del hilo caminos.",
+ "_nota": "D10 del guion maestro (docs/coordinacion/guion/DIALOGOS.md): Maruja y Eusebio, «la puerta del vecino». PROPUESTA pendiente de aprobar (Maruja y Eusebio, apartado 11.5). Viernes: se habla a través de la puerta; con Eusebio, a través de la de la alcoba. Sábado: los ecos (precintada o entornada; la casa vacía con el cuerpo la lleva la carta valdara_cuerpo). Lo lanza EnganchesPueblo (hilo degradación), que contesta las condiciones «contexto:» con el estado del pueblo: día, versión del sitio y rasgos de semilla. Lee: pueblo, c_abrio, c_no_abrio, elena_te_miro, lena, eusebio_delatado, rasgo eusebio. Escribe: maruja_abrio, lena_maruja, eusebio_con_elena, eusebio_delatado, secreto_maruja, cartilla_artillero, vio_precinto_maruja, eusebio_sabe_cosas, piezas p_pierna y p_voladura. La parada se cobra aquí dentro (cuenta:paradas_hoy+1 al llamar el viernes y en la puerta entornada del sábado; mirar el precinto no gasta parada). Gramática nueva (pieza:, cuenta:) del hilo caminos.",
  "imagen": "puerta_maruja",
  "inicio": "llegada",
  "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
@@ -38,7 +38,10 @@
    "imagen": "puerta_maruja",
    "pensamiento": true,
    "ambiente": "silencio_largo",
-   "siguiente": "pasos"
+   "siguiente": "pasos",
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ]
   },
   {
    "id": "pasos",
@@ -472,7 +475,10 @@
    "texto": "La puerta está entornada un palmo. Dentro huele a brasa vieja, todavía templada.",
    "imagen": "puerta_maruja_entornada",
    "pensamiento": true,
-   "siguiente": "sab_ent2"
+   "siguiente": "sab_ent2",
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ]
   },
   {
    "id": "sab_ent2",

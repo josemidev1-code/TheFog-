@@ -543,7 +543,7 @@
        "tipo": "dialogo",
        "id": "valdara_vecino",
        "condiciones": [],
-       "paradas": 1,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -627,7 +627,7 @@
        "condiciones": [
         "!bandera:cartilla_artillero"
        ],
-       "paradas": 1,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -753,7 +753,7 @@
        "tipo": "dialogo",
        "id": "valdara_dispensario",
        "condiciones": [],
-       "paradas": 1,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -953,7 +953,7 @@
        "tipo": "dialogo",
        "id": "salcedo_ventanilla",
        "condiciones": [],
-       "paradas": 1,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -1199,7 +1199,7 @@
        "condiciones": [
         "!bandera:tienda_decidida"
        ],
-       "paradas": 1,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -1238,7 +1238,7 @@
        "tipo": "dialogo",
        "id": "valdara_tienda",
        "condiciones": [],
-       "paradas": 1,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -1262,7 +1262,7 @@
        "tipo": "dialogo",
        "id": "valdara_tienda",
        "condiciones": [],
-       "paradas": 1,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -1323,7 +1323,7 @@
        "tipo": "dialogo",
        "id": "valdara_escuela",
        "condiciones": [],
-       "paradas": 1,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -1394,7 +1394,7 @@
        "tipo": "dialogo",
        "id": "valdara_escuela",
        "condiciones": [],
-       "paradas": 1,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -1421,7 +1421,7 @@
        "tipo": "dialogo",
        "id": "valdara_escuela",
        "condiciones": [],
-       "paradas": 1,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -1446,7 +1446,7 @@
        "condiciones": [
         "!bandera:sabe_crio"
        ],
-       "paradas": 1,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -1509,7 +1509,7 @@
        "tipo": "dialogo",
        "id": "matias_surtidor",
        "condiciones": [],
-       "paradas": 1,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -1595,7 +1595,7 @@
        "tipo": "dialogo",
        "id": "casa_abuelo",
        "condiciones": [],
-       "paradas": 2,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -1621,7 +1621,7 @@
        "tipo": "dialogo",
        "id": "casa_abuelo",
        "condiciones": [],
-       "paradas": 2,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -1647,7 +1647,7 @@
        "tipo": "dialogo",
        "id": "casa_abuelo",
        "condiciones": [],
-       "paradas": 2,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -1671,7 +1671,7 @@
        "tipo": "dialogo",
        "id": "casa_abuelo",
        "condiciones": [],
-       "paradas": 2,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }
@@ -1696,7 +1696,7 @@
        "tipo": "dialogo",
        "id": "casa_abuelo",
        "condiciones": [],
-       "paradas": 2,
+       "paradas": 0,
        "unaVezAlDia": true,
        "nota": ""
       }

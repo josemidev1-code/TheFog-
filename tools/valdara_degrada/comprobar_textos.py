@@ -6,7 +6,8 @@ Diálogos (Assets/Resources/Dialogos): que el JSON se lee, que el grafo no tiene
 que a todos los nodos se llega, que las opciones no pasan de ocho palabras, que ningún turno pasa de tres frases, que los
 efectos y las condiciones están bien escritos (gramática del contrato, extensiones del motor y la gramática nueva del
 guion: pieza:, cuenta:, si(...):, rasgo:, testigo:), que las imágenes son de docs/coordinacion/guion/IMAGENES.md y que
-cada diálogo lee al menos dos recuerdos y escribe al menos uno (regla 2 + 1).
+cada diálogo lee al menos dos recuerdos y escribe al menos uno (regla 2 + 1), y que cobra su parada
+(cuenta:paradas_hoy+N) dentro del JSON, con el enganche de degradacion.json a 0 para no cobrarla dos veces.
 Cartas (Assets/Resources/Cartas/valdara_*.json): lo mismo que pide CatalogoPartida.Validar, más las ocho palabras.
 Y que todo lo que lanzan los sitios de degradacion.json existe.
 Uso: python3 tools/valdara_degrada/comprobar_textos.py [--todo]   (con --todo falla si falta algo por escribir)
@@ -180,6 +181,11 @@ def comprobar_dialogo(nombre, falta_es_fallo):
     if len(lee) < 2: fallos.append(p + "lee menos de dos recuerdos (regla 2 + 1)")
     if len(marcas) < 1: fallos.append(p + "no escribe ningún recuerdo (regla 2 + 1)")
     if not finales: fallos.append(p + "no tiene ningún final")
+    # Paradas: cada diálogo de este hilo cobra su parada dentro (cuenta:paradas_hoy+N), y nunca más de dos por visita.
+    cobros = [e for e in escribe if re.fullmatch(r"(si\(.+\):)?cuenta:paradas_hoy\+\d+", e)]
+    if not cobros: fallos.append(p + "no cobra ninguna parada (cuenta:paradas_hoy+1)")
+    for e in cobros:
+        if int(e.rsplit("+", 1)[1]) > 2: fallos.append(p + "una parada de más de dos: " + e)
     print("  %-22s %3d nodos · %3d líneas · %2d opciones · %2d finales · lee %2d recuerdos · escribe %2d efectos distintos" % (nombre, len(nodos), lineas, opciones, len(finales), len(lee), len(escribe)))
     return d
 
@@ -243,6 +249,7 @@ def main():
             for g in v["enganches"]:
                 carpeta = "Dialogos" if g["tipo"] == "dialogo" else "Cartas"
                 if g["id"] in DE_OTROS_HILOS: continue
+                if g.get("paradas", 0) != 0: fallos.append("sitio %s: «%s» cobra la parada en su JSON; el enganche debe ir con paradas 0 (si no, se cobra dos veces)" % (s["id"], g["id"]))
                 if g["id"] not in DIALOGOS + CARTAS: fallos.append("sitio %s lanza «%s», que no es de la lista de este hilo" % (s["id"], g["id"]))
                 elif not os.path.exists(os.path.join(RAIZ, "Assets", "Resources", carpeta, g["id"] + ".json")):
                     (fallos if todo else avisos).append("sitio %s: falta %s/%s.json" % (s["id"], carpeta, g["id"]))
