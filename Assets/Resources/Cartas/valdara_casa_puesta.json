@@ -1,0 +1,67 @@
+{
+  "id": "valdara_casa_puesta",
+  "tipo": "exterior",
+  "titulo": "La casa con la cena servida",
+  "tipoDecision": "recursos",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Una puerta abierta. Dentro, la mesa puesta para tres: sopa fría en los platos, el pan partido, la tele encendida con nieve y sin volumen. No hay nadie.",
+  "matices": [
+    {
+      "condiciones": [
+        "dia>=3"
+      ],
+      "texto": "Al lado, el bar cerrado con la cena servida, un vaso volcado en la barra."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Coger lo necesario y dejar dinero",
+      "condiciones": [],
+      "efectos": [
+        "recurso:comida+3"
+      ],
+      "resultado": "Latas de sardinas, pan duro, leche condensada. Dejo un billete de mil debajo del salero.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Llevarse también las pilas",
+      "condiciones": [],
+      "efectos": [
+        "recurso:comida+3",
+        "recurso:pilas+3",
+        "medida:pueblo-1",
+        "bandera:cogio_pilas_casa"
+      ],
+      "resultado": "Me lo llevo, y las pilas del transistor de la cocina. Al salir, una cortina se mueve en la casa de enfrente. Nadie sale.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "No tocar nada",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "No toco nada. Apago la tele. Cuando cierro, me parece que la sopa todavía humea.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 2,
+  "sonido": "La nieve de la tele. Un grifo que gotea.",
+  "ambiente": "España de 1987 congelada: hule, Virgen en la pared, calendario de la caja de ahorros.",
+  "alucinacion": false,
+  "nota": "Hilo degradación, grupo D de docs/coordinacion/guion/EVENTOS.md. La lanza su sitio de Valdara (degradacion.json), no el sorteo del motor. Las paradas se cobran en las opciones (cuenta:paradas_hoy+1). Gramática nueva (cuenta:, pieza:, si(...), a|b) y variantes de opción del hilo caminos: hasta que se fusione, el motor de main no las entiende. Antes exterior_pueblo: mismas opciones y efectos que la carta original. Eco nuevo: si se llevó las pilas (cogio_pilas_casa), una noche llama alguien: «Han entrado en mi casa.» (lo tiene que leer la puerta del motor)."
+}

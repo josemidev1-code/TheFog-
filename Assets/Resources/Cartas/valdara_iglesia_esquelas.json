@@ -1,0 +1,106 @@
+{
+  "id": "valdara_iglesia_esquelas",
+  "tipo": "exterior",
+  "titulo": "La puerta de la iglesia",
+  "tipoDecision": "identidad",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Esquelas nuevas, pegadas encima de las viejas. Ninguna tiene fecha de entierro. Dentro hay velas y gente, y se oye rezar bajito.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:remedios_fuera",
+        "vecino:remedios:ido"
+      ],
+      "texto": "Una dice «Remedios». Llamó a mi puerta y no le abrí."
+    },
+    {
+      "condiciones": [
+        "bandera:tomas_fuera",
+        "vecino:tomas:ido"
+      ],
+      "texto": "Una dice «Tomás, pastor». Llamó a mi puerta y no le abrí."
+    },
+    {
+      "condiciones": [
+        "bandera:matias_fuera",
+        "vecino:matias:ido"
+      ],
+      "texto": "Una dice «Matías», sin apellido: no era de aquí. Llamó a mi puerta y no le abrí."
+    },
+    {
+      "condiciones": [
+        "bandera:pilar_fuera",
+        "vecino:pilar:ido"
+      ],
+      "texto": "Una dice «Pilar, maestra». Llamó a mi puerta y no le abrí."
+    },
+    {
+      "condiciones": [
+        "bandera:dejo_fuera_fred",
+        "vecino:fred:ido"
+      ],
+      "texto": "Una dice «Alfredo, minero». La primera noche no le abrí."
+    },
+    {
+      "condiciones": [
+        "bandera:eusebio_delatado"
+      ],
+      "texto": "Una dice «Eusebio, artillero». Su casa la di yo."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Leer los nombres",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "si(bandera:remedios_fuera&vecino:remedios:ido):medida:animo-1",
+        "si(bandera:tomas_fuera&vecino:tomas:ido):medida:animo-1",
+        "si(bandera:matias_fuera&vecino:matias:ido):medida:animo-1",
+        "si(bandera:pilar_fuera&vecino:pilar:ido):medida:animo-1",
+        "si(bandera:dejo_fuera_fred&vecino:fred:ido):medida:animo-1"
+      ],
+      "resultado": "Los leo todos. Algunos los conozco de la cola de la tienda. Otros, de mi puerta.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Entrar",
+      "condiciones": [],
+      "efectos": [
+        "bandera:refugio_iglesia",
+        "si(bandera:noche_fuera):niebla+1"
+      ],
+      "resultado": "Dentro hace calor de cuerpos y de velas. Nadie me pregunta quién soy. Si se hace de noche, aquí se sobrevive.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Pasar de largo]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Paso de largo. El rezo se para un momento cuando pasa la furgoneta, y sigue.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 2,
+  "sonido": "Rezo bajito tras la puerta, a coro, sin cura.",
+  "ambiente": "Esquelas sin fecha de entierro, unas encima de otras.",
+  "alucinacion": false,
+  "nota": "Hilo degradación, grupo D de docs/coordinacion/guion/EVENTOS.md. La lanza su sitio de Valdara (degradacion.json), no el sorteo del motor. Las paradas se cobran en las opciones (cuenta:paradas_hoy+1). Gramática nueva (cuenta:, pieza:, si(...), a|b) y variantes de opción del hilo caminos: hasta que se fusione, el motor de main no las entiende. Viernes y sábado (fila de viernes y sábado de valdara_iglesia). Los nombres son los de esta partida: quien Daniel dejó fuera y se fue. Ánimo -1 al leer y otro por cada uno que fue por su mano. Que Fred se llame Alfredo es de este hilo: que lo confirme el coordinador. «Entrar»: si se hace de noche aquí se sobrevive, pero la torre pasa la noche sola (niebla +1 si la noche le pilla fuera).",
+  "imagen": "esquelas"
+}

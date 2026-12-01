@@ -1,0 +1,148 @@
+{
+  "id": "valdara_cuerpo",
+  "tipo": "exterior",
+  "titulo": "Un portal",
+  "tipoDecision": "identidad",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Un portal. Una manta de cuadros. Asoma una mano, gris, con las uñas negras de tierra.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Destaparle la cara",
+      "condiciones": [],
+      "efectos": [
+        "cuenta:paradas_hoy+1",
+        "medida:animo-1",
+        "medida:exposicion+1",
+        "bandera:sabe_cazan"
+      ],
+      "resultado": "Es el dueño del bar. Marcas a la altura de la pierna, y en el suelo un rastro desde la plaza: lo arrastraron hasta aquí.",
+      "abre": "",
+      "retraso": 0,
+      "variantes": [
+        {
+          "condiciones": [
+            "dia==3",
+            "!bandera:maruja_abrio",
+            "!bandera:lena_maruja",
+            "!bandera:eusebio_delatado",
+            "!bandera:trato_vertice"
+          ],
+          "resultado": "Es Maruja. Marcas en la pierna y un rastro desde su puerta. Se acabó la leña, se apagó el brasero. Fue por la leña.",
+          "efectos": [
+            "cuenta:paradas_hoy+1",
+            "medida:animo-2",
+            "medida:exposicion+1",
+            "bandera:sabe_cazan"
+          ],
+          "sustituyeEfectos": true
+        },
+        {
+          "condiciones": [
+            "bandera:remedios_fuera",
+            "bandera:quieto_en_niebla_remedios"
+          ],
+          "resultado": "Es Remedios. Marcas en la pierna y un rastro. Llamó a mi puerta y no le abrí.",
+          "efectos": [
+            "cuenta:paradas_hoy+1",
+            "medida:animo-2",
+            "medida:exposicion+1",
+            "bandera:sabe_cazan"
+          ],
+          "sustituyeEfectos": true
+        },
+        {
+          "condiciones": [
+            "bandera:pilar_fuera",
+            "bandera:quieto_en_niebla_pilar"
+          ],
+          "resultado": "Es Pilar, la maestra. Marcas en la pierna y un rastro. Llamó a mi puerta y no le abrí.",
+          "efectos": [
+            "cuenta:paradas_hoy+1",
+            "medida:animo-2",
+            "medida:exposicion+1",
+            "bandera:sabe_cazan"
+          ],
+          "sustituyeEfectos": true
+        },
+        {
+          "condiciones": [
+            "bandera:matias_fuera",
+            "bandera:quieto_en_niebla_matias"
+          ],
+          "resultado": "Es Matías. Marcas en la pierna y un rastro. Llamó a mi puerta y no le abrí.",
+          "efectos": [
+            "cuenta:paradas_hoy+1",
+            "medida:animo-2",
+            "medida:exposicion+1",
+            "bandera:sabe_cazan"
+          ],
+          "sustituyeEfectos": true
+        },
+        {
+          "condiciones": [
+            "bandera:tomas_fuera",
+            "bandera:quieto_en_niebla_tomas"
+          ],
+          "resultado": "Es Tomás. Marcas en la pierna y un rastro. Llamó a mi puerta y no le abrí.",
+          "efectos": [
+            "cuenta:paradas_hoy+1",
+            "medida:animo-2",
+            "medida:exposicion+1",
+            "bandera:sabe_cazan"
+          ],
+          "sustituyeEfectos": true
+        }
+      ]
+    },
+    {
+      "texto": "Taparle la mano",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Le tapo la mano con la manta. Es lo que hago cuando no sé qué hacer.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Avisar a Salcedo",
+      "condiciones": [],
+      "efectos": [
+        "cuenta:paradas_hoy+1",
+        "bandera:conto_salcedo",
+        "medida:lealtad_pueblo+1"
+      ],
+      "resultado": "Salcedo viene andando, sin prisa, con la libreta. Apunta un nombre y la hora. «Recibido», dice, sin cambio.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Seguir andando]",
+      "condiciones": [],
+      "efectos": [
+        "cuenta:c_callo+1"
+      ],
+      "resultado": "Sigo andando. La mano se queda donde estaba.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 3,
+  "sonido": "Moscas, aunque haga frío. Una persiana que baja en la casa de al lado.",
+  "ambiente": "Un cuerpo en un portal, casi entero bajo la manta.",
+  "alucinacion": false,
+  "nota": "Hilo degradación, grupo D de docs/coordinacion/guion/EVENTOS.md. La lanza su sitio de Valdara (degradacion.json), no el sorteo del motor. Las paradas se cobran en las opciones (cuenta:paradas_hoy+1). Gramática nueva (cuenta:, pieza:, si(...), a|b) y variantes de opción del hilo caminos: hasta que se fusione, el motor de main no las entiende. Viernes o sábado según el rasgo primer_muerto (lo decide el sitio). Quién es, gana el primero: Maruja (sábado, si Daniel ni abrió ni dejó leña), un vecino al que dejó fuera y que estaba avanzado, el dueño del bar; va en las variantes de la opción «Destaparle la cara» (−2 de ánimo si fue por su mano). Cuesta parada solo si se queda: destaparle la cara o avisar a Salcedo. PENDIENTE: EnganchesPueblo.LanzarCarta debe pedir la carta efectiva (motor.Baraja.Efectiva, hilo caminos) para que se vean las variantes.",
+  "imagen": "cuerpo_portal"
+}

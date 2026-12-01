@@ -229,6 +229,12 @@ def comprobar_carta(nombre, falta_es_fallo, todas):
             if not condicion_ok(x, False): fallos.append(p + "condición mal escrita «%s»" % x)
         for e in o.get("efectos") or []:
             if not efecto_ok(e): fallos.append(p + "efecto mal escrito «%s»" % e)
+        for v in o.get("variantes") or []:
+            for x in v.get("condiciones") or []:
+                if not condicion_ok(x, False): fallos.append(p + "variante: condición mal escrita «%s»" % x)
+            for e in v.get("efectos") or []:
+                if not efecto_ok(e): fallos.append(p + "variante: efecto mal escrito «%s»" % e)
+            if not v.get("resultado") and not v.get("texto"): fallos.append(p + "variante de opción sin texto ni resultado")
         if o.get("abre") and o["abre"] not in todas: fallos.append(p + "abre una carta que no existe: " + o["abre"])
     if c.get("presionSegundos", 0) > 0:
         i = c.get("opcionPorDefecto", 0)
