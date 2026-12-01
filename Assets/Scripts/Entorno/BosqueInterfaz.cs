@@ -152,6 +152,13 @@ namespace TheFog.Entorno
             subSale = ahora + Mathf.Max(0.3f, segundos);
         }
 
+        /// <summary>Hilo vistas 2: el subtítulo que hay ahora (para repetirlo dentro de una vista abierta encima). false = ninguno.</summary>
+        public bool SubtituloAhora(out string hablante, out string texto, out string origen)
+        {
+            hablante = subHabla; texto = subTexto; origen = subOrigen;
+            return subTexto != null && Time.time < subSale;
+        }
+
         public void QuitarSubtitulo()
         {
             if (subTexto != null) subSale = Mathf.Min(subSale, Time.time + 0.25f);

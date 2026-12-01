@@ -183,6 +183,7 @@ namespace TheFog.Entorno
         public void Decir(string texto, float segundos)
         {
             if (string.IsNullOrEmpty(texto)) return;
+            if (TheFog.Vistas.VistaFog.Decir(texto)) return;     // Hilo vistas 2: con una vista abierta, lo piensa dentro de ella
             ui.Pensar(texto, segundos);
         }
 
