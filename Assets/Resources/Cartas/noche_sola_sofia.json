@@ -63,7 +63,22 @@
       "efectos": [
         "medida:animo+1",
         "diario:carta_sofia",
-        "bandera:carta_sofia"
+        "bandera:carta_sofia",
+        "bandera:posdata_escrita",
+        "si(bandera:abuelo_decidido&bandera:entro_casa_abuelo):bandera:posdata_casa",
+        "si(cuenta:c_aplazo_llave>=2):bandera:posdata_llave",
+        "si(cuenta:c_abrio>=2):bandera:posdata_abro",
+        "si(cuenta:c_no_abrio>=2):bandera:posdata_no_abro",
+        "si(bandera:dije_sin_novedad):bandera:posdata_sin_novedad",
+        "si(bandera:conto_salcedo):bandera:posdata_salcedo",
+        "si(cuenta:c_callo>=4):bandera:posdata_callo",
+        "si(bandera:fred_dentro_d1):bandera:posdata_fred",
+        "si(bandera:dio_gasolina_elena):bandera:posdata_gasolina",
+        "si(bandera:remedios_fuera&vecino:remedios:ido):bandera:posdata_esquela",
+        "si(bandera:tomas_fuera&vecino:tomas:ido):bandera:posdata_esquela",
+        "si(bandera:matias_fuera&vecino:matias:ido):bandera:posdata_esquela",
+        "si(bandera:pilar_fuera&vecino:pilar:ido):bandera:posdata_esquela",
+        "si(bandera:dejo_fuera_fred&vecino:fred:ido):bandera:posdata_esquela"
       ],
       "resultado": "Dos caras. Del tiempo, del pueblo, de la niebla. De lo demás, nada. La meto en un sobre sin sello. No hay correo hasta que abran el puente.",
       "abre": "",
@@ -93,5 +108,5 @@
   "sonido": "El bolígrafo Bic rascando el papel. El zumbido de debajo de la torre.",
   "ambiente": "Torre de noche, la lámpara de mesa haciendo un círculo pequeño de luz cálida.",
   "alucinacion": false,
-  "nota": "Pensamientos a solas. Canon: Sofía (diario de la primera entrega: «Ya no llama. Hace bien.»)."
+  "nota": "Pensamientos a solas. Canon: Sofía (diario de la primera entrega: «Ya no llama. Hace bien.»). Hilo menú (CARTAS_SOFIA §5): «Escribirle» añade la posdata al sobre: deja posdata_escrita y congela en banderas posdata_* las líneas que se cumplen al escribirla (las enseña demo_cierre, Resources/Menu/cierre.json). «Escribir y romperla» (carta_rota) la pierde. Los textos de la carta no se han cambiado: el resultado de «Escribirle» habla de un sobre sin sello y el guion dice que se añade al sobre sellado (carta 5); lo tiene que reescribir el coordinador."
 }

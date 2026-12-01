@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "nota": "Hilo menú: el cierre de la demo (EVENTOS.md grupo G, demo_cierre; CARTAS_SOFIA.md §5). Textos copiados tal cual del guion. Categorías de la tarjeta en el orden del guion; de cada una sale la primera línea que se cumpla, hasta maxLineas. «duerme» repite las líneas de quién duerme en el cuartel de Resources/Integracion/integracion.json (finMatices, hilo integración). «sabe» usa las dos frases que da el guion. «debe», «abuelo» y «tratado» están vacías: el guion no da su texto y ningún hilo lo inventa; las escribe el coordinador. La posdata la escribe noche_sola_sofia («Escribirle») en banderas posdata_*. De la línea de dónde está la carta, el guion da dos («o la que toque»): las demás (Matías a León, la carpeta de Mara, la hoja suelta si se quemó el sobre) están pendientes del coordinador.",
+  "maxLineas": 3,
+  "categorias": [
+    {
+      "id": "duerme",
+      "nota": "Quién duerme en la cabaña (textos de integracion.json → finMatices).",
+      "lineas": [
+        { "condiciones": ["vecino:fred:dentro"], "texto": "Fred duerme junto a la estufa, con la gorra puesta." },
+        { "condiciones": ["ocupantes>=2"], "texto": "En el cuartel respiran más personas que sillas hay." },
+        { "condiciones": ["ocupantes==0"], "texto": "Duermo solo. Con el quinqué encendido hasta que clarea." }
+      ]
+    },
+    {
+      "id": "sabe",
+      "nota": "Qué sabe Daniel (número de piezas, dicho con palabras). El guion da dos frases: p_torre y p_firma. Faltan las demás piezas.",
+      "lineas": [
+        { "condiciones": ["bandera:sabe_p_torre", "bandera:sabe_p_firma"], "texto": "Sé por qué no puede pararse. Sé quién firmó." },
+        { "condiciones": ["bandera:sabe_p_torre"], "texto": "Sé por qué no puede pararse." },
+        { "condiciones": ["bandera:sabe_p_firma"], "texto": "Sé quién firmó." }
+      ]
+    },
+    { "id": "debe", "nota": "A quién le debe algo. PENDIENTE: el guion no da el texto.", "lineas": [] },
+    { "id": "abuelo", "nota": "Qué lleva del abuelo. PENDIENTE: el guion no da el texto.", "lineas": [] },
+    { "id": "tratado", "nota": "Con quién ha tratado. PENDIENTE: el guion no da el texto.", "lineas": [] }
+  ],
+  "banderaPosdata": "posdata_escrita",
+  "banderaPosdataPerdida": "carta_rota",
+  "maxPosdata": 3,
+  "posdata": [
+    { "bandera": "posdata_casa", "texto": "He entrado en la casa. Tenías razón: las cosas no se esperan." },
+    { "bandera": "posdata_llave", "texto": "Sigo sin entrar en la casa. La llave sí la llevo." },
+    { "bandera": "posdata_abro", "texto": "Aquí llama gente de noche. Abro. Tú dirías que no parezco yo." },
+    { "bandera": "posdata_no_abro", "texto": "Aquí llama gente de noche. No abro. Ya sé lo que vas a decir." },
+    { "bandera": "posdata_sin_novedad", "texto": "He dado un parte que ponía \"sin novedad\". Me acordé de ti al escribirlo." },
+    { "bandera": "posdata_salcedo", "texto": "Le he contado a un cabo de la municipal más cosas en dos días que a ti en un año. No es justo. Ya lo sé." },
+    { "bandera": "posdata_callo", "texto": "Aquí también me preguntan cosas. Tampoco contesto." },
+    { "bandera": "posdata_fred", "texto": "Tengo a un hombre durmiendo en la cocina. Cojea. No ronca." },
+    { "bandera": "posdata_gasolina", "texto": "He dado gasolina que no me sobraba. No me preguntes por qué; todavía lo estoy pensando." },
+    { "bandera": "posdata_esquela", "texto": "Hay un nombre en la puerta de la iglesia que es cosa mía." }
+  ],
+  "posdataNinguna": "Sin novedad. Es broma. No es broma.",
+  "lineaCarta": [
+    { "condiciones": ["bandera:carta_sale", "bandera:pilar_salio", "!bandera:pilar_retenida"], "texto": "La carta va camino de Zamora en el bolso de una maestra." },
+    { "condiciones": ["!bandera:carta_sale", "!bandera:carta_quemada"], "texto": "La carta sigue en la mesa, con el sello puesto." }
+  ],
+  "varela": [
+    { "condiciones": ["bandera:cuaderno_daniel|bandera:tiene_fragmento"], "texto": "Buenos días. Soy Arturo Varela. Creo que tiene usted algo de su abuelo." },
+    { "condiciones": ["bandera:trato_gobierno"], "texto": "Buenos días. Soy Arturo Varela. Me dicen que ha conocido usted a la señorita Ríos." },
+    { "condiciones": ["bandera:trato_vertice"], "texto": "Buenos días, Daniel. Soy Arturo Varela. Ya iba siendo hora de que habláramos sin intermediarios." },
+    { "condiciones": [], "texto": "Buenos días. Soy Arturo Varela. Usted no me conoce. Yo a su abuelo sí." }
+  ],
+  "continuara": "Continuará.",
+  "origenEmisora": "EMISORA",
+  "pieSeguir": "[E] seguir",
+  "pieFinal": "[E] menú principal",
+  "creditos": "Interfaz: PSX Horror UI Free, heyheythere (CC BY 4.0) · Música: Distant Screams, Rest! (CC BY-SA 4.0)"
+}
