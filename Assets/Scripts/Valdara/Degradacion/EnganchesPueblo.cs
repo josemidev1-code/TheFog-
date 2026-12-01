@@ -134,6 +134,26 @@ namespace TheFog.Valdara.Degradacion
         void AlLlamarPuerta(PuertaLlamable puerta)
         {
             if (puerta == null || Activo) return;
+            // Hilo vistas: llamar, esperar y la puerta que cede o no, en negro con sonido; lo de dentro llega después.
+            if (TheFog.Vistas.TransicionNegro.EnCurso) return;
+            if (TheFog.Vistas.TransicionNegro.Hay("casa_valdara"))
+            {
+                var hoy = DirectorPueblo.Hoy;
+                var s0 = hoy != null ? hoy.SitioDeCasa(puerta.id) : null;
+                int n0 = 0;
+                if (s0 != null) veces.TryGetValue(s0.id, out n0);
+                bool cede = s0 != null && !s0.ausente && SelectorEnganche.Elegir(s0, hoy, CumpleAhora, n0, hechosHoy, Existe) != null;
+                Congelar(true);
+                if (TheFog.Vistas.TransicionNegro.Empezar("casa_valdara", null, () => { Congelar(false); LlamarTrasNegro(puerta); }, null, false, cede ? "cede" : null)) return;
+                Congelar(false);
+            }
+            LlamarTrasNegro(puerta);
+        }
+
+        /// <summary>Hilo vistas: lo que hacía AlLlamarPuerta, ahora al final del negro (o directamente si no hay transición).</summary>
+        void LlamarTrasNegro(PuertaLlamable puerta)
+        {
+            if (puerta == null || Activo) return;
             var pueblo = DirectorPueblo.Hoy;
             if (pueblo == null) return;
             var sitio = pueblo.SitioDeCasa(puerta.id);
