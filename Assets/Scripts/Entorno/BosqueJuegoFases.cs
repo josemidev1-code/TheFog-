@@ -556,7 +556,9 @@ namespace TheFog.Entorno
             if (viene) yield break;
 
             // Escena sin Fred (sin reconstruir): los dos golpes suenan igual en la hoja.
-            yield return Espera(10f);
+            yield return Espera(7f);
+            TheFog.Sonido.Silencio.HuecoAntes(3f, "fred");     // Hilo sonido: el hueco antes de los dos golpes
+            yield return Espera(3f);
             sonido.SonarEn(BosqueSonido.Efecto.GolpePuerta, posPuerta, 1f, 40f);
             yield return Espera(0.45f);
             sonido.SonarEn(BosqueSonido.Efecto.GolpePuerta, posPuerta, 1f, 40f);
@@ -893,7 +895,7 @@ namespace TheFog.Entorno
 
             fase = Fase.Fin;
             ui.negro = 1f;
-            if (!decidido) sonido.Sonar(BosqueSonido.Efecto.Susto2, 0.6f);
+            // Hilo sonido: aquí sonaba un estampido musical (Susto2). El corte seco a negro, en silencio, pesa más.
             ui.aviso = null; ui.accesos = false; ui.hora = null;
             ultimaMision = null; ultimoDetalle = null;
             ui.Mision(null, null);

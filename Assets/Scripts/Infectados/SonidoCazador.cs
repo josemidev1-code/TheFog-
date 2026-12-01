@@ -53,7 +53,7 @@ namespace TheFog.Infectados
             retroceso = CargaInfectados.Clips(s.retroceso);
             unas = CargaInfectados.Clips(s.unas);
             golpe = CargaInfectados.Clips(s.golpePuerta);
-            proxRespiracion = Rango(2f, 6f);
+            proxRespiracion = Rango(4f, 9f);
             proxTarareo = Rango(18f, 40f);
         }
 
@@ -82,8 +82,13 @@ namespace TheFog.Infectados
             filtro.cutoffFrequency = Mathf.Lerp(16000f, 900f, Mathf.Clamp01(lejos * 0.8f + niebla01 * 0.45f));
 
             var e = m.Estado;
+            // Hilo sonido y silencio: cerca da miedo (la respiración de Daniel sube); corriendo hacia él, miedo entero.
+            if (e == EstadoCazador.Carrera || e == EstadoCazador.Mirada) TheFog.Sonido.Silencio.AvisarMiedo(1f);
+            else if (distanciaADaniel < 20f) TheFog.Sonido.Silencio.AvisarMiedo(Mathf.Clamp01(1f - distanciaADaniel / 20f) * 0.8f);
             if (e != anterior)
             {
+                if (e == EstadoCazador.Mirada) TheFog.Sonido.Silencio.HuecoAntes(2f, "mirada");     // Hilo sonido: el hueco antes de la carrera
+                if (anterior == EstadoCazador.Mirada || e == EstadoCazador.Normal) TheFog.Sonido.Silencio.SoltarHueco();
                 if (e == EstadoCazador.Mirada || e == EstadoCazador.Alcanzado) fuente.Stop();     // silencio
                 if (e == EstadoCazador.Carrera) { Suena(ropa, 0.8f); proxApoyo = 0.12f; apoyoEnGrupo = 0; }
                 if (e == EstadoCazador.Retrocede) Suena(retroceso, 0.7f);
@@ -95,7 +100,8 @@ namespace TheFog.Infectados
                 case EstadoCazador.Normal:
                 case EstadoCazador.PierdeRastro:
                     proxRespiracion -= dt;
-                    if (proxRespiracion <= 0f) { Suena(respiracion, 0.55f, Rango(0.85f, 0.95f)); proxRespiracion = Rango(5f, 11f); }
+                    // Hilo sonido y silencio: antes cada 5–11 s a cualquier distancia; ahora más espaciada y solo si está cerca.
+                    if (proxRespiracion <= 0f) { if (distanciaADaniel < 18f) Suena(respiracion, 0.5f, Rango(0.85f, 0.95f)); proxRespiracion = Rango(10f, 20f); }
                     if (velocidad > 0.1f)
                     {
                         proxPaso -= dt;
@@ -104,7 +110,12 @@ namespace TheFog.Infectados
                     if (etapa >= 3 && e == EstadoCazador.Normal && distanciaADaniel > 12f)
                     {
                         proxTarareo -= dt;
-                        if (proxTarareo <= 0f) { Suena(tarareo, 0.35f); proxTarareo = Rango(25f, 50f); }
+                        // Hilo sonido y silencio: el tarareo es un inquietante: lo concede el director (presupuesto y memoria).
+                        if (proxTarareo <= 0f)
+                        {
+                            if (TheFog.Sonido.Silencio.Pedir("tarareo", "tarareo")) Suena(tarareo, 0.35f);
+                            proxTarareo = Rango(25f, 50f);
+                        }
                     }
                     break;
 

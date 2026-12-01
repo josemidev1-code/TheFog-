@@ -391,7 +391,7 @@ namespace TheFog.Infectados
         {
             // Antes de la carta: la respiración ya está ahí, muy baja. Si Daniel no se acerca a la puerta, apenas se oye.
             var casa = Casa();
-            if (casa != null) Secuencia(Respirar(casa.TransformPoint(LocalFueraPuerta), 0.35f, false));
+            if (casa != null) Secuencia(Respirar(casa.TransformPoint(LocalFueraPuerta), 0.35f, false, 3));   // Hilo sonido: tres y se calla
         }
 
         void AlDecidirCruce(PlanCruce plan)
@@ -408,9 +408,9 @@ namespace TheFog.Infectados
             if (c == null || casa == null) return;
             switch (c.id)
             {
-                case "noche_mirilla": Secuencia(Respirar(casa.TransformPoint(LocalFueraPuerta), 0.8f, true)); break;
+                case "noche_mirilla": Secuencia(Respirar(casa.TransformPoint(LocalFueraPuerta), 0.8f, true, 5)); break;
                 case "noche_mirilla_golpe": Secuencia(Golpe(casa.TransformPoint(LocalFueraPuerta))); break;
-                case "noche_tejado": Secuencia(Apoyos(casa.TransformPoint(LocalTejadoChimenea), casa.TransformPoint(LocalTejadoAlero), 4, 0.9f)); break;
+                case "noche_tejado": Secuencia(TrasHueco(2.5f, "tejado", Apoyos(casa.TransformPoint(LocalTejadoChimenea), casa.TransformPoint(LocalTejadoAlero), 4, 0.9f))); break;
             }
         }
 
@@ -426,31 +426,52 @@ namespace TheFog.Infectados
             }
         }
 
-        IEnumerator Respirar(Vector3 donde, float volumen, bool unas)
+        /// <summary>
+        /// Hilo sonido y silencio: antes respiraba cada 3,5–6 s sin fin. Ahora primero se va el ambiente (el hueco antes), y
+        /// luego unas pocas respiraciones («veces») cada vez más espaciadas. Después, nada: el jugador ya sabe que está ahí.
+        /// </summary>
+        IEnumerator Respirar(Vector3 donde, float volumen, bool unas, int veces)
         {
             var f = FuenteCasa();
             f.transform.position = donde;
             var resp = CargaInfectados.Clips(CargaInfectados.Sonidos.respiracion);
             var u = CargaInfectados.Clips(CargaInfectados.Sonidos.unas);
             var azar = new System.Random(Time.frameCount);
-            float reloj = 0f, proxUnas = 4f + (float)azar.NextDouble() * 3f;
-            while (true)
+            float reloj = 0f, proxUnas = 9f + (float)azar.NextDouble() * 4f;
+            TheFog.Sonido.Silencio.HuecoAntes(3f, "respiracion_puerta");
+            yield return new WaitForSeconds(3f);
+            for (int n = 0; n < Mathf.Max(1, veces); n++)
             {
                 if (resp.Length > 0) f.PlayOneShot(resp[azar.Next(resp.Length)], volumen);
-                float espera = 3.5f + (float)azar.NextDouble() * 2.5f;
+                TheFog.Sonido.Silencio.AvisarMiedo(0.55f);
+                float espera = 6f + n * 2.5f + (float)azar.NextDouble() * 4f;
                 yield return new WaitForSeconds(espera);
                 reloj += espera;
-                if (unas && reloj >= proxUnas && u.Length > 0) { f.PlayOneShot(u[azar.Next(u.Length)], volumen * 0.8f); proxUnas = reloj + 10f + (float)azar.NextDouble() * 8f; }
+                if (unas && reloj >= proxUnas && u.Length > 0) { f.PlayOneShot(u[azar.Next(u.Length)], volumen * 0.8f); proxUnas = reloj + 18f + (float)azar.NextDouble() * 10f; }
             }
+            TheFog.Sonido.Silencio.SoltarHueco();
+        }
+
+        /// <summary>Hilo sonido y silencio: el ambiente se va durante «segundos» y después lo que tenga que sonar.</summary>
+        IEnumerator TrasHueco(float segundos, string motivo, IEnumerator despues)
+        {
+            TheFog.Sonido.Silencio.HuecoAntes(segundos, motivo);
+            yield return new WaitForSeconds(segundos);
+            yield return despues;
+            TheFog.Sonido.Silencio.SoltarHueco();
         }
 
         IEnumerator Golpe(Vector3 donde)
         {
             var f = FuenteCasa();
             f.transform.position = donde;
+            TheFog.Sonido.Silencio.HuecoAntes(2f, "mirilla_golpe");     // Hilo sonido: el ambiente se va con el ojo
+            TheFog.Sonido.Silencio.AvisarMiedo(0.8f);
             yield return new WaitForSeconds(2f);   // los dos segundos del ojo, en silencio
             var g = CargaInfectados.Clips(CargaInfectados.Sonidos.golpePuerta);
             if (g.Length > 0) f.PlayOneShot(g[0], 1f);
+            yield return new WaitForSeconds(1.5f);
+            TheFog.Sonido.Silencio.SoltarHueco();
         }
 
         IEnumerator Retroceso(Vector3 donde)

@@ -378,6 +378,8 @@ namespace TheFog.Entorno
         {
             // Con Daniel dentro llegan apagados por la pared (BosqueSonido.BajoTecho): primero la grava, luego las tablas.
             sonido.PasoEn(tablas ? BosqueSonido.Superficie.Madera : BosqueSonido.Superficie.Grava, donde, tablas ? 0.8f : 0.55f, tablas ? 26f : 20f);
+            // Hilo sonido: el hueco antes. Al pisar el porche, el ambiente empieza a irse; los dos golpes llegan en el casi nada.
+            if (tablas && !fredLlamo && fase == Fase.Fred) TheFog.Sonido.Silencio.HuecoAntes(3f, "fred");
             if (tablas && !pasosDichos && fase == Fase.Fred && bajoTecho) { pasosDichos = true; Decir(BosqueGuion.FredPasos, 3.5f); }
         }
 

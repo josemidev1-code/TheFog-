@@ -44,6 +44,7 @@ namespace TheFog.Entorno
 
         // ---- Pasos y sucesos
         float proximaRama, proximoAmbiente = 40f, andado, tPuerta = -1f;
+        bool huecoSilueta, huecoPortazo;     // Hilo sonido
         Vector3 ultimaPos;
         bool puertaHecha, puertaSola, puertaDicha;
         bool siluetaVista, ramaSilueta;
@@ -544,8 +545,11 @@ namespace TheFog.Entorno
             Vector3 pos = transform.position;
             bool fuera = !MundoBosque.DentroDeCasa(casa, pos);
 
-            // Ramas que crujen, lejos, sin que se vea nada.
-            if (fase >= Fase.Madrugada && fase < Fase.Fred && !bajoTecho && Time.time > proximaRama)
+            // Ramas que crujen, lejos, sin que se vea nada. Hilo sonido: con el director de silencio, las ramas, los crujidos
+            // de la casa, el árbol y el perro salen de su catálogo y de su presupuesto (uno cada 90–180 s como mucho); estos
+            // dos temporizadores solo suenan si no hay director.
+            bool sinDirector = !TheFog.Sonido.Silencio.Activo;
+            if (sinDirector && fase >= Fase.Madrugada && fase < Fase.Fred && !bajoTecho && Time.time > proximaRama)
             {
                 proximaRama = Time.time + Random.Range(18f, 45f);
                 Vector2 d = Random.insideUnitCircle.normalized * Random.Range(14f, 26f);
@@ -554,7 +558,7 @@ namespace TheFog.Entorno
 
             // La noche suena de vez en cuando. Dentro, la madera de la casa, que cruje en alguna pared; fuera, un árbol
             // que se queja con el viento o un perro muy lejos. Solo con sus grabaciones (Audio/Real): sin ellas, nada.
-            if (fase >= Fase.Madrugada && fase < Fase.Fin && Time.time > proximoAmbiente)
+            if (sinDirector && fase >= Fase.Madrugada && fase < Fase.Fin && Time.time > proximoAmbiente)
             {
                 proximoAmbiente = Time.time + Random.Range(28f, 70f);
                 if (bajoTecho)
@@ -577,7 +581,14 @@ namespace TheFog.Entorno
                 if (puertaCasa != null && puertaCasa.abierta)
                 {
                     // Solo con Daniel fuera y apartado del vano: si ha vuelto a entrar, se espera a que salga.
-                    if (fuera && Vector3.Distance(pos, posPuerta) > 2.5f)
+                    if (fuera && Vector3.Distance(pos, posPuerta) > 2.5f && !huecoPortazo)
+                    {
+                        // Hilo sonido: el hueco antes. El viento para 2,5 s… y entonces el portazo.
+                        huecoPortazo = true;
+                        TheFog.Sonido.Silencio.HuecoAntes(2.5f, "portazo");
+                        tPuerta = Time.time + 2.5f;
+                    }
+                    else if (fuera && huecoPortazo)
                     {
                         puertaHecha = true; puertaSola = true;
                         puertaCasa.CerrarDeGolpe();     // el portazo suena cuando la hoja da en el marco
@@ -601,10 +612,17 @@ namespace TheFog.Entorno
                 // Siempre de cara a Daniel. Una rama cruje cuando ya está a la vista.
                 Vector3 mira = pos - figuraSendero.transform.position; mira.y = 0f;
                 if (mira.sqrMagnitude > 1f) figuraSendero.transform.rotation = Quaternion.LookRotation(mira);
+                // Hilo sonido: el hueco antes. A 40 m el ambiente empieza a irse; a 30 m, con todo callado, la rama.
+                if (!ramaSilueta && mira.magnitude < 40f && TheFog.Sonido.Silencio.FactorHueco > 0.99f && !huecoSilueta)
+                {
+                    huecoSilueta = true;
+                    TheFog.Sonido.Silencio.HuecoAntes(3f, "silueta");
+                }
                 if (!ramaSilueta && mira.magnitude < 30f)
                 {
                     ramaSilueta = true;
-                    sonido.SonarEn(BosqueSonido.Efecto.Rama, figuraSendero.transform.position, 1f, 40f);
+                    sonido.SonarEn(BosqueSonido.Efecto.Rama, figuraSendero.transform.position, 0.8f, 40f);
+                    TheFog.Sonido.Silencio.Anotar("rama", "rama_silueta");
                 }
                 Vector3 ojos = cam != null ? cam.transform.position : pos + Vector3.up * 1.6f;
                 Vector3 frente = cam != null ? cam.transform.forward : transform.forward;
@@ -633,7 +651,8 @@ namespace TheFog.Entorno
                     if (l.enabled && l.name.StartsWith("Luz poste")) { postes.Add(l); l.enabled = false; }
                 }
             });
-            sonido.Sonar(BosqueSonido.Efecto.Susto1, 0.5f);
+            // Hilo sonido: aquí sonaba un estampido musical (Susto1) sin fuente. Ahora nada: la luz se va en silencio.
+            TheFog.Sonido.Silencio.HuecoAntes(0.4f, "silueta_se_va");
             yield return new WaitForSeconds(0.25f);
             Seguro(() => { if (figuraSendero != null) figuraSendero.SetActive(false); });
             yield return new WaitForSeconds(0.25f);

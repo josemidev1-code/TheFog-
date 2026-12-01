@@ -18,5 +18,7 @@
     <Compile Include="../../../Assets/Scripts/Partida/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Muerte/DatosMuerte.cs" />
     <Compile Include="../../../Assets/Scripts/Infectados/**/*.cs" />
+    <!-- Hilo sonido y silencio: la puerta del director de silencio (sin Unity) que usan los infectados -->
+    <Compile Include="../../../Assets/Scripts/Sonido/Silencio/**/*.cs" />
   </ItemGroup>
 </Project>
