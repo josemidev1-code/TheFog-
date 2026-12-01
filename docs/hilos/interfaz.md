@@ -10,7 +10,7 @@ UnityEngine (`tools/menu/comprobar.sh`, `tools/dialogos_2/comprobar.sh`).
 | Pieza | Escrito | Compilado (esbozos) | Probado en Unity |
 |---|---|---|---|
 | 1 · Estilo común (`Assets/Scripts/Interfaz/PapelFog.cs`) | sí | sí | **no** |
-| 2 · El diario | pendiente | | |
+| 2 · El diario (`LibretaFog.cs`) | sí | sí | **no** |
 | 3 · Las hojas | pendiente | | |
 | 4 · La interfaz | pendiente | | |
 
@@ -41,9 +41,32 @@ UnityEngine (`tools/menu/comprobar.sh`, `tools/dialogos_2/comprobar.sh`).
   tiene, por su id (`*esquela*` → cartulina; `*bando*`, `*expediente*`, `*_parte*`, `cierre*` → papel cebolla;
   `*vertice*`, `*gobierno*` → membrete; el resto, cuartilla de Daniel).
 
+## 2. El diario
+
+`Assets/Scripts/Interfaz/LibretaFog.cs`; lo llama `BosqueInterfaz.DibujaDiario` (tecla J, y el diario de la conversación
+de Fred). Cambia solo el dibujo: qué página se ve, las teclas, el sonido del papel y las marcas de leído siguen en
+`BosqueInterfaz`/`BosqueJuego` como estaban. Si la libreta fallara al dibujarse, sale la hoja de antes y un aviso.
+
+- **La libreta abierta** sobre la mesa, un pelo girada: tapas de hule negro con las esquinas peladas, la goma colgando por
+  la derecha, el lomo hondo con sus puntadas, los cantos de las hojas que engordan del lado leído.
+- **Las hojas**: cuadriculadas, amarillentas, más oscuras hacia el lomo. A la derecha, la entrada que toca; a la
+  izquierda, la anterior (en la primera, la guarda con «Daniel» subrayado y «Valdara, 1987», de `DiarioSubtitulo`).
+  Fecha a lápiz subrayada; texto con la letra de Daniel, que baja de tamaño si no cabe; número de página en la esquina.
+- **Detalles**: un borrón de grafito en una de cada tres hojas; en una de cada cuatro, una palabra tachada tras la
+  fecha; la **mancha de café** (anillo) siempre en la hoja del lunes 9; si `borro_03`, el **resto de la hoja arrancada**
+  junto al lomo en la hoja que sigue a la última del jueves 12 (la noche de la cinta); si `d_marcha`, el **billete del
+  coche de línea** («VALDARA - VALLADOLID», «3-IX-1973», picado) pegado con dos tiras de celo en «Cosas que no cuento».
+  Nada lo explica. Las banderas se leen por el contrato (`ServicioPartida.Estado.Cumple`), sin escribir nada.
+- **«Cosas que no cuento»** (la hoja sin fecha): título centrado y subrayado dos veces; un renglón por cosa; lo que aún
+  no se sabe, una raya de lápiz en blanco en vez de los guiones bajos.
+- **Pasar página**: la hoja gira sobre el lomo (se estrecha y se abre al otro lado) en 0,32 s con un negro corto a
+  mitad. El sonido del papel ya lo pone `BosqueJuego`.
+- **Pie**: «[A] [D] pasar página [E] cerrar» con cada tecla dibujada como tecla de máquina de escribir.
+
 ## Archivos tocados (hasta ahora)
 
-- Nuevo: `Assets/Scripts/Interfaz/PapelFog.cs`, este informe.
+- Nuevos: `Assets/Scripts/Interfaz/PapelFog.cs`, `Assets/Scripts/Interfaz/LibretaFog.cs`, este informe.
+- `Assets/Scripts/Entorno/BosqueInterfazPantallas.cs` (`// Hilo interfaz:`): `DibujaDiario` llama a la libreta.
 - Herramientas: `Interfaz/` añadido a los `ComprobarUnity.csproj` de `menu`, `dialogos_2`, `cabana` e `integracion`;
   `Font.GetOSInstalledFontNames` añadido a los esbozos de `menu` e `integracion`.
 - `docs/coordinacion/HILOS.md`: fila del hilo.

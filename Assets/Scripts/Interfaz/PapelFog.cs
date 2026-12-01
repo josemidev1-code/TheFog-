@@ -277,6 +277,13 @@ namespace TheFog.Interfaz
             }
         }
 
+        /// <summary>La imagen de una hoja: la de Resources/Retratos/ si existe; si no, la generada.</summary>
+        public static Texture Imagen(TipoPapel p, int ancho, int alto, int semilla)
+        {
+            var ext = Externa(p);
+            return ext != null ? (Texture)ext : Textura(p, ancho, alto, semilla);
+        }
+
         /// <summary>
         /// La hoja generada, de «ancho» × «alto» texels (unidades del kit). Fibras, manchas, motas de óxido, cuadrícula si toca,
         /// cantos irregulares y esquinas gastadas. Caché por (tipo, tamaño, semilla).
@@ -808,6 +815,116 @@ namespace TheFog.Interfaz
             s.normal.textColor = new Color(BlancoRoto.r, BlancoRoto.g, BlancoRoto.b, alfa);
             GUI.Label(new Rect(r.x, r.y - e * 0.5f, r.width, r.height), letra, s);
             s.font = f; s.fontSize = tam; s.alignment = al;
+        }
+
+        /// <summary>
+        /// Ancho de un pie de teclas: «[E] seguir   [A] [D] pasar página» se pinta con cada [X] como una tecla de máquina y el
+        /// resto en minúscula, sin caja.
+        /// </summary>
+        public static float AnchoPie(string pie, GUIStyle s)
+        {
+            if (string.IsNullOrEmpty(pie) || s == null) return 0f;
+            float e = Escala, lado = LadoTecla(s), x = 0f;
+            s.wordWrap = false;
+            foreach (var trozo in Trozos(pie))
+            {
+                if (trozo.Length > 2 && trozo[0] == '[' && trozo[trozo.Length - 1] == ']')
+                {
+                    string letra = trozo.Substring(1, trozo.Length - 2);
+                    x += (letra.Length > 2 ? Mathf.Ceil(s.CalcSize(new GUIContent(letra)).x) + 4 * e : lado) + 2 * e;
+                }
+                else x += Mathf.Ceil(s.CalcSize(new GUIContent(trozo)).x);
+            }
+            return x;
+        }
+
+        /// <summary>
+        /// Pinta un pie de teclas en «r» (alineado a la izquierda, al centro o a la derecha según «ancla»). Las teclas de
+        /// una o dos letras van redondas; las largas (Esc, Intro) en una placa de máquina. Texto con sombra fina si «sombra».
+        /// </summary>
+        public static void Pie(Rect r, string pie, GUIStyle s, Color c, float alfa, TextAnchor ancla, bool sombra)
+        {
+            if (string.IsNullOrEmpty(pie) || s == null || alfa <= 0.003f) return;
+            float e = Escala, lado = LadoTecla(s), total = AnchoPie(pie, s);
+            float x = r.x;
+            if (ancla == TextAnchor.UpperCenter || ancla == TextAnchor.MiddleCenter || ancla == TextAnchor.LowerCenter) x = r.x + (r.width - total) * 0.5f;
+            else if (ancla == TextAnchor.UpperRight || ancla == TextAnchor.MiddleRight || ancla == TextAnchor.LowerRight) x = r.xMax - total;
+            x = Mathf.Round(x);
+            float yMedio = r.y + r.height * 0.5f;
+            foreach (var trozo in Trozos(pie))
+            {
+                if (trozo.Length > 2 && trozo[0] == '[' && trozo[trozo.Length - 1] == ']')
+                {
+                    string letra = trozo.Substring(1, trozo.Length - 2);
+                    if (letra.Length > 2)
+                    {
+                        float wl = Mathf.Ceil(s.CalcSize(new GUIContent(letra)).x) + 4 * e;
+                        Placa(new Rect(x, Mathf.Round(yMedio - lado * 0.5f), wl, lado), letra, s, alfa);
+                        x += wl + 2 * e;
+                    }
+                    else
+                    {
+                        Tecla(new Rect(x, Mathf.Round(yMedio - lado * 0.5f), lado, lado), letra, s, alfa);
+                        x += lado + 2 * e;
+                    }
+                    continue;
+                }
+                float wt = Mathf.Ceil(s.CalcSize(new GUIContent(trozo)).x);
+                float ht = Mathf.Ceil(s.lineHeight);
+                var rt = new Rect(x, Mathf.Round(yMedio - ht * 0.5f), wt + 2 * e, ht);
+                s.alignment = TextAnchor.UpperLeft; s.wordWrap = false;
+                if (sombra)
+                {
+                    float d = Mathf.Max(1f, Mathf.Round(s.fontSize / 18f));
+                    s.normal.textColor = new Color(Sombra.r, Sombra.g, Sombra.b, Sombra.a * alfa * alfa);
+                    GUI.Label(new Rect(rt.x + d, rt.y + d, rt.width, rt.height), trozo, s);
+                }
+                s.normal.textColor = new Color(c.r, c.g, c.b, c.a * alfa);
+                GUI.Label(rt, trozo, s);
+                x += wt;
+            }
+        }
+
+        /// <summary>Tecla larga (Esc, Intro, Espacio): placa negra con el canto de metal arriba y abajo, sin esquinas redondas.</summary>
+        public static void Placa(Rect r, string letra, GUIStyle s, float alfa)
+        {
+            float e = Escala;
+            Caja(new Rect(r.x + e, r.y + e, r.width, r.height), new Color(0f, 0f, 0f, 0.55f * alfa));
+            Caja(r, new Color(0.30f, 0.30f, 0.28f, alfa));
+            Caja(new Rect(r.x, r.y, r.width, e), new Color(0.62f, 0.62f, 0.58f, alfa));
+            Caja(new Rect(r.x + e, r.y + e, r.width - 2 * e, r.height - 2 * e), new Color(0.09f, 0.09f, 0.09f, alfa));
+            var f = s.font; int tam = s.fontSize; var al = s.alignment;
+            if (Maquina != null) s.font = Maquina;
+            s.fontSize = Mathf.Max(8, Mathf.RoundToInt(r.height * 0.5f));
+            s.alignment = TextAnchor.MiddleCenter; s.wordWrap = false;
+            s.normal.textColor = new Color(BlancoRoto.r, BlancoRoto.g, BlancoRoto.b, alfa);
+            GUI.Label(r, letra.ToLowerInvariant(), s);
+            s.font = f; s.fontSize = tam; s.alignment = al;
+        }
+
+        static readonly List<string> trozos = new List<string>();
+
+        /// <summary>«[A] [D] pasar página» → «[A]», « », «[D]», « pasar página». Las acciones van en minúscula.</summary>
+        static List<string> Trozos(string pie)
+        {
+            trozos.Clear();
+            int i = 0;
+            while (i < pie.Length)
+            {
+                int a = pie.IndexOf('[', i);
+                if (a < 0) { trozos.Add(Minuscula(pie.Substring(i))); break; }
+                int b = pie.IndexOf(']', a);
+                if (b < 0) { trozos.Add(Minuscula(pie.Substring(i))); break; }
+                if (a > i) trozos.Add(Minuscula(pie.Substring(i, a - i)));
+                trozos.Add(pie.Substring(a, b - a + 1));
+                i = b + 1;
+            }
+            return trozos;
+        }
+
+        static string Minuscula(string t)
+        {
+            return string.IsNullOrEmpty(t) ? t : t.ToLower(System.Globalization.CultureInfo.GetCultureInfo("es-ES"));
         }
 
         // ------------------------------------------------------------ Qué papel lleva cada carta

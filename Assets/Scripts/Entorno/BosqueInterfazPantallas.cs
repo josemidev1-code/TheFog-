@@ -158,9 +158,31 @@ namespace TheFog.Entorno
             PieDePantalla(w, h - 12 * e, BosqueGuion.NotaPie);
         }
 
+        // Hilo interfaz: el diario es una libreta de hule negro abierta (Assets/Scripts/Interfaz/LibretaFog.cs).
+        TheFog.Interfaz.LibretaFog libreta;
+        bool libretaFallo;
+
         void DibujaDiario(float w, float h)
         {
             Caja(new Rect(0, 0, w, h), cVelo);
+            // Hilo interfaz: la libreta; lo de abajo queda de respaldo por si fallara algo al dibujarla.
+            try
+            {
+                if (libreta == null)
+                {
+                    libreta = new TheFog.Interfaz.LibretaFog();
+                    var partes = BosqueGuion.DiarioSubtitulo.Split(new[] { " · " }, System.StringSplitOptions.None);
+                    libreta.nombre = partes[0];
+                    libreta.lugar = partes.Length > 1 ? partes[1] : null;
+                }
+                libreta.Dibujar(w, h, diario, diarioPagina, BosqueGuion.DiarioPie);
+                return;
+            }
+            catch (System.Exception ex)
+            {
+                if (!libretaFallo) { libretaFallo = true; Debug.LogWarning("[Interfaz] La libreta no se pudo dibujar: " + ex); }
+                GUI.matrix = Matrix4x4.identity;
+            }
             Rect p = RectSubido(w, h, 230, 200);
             Hoja(p);
             float x = p.x + 16 * e, ancho = 198 * e;
