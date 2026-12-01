@@ -122,7 +122,50 @@ namespace UnityEditor
         public static void EraseBool(string k) { }
     }
     public static class GameObjectUtility { public static int GetMonoBehavioursWithMissingScriptCount(UnityEngine.GameObject g) { return 0; } }
-    public static class AssetDatabase { public static void Refresh() { } public static T LoadAssetAtPath<T>(string p) where T : UnityEngine.Object { return null; } }
+    public static class AssetDatabase
+    {
+        public static void Refresh() { } public static T LoadAssetAtPath<T>(string p) where T : UnityEngine.Object { return null; }
+        public static void CreateAsset(UnityEngine.Object o, string p) { } public static bool IsValidFolder(string p) { return true; }
+        public static string CreateFolder(string a, string b) { return ""; } public static void SaveAssets() { }
+        public static string AssetPathToGUID(string p) { return ""; }
+    }
+    public enum PrefabUnpackMode { OutermostRoot, Completely }
+    public enum InteractionMode { AutomatedAction, UserAction }
+    public static class PrefabUtility
+    {
+        public static UnityEngine.Object InstantiatePrefab(UnityEngine.Object o) { return null; }
+        public static UnityEngine.Object InstantiatePrefab(UnityEngine.Object o, UnityEngine.Transform t) { return null; }
+        public static void UnpackPrefabInstance(UnityEngine.GameObject g, PrefabUnpackMode m, InteractionMode i) { }
+    }
+    public static class EditorUtility
+    {
+        public static void SetDirty(UnityEngine.Object o) { }
+        public static bool DisplayDialog(string t, string m, string ok) { return true; }
+        public static bool DisplayDialog(string t, string m, string ok, string no) { return true; }
+        public static void RevealInFinder(string p) { }
+        public static string SaveFolderPanel(string t, string f, string d) { return ""; }
+        public static void DisplayProgressBar(string t, string i, float p) { } public static void ClearProgressBar() { }
+    }
+    public class EditorBuildSettingsScene { public bool enabled; public string path; public EditorBuildSettingsScene(string p, bool e) { path = p; enabled = e; } }
+    public static class EditorBuildSettings { public static EditorBuildSettingsScene[] scenes = new EditorBuildSettingsScene[0]; }
+    public enum BuildTarget { StandaloneWindows, StandaloneWindows64 }
+    public enum BuildTargetGroup { Standalone }
+    [Flags] public enum BuildOptions { None = 0, Development = 1, ShowBuiltPlayer = 2 }
+    public struct BuildPlayerOptions { public string[] scenes; public string locationPathName; public BuildTarget target; public BuildTargetGroup targetGroup; public BuildOptions options; }
+    public static class BuildPipeline { public static Build.Reporting.BuildReport BuildPlayer(BuildPlayerOptions o) { return null; } }
+    public static class PlayerSettings
+    {
+        public static string productName = "", companyName = "", bundleVersion = "";
+        public static UnityEngine.FullScreenMode fullScreenMode; public static bool resizableWindow; public static int defaultScreenWidth, defaultScreenHeight;
+        public static bool runInBackground; public static bool visibleInBackground;
+    }
+}
+namespace UnityEditor.Build.Reporting
+{
+    public enum BuildResult { Unknown, Succeeded, Failed, Cancelled }
+    public class BuildSummary { public BuildResult result; public ulong totalSize; public int totalErrors, totalWarnings; public string outputPath; public System.TimeSpan totalTime; }
+    public class BuildReport { public BuildSummary summary = new BuildSummary(); }
+
 }
 namespace UnityEditor.SceneManagement
 {
@@ -133,5 +176,11 @@ namespace UnityEditor.SceneManagement
         public static UnityEngine.SceneManagement.Scene OpenScene(string p) { return default(UnityEngine.SceneManagement.Scene); }
         public static UnityEngine.SceneManagement.Scene OpenScene(string p, OpenSceneMode m) { return default(UnityEngine.SceneManagement.Scene); }
         public static bool SaveScene(UnityEngine.SceneManagement.Scene s) { return true; }
+        public static bool SaveScene(UnityEngine.SceneManagement.Scene s, string p) { return true; }
+        public static bool SaveCurrentModifiedScenesIfUserWantsTo() { return true; }
+        public static UnityEngine.SceneManagement.Scene NewScene(NewSceneSetup s, NewSceneMode m) { return default(UnityEngine.SceneManagement.Scene); }
+        public static UnityEngine.SceneManagement.Scene GetActiveScene() { return default(UnityEngine.SceneManagement.Scene); }
     }
+    public enum NewSceneSetup { EmptyScene, DefaultGameObjects }
+    public enum NewSceneMode { Single, Additive }
 }

@@ -354,7 +354,15 @@ namespace UnityEngine
         public static float time, deltaTime, unscaledTime, unscaledDeltaTime, timeScale, realtimeSinceStartup, fixedDeltaTime, timeSinceLevelLoad;
         public static int frameCount;
     }
-    public static class Screen { public static int width, height; public static bool fullScreen; }
+    public enum FullScreenMode { ExclusiveFullScreen, FullScreenWindow, MaximizedWindow, Windowed }
+    public struct Resolution { public int width, height; public RefreshRate refreshRateRatio; }
+    public struct RefreshRate { public uint numerator, denominator; public double value; }
+    public static class Screen
+    {
+        public static int width, height; public static bool fullScreen; public static FullScreenMode fullScreenMode;
+        public static Resolution[] resolutions = new Resolution[0]; public static Resolution currentResolution;
+        public static void SetResolution(int w, int h, FullScreenMode m) { } public static void SetResolution(int w, int h, bool f) { }
+    }
     public enum CursorLockMode { None, Locked, Confined }
     public static class Cursor { public static CursorLockMode lockState; public static bool visible; }
     public enum LogType { Error, Assert, Warning, Log, Exception }
@@ -376,6 +384,8 @@ namespace UnityEngine
         public static bool isPlaying, isEditor, runInBackground, isFocused;
         public static int targetFrameRate;
         public static void Quit() { }
+        public static string version = "", productName = "";
+        public static string[] GetCommandLineArgs() { return new string[0]; }
         // Hilo cabaña: ¿está la escena en la compilación?
         public static bool CanStreamedLevelBeLoaded(string n) { return false; }
         public delegate void LogCallback(string condition, string stackTrace, LogType type);
@@ -757,8 +767,9 @@ namespace UnityEngine
     public static class LayerMask { public static int NameToLayer(string n) { return 0; } public static int GetMask(params string[] n) { return 0; } }
     public static class ScreenCapture { public static void CaptureScreenshot(string p) { } public static void CaptureScreenshot(string p, int s) { } public static Texture2D CaptureScreenshotAsTexture() { return null; } }
     public static class QualitySettings { public static int vSyncCount, antiAliasing; public static float shadowDistance; }
-    public class TerrainData : Object { public Vector3 size; public float GetHeight(int x, int y) { return 0; } public float GetInterpolatedHeight(float x, float y) { return 0; } }
-    public class Terrain : Behaviour { public static Terrain activeTerrain; public TerrainData terrainData; public float SampleHeight(Vector3 p) { return 0; } public Vector3 GetPosition() { return default(Vector3); } }
+    public class TerrainLayer : Object { public Texture2D diffuseTexture, normalMapTexture; public Vector2 tileSize; public float smoothness, metallic; }
+    public class TerrainData : Object { public Vector3 size; public int heightmapResolution, alphamapResolution, baseMapResolution; public TerrainLayer[] terrainLayers; public void SetHeights(int x, int y, float[,] h) { } public float GetHeight(int x, int y) { return 0; } public float GetInterpolatedHeight(float x, float y) { return 0; } }
+    public class Terrain : Behaviour { public static GameObject CreateTerrainGameObject(TerrainData d) { return null; } public static Terrain activeTerrain; public TerrainData terrainData; public float SampleHeight(Vector3 p) { return 0; } public Vector3 GetPosition() { return default(Vector3); } }
     public class WindZone : Component { }
     public class Projector : Behaviour { }
     public class RectTransform : Transform { public Vector2 anchorMin, anchorMax, pivot, anchoredPosition, sizeDelta, offsetMin, offsetMax; }
