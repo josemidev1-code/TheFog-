@@ -498,12 +498,12 @@ namespace TheFog.Interfaz
         }
 
         /// <summary>Mancha blanda (borrón de lápiz o de café): opaca en el centro, irregular hacia fuera.</summary>
-        static Texture2D TexturaMancha(int semilla, bool anillo)
+        static Texture2D TexturaMancha(int semilla, bool anillo, int n)
         {
-            string clave = "mancha:" + semilla + (anillo ? "a" : "b");
+            n = Mathf.Clamp(n, 8, 128);
+            string clave = "mancha:" + semilla + (anillo ? "a" : "b") + n;
             Texture2D t;
             if (cache.TryGetValue(clave, out t) && t != null) return t;
-            const int n = 24;
             var px = new Color32[n * n];
             uint s = (uint)semilla * 2246822519u + 3u;
             for (int y = 0; y < n; y++)
@@ -512,9 +512,11 @@ namespace TheFog.Interfaz
                     float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f;
                     float ang = Mathf.Atan2(dy, dx);
                     float radio = 0.78f + (Valor(Mathf.RoundToInt((ang + 3.2f) * 4f), 0, 3, s) - 0.5f) * 0.25f;
+                    if (anillo) radio = 0.86f + (Valor(Mathf.RoundToInt((ang + 3.2f) * 3f), 0, 2, s) - 0.5f) * 0.10f;
                     float d = Mathf.Sqrt(dx * dx + dy * dy) / radio;
                     float a;
-                    if (anillo) a = Mathf.Clamp01(1f - Mathf.Abs(d - 0.9f) * 9f) * 0.9f + (d < 0.9f ? 0.18f : 0f);
+                    float grueso = 2.2f / n;     // el cerco, de uno o dos texels
+                    if (anillo) a = Mathf.Clamp01(1f - Mathf.Abs(d - 0.9f) / grueso) * 0.9f + (d < 0.9f ? 0.14f : 0f);
                     else a = Mathf.Clamp01(1f - d) * (0.6f + Azar01(x, y, s) * 0.4f);
                     a *= 0.7f + Azar01(x * 3, y * 3, s ^ 9u) * 0.3f;
                     px[y * n + x] = new Color32(255, 255, 255, (byte)(Mathf.Clamp01(a) * 255f));
@@ -594,7 +596,9 @@ namespace TheFog.Interfaz
         {
             Color previo = GUI.color;
             GUI.color = new Color(color.r, color.g, color.b, color.a * alfa);
-            GUI.DrawTexture(new Rect(c.x - radio, c.y - radio, radio * 2f, radio * 2f), TexturaMancha(semilla, anillo), ScaleMode.StretchToFill, true);
+            // A la resolución del kit: un texel por cada «e» píxeles, como el papel.
+            int n = Mathf.RoundToInt(radio * 2f / Escala);
+            GUI.DrawTexture(new Rect(c.x - radio, c.y - radio, radio * 2f, radio * 2f), TexturaMancha(semilla, anillo, n), ScaleMode.StretchToFill, true);
             GUI.color = previo;
         }
 

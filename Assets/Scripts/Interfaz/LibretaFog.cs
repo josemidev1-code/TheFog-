@@ -121,8 +121,9 @@ namespace TheFog.Interfaz
             Cantos(der, false, 1 + (3 - leidas), e);
 
             // ---- Las dos hojas (la izquierda, con el lomo a su derecha: la textura volteada).
-            var texIzq = PapelFog.Imagen(TipoPapel.Libreta, pw, ph, 31 + i * 2);
-            var texDer = PapelFog.Imagen(TipoPapel.Libreta, pw, ph, 32 + i * 2);
+            // Cuatro pares de hojas que se turnan: variedad sin generar una textura nueva por página (no hay tirón al pasar).
+            var texIzq = PapelFog.Imagen(TipoPapel.Libreta, pw, ph, 31 + (i % 4) * 2);
+            var texDer = PapelFog.Imagen(TipoPapel.Libreta, pw, ph, 32 + (i % 4) * 2);
             GUI.color = Color.white;
             GUI.DrawTextureWithTexCoords(izq, texIzq, new Rect(1f, 0f, -1f, 1f));
             GUI.DrawTexture(der, texDer, ScaleMode.StretchToFill, true);

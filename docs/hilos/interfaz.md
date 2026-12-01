@@ -102,10 +102,17 @@ de Fred). Cambia solo el dibujo: qué página se ve, las teclas, el sonido del p
 | Pensamientos | Barlow | Letra de Daniel (manuscrita) |
 | Pausa de respaldo del bosque | Marco y triángulo | La marcada, subrayada a lápiz |
 
+**Menús** (`PantallasMenu`, `PintorMenu`, del hilo guardado-menu): la lista del menú principal y de la pausa, los
+ajustes, las preguntas y los avisos van en **hojas de la libreta** (cuadriculadas, sin girar para que el ratón acierte),
+escritas a lápiz con la letra de Daniel; la opción marcada se rodea a lápiz (se dibuja en 0,22 s al moverse); las que no se
+pueden elegir, tachadas. El título («THE FOG», «PAUSA», «AJUSTES») pasa a máquina. Los rectángulos del ratón salen de lo
+pintado. El pie de teclas, con las teclas dibujadas. **Cierre de la demo** (`PantallaCierre`): la posdata de Sofía sale en
+papel de carta generado con **la letra de Daniel**, como pide `CARTAS_SOFIA.md` (antes, a máquina sobre un rectángulo).
+
 Fuentes: la Barlow sale de la interfaz del bosque y de los diálogos; queda la de máquina (`SpecialElite`) y la
 manuscrita; `VT323` solo en la tablet, el walkie y la emisora.
 
-## Archivos tocados (hasta ahora)
+## Archivos tocados
 
 - Nuevos: `Assets/Scripts/Interfaz/PapelFog.cs`, `Assets/Scripts/Interfaz/LibretaFog.cs`, este informe.
 - `Assets/Scripts/Entorno/BosqueInterfazPantallas.cs` (`// Hilo interfaz:`): `DibujaDiario` llama a la libreta; la nota,
@@ -120,9 +127,71 @@ manuscrita; `VT323` solo en la tablet, el walkie y la emisora.
 - `Assets/Scripts/Entorno/BosqueInterfaz.cs` (`// Hilo interfaz:`): fuentes, aviso, reloj, pista, accesos, misión, tarjeta,
   pensamientos, opciones, subtítulos y la marca de la pausa de respaldo.
 - `Assets/Scripts/Dialogo/DialogoPantalla.cs` (`// Hilo interfaz:`): fuentes, opciones, líneas sin caja y la lente de la mirilla.
+- `Assets/Scripts/Menu/PintorMenu.cs`, `PantallasMenu.cs`, `PantallaCierre.cs` (`// Hilo interfaz:`): hojas de libreta, letra,
+  marca a lápiz, pie con teclas, posdata.
 - Herramientas: `Interfaz/` añadido a los `ComprobarUnity.csproj` de `menu`, `dialogos_2`, `cabana` e `integracion`;
   `Font.GetOSInstalledFontNames` añadido a los esbozos de `menu` e `integracion`.
 - `docs/coordinacion/HILOS.md`: fila del hilo.
+
+## Cómo probarlo en Unity, paso a paso
+
+1. Abrir el proyecto (Unity 6000.6.8f1) y esperar a que compile. Si hay errores en `Assets/Scripts/Interfaz/` o en las
+   líneas `// Hilo interfaz:`, el esbozo mintió: apuntar archivo y línea.
+2. **Menú principal** (escena `Menu`): la lista en una hoja de libreta a la izquierda, a lápiz; mover con W/S, ratón y
+   cruceta: el círculo se dibuja alrededor de la marcada. Ajustes y «Nueva partida» (pregunta): también en hojas.
+   Comprobar que el ratón acierta en cada opción.
+3. **Bosque**, Play. Prólogo: abrir el diario (J). Debe verse la libreta abierta (tapas negras, goma, lomo, cuadrícula) con
+   la guarda «Daniel» a la izquierda y la primera entrada a la derecha. A/D: la hoja gira sobre el lomo con un negro corto y
+   el sonido del papel. La hoja del lunes 9 lleva la mancha de café. Leer bien a 960 × 540 (Ajustes → resolución).
+4. HUD: mirar un objeto usable: tecla redonda «E» y la acción en minúscula con su línea fina, sin caja. La misión, nota a
+   lápiz arriba a la izquierda; al cumplirla, se tacha. Las pistas («Nueva entrada en el diario [J]»): esquina de papel con
+   clip a la derecha. El reloj y los accesos, sin caja.
+5. La tele y el walkie: el subtítulo sin caja, con el hablante en versalitas y la etiqueta de origen; legible sobre la
+   nieve de la tele y sobre la niebla clara de día.
+6. Fred en el porche: las opciones a mano, sin panel, la marcada subrayada; 1–4, W/S, E y mando como siempre.
+7. Tras Fred, la tarjeta del jueves: franja negra de telediario con la línea de barrido.
+8. **Cartas** de los días: hoja en su papel (la mayoría, cuartilla con la letra de Daniel; el bando de Valdara en papel
+   cebolla a máquina; las esquelas en cartulina con filete negro); opciones en el margen derecho, la marcada rodeada; tras
+   elegir, el resultado a lápiz y la elegida rodeada. Una carta con prisa (`puerta_dos_golpes`): la línea de lápiz se borra.
+   Una alucinación: papel algo verde y tinta doble.
+9. **Puerta de noche**: opciones a mano sobre lo oscuro; al mirar, el círculo con la lente sucia (polvo, huella, reflejo).
+10. Madrugada: cuartilla a lápiz. Escritorio de la cabaña: carta 1 de Sofía en cuartilla con letra azul; carta 2 (borrador)
+    en la hoja de la libreta con los tachados a lápiz; la lata, con las opciones en una cuartilla al lado.
+11. Con `borro_03` (borrar la cinta en `camaras_figura_03`): en el diario, el resto de la hoja arrancada junto al lomo.
+    Con `d_marcha` (mirar el despertador dos veces): el billete pegado en «Cosas que no cuento».
+12. Pausa (Esc): hoja de libreta; Ajustes → subtítulos grandes: las opciones de las conversaciones crecen también.
+13. Cierre de la demo con posdata: papel de carta con la letra de Daniel.
+14. Prueba automática `THE FOG → Bosque → 4`: debe pasar igual (no cambia ningún comportamiento); mirar las capturas.
+
+## Comprobaciones hechas sin Unity
+
+- `bash tools/menu/comprobar.sh 300`: 0 errores de tipos, 11.583 comprobaciones del guardado con 0 fallos, simulador 0
+  avisos y 200/200 guardados idénticos: **TODO BIEN**.
+- `bash tools/dialogos_2/comprobar.sh`: **TODO BIEN** (compila y DIÁLOGOS BIEN).
+- `bash tools/valdara_degrada/comprobar.sh`: **TODO BIEN**.
+- Simulador (`tools/simulador_partida`, 2.000 partidas): 86 cartas, **0 errores** de datos, 0 avisos, 200/200 idénticos.
+- `tools/integracion/comprobar.sh` y `tools/cabana/comprobar.sh` ya no compilaban antes de este hilo (lo dice el
+  informe de diálogos 2); no los he arreglado.
+
+## Lo que no he podido comprobar (y riesgos)
+
+- **Nada visto en pantalla.** Todo el aspecto está hecho a ojo, sin ver una imagen: tamaños, tonos del papel, fuerza de
+  la cuadrícula, de la sombra tramada y de la luz del flexo, grosor del lápiz. Es lo primero que hay que mirar.
+- **La letra a mano depende del sistema.** Sin fuente manuscrita en el proyecto, en Windows sale Ink Free o Segoe Print
+  y en otros sistemas, la de máquina. Hasta que llegue una fuente propia, Daniel, Sofía y el abuelo se distinguen solo
+  por la tinta y el tamaño.
+- **Texto girado en IMGUI**: las hojas van giradas entre 0,3° y 1,8°. Unity gira bien las etiquetas, pero con filtro
+  Point la letra puede verse algo dentada; si molesta, poner el ángulo a 0 (un número en cada llamada a `PapelFog.Hoja`).
+- **Legibilidad a 540 px**: la letra mínima es 14–15 px; la de máquina (SpecialElite) es más ancha que la Barlow, así
+  que subtítulos y misión ocupan más renglones. Los subtítulos ya no tienen caja: con la penumbra suave debería leerse
+  sobre la niebla clara, pero hay que verlo.
+- **Coste**: cada carta genera su hoja la primera vez que sale (hasta 312 × 206 texels): puede haber un tirón pequeño.
+  El diario usa cuatro pares de hojas que se turnan.
+- Los menús ya no usan la serif cursiva del título del hilo guardado-menu (lo pide la regla de dos fuentes del guion).
+- La tablet, el mapa, el walkie y la tele conservan su aspecto (son pantallas de aparato); solo cambia su pie de teclas.
+- La hoja arrancada se coloca tras la última entrada del jueves 12: es interpretación de «la de la noche del 11».
+- Los rótulos del billete («VALDARA - VALLADOLID», «3-IX-1973») están en el código (son lo impreso en un objeto, del
+  guion `PASADO_DANIEL.md`); si se prefiere, se pasan a datos.
 
 ## Lo que pido
 
@@ -130,3 +199,10 @@ manuscrita; `VT323` solo en la tablet, el walkie y la emisora.
   Sofía (redonda y rápida). Candidatas OFL de Google Fonts, para que una persona las revise y descargue: *Nanum Pen Script*,
   *Reenie Beanie*, *Caveat*, *Shadows Into Light Two*. Dejarla en `Assets/Resources/Fuentes/Manuscrita-Regular.ttf` con
   su licencia al lado; el código la coge sola. No he descargado nada.
+- **Texturas pintadas por una persona** (opcionales, el código las usa si están): `diario_tapa`, `diario_hoja`,
+  `papel_cuartilla`, `papel_hueso`, `papel_membrete`, `papel_cebolla`, `papel_cartulina` en `Assets/Resources/Retratos/`
+  (PNG, filtro Point, sin mipmaps). Mientras, salen las generadas.
+- **Sonidos** del guion (apartado 7) que tocan a este hilo: papel al pasar página (hoy suena el `Papel` de siempre) y lápiz
+  (para el círculo de la opción elegida; hoy no suena nada nuevo).
+- Al coordinador: decidir si la hoja arrancada va donde la he puesto y si las cartas que deberían ir con membrete
+  (Vértice, Gobierno Civil) llevan ya `"papel": "membrete"` en sus datos; ninguna carta actual lo tiene.
