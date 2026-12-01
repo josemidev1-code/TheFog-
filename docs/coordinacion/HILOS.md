@@ -17,6 +17,12 @@ Estado a 1/12/2026. Las 14 ramas `claude/*` publicadas están incorporadas en `m
 | `claude/guardado-menu` | Continuar partida guardada, menú principal y de pausa, ajustes, aviso de contenido y ejecutable de Windows | `Assets/Scripts/Menu/`, `Assets/Editor/Build/`, `Assets/Resources/Menu/` | Base y canon incorporados; implementación pendiente | `docs/hilos/guardado-menu.md` |
 | `claude/coordinacion` | `CLAUDE.md`, canon, listón de calidad y este archivo | `CLAUDE.md`, `docs/coordinacion/` | Hecho | — |
 
+## Guion maestro (1/12/2026)
+
+El coordinador diseña cada diálogo y cada evento en `docs/coordinacion/GUION_MAESTRO.md` (estrategia, piezas de la verdad, memoria, infectados, personajes, caminos a los finales) y en `docs/coordinacion/guion/` (`DIAS.md`, `DIALOGOS.md`, `EVENTOS.md`). Está diseñada la demo entera (del miércoles 11 a la madrugada del domingo 15): 19 diálogos y 27 eventos nuevos, más la revisión de las 35 cartas. Pendiente de que Josemi apruebe las ocho propuestas del apartado 11. El reparto por hilo está en el apartado 12.
+
+Los seis hilos de implementación (`cabana-furgoneta`, `infectados`, `valdara-degrada`, `animo`, `guardado-menu`, `caminos`) se pararon a las 05:00 del 1/12 por el límite de uso de la cuenta, casi sin trabajo guardado. Se retoman de tres en tres sobre `main` (`9b9fa40`), guardando en cada paso.
+
 ## Comprobaciones pendientes
 
 - Probar en Unity el prólogo del Bosque y la demo por días. El prólogo usa la conversación animada del Bosque; el prototipo por JSON se conserva como alternativa.
