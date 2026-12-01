@@ -12,6 +12,8 @@ se cambia nada de lo ocurrido antes de las 04:00 del 12/11/1987.
 | `guion/DIAS.md` | El mapa de cada día, fase a fase: qué ocurre siempre, qué puede ocurrir y de qué depende |
 | `guion/DIALOGOS.md` | La ficha de cada diálogo: qué quiere cada uno, de qué decisiones anteriores depende, opciones, efectos, reacción y eco |
 | `guion/EVENTOS.md` | Cada evento: revisión de las 35 cartas que ya existen y los eventos nuevos |
+| `guion/CARTAS_SOFIA.md` | Las cartas entre Daniel y Sofía que hay en el escritorio de la cabaña, enteras, y la posdata que escribe cada partida |
+| `guion/PASADO_DANIEL.md` | El pasado de Daniel en diez hechos y los *easter eggs* que lo dejan averiguar: objetos de la cabaña, frases sueltas y su forma de hablar con cada uno |
 | `guion/IMAGENES.md` | Las imágenes 2D sobre las que ocurren los diálogos: qué se ve en cada una, variantes y prioridad |
 
 **Alcance de esta versión.** Diseñado entero: del miércoles 11 por la noche a la madrugada del domingo 15 (la demo del
@@ -315,6 +317,8 @@ Para el hilo `caminos`, con cambios mínimos y marcados. No se toca el contrato 
 6. Maruja y Eusebio como «el vecino» del viernes, y Eusebio como artillero de la voladura.
 7. Que Mara Ríos cierre la demo y que la última voz sea la de Varela.
 8. El tratamiento de `umbral_radio` (lo exige el canon; ya estaba pendiente en el hilo de finales).
+9. El pasado de Daniel (`guion/PASADO_DANIEL.md`, apartado 8): sobre todo, que Julián fue su compañero de pupitre.
+10. El texto de las cartas de Sofía (`guion/CARTAS_SOFIA.md`).
 
 ## 12. Quién construye qué
 
