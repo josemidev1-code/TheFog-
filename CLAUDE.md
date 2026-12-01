@@ -28,10 +28,12 @@ Aquí no hay Unity. El código sale escrito y, como mucho, compilado contra esbo
 2. Estética: 3D retro sucio, inquietante, algo realista (MOLDRISE, No, I'm Not a Human, Silent Hill 2). Paleta desaturada, niebla sucia, luz cálida puntual, exteriores fríos.
 3. La casa de Daniel es una cabaña de troncos: no cambiar sus texturas.
 4. No gastar créditos de Tripo ni comprar o descargar assets sin autorización. Para cada asset externo: enlace directo, formato, licencia, uso comercial y atribución.
-5. No hacer merge a `main`, push a `main` ni publicar en Discord sin que lo pida el responsable del proyecto. Trabaja en ramas `claude/<tema>` y abre PR.
-6. El canon de `CANON_Y_MOTOR.md` está marcado como propuesta en parte: si algo depende de una propuesta sin aprobar, dilo en un comentario.
+5. No hacer merge a `main`, push a `main` ni publicar en Discord sin que lo pida el responsable del proyecto.
+6. **Una sola rama de trabajo: `claude/desarrollo`** (decisión de Josemi, 1/12/2026). No se crea una rama por tema ni por hilo: los conflictos entre ramas dan más trabajo que el que ahorran. Todos los hilos trabajan en `claude/desarrollo`, en commits pequeños, y antes de cada push hacen `git pull --rebase origin claude/desarrollo`. Si el rebase choca, se resuelve en ese momento, conservando el trabajo de los dos. Cuando lo de `claude/desarrollo` está probado, se abre **un único PR** a `main`.
+7. **`docs/coordinacion/HILOS.md` solo lo edita el coordinador.** Cada hilo informa en su propio `docs/hilos/<tema>.md`.
+8. El canon de `CANON_Y_MOTOR.md` está marcado como propuesta en parte: si algo depende de una propuesta sin aprobar, dilo en un comentario.
 
 ## Al terminar una tarea
-- Commit en tu rama con mensaje en español.
+- Commit en `claude/desarrollo` con mensaje en español (antes, `git pull --rebase`).
 - Informe en `docs/hilos/<tema>.md`: qué hiciste, archivos tocados, cómo probarlo en Unity paso a paso, y qué no has podido comprobar.
-- Actualiza tu fila en `docs/coordinacion/HILOS.md`.
+- No toques `docs/coordinacion/HILOS.md`: lo actualiza el coordinador con tu informe.

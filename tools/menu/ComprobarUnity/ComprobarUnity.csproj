@@ -27,6 +27,8 @@
     <Compile Include="../../../Assets/Scripts/Infectados/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Muerte/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Menu/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Vistas/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Interfaz/**/*.cs" Condition="Exists('../../../Assets/Scripts/Interfaz')" />
     <Compile Include="../../../Assets/Scripts/Pixel/**/*.cs" />
     <Compile Include="../../../Assets/Editor/Build/**/*.cs" />
     <Compile Include="../../../Assets/Tests/BosquePruebaDriver.cs" />
