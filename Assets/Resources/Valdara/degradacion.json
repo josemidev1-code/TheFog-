@@ -1,0 +1,4111 @@
+{
+ "version": 1,
+ "nota": "Hilo degradación. Estado de Valdara por día. Depende del canon (el pueblo se degrada día a día) y del guion maestro (docs/coordinacion/guion/DIAS.md, DIALOGOS.md y EVENTOS.md), que es una PROPUESTA pendiente de aprobar por Josemi salvo las tres paradas, la señal en tres niveles y la bombilla, ya aprobadas. Días 4 y 5 (domingo y lunes): solo esquema, el guion aún no los diseña. Las posiciones están puestas sin ver la escena: revisarlas en Unity. Formato: Assets/Scripts/Valdara/Degradacion/Nucleo/DatosDegradacion.cs.",
+ "trazado": {
+  "plazaX": 0.0,
+  "plazaZ": -150.0,
+  "plazaMedioX": 12.0,
+  "plazaMedioZ": 11.0,
+  "calleMedia": 3.2,
+  "llegadaX": -4.4,
+  "llegadaZ": -99.0,
+  "calles": [
+   {
+    "id": "norte",
+    "nombre": "calle norte (Real): por aquí entra Daniel",
+    "x0": 0.0,
+    "z0": -139.0,
+    "x1": 0.0,
+    "z1": -110.0,
+    "haciaMina": 0.0,
+    "entrada": true,
+    "cordonable": false,
+    "cordonInicial": 0.0,
+    "cordonMinimo": 8.0
+   },
+   {
+    "id": "sur",
+    "nombre": "calle sur: lleva a la zona acordonada y a la mina",
+    "x0": 0.0,
+    "z0": -161.0,
+    "x1": 0.0,
+    "z1": -198.0,
+    "haciaMina": 1.0,
+    "entrada": false,
+    "cordonable": true,
+    "cordonInicial": 34.0,
+    "cordonMinimo": 14.0
+   },
+   {
+    "id": "oeste",
+    "nombre": "calle oeste",
+    "x0": -12.0,
+    "z0": -150.0,
+    "x1": -60.0,
+    "z1": -150.0,
+    "haciaMina": 0.3,
+    "entrada": false,
+    "cordonable": false,
+    "cordonInicial": 0.0,
+    "cordonMinimo": 8.0
+   },
+   {
+    "id": "este",
+    "nombre": "calle este",
+    "x0": 12.0,
+    "z0": -150.0,
+    "x1": 60.0,
+    "z1": -150.0,
+    "haciaMina": 0.3,
+    "entrada": false,
+    "cordonable": false,
+    "cordonInicial": 0.0,
+    "cordonMinimo": 8.0
+   }
+  ],
+  "luces": [
+   {
+    "id": "farola_no",
+    "x": -8.0,
+    "z": -143.0,
+    "radio": 9.0
+   },
+   {
+    "id": "farola_ne",
+    "x": 8.0,
+    "z": -143.0,
+    "radio": 9.0
+   },
+   {
+    "id": "farola_so",
+    "x": -8.0,
+    "z": -157.0,
+    "radio": 9.0
+   },
+   {
+    "id": "farola_se",
+    "x": 8.0,
+    "z": -157.0,
+    "radio": 9.0
+   },
+   {
+    "id": "roseton_iglesia",
+    "x": 7.6,
+    "z": -161.0,
+    "radio": 7.0
+   }
+  ]
+ },
+ "dias": [
+  {
+   "dia": 1,
+   "nombre": "jueves 12",
+   "lema": "Sin luz",
+   "caidasMin": 0.0,
+   "caidasMax": 0.08,
+   "monteMax": 0,
+   "cuerposOtros": 0,
+   "cuerposMin": 0,
+   "equiposVertice": 0,
+   "sellos": 0,
+   "avanceCordonMin": 0.0,
+   "avanceCordonMax": 0.0,
+   "farolasVivas": 3,
+   "siluetas": 2,
+   "humedad": 1.2,
+   "nieblaDesde": 34.0,
+   "ejercito": false
+  },
+  {
+   "dia": 2,
+   "nombre": "viernes 13",
+   "lema": "Puertas cerradas",
+   "caidasMin": 0.22,
+   "caidasMax": 0.45,
+   "monteMax": 1,
+   "cuerposOtros": 0,
+   "cuerposMin": 0,
+   "equiposVertice": 0,
+   "sellos": 0,
+   "avanceCordonMin": 0.0,
+   "avanceCordonMax": 0.0,
+   "farolasVivas": 2,
+   "siluetas": 3,
+   "humedad": 1.8,
+   "nieblaDesde": 20.0,
+   "ejercito": false
+  },
+  {
+   "dia": 3,
+   "nombre": "sábado 14",
+   "lema": "Casas vacías",
+   "caidasMin": 0.45,
+   "caidasMax": 0.7,
+   "monteMax": 2,
+   "cuerposOtros": 1,
+   "cuerposMin": 1,
+   "equiposVertice": 2,
+   "sellos": 1,
+   "avanceCordonMin": 3.0,
+   "avanceCordonMax": 8.0,
+   "farolasVivas": 1,
+   "siluetas": 3,
+   "humedad": 2.4,
+   "nieblaDesde": 8.0,
+   "ejercito": true
+  },
+  {
+   "dia": 4,
+   "nombre": "domingo 15 (esquema)",
+   "lema": "",
+   "caidasMin": 0.62,
+   "caidasMax": 0.85,
+   "monteMax": 2,
+   "cuerposOtros": 2,
+   "cuerposMin": 0,
+   "equiposVertice": 2,
+   "sellos": 3,
+   "avanceCordonMin": 4.0,
+   "avanceCordonMax": 9.0,
+   "farolasVivas": 1,
+   "siluetas": 4,
+   "humedad": 2.8,
+   "nieblaDesde": 0.0,
+   "ejercito": true
+  },
+  {
+   "dia": 5,
+   "nombre": "lunes 16 (esquema)",
+   "lema": "",
+   "caidasMin": 0.78,
+   "caidasMax": 0.95,
+   "monteMax": 2,
+   "cuerposOtros": 2,
+   "cuerposMin": 0,
+   "equiposVertice": 2,
+   "sellos": 4,
+   "avanceCordonMin": 4.0,
+   "avanceCordonMax": 9.0,
+   "farolasVivas": 0,
+   "siluetas": 5,
+   "humedad": 3.0,
+   "nieblaDesde": 0.0,
+   "ejercito": true
+  }
+ ],
+ "presion": {
+  "porNiebla": 0.1,
+  "porPuebloNegativo": 0.05,
+  "porPuebloPositivo": 0.03,
+  "porInfectadoSuelto": 0.07,
+  "porIdo": 0.08,
+  "azar": 0.18,
+  "modificadores": [
+   {
+    "condiciones": [
+     "bandera:torre_se_paro"
+    ],
+    "suma": 0.12,
+    "nota": "La torre se paró alguna noche: la niebla llegó al pueblo antes de amanecer (canon)."
+   },
+   {
+    "condiciones": [
+     "bandera:no_freno"
+    ],
+    "suma": 0.06,
+    "nota": "Guion: la furgoneta que no para; el pueblo lo sabe y cierra."
+   },
+   {
+    "condiciones": [
+     "bandera:dejo_fuera_alguien"
+    ],
+    "suma": 0.06,
+    "nota": "El que no abre: te cierran antes."
+   },
+   {
+    "condiciones": [
+     "bandera:dio_gasolina_elena"
+    ],
+    "suma": -0.1,
+    "nota": "El dispensario con luz aguanta al pueblo."
+   },
+   {
+    "condiciones": [
+     "bandera:enfermos_arriba"
+    ],
+    "suma": -0.06,
+    "nota": ""
+   },
+   {
+    "condiciones": [
+     "bandera:hubo_incidente"
+    ],
+    "suma": 0.08,
+    "nota": ""
+   }
+  ]
+ },
+ "rasgos": [
+  {
+   "id": "primer_muerto",
+   "valores": [
+    {
+     "valor": "viernes",
+     "peso": 1.0
+    },
+    {
+     "valor": "sabado",
+     "peso": 1.0
+    }
+   ],
+   "nota": "Guion (EVENTOS, valdara_cuerpo): qué día aparece el primer muerto. Si el motor (hilo caminos) da este rasgo con rasgo:primer_muerto==<valor>, manda el suyo."
+  },
+  {
+   "id": "caso_tele",
+   "valores": [
+    {
+     "valor": "ganado",
+     "peso": 1.0
+    },
+    {
+     "valor": "desaparecido",
+     "peso": 1.0
+    },
+    {
+     "valor": "nube",
+     "peso": 1.0
+    }
+   ],
+   "nota": "Guion (EVENTOS, tele_dia): la noticia pequeña que sigue la tele; el bar la cuenta de otra manera. Los nombres de los valores los he puesto yo: hay que igualarlos con caminos y cabana-furgoneta."
+  },
+  {
+   "id": "copia_expediente",
+   "valores": [
+    {
+     "valor": "remedios",
+     "peso": 1.0
+    },
+    {
+     "valor": "nadie",
+     "peso": 1.0
+    }
+   ],
+   "nota": "Guion (D08, D12): quién guarda la copia del expediente de Anselmo."
+  },
+  {
+   "id": "eusebio",
+   "valores": [
+    {
+     "valor": "lucido",
+     "peso": 1.0
+    },
+    {
+     "valor": "sabe",
+     "peso": 1.0
+    }
+   ],
+   "nota": "Guion (D10): «si la semilla lo tiene en etapa 2 o más», Eusebio dice algo que no puede saber. Es la primera lección de «lo que saben»."
+  },
+  {
+   "id": "matias_donde",
+   "valores": [
+    {
+     "valor": "surtidor",
+     "peso": 2.0
+    },
+    {
+     "valor": "arriba",
+     "peso": 1.0
+    }
+   ],
+   "nota": "Guion (D14): Matías sale en la gasolinera «si la semilla no lo ha subido ya a la mina»."
+  }
+ ],
+ "cuerpos": {
+  "diaMinimo": 2,
+  "rasgoPrimero": "primer_muerto",
+  "diaPorValor": [
+   {
+    "clave": "viernes",
+    "valor": 2
+   },
+   {
+    "clave": "sabado",
+    "valor": 3
+   }
+  ],
+  "quien": [
+   {
+    "quien": "maruja",
+    "dias": [
+     3
+    ],
+    "condiciones": [
+     "!bandera:maruja_abrio",
+     "!bandera:lena_maruja",
+     "!bandera:eusebio_delatado",
+     "!bandera:trato_vertice"
+    ],
+    "lugar": {
+     "puerta": "vecino",
+     "fila": "",
+     "orden": "",
+     "dinamico": "",
+     "ancla": "",
+     "cordon": "",
+     "x": 0.0,
+     "z": 0.0,
+     "mira": 0.0
+    },
+    "nota": "Guion D10: ni abrió ni dejó leña. Se apagó el brasero. Solo el sábado."
+   },
+   {
+    "quien": "remedios",
+    "dias": [],
+    "condiciones": [
+     "bandera:remedios_fuera",
+     "bandera:quieto_en_niebla_remedios"
+    ],
+    "lugar": {
+     "puerta": "",
+     "fila": "Plaza este sur",
+     "orden": "primera",
+     "dinamico": "",
+     "ancla": "",
+     "cordon": "",
+     "x": 0.0,
+     "z": 0.0,
+     "mira": 0.0
+    },
+    "nota": "Guion: un vecino al que Daniel dejó fuera y que estaba avanzado (aquí: lo dejó fuera y el motor ya lo tenía quieto en la niebla, etapa 3). En el portal de su tienda. Al aparecer, DirectorPueblo lo da por ido en el motor (vecino:<id>:ido) para que no vuelva a llamar."
+   },
+   {
+    "quien": "pilar",
+    "dias": [],
+    "condiciones": [
+     "bandera:pilar_fuera",
+     "bandera:quieto_en_niebla_pilar"
+    ],
+    "lugar": {
+     "puerta": "",
+     "fila": "Calle este, norte",
+     "orden": "primera",
+     "dinamico": "",
+     "ancla": "",
+     "cordon": "",
+     "x": 0.0,
+     "z": 0.0,
+     "mira": 0.0
+    },
+    "nota": "Idem. En el portal de la escuela."
+   },
+   {
+    "quien": "matias",
+    "dias": [],
+    "condiciones": [
+     "bandera:matias_fuera",
+     "bandera:quieto_en_niebla_matias"
+    ],
+    "lugar": {
+     "puerta": "",
+     "fila": "",
+     "orden": "",
+     "dinamico": "",
+     "ancla": "",
+     "cordon": "",
+     "x": 0.0,
+     "z": 0.0,
+     "mira": 0.0
+    },
+    "nota": "Idem. Un portal cualquiera (semilla)."
+   },
+   {
+    "quien": "tomas",
+    "dias": [],
+    "condiciones": [
+     "bandera:tomas_fuera",
+     "bandera:quieto_en_niebla_tomas"
+    ],
+    "lugar": {
+     "puerta": "",
+     "fila": "",
+     "orden": "",
+     "dinamico": "",
+     "ancla": "",
+     "cordon": "",
+     "x": 0.0,
+     "z": 0.0,
+     "mira": 0.0
+    },
+    "nota": "Idem."
+   },
+   {
+    "quien": "dueno_bar",
+    "dias": [],
+    "condiciones": [],
+    "lugar": {
+     "puerta": "",
+     "fila": "",
+     "orden": "",
+     "dinamico": "",
+     "ancla": "",
+     "cordon": "",
+     "x": 0.0,
+     "z": 0.0,
+     "mira": 0.0
+    },
+    "nota": "Guion: si no es ninguno de los anteriores, el dueño del bar. Un portal cualquiera (semilla), nunca en la plaza."
+   }
+  ],
+  "porNoche": 0.1,
+  "porInfectadoSuelto": 0.3,
+  "porNiebla": 0.12,
+  "maxVisibles": 3,
+  "separacion": 14.0
+ },
+ "diaVaciado": 3,
+ "diaEjercito": 3,
+ "palabrasVetadas": [
+  "sangre",
+  "víscera",
+  "tripas",
+  "decapit",
+  "desmembr",
+  "mutilad",
+  "herida abierta",
+  "charco"
+ ],
+ "textos": [
+  {
+   "clave": "rotulo_llamar",
+   "texto": "llamar"
+  },
+  {
+   "clave": "tecla",
+   "texto": "[E] "
+  },
+  {
+   "clave": "pie_opciones",
+   "texto": "[número] elegir     [W] [S] mover     [E] decidir"
+  },
+  {
+   "clave": "pie_seguir",
+   "texto": "[E] seguir"
+  },
+  {
+   "clave": "origen_carta",
+   "texto": "VALDARA"
+  }
+ ],
+ "sitios": [
+  {
+   "id": "vecino",
+   "nombre": "La puerta del vecino: Maruja y Eusebio (calle Real)",
+   "lugar": {
+    "puerta": "vecino",
+    "fila": "",
+    "orden": "",
+    "dinamico": "",
+    "ancla": "puerta_vecino",
+    "cordon": "",
+    "x": -1.8,
+    "z": -113.5,
+    "mira": 270.0
+   },
+   "radio": 2.5,
+   "rotulo": "llamar",
+   "versiones": [
+    {
+     "id": "jueves",
+     "dias": [
+      1
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "puerta",
+     "abierto": false,
+     "enganches": [],
+     "notas": "El jueves nadie llama aquí: la ficha D10 es del viernes. Sale calor por la gatera, nada más."
+    },
+    {
+     "id": "viernes",
+     "dias": [
+      2
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "puerta",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_vecino",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D10. Se habla a través de la puerta; con Eusebio, a través de la de la alcoba."
+    },
+    {
+     "id": "precintada",
+     "dias": [
+      3,
+      4,
+      5
+     ],
+     "condiciones": [
+      "bandera:eusebio_delatado"
+     ],
+     "casa": "precintada",
+     "variante": "vecino_precintada",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_vecino",
+       "condiciones": [
+        "!bandera:vio_precinto_maruja"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "Eco D10: se lo llevaron. Precinto en la puerta y el brasero frío en la calle. Esa noche Maruja llama a la cabaña."
+    },
+    {
+     "id": "precintada_trato",
+     "dias": [
+      3,
+      4,
+      5
+     ],
+     "condiciones": [
+      "bandera:trato_vertice"
+     ],
+     "casa": "precintada",
+     "variante": "vecino_precintada",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_vecino",
+       "condiciones": [
+        "!bandera:vio_precinto_maruja"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "Eco D10: «o trato con la voz». Igual que la anterior."
+    },
+    {
+     "id": "entornada",
+     "dias": [
+      3,
+      4,
+      5
+     ],
+     "condiciones": [
+      "bandera:lena_maruja"
+     ],
+     "casa": "",
+     "variante": "vecino_entornada",
+     "aTravesDe": "puerta",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_vecino",
+       "condiciones": [
+        "!bandera:cartilla_artillero"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "Eco D10: la puerta entornada y el brasero aún templado. Por la gatera, la cartilla de artillero."
+    },
+    {
+     "id": "sigue",
+     "dias": [
+      3,
+      4,
+      5
+     ],
+     "condiciones": [
+      "bandera:maruja_abrio"
+     ],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "puerta",
+     "abierto": false,
+     "enganches": [],
+     "notas": "HUECO DEL GUION: Maruja abrió, Daniel no la delató ni dejó leña (eusebio_con_elena o secreto_maruja). La ficha no dice cómo está la casa el sábado. De momento: sigue cerrada, con calor por la gatera, y nadie contesta."
+    },
+    {
+     "id": "vacia",
+     "dias": [
+      3,
+      4,
+      5
+     ],
+     "condiciones": [],
+     "casa": "cuerpo",
+     "variante": "cuerpo_manta_umbral",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_cuerpo",
+       "condiciones": [
+        "!carta:valdara_cuerpo"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "Eco D10: ni abrió ni dejó leña. Es una de las casas vacías y el cuerpo bajo la manta del portal es el de Maruja. Fue por la leña."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "dispensario",
+   "nombre": "El dispensario: Elena",
+   "lugar": {
+    "puerta": "dispensario",
+    "fila": "",
+    "orden": "",
+    "dinamico": "",
+    "ancla": "dispensario",
+    "cordon": "",
+    "x": 10.6,
+    "z": -143.0,
+    "mira": 90.0
+   },
+   "radio": 2.5,
+   "rotulo": "llamar",
+   "versiones": [
+    {
+     "id": "sin_elena",
+     "dias": [],
+     "condiciones": [
+      "vecino:elena:dentro"
+     ],
+     "casa": "cerrada",
+     "variante": "cerrada_muda",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": "Elena duerme en el cuartel de Daniel: el dispensario, cerrado."
+    },
+    {
+     "id": "elena_ida",
+     "dias": [],
+     "condiciones": [
+      "vecino:elena:ido"
+     ],
+     "casa": "cerrada",
+     "variante": "cerrada_muda",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": ""
+    },
+    {
+     "id": "consulta_cerrada",
+     "dias": [],
+     "condiciones": [
+      "bandera:elena_cerro_consulta"
+     ],
+     "casa": "cerrada",
+     "variante": "cerrada_muda",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": "D09, tema 3: con el expediente en la mesa y poca confianza, Elena cierra la consulta. La bandera la pone el diálogo (técnica: la ficha describe el hecho, no le da nombre)."
+    },
+    {
+     "id": "consulta",
+     "dias": [
+      1,
+      2,
+      3
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "biombo",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_dispensario",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D09. Un biombo con una lámpara de gas detrás: Elena es una silueta hasta que sale a mirar a Daniel."
+    },
+    {
+     "id": "despues",
+     "dias": [
+      4,
+      5
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "biombo",
+     "abierto": false,
+     "enganches": [],
+     "notas": "Domingo y lunes: sin diseñar."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "acordonada",
+   "nombre": "La zona acordonada (calle sur)",
+   "lugar": {
+    "puerta": "",
+    "fila": "",
+    "orden": "",
+    "dinamico": "",
+    "ancla": "zona_acordonada",
+    "cordon": "sur",
+    "x": 0.0,
+    "z": -191.5,
+    "mira": 180.0
+   },
+   "radio": 4.0,
+   "rotulo": "acercarse",
+   "versiones": [
+    {
+     "id": "j12",
+     "dias": [
+      1
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "contraluz",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_acordonada",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D11 jueves: un Land Rover cruzado y un hombre con cazadora de empresa. La parada solo cuesta si rodea por los corrales (va en el JSON)."
+    },
+    {
+     "id": "v13",
+     "dias": [
+      2
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "contraluz",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_acordonada",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D11 viernes: cinta y dos hombres, uno con la máscara colgada del cuello."
+    },
+    {
+     "id": "s14",
+     "dias": [
+      3
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "contraluz",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "fred_valla",
+       "condiciones": [
+        "bandera:fred_valla",
+        "!bandera:entro_galeria",
+        "!bandera:fred_bajo_solo",
+        "!bandera:fred_arrastrado",
+        "!vecino:fred:ido"
+       ],
+       "paradas": 1,
+       "unaVezAlDia": true,
+       "nota": "Preparado para el hilo de diálogos (D04). Mientras no exista el JSON, se salta."
+      },
+      {
+       "tipo": "dialogo",
+       "id": "fred_valla",
+       "condiciones": [
+        "bandera:tengo_lampara",
+        "!bandera:entro_galeria",
+        "!bandera:fred_bajo_solo",
+        "!bandera:fred_arrastrado",
+        "!vecino:fred:ido"
+       ],
+       "paradas": 1,
+       "unaVezAlDia": true,
+       "nota": ""
+      },
+      {
+       "tipo": "dialogo",
+       "id": "fred_valla",
+       "condiciones": [
+        "bandera:fred_va_solo",
+        "!bandera:entro_galeria",
+        "!bandera:fred_bajo_solo",
+        "!bandera:fred_arrastrado",
+        "!vecino:fred:ido"
+       ],
+       "paradas": 1,
+       "unaVezAlDia": true,
+       "nota": ""
+      },
+      {
+       "tipo": "dialogo",
+       "id": "valdara_acordonada",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D11 sábado: soldados. Los de Vértice, ahora del lado de fuera de la cinta."
+    },
+    {
+     "id": "despues",
+     "dias": [
+      4,
+      5
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "contraluz",
+     "abierto": false,
+     "enganches": [],
+     "notas": ""
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "ventanilla",
+   "nombre": "La ventanilla del ayuntamiento: Salcedo",
+   "lugar": {
+    "puerta": "",
+    "fila": "",
+    "orden": "",
+    "dinamico": "",
+    "ancla": "",
+    "cordon": "",
+    "x": -10.2,
+    "z": -141.6,
+    "mira": 0.0
+   },
+   "radio": 2.5,
+   "rotulo": "llamar",
+   "versiones": [
+    {
+     "id": "abierta",
+     "dias": [
+      1,
+      2,
+      3
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "ventanilla",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "salcedo_ventanilla",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D07. Reja: unas manos, una gorra de plato, una libreta de hule."
+    },
+    {
+     "id": "despues",
+     "dias": [
+      4,
+      5
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": ""
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "expediente",
+   "nombre": "El archivo del ayuntamiento: el expediente 7/79",
+   "lugar": {
+    "puerta": "",
+    "fila": "",
+    "orden": "",
+    "dinamico": "",
+    "ancla": "",
+    "cordon": "",
+    "x": -7.6,
+    "z": -141.6,
+    "mira": 0.0
+   },
+   "radio": 2.5,
+   "rotulo": "entrar",
+   "versiones": [
+    {
+     "id": "jueves",
+     "dias": [
+      1
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": "D12 es del viernes. El jueves la puerta del archivo no se abre."
+    },
+    {
+     "id": "viernes",
+     "dias": [
+      2
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_expediente",
+       "condiciones": [
+        "!bandera:tiene_expediente",
+        "!bandera:vio_expediente"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D12. Cuatro maneras de entrar; lo que cuesta cada una va en el JSON."
+    },
+    {
+     "id": "cargando",
+     "dias": [
+      3
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "expediente_cargando",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_expediente",
+       "condiciones": [
+        "!bandera:tiene_expediente",
+        "!bandera:vio_expediente",
+        "!bandera:carpeta_del_monton"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D12 sábado: lo están cargando en una furgoneta. Mientras están dentro se puede coger una carpeta."
+    },
+    {
+     "id": "vacio",
+     "dias": [
+      4,
+      5
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": ""
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "bando",
+   "nombre": "El bando, en la fachada del ayuntamiento",
+   "lugar": {
+    "puerta": "",
+    "fila": "",
+    "orden": "",
+    "dinamico": "",
+    "ancla": "",
+    "cordon": "",
+    "x": -4.8,
+    "z": -141.6,
+    "mira": 0.0
+   },
+   "radio": 2.2,
+   "rotulo": "leer",
+   "versiones": [
+    {
+     "id": "corte",
+     "dias": [
+      1
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "bando_papel",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_bando",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "Jueves: «corte de suministro»."
+    },
+    {
+     "id": "noche",
+     "dias": [
+      2
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "bando_papel",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_bando",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "Viernes: «se ruega no salir de noche»."
+    },
+    {
+     "id": "gobierno",
+     "dias": [
+      3,
+      4,
+      5
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "bando_gobierno",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_bando",
+       "condiciones": [
+        "!bandera:arranco_bando"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "Sábado: encima, otro papel con membrete del Gobierno Civil."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "tienda",
+   "nombre": "La tienda de ultramarinos: Remedios",
+   "lugar": {
+    "puerta": "",
+    "fila": "Plaza este sur",
+    "orden": "primera",
+    "dinamico": "",
+    "ancla": "",
+    "cordon": "",
+    "x": 10.6,
+    "z": -157.0,
+    "mira": 90.0
+   },
+   "radio": 2.5,
+   "rotulo": "entrar",
+   "versiones": [
+    {
+     "id": "llaves",
+     "dias": [],
+     "condiciones": [
+      "vecino:remedios:dentro"
+     ],
+     "casa": "cerrada",
+     "variante": "tienda_nota",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_tienda",
+       "condiciones": [
+        "!bandera:tienda_decidida"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D08, apertura remedios_acogido: cerrada, con una nota. Remedios está en la cabaña y le ha dado las llaves a Daniel."
+    },
+    {
+     "id": "ida",
+     "dias": [],
+     "condiciones": [
+      "vecino:remedios:ido"
+     ],
+     "casa": "cerrada",
+     "variante": "tienda_persiana",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": "Remedios se fue al monte: la persiana a medio bajar. No hay esquela."
+    },
+    {
+     "id": "a_oscuras",
+     "dias": [
+      1,
+      2,
+      3
+     ],
+     "condiciones": [
+      "vecino:remedios==infectado"
+     ],
+     "casa": "",
+     "variante": "tienda_reja",
+     "aTravesDe": "reja",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_tienda",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D08, infectada: la vela está apagada. Remedios dentro, a oscuras."
+    },
+    {
+     "id": "abierta",
+     "dias": [
+      1,
+      2,
+      3
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "tienda_vela",
+     "aTravesDe": "reja",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_tienda",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D08. La reja del mostrador, una vela, un transistor. De Remedios se ven las manos y el humo."
+    },
+    {
+     "id": "despues",
+     "dias": [
+      4,
+      5
+     ],
+     "condiciones": [],
+     "casa": "cerrada",
+     "variante": "tienda_persiana",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": ""
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "parada_linea",
+   "nombre": "La parada del coche de línea (jueves): Pilar",
+   "lugar": {
+    "puerta": "",
+    "fila": "",
+    "orden": "",
+    "dinamico": "",
+    "ancla": "",
+    "cordon": "",
+    "x": 5.2,
+    "z": -105.5,
+    "mira": 90.0
+   },
+   "radio": 3.0,
+   "rotulo": "acercarse",
+   "versiones": [
+    {
+     "id": "pilar",
+     "dias": [
+      1
+     ],
+     "condiciones": [
+      "!vecino:pilar:dentro",
+      "!vecino:pilar:ido",
+      "!bandera:pilar_salio",
+      "!bandera:pilar_retenida"
+     ],
+     "casa": "",
+     "variante": "parada_poste",
+     "aTravesDe": "de_espaldas",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_escuela",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D13 jueves: Pilar en la parada, con los cuadernos contra el pecho, de espaldas a la carretera."
+    },
+    {
+     "id": "nadie",
+     "dias": [],
+     "condiciones": [],
+     "casa": "",
+     "variante": "parada_poste",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": "El cartel dice a las siete."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "escuela",
+   "nombre": "La escuela: Pilar vive encima",
+   "lugar": {
+    "puerta": "",
+    "fila": "Calle este, norte",
+    "orden": "primera",
+    "dinamico": "",
+    "ancla": "",
+    "cordon": "",
+    "x": 24.0,
+    "z": -148.2,
+    "mira": 0.0
+   },
+   "radio": 2.5,
+   "rotulo": "acercarse",
+   "versiones": [
+    {
+     "id": "apagon",
+     "dias": [
+      1
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "escuela_cerrada",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": "Jueves: la escuela cerrada «por el apagón». Pilar está en la parada."
+    },
+    {
+     "id": "maleta",
+     "dias": [
+      2
+     ],
+     "condiciones": [
+      "!vecino:pilar:dentro",
+      "!vecino:pilar:ido",
+      "!bandera:pilar_salio",
+      "!bandera:pilar_retenida"
+     ],
+     "casa": "",
+     "variante": "escuela_maleta",
+     "aTravesDe": "de_espaldas",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_escuela",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D13 viernes: en la puerta de la escuela, con una maleta."
+    },
+    {
+     "id": "peor",
+     "dias": [
+      3
+     ],
+     "condiciones": [
+      "!vecino:pilar:dentro",
+      "!vecino:pilar:ido",
+      "!bandera:pilar_salio",
+      "!bandera:pilar_retenida"
+     ],
+     "casa": "",
+     "variante": "escuela_maleta",
+     "aTravesDe": "de_espaldas",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_escuela",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D13 sábado: si la dejó esperando, sigue en la escuela, peor."
+    },
+    {
+     "id": "cuadernos",
+     "dias": [
+      2,
+      3
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "escuela_cuadernos",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "valdara_escuela",
+       "condiciones": [
+        "!bandera:sabe_crio"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D13 sábado: cuadernos y nadie. Los dibujos siguen ahí."
+    },
+    {
+     "id": "despues",
+     "dias": [
+      4,
+      5
+     ],
+     "condiciones": [],
+     "casa": "cerrada",
+     "variante": "escuela_cerrada",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": ""
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "surtidor",
+   "nombre": "La gasolinera de la carretera: Matías",
+   "lugar": {
+    "puerta": "",
+    "fila": "",
+    "orden": "",
+    "dinamico": "",
+    "ancla": "",
+    "cordon": "",
+    "x": 11.5,
+    "z": -96.5,
+    "mira": 45.0
+   },
+   "radio": 3.0,
+   "rotulo": "acercarse",
+   "versiones": [
+    {
+     "id": "matias",
+     "dias": [
+      1,
+      2
+     ],
+     "condiciones": [
+      "rasgo:matias_donde==surtidor",
+      "!vecino:matias:dentro",
+      "!vecino:matias:ido",
+      "!bandera:matias_salio",
+      "!bandera:matias_subio"
+     ],
+     "casa": "",
+     "variante": "surtidor_montesa",
+     "aTravesDe": "de_espaldas",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "matias_surtidor",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D14. De espaldas, agachado junto a una Montesa, bombeando a mano."
+    },
+    {
+     "id": "vacio",
+     "dias": [],
+     "condiciones": [],
+     "casa": "",
+     "variante": "surtidor_solo",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": "Sin Matías. La carta exterior_gasolinera es del motor y no se lanza desde aquí."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "casa_abuelo",
+   "nombre": "La casa del abuelo (calle de la Fuente)",
+   "lugar": {
+    "puerta": "",
+    "fila": "Calle oeste, norte",
+    "orden": "media",
+    "dinamico": "",
+    "ancla": "",
+    "cordon": "",
+    "x": -40.0,
+    "z": -148.2,
+    "mira": 0.0
+   },
+   "radio": 2.5,
+   "rotulo": "la llave",
+   "versiones": [
+    {
+     "id": "hecha",
+     "dias": [],
+     "condiciones": [
+      "bandera:entro_casa_abuelo"
+     ],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": "Ya entró. No se repite."
+    },
+    {
+     "id": "vaciada",
+     "dias": [
+      4,
+      5
+     ],
+     "condiciones": [
+      "carta:abuelo_casa_vaciada"
+     ],
+     "casa": "vaciada",
+     "variante": "vaciada_abierta",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": "Carta abuelo_casa_vaciada (fuera de la demo): han pasado por allí."
+    },
+    {
+     "id": "con_prisa",
+     "dias": [
+      3,
+      4,
+      5
+     ],
+     "condiciones": [
+      "bandera:trato_vertice"
+     ],
+     "casa": "",
+     "variante": "abuelo_monos",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "casa_abuelo",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D15, «si hay prisa»: los de los monos blancos ya están en la calle."
+    },
+    {
+     "id": "con_prisa_delatado",
+     "dias": [
+      3,
+      4,
+      5
+     ],
+     "condiciones": [
+      "bandera:eusebio_delatado"
+     ],
+     "casa": "",
+     "variante": "abuelo_monos",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "casa_abuelo",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": ""
+    },
+    {
+     "id": "con_prisa_cruces",
+     "dias": [
+      3,
+      4,
+      5
+     ],
+     "condiciones": [
+      "bandera:vio_cruces"
+     ],
+     "casa": "",
+     "variante": "abuelo_monos",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "casa_abuelo",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": ""
+    },
+    {
+     "id": "sabado",
+     "dias": [
+      3,
+      4,
+      5
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "casa_abuelo",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D15. Ancla del canon. Cuesta dos paradas."
+    },
+    {
+     "id": "antes",
+     "dias": [
+      1,
+      2
+     ],
+     "condiciones": [
+      "bandera:abuelo_decidido"
+     ],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "dialogo",
+       "id": "casa_abuelo",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "D15: antes del sábado solo si Daniel dijo «Ir hoy» en abuelo_llave."
+    },
+    {
+     "id": "cerrada",
+     "dias": [
+      1,
+      2
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": "La llave sigue en el bolsillo."
+    }
+   ],
+   "nota": "PROPUESTA de colocación: una casa a mitad de la calle oeste. El guion la sitúa en «la calle de la Fuente», que el trazado no tiene. Ojo: la «casa de la radio» del constructor (puerta entornada, radio encendida y nadie) encaja con lo que la ficha D15 dice de la cocina del abuelo; que decida el coordinador si son la misma."
+  },
+  {
+   "id": "bar",
+   "nombre": "El bar de la plaza",
+   "lugar": {
+    "puerta": "",
+    "fila": "",
+    "orden": "",
+    "dinamico": "",
+    "ancla": "bar",
+    "cordon": "",
+    "x": -10.4,
+    "z": -142.6,
+    "mira": 270.0
+   },
+   "radio": 2.5,
+   "rotulo": "entrar",
+   "versiones": [
+    {
+     "id": "velas",
+     "dias": [
+      1
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_bar",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      },
+      {
+       "tipo": "dialogo",
+       "id": "fred_julian",
+       "condiciones": [
+        "bandera:fred_rechazado|bandera:dejo_fuera_fred",
+        "!bandera:fred_julian_hecho",
+        "!bandera:fred_vio_cinta",
+        "!bandera:mintio_fred",
+        "!bandera:callo_fred",
+        "!bandera:fred_sabe_borrado"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": "Preparado para el hilo de diálogos (D02, apertura del bar). Mientras no exista el JSON, se salta. Hilo diálogos 2: dejo_fuera_fred se borra la mañana del jueves (manana_huellas), así que se lee también fred_rechazado (fija, hilo caminos); y no sale si D02 ya se dio (fred_julian_hecho)."
+      }
+     ],
+     "notas": "Jueves: velas, un transistor, cinco voces. Cuesta parada solo si entra (va en la carta)."
+    },
+    {
+     "id": "sillas",
+     "dias": [
+      2
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_bar_viernes",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "Viernes: el dueño, solo. Todas las sillas miran a la puerta."
+    },
+    {
+     "id": "cerrado",
+     "dias": [
+      3,
+      4,
+      5
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_casa_puesta",
+       "condiciones": [
+        "!carta:valdara_casa_puesta",
+        "!carta:exterior_pueblo"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "Sábado: cerrado, la cena servida, un vaso volcado. Pasa a valdara_casa_puesta."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "iglesia",
+   "nombre": "La puerta de la iglesia",
+   "lugar": {
+    "puerta": "",
+    "fila": "",
+    "orden": "",
+    "dinamico": "",
+    "ancla": "",
+    "cordon": "",
+    "x": 7.6,
+    "z": -158.6,
+    "mira": 180.0
+   },
+   "radio": 2.5,
+   "rotulo": "mirar",
+   "versiones": [
+    {
+     "id": "esquela",
+     "dias": [
+      1
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "iglesia_esquela",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_iglesia",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "Jueves: la esquela del abuelo, de octubre."
+    },
+    {
+     "id": "esquelas",
+     "dias": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "iglesia_esquelas",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_iglesia_esquelas",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "Viernes y sábado: esquelas nuevas, sin fecha de entierro. Dentro, velas y gente."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "perro",
+   "nombre": "El perro de la argolla, junto a la primera casa",
+   "lugar": {
+    "puerta": "",
+    "fila": "",
+    "orden": "",
+    "dinamico": "",
+    "ancla": "",
+    "cordon": "",
+    "x": -1.6,
+    "z": -110.8,
+    "mira": 270.0
+   },
+   "radio": 2.2,
+   "rotulo": "mirar",
+   "versiones": [
+    {
+     "id": "suelto",
+     "dias": [],
+     "condiciones": [
+      "bandera:perro_suelto"
+     ],
+     "casa": "",
+     "variante": "perro_suelto",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": "Lo soltó: la argolla y la cadena, sin perro. Esa noche está en el porche."
+    },
+    {
+     "id": "collar",
+     "dias": [
+      3,
+      4,
+      5
+     ],
+     "condiciones": [
+      "bandera:perro_dejado"
+     ],
+     "casa": "",
+     "variante": "perro_suelto",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": "Lo dejó: el sábado, el collar vacío en la argolla."
+    },
+    {
+     "id": "flaco",
+     "dias": [
+      3,
+      4,
+      5
+     ],
+     "condiciones": [
+      "bandera:perro_agua"
+     ],
+     "casa": "",
+     "variante": "perro_atado",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": "Le dio agua: el sábado sigue ahí, más flaco."
+    },
+    {
+     "id": "atado",
+     "dias": [],
+     "condiciones": [],
+     "casa": "",
+     "variante": "perro_atado",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_perro",
+       "condiciones": [
+        "!carta:valdara_perro"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "Un perro atado. No hay dueño."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "sobre",
+   "nombre": "El sobre en el parabrisas de la furgoneta",
+   "lugar": {
+    "puerta": "",
+    "fila": "",
+    "orden": "",
+    "dinamico": "",
+    "ancla": "llegada_furgoneta",
+    "cordon": "",
+    "x": -2.6,
+    "z": -100.2,
+    "mira": 300.0
+   },
+   "radio": 2.2,
+   "rotulo": "coger",
+   "versiones": [
+    {
+     "id": "voz",
+     "dias": [
+      2,
+      3
+     ],
+     "condiciones": [
+      "bandera:hablo_con_voz",
+      "!carta:valdara_sobre"
+     ],
+     "casa": "",
+     "variante": "sobre_parabrisas",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_sobre",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "Viernes o sábado, si habló con la voz."
+    },
+    {
+     "id": "sin_novedad",
+     "dias": [
+      2,
+      3
+     ],
+     "condiciones": [
+      "bandera:dije_sin_novedad",
+      "!carta:valdara_sobre"
+     ],
+     "casa": "",
+     "variante": "sobre_parabrisas",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_sobre",
+       "condiciones": [],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "O si dijo «sin novedad»."
+    },
+    {
+     "id": "nada",
+     "dias": [],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": false,
+     "enganches": [],
+     "notas": ""
+    }
+   ],
+   "nota": "El guion lo pone en la mañana de la cabaña (DIAS, viernes) y en el grupo de Valdara (EVENTOS). Aquí sale en el parabrisas al llegar al pueblo; si el hilo de la cabaña lo lanza antes, no se repite (carta de una vez)."
+  },
+  {
+   "id": "cuerpo",
+   "nombre": "El primer muerto: un portal, una manta, una mano",
+   "lugar": {
+    "puerta": "",
+    "fila": "",
+    "orden": "",
+    "dinamico": "cuerpo",
+    "ancla": "",
+    "cordon": "",
+    "x": 0.0,
+    "z": 0.0,
+    "mira": 0.0
+   },
+   "radio": 2.6,
+   "rotulo": "mirar",
+   "versiones": [
+    {
+     "id": "portal",
+     "dias": [],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_cuerpo",
+       "condiciones": [
+        "!carta:valdara_cuerpo"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "valdara_cuerpo. Cuesta parada solo si avisa a Salcedo (va en la carta)."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "trajes",
+   "nombre": "Los monos blancos vaciando una casa",
+   "lugar": {
+    "puerta": "",
+    "fila": "",
+    "orden": "",
+    "dinamico": "vaciando",
+    "ancla": "",
+    "cordon": "",
+    "x": 0.0,
+    "z": 0.0,
+    "mira": 0.0
+   },
+   "radio": 5.0,
+   "rotulo": "mirar",
+   "versiones": [
+    {
+     "id": "cargando",
+     "dias": [
+      3,
+      4,
+      5
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_trajes",
+       "condiciones": [
+        "!carta:valdara_trajes"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "valdara_trajes (sábado)."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "casa_puesta",
+   "nombre": "Una casa con la cena servida",
+   "lugar": {
+    "puerta": "",
+    "fila": "",
+    "orden": "",
+    "dinamico": "monte",
+    "ancla": "",
+    "cordon": "",
+    "x": 0.0,
+    "z": 0.0,
+    "mira": 0.0
+   },
+   "radio": 2.6,
+   "rotulo": "asomarse",
+   "versiones": [
+    {
+     "id": "cena",
+     "dias": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "condiciones": [],
+     "casa": "",
+     "variante": "",
+     "aTravesDe": "nadie",
+     "abierto": true,
+     "enganches": [
+      {
+       "tipo": "carta",
+       "id": "valdara_casa_puesta",
+       "condiciones": [
+        "!carta:valdara_casa_puesta",
+        "!carta:exterior_pueblo"
+       ],
+       "paradas": 0,
+       "unaVezAlDia": true,
+       "nota": ""
+      }
+     ],
+     "notas": "valdara_casa_puesta (antes exterior_pueblo)."
+    }
+   ],
+   "nota": ""
+  }
+ ],
+ "variantes": [
+  {
+   "id": "cerrada_muda",
+   "estado": "cerrada",
+   "condiciones": [],
+   "peso": 12.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [],
+   "notas": "Nada a la vista: se llama y no contesta nadie. La cortina de la casa de enfrente se mueve."
+  },
+  {
+   "id": "cerrada_persiana",
+   "estado": "cerrada",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "persiana",
+     "lugar": "umbral",
+     "dx": 1.7,
+     "dz": 0.08,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "persiana",
+     "lugar": "umbral",
+     "dx": -1.7,
+     "dz": 0.08,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 0.5,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Persianas bajadas en las ventanas de abajo. Una, a medias: se cerró con prisa."
+  },
+  {
+   "id": "cerrada_candado",
+   "estado": "cerrada",
+   "condiciones": [],
+   "peso": 4.0,
+   "diaMin": 2,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "candado_cadena",
+     "lugar": "umbral",
+     "dx": 0.35,
+     "dz": 0.07,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Cadena y candado por fuera: se han ido, o los han ido."
+  },
+  {
+   "id": "cerrada_cruz",
+   "estado": "cerrada",
+   "condiciones": [],
+   "peso": 40.0,
+   "diaMin": 2,
+   "diaMax": 5,
+   "calles": [
+    "sur"
+   ],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "persiana",
+     "lugar": "umbral",
+     "dx": 1.7,
+     "dz": 0.08,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "cruz_tiza",
+     "lugar": "umbral",
+     "dx": 1.7,
+     "dz": 0.1,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Guion D11 (vio_cruces): persianas con una cruz de tiza. Casas contadas. Solo en la calle sur."
+  },
+  {
+   "id": "cuerpo_manta_umbral",
+   "estado": "cuerpo",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": true,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "cuerpo_manta",
+     "lugar": "umbral",
+     "dx": 0.9,
+     "dz": 0.45,
+     "azarPos": 0.0,
+     "giro": 90.0,
+     "giroAzar": 10.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "moscas",
+     "lugar": "umbral",
+     "dx": 0.9,
+     "dz": 0.5,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 1,
+     "sonido": "moscas",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Un bulto bajo una manta, a lo largo de la fachada, pegado al escalón. Asoma una mano. Nadie lo ha movido. El segundo día, moscas."
+  },
+  {
+   "id": "cuerpo_mano_portal",
+   "estado": "cuerpo",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 18.0,
+   "puertaMax": 34.0,
+   "cubierto": true,
+   "interior": true,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "cuerpo_manta",
+     "lugar": "portal",
+     "dx": 0.1,
+     "dz": -0.55,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 15.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "moscas",
+     "lugar": "portal",
+     "dx": 0.1,
+     "dz": -0.5,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 1,
+     "sonido": "moscas",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "La puerta entornada. Dentro, en el suelo del portal, una manta; por el hueco de la puerta solo se ve una mano. Sin luz dentro."
+  },
+  {
+   "id": "cuerpo_dentro",
+   "estado": "cuerpo",
+   "condiciones": [],
+   "peso": 6.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 8.0,
+   "puertaMax": 20.0,
+   "cubierto": false,
+   "interior": true,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "moscas",
+     "lugar": "portal",
+     "dx": 0.0,
+     "dz": -0.6,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "moscas",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "No se ve nada: la puerta entornada un palmo, oscuro, y las moscas. Lo que hay dentro lo pone el jugador."
+  },
+  {
+   "id": "monte_cena",
+   "estado": "monte",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 55.0,
+   "puertaMax": 95.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "mesa",
+     "lugar": "portal",
+     "dx": 0.0,
+     "dz": -2.2,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 6.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "platos",
+     "lugar": "portal",
+     "dx": 0.1,
+     "dz": -2.2,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 180.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": true,
+     "nota": ""
+    },
+    {
+     "modelo": "comida",
+     "lugar": "portal",
+     "dx": -0.15,
+     "dz": -2.1,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 180.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": true,
+     "nota": ""
+    },
+    {
+     "modelo": "vaso",
+     "lugar": "portal",
+     "dx": 0.2,
+     "dz": -2.35,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 180.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": true,
+     "nota": ""
+    }
+   ],
+   "notas": "La puerta abierta y, a dos metros, la mesa puesta: la cena servida y sin tocar. Nadie."
+  },
+  {
+   "id": "monte_abierta",
+   "estado": "monte",
+   "condiciones": [],
+   "peso": 5.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 70.0,
+   "puertaMax": 100.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [],
+   "notas": "La puerta de par en par. Dentro no hay nada que mirar, y eso es lo que se mira."
+  },
+  {
+   "id": "vaciando_monos",
+   "estado": "vaciando",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 80.0,
+   "puertaMax": 100.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "furgoneta_vertice",
+     "lugar": "calle",
+     "dx": 3.0,
+     "dz": 3.2,
+     "azarPos": 0.0,
+     "giro": 90.0,
+     "giroAzar": 6.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "motor_ralenti",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "caja",
+     "lugar": "acera",
+     "dx": -1.2,
+     "dz": 1.2,
+     "azarPos": 0.15,
+     "giro": 0.0,
+     "giroAzar": 25.0,
+     "cantidadMin": 2,
+     "cantidadMax": 4,
+     "paso": 0.7,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "colchon",
+     "lugar": "acera",
+     "dx": 1.4,
+     "dz": 1.0,
+     "azarPos": 0.0,
+     "giro": 80.0,
+     "giroAzar": 15.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "brasero",
+     "lugar": "acera",
+     "dx": 0.4,
+     "dz": 1.6,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "jaula_canario",
+     "lugar": "acera",
+     "dx": -0.3,
+     "dz": 1.9,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 0.6,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Guion valdara_trajes: sacan de una casa un colchón, un brasero y una jaula con un canario. A plena luz y sin prisa. Los hombres no se colocan en 3D: se ven en la imagen «trajes» al acercarse."
+  },
+  {
+   "id": "vaciada_limpia",
+   "estado": "vaciada",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 6.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "caja",
+     "lugar": "umbral",
+     "dx": 1.1,
+     "dz": 0.5,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 30.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 0.3,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Cerrada otra vez. Demasiado limpia: el escalón fregado, ni una maceta. A veces, una caja olvidada."
+  },
+  {
+   "id": "vaciada_abierta",
+   "estado": "vaciada",
+   "condiciones": [],
+   "peso": 6.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 35.0,
+   "puertaMax": 60.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [],
+   "notas": "La dejaron abierta. Dentro, paredes con el contorno limpio de los muebles."
+  },
+  {
+   "id": "precintada_cinta",
+   "estado": "precintada",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "precinto",
+   "sinLlamar": true,
+   "piezas": [
+    {
+     "modelo": "precinto",
+     "lugar": "umbral",
+     "dx": 0.0,
+     "dz": 0.07,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Cinta en aspa sobre la hoja y un papel con sello. No se puede llamar."
+  },
+  {
+   "id": "cordon_j12",
+   "estado": "cordon",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 1,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "landrover",
+     "lugar": "calle",
+     "dx": 0.0,
+     "dz": -1.8,
+     "azarPos": 0.0,
+     "giro": 90.0,
+     "giroAzar": 8.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Jueves: un Land Rover cruzado delante de la valla. El hombre de la cazadora de empresa sale en la imagen «cordon_j12»."
+  },
+  {
+   "id": "cordon_v13",
+   "estado": "cordon",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 2,
+   "diaMax": 2,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "cinta_cordon",
+     "lugar": "calle",
+     "dx": 0.0,
+     "dz": -1.0,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "landrover",
+     "lugar": "tras",
+     "dx": 0.8,
+     "dz": 4.5,
+     "azarPos": 0.0,
+     "giro": 75.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Viernes: cinta de lado a lado y el Land Rover ya detrás. Los dos hombres, en la imagen «cordon_v13»."
+  },
+  {
+   "id": "cordon_s14",
+   "estado": "cordon",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 3,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "valla_militar",
+     "lugar": "calle",
+     "dx": 0.0,
+     "dz": -0.8,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 3,
+     "cantidadMax": 3,
+     "paso": 2.1,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "cinta_cordon",
+     "lugar": "calle",
+     "dx": 0.0,
+     "dz": -1.5,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "camion_militar",
+     "lugar": "tras",
+     "dx": 0.6,
+     "dz": 7.0,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 6.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "landrover",
+     "lugar": "calle",
+     "dx": 2.3,
+     "dz": -6.0,
+     "azarPos": 0.0,
+     "giro": 200.0,
+     "giroAzar": 10.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Sábado: vallas, cinta y un camión detrás. El Land Rover de Vértice ha quedado del lado de fuera de la cinta. Los soldados, en la imagen «cordon_s14»."
+  },
+  {
+   "id": "vecino_precintada",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "mirar",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "precinto",
+     "lugar": "umbral",
+     "dx": 0.0,
+     "dz": 0.07,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "brasero",
+     "lugar": "acera",
+     "dx": 1.1,
+     "dz": 1.3,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 40.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Guion D10: la casa precintada y el brasero frío en la calle."
+  },
+  {
+   "id": "vecino_entornada",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 10.0,
+   "puertaMax": 16.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "brasero",
+     "lugar": "portal",
+     "dx": 0.3,
+     "dz": -0.7,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Guion D10: la puerta entornada y el brasero aún templado."
+  },
+  {
+   "id": "tienda_vela",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "entrar",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "vela",
+     "lugar": "portal",
+     "dx": 0.6,
+     "dz": -0.9,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Una vela tras la reja del mostrador: la única luz cálida de ese lado de la plaza."
+  },
+  {
+   "id": "tienda_reja",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "entrar",
+   "sinLlamar": false,
+   "piezas": [],
+   "notas": "Sin vela. La tienda a oscuras y alguien dentro."
+  },
+  {
+   "id": "tienda_nota",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "las llaves",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "nota_puerta",
+     "lugar": "umbral",
+     "dx": 0.0,
+     "dz": 0.07,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "persiana",
+     "lugar": "umbral",
+     "dx": 1.7,
+     "dz": 0.08,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Cerrada, con una nota. Daniel tiene las llaves."
+  },
+  {
+   "id": "tienda_persiana",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": true,
+   "piezas": [
+    {
+     "modelo": "persiana",
+     "lugar": "umbral",
+     "dx": 1.7,
+     "dz": 0.08,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "La persiana a medio bajar."
+  },
+  {
+   "id": "escuela_cerrada",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": true,
+   "piezas": [
+    {
+     "modelo": "nota_puerta",
+     "lugar": "umbral",
+     "dx": 0.0,
+     "dz": 0.07,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "«Cerrada por el apagón.»"
+  },
+  {
+   "id": "escuela_maleta",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "acercarse",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "maleta",
+     "lugar": "umbral",
+     "dx": 0.6,
+     "dz": 0.5,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 20.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Una maleta en el escalón. Pilar, en la imagen «parada_pilar_escuela»."
+  },
+  {
+   "id": "escuela_cuadernos",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 25.0,
+   "puertaMax": 40.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "mirar",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "cuadernos",
+     "lugar": "umbral",
+     "dx": 0.4,
+     "dz": 0.4,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 40.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "La puerta abierta y cuadernos en el escalón. Nadie."
+  },
+  {
+   "id": "parada_poste",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "poste_linea",
+     "lugar": "calle",
+     "dx": 0.0,
+     "dz": 0.0,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "El poste de la parada del coche de línea, con su cartel: a las siete."
+  },
+  {
+   "id": "surtidor_montesa",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "surtidor",
+     "lugar": "calle",
+     "dx": 0.0,
+     "dz": 0.0,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "montesa",
+     "lugar": "calle",
+     "dx": 1.2,
+     "dz": 0.7,
+     "azarPos": 0.0,
+     "giro": 80.0,
+     "giroAzar": 10.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "El surtidor de manivela y una Montesa con el tubo roto."
+  },
+  {
+   "id": "surtidor_solo",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "surtidor",
+     "lugar": "calle",
+     "dx": 0.0,
+     "dz": 0.0,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "El surtidor, solo."
+  },
+  {
+   "id": "expediente_cargando",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "el montón",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "furgoneta_vertice",
+     "lugar": "calle",
+     "dx": 3.5,
+     "dz": 2.6,
+     "azarPos": 0.0,
+     "giro": 100.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "motor_ralenti",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "legajos",
+     "lugar": "calle",
+     "dx": 1.6,
+     "dz": 1.2,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 30.0,
+     "cantidadMin": 2,
+     "cantidadMax": 3,
+     "paso": 0.5,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Guion D12 sábado: lo están cargando en una furgoneta. Legajos atados en el suelo, esperando."
+  },
+  {
+   "id": "abuelo_monos",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "la llave",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "furgoneta_vertice",
+     "lugar": "calle",
+     "dx": -7.0,
+     "dz": 3.2,
+     "azarPos": 0.0,
+     "giro": 90.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "motor_ralenti",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Guion D15, «si hay prisa»: la furgoneta de los monos blancos, calle abajo. El sótano va con tiempo."
+  },
+  {
+   "id": "bando_papel",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "bando",
+     "lugar": "calle",
+     "dx": 0.0,
+     "dz": -1.35,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Un bando pegado a la cal."
+  },
+  {
+   "id": "bando_gobierno",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "bando",
+     "lugar": "calle",
+     "dx": 0.0,
+     "dz": -1.35,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "bando",
+     "lugar": "calle",
+     "dx": 0.05,
+     "dz": -1.33,
+     "azarPos": 0.0,
+     "giro": 4.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "El bando del ayuntamiento y, encima, otro con membrete."
+  },
+  {
+   "id": "iglesia_esquela",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "esquela",
+     "lugar": "calle",
+     "dx": 0.3,
+     "dz": -1.35,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Una esquela sola, de octubre, ya amarilla."
+  },
+  {
+   "id": "iglesia_esquelas",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "esquela",
+     "lugar": "calle",
+     "dx": 0.0,
+     "dz": -1.35,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 4.0,
+     "cantidadMin": 3,
+     "cantidadMax": 5,
+     "paso": 0.34,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Esquelas nuevas, sin fecha de entierro, unas encima de otras."
+  },
+  {
+   "id": "perro_atado",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "argolla_cadena",
+     "lugar": "calle",
+     "dx": 0.0,
+     "dz": -1.2,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    },
+    {
+     "modelo": "perro",
+     "lugar": "calle",
+     "dx": 0.2,
+     "dz": -0.5,
+     "azarPos": 0.0,
+     "giro": 180.0,
+     "giroAzar": 30.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "perro_gime",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Un perro atado a una argolla. No se aparta ni ladra: mira la calle."
+  },
+  {
+   "id": "perro_suelto",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "argolla_cadena",
+     "lugar": "calle",
+     "dx": 0.0,
+     "dz": -1.2,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "La argolla y la cadena. El collar, vacío."
+  },
+  {
+   "id": "sobre_parabrisas",
+   "estado": "sitio",
+   "condiciones": [],
+   "peso": 10.0,
+   "diaMin": 1,
+   "diaMax": 5,
+   "calles": [],
+   "puertaMin": 0.0,
+   "puertaMax": 0.0,
+   "cubierto": false,
+   "interior": false,
+   "rotulo": "",
+   "sinLlamar": false,
+   "piezas": [
+    {
+     "modelo": "sobre",
+     "lugar": "calle",
+     "dx": 0.0,
+     "dz": -1.0,
+     "azarPos": 0.0,
+     "giro": 0.0,
+     "giroAzar": 0.0,
+     "cantidadMin": 1,
+     "cantidadMax": 1,
+     "paso": 0.6,
+     "prob": 1.0,
+     "trasDias": 0,
+     "sonido": "",
+     "encima": false,
+     "nota": ""
+    }
+   ],
+   "notas": "Un sobre bajo el limpiaparabrisas."
+  }
+ ],
+ "modelos": [
+  {
+   "clave": "mesa",
+   "ruta": "Assets/Models/Retro/PolyHaven/painted_wooden_table/painted_wooden_table_1k.gltf",
+   "alto": 0.0,
+   "colision": true,
+   "que": "Ya está en el proyecto.",
+   "tamano": "",
+   "para": "",
+   "prioridad": 0
+  },
+  {
+   "clave": "platos",
+   "ruta": "Assets/Models/Retro/Bosque/Edificios/Prop_dishes.fbx",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Ya está en el proyecto.",
+   "tamano": "",
+   "para": "",
+   "prioridad": 0
+  },
+  {
+   "clave": "comida",
+   "ruta": "Assets/Models/Retro/Bosque/Edificios/Prop_Food.fbx",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Ya está en el proyecto.",
+   "tamano": "",
+   "para": "",
+   "prioridad": 0
+  },
+  {
+   "clave": "vaso",
+   "ruta": "Assets/Models/Retro/Bosque/Edificios/Prop_Cup.fbx",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Ya está en el proyecto.",
+   "tamano": "",
+   "para": "",
+   "prioridad": 0
+  },
+  {
+   "clave": "caja",
+   "ruta": "Assets/Models/Optimized/PolyHaven/wooden_crate_02/wooden_crate_02.gltf",
+   "alto": 0.0,
+   "colision": true,
+   "que": "Ya está en el proyecto.",
+   "tamano": "",
+   "para": "",
+   "prioridad": 0
+  },
+  {
+   "clave": "cuerpo_manta",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Bulto de una persona tendida bajo una manta de cuadros, con una mano fuera. No se ve la cara ni ninguna herida",
+   "tamano": "1,8 × 0,6 × 0,3 m",
+   "para": "El primer muerto (valdara_cuerpo) y los cuerpos de las noches siguientes, en un portal o pegado a una fachada",
+   "prioridad": 1
+  },
+  {
+   "clave": "furgoneta_vertice",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Furgoneta blanca sin rótulo, con la puerta de atrás abierta (Ebro o Avia de los 80)",
+   "tamano": "4,8 × 1,9 × 2,2 m",
+   "para": "Los monos blancos vaciando casas (valdara_trajes), el archivo el sábado (D12) y la calle del abuelo (D15)",
+   "prioridad": 1
+  },
+  {
+   "clave": "landrover",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Land Rover Santana corto, de empresa, sin matrícula visible",
+   "tamano": "3,9 × 1,7 × 1,95 m",
+   "para": "El corte de la calle sur: cruzado el jueves, detrás de la cinta el viernes, fuera de ella el sábado (D11)",
+   "prioridad": 1
+  },
+  {
+   "clave": "cinta_cordon",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Cinta de balizar blanca y roja entre dos postes o caballetes, de fachada a fachada",
+   "tamano": "6,4 m de largo, 1 m de alto",
+   "para": "El corte de la calle sur desde el viernes (D11)",
+   "prioridad": 1
+  },
+  {
+   "clave": "precinto",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Precinto de puerta: cinta en aspa y un papel con sello pegado a la hoja",
+   "tamano": "1,0 × 2,1 m, plano",
+   "para": "Casas precintadas (la de Maruja el sábado; más desde el domingo)",
+   "prioridad": 1
+  },
+  {
+   "clave": "persiana",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Persiana enrollable de lamas de madera, bajada (y una versión a medio bajar)",
+   "tamano": "0,9 × 1,1 m",
+   "para": "«Puertas cerradas»: cada día más ventanas con la persiana bajada",
+   "prioridad": 1
+  },
+  {
+   "clave": "brasero",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Brasero de picón con su tarima o alambrera",
+   "tamano": "Ø 0,5 m, 0,2 m de alto",
+   "para": "La casa de Maruja (frío en la calle, o templado tras la puerta) y lo que sacan los monos blancos",
+   "prioridad": 1
+  },
+  {
+   "clave": "valla_militar",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Valla o caballete militar con alambre",
+   "tamano": "2,0 × 0,5 × 1,1 m",
+   "para": "El corte de la calle sur desde el sábado. Hoy se sigue usando la valla rural de Josemi que ya pone el constructor",
+   "prioridad": 2
+  },
+  {
+   "clave": "camion_militar",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Camión militar con lona (Pegaso)",
+   "tamano": "7,0 × 2,4 × 3,0 m",
+   "para": "Detrás del corte el sábado; el convoy de Mara Ríos",
+   "prioridad": 2
+  },
+  {
+   "clave": "colchon",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Colchón de lana doblado, con la funda a rayas",
+   "tamano": "1,9 × 0,9 × 0,2 m",
+   "para": "Lo que sacan de las casas (valdara_trajes)",
+   "prioridad": 2
+  },
+  {
+   "clave": "jaula_canario",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Jaula de alambre con un canario",
+   "tamano": "0,3 × 0,3 × 0,45 m",
+   "para": "Lo que sacan de las casas (valdara_trajes)",
+   "prioridad": 3
+  },
+  {
+   "clave": "perro",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Perro de pueblo (mastín cruzado), sentado, mirando al frente",
+   "tamano": "0,7 m a la cruz",
+   "para": "El perro de la argolla (valdara_perro). Ya estaba pedido en docs/hilos/valdara.md",
+   "prioridad": 2
+  },
+  {
+   "clave": "argolla_cadena",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Argolla de hierro en la pared con un metro de cadena y un collar",
+   "tamano": "1,2 m de cadena",
+   "para": "El perro de la argolla, y el collar vacío del sábado",
+   "prioridad": 2
+  },
+  {
+   "clave": "cruz_tiza",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Cruz de tiza sobre una persiana (calcomanía con alfa, no modelo)",
+   "tamano": "0,4 × 0,4 m",
+   "para": "Las casas contadas de la calle sur (D11, vio_cruces)",
+   "prioridad": 2
+  },
+  {
+   "clave": "bando",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Bando municipal en papel, con sello; y otro con membrete del Gobierno Civil (textura sobre un plano fino)",
+   "tamano": "A3",
+   "para": "El bando de la fachada del ayuntamiento (valdara_bando)",
+   "prioridad": 2
+  },
+  {
+   "clave": "esquela",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Esquela con orla negra, sin fecha de entierro (textura; los nombres cambian con la partida y los pone el texto)",
+   "tamano": "A4",
+   "para": "La puerta de la iglesia (valdara_iglesia)",
+   "prioridad": 2
+  },
+  {
+   "clave": "nota_puerta",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Hoja de cuaderno escrita a mano, sujeta con una chincheta",
+   "tamano": "A5",
+   "para": "La tienda cerrada con nota (D08) y la escuela «cerrada por el apagón»",
+   "prioridad": 2
+  },
+  {
+   "clave": "surtidor",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Surtidor de gasolina antiguo, con manivela para bombear a mano",
+   "tamano": "0,6 × 0,5 × 1,8 m",
+   "para": "La gasolinera de la carretera (D14)",
+   "prioridad": 2
+  },
+  {
+   "clave": "montesa",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Moto Montesa de campo, con el tubo de escape roto, sobre la pata",
+   "tamano": "2,0 × 0,8 × 1,1 m",
+   "para": "Matías en la gasolinera (D14)",
+   "prioridad": 2
+  },
+  {
+   "clave": "legajos",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Legajos de archivo atados con cinta, en pila",
+   "tamano": "0,4 × 0,3 × 0,5 m",
+   "para": "El archivo cargado en la furgoneta el sábado (D12)",
+   "prioridad": 2
+  },
+  {
+   "clave": "poste_linea",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Poste de parada del coche de línea, con un cartel de horarios de chapa",
+   "tamano": "2,3 m de alto",
+   "para": "La parada donde espera Pilar el jueves (D13)",
+   "prioridad": 2
+  },
+  {
+   "clave": "vela",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Vela en una palmatoria",
+   "tamano": "0,2 m",
+   "para": "La tienda de Remedios tras la reja y las ventanas con luz durante el apagón (ya estaba pedida)",
+   "prioridad": 3
+  },
+  {
+   "clave": "maleta",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Maleta de cartón piedra con correas",
+   "tamano": "0,6 × 0,4 × 0,2 m",
+   "para": "Pilar en la puerta de la escuela el viernes (D13)",
+   "prioridad": 3
+  },
+  {
+   "clave": "cuadernos",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Montón de cuadernos escolares, uno abierto con un dibujo",
+   "tamano": "0,3 × 0,2 × 0,1 m",
+   "para": "La escuela vacía del sábado (D13)",
+   "prioridad": 3
+  },
+  {
+   "clave": "candado_cadena",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Cadena con candado para una puerta",
+   "tamano": "0,5 m",
+   "para": "Casas cerradas por fuera",
+   "prioridad": 3
+  },
+  {
+   "clave": "sobre",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Sobre de carta bajo un limpiaparabrisas",
+   "tamano": "0,22 × 0,11 m",
+   "para": "El sobre de Vértice (valdara_sobre)",
+   "prioridad": 3
+  },
+  {
+   "clave": "moscas",
+   "ruta": "",
+   "alto": 0.0,
+   "colision": false,
+   "que": "Efecto de partículas de moscas (no es un modelo; hace falta un material)",
+   "tamano": "0,8 m de radio",
+   "para": "Los cuerpos a partir del segundo día. Hoy solo se marca el punto de sonido",
+   "prioridad": 3
+  }
+ ]
+}

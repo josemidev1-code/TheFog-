@@ -1,0 +1,338 @@
+{
+ "id": "fred_valla",
+ "_nota": "D04 del guion maestro: la valla. Amplía y sustituye a la carta fred_valla, que ya no sale si existe este diálogo (!bandera:dlg_fred_valla). Sábado en Valdara: lo lanza el sitio «acordonada» de degradacion.json con fred_valla, tengo_lampara o fred_va_solo (con fred_va_solo solo, Daniel llega tarde y Fred ya está en el agujero). La parada la cobra el enganche (paradas: 1), por eso este JSON no la cobra. Aperturas: trato_vertice (el del cordón, cinco minutos, lo apunta), salcedo_sabe_lampara (Salcedo delante), matias_acogido (Matías abre el agujero). Decisión de la ficha con 25 s; callar = «Baja. Te espero aquí» y c_callo. Lo que se encuentra (pista_julian_3): el casco con el nombre a punzón y la fiambrera llena; con d_juli, Daniel lee «Juli» (PASADO_DANIEL, apartado 6). En la demo no se encuentra a Julián. Interpretación de este hilo: «la tortilla de los miércoles», el ventilador quitado en el 80 y que con «Bajo yo» Daniel baja solo con la lámpara. Lee: fred_va_solo, fred_valla, tengo_lampara, trato_vertice, salcedo_sabe_lampara, matias_acogido, fred, d_juli, vecino fred infectado. Escribe: entro_galeria, pista_julian_3, fred_bajo_solo, fred_arrastrado, vecino fred expuesto/ido, piezas p_torre o p_voladura, fred_valla_hecho, c_callo. PENDIENTE del coordinador (hilo caminos): si fred_bajo_solo cuenta como fred_se_fue o fred_muerto.",
+ "imagen": "fred_valla",
+ "inicio": "ap",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "ap",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:fred_va_solo",
+      "!bandera:fred_valla",
+      "!bandera:tengo_lampara"
+     ],
+     "siguiente": "ta1"
+    }
+   ],
+   "siguiente": "ll1"
+  },
+  {
+   "id": "ta1",
+   "texto": "Llego tarde. La lámpara de Fred está en el suelo, al pie de la valla, y él ya tiene medio cuerpo en el agujero.",
+   "pensamiento": true,
+   "siguiente": "ta2"
+  },
+  {
+   "id": "ta2",
+   "hablante": "FRED",
+   "texto": "Mira quién sube. Pensé que te habías quedado guardando la torre.",
+   "siguiente": "cordon"
+  },
+  {
+   "id": "ll1",
+   "texto": "La valla de la mina, detrás del transformador viejo. La niebla sale de la boca de la galería dos como el vaho de un buey.",
+   "pensamiento": true,
+   "siguiente": "ll2"
+  },
+  {
+   "id": "ll2",
+   "hablante": "FRED",
+   "texto": "La dos. Por aquí salíamos cuando la siete se ponía fea.",
+   "siguiente": "cordon"
+  },
+  {
+   "id": "cordon",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:trato_vertice"
+     ],
+     "siguiente": "tv1"
+    }
+   ],
+   "siguiente": "salc"
+  },
+  {
+   "id": "tv1",
+   "texto": "Un hombre de la cazadora de empresa nos ve desde la cinta. Se acerca despacio, con una carpeta.",
+   "pensamiento": true,
+   "siguiente": "tv2"
+  },
+  {
+   "id": "tv2",
+   "hablante": "EL DEL CORDÓN",
+   "texto": "El del 03. Cinco minutos, porque es usted. Lo apunto.",
+   "siguiente": "tv3"
+  },
+  {
+   "id": "tv3",
+   "texto": "Lo apunta. Mi nombre, la hora y algo más que no veo.",
+   "pensamiento": true,
+   "siguiente": "salc"
+  },
+  {
+   "id": "salc",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:salcedo_sabe_lampara"
+     ],
+     "siguiente": "sa1"
+    }
+   ],
+   "siguiente": "mat"
+  },
+  {
+   "id": "sa1",
+   "texto": "Salcedo está aquí. El Land Rover del ayuntamiento, atravesado en el camino de pastores, y él con la gorra en la mano.",
+   "pensamiento": true,
+   "siguiente": "sa2"
+  },
+  {
+   "id": "sa2",
+   "hablante": "SALCEDO",
+   "texto": "Fred, por tu madre. Que yo no te puedo dejar bajar. Y tú, Daniel, dile algo, que a ti te escucha.",
+   "siguiente": "mat"
+  },
+  {
+   "id": "mat",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:matias_acogido"
+     ],
+     "siguiente": "ma1"
+    }
+   ],
+   "siguiente": "fred"
+  },
+  {
+   "id": "ma1",
+   "hablante": "MATÍAS",
+   "texto": "Ya está. La malla cede si la levantas desde abajo, como una falda.",
+   "siguiente": "ma2"
+  },
+  {
+   "id": "ma2",
+   "texto": "Matías sujeta la malla con las dos manos. No mira dentro del agujero.",
+   "pensamiento": true,
+   "siguiente": "fred"
+  },
+  {
+   "id": "fred",
+   "hablante": "FRED",
+   "texto": "Ahí abajo hay aire. Lo noto en la cara. El aire de la dos siempre olió a sótano, pero no así.",
+   "siguiente": "fred2"
+  },
+  {
+   "id": "fred2",
+   "hablante": "FRED",
+   "texto": "Voy a bajar. Con o sin.",
+   "siguiente": "decide"
+  },
+  {
+   "id": "decide",
+   "hablante": "FRED",
+   "texto": "¿Tú qué haces?",
+   "variantes": [
+    {
+     "condiciones": [
+      "bandera:salcedo_sabe_lampara"
+     ],
+     "texto": "¿Tú qué haces? Y no mires al cabo, que el cabo no baja."
+    }
+   ],
+   "tiempo": 25,
+   "porDefecto": "callar",
+   "opciones": [
+    {
+     "id": "contigo",
+     "texto": "Bajo contigo",
+     "efectos": [
+      "bandera:entro_galeria",
+      "medida:exposicion+3",
+      "medida:fred+2",
+      "vecino:fred=expuesto",
+      "pieza:p_torre",
+      "bandera:pista_julian_3"
+     ],
+     "siguiente": "co1"
+    },
+    {
+     "id": "yo",
+     "texto": "Bajo yo. Tú no puedes con esa pierna",
+     "condiciones": [
+      "medida:fred>=4"
+     ],
+     "efectos": [
+      "bandera:entro_galeria",
+      "medida:exposicion+3",
+      "medida:fred+2",
+      "bandera:pista_julian_3",
+      "pieza:p_voladura"
+     ],
+     "siguiente": "yo1"
+    },
+    {
+     "id": "espero",
+     "texto": "Baja. Te espero aquí",
+     "efectos": [
+      "bandera:fred_bajo_solo",
+      "medida:animo-2",
+      "vecino:fred:ido"
+     ],
+     "siguiente": "es1"
+    },
+    {
+     "id": "fuerza",
+     "texto": "[Sacarle de allí a la fuerza]",
+     "efectos": [
+      "bandera:fred_arrastrado",
+      "medida:fred-3",
+      "medida:animo-1"
+     ],
+     "siguiente": "fu1"
+    },
+    {
+     "id": "callar",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "bandera:fred_bajo_solo",
+      "medida:animo-2",
+      "vecino:fred:ido",
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "es1"
+    }
+   ]
+  },
+  {
+   "id": "co1",
+   "texto": "Bajamos por la rampa de la dos, él delante, con la lámpara. A los veinte metros el aire tira de la llama hacia dentro.",
+   "pensamiento": true,
+   "siguiente": "co2",
+   "ambiente": "respiracion"
+  },
+  {
+   "id": "co2",
+   "texto": "Y se oye. Muy al fondo, algo que aspira. Como un pecho enorme que no termina de soltar el aire.",
+   "pensamiento": true,
+   "siguiente": "co3"
+  },
+  {
+   "id": "co3",
+   "hablante": "FRED",
+   "texto": "Eso no es el ventilador. El ventilador de la dos lo quitaron en el 80.",
+   "siguiente": "casco"
+  },
+  {
+   "id": "yo1",
+   "texto": "Fred se queda arriba, agarrado a la malla. Bajo solo, con su lámpara. La entibación de la rampa está cortada.",
+   "pensamiento": true,
+   "siguiente": "yo2"
+  },
+  {
+   "id": "yo2",
+   "texto": "No rota: cortada. Los cortes son limpios, de sierra, y la madera aún huele. Alguien quería que esto se cayera.",
+   "pensamiento": true,
+   "siguiente": "casco"
+  },
+  {
+   "id": "casco",
+   "texto": "Al pie de la rampa, un casco con el nombre grabado a punzón, y al lado una fiambrera.",
+   "pensamiento": true,
+   "siguiente": "casco2"
+  },
+  {
+   "id": "casco2",
+   "texto": "JULIÁN, dice el casco. Las letras torcidas de quien aprende a escribir con un clavo.",
+   "pensamiento": true,
+   "variantes": [
+    {
+     "condiciones": [
+      "bandera:d_juli"
+     ],
+     "texto": "JULIÁN, dice el casco. «Juli», digo, y me suena a pupitre. Las letras torcidas de quien aprende a escribir con un clavo."
+    }
+   ],
+   "siguiente": "casco3"
+  },
+  {
+   "id": "casco3",
+   "texto": "Cojo la fiambrera. La fiambrera pesa. No ha comido.",
+   "pensamiento": true,
+   "siguiente": "casco4"
+  },
+  {
+   "id": "casco4",
+   "hablante": "FRED",
+   "texto": "Su madre le ponía tortilla. Los miércoles, tortilla.",
+   "variantes": [
+    {
+     "condiciones": [
+      "vecino:fred==infectado"
+     ],
+     "texto": "Está arriba, bien. Esto lo ha dejado para que lo encontremos. Hay que volver de noche."
+    }
+   ],
+   "final": "bajo",
+   "efectos": [
+    "bandera:fred_valla_hecho"
+   ],
+   "anotacion": {
+    "fecha": "Sábado, 14 de noviembre",
+    "texto": "He bajado a la galería dos. Al pie de la rampa, el casco de Julián y su fiambrera, llena. No salió a comer. Abajo algo aspira."
+   }
+  },
+  {
+   "id": "es1",
+   "texto": "Fred se cuelga la lámpara del cinturón y se mete en el agujero de lado, primero la pierna mala.",
+   "pensamiento": true,
+   "siguiente": "es2"
+  },
+  {
+   "id": "es2",
+   "hablante": "FRED",
+   "texto": "Si a la hora no he subido, no bajes. Díselo a quien tengas que decírselo.",
+   "siguiente": "es3"
+  },
+  {
+   "id": "es3",
+   "texto": "La luz de la lámpara baja por la rampa, se hace pequeña y se apaga en la curva. Espero. No sube.",
+   "pensamiento": true,
+   "final": "espero",
+   "efectos": [
+    "bandera:fred_valla_hecho"
+   ],
+   "ambiente": "silencio_largo",
+   "anotacion": {
+    "fecha": "Sábado, 14 de noviembre",
+    "texto": "Fred ha bajado solo por la galería dos. Le esperé una hora y no subió."
+   }
+  },
+  {
+   "id": "fu1",
+   "texto": "Le cojo del abrigo y tiro. Pesa menos de lo que creía. Se revuelve, y luego deja de revolverse.",
+   "pensamiento": true,
+   "siguiente": "fu2"
+  },
+  {
+   "id": "fu2",
+   "hablante": "FRED",
+   "texto": "Suéltame. Ya está. Ya me has salvado.",
+   "siguiente": "fu3"
+  },
+  {
+   "id": "fu3",
+   "texto": "En todo el camino de vuelta no dice ni una palabra más. Lleva la lámpara apagada en la mano.",
+   "pensamiento": true,
+   "final": "arrastrado",
+   "efectos": [
+    "bandera:fred_valla_hecho"
+   ]
+  }
+ ]
+}

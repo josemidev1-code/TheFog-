@@ -1,0 +1,522 @@
+{
+ "id": "fred_julian",
+ "_nota": "D02 del guion maestro (DIALOGOS.md): Fred y las cámaras. Sustituye a la carta fred_julian_1, que ya no sale si existe este diálogo (condición !bandera:dlg_fred_julian). Jueves por la mañana en la cabaña (carta dlg_fred_julian, con fred_dentro_d1 o fred_manta; atrasada el viernes por la tarde si no salió) o en el bar de Valdara si Daniel no le abrió (degradacion.json). Si no le abrió y no pasa por el bar, es D17 desde fuera (puerta_hablar_fred). Aperturas de la ficha en su orden: cocina (fred_dentro_d1, imagen fred_cocina), escalón (fred_manta, fred_escalon), bar (fred_rechazado o dejo_fuera_fred, fred_bar; dejo_fuera_fred se borra al día siguiente en manana_huellas, por eso se lee también fred_rechazado, que fija el hilo caminos). Fondo por la cámara 03: miro_03, no_miro_03, borro_03 (con hablo_con_voz, «¿Quién te lo mandó?»). Decisión de la ficha con 20 s. PASADO_DANIEL: Daniel le tutea; «¿El Juli?» con d_juli cuando Fred dice el nombre. Interpretaciones de este hilo: «Julián baja andando» como la frase en que Fred dice el nombre al ver la cinta; vecino:fred:sale solo si se le miente o se calla (se va y ya no cuenta con Daniel); con la cinta, se va y vuelve. Lee: fred_dentro_d1, fred_manta, fred_rechazado, dejo_fuera_fred, miro_03, no_miro_03, borro_03, hablo_con_voz, fred, d_juli, fred_dijo_nombre. Escribe: fred_vio_cinta, pista_julian_1, testigo t_cinta, mintio_fred, fred_dijo_nombre, pieza p_grisu (fred>=3), fred_sabe_borrado, callo_fred, fred_sabe_juli, fred_julian_hecho, c_mintio, c_callo. Canon de Fred y Julián: propuesta pendiente de Josemi (y Julián compañero de pupitre, PASADO_DANIEL apartado 8).",
+ "imagen": "fred_cocina",
+ "inicio": "ap",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "ap",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:fred_dentro_d1"
+     ],
+     "siguiente": "co1"
+    },
+    {
+     "condiciones": [
+      "bandera:fred_manta"
+     ],
+     "siguiente": "es1"
+    },
+    {
+     "condiciones": [
+      "bandera:fred_rechazado|bandera:dejo_fuera_fred"
+     ],
+     "siguiente": "ba1"
+    }
+   ],
+   "siguiente": "es1"
+  },
+  {
+   "id": "co1",
+   "texto": "No ha dormido. Ha girado la silla hacia el monitor apagado y lo mira como si fuera a encenderse solo.",
+   "pensamiento": true,
+   "imagen": "fred_cocina",
+   "siguiente": "co2"
+  },
+  {
+   "id": "co2",
+   "hablante": "FRED",
+   "texto": "Eso de ahí. ¿Guarda lo que ve?",
+   "siguiente": "co3"
+  },
+  {
+   "id": "co3",
+   "texto": "El Ducados de anoche sigue entre sus dedos. Sin encender.",
+   "pensamiento": true,
+   "siguiente": "nucleo"
+  },
+  {
+   "id": "es1",
+   "texto": "Está sentado en el escalón, encima de la manta doblada en cuatro. No se gira cuando abro.",
+   "pensamiento": true,
+   "imagen": "fred_escalon",
+   "siguiente": "es2"
+  },
+  {
+   "id": "es2",
+   "hablante": "FRED",
+   "texto": "No me voy hasta que no me digas una cosa.",
+   "siguiente": "es3"
+  },
+  {
+   "id": "es3",
+   "hablante": "FRED",
+   "texto": "La manta te la devuelvo luego. Ha hecho más por mí esta noche que el médico en ocho años.",
+   "condiciones": [
+    "bandera:fred_manta"
+   ],
+   "siguiente": "nucleo"
+  },
+  {
+   "id": "ba1",
+   "texto": "En la barra, a oscuras, un hombre que no se levanta. La cojera se le ve hasta sentado.",
+   "pensamiento": true,
+   "imagen": "fred_bar",
+   "siguiente": "ba2"
+  },
+  {
+   "id": "ba2",
+   "hablante": "FRED",
+   "texto": "El de la torre. El que no abre.",
+   "origen": "EN LA BARRA",
+   "tiempo": 12,
+   "porDefecto": "ba_calla",
+   "opciones": [
+    {
+     "id": "ba_soy",
+     "texto": "Ese soy yo.",
+     "siguiente": "ba3"
+    },
+    {
+     "id": "ba_razones",
+     "texto": "Esa noche no abría a nadie.",
+     "siguiente": "ba3"
+    },
+    {
+     "id": "ba_calla",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "medida:pueblo-1",
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "ba_c1"
+    }
+   ]
+  },
+  {
+   "id": "ba_c1",
+   "texto": "Detrás de mí, una silla deja de arrastrarse. En un bar con cinco personas, el silencio se oye.",
+   "pensamiento": true,
+   "siguiente": "ba3"
+  },
+  {
+   "id": "ba3",
+   "hablante": "FRED",
+   "texto": "Siéntate, que de pie se te ve más. Aquí ya saben todos dónde estabas tú anoche.",
+   "siguiente": "nucleo"
+  },
+  {
+   "id": "nucleo",
+   "hablante": "FRED",
+   "texto": "Tú tienes cámaras.",
+   "siguiente": "n2"
+  },
+  {
+   "id": "n2",
+   "hablante": "DANIEL",
+   "texto": "¿Y?",
+   "siguiente": "n3"
+  },
+  {
+   "id": "n3",
+   "hablante": "FRED",
+   "texto": "Que miran para donde yo no puedo.",
+   "siguiente": "n4"
+  },
+  {
+   "id": "n4",
+   "hablante": "FRED",
+   "texto": "La del miércoles. La de la pista de la mina. Si eso guarda, quiero verla.",
+   "variantes": [
+    {
+     "condiciones": [
+      "bandera:fred_dijo_nombre"
+     ],
+     "texto": "La del miércoles. La de la pista. Ya te dije a quién busco: no me lo hagas repetir."
+    }
+   ],
+   "siguiente": "fondo"
+  },
+  {
+   "id": "fondo",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:borro_03"
+     ],
+     "siguiente": "bo1"
+    },
+    {
+     "condiciones": [
+      "bandera:miro_03"
+     ],
+     "siguiente": "mi1"
+    }
+   ],
+   "siguiente": "nm1"
+  },
+  {
+   "id": "mi1",
+   "texto": "Ya la he visto. Un hombre bajando la pista a las tres y pico, cargando el peso en una pierna. La misma pierna.",
+   "pensamiento": true,
+   "siguiente": "decide"
+  },
+  {
+   "id": "nm1",
+   "texto": "No la he mirado. Está en la cinta, igual que estaba: nadie la ha visto todavía.",
+   "pensamiento": true,
+   "siguiente": "decide"
+  },
+  {
+   "id": "bo1",
+   "texto": "No hay nada que enseñarle. La borré anoche, con la cinta todavía caliente.",
+   "pensamiento": true,
+   "siguiente": "bo2"
+  },
+  {
+   "id": "bo2",
+   "hablante": "FRED",
+   "texto": "¿Quién te lo mandó?",
+   "condiciones": [
+    "bandera:hablo_con_voz"
+   ],
+   "siguiente": "bo3"
+  },
+  {
+   "id": "bo3",
+   "texto": "La pregunta se queda encima de la mesa. No sé de dónde la ha sacado.",
+   "pensamiento": true,
+   "condiciones": [
+    "bandera:hablo_con_voz"
+   ],
+   "siguiente": "decide"
+  },
+  {
+   "id": "decide",
+   "hablante": "FRED",
+   "texto": "Tú dirás. Que no tengo toda la mañana, y la mañana tampoco me tiene a mí.",
+   "tiempo": 20,
+   "porDefecto": "callar",
+   "opciones": [
+    {
+     "id": "cinta",
+     "texto": "Mírala tú mismo",
+     "condiciones": [
+      "!bandera:borro_03"
+     ],
+     "efectos": [
+      "bandera:fred_vio_cinta",
+      "medida:fred+1",
+      "bandera:pista_julian_1",
+      "testigo:t_cinta"
+     ],
+     "siguiente": "ci1"
+    },
+    {
+     "id": "nograba",
+     "texto": "Aquí no se graba nada",
+     "efectos": [
+      "bandera:mintio_fred",
+      "medida:fred-1",
+      "cuenta:c_mintio+1"
+     ],
+     "siguiente": "mt1"
+    },
+    {
+     "id": "tevi",
+     "texto": "Te vi bajar por la pista",
+     "condiciones": [
+      "bandera:miro_03"
+     ],
+     "efectos": [
+      "medida:fred+1",
+      "si(medida:fred>=3):pieza:p_grisu",
+      "bandera:fred_dijo_nombre"
+     ],
+     "siguiente": "tv1"
+    },
+    {
+     "id": "borre",
+     "texto": "La borré",
+     "condiciones": [
+      "bandera:borro_03"
+     ],
+     "efectos": [
+      "medida:fred-1",
+      "bandera:fred_sabe_borrado"
+     ],
+     "siguiente": "lb1"
+    },
+    {
+     "id": "callar",
+     "texto": "[No decir nada]",
+     "efectos": [
+      "bandera:callo_fred",
+      "medida:fred-1",
+      "cuenta:c_callo+1"
+     ],
+     "siguiente": "ca1"
+    }
+   ]
+  },
+  {
+   "id": "ci1",
+   "texto": "Rebobino. Las tres y cuatro. Un hombre baja la pista con una pierna que no quiere ir.",
+   "pensamiento": true,
+   "siguiente": "ci_nm",
+   "ambiente": "silencio_largo"
+  },
+  {
+   "id": "ci_nm",
+   "texto": "Fred se acerca a la pantalla hasta empañarla. Se reconoce. No dice nada.",
+   "pensamiento": true,
+   "condiciones": [
+    "bandera:no_miro_03"
+   ],
+   "siguiente": "ci_nm2"
+  },
+  {
+   "id": "ci_nm2",
+   "condiciones": [
+    "bandera:no_miro_03"
+   ],
+   "siguiente": "ci2",
+   "opciones": [
+    {
+     "id": "ci_eres",
+     "texto": "Eres tú.",
+     "siguiente": "ci_eres2"
+    },
+    {
+     "id": "ci_sigue",
+     "texto": "[Dejar que siga corriendo]",
+     "siguiente": "ci2"
+    }
+   ]
+  },
+  {
+   "id": "ci_eres2",
+   "hablante": "FRED",
+   "texto": "Ya sé quién soy. Yo buscaba a otro.",
+   "siguiente": "ci2"
+  },
+  {
+   "id": "ci2",
+   "texto": "Las tres y diez. Baja un Land Rover por la pista, sin luces. Nadie conduce sin luces con esta niebla si no sabe el camino de memoria.",
+   "pensamiento": true,
+   "siguiente": "ci3"
+  },
+  {
+   "id": "ci3",
+   "hablante": "FRED",
+   "texto": "Julián baja andando. Siempre. Dice que en coche se marea.",
+   "siguiente": "juli"
+  },
+  {
+   "id": "juli",
+   "condiciones": [
+    "bandera:d_juli",
+    "!bandera:fred_sabe_juli"
+   ],
+   "siguiente": "ci4",
+   "opciones": [
+    {
+     "id": "eljuli",
+     "texto": "¿El Juli?",
+     "efectos": [
+      "medida:fred+1",
+      "bandera:fred_sabe_juli"
+     ],
+     "siguiente": "juli2"
+    },
+    {
+     "id": "juli_no",
+     "texto": "[No decir nada]",
+     "siguiente": "ci4"
+    }
+   ]
+  },
+  {
+   "id": "juli2",
+   "hablante": "FRED",
+   "texto": "Hace quince años que nadie le llama así.",
+   "siguiente": "juli3"
+  },
+  {
+   "id": "juli3",
+   "texto": "Me mira como se mira una foto vieja: buscando a quién se parece.",
+   "pensamiento": true,
+   "siguiente": "ci4"
+  },
+  {
+   "id": "ci4",
+   "texto": "Deja el Ducados encima de la mesa, sin encender. «Para luego», dice. Y se va.",
+   "pensamiento": true,
+   "siguiente": "ci5"
+  },
+  {
+   "id": "ci5",
+   "hablante": "FRED",
+   "texto": "Vuelvo. No lo toques.",
+   "final": "cinta",
+   "efectos": [
+    "bandera:fred_julian_hecho"
+   ],
+   "anotacion": {
+    "fecha": "Jueves, 12 de noviembre",
+    "texto": "Le he enseñado la cinta a Fred. Se ha visto bajar a sí mismo y no ha dicho nada. A las 03:10, un Land Rover sin luces por la pista. Ha dejado un Ducados en la mesa para luego."
+   }
+  },
+  {
+   "id": "mt1",
+   "hablante": "FRED",
+   "texto": "Ya.",
+   "siguiente": "mt2"
+  },
+  {
+   "id": "mt2",
+   "hablante": "FRED",
+   "texto": "Tu abuelo mentía mejor. Por lo menos miraba a otro sitio.",
+   "siguiente": "mt3"
+  },
+  {
+   "id": "mt3",
+   "texto": "Coge la manta de la silla al salir. No la pide.",
+   "pensamiento": true,
+   "condiciones": [
+    "bandera:fred_manta|bandera:fred_dentro_d1"
+   ],
+   "siguiente": "mt4"
+  },
+  {
+   "id": "mt4",
+   "texto": "La puerta se cierra despacio. Uno firme y otro que arrastra, hasta que los tapa la niebla.",
+   "final": "mintio",
+   "efectos": [
+    "bandera:fred_julian_hecho",
+    "vecino:fred:sale"
+   ],
+   "pensamiento": true
+  },
+  {
+   "id": "tv1",
+   "hablante": "FRED",
+   "texto": "Entonces ya sabes que cojeo. Y de cuándo.",
+   "siguiente": "tv2"
+  },
+  {
+   "id": "tv2",
+   "hablante": "FRED",
+   "texto": "Yo sé cómo anda uno cuando se va al monte. Lo vi en el 79.",
+   "condiciones": [
+    "medida:fred>=3"
+   ],
+   "siguiente": "tv3"
+  },
+  {
+   "id": "tv3",
+   "hablante": "FRED",
+   "texto": "Bajé a buscar a Julián. A mi hijo. Lleva sin subir de la mina desde el miércoles.",
+   "siguiente": "juli_tv"
+  },
+  {
+   "id": "juli_tv",
+   "condiciones": [
+    "bandera:d_juli",
+    "!bandera:fred_sabe_juli"
+   ],
+   "siguiente": "tv4",
+   "opciones": [
+    {
+     "id": "eljuli_tv",
+     "texto": "¿El Juli?",
+     "efectos": [
+      "medida:fred+1",
+      "bandera:fred_sabe_juli"
+     ],
+     "siguiente": "juli_tv2"
+    },
+    {
+     "id": "juli_tv_no",
+     "texto": "[No decir nada]",
+     "siguiente": "tv4"
+    }
+   ]
+  },
+  {
+   "id": "juli_tv2",
+   "hablante": "FRED",
+   "texto": "Hace quince años que nadie le llama así.",
+   "siguiente": "tv4"
+  },
+  {
+   "id": "tv4",
+   "hablante": "FRED",
+   "texto": "No llegué ni a la barrera. Esta pierna sabe más que yo.",
+   "final": "te_vi",
+   "efectos": [
+    "bandera:fred_julian_hecho"
+   ],
+   "anotacion": {
+    "fecha": "Jueves, 12 de noviembre",
+    "texto": "Le he dicho a Fred que le vi en la cámara. Ha dicho el nombre de su hijo: Julián. Bajó a buscarle y no pasó de la barrera."
+   }
+  },
+  {
+   "id": "lb1",
+   "hablante": "FRED",
+   "texto": "La borraste.",
+   "siguiente": "lb2"
+  },
+  {
+   "id": "lb2",
+   "hablante": "FRED",
+   "texto": "A los de la mina les dio por borrar en el 79. Libros enteros. Pensé que eso no se heredaba.",
+   "siguiente": "lb3"
+  },
+  {
+   "id": "lb3",
+   "texto": "Se levanta sin apoyarse en la mesa. Le cuesta.",
+   "pensamiento": true,
+   "final": "borro",
+   "efectos": [
+    "bandera:fred_julian_hecho"
+   ]
+  },
+  {
+   "id": "ca1",
+   "texto": "Espera. Cuento las respiraciones del generador. Él también las cuenta.",
+   "pensamiento": true,
+   "siguiente": "ca2"
+  },
+  {
+   "id": "ca2",
+   "hablante": "FRED",
+   "texto": "Bueno. Cada uno guarda lo que puede.",
+   "siguiente": "ca3"
+  },
+  {
+   "id": "ca3",
+   "texto": "Se va sin pedir nada más. Por la ventana le veo pararse en el sendero y no mirar atrás.",
+   "pensamiento": true,
+   "final": "callo",
+   "efectos": [
+    "bandera:fred_julian_hecho",
+    "vecino:fred:sale"
+   ]
+  }
+ ]
+}

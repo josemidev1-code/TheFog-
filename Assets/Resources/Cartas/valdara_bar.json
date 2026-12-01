@@ -1,0 +1,96 @@
+{
+  "id": "valdara_bar",
+  "tipo": "exterior",
+  "titulo": "El bar de la plaza",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Velas en las mesas y un transistor a pilas encima de la máquina de café, que no funciona. Cinco voces, y el humo de cinco Ducados.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:fred_dentro_d1"
+      ],
+      "texto": "Al verme, uno corre la silla. «Siéntate, hombre. Que tienes a Fred arriba.»"
+    },
+    {
+      "condiciones": [
+        "bandera:dejo_fuera_fred"
+      ],
+      "texto": "Cuando entro, se callan. Alguien apaga el pitillo en el plato, despacio."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Un café",
+      "condiciones": [],
+      "efectos": [
+        "cuenta:paradas_hoy+1",
+        "medida:pueblo+1"
+      ],
+      "resultado": "Me lo hacen en un cazo, en el hornillo de butano. Lo que cuenta el bar no es lo que cuenta la tele.",
+      "abre": "",
+      "retraso": 0,
+      "variantes": [
+        {
+          "condiciones": [
+            "rasgo:caso_tele==ganado"
+          ],
+          "resultado": "Café de cazo. La tele dice ganado muerto en Las Peñas. Aquí dicen que no se murió: que se fue monte arriba, todo a la vez, sin pastor."
+        },
+        {
+          "condiciones": [
+            "rasgo:caso_tele==desaparecido"
+          ],
+          "resultado": "Café de cazo. La tele dice un vecino desaparecido. Aquí dicen que lo vio el chico del panadero andando hacia Las Peñas, en zapatillas."
+        },
+        {
+          "condiciones": [
+            "rasgo:caso_tele==nube"
+          ],
+          "resultado": "Café de cazo. La tele dice nube tóxica, descartada. Aquí uno se ríe: «Nube. Las nubes no huelen a sótano.»"
+        }
+      ]
+    },
+    {
+      "texto": "¿Alguien ha visto a Fred?",
+      "condiciones": [
+        "!vecino:fred:dentro"
+      ],
+      "efectos": [
+        "cuenta:paradas_hoy+1",
+        "bandera:sabe_donde_fred"
+      ],
+      "resultado": "Nadie contesta a la primera. Luego uno, sin mirarme: «Por la pista vieja, cojeando hacia la barrera. Ayer y anteayer.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Quedarse en la puerta]",
+      "condiciones": [],
+      "efectos": [
+        "cuenta:c_callo+1"
+      ],
+      "resultado": "No entro. Desde la puerta, el transistor dice algo de Madrid. Nadie lo escucha.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 2,
+  "sonido": "Transistor a pilas, una cucharilla, cinco voces que bajan al entrar.",
+  "ambiente": "Vida casi normal: velas, Ducados, la máquina de café muerta.",
+  "alucinacion": false,
+  "nota": "Hilo degradación, grupo D de docs/coordinacion/guion/EVENTOS.md. La lanza su sitio de Valdara (degradacion.json), no el sorteo del motor. Las paradas se cobran en las opciones (cuenta:paradas_hoy+1). Gramática nueva (cuenta:, pieza:, si(...), a|b) y variantes de opción del hilo caminos: hasta que se fusione, el motor de main no las entiende. Jueves. Cuesta parada solo si entra (café o pregunta por Fred).",
+  "imagen": "bar_velas"
+}

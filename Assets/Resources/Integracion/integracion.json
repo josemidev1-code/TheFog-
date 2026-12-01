@@ -66,6 +66,7 @@
     { "clave": "puerta_alguien", "texto": "Alguien llama" },
     { "clave": "mirilla_cabecera", "texto": "POR LA MIRILLA" },
     { "clave": "op_mirar", "texto": "Mirar por la mirilla" },
+    { "clave": "op_hablar", "texto": "Hablar por la puerta" },
     { "clave": "op_abrir", "texto": "Abrir" },
     { "clave": "op_abrir_lleno", "texto": "Abrir (no cabe nadie más)" },
     { "clave": "op_manta", "texto": "Pasarle una manta por el ventanuco" },

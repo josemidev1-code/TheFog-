@@ -1,0 +1,59 @@
+{
+  "id": "valdara_iglesia",
+  "tipo": "exterior",
+  "titulo": "La puerta de la iglesia",
+  "tipoDecision": "identidad",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "En la puerta de la iglesia, la esquela del abuelo, de octubre, despegándose por una esquina. «Manuel… falleció cristianamente… sus vecinos.» No pone «su nieto».",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Leerla entera",
+      "condiciones": [],
+      "efectos": [
+        "bandera:leyo_esquela",
+        "medida:animo-1",
+        "bandera:d_marcha"
+      ],
+      "resultado": "«Sus vecinos.» Catorce veranos sin venir dan para eso.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Arrancarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:arranco_esquela"
+      ],
+      "resultado": "La arranco despacio, para que no se rompa. La doblo en cuatro y me la guardo con la llave de su casa.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Pasar de largo]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Paso de largo. La esquina despegada se mueve con el aire, como si llamara.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 2,
+  "sonido": "Una campana que no suena. Palomas en el alero.",
+  "ambiente": "Esquelas de orla negra en la puerta de madera.",
+  "alucinacion": false,
+  "nota": "Hilo degradación, grupo D de docs/coordinacion/guion/EVENTOS.md. La lanza su sitio de Valdara (degradacion.json), no el sorteo del motor. Las paradas se cobran en las opciones (cuenta:paradas_hoy+1). Gramática nueva (cuenta:, pieza:, si(...), a|b) y variantes de opción del hilo caminos: hasta que se fusione, el motor de main no las entiende. Jueves. La frase de «Leerla entera» es de PASADO_DANIEL (apartado 4) y pone d_marcha. «Arrancarla» lo comenta Remedios (D08).",
+  "imagen": "esquelas"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "dlg_salcedo_manana_sabado",
+  "tipo": "radio",
+  "titulo": "El parte de la mañana",
+  "tipoDecision": "confianza",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    3
+  ],
+  "condiciones": [
+    "bandera:dlg_salcedo_manana"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "Salcedo llama por la emisora para el parte de la noche.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Seguir",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "",
+  "ambiente": "",
+  "alucinacion": false,
+  "nota": "Hilo diálogos 2: carta que lleva una conversación. En la escena (EnganchePartida → EngancheDialogos2) no se enseña en papel: se juega el diálogo «salcedo_manana» sobre su imagen y luego se resuelve con su opción 0, que no hace nada (los efectos los pone el diálogo). Solo sale si el diálogo existe (bandera dlg_salcedo_manana, que pone la escena al empezar los días); por eso el simulador no la ve y sigue viendo la carta antigua. D06, sábado por la mañana. Absorbe eco_salcedo_llamo.",
+  "imagen": "emisora",
+  "dialogo": "salcedo_manana"
+}

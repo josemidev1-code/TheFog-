@@ -1,0 +1,71 @@
+{
+  "id": "valdara_bando",
+  "tipo": "exterior",
+  "titulo": "El bando",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "En la fachada del ayuntamiento, un bando con el sello del alcalde, escrito a máquina con la cinta gastada.",
+  "matices": [
+    {
+      "condiciones": [
+        "dia==1"
+      ],
+      "texto": "«Por avería en la línea, corte de suministro eléctrico hasta nuevo aviso.»"
+    },
+    {
+      "condiciones": [
+        "dia==2"
+      ],
+      "texto": "«Se ruega a los vecinos no salir de noche.» Alguien ha subrayado «se ruega» a bolígrafo, dos veces."
+    },
+    {
+      "condiciones": [
+        "dia>=3"
+      ],
+      "texto": "Encima, otro papel, con membrete del Gobierno Civil: «Evacuación voluntaria». En la carretera hay un control que no deja salir a nadie."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Lo leo dos veces. Dice lo que dice y no dice nada más.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Arrancar el de arriba",
+      "condiciones": [
+        "dia>=3"
+      ],
+      "efectos": [
+        "medida:lealtad_gobierno-1",
+        "medida:pueblo+1",
+        "bandera:arranco_bando"
+      ],
+      "resultado": "Lo arranco. El de debajo, el del alcalde, se queda con las cuatro chinchetas y una mancha de cola.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El papel contra la piedra, con el aire.",
+  "ambiente": "Un bando a máquina en una fachada de cal desconchada.",
+  "alucinacion": false,
+  "nota": "Hilo degradación, grupo D de docs/coordinacion/guion/EVENTOS.md. La lanza su sitio de Valdara (degradacion.json), no el sorteo del motor. Las paradas se cobran en las opciones (cuenta:paradas_hoy+1). Gramática nueva (cuenta:, pieza:, si(...), a|b) y variantes de opción del hilo caminos: hasta que se fusione, el motor de main no las entiende. Jueves, viernes y sábado (el texto cambia con el día por matices). Opción única el sábado: arrancar el del Gobierno Civil."
+}

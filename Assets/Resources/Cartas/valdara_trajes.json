@@ -1,0 +1,77 @@
+{
+  "id": "valdara_trajes",
+  "tipo": "exterior",
+  "titulo": "Los monos blancos",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    3
+  ],
+  "condiciones": [],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Dos hombres con mono blanco y máscara sacan cosas de una casa a plena luz: un colchón, un brasero, una jaula con un canario vivo. Uno me mira dos segundos y sigue cargando.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Apuntar la matrícula",
+      "condiciones": [],
+      "efectos": [
+        "bandera:apunto_matricula",
+        "si(bandera:apunto_cajas):pieza:p_voladura"
+      ],
+      "resultado": "La apunto en el dorso del parte. Una furgoneta blanca, sin rótulo, con matrícula de Madrid.",
+      "abre": "",
+      "retraso": 0,
+      "variantes": [
+        {
+          "condiciones": [
+            "bandera:apunto_cajas"
+          ],
+          "resultado": "La apunto. La comparo con la de la noche de las cajas, en la libreta de la torre. Es la misma furgoneta."
+        }
+      ]
+    },
+    {
+      "texto": "¿A quién se llevan?",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "«Desinfección. Circule.» Lo dice a través de la máscara, sin volverse.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Echar una mano",
+      "condiciones": [],
+      "efectos": [
+        "recurso:gasolina+1",
+        "medida:lealtad_vertice+1",
+        "medida:exposicion+1",
+        "medida:pueblo-1"
+      ],
+      "resultado": "Cargo el colchón con ellos. Dentro, en la pared de la alcoba, una mancha negra con la forma exacta de una cama. Me dan un bidón por las molestias. Una cortina se mueve enfrente.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Irse]",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Me voy. El canario canta dentro de la furgoneta cuando cierran la puerta.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 3,
+  "sonido": "Un canario. Pasos de botas de goma. Nadie habla.",
+  "ambiente": "Monos blancos a plena luz, vaciando una vida.",
+  "alucinacion": false,
+  "nota": "Hilo degradación, grupo D de docs/coordinacion/guion/EVENTOS.md. La lanza su sitio de Valdara (degradacion.json), no el sorteo del motor. Las paradas se cobran en las opciones (cuenta:paradas_hoy+1). Gramática nueva (cuenta:, pieza:, si(...), a|b) y variantes de opción del hilo caminos: hasta que se fusione, el motor de main no las entiende. Sábado. «Echar una mano»: «pueblo -1 si alguien mira»; aquí siempre mira alguien detrás de una cortina (interpretación de este hilo). La matrícula da p_voladura solo si ya se apuntó la de las cajas (regla del peso).",
+  "imagen": "trajes"
+}

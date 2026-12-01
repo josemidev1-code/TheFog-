@@ -1,0 +1,389 @@
+{
+ "id": "salcedo_ventanilla",
+ "_nota": "D07 del guion maestro: el cabo Salcedo en persona, en la ventanilla del ayuntamiento, jueves a sábado. Imagen ventanilla_salcedo (reja, unas manos, una gorra de plato, una libreta de hule). Aperturas de la ficha en su orden: conto_salcedo o salcedo_sabe_apagon (saca la mano por la reja), dije_sin_novedad o mentiras (le pone el parte delante), no_freno, ninguna. PASADO_DANIEL: desde el segundo día Salcedo pregunta «¿Tú dónde has aprendido a hablar por esto?»; con el petate (d_mili), «En transmisiones. Catorce meses.» y Salcedo pide que le enseñe a cambiar de canal (bandera salcedo_canales: una vía para volver a encontrar a la voz, D18). La pregunta por el coche de línea (bandera pregunto_linea, que lee D13) no está en la ficha D07: la ficha D13 la da por hecha sin decir dónde; se pone aquí y lo tiene que confirmar el coordinador. Lee: conto_salcedo, salcedo_sabe_apagon, dije_sin_novedad, mintio_salcedo, c_mintio, no_freno, miro_03, d_mili, elena, día. Escribe: llave_archivo, llave_por_elena (lo lee D09), firmo_parte, firmo_sin_novedad, vio_lista_turno (lo lee D11), pregunto_linea, salcedo_canales, salcedo_nego_llave, c_mintio, pieza p_elegido. Parada: 1 al entrar. Gramática nueva del hilo caminos.",
+ "imagen": "ventanilla_salcedo",
+ "inicio": "entra",
+ "pieOpciones": "[número] elegir     [W] [S] mover     [E] responder",
+ "nodos": [
+  {
+   "id": "entra",
+   "texto": "La ventanilla del ayuntamiento tiene reja y un cristal con una grieta pegada con celo. Detrás, una gorra de plato y una libreta de hule.",
+   "pensamiento": true,
+   "efectos": [
+    "cuenta:paradas_hoy+1"
+   ],
+   "siguiente": "ap"
+  },
+  {
+   "id": "ap",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:conto_salcedo|bandera:salcedo_sabe_apagon"
+     ],
+     "siguiente": "a_mano"
+    },
+    {
+     "condiciones": [
+      "bandera:dije_sin_novedad|bandera:mintio_salcedo|cuenta:c_mintio>=1"
+     ],
+     "siguiente": "a_parte"
+    },
+    {
+     "condiciones": [
+      "bandera:no_freno"
+     ],
+     "siguiente": "a_freno"
+    }
+   ],
+   "siguiente": "a0"
+  },
+  {
+   "id": "a_mano",
+   "texto": "Saca la mano por la reja antes de que diga nada. Una mano grande, fría, que aprieta de verdad.",
+   "pensamiento": true,
+   "siguiente": "a_mano2"
+  },
+  {
+   "id": "a_mano2",
+   "hablante": "SALCEDO",
+   "texto": "Conque tú eres el de la torre. Por la emisora parecías más alto.",
+   "origen": "TRAS LA VENTANILLA",
+   "siguiente": "radio"
+  },
+  {
+   "id": "a_parte",
+   "hablante": "SALCEDO",
+   "texto": "Fírmame esto. «Sin novedad», pone.",
+   "origen": "TRAS LA VENTANILLA",
+   "siguiente": "a_parte2"
+  },
+  {
+   "id": "a_parte2",
+   "texto": "Me pasa el parte por la ranura, con un bolígrafo Bic atado a una cuerda. No me mira: mira lo que hago con el bolígrafo.",
+   "pensamiento": true,
+   "siguiente": "radio"
+  },
+  {
+   "id": "a_freno",
+   "hablante": "SALCEDO",
+   "texto": "Me han dicho que la Avia del guarda no para por nadie.",
+   "origen": "TRAS LA VENTANILLA",
+   "siguiente": "a_freno2"
+  },
+  {
+   "id": "a_freno2",
+   "hablante": "SALCEDO",
+   "texto": "Yo no digo nada. Lo apunto.",
+   "origen": "TRAS LA VENTANILLA",
+   "siguiente": "radio"
+  },
+  {
+   "id": "a0",
+   "hablante": "SALCEDO",
+   "texto": "Yo aquí apunto a los que faltan. A ti te tengo apuntado arriba. Que no te tenga que cambiar de hoja.",
+   "origen": "TRAS LA VENTANILLA",
+   "siguiente": "radio"
+  },
+  {
+   "id": "radio",
+   "desvios": [
+    {
+     "condiciones": [
+      "contexto:pueblo:dia>=2"
+     ],
+     "siguiente": "r1"
+    }
+   ],
+   "siguiente": "fondo"
+  },
+  {
+   "id": "r1",
+   "hablante": "SALCEDO",
+   "texto": "Oye. ¿Tú dónde has aprendido a hablar por esto? Que yo digo «cambio» y me sale de misa.",
+   "origen": "TRAS LA VENTANILLA",
+   "opciones": [
+    {
+     "id": "mili",
+     "texto": "En transmisiones. Catorce meses.",
+     "condiciones": [
+      "bandera:d_mili"
+     ],
+     "efectos": [
+      "bandera:salcedo_canales"
+     ],
+     "siguiente": "r2"
+    },
+    {
+     "id": "callar_r",
+     "texto": "[No decir nada]",
+     "siguiente": "fondo"
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "hablante": "SALCEDO",
+   "texto": "Pues un día me enseñas a cambiar de canal sin perder al que estaba. Que se me escapan.",
+   "origen": "TRAS LA VENTANILLA",
+   "siguiente": "fondo"
+  },
+  {
+   "id": "fondo",
+   "desvios": [
+    {
+     "condiciones": [
+      "bandera:conto_salcedo|bandera:salcedo_sabe_apagon"
+     ],
+     "siguiente": "f1"
+    }
+   ],
+   "siguiente": "preg"
+  },
+  {
+   "id": "f1",
+   "hablante": "SALCEDO",
+   "texto": "La plaza venía con tu nombre desde el verano. La trajo tu abuelo en mano.",
+   "origen": "TRAS LA VENTANILLA",
+   "siguiente": "f2"
+  },
+  {
+   "id": "f2",
+   "hablante": "SALCEDO",
+   "texto": "No lo sabías.",
+   "origen": "TRAS LA VENTANILLA",
+   "efectos": [
+    "pieza:p_elegido"
+   ],
+   "siguiente": "f3"
+  },
+  {
+   "id": "f3",
+   "texto": "No es una pregunta. Lo ha visto en mi cara antes que yo.",
+   "pensamiento": true,
+   "siguiente": "preg"
+  },
+  {
+   "id": "preg",
+   "texto": "Salcedo pasa una hoja de la libreta. Tiene la lista de los que faltan, y la va alargando con lápiz.",
+   "pensamiento": true,
+   "opciones": [
+    {
+     "id": "turno",
+     "texto": "¿Y el turno de noche?",
+     "efectos": [
+      "bandera:vio_lista_turno"
+     ],
+     "siguiente": "t1"
+    },
+    {
+     "id": "linea",
+     "texto": "¿Viene el coche de línea?",
+     "efectos": [
+      "bandera:pregunto_linea"
+     ],
+     "siguiente": "l1"
+    },
+    {
+     "id": "archivo",
+     "texto": "Quiero ver el archivo del 79",
+     "siguiente": "arch"
+    },
+    {
+     "id": "callar",
+     "texto": "[No decir nada]",
+     "siguiente": "fin_callo"
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "texto": "Me enseña la libreta por la reja. Once nombres escritos con letra de escuela.",
+   "pensamiento": true,
+   "imagen": "ventanilla_salcedo",
+   "siguiente": "t2"
+  },
+  {
+   "id": "t2",
+   "texto": "El cuarto es Julián. Al lado, con el mismo lápiz: «Sale a las 6. No ha salido».",
+   "pensamiento": true,
+   "siguiente": "t3"
+  },
+  {
+   "id": "t3",
+   "hablante": "SALCEDO",
+   "texto": "Once. Y los de la empresa me dicen que diez y que uno se fue a León. ¿Cuál?",
+   "origen": "TRAS LA VENTANILLA",
+   "siguiente": "arch"
+  },
+  {
+   "id": "l1",
+   "hablante": "SALCEDO",
+   "texto": "El de las siete no ha venido ni ayer ni hoy. La carretera está bien, que la he mirado yo.",
+   "origen": "TRAS LA VENTANILLA",
+   "siguiente": "l2"
+  },
+  {
+   "id": "l2",
+   "hablante": "SALCEDO",
+   "texto": "Será que no le dejan bajar. Cambio. Digo, no.",
+   "origen": "TRAS LA VENTANILLA",
+   "siguiente": "arch"
+  },
+  {
+   "id": "arch",
+   "hablante": "SALCEDO",
+   "texto": "¿Para qué quieres tú papeles del 79?",
+   "origen": "TRAS LA VENTANILLA",
+   "opciones": [
+    {
+     "id": "abuelo",
+     "texto": "Por mi abuelo",
+     "siguiente": "ab"
+    },
+    {
+     "id": "elena",
+     "texto": "Me lo ha pedido Elena",
+     "siguiente": "el"
+    },
+    {
+     "id": "firmar",
+     "texto": "Firmo el parte tal cual",
+     "efectos": [
+      "bandera:firmo_parte",
+      "si(bandera:dije_sin_novedad&bandera:miro_03):medida:lealtad_vertice+1",
+      "si(bandera:dije_sin_novedad&bandera:miro_03):bandera:firmo_sin_novedad"
+     ],
+     "siguiente": "fi"
+    },
+    {
+     "id": "callar2",
+     "texto": "[No decir nada]",
+     "siguiente": "fin_callo"
+    }
+   ]
+  },
+  {
+   "id": "ab",
+   "desvios": [
+    {
+     "condiciones": [
+      "cuenta:c_mintio==0",
+      "!bandera:mintio_salcedo"
+     ],
+     "siguiente": "ab_si"
+    }
+   ],
+   "siguiente": "ab_no"
+  },
+  {
+   "id": "ab_si",
+   "texto": "Se lo piensa con la mano en la gorra. Luego descuelga una llave de un clavo, con una etiqueta de cartón: «Archivo».",
+   "pensamiento": true,
+   "efectos": [
+    "bandera:llave_archivo"
+   ],
+   "siguiente": "ab_si2"
+  },
+  {
+   "id": "ab_si2",
+   "hablante": "SALCEDO",
+   "texto": "Por tu abuelo. Que me la devuelvas tú, no otro.",
+   "origen": "TRAS LA VENTANILLA",
+   "final": "llave",
+   "anotacion": {
+    "fecha": "Valdara. La ventanilla",
+    "texto": "Salcedo me ha dado la llave del archivo. «Por tu abuelo.»\n\nTiene una lista de los que faltan. La lleva a lápiz y la alarga cada día."
+   }
+  },
+  {
+   "id": "ab_no",
+   "hablante": "SALCEDO",
+   "texto": "Vuelve cuando me cuentes lo de anoche. Lo de verdad.",
+   "origen": "TRAS LA VENTANILLA",
+   "efectos": [
+    "bandera:salcedo_nego_llave"
+   ],
+   "final": "sin_llave",
+   "anotacion": {
+    "fecha": "Valdara. La ventanilla",
+    "texto": "Le he pedido a Salcedo la llave del archivo. «Vuelve cuando me cuentes lo de anoche.»\n\nSabe que le mentí por la emisora. No me lo ha dicho así: me lo ha dicho con la llave."
+   }
+  },
+  {
+   "id": "el",
+   "desvios": [
+    {
+     "condiciones": [
+      "medida:elena>=3"
+     ],
+     "siguiente": "el_verdad"
+    }
+   ],
+   "siguiente": "el_mentira"
+  },
+  {
+   "id": "el_verdad",
+   "hablante": "SALCEDO",
+   "texto": "Si lo pide la médica, lo pide la médica.",
+   "origen": "TRAS LA VENTANILLA",
+   "efectos": [
+    "bandera:llave_archivo"
+   ],
+   "siguiente": "el_llave"
+  },
+  {
+   "id": "el_mentira",
+   "texto": "Le miento. Salcedo no lo nota, o no lo quiere notar. Descuelga la llave y la apunta en la libreta: «Archivo, el de la torre, por la médica».",
+   "pensamiento": true,
+   "efectos": [
+    "bandera:llave_archivo",
+    "cuenta:c_mintio+1",
+    "bandera:llave_por_elena"
+   ],
+   "siguiente": "el_llave"
+  },
+  {
+   "id": "el_llave",
+   "texto": "Una llave de hierro con una etiqueta de cartón. Pesa más de lo que parece.",
+   "pensamiento": true,
+   "final": "llave_elena",
+   "anotacion": {
+    "fecha": "Valdara. La ventanilla",
+    "texto": "Salcedo me ha dado la llave del archivo. Le he dicho que me lo pedía Elena.\n\nLo ha apuntado así, en su libreta. Esa libreta la va a leer más gente que yo."
+   }
+  },
+  {
+   "id": "fi",
+   "texto": "Firmo. El Bic atado a la cuerda no da para la rúbrica entera y la letra me sale torcida.",
+   "pensamiento": true,
+   "siguiente": "fi2"
+  },
+  {
+   "id": "fi2",
+   "hablante": "SALCEDO",
+   "texto": "Recibido. Esto sube mañana con el correo de la Guardia Civil, si hay correo.",
+   "origen": "TRAS LA VENTANILLA",
+   "final": "firmado",
+   "variantes": [
+    {
+     "condiciones": [
+      "bandera:dije_sin_novedad"
+     ],
+     "texto": "Sin novedad. Recibido. Que conste que lo firmas tú, que yo no estaba en tu torre."
+    }
+   ],
+   "anotacion": {
+    "fecha": "Valdara. La ventanilla",
+    "texto": "He firmado el parte de la noche del apagón, tal cual.\n\nSalcedo lo manda hacia arriba. Lo que pone es lo que yo dije."
+   }
+  },
+  {
+   "id": "fin_callo",
+   "hablante": "SALCEDO",
+   "texto": "Bueno. Aquí estoy hasta que se vaya la luz, que hoy se va pronto.",
+   "origen": "TRAS LA VENTANILLA",
+   "final": "callo"
+  }
+ ]
+}
