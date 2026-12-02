@@ -1,0 +1,52 @@
+{
+  "id": "madr_luz_monte",
+  "tipo": "casa",
+  "titulo": "Una luz en el monte",
+  "tipoDecision": "identidad",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4"
+  ],
+  "peso": 8,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Por la ventana, monte arriba, una luz. Pequeña, amarilla, quieta. Donde está la mina no vive nadie.\n\nSe apaga. Se vuelve a encender un poco más abajo.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Apuntarlo en el diario",
+      "condiciones": [],
+      "efectos": [
+        "bandera:vio_luz_mina"
+      ],
+      "resultado": "«3:40. Una luz en la pista de la mina. Baja.» La letra me sale temblando.",
+      "abre": "dia_luz_pregunta",
+      "retraso": 1
+    },
+    {
+      "texto": "Correr la cortina",
+      "condiciones": [],
+      "efectos": [
+        "bandera:no_miro_luz"
+      ],
+      "resultado": "Corro la cortina. La luz se queda en el párpado un buen rato.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada. El frío del cristal en la frente.",
+  "ambiente": "Monte negro, niebla en la falda, un punto amarillo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · madr_luz_monte. Siembra vio_luz_mina; abre dia_luz_pregunta al día siguiente en Valdara",
+  "variantes": []
+}

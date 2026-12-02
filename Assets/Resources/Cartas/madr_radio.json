@@ -1,0 +1,76 @@
+{
+  "id": "madr_radio",
+  "tipo": "radio",
+  "titulo": "La emisora sola",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "!bandera:torre_sin_corriente",
+    "dia>=2|bandera:hablo_con_voz"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La emisora se enciende sola con un chasquido. No hay voz en el canal.\n\nHay otra cosa.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Escuchar hasta el final",
+      "condiciones": [],
+      "efectos": [
+        "bandera:escucho_radio_madrugada",
+        "si(rasgo:radio_noche==pitidos):bandera:oyo_pitidos"
+      ],
+      "resultado": "Dura cuatro minutos. Luego, estática, y la luz del dial se apaga sola.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apagarla",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Giro el mando hasta el tope. El chasquido me deja los oídos zumbando.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Chasquido. Luego, lo que diga la variante. Debajo, estática fina.",
+  "ambiente": "La luz verde del dial en la pared.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · madr_radio. Rasgo nuevo radio_noche (rosario, pitidos, verbena): la misma noche suena distinta en cada partida",
+  "variantes": [
+    {
+      "condiciones": [
+        "rasgo:radio_noche==rosario"
+      ],
+      "texto": "La emisora se enciende sola con un chasquido. Una mujer reza el rosario, muy lejos, en una frecuencia que no es la nuestra.\n\nVa por el cuarto misterio. Al final de cada avemaría hay un silencio un poco más largo de lo normal.",
+      "matices": []
+    },
+    {
+      "condiciones": [
+        "rasgo:radio_noche==pitidos"
+      ],
+      "texto": "La emisora se enciende sola con un chasquido. Pitidos. Tres cortos, uno largo. Otra vez. Otra vez.\n\nNo es morse. O no es un morse que yo sepa.",
+      "matices": []
+    },
+    {
+      "condiciones": [
+        "rasgo:radio_noche==verbena"
+      ],
+      "texto": "La emisora se enciende sola con un chasquido. Música de verbena, un pasodoble con mucho eco, como grabado en un pabellón vacío.\n\nCuando acaba, aplauden. Muy pocas manos.",
+      "matices": []
+    }
+  ]
+}

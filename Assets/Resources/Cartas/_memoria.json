@@ -39,6 +39,41 @@
         { "valor": "remedios", "peso": 1, "condiciones": [], "efectos": [], "nota": "La guarda Remedios (camino a D12 con confianza en D08)." },
         { "valor": "nadie", "peso": 1, "condiciones": [], "efectos": [], "nota": "No hay copia: quedan los otros tres caminos al expediente." }
       ]
+    },
+    {
+      "id": "tiempo",
+      "activo": true,
+      "nota": "Hilo eventos (EVENTOS_2.md): qué tiempo hace en esta partida. Lo leen man_parabrisas, madr_escarcha, man_foto, tar_cubo y noc_mantas.",
+      "valores": [
+        { "valor": "escarcha", "peso": 1, "condiciones": [], "efectos": [], "nota": "Heladas cada noche." },
+        { "valor": "llovizna", "peso": 1, "condiciones": [], "efectos": [], "nota": "Llovizna fina que se hiela al amanecer." },
+        { "valor": "viento", "peso": 1, "condiciones": [], "efectos": [], "nota": "Viento del norte a rachas." },
+        { "valor": "calma", "peso": 1, "condiciones": [], "efectos": [], "nota": "Ni una hoja se mueve." }
+      ]
+    },
+    {
+      "id": "radio_noche",
+      "activo": true,
+      "nota": "Hilo eventos (EVENTOS_2.md): lo que coge la radio cuando se enciende sola (madr_radio, furgo_cancion).",
+      "valores": [
+        { "valor": "rosario", "peso": 1, "condiciones": [], "efectos": [], "nota": "Una mujer reza el rosario." },
+        { "valor": "pitidos", "peso": 1, "condiciones": [], "efectos": [], "nota": "Pitidos que no son morse." },
+        { "valor": "verbena", "peso": 1, "condiciones": [], "efectos": [], "nota": "Un pasodoble en un pabellón vacío." }
+      ]
+    },
+    {
+      "id": "vela",
+      "activo": true,
+      "nota": "Hilo eventos (EVENTOS_2.md): qué noches de la demo pasa Daniel en vela (d1 = jueves…). Solo esas madrugadas traen algo (madr_*), salvo motivo fuerte.",
+      "valores": [
+        { "valor": "d1", "peso": 1, "condiciones": [], "efectos": [], "nota": "La primera noche." },
+        { "valor": "d2", "peso": 1, "condiciones": [], "efectos": [], "nota": "La del viernes." },
+        { "valor": "d3", "peso": 1, "condiciones": [], "efectos": [], "nota": "La del sábado." },
+        { "valor": "d12", "peso": 1, "condiciones": [], "efectos": [], "nota": "Jueves y viernes." },
+        { "valor": "d23", "peso": 1, "condiciones": [], "efectos": [], "nota": "Viernes y sábado." },
+        { "valor": "d13", "peso": 1, "condiciones": [], "efectos": [], "nota": "Jueves y sábado." },
+        { "valor": "nunca", "peso": 1, "condiciones": [], "efectos": [], "nota": "Duerme como un tronco, las tres." }
+      ]
     }
   ],
   "piezas": [

@@ -1,0 +1,68 @@
+{
+  "id": "man_lena",
+  "tipo": "casa",
+  "titulo": "La leña",
+  "tipoDecision": "recursos",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La leña de la leñera no está como la dejé. Yo apilo a la manera del abuelo, cruzada. Esta está en fila.\n\nFaltan troncos. O me lo parece.",
+  "matices": [
+    {
+      "condiciones": [
+        "vecino:matias:dentro|bandera:matias_confia"
+      ],
+      "texto": "Matías apila así. En fila, como en los almacenes de la empresa."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Contarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:conto_lena",
+        "si(medida:pueblo<=3):recurso:lena-1"
+      ],
+      "resultado": "Cuento dos veces. Me salen dos números distintos.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Volver a apilarla cruzada",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1"
+      ],
+      "resultado": "Media hora de apilar. Me quita el frío y las ganas de pensar.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:lena_movida"
+      ],
+      "resultado": "Será el viento. No hay viento.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Troncos que se golpean.",
+  "ambiente": "La leñera bajo el alero, troncos en fila donde ayer estaban cruzados.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · man_lena. Con el pueblo en contra (pueblo<=3), sí falta leña",
+  "variantes": []
+}

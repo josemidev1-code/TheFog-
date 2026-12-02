@@ -1,0 +1,84 @@
+{
+  "id": "noc_gato",
+  "tipo": "exterior",
+  "titulo": "El gato",
+  "tipoDecision": "confianza",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Algo araña la ventana. Es el gato pardo del pueblo. Ha subido hasta aquí, seis kilómetros, detrás de la furgoneta.\n\nMaúlla sin voz.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Abrirle",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "bandera:gato_dentro",
+        "si(dentro:infectado>=1):bandera:gato_bufa"
+      ],
+      "resultado": "Entra, se sacude la niebla y se mete debajo de la estufa.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "No abrir",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Araña un rato más. Luego se sienta en el alféizar, de espaldas, mirando el monte.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Uñas en el cristal; un maullido sin voz.",
+  "ambiente": "Unos ojos verdes en la ventana negra.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · noc_gato. Encadenada desde dia_gato. El gato, como el perro de Tomás, nota al infectado",
+  "variantes": [
+    {
+      "condiciones": [
+        "dentro:infectado>=1"
+      ],
+      "texto": "Algo araña la ventana. Es el gato pardo del pueblo. Ha subido hasta aquí detrás de la furgoneta.\n\nCuando le abro, entra, da dos pasos y se queda tieso, con el lomo erizado, mirando a uno de los que duermen aquí.",
+      "matices": [],
+      "opciones": [
+        {
+          "texto": "Mirar a quién mira",
+          "condiciones": [],
+          "efectos": [
+            "bandera:gato_bufa",
+            "bandera:gato_dentro"
+          ],
+          "resultado": "Bufa. A uno solo. Luego se mete debajo de la estufa y no sale en toda la noche.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Echarlo otra vez",
+          "condiciones": [],
+          "efectos": [
+            "bandera:echo_gato"
+          ],
+          "resultado": "Lo saco por la ventana. Se va sin protestar. Él sabe algo que yo prefiero no saber.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    }
+  ]
+}

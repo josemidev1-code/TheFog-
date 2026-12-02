@@ -1,0 +1,37 @@
+{
+  "id": "dia_ropa",
+  "tipo": "exterior",
+  "titulo": "La ropa tendida",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    3
+  ],
+  "condiciones": [],
+  "peso": 1.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En el balcón de la casa de la esquina, la misma ropa tendida desde el jueves. Camisas, una sábana, un pantalón de niño.\n\nSe ha helado. Está tiesa, en la postura de quien la llevaba puesta.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Seguir",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Sigo. La sábana cruje con el viento como una vela.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Tela helada que cruje.",
+  "ambiente": "Un balcón, ropa blanca rígida.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_ropa",
+  "variantes": []
+}

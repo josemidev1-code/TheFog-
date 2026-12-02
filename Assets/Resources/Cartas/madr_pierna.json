@@ -1,0 +1,58 @@
+{
+  "id": "madr_pierna",
+  "tipo": "casa",
+  "titulo": "La pierna fría",
+  "tipoDecision": "identidad",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "medida:exposicion>=7|rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "bandera:daniel_pierna|medida:exposicion>=4"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La pierna derecha me despierta. No duele. Está fría, de dentro afuera, como si la hubiera tenido metida en el río.\n\nLa toco. No la noto del todo.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Acercarla a la estufa",
+      "condiciones": [
+        "recurso:lena>=1"
+      ],
+      "efectos": [
+        "recurso:lena-1",
+        "medida:exposicion-1"
+      ],
+      "resultado": "Echo un leño y me siento con la pierna estirada hacia el fuego. A la media hora vuelve el hormigueo. Nunca me había alegrado de un hormigueo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "No mirarla",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:no_miro_pierna"
+      ],
+      "resultado": "Me tapo. Mañana. Mañana la miro.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La estufa, si hay brasas. Si no, nada.",
+  "ambiente": "Catre, manta, la pierna fuera de la manta, más pálida que la otra.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · madr_pierna. El calor frena (canon p_pierna): acercarla baja exposición",
+  "variantes": []
+}

@@ -1,0 +1,55 @@
+{
+  "id": "dia_pan",
+  "tipo": "exterior",
+  "titulo": "La cola del pan",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2
+  ],
+  "condiciones": [],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Seis mujeres esperan en la puerta de la panadería con la bolsa de tela en la mano. La furgoneta del pan de La Robla no ha venido.\n\nHablan bajo. Cuando llego, se callan.",
+  "matices": [
+    {
+      "condiciones": [
+        "rasgo:caso_tele==ganado"
+      ],
+      "texto": "Una dice que en Las Peñas los animales no se murieron: se fueron al monte, todos juntos, como en procesión."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Ponerme a la cola",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo+1",
+        "bandera:cola_pan"
+      ],
+      "resultado": "Espero con ellas veinte minutos. Vuelven a hablar. De la niebla no. De un tal Anselmo, que ya en el 79 decía cosas.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Sigo. Detrás de mí, vuelven a hablar.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Murmullo que se corta.",
+  "ambiente": "Una panadería cerrada, seis bolsas de tela.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_pan. Nombra a Anselmo sin dar p_grisu (la pieza la dan Remedios, Fred, el expediente y Elena)",
+  "variantes": []
+}

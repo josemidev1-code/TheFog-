@@ -1,0 +1,53 @@
+{
+  "id": "man_botas",
+  "tipo": "casa",
+  "titulo": "Las botas",
+  "tipoDecision": "identidad",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "bandera:daniel_no_fiable|bandera:no_miro_pierna|bandera:bebio_fuente"
+  ],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Las botas están junto a la puerta, donde las dejé. Mojadas. Por dentro también.\n\nAnoche no salí. Estoy casi seguro de que anoche no salí.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Mirar la suela",
+      "condiciones": [],
+      "efectos": [
+        "bandera:barro_mina",
+        "medida:exposicion+1"
+      ],
+      "resultado": "Barro en las suelas. Rojizo, con brillos, pegajoso. En el camino de la cabaña la tierra es negra.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Ponerlas junto a la estufa",
+      "condiciones": [],
+      "efectos": [
+        "bandera:botas_secando"
+      ],
+      "resultado": "Las pongo a secar. El cuartel huele a cuero mojado toda la mañana.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La estufa. Una gota que cae de una bota.",
+  "ambiente": "Dos botas militares junto a la puerta, oscuras de agua.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · man_botas. Barro rojizo de la mina: Daniel anda de noche hacia la mina (etapa de la infección, canon). No es alucinación",
+  "variantes": []
+}

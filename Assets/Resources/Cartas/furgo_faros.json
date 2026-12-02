@@ -1,0 +1,42 @@
+{
+  "id": "furgo_faros",
+  "tipo": "exterior",
+  "titulo": "Unos faros",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "En una curva, unos faros de frente, muy despacio. Me echo a la cuneta para dejarles sitio.\n\nNo llegan nunca. Siguen ahí, a la misma distancia, hasta que la carretera gira y desaparecen.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "[Seguir]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:faros_curva"
+      ],
+      "resultado": "",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Mi motor. Ningún otro.",
+  "ambiente": "Pantalla en negro; solo el texto.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · furgo_faros. Familia nueva del viaje (cabana.json). Sin opción real: es una imagen",
+  "variantes": []
+}

@@ -1,0 +1,63 @@
+{
+  "id": "man_parabrisas",
+  "tipo": "casa",
+  "titulo": "El cristal de la furgoneta",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:tiempo==escarcha|rasgo:tiempo==llovizna"
+  ],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El parabrisas de la furgoneta amanece blanco. Hay que verlo antes de bajar al pueblo.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Rascarlo con el carné de la Diputación",
+      "condiciones": [],
+      "efectos": [
+        "bandera:carne_rayado"
+      ],
+      "resultado": "Rasco con el carné hasta que se ve la carretera. Mi foto queda arañada, de lado a lado.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Echarle agua de la estufa",
+      "condiciones": [
+        "recurso:lena>=1"
+      ],
+      "efectos": [
+        "recurso:lena-1"
+      ],
+      "resultado": "El agua templada abre dos ríos negros en el hielo. El cristal cruje pero aguanta.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Plástico contra hielo.",
+  "ambiente": "Mañana gris, la furgoneta blanca de escarcha junto a la leñera.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · man_parabrisas. Rasgo nuevo tiempo (escarcha, llovizna, viento, calma)",
+  "variantes": [
+    {
+      "condiciones": [
+        "rasgo:tiempo==llovizna"
+      ],
+      "texto": "Ha llovido fino toda la noche y se ha helado al amanecer. El parabrisas de la furgoneta es una sola lámina, lisa como un espejo sucio.\n\nMe veo en él, con la cara de no haber dormido.",
+      "matices": []
+    }
+  ]
+}

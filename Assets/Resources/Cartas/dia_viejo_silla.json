@@ -1,0 +1,59 @@
+{
+  "id": "dia_viejo_silla",
+  "tipo": "exterior",
+  "titulo": "Un viejo en su puerta",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Un viejo sentado en una silla de enea en la puerta de su casa, con la boina puesta. Mira hacia el monte, hacia donde está la mina.\n\nLe doy los buenos días. No me contesta. No parpadea.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Ponerle mi bufanda",
+      "condiciones": [],
+      "efectos": [
+        "bandera:bufanda_viejo",
+        "medida:pueblo+1"
+      ],
+      "resultado": "Le pongo la bufanda. Ni se mueve. Tiene las manos encima de las rodillas, abiertas, muy blancas.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Preguntarle si está bien",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_viejo"
+      ],
+      "resultado": "—Ya viene —dice, sin dejar de mirar el monte—. Ya viene.\nNo me dice quién.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Sigo. Cuando miro atrás, la silla está vacía.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada. El viento en la boina.",
+  "ambiente": "Puerta azul, silla de enea, el viejo de perfil hacia el monte.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_viejo_silla. Infectado en etapa 3 sin nombre: quieto, mirando a la mina (CALIDAD §3). No es del reparto",
+  "variantes": []
+}

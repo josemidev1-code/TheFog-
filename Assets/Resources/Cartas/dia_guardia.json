@@ -1,0 +1,59 @@
+{
+  "id": "dia_guardia",
+  "tipo": "exterior",
+  "titulo": "El Land Rover",
+  "tipoDecision": "identidad",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 1.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Un Land Rover de la Guardia Civil cruza la plaza al paso. El guardia del volante me mira. Luego mira mi furgoneta. Luego otra vez a mí.",
+  "matices": [
+    {
+      "condiciones": [
+        "dia>=3"
+      ],
+      "texto": "Detrás, en la caja, van dos soldados de reemplazo con mascarilla. Uno no tendrá ni veinte años."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Saludar",
+      "condiciones": [],
+      "efectos": [
+        "bandera:saludo_guardia"
+      ],
+      "resultado": "Se lleva dos dedos al tricornio. No para.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Mirar al suelo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:miro_suelo_guardia",
+        "medida:animo-1"
+      ],
+      "resultado": "Miro al suelo como si hubiera hecho algo. Igual lo he hecho.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Motor de Land Rover en segunda.",
+  "ambiente": "Verde oscuro y blanco en la niebla.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_guardia",
+  "variantes": []
+}

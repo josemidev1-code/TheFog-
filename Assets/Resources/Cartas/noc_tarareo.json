@@ -1,0 +1,52 @@
+{
+  "id": "noc_tarareo",
+  "tipo": "exterior",
+  "titulo": "Alguien tararea",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "dia>=2"
+  ],
+  "peso": 1.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Fuera, en la niebla, alguien tararea. Una canción de cuna, siempre los mismos cuatro compases. No se acerca ni se aleja.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Abrir un poco la ventana para oír mejor",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:oyo_tarareo"
+      ],
+      "resultado": "Es una nana que me cantaba mi madre. La misma. Exacta. Cierro.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Subir la radio",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Pongo la radio de pilas fuerte. Debajo de la música sigue habiendo cuatro compases.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Una voz sin edad tarareando muy lejos.",
+  "ambiente": "Ventana negra; la niebla pegada al cristal.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · noc_tarareo. Etapa 3 de los infectados: tararean (CALIDAD §3). No hay susto: no aparece nadie",
+  "variantes": []
+}

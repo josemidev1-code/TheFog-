@@ -1,0 +1,71 @@
+{
+  "id": "dia_coche",
+  "tipo": "exterior",
+  "titulo": "Un coche en marcha",
+  "tipoDecision": "dilema",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "dia>=2"
+  ],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Un Seat 127 aparcado en la cuneta, con el motor en marcha y la puerta del conductor abierta. Dentro no hay nadie. En el asiento, un bolso de mujer.\n\nEl depósito está casi lleno.",
+  "matices": [
+    {
+      "condiciones": [
+        "dia>=3"
+      ],
+      "texto": "En el cristal de atrás, con el dedo en el vaho, alguien ha escrito una fecha: 11-11-87."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Apagarlo y dejar las llaves en el bolso",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo+1",
+        "bandera:apago_127"
+      ],
+      "resultado": "Lo apago. Dejo las llaves en el bolso y el bolso debajo del asiento. Si vuelve, lo encontrará.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Sacarle gasolina con la goma",
+      "condiciones": [],
+      "efectos": [
+        "recurso:gasolina+1",
+        "medida:pueblo-1",
+        "bandera:robo_127"
+      ],
+      "resultado": "La gasolina sabe a lo que sabe. Lleno medio bidón. Nadie me ve. Eso creo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlo",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Lo dejo con el motor en marcha. Cuando vuelvo a pasar, se ha calado solo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El motor del 127 al ralentí, irregular.",
+  "ambiente": "Un coche beige con la puerta abierta en la niebla, el piloto de dentro encendido.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_coche",
+  "variantes": []
+}

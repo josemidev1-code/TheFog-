@@ -97,6 +97,7 @@ static class Programa
         // ---------------------------------------------------------------- 3. Partidas
         Console.WriteLine("== 3. Partidas");
         int partidas = 0;
+        var trazas = new List<string>();
         for (int s = 1; s <= n; s++)
         {
             partidas++;
@@ -108,14 +109,86 @@ static class Programa
             }
             catch (Exception ex) { fallos.Add("semilla " + s + ": EXCEPCIÓN " + ex); }
             if (a != b) fallos.Add("semilla " + s + ": la misma partida no sale igual dos veces");
+            if (a != null) trazas.Add(a);
         }
         Console.WriteLine(partidas + " partidas de tres días");
         foreach (var kv in cuenta.OrderBy(k => k.Key, StringComparer.Ordinal)) Console.WriteLine("  " + kv.Key + ": " + kv.Value);
+        Variedad(trazas);
         foreach (var x in avisos.Distinct().Take(20)) Console.WriteLine("AVISO: " + x);
         foreach (var x in fallos.Take(30)) Console.WriteLine("FALLO: " + x);
         bool ok = errores.Count == 0 && avisos.Count == 0 && fallos.Count == 0;
         Console.WriteLine(ok ? "PRUEBA SUPERADA" : "PRUEBA CON FALLOS (" + fallos.Count + " fallos, " + avisos.Count + " avisos, " + errores.Count + " errores de datos)");
         return ok ? 0 : 1;
+    }
+
+    // ------------------------------------------------------------------ Hilo eventos: variedad de la partida entera
+    // La traza de Jugar lleva, por fases («|1m», «|1d»…), cada carta o evento que salió con la opción elegida (id:o), las
+    // puertas (v0–v2), las paradas (P3) y los viajes (i12.3). Aquí se mide cuántas partidas distintas salen y cuánto se
+    // parecen dos cualesquiera, con el jugador al azar del propio programa.
+    static readonly System.Text.RegularExpressions.Regex IdCarta = new System.Text.RegularExpressions.Regex(@"(?:v\d)*([a-z][a-z0-9_]+):\d+");
+    static List<string> Ids(string tramo) { return IdCarta.Matches(tramo).Select(m => m.Groups[1].Value).ToList(); }
+    /// <summary>Los ids de toda la traza, tramo a tramo (cada tramo empieza por día y letra de fase: «1m», «2n»…).</summary>
+    static List<string> IdsTraza(string t) { return t.Split('|').Where(x => x.Length >= 2).SelectMany(x => Ids(x.Substring(2))).ToList(); }
+    static void Variedad(List<string> trazas)
+    {
+        int n = trazas.Count;
+        if (n == 0) return;
+        Console.WriteLine("== 4. Variedad (partida entera: cabaña, viajes, paradas, motor y puertas)");
+        string Cuenta(IEnumerable<string> claves)
+        {
+            var g = claves.GroupBy(k => k, StringComparer.Ordinal).Select(x => (long)x.Count()).ToList();
+            long pares = g.Sum(k => k * (k - 1) / 2);
+            string ef = pares > 0 ? "efectivo ≈ " + (n * (n - 1) / 2.0 / pares).ToString("0") : "ninguna se repite";
+            return g.Count + " distintas de " + n + " (" + ef + "; la más repetida, " + g.Max() + ")";
+        }
+        var sinFinal = trazas.Select(t => t.Split('#')[0]).ToList();
+        if (Environment.GetEnvironmentVariable("TRAZA_EJEMPLO") != null) Console.WriteLine("  Ejemplo de traza: " + sinFinal[0]);
+        Console.WriteLine("  Partidas completas (eventos, opciones, puertas, paradas): " + Cuenta(sinFinal));
+        var secuencias = sinFinal.Select(t => string.Join(" ", IdsTraza(t))).ToList();
+        Console.WriteLine("  Secuencia de eventos (qué sale y en qué orden, sin opciones): " + Cuenta(secuencias));
+        var conjuntos = sinFinal.Select(t => IdsTraza(t).Distinct().OrderBy(x => x, StringComparer.Ordinal).ToList()).ToList();
+        Console.WriteLine("  Conjunto de eventos (qué sale, sin orden): " + Cuenta(conjuntos.Select(c => string.Join(" ", c))));
+        Console.WriteLine("  Eventos distintos por partida: media " + conjuntos.Average(c => c.Count).ToString("0.0") + "; ids distintos vistos en total: "
+                          + conjuntos.SelectMany(c => c).Distinct().Count());
+        var azar = new Random(4242);
+        double jac = 0; int m = Math.Min(4000, n * (n - 1) / 2);
+        for (int k = 0; k < m; k++)
+        {
+            int i = azar.Next(n), j = azar.Next(n); if (i == j) { k--; continue; }
+            var a = new HashSet<string>(conjuntos[i]); var b = conjuntos[j];
+            int inter = b.Count(a.Contains); int uni = a.Count + b.Count - inter;
+            jac += uni == 0 ? 1 : (double)inter / uni;
+        }
+        Console.WriteLine("  Dos partidas cualesquiera comparten el " + (100 * jac / m).ToString("0") + " % de sus eventos (Jaccard medio)");
+        // Por momento: el tramo de cada fase de cada día (contenido = ids en orden).
+        var momentos = new SortedDictionary<string, List<string>>(StringComparer.Ordinal);
+        string[] nombre = { "mañana", "día", "tarde", "noche", "madrugada" };
+        foreach (string t in sinFinal)
+        {
+            var tramos = t.Split('|').Skip(1).ToList();
+            var visto = new Dictionary<string, int>();
+            foreach (string tr in tramos)
+            {
+                if (tr.Length < 2) continue;
+                string dia = tr.Substring(0, 1);
+                visto.TryGetValue(dia, out int k); visto[dia] = k + 1;
+                string clave = "d" + dia + " " + (k < nombre.Length ? nombre[k] : "fase" + k);
+                if (!momentos.TryGetValue(clave, out var l)) momentos[clave] = l = new List<string>();
+                l.Add(string.Join(" ", Ids(tr.Substring(2))));
+            }
+        }
+        Console.WriteLine("  Por momento (contenidos distintos · efectivo · lo más frecuente):");
+        foreach (var kv in momentos)
+        {
+            var g = kv.Value.GroupBy(x => x, StringComparer.Ordinal).Select(x => (x.Key, (long)x.Count())).OrderByDescending(x => x.Item2).ToList();
+            long tot = kv.Value.Count; long pares = g.Sum(x => x.Item2 * (x.Item2 - 1) / 2);
+            double ef = pares > 0 ? tot * (tot - 1) / 2.0 / pares : tot;
+            string top = g[0].Key.Length == 0 ? "(nada)" : g[0].Key;
+            if (top.Length > 70) top = top.Substring(0, 70) + "…";
+            long vacios = kv.Value.LongCount(x => x.Length == 0);
+            Console.WriteLine("    " + kv.Key.PadRight(14) + g.Count.ToString().PadLeft(6) + "  " + ef.ToString("0.0").PadLeft(8) + "  " + (100.0 * g[0].Item2 / tot).ToString("0.0") + " % " + top
+                              + (vacios > 0 ? "  · sin nada: " + (100.0 * vacios / tot).ToString("0") + " %" : ""));
+        }
     }
 
     static void Suma(string k, bool contar = true) { if (!contar) return; cuenta.TryGetValue(k, out int v); cuenta[k] = v + 1; }

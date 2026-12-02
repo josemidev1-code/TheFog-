@@ -1,0 +1,50 @@
+{
+  "id": "man_marca_puerta",
+  "tipo": "casa",
+  "titulo": "La marca",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La marca de anoche sigue en la puerta. A la altura de mi cara. Se ha secado en un cerco blanquecino, como de sal.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Lijarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:lijo_marca"
+      ],
+      "resultado": "Lijo hasta que sale madera nueva. Queda una mancha más clara. Ahora se ve más.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Tocarla",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1"
+      ],
+      "resultado": "Está fría. Más fría que el resto de la puerta. Huele a la niebla de dentro de la mina.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Lija contra madera.",
+  "ambiente": "La puerta por fuera, de día, la marca a metro setenta.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · man_marca_puerta. Encadenada desde madr_golpe (mirar por la mirilla)",
+  "variantes": []
+}

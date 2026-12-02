@@ -253,6 +253,64 @@
    ],
    "auto": "tras_campana",
    "sonido": "papel"
+  },
+  {
+   "id": "furgo_faros",
+   "variantes": [
+    "furgo_faros"
+   ],
+   "momentos": [
+    "ida",
+    "vuelta"
+   ],
+   "condiciones": [
+    "niebla>=2"
+   ],
+   "probabilidad": 0.12,
+   "porNiebla": 0.05,
+   "unaVezPartida": true,
+   "sonido": "bulto"
+  },
+  {
+   "id": "furgo_cancion",
+   "variantes": [
+    "furgo_cancion"
+   ],
+   "momentos": [
+    "vuelta"
+   ],
+   "probabilidad": 0.15,
+   "unaVezPartida": true,
+   "sonido": "radio"
+  },
+  {
+   "id": "furgo_soldado",
+   "variantes": [
+    "furgo_soldado"
+   ],
+   "momentos": [
+    "ida"
+   ],
+   "dias": [
+    2,
+    3
+   ],
+   "probabilidad": 0.18,
+   "unaVezPartida": true,
+   "sonido": "voz"
+  },
+  {
+   "id": "furgo_polilla",
+   "variantes": [
+    "furgo_polilla"
+   ],
+   "momentos": [
+    "ida",
+    "vuelta"
+   ],
+   "probabilidad": 0.12,
+   "unaVezPartida": true,
+   "sonido": "bulto"
   }
  ],
  "frases": [

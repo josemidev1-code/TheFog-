@@ -1,0 +1,77 @@
+{
+  "id": "dia_nina_ventana",
+  "tipo": "exterior",
+  "titulo": "Una niña en la ventana",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En un primer piso de la calle Real, una niña con el pelo muy corto pega la cara al cristal. Me saluda con la mano.\n\nUn brazo de mujer la aparta y corre la cortina.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Saludar",
+      "condiciones": [],
+      "efectos": [
+        "bandera:saludo_nina"
+      ],
+      "resultado": "Saludo a una cortina. Me siento mayor de lo que soy.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir andando",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Sigo. Noto la cortina detrás de mí toda la calle.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Calle vacía. Un cristal.",
+  "ambiente": "Fachada de cal sucia, un balcón de hierro, la niña detrás del vidrio.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_nina_ventana",
+  "variantes": [
+    {
+      "condiciones": [
+        "dia==3"
+      ],
+      "texto": "En el primer piso de la calle Real ya no hay cortina. Han clavado una manta por dentro.\n\nEn una esquina de la manta asoma un dedo. Da tres golpecitos en el cristal.",
+      "matices": [],
+      "opciones": [
+        {
+          "texto": "Dar tres golpecitos en la farola",
+          "condiciones": [],
+          "efectos": [
+            "bandera:golpecitos_nina"
+          ],
+          "resultado": "Doy tres golpes en la farola con el nudillo. El dedo se va.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "No mirar",
+          "condiciones": [],
+          "efectos": [],
+          "resultado": "Cruzo a la otra acera.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    }
+  ]
+}
