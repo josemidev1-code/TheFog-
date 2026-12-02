@@ -20,6 +20,10 @@ namespace TheFog.Menu
         LecturaGuardado guardado;
         float negro = 1f, tInicio;
         bool saliendo;
+        // Coordinador, 2/12/2026: al empezar partida, el monitor arranca el programa mientras lee la disquetera.
+        bool cargando;
+        float tCarga;
+        const float FundidoPartida = 2.1f;
 
         // Hilo menú 2
         enum Extra { Ninguna, Creditos, AvisoLargo }
@@ -107,10 +111,11 @@ namespace TheFog.Menu
             {
                 if (!GestorGuardado.Continuar())
                 {
+                    cargando = false;
                     menu.Ocupado = false; negro = 0f; Rehacer();
                     TheFog.Sonido.MusicaMenu.Entrar(1.5f); sonido.Encender();
                 }
-            }));
+            }, FundidoPartida));
         }
 
         void Nueva()
@@ -128,11 +133,10 @@ namespace TheFog.Menu
             {
                 menu.Ocupado = true;
                 Irse();
-                StartCoroutine(AFundido(() => GestorGuardado.NuevaPartida(AjustesJuego.SemillaFija)));
+                StartCoroutine(AFundido(() => GestorGuardado.NuevaPartida(AjustesJuego.SemillaFija), FundidoPartida));
             });
         }
 
-        /// <summary>Hilo menú 2: al empezar o continuar partida, la música y el ordenador se van con el fundido.</summary>
         /// <summary>Coordinador, 2/12/2026: de dónde viene la acción, para que suene la tecla o el ratón.</summary>
         static SonidoEscritorio.Origen Origen(EntradaMenu e, bool conRaton)
         {
@@ -140,9 +144,12 @@ namespace TheFog.Menu
             return e != null && e.usaMando ? SonidoEscritorio.Origen.Mando : SonidoEscritorio.Origen.Teclado;
         }
 
+        /// <summary>Hilo menú 2: al empezar o continuar partida, la música y el ordenador se van con el fundido.
+        /// Coordinador, 2/12/2026: la disquetera lee y en el monitor sale el programa arrancando (A:\&gt;THEFOG).</summary>
         void Irse()
         {
             sonido.Cargando();
+            cargando = true; tCarga = Time.unscaledTime;
             TheFog.Sonido.MusicaMenu.Salir(datos.musica.fundidoSalida);
             sonido.Apagar();
         }
@@ -157,11 +164,38 @@ namespace TheFog.Menu
 #endif
         }
 
-        IEnumerator AFundido(System.Action luego)
+        IEnumerator AFundido(System.Action luego, float segundos = 0.9f)
         {
-            for (float t = negro; t < 1f; t += Time.unscaledDeltaTime / 0.9f) { negro = t; yield return null; }
+            // Al empezar partida, el negro tarda en llegar: primero se ve el programa arrancar (casi la mitad del tiempo).
+            float espera = segundos > 1.5f ? segundos * 0.45f : 0f;
+            for (float t = 0f; t < espera; t += Time.unscaledDeltaTime) yield return null;
+            for (float t = negro; t < 1f; t += Time.unscaledDeltaTime / Mathf.Max(0.1f, segundos - espera)) { negro = t; yield return null; }
             negro = 1f;
             if (luego != null) luego();
+        }
+
+        /// <summary>
+        /// Coordinador, 2/12/2026: el monitor al empezar partida, como un PC de 1987: la pantalla se borra, sale el
+        /// indicador de la disquetera y se escribe la orden letra a letra; luego, «CARGANDO» con el cursor parpadeando.
+        /// </summary>
+        void DibujarCarga(Rect r, float a)
+        {
+            float H = r.height / 0.5505f;
+            PintorMonitor.Preparar(H);
+            var s = PintorMonitor.sOpcion;
+            float t = Time.unscaledTime - tCarga;
+            float ho = PintorMonitor.Alto(s);
+            float x = r.x + r.width * 0.16f, y = r.y + r.height * 0.30f, sep = H * 0.0045f;
+            const string orden = "THEFOG";
+            int letras = Mathf.Clamp(Mathf.FloorToInt((t - 0.25f) / 0.09f), 0, orden.Length);
+            bool cursor = Mathf.Repeat(t, 0.53f) < 0.3f;
+            string l1 = "A:\\>" + orden.Substring(0, letras) + (letras < orden.Length && cursor ? "_" : "");
+            PintorMonitor.TextoPantalla(new Rect(x, y, r.width * 0.7f, ho), l1, s, sep, PintorMonitor.Fosforo, a, TextAnchor.MiddleLeft);
+            if (t > 0.25f + orden.Length * 0.09f + 0.25f)
+            {
+                string l2 = "CARGANDO" + (cursor ? "_" : "");
+                PintorMonitor.TextoPantalla(new Rect(x, y + ho * 1.6f, r.width * 0.7f, ho), l2, s, sep, PintorMonitor.FosforoTenue, a, TextAnchor.MiddleLeft);
+            }
         }
 
         // ------------------------------------------------------------ Hilo menú 2: créditos y avisos largos en el monitor
@@ -266,6 +300,7 @@ namespace TheFog.Menu
 
         void OnGUI()
         {
+            EntradaMenu.ApuntarRatonGUI();
             GUI.depth = -100;
             if (arranque != null) { arranque.Dibujar(); return; }
             escritorio.Medir();
@@ -287,7 +322,8 @@ namespace TheFog.Menu
                     break;
                 default:
                     menu.Monitor = pantalla;
-                    menu.Dibujar(menu.Datos.titulo, true, a);
+                    if (cargando) DibujarCarga(pantalla, a);
+                    else menu.Dibujar(menu.Datos.titulo, true, a);
                     break;
             }
             GUI.matrix = antes;

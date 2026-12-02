@@ -198,6 +198,20 @@ namespace TheFog.Menu
         int dirPalanca;
         Vector2 ratonAntes;
 
+        // Coordinador, 2/12/2026: la posición del ratón en coordenadas de GUI, tomada de Event.current en el OnGUI del
+        // menú. Es el mismo espacio en el que se apuntan los rectángulos de las opciones; con Screen y Mouse.position no
+        // coincidía en el editor (escala de la vista Game, pantallas con escalado de Windows) y el clic caía en la opción
+        // de al lado.
+        public static Vector2 RatonGUI;
+        public static int FotogramaGUI = -100;
+        public static void ApuntarRatonGUI()
+        {
+            var ev = Event.current;
+            if (ev == null) return;
+            RatonGUI = ev.mousePosition;
+            FotogramaGUI = Time.frameCount;
+        }
+
         public void Leer(bool startVuelve)
         {
             var k = Keyboard.current; var g = Gamepad.current; var m = Mouse.current;
@@ -233,7 +247,7 @@ namespace TheFog.Menu
             if (m != null)
             {
                 Vector2 pos = m.position.ReadValue();
-                raton = new Vector2(pos.x, Screen.height - pos.y);
+                raton = Time.frameCount - FotogramaGUI <= 2 ? RatonGUI : new Vector2(pos.x, Screen.height - pos.y);
                 ratonMovido = (raton - ratonAntes).sqrMagnitude > 4f;
                 ratonAntes = raton;
                 clic = m.leftButton.wasPressedThisFrame;

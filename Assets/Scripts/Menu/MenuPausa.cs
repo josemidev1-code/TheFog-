@@ -146,6 +146,7 @@ namespace TheFog.Menu
         void OnGUI()
         {
             if (!abierto || menu == null) return;
+            EntradaMenu.ApuntarRatonGUI();
             GUI.depth = -20000;
             PintorMenu.Preparar();
             FondoPausa.Dibujar(1f);                                  // Hilo vistas 2: sin papel, el juego detrás

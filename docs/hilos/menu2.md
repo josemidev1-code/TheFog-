@@ -230,3 +230,12 @@ si hace clic con el ratón, que suene el ratón».
 2. Esperar los logos. Al encenderse el monitor: «ker-thunk» y zumbido que se apaga.
 3. W/S: teclas. INTRO: la tecla grande. Mover el ratón: la bola rodando, flojita. Clic: el botón del ratón.
 4. NUEVA PARTIDA: la disquetera mientras funde a negro.
+
+### Para que el menú sea de 10 (coordinador, 2/12/2026)
+- **El clic del ratón caía en la opción de al lado** en el editor: la posición salía de `Mouse.position`/`Screen` y los
+  rectángulos de las opciones están en coordenadas de GUI (con la escala de la vista Game o el escalado de Windows no
+  coinciden). Ahora el ratón se toma de `Event.current.mousePosition` en el `OnGUI` del menú y de la pausa
+  (`EntradaMenu.ApuntarRatonGUI`); si no hay, se usa lo de antes.
+- **Al empezar o continuar partida, el ordenador arranca el programa**: el monitor se borra, se escribe `A:\>THEFOG`
+  letra a letra y sale `CARGANDO_` con el cursor parpadeando mientras lee la disquetera; el negro llega después
+  (fundido de 2,1 s en vez de 0,9, para que la disquetera no se corte).
