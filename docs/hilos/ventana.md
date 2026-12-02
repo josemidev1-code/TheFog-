@@ -129,3 +129,20 @@ mirada a mirada; `VM_DEPURAR=1`, lo que más se ve en las fases 2 y 3.
 - Los textos los he escrito yo como coordinador; Josemi y el equipo deben leerlos (sobre todo los de las fases 2 y 3).
 - El comprobador de integración sigue dando «errores de datos» por los rasgos de `_memoria.json`, que no lee (límite
   suyo, no del juego). Con las cartas nuevas el número ha subido a 297; ninguno viene de la ventana.
+
+## 2/12/2026 (tarde) · Imágenes con ChatGPT, ventana pegada a la pared
+
+- **Prompts.** `tools/ventana/prompts_ventana.py` escribe `tools/ventana/prompts_ventana.md` (113 prompts, uno por pieza y
+  sitio propio), a partir de `piezas_ventana.json`. Están también, listos para copiar, en el documento
+  «THE FOG — Prompts de la ventana para ChatGPT», junto con las 3 bases y las 14 imágenes de la tele. Cada pieza se pide
+  editando la base, en su sitio más cercano; yo la recorto comparándola con la base y la llevo a los demás sitios.
+- **Foto base.** Menú `THE FOG → Ventana → Foto base para pintar` (`Assets/Editor/Vistas/FotoBaseVentana.cs`): la misma
+  cámara que la ventana del juego, a 1920 × 1080, con y sin niebla, en `tools/ventana/base/`.
+- **Pendiente de comprobar con la foto:** según la proyección del mapa, el carro y las cajas quedan fuera del encuadre.
+  Si es así, los sucesos que los nombran (urracas en el carro, el carro movido, el sentado en el carro, la garduña y el
+  moho de las cajas) se mueven de sitio o se quitan.
+- **La ventana, pegada a la pared.** `BosqueAsentamiento.PegarALaPared`: después de colocar y escalar el modelo de la
+  ventana, se mide en su malla hasta dónde llega por detrás y se lanzan rayos hacia la pared justo por fuera del marco
+  (por el centro pasarían por el hueco del cristal); el modelo se desplaza hasta tocar los troncos (como mucho 0,6 m).
+  Hace falta reconstruir el bosque (`THE FOG → Bosque → 2`). Escrito, no compilado (el editor no entra en los
+  comprobadores) ni probado.

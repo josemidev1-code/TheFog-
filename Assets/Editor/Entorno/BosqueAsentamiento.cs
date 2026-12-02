@@ -130,6 +130,7 @@ namespace TheFog.EditorTools.Entorno
             Mueble("radiador", dentro, casa, new Vector3(-0.8f, SueloCasa, 2.225f), -90f, true);        // bajo la ventana
             var ventana = Mueble("ventana_cortinas", dentro, casa, new Vector3(-0.8f, 0.955f, 2.145f), -90f, false); // por dentro, tapando la ventana del pack
             ventana.transform.localScale *= 1.16f;
+            PegarALaPared(ventana, casa.transform.forward);      // Josemi, 2/12/2026: la ventana, pegada a la pared, sin hueco
             ventana.name = "Ventana";
             Accion(ventana, BosqueGuion.RotVentana, "ventana");
             Mueble("alfombra", dentro, casa, new Vector3(-1.0f, SueloCasa, 0.2f), 0f, false);
@@ -655,6 +656,48 @@ namespace TheFog.EditorTools.Entorno
         const float SueloCasa = -0.028f; // altura del suelo de tablas respecto al origen de la cabaña
 
         /// <summary>Un modelo de Tripo (Assets/Models/Retro/Tripo/nombre/nombre.gltf) dentro de un edificio; el pivote está en el centro de la base.</summary>
+        /// <summary>
+        /// Lleva un modelo hasta la pared que tiene detrás (dirección «haciaPared», en el mundo): mide en la malla hasta dónde
+        /// llega por detrás y lo desplaza hasta que esa cara toca la primera superficie que encuentra un rayo desde su centro.
+        /// Como mucho 0,6 m, para no atravesar nada si el rayo no encuentra la pared.
+        /// </summary>
+        static void PegarALaPared(GameObject go, Vector3 haciaPared)
+        {
+            if (go == null) return;
+            haciaPared.y = 0f;
+            if (haciaPared.sqrMagnitude < 1e-4f) return;
+            haciaPared.Normalize();
+            Physics.SyncTransforms();
+            Vector3 centro = Limites(go).center;
+            float detras = float.MinValue;
+            foreach (var mf in go.GetComponentsInChildren<MeshFilter>())
+            {
+                if (mf.sharedMesh == null || !mf.sharedMesh.isReadable) continue;
+                foreach (var v in mf.sharedMesh.vertices)
+                    detras = Mathf.Max(detras, Vector3.Dot(mf.transform.TransformPoint(v) - centro, haciaPared));
+            }
+            if (detras == float.MinValue)
+            {
+                // Malla sin leer: la caja del modelo, proyectada en la dirección de la pared.
+                var b = Limites(go);
+                detras = Mathf.Abs(b.extents.x * haciaPared.x) + Mathf.Abs(b.extents.z * haciaPared.z);
+            }
+            // Los rayos salen justo por fuera del marco (a los lados y por arriba): por el centro pasarían por el hueco del cristal.
+            var caja = Limites(go);
+            Vector3 lado = Vector3.Cross(Vector3.up, haciaPared).normalized;
+            float ancho = Mathf.Abs(caja.extents.x * lado.x) + Mathf.Abs(caja.extents.z * lado.z);
+            var origenes = new[] { centro + lado * (ancho + 0.12f), centro - lado * (ancho + 0.12f), centro + Vector3.up * (caja.extents.y + 0.12f) };
+            float mejor = float.MaxValue;
+            foreach (var o in origenes)
+                foreach (var hit in Physics.RaycastAll(o, haciaPared, 2f))
+                    if (hit.collider != null && !hit.collider.transform.IsChildOf(go.transform) && hit.distance < mejor) mejor = hit.distance;
+            if (mejor == float.MaxValue) { Debug.LogWarning("[Bosque] No encuentro la pared detrás de " + go.name + ": se queda donde estaba."); return; }
+            float mover = mejor - detras - 0.004f;
+            if (Mathf.Abs(mover) > 0.6f) { Debug.LogWarning("[Bosque] " + go.name + ": la pared queda a " + mover.ToString("F2") + " m; no se mueve."); return; }
+            go.transform.position += haciaPared * mover;
+            Debug.Log("[Bosque] " + go.name + " pegada a la pared (" + (mover * 100f).ToString("F1") + " cm).");
+        }
+
         static GameObject Mueble(string nombre, Transform parent, GameObject edificio, Vector3 local, float yawLocal, bool caja)
         {
             return Dentro(TripoDir + nombre + "/" + nombre + ".gltf", parent, edificio, local, yawLocal, caja);

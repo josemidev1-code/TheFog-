@@ -14,6 +14,48 @@ namespace TheFog.Entorno
     {
         static WaitForSeconds Espera(float segundos) { return new WaitForSeconds(segundos); }
 
+        // ---- Josemi, 2/12/2026: con otra pantalla abierta (la ventana, el diario, una hoja), el informativo se para donde
+        // iba —vídeo, voz y subtítulos— y sigue al cerrarla. Así no se pisa con lo que piensa Daniel y no se pierde la
+        // historia. Mirar la tele en su vista no la para.
+        float teleReanudada = -10f;
+        bool teleParada;
+
+        static bool TeleEnPausa()
+        {
+            return TheFog.Vistas.VistaFog.VisibleSinTele || TheFog.Cabana.HojaCabana.AlgunaAbierta;
+        }
+
+        void PausarTele(bool parar)
+        {
+            if (parar == teleParada) return;
+            teleParada = parar;
+            if (video != null)
+            {
+                if (parar) VideoHueco.Pausar(video);
+                else { VideoHueco.Reproducir(video); teleReanudada = Time.unscaledTime; }
+            }
+            else sonido.EmisorVolumen("tele", parar ? 0f : 0.45f, 0.25f);
+        }
+
+        /// <summary>Como Espera, pero el tiempo no corre mientras haya otra pantalla abierta. alSeguir recibe lo que quedaba.</summary>
+        IEnumerator EsperaTele(float segundos, System.Action<float> alSeguir)
+        {
+            float t = 0f;
+            while (t < segundos)
+            {
+                if (!hayCorriente) { PausarTele(false); yield break; }
+                bool parar = TeleEnPausa();
+                if (parar != teleParada)
+                {
+                    PausarTele(parar);
+                    if (!parar && alSeguir != null) alSeguir(segundos - t);
+                }
+                if (!parar) t += Time.deltaTime;
+                yield return null;
+            }
+            if (teleParada) PausarTele(false);
+        }
+
         IEnumerator Fundido(float desde, float hasta, float segundos)
         {
             for (float t = 0f; t < 1f; t += Time.deltaTime / Mathf.Max(0.05f, segundos))
@@ -149,14 +191,14 @@ namespace TheFog.Entorno
             bool habiaVideo = video != null;
             if (habiaVideo) { VideoHueco.Reproducir(video); sonido.Apagar("tele", 0.3f); }
             else sonido.SonarEn(BosqueSonido.Efecto.Sintonia, posTele, 0.8f, 12f);
-            yield return Espera(3.6f);
+            yield return EsperaTele(3.6f, null);
             if (!habiaVideo) sonido.EmisorVolumen("tele", 0.45f, 0.5f);
 
             for (int i = 0; i < BosqueGuion.Noticia.Length; i++)
             {
                 if (!hayCorriente) yield break;
                 var l = BosqueGuion.Noticia[i];
-                if (habiaVideo && !VideoHueco.Reproduciendo(video))
+                if (habiaVideo && Time.unscaledTime - teleReanudada > 1f && !VideoHueco.Reproduciendo(video))
                 {
                     // El vídeo ha fallado en marcha: vuelve la voz de respaldo. La tele nunca se queda muda.
                     habiaVideo = false; video = null;
@@ -170,7 +212,11 @@ namespace TheFog.Entorno
                 ui.telePie = i < BosqueGuion.TeleRotulos.Length ? BosqueGuion.TeleRotulos[i] : null;
                 bool cerca = CercaDeLaTele();
                 if (cerca) ui.Subtitulo(l.hablante, l.texto, l.segundos, BosqueGuion.OrigenTele);
-                yield return Espera(l.segundos + 0.35f);
+                // Al volver de otra pantalla, la frase que se quedó a medias vuelve a salir con lo que le quedaba.
+                yield return EsperaTele(l.segundos + 0.35f, quedan =>
+                {
+                    if (CercaDeLaTele() && quedan > 0.6f) ui.Subtitulo(l.hablante, l.texto, quedan, BosqueGuion.OrigenTele);
+                });
                 if (i == BosqueGuion.NoticiaValdara)
                 {
                     sabeExplosion = true;     // la explosión de la mina: ya ha ocurrido cuando sale la noticia
@@ -182,7 +228,7 @@ namespace TheFog.Entorno
             ui.telePie = BosqueGuion.TeleFin;
             VideoHueco.Parar(video);
             sonido.Emisor("tele", BosqueSonido.Bucle.TeleNieve, posTele, 0.28f, 10f, 0.3f);
-            yield return Espera(2f);
+            yield return EsperaTele(2f, null);
             ui.teleCabecera = null;         // nieve
             teleNieve = true;
             noticiaAcabada = true;

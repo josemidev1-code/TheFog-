@@ -99,6 +99,8 @@ namespace TheFog.Vistas
         /// <summary>Coordinador, 2/12/2026: la vista ocupa la pantalla (abierta o todavía fundiéndose). Mientras, nadie más
         /// pinta texto: ni el HUD del bosque (pensamientos, subtítulos, misión, rótulos) ni las hojas del escritorio.</summary>
         public static bool Visible { get { return instancia != null && (instancia.abierta || instancia.alfa > 0.003f); } }
+        /// <summary>Hay una vista abierta y no es la de la tele (la ventana, el espejo…): la tele del mundo se pausa.</summary>
+        public static bool VisibleSinTele { get { return Visible && !(instancia.actual != null && instancia.actual.tele); } }
 
         PeticionVista actual;
         Func<int, PeticionVista> girar;

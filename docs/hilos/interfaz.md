@@ -219,3 +219,15 @@ Arreglo (`Assets/Scripts/Interfaz/PantallaUnica.cs`):
 - J, M, T y C no abren nada con una vista o una hoja delante.
 Compilado contra esbozos (vistas, cabaña, diálogos 2 y menú: TODO BIEN). **No probado en Unity**: mirar por la ventana, ver la
 tele y pulsar J dentro; abrir una carta de Sofía y mirar la ventana después.
+
+## 2/12/2026 · La tele se pausa con otra pantalla abierta (decisión de Josemi)
+
+El informativo del prólogo seguía corriendo mientras se miraba por la ventana o se leía el diario: se pisaba con lo que
+piensa Daniel y el jugador se perdía la noticia de la mina. Ahora, mientras haya otra pantalla abierta (una vista que no
+sea la tele, o una hoja de la cabaña), el informativo se queda parado donde iba: el vídeo se pausa (`VideoHueco.Pausar`),
+o la voz de respaldo baja a cero, y el tiempo de cada frase no corre. Al cerrar, sigue, y la frase que se quedó a medias
+vuelve a salir con el tiempo que le quedaba. Mirar la tele en su vista no la para (`VistaFog.VisibleSinTele`).
+
+Archivos: `Entorno/BosqueJuegoFases.cs` (`EsperaTele`, `PausarTele`), `Entorno/VideoHueco.cs`, `Vistas/VistaFog.cs`.
+Compilado contra esbozos; no probado en Unity. Cómo probarlo: en el prólogo, con el informativo en marcha, abrir la
+ventana unos segundos y cerrarla: el presentador debe seguir en la misma frase, sin saltarse ninguna.
