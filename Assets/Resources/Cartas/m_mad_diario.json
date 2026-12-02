@@ -1,0 +1,59 @@
+{
+  "id": "m_mad_diario",
+  "tipo": "casa",
+  "titulo": "Las cuatro",
+  "tipoDecision": "identidad",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "A las cuatro enciendo el flexo y escribo en el diario. No sé qué. Lo que sea. Escribo para oír el lápiz.\n\nA las cinco leo lo escrito.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:daniel_no_fiable"
+      ],
+      "texto": "La letra es mía. La frase, también. Lo que no es mío es la hora: el diario dice las tres y doce."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Leerlo entero",
+      "condiciones": [],
+      "efectos": [
+        "bandera:leyo_diario_cuatro"
+      ],
+      "resultado": "Hay una frase que no recuerdo haber escrito, con mi letra: «No dejes que bajen la luz.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Arrancar la hoja sin leerla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:arranco_hoja_cuatro"
+      ],
+      "resultado": "La quemo en la estufa. El papel se curva como si quisiera leerse a sí mismo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El lápiz; la estufa.",
+  "ambiente": "El flexo; el diario de hule negro.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_mad_diario",
+  "variantes": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "e_mad_aullido",
+  "tipo": "exterior",
+  "titulo": "Aullidos",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Lejos, en la sierra, un aullido. Otro le contesta. Lobos: hacía años que no bajaban tanto.\n\nLuego se callan a la vez, de golpe, como si alguien los hubiera llamado.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Abrir la ventana para oír mejor",
+      "condiciones": [],
+      "efectos": [
+        "bandera:oyo_lobos"
+      ],
+      "resultado": "Solo el frío. Ni un aullido más. Cierro.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Quedarme quieto",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Espero el siguiente. No llega.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Aullidos lejanos; silencio brusco.",
+  "ambiente": "Oscuro; la sierra adivinada.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_mad_aullido",
+  "variantes": []
+}

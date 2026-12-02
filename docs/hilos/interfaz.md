@@ -206,3 +206,16 @@ manuscrita; `VT323` solo en la tablet, el walkie y la emisora.
   (para el círculo de la opción elegida; hoy no suena nada nuevo).
 - Al coordinador: decidir si la hoja arrancada va donde la he puesto y si las cartas que deberían ir con membrete
   (Vértice, Gobierno Civil) llevan ya `"papel": "membrete"` en sus datos; ninguna carta actual lo tiene.
+
+## Una sola pantalla con texto a la vez (coordinador, 2/12/2026)
+
+Josemi: «los textos de la tele, la ventana y el diario se solapan». Causas: la vista 2D (`VistaFog`) y las hojas del escritorio
+(`HojaCabana`) pintaban a la misma profundidad (-20); con la vista abierta, J/M/T/C seguían abriendo el diario, el mapa, el
+walkie o la tablet debajo, y mientras la vista fundía se veía el HUD (pensamientos, subtítulos, misión, rótulo de «mirar»).
+Arreglo (`Assets/Scripts/Interfaz/PantallaUnica.cs`):
+- Al abrirse una vista se cierran la hoja del escritorio y la pantalla modal del bosque.
+- Mientras se ve una vista (abierta o fundiéndose) o una hoja, `BosqueInterfaz` no pinta texto (solo el negro y la pausa) y
+  `HojaCabana` no pinta ni lee teclas bajo la vista.
+- J, M, T y C no abren nada con una vista o una hoja delante.
+Compilado contra esbozos (vistas, cabaña, diálogos 2 y menú: TODO BIEN). **No probado en Unity**: mirar por la ventana, ver la
+tele y pulsar J dentro; abrir una carta de Sofía y mirar la ventana después.

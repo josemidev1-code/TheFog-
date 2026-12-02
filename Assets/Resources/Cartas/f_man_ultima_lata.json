@@ -1,0 +1,54 @@
+{
+  "id": "f_man_ultima_lata",
+  "tipo": "casa",
+  "titulo": "La última lata",
+  "tipoDecision": "dilema",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "recurso:comida<=2"
+  ],
+  "peso": 6,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Queda una lata. Melocotón en almíbar. La guardaba para algo, no sé para qué.\n\nPara esto, supongo.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Abrirla y repartirla",
+      "condiciones": [],
+      "efectos": [
+        "recurso:comida-1",
+        "medida:animo+1",
+        "si(dentro:alguien>=1):medida:pueblo+1"
+      ],
+      "resultado": "Medio melocotón para cada uno. El almíbar, para el que tenga más frío. Nadie dice nada. Nadie deja ni una gota.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Guardarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:guardo_ultima_lata"
+      ],
+      "resultado": "La meto al fondo de la despensa, detrás de todo. Ahora hay algo que guardar.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El abrelatas.",
+  "ambiente": "La lata en la mesa; la etiqueta descolorida.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_man_ultima_lata",
+  "variantes": []
+}

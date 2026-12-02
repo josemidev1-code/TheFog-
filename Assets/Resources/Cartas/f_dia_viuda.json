@@ -1,0 +1,63 @@
+{
+  "id": "f_dia_viuda",
+  "tipo": "personaje",
+  "titulo": "La viuda de Ramiro",
+  "tipoDecision": "identidad",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:cartel_ramiro|bandera:pregunto_ramiro|bandera:anillo_manantial|bandera:salvo_manta"
+  ],
+  "peso": 6,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La mujer del cartel de Ramiro barre su portal. Me ve y se para. Mira mi mano.\n\nLleva un anillo de casada. Uno solo.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Devolverle el anillo del manantial",
+      "condiciones": [
+        "bandera:anillo_manantial"
+      ],
+      "efectos": [
+        "bandera:devolvio_anillo",
+        "medida:pueblo+1"
+      ],
+      "resultado": "Lo coge con dos dedos. Lee la inscripción por dentro. Se lo pone en el mismo dedo, encima del suyo. «Gracias», dice. Y entra sin cerrar la puerta.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Darle el pésame",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo+1"
+      ],
+      "resultado": "«Todavía no está muerto», dice. Y sigue barriendo, más fuerte.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Barre detrás de mí, como si borrara mis pasos.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La escoba.",
+  "ambiente": "Portal; la mujer de luto; el anillo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_dia_viuda",
+  "variantes": []
+}

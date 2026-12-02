@@ -1,0 +1,52 @@
+{
+  "id": "f_noc_linterna",
+  "tipo": "casa",
+  "titulo": "Las pilas",
+  "tipoDecision": "recursos",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La linterna parpadea. Se pone amarilla. Se pone naranja. Le doy golpes y vuelve, débil.\n\nSi se apaga, la noche entera es de la niebla.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Cambiarle las pilas",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1"
+      ],
+      "resultado": "Vuelve el blanco. Cuento las que quedan. Las vuelvo a contar.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarla apagada y fiarme del quinqué",
+      "condiciones": [],
+      "efectos": [
+        "bandera:sin_linterna"
+      ],
+      "resultado": "El quinqué no llega a las esquinas. Las esquinas, esta noche, se hacen más grandes.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El clic del interruptor; el zumbido débil.",
+  "ambiente": "La linterna amarilla; la mano.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_noc_linterna",
+  "variantes": []
+}

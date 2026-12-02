@@ -1,0 +1,50 @@
+{
+  "id": "m_dia_arcon",
+  "tipo": "exterior",
+  "titulo": "El arcón del bar",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "dia>=2"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En el bar, el dueño ha subido el volumen de la radio más de la cuenta. Debajo de la música, desde la trastienda, un golpe. Otro. Como alguien dando con el puño dentro de un arcón.\n\nEl dueño seca un vaso que ya está seco.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Preguntar qué hay atrás",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_arcon"
+      ],
+      "resultado": "«Mi suegro», dice sin mirarme. «Que no está bien.» Sube un poco más la radio.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Pagar e irme",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Al salir, los golpes paran. Prefiero cuando sonaban.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Radio alta; golpes sordos debajo.",
+  "ambiente": "Barra de zinc; la puerta de la trastienda cerrada con silla.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_dia_arcon",
+  "variantes": []
+}

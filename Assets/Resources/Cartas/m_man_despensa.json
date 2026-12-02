@@ -1,0 +1,68 @@
+{
+  "id": "m_man_despensa",
+  "tipo": "casa",
+  "titulo": "Falta comida",
+  "tipoDecision": "confianza",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "dentro:alguien>=1"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En la despensa falta una lata de sardinas y media barra de pan. Lo sé porque las cuento cada noche.\n\nDormimos todos en el mismo cuartel.",
+  "matices": [
+    {
+      "condiciones": [
+        "dentro:infectado>=1"
+      ],
+      "texto": "En una esquina, migas. Muchas. Como si alguien hubiera comido allí mismo, a oscuras, muy deprisa, y con hambre de mucho tiempo."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Preguntar en voz alta",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo-1",
+        "bandera:pregunto_despensa"
+      ],
+      "resultado": "Silencio. Luego, cada uno mira a otro. Nadie me mira a mí.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Callarme y echar el candado",
+      "condiciones": [],
+      "efectos": [
+        "bandera:candado_despensa"
+      ],
+      "resultado": "Pongo el candado del generador en la despensa. Esa misma tarde alguien me pregunta por qué. No contesto.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Hacer como que no lo he visto",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Ya aparecerá. No aparece.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La puerta de la despensa.",
+  "ambiente": "Estantes contados; un hueco donde había una lata.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_man_despensa",
+  "variantes": []
+}

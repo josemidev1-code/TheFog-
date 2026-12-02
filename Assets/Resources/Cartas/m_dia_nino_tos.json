@@ -1,0 +1,56 @@
+{
+  "id": "m_dia_nino_tos",
+  "tipo": "personaje",
+  "titulo": "Un niño que tose",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En un portal, una mujer con un niño en brazos. El niño tose, una tos seca, de perro. La mujer me para: «¿Usted es médico? Tiene pinta de médico.»\n\nNo soy médico.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:elena_aliada"
+      ],
+      "texto": "Elena me lo agradecerá luego, de pasada, con una mano en el hombro que dura un segundo."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Llevarla al dispensario",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo+1",
+        "bandera:llevo_nino_elena"
+      ],
+      "resultado": "Elena los mira desde la puerta y nos hace pasar. A mí me echa una mirada que no sé si es gracias o reproche.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Decirle la verdad y seguir",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "«Ah.» Se queda en el portal. La tos me sigue media calle.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Tos seca de niño.",
+  "ambiente": "Portal oscuro; una toquilla de lana.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_dia_nino_tos",
+  "variantes": []
+}

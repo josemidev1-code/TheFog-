@@ -1,0 +1,55 @@
+{
+  "id": "e_dia_matanza",
+  "tipo": "exterior",
+  "titulo": "Matanza",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En un corral de la calle de abajo están de matanza. San Martín ya pasó, pero la mataron igual. Huele a sangre caliente y a cebolla.\n\nUna mujer con mandil me ve mirar y me ofrece una morcilla envuelta en papel de periódico.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:se_sento_bar"
+      ],
+      "texto": "Me conoce del bar. «El que se sentó en la silla de Anselmo», dice, y se ríe sola."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Aceptarla",
+      "condiciones": [],
+      "efectos": [
+        "recurso:comida+1",
+        "medida:pueblo+1"
+      ],
+      "resultado": "Está caliente todavía. «Para el de la torre», le dice a otra. «Que está muy flaco.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Darle las gracias y no cogerla",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Insiste dos veces. A la tercera se encoge de hombros y se la da al perro.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Cuchillos, risas, un caldero hirviendo.",
+  "ambiente": "Corral de piedra, vapor, el cerdo abierto en la puerta.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_dia_matanza",
+  "variantes": []
+}

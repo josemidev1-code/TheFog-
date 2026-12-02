@@ -1,0 +1,64 @@
+{
+  "id": "f_man_camion",
+  "tipo": "personaje",
+  "titulo": "Un camión en el camino",
+  "tipoDecision": "confianza",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "dia>=4"
+  ],
+  "peso": 6,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Un camión militar sube por el camino y para delante del porche. Baja un sargento con una lista. Pregunta cuántos viven aquí.\n\nDetrás de él, en la caja del camión, hay gente sentada con mantas. No se les ve la cara.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Decir la verdad",
+      "condiciones": [],
+      "efectos": [
+        "bandera:dijo_cuantos",
+        "si(dentro:alguien>=1):testigo:t_echo_a_alguien"
+      ],
+      "resultado": "Lo apunta. «Volveremos a por ustedes.» No dice cuándo. No dice adónde.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Decir que vivo solo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:mintio_sargento",
+        "medida:pueblo+1"
+      ],
+      "resultado": "Me mira por encima de la lista, mira la ventana del cuartel, apunta algo. «Solo», repite. Y se va.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "No abrir la puerta",
+      "condiciones": [],
+      "efectos": [
+        "bandera:no_abrio_sargento"
+      ],
+      "resultado": "Golpea dos veces con la culata. Espera. Se va. Desde la ventana veo que apunta la cabaña igual.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Motor diésel; botas en la grava.",
+  "ambiente": "Porche; el camión con lona; la lista.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_man_camion",
+  "variantes": []
+}

@@ -1,0 +1,49 @@
+{
+  "id": "e_dia_campanas",
+  "tipo": "exterior",
+  "titulo": "Toque de difuntos",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Las campanas de la iglesia tocan a muerto. Lento, una y otra, con mucho hueco entre medias.\n\nEn la plaza la gente se para a escuchar. Nadie sabe decirme por quién.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Preguntar en el atrio",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_difuntos"
+      ],
+      "resultado": "«Por los de la mina, por quién va a ser.» «¿Cuántos?» La mujer se encoge de hombros: «Los que no han bajado.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Quitarme la gorra y seguir",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo+1"
+      ],
+      "resultado": "Un viejo me ve quitármela y asiente. Aquí eso basta.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Campana grave, lentísima.",
+  "ambiente": "Plaza, atrio, cabezas giradas hacia la torre.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_dia_campanas",
+  "variantes": []
+}

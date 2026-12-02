@@ -1,0 +1,57 @@
+{
+  "id": "m_man_huellas_porche",
+  "tipo": "exterior",
+  "titulo": "Barro en el felpudo",
+  "tipoDecision": "confianza",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "dentro:alguien>=1"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En el felpudo de dentro, barro. Unas pisadas que entran y salen. De noche. De zapato pequeño.\n\nLa puerta tenía la tranca puesta. Lo comprobé.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:noche_fuera|bandera:inf_salir_generador"
+      ],
+      "texto": "O no: el barro es el de la caseta del generador. El mío. Y no recuerdo haber entrado por aquí."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Comparar con los zapatos de los de dentro",
+      "condiciones": [],
+      "efectos": [
+        "bandera:comparo_pisadas"
+      ],
+      "resultado": "Ninguno coincide del todo. Uno casi.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Fregarlo",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "El barro tiene briznas de algo que no crece por aquí.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El cepillo en el felpudo.",
+  "ambiente": "Felpudo de esparto; el barro rojo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_man_huellas_porche",
+  "variantes": []
+}

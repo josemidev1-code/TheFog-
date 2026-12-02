@@ -91,6 +91,7 @@ namespace UnityEngine
 
     public class Transform : Component, IEnumerable
     {
+        public void RotateAround(Vector3 punto, Vector3 eje, float angulo) { }   // coordinador, 2/12/2026
         public Vector3 position, localPosition, eulerAngles, localEulerAngles, localScale, lossyScale, forward, right, up;
         public Quaternion rotation, localRotation;
         public Transform parent, root;

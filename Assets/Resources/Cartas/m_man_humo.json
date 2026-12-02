@@ -1,0 +1,50 @@
+{
+  "id": "m_man_humo",
+  "tipo": "exterior",
+  "titulo": "Humo en Valdara",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Desde la torre, una columna de humo negro sale de Valdara. No es una chimenea: es demasiado gorda, demasiado negra.\n\nHuele, incluso desde aquí, a lana quemada.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Apuntarlo y bajar a ver",
+      "condiciones": [],
+      "efectos": [
+        "bandera:vio_humo_pueblo"
+      ],
+      "resultado": "«10:20. Humo negro, casco urbano, sector era.» En el pueblo sabré qué es.",
+      "abre": "m_dia_hoguera",
+      "retraso": 0
+    },
+    {
+      "texto": "No apuntarlo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:callo_humo"
+      ],
+      "resultado": "Salcedo lo verá mejor que yo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Viento del valle.",
+  "ambiente": "La torre; el humo negro sobre los tejados.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_man_humo. Cadena de la hoguera: m_man_humo → m_dia_hoguera → f_dia_quema_animales",
+  "variantes": []
+}

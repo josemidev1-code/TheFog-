@@ -1,0 +1,49 @@
+{
+  "id": "f_man_cera",
+  "tipo": "exterior",
+  "titulo": "Cera",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Por la mañana, en el bote de la vela, la cera tiene otra forma. Alguien la ha moldeado mientras estaba blanda: una figurita pequeña, de pie, sin cara.\n\nEstá vuelta hacia la puerta.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Guardarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:guardo_figura_cera"
+      ],
+      "resultado": "Pesa menos que una cerilla. La meto en el bolsillo del pecho. Está templada.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Tirarla al monte",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "La tiro tan lejos como puedo. No la oigo caer.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada.",
+  "ambiente": "La barandilla; el bote; la figurita blanca.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_man_cera",
+  "variantes": []
+}

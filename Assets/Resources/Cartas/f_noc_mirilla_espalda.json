@@ -1,0 +1,55 @@
+{
+  "id": "f_noc_mirilla_espalda",
+  "tipo": "puerta",
+  "titulo": "De espaldas",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "niebla>=2|dia>=4"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Por la mirilla: alguien en el porche, de espaldas a la puerta. Quieto. Mirando el bosque.\n\nNo llama. No se va. Lleva ropa de pueblo, de domingo.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Esperar",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:espero_espalda"
+      ],
+      "resultado": "Una hora. Luego baja los escalones, despacio, y se mete entre los árboles sin volverse nunca.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Decirle algo a través de la puerta",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:hablo_espalda"
+      ],
+      "resultado": "«¿Quiere algo?» Gira la cabeza un poco, solo un poco. Lo justo para que yo sepa que me ha oído.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Viento; nada más.",
+  "ambiente": "La mirilla: un abrigo oscuro de espaldas, la niebla delante.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_noc_mirilla_espalda",
+  "variantes": []
+}

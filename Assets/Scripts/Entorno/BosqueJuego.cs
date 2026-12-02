@@ -1032,7 +1032,7 @@ namespace TheFog.Entorno
                 ui.aviso = mirando != null ? (RotuloCabana(mirando) ?? RotuloVistas(mirando) ?? mirando.Rotulo) : null;     // Hilo vistas: RotuloVistas
                 // 10. Teclas: solo una por frame.
                 if (PInput.Interact) { if (mirando != null && !UsarCabana(mirando) && !UsarVistas(mirando)) mirando.Usar(this); }     // Hilo vistas: UsarVistas
-                else if (k != null)
+                else if (k != null && !PantallaUnica.Ocupada)     // coordinador, 2/12/2026: una sola pantalla a la vez
                 {
                     if (k.jKey.wasPressedThisFrame) AbrirDiario();
                     else if (k.mKey.wasPressedThisFrame) AbrirMapa();

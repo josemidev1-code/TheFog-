@@ -1,0 +1,61 @@
+{
+  "id": "e_dia_cola_tienda",
+  "tipo": "exterior",
+  "titulo": "La cola de la tienda",
+  "tipoDecision": "recursos",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Hay cola en la tienda de Remedios hasta la esquina. La gente compra velas, pilas, latas, cerillas. Lo que compra la gente cuando no sabe qué va a pasar.\n\nUna vieja con bastón no se tiene en pie.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Cederle mi sitio",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo+1",
+        "bandera:cedio_sitio"
+      ],
+      "resultado": "Me lo agradece con un apretón de mano que no esperaba de unos dedos tan finos. Me toca esperar veinte minutos más.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Coger pilas y salir",
+      "condiciones": [
+        "recurso:comida>=1"
+      ],
+      "efectos": [
+        "recurso:pilas+1",
+        "recurso:comida-1"
+      ],
+      "resultado": "Pago lo que me piden sin mirar el cambio. Alguien murmura detrás de mí.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Irme sin comprar",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Ya volveré cuando haya menos gente. No habrá menos gente.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Murmullo, la campanilla de la puerta.",
+  "ambiente": "Calle estrecha; la cola de abrigos oscuros.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_dia_cola_tienda",
+  "variantes": []
+}

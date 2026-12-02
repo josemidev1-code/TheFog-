@@ -1,0 +1,73 @@
+{
+  "id": "f_man_huellas_cuatro",
+  "tipo": "exterior",
+  "titulo": "Manos y pies",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "niebla>=2|bandera:noche_puerta_caza|bandera:noche_puerta_infectado"
+  ],
+  "peso": 6,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En la escarcha alrededor del cuartel hay huellas. De manos y de pies, mezcladas, como de alguien que anda a cuatro patas.\n\nDan tres vueltas a la cabaña. Se paran bajo la ventana del cuartel.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:piso_nieve"
+      ],
+      "texto": "Pasan por encima de las mías del jueves, que seguían ahí. Las pisan una por una, como si las midieran."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Seguirlas",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:siguio_cuatro"
+      ],
+      "resultado": "Desde la ventana suben al monte, rectas, sin rodear ni una piedra. Me vuelvo a mitad de la cuesta.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Borrarlas antes de que las vean los de dentro",
+      "condiciones": [],
+      "efectos": [
+        "bandera:borro_cuatro"
+      ],
+      "resultado": "Las barro con la escoba de brezo. Tardo media hora. Nadie me pregunta qué hacía.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Contárselo a los de dentro",
+      "condiciones": [
+        "dentro:alguien>=1"
+      ],
+      "efectos": [
+        "medida:pueblo-1",
+        "bandera:conto_cuatro"
+      ],
+      "resultado": "Nadie dice nada. Uno se levanta y comprueba la tranca. Otro empieza a rezar.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Escarcha que cruje.",
+  "ambiente": "La escarcha blanca; las huellas grises.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_man_huellas_cuatro",
+  "variantes": []
+}

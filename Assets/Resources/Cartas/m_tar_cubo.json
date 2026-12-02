@@ -1,0 +1,48 @@
+{
+  "id": "m_tar_cubo",
+  "tipo": "exterior",
+  "titulo": "El cubo del manantial",
+  "tipoDecision": "recursos",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Subo al manantial con dos cubos. El agua sale fría, clara. Al llenar el segundo, veo en el fondo una cosa que brilla.\n\nUn anillo. De casado.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Cogerlo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:anillo_manantial"
+      ],
+      "resultado": "Por dentro tiene grabado: «R. y C., 1952». Me lo guardo. No sé por qué.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Volver a echarlo al agua",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Se hunde despacio, girando.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El agua; los cubos de zinc.",
+  "ambiente": "El manantial entre helechos; el anillo en el fondo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_tar_cubo. R. de Ramiro. Lo lee f_dia_viuda",
+  "variantes": []
+}

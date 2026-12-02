@@ -1,0 +1,57 @@
+{
+  "id": "f_dia_conforme",
+  "tipo": "exterior",
+  "titulo": "CONFORME",
+  "tipoDecision": "identidad",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En la puerta de la casa de mi abuelo, alguien ha escrito con cal, en mayúsculas torcidas: «CONFORME».\n\nLa palabra le ocupa toda la puerta.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:sabe_p_firma"
+      ],
+      "texto": "Ventilación conforme. Lo que firmó en el setenta y nueve. Alguien más lo sabe. Alguien quiere que yo sepa que lo sabe."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Borrarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:borro_conforme"
+      ],
+      "resultado": "Con el agua de la fuente y la manga. La cal no sale del todo. Se queda una sombra blanca.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Preguntar a la vecina quién fue",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_conforme"
+      ],
+      "resultado": "«Los de aquí no», dice, sin abrir más que una rendija. «Los de aquí sabemos leer.»",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Calle vacía.",
+  "ambiente": "La puerta de la casa del abuelo; la cal chorreando.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_dia_conforme. Eco de p_firma; no da la pieza",
+  "variantes": []
+}

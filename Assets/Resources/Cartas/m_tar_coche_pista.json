@@ -1,0 +1,50 @@
+{
+  "id": "m_tar_coche_pista",
+  "tipo": "exterior",
+  "titulo": "Un coche en la pista",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Un coche sube por la pista hacia la cabaña. Se para a mitad de la cuesta, con el motor en marcha. Nadie baja.\n\nCinco minutos después, da la vuelta y se va.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Apuntar el color y la hora",
+      "condiciones": [],
+      "efectos": [
+        "bandera:apunto_coche_pista"
+      ],
+      "resultado": "«17:10. Turismo oscuro, pista de acceso. Se detiene cinco minutos. Retrocede.» Como un parte de verdad.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Salir al porche a que me vea",
+      "condiciones": [],
+      "efectos": [
+        "bandera:se_dejo_ver"
+      ],
+      "resultado": "Me quedo de pie en el porche, con los brazos cruzados. El coche se va justo entonces.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Motor lejos que no se acerca.",
+  "ambiente": "La pista; un coche oscuro quieto.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_tar_coche_pista",
+  "variantes": []
+}

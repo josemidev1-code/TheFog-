@@ -311,6 +311,107 @@
    "probabilidad": 0.12,
    "unaVezPartida": true,
    "sonido": "bulto"
+  },
+  {
+   "id": "e_via_vacas",
+   "variantes": [
+    "e_via_vacas"
+   ],
+   "momentos": [
+    "ida",
+    "vuelta"
+   ],
+   "dias": [
+    1,
+    2
+   ],
+   "probabilidad": 0.14,
+   "unaVezPartida": true,
+   "sonido": "bulto"
+  },
+  {
+   "id": "e_via_piedras",
+   "variantes": [
+    "e_via_piedras"
+   ],
+   "momentos": [
+    "ida"
+   ],
+   "dias": [
+    1
+   ],
+   "probabilidad": 0.2,
+   "unaVezPartida": true,
+   "sonido": "bulto"
+  },
+  {
+   "id": "e_via_autostop",
+   "variantes": [
+    "e_via_autostop"
+   ],
+   "momentos": [
+    "ida"
+   ],
+   "dias": [
+    1
+   ],
+   "probabilidad": 0.18,
+   "unaVezPartida": true,
+   "sonido": "voz"
+  },
+  {
+   "id": "m_via_mujer_maleta",
+   "variantes": [
+    "m_via_mujer_maleta"
+   ],
+   "momentos": [
+    "vuelta"
+   ],
+   "dias": [
+    2,
+    3
+   ],
+   "probabilidad": 0.12,
+   "unaVezPartida": true,
+   "sonido": "voz"
+  },
+  {
+   "id": "m_via_corzo_abierto",
+   "variantes": [
+    "m_via_corzo_abierto"
+   ],
+   "momentos": [
+    "ida",
+    "vuelta"
+   ],
+   "dias": [
+    2,
+    3
+   ],
+   "probabilidad": 0.12,
+   "unaVezPartida": true,
+   "sonido": "bulto"
+  },
+  {
+   "id": "m_via_niebla_parada",
+   "variantes": [
+    "m_via_niebla_parada"
+   ],
+   "momentos": [
+    "ida",
+    "vuelta"
+   ],
+   "dias": [
+    2,
+    3
+   ],
+   "condiciones": [
+    "niebla>=2"
+   ],
+   "probabilidad": 0.15,
+   "porNiebla": 0.05,
+   "unaVezPartida": true,
+   "sonido": "bulto"
   }
  ],
  "frases": [

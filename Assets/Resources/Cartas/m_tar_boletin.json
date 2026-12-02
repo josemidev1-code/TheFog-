@@ -1,0 +1,48 @@
+{
+  "id": "m_tar_boletin",
+  "tipo": "radio",
+  "titulo": "Boletín del Gobierno Civil",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La radio corta la música para un boletín. Una voz de locutor de los de antes: «Se recomienda a los vecinos de la comarca no abandonar sus domicilios salvo causa justificada.»\n\nNo dice de qué.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Esperar a que lo repitan",
+      "condiciones": [],
+      "efectos": [
+        "bandera:oyo_boletin"
+      ],
+      "resultado": "Lo repiten tres veces, palabra por palabra. Entre medias, una sardana.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apagar",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "«Causa justificada.» Miro alrededor, buscando una.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Sintonía, voz de locutor, sardana.",
+  "ambiente": "La radio en la repisa.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_tar_boletin",
+  "variantes": []
+}

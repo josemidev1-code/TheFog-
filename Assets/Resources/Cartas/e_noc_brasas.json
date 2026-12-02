@@ -1,0 +1,51 @@
+{
+  "id": "e_noc_brasas",
+  "tipo": "casa",
+  "titulo": "Avivar o ahorrar",
+  "tipoDecision": "recursos",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [
+    "recurso:lena>=2"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La estufa baja. Si echo dos troncos, estaremos calientes hasta el alba. Si echo uno, a las cuatro hará frío.\n\nEl montón de leña es más pequeño de lo que era el lunes.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Echar dos",
+      "condiciones": [],
+      "efectos": [
+        "recurso:lena-1",
+        "medida:animo+1"
+      ],
+      "resultado": "La chapa se pone roja. Me duermo con la cara caliente.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Echar uno y abrigarme",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Me pongo la chaqueta encima de la manta. A las cuatro me despierta el frío, puntual.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El tiro de la estufa.",
+  "ambiente": "La boca de la estufa; las brasas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_noc_brasas",
+  "variantes": []
+}

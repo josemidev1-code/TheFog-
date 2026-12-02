@@ -1,0 +1,49 @@
+{
+  "id": "m_via_mujer_maleta",
+  "tipo": "exterior",
+  "titulo": "La mujer de la maleta",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "En el negro: freno. Por la ventanilla, una voz de mujer, muy educada. Va a Valdara, a pie, con una maleta. Que no, que no hace falta que la lleve.\n\nLa carretera va hacia el otro lado.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Insistir en llevarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:insistio_maleta"
+      ],
+      "resultado": "«No, gracias, de verdad.» La oigo alejarse. Los tacones suenan en el asfalto mucho después de que ya debería estar lejos.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Arranco. Por el retrovisor no hay nada que ver: negro.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Tacones en asfalto; una voz amable.",
+  "ambiente": "Negro.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_via_mujer_maleta",
+  "variantes": []
+}

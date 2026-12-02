@@ -1,0 +1,63 @@
+{
+  "id": "m_man_perro_solo",
+  "tipo": "exterior",
+  "titulo": "El perro de Tomás",
+  "tipoDecision": "confianza",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "bandera:tomas_fuera|vecino:tomas:ido|bandera:perro_dejado|bandera:perro_suelto"
+  ],
+  "peso": 6,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El perro de Tomás está sentado en el porche, solo, sin collar. Me mira como si hubiéramos quedado.\n\nTomás no va a ningún sitio sin ese perro.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Dejarle entrar y darle algo",
+      "condiciones": [],
+      "efectos": [
+        "recurso:comida-1",
+        "bandera:perro_en_casa"
+      ],
+      "resultado": "Se come lo que le doy sin masticar y se tumba junto a la estufa como si fuera suya.",
+      "abre": "m_noc_perro_pared",
+      "retraso": 0
+    },
+    {
+      "texto": "Darle agua y que se vaya",
+      "condiciones": [],
+      "efectos": [
+        "bandera:perro_agua_porche"
+      ],
+      "resultado": "Bebe todo el cuenco. Se queda en el porche, mirando hacia el pueblo, hasta la tarde.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Espantarlo",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo-1"
+      ],
+      "resultado": "Se va al monte, despacio, mirando atrás.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Jadeo de perro.",
+  "ambiente": "Porche; el perro canela; las orejas atentas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_man_perro_solo. Cadena del perro: m_man_perro_solo → m_noc_perro_pared → f_mad_perro",
+  "variantes": []
+}

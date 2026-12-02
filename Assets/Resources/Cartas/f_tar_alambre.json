@@ -1,0 +1,52 @@
+{
+  "id": "f_tar_alambre",
+  "tipo": "exterior",
+  "titulo": "El alambre",
+  "tipoDecision": "confianza",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La llave del manantial vuelve a estar cerrada. El mismo alambre, más vueltas. Y, colgada del alambre, una medalla de la Virgen del Carmen.\n\nLa de los mineros.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Quitar el alambre y la medalla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:quito_medalla",
+        "medida:exposicion+1"
+      ],
+      "resultado": "Abro. Me guardo la medalla. Esa noche, el agua sale clara y fría y sabe a hierro.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlo cerrado",
+      "condiciones": [],
+      "efectos": [
+        "recurso:lena-1"
+      ],
+      "resultado": "Si alguien quiere que el agua no baje, tendrá sus razones. Vuelvo a fundir escarcha.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El agua quieta.",
+  "ambiente": "El manantial; el alambre; la medalla.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_tar_alambre",
+  "variantes": []
+}

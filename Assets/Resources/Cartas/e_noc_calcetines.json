@@ -1,0 +1,49 @@
+{
+  "id": "e_noc_calcetines",
+  "tipo": "casa",
+  "titulo": "Calcetines",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Pongo los calcetines mojados a secar en la barra de la estufa. El vapor huele a lana y a pies.\n\nEs lo más doméstico que he hecho desde que llegué.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Darles la vuelta cada rato",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1"
+      ],
+      "resultado": "Por la mañana están tiesos y calientes. Me los pongo como si fueran un regalo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Olvidarlos",
+      "condiciones": [],
+      "efectos": [
+        "bandera:calcetin_quemado"
+      ],
+      "resultado": "Huele a quemado a medianoche. Uno tiene un agujero con el borde negro.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El chisporroteo de la lana húmeda.",
+  "ambiente": "La barra de la estufa; dos calcetines grises.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_noc_calcetines",
+  "variantes": []
+}

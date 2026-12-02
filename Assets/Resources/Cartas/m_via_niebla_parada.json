@@ -1,0 +1,51 @@
+{
+  "id": "m_via_niebla_parada",
+  "tipo": "exterior",
+  "titulo": "Niebla en la curva",
+  "tipoDecision": "dilema",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "En el negro: la furgoneta va cada vez más despacio. La niebla es tan espesa que no se ve el capó, dice el ruido: el motor casi al ralentí, el limpiaparabrisas a tope.\n\nParo.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Esperar a que levante",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1"
+      ],
+      "resultado": "Veinte minutos con el motor en marcha. Algo roza el costado de la furgoneta, de delante a atrás, despacio. La niebla levanta. Sigo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir a ciegas",
+      "condiciones": [],
+      "efectos": [
+        "bandera:conduce_ciego"
+      ],
+      "resultado": "Asomo la cabeza por la ventanilla para ver la raya. Llego. No sé cómo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Limpiaparabrisas, motor bajo, un roce largo en la chapa.",
+  "ambiente": "Negro.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_via_niebla_parada",
+  "variantes": []
+}

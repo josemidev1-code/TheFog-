@@ -1,0 +1,53 @@
+{
+  "id": "e_mad_frio",
+  "tipo": "casa",
+  "titulo": "La estufa apagada",
+  "tipoDecision": "recursos",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "recurso:lena>=1"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Me despierta el frío. La estufa se ha apagado del todo. El aliento me sale blanco dentro de casa.\n\nSon las cinco. Falta una hora para el alba.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Encenderla otra vez",
+      "condiciones": [],
+      "efectos": [
+        "recurso:lena-1"
+      ],
+      "resultado": "Tardo veinte minutos y tres cerillas. Cuando prende, me quedo en cuclillas delante, como un perro.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Aguantar con todas las mantas",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Me echo encima todo lo que hay. A las seis no siento los pies.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Silencio frío.",
+  "ambiente": "La estufa negra; la escarcha por dentro del cristal.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_mad_frio",
+  "variantes": []
+}

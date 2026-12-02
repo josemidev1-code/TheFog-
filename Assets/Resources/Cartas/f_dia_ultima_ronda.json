@@ -1,0 +1,57 @@
+{
+  "id": "f_dia_ultima_ronda",
+  "tipo": "exterior",
+  "titulo": "La última ronda",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El dueño del bar ha abierto con la persiana a medias. Dentro hay cuatro hombres y una botella de orujo. Me ve en la puerta.\n\n«Pasa, el de la torre. Invita la casa. Por si acaso.»",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:ayudo_bar"
+      ],
+      "texto": "«El que me ayudó con los cristales», le dice a los otros. Me sirve el primero y el más lleno."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Entrar y beber",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "medida:pueblo+1",
+        "bandera:ultima_ronda"
+      ],
+      "resultado": "Brindamos sin decir por qué. Uno empieza a cantar una jota y se para a la mitad. Nadie la termina.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dar las gracias y seguir",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "«Tú te lo pierdes», dice. Baja la persiana del todo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Vasos; una jota a medias.",
+  "ambiente": "Bar en penumbra; persiana a media altura.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_dia_ultima_ronda",
+  "variantes": []
+}

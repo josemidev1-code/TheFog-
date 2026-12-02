@@ -1,0 +1,58 @@
+{
+  "id": "f_noc_organo",
+  "tipo": "exterior",
+  "titulo": "El órgano",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "niebla>=2"
+  ],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "A medianoche, desde el valle, se oye un órgano. Una música de iglesia, larga, llena de notas bajas.\n\nLa iglesia de Valdara no tiene órgano. Tiene un armonio que no funciona desde el setenta y nueve.",
+  "matices": [
+    {
+      "condiciones": [
+        "rasgo:radio_noche==verbena"
+      ],
+      "texto": "Es el mismo pasodoble de la radio. Tocado muy despacio, como un funeral."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Salir al porche a escuchar",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:oyo_organo"
+      ],
+      "resultado": "Dura lo que dura una misa. Al acabar, aplausos, muy pocos, como en la emisora. Luego, nada.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Cerrar los postigos",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Con los postigos cerrados se sigue oyendo. Más bajo. Más cerca.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Órgano lejano, notas graves.",
+  "ambiente": "Porche; el valle negro.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_noc_organo",
+  "variantes": []
+}

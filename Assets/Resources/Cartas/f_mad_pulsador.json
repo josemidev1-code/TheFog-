@@ -1,0 +1,53 @@
+{
+  "id": "f_mad_pulsador",
+  "tipo": "radio",
+  "titulo": "La luz del pulsador",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "!bandera:torre_sin_corriente"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En la emisora parpadea la luz roja del pulsador de llamada. Alguien quiere hablar por el canal.\n\nA las cuatro de la madrugada.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Contestar",
+      "condiciones": [],
+      "efectos": [
+        "bandera:contesto_pulsador"
+      ],
+      "resultado": "Solo respiración. Larga. Luego, una voz de mujer, muy cerca del micrófono: «¿Sigue ahí?» Y se corta.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Desenchufar la emisora",
+      "condiciones": [],
+      "efectos": [
+        "bandera:desenchufo_emisora"
+      ],
+      "resultado": "La luz se apaga. La de la torre, no.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El zumbido de la emisora; una respiración.",
+  "ambiente": "La luz roja parpadeando en la oscuridad.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_mad_pulsador",
+  "variantes": []
+}

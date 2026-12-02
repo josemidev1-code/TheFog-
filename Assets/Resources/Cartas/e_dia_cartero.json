@@ -1,0 +1,53 @@
+{
+  "id": "e_dia_cartero",
+  "tipo": "personaje",
+  "titulo": "El cartero",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El cartero está sentado en el poyo de correos, con la cartera vacía en las rodillas.\n\n«No hay correo. Ni entra ni sale. El puente.»",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Preguntar cuándo abren",
+      "condiciones": [],
+      "efectos": [
+        "bandera:hablo_cartero"
+      ],
+      "resultado": "«Dicen que el lunes. Dijeron el martes que el miércoles.» Escupe a un lado.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Darle la carta por si acaso",
+      "condiciones": [
+        "bandera:carta_en_bolsillo",
+        "!bandera:carta_sale"
+      ],
+      "efectos": [
+        "bandera:carta_al_cartero"
+      ],
+      "resultado": "La mira, la gira, ve la dirección de Zamora. «La guardo yo. En cuanto abran.» La mete en la cartera vacía.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada en la plaza. Un perro.",
+  "ambiente": "Fachada de correos; el buzón amarillo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_dia_cartero. carta_al_cartero: otra forma de que la carta salga, sin cambiar la línea del cierre (que sigue leyendo carta_sale)",
+  "variantes": []
+}

@@ -1,0 +1,47 @@
+{
+  "id": "e_tar_prismaticos",
+  "tipo": "exterior",
+  "titulo": "La columna",
+  "tipoDecision": "identidad",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Desde la barandilla de la torre, con los prismáticos: sobre la mina sigue habiendo una columna de polvo, quieta, como pintada en el cielo.\n\nUn día y medio después. El polvo no se queda quieto un día y medio.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Apuntarlo en el parte con hora",
+      "condiciones": [],
+      "efectos": [
+        "bandera:parte_columna"
+      ],
+      "resultado": "«16:40. Columna de polvo persistente sobre la explotación. Sin dispersión.» Lo leo tres veces. No sé a quién se lo mando.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Bajar los prismáticos",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "A simple vista no se ve. Solo se ve si se mira.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Viento en la barandilla.",
+  "ambiente": "Monte, la boca de la mina, la columna gris.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_tar_prismaticos",
+  "variantes": []
+}

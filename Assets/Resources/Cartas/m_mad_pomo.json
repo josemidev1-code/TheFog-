@@ -1,0 +1,54 @@
+{
+  "id": "m_mad_pomo",
+  "tipo": "casa",
+  "titulo": "El pomo",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "dia>=2"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En el silencio, un ruido metálico pequeño. Miro hacia la puerta. El pomo está girando, despacio, hasta el tope.\n\nLa tranca aguanta. El pomo vuelve a su sitio, despacio también.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "No moverme",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:vio_pomo"
+      ],
+      "resultado": "No vuelve a girar. Me quedo mirándolo hasta que la luz de la ventana lo pone gris.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Decir en voz alta «¿Quién es?»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_pomo"
+      ],
+      "resultado": "Nadie contesta. Pero los pasos, al irse, son de alguien que se va despacio, sin miedo a que le oigan.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El chasquido del pestillo; nada más.",
+  "ambiente": "La puerta; el pomo de latón; la tranca.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_mad_pomo",
+  "variantes": []
+}

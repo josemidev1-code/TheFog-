@@ -1,0 +1,62 @@
+{
+  "id": "m_man_renault",
+  "tipo": "exterior",
+  "titulo": "Un Renault 12 en el camino",
+  "tipoDecision": "dilema",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En el camino de la cabaña hay un Renault 12 parado, con las ruedas en la cuneta y las llaves puestas. El depósito tiene gasolina.\n\nEn el asiento de atrás, una sillita de niño. Vacía.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Sacarle la gasolina con una goma",
+      "condiciones": [],
+      "efectos": [
+        "recurso:gasolina+1",
+        "bandera:robo_gasolina_r12"
+      ],
+      "resultado": "Me llevo la boca de gasolina en el primer sorbo. Lleno medio bidón. Nadie viene.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlo como está",
+      "condiciones": [],
+      "efectos": [
+        "bandera:dejo_r12"
+      ],
+      "resultado": "Cierro la puerta. Dejo las llaves puestas, por si vuelven. Me llevo la sillita de la cabeza todo el día.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Buscar a alguien por el monte",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:busco_r12"
+      ],
+      "resultado": "Grito un rato. Solo me contesta el eco. En una zarza hay un guante pequeño, de lana roja.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El monte. Un cuervo.",
+  "ambiente": "Camino de tierra; el coche beige; la sillita.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_man_renault. busco_r12 lo lee f_dia_guante",
+  "variantes": []
+}

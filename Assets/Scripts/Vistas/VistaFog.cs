@@ -96,6 +96,9 @@ namespace TheFog.Vistas
     {
         static VistaFog instancia;
         public static bool Abierta { get { return instancia != null && instancia.abierta; } }
+        /// <summary>Coordinador, 2/12/2026: la vista ocupa la pantalla (abierta o todavía fundiéndose). Mientras, nadie más
+        /// pinta texto: ni el HUD del bosque (pensamientos, subtítulos, misión, rótulos) ni las hojas del escritorio.</summary>
+        public static bool Visible { get { return instancia != null && (instancia.abierta || instancia.alfa > 0.003f); } }
 
         PeticionVista actual;
         Func<int, PeticionVista> girar;
@@ -153,6 +156,9 @@ namespace TheFog.Vistas
 
         void Empezar(PeticionVista p, Func<int, PeticionVista> g, Action c)
         {
+            // Coordinador, 2/12/2026: una sola pantalla a la vez. Si había un papel, el diario o la tele vieja abiertos, se
+            // cierran antes (sus textos se solapaban con los de la vista).
+            PantallaUnica.CerrarOtras(this);
             if (abierta && actual != null) Soltar(actual);
             girar = g; alCerrar = c;
             abierta = true; cerrando = false;

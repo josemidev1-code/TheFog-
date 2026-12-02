@@ -1,0 +1,57 @@
+{
+  "id": "e_man_hormigas",
+  "tipo": "casa",
+  "titulo": "Hormigas en noviembre",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Una fila de hormigas entra por la rendija del zócalo y cruza el suelo del cuartel en diagonal. En noviembre no hay hormigas.\n\nVan todas al mismo rincón: el que da al monte.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Seguir la fila",
+      "condiciones": [],
+      "efectos": [
+        "bandera:siguio_hormigas"
+      ],
+      "resultado": "En el rincón no hay comida, ni agua, ni nada. Se amontonan contra la pared, quietas, como si escucharan.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Echar agua caliente",
+      "condiciones": [],
+      "efectos": [
+        "recurso:lena-1"
+      ],
+      "resultado": "Echo un cazo de agua hirviendo. La fila se deshace. Al rato, otra fila, por otro sitio, al mismo rincón.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlas",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Que vayan donde quieran. Yo también me iría.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada.",
+  "ambiente": "Tablas del suelo; el hilo negro de las hormigas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_man_hormigas",
+  "variantes": []
+}

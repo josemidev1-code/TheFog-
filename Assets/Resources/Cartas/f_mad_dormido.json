@@ -1,0 +1,98 @@
+{
+  "id": "f_mad_dormido",
+  "tipo": "personaje",
+  "titulo": "Habla dormido",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "dentro:alguien>=1"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Uno de los de dentro habla en sueños. Murmullos sin sentido, luego, de golpe, una frase entera, muy clara.\n\nNo es su voz de siempre.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Escuchar",
+      "condiciones": [],
+      "efectos": [
+        "bandera:escucho_dormido"
+      ],
+      "resultado": "Repite la frase tres veces y se calla. Se da la vuelta. Ronca.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Despertarle",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo-1"
+      ],
+      "resultado": "Abre los ojos de golpe y me mira como si no supiera quién soy. Luego sí. «¿Qué?» No le digo nada.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Murmullo; una frase clara; ronquido.",
+  "ambiente": "Cuartel a oscuras.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_mad_dormido. Variante de Pilar infectada: canon (GUION_MAESTRO §3, p_elegido: «un infectado que le llama Danielito»)",
+  "variantes": [
+    {
+      "condiciones": [
+        "vecino:matias:dentro&vecino:matias==infectado"
+      ],
+      "texto": "Matías habla en sueños. Murmullos, y luego, muy claro, con voz de capataz: «Nos dijeron que no bajáramos.»\n\nUna y otra vez. Como si alguien se lo dijera a él y él lo repitiera.",
+      "matices": []
+    },
+    {
+      "condiciones": [
+        "vecino:remedios:dentro&vecino:remedios==infectado"
+      ],
+      "texto": "Remedios habla en sueños. «Anselmo, que te subo la cena. Anselmo. Que se enfría.»\n\nSe sienta en el catre, con los ojos cerrados, y estira los brazos como quien lleva una bandeja.",
+      "matices": []
+    },
+    {
+      "condiciones": [
+        "vecino:pilar:dentro&vecino:pilar==infectado"
+      ],
+      "texto": "Pilar habla en sueños, con una voz que no es la suya, más vieja, más cariñosa: «Danielito. Danielito, ven.»\n\nNadie me ha llamado así desde que murió mi abuelo.",
+      "matices": [],
+      "opciones": [
+        {
+          "texto": "Escuchar",
+          "condiciones": [],
+          "efectos": [
+            "pieza:p_elegido",
+            "bandera:oyo_danielito"
+          ],
+          "resultado": "«Danielito, que la plaza es tuya. Que ya lo he arreglado.» Se calla. Me quedo despierto hasta el alba.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "Taparme los oídos",
+          "condiciones": [],
+          "efectos": [
+            "medida:animo-1"
+          ],
+          "resultado": "La oigo igual. La oigo dentro.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    }
+  ]
+}
