@@ -65,6 +65,8 @@ namespace TheFog.Infectados
         {
             var c = Uno(l);
             if (c == null || fuente == null) return;
+            // Hilo mezcla: como mucho cuatro sonidos de este cazador encima (apoyos a la carrera + ropa + respiración).
+            if (!TheFog.Sonido.Mezcla.Cabe("cazador" + GetInstanceID(), 4, TheFog.Sonido.Mezcla.Duracion(c, tono))) return;
             fuente.pitch = tono;
             fuente.PlayOneShot(c, volumen);
         }
@@ -89,7 +91,7 @@ namespace TheFog.Infectados
             {
                 if (e == EstadoCazador.Mirada) TheFog.Sonido.Silencio.HuecoAntes(2f, "mirada");     // Hilo sonido: el hueco antes de la carrera
                 if (anterior == EstadoCazador.Mirada || e == EstadoCazador.Normal) TheFog.Sonido.Silencio.SoltarHueco();
-                if (e == EstadoCazador.Mirada || e == EstadoCazador.Alcanzado) fuente.Stop();     // silencio
+                if (e == EstadoCazador.Mirada || e == EstadoCazador.Alcanzado) TheFog.Sonido.Mezcla.Soltar(fuente, TheFog.Sonido.Mezcla.Seco);     // silencio (Hilo mezcla: 40 ms, sin clic)
                 if (e == EstadoCazador.Carrera) { Suena(ropa, 0.8f); proxApoyo = 0.12f; apoyoEnGrupo = 0; }
                 if (e == EstadoCazador.Retrocede) Suena(retroceso, 0.7f);
                 anterior = e;

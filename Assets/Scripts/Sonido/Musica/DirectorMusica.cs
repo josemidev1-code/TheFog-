@@ -165,7 +165,7 @@ namespace TheFog.Sonido
                 var c = Clip(id);
                 if (c == null) { Debug.Log("[Música] No hay «" + id + "» en Resources/" + Datos.carpeta + ": el momento sigue sin esa pista."); return false; }
                 PrepararContada();
-                contada.Stop();
+                Mezcla.Soltar(contada, Mezcla.Musica);     // Hilo mezcla: si sonaba otro momento contado, se funde
                 contada.clip = c;
                 contada.loop = false;
                 contada.volume = 0f;
@@ -479,7 +479,7 @@ namespace TheFog.Sonido
         void Arrancar(OrdenMusica o)
         {
             var f = fuentes[o.voz];
-            f.Stop();
+            Mezcla.Soltar(f, Mezcla.Musica);     // Hilo mezcla: el tema anterior de esta voz se funde
             f.volume = 0f;
             f.pitch = 1f;
             var c = Clip(o.tema);
@@ -498,7 +498,7 @@ namespace TheFog.Sonido
                 var voz = nucleo.Voces[v];
                 var f = fuentes[v];
                 if (f == null) continue;
-                if (voz.tema == null) { if (f.isPlaying) f.Stop(); f.volume = 0f; continue; }
+                if (voz.tema == null) { if (f.isPlaying) Mezcla.Soltar(f, Mezcla.Bucle); f.volume = 0f; continue; }   // Hilo mezcla
                 f.volume = Mathf.Clamp01(voz.volumen * vm);
                 f.pitch = Mathf.Clamp(voz.tono, 0.8f, 1.2f);
                 filtros[v].cutoffFrequency = Mathf.Clamp(voz.corte, 100f, 22000f);

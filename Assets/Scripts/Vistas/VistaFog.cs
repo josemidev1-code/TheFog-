@@ -150,9 +150,11 @@ namespace TheFog.Vistas
             fuenteBucle.playOnAwake = false; fuenteBucle.loop = true; fuenteBucle.spatialBlend = 0f;
             fuenteGolpe = gameObject.AddComponent<AudioSource>();
             fuenteGolpe.playOnAwake = false; fuenteGolpe.spatialBlend = 0f;
+            fuenteBucle.priority = TheFog.Sonido.Mezcla.Prioridad.Voz;     // Hilo mezcla: la voz de la tele de la vista
+            fuenteGolpe.priority = TheFog.Sonido.Mezcla.Prioridad.Susto;
         }
 
-        void OnDestroy() { if (instancia == this) instancia = null; Soltar(actual); }
+        void OnDestroy() { if (instancia == this) { instancia = null; TheFog.Sonido.Mezcla.FueraDeVista(); } Soltar(actual); }
 
         void Empezar(PeticionVista p, Func<int, PeticionVista> g, Action c)
         {
@@ -249,11 +251,14 @@ namespace TheFog.Vistas
             if (p.bucle != bucleSonando)
             {
                 bucleSonando = p.bucle;
-                fuenteBucle.Stop();
+                // Hilo mezcla: cambiar de canal o de vista funde el bucle anterior (40 ms: sigue siendo un corte, sin clic).
+                TheFog.Sonido.Mezcla.Soltar(fuenteBucle, TheFog.Sonido.Mezcla.Seco);
                 var clip = Clip(p.bucle);
                 if (clip != null) { fuenteBucle.clip = clip; fuenteBucle.volume = Mathf.Clamp01(p.volumenBucle); fuenteBucle.Play(); }
             }
             else if (fuenteBucle.isPlaying) fuenteBucle.volume = Mathf.Clamp01(p.volumenBucle);
+            // Hilo mezcla: lo que suena aquí no suena a la vez en el mundo (la tele de la casa, el viento interior).
+            TheFog.Sonido.Mezcla.EnVista(fuenteBucle.isPlaying ? p.bucle : null, p.tele);
             var g = Clip(p.golpe);
             if (g != null) fuenteGolpe.PlayOneShot(g, Mathf.Clamp01(p.volumenGolpe));
         }
@@ -287,7 +292,8 @@ namespace TheFog.Vistas
                 if (alfa <= 0f)
                 {
                     abierta = false; cerrando = false;
-                    fuenteBucle.Stop();
+                    fuenteBucle.Stop();                                   // ya está a volumen 0: el fundido de cierre lo bajó
+                    TheFog.Sonido.Mezcla.FueraDeVista();                  // Hilo mezcla: el mundo vuelve a sonar entero
                     Soltar(actual);
                     var c = alCerrar; alCerrar = null; girar = null;
                     try { if (c != null) c(); } catch (Exception ex) { Debug.LogWarning("[Vistas] Al cerrar la vista: " + ex); }

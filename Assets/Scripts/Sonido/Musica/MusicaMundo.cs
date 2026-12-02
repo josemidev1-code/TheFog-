@@ -140,7 +140,7 @@ namespace TheFog.Sonido
             bool vieja = aparato == "abuelo";
             foreach (var f in new[] { cancion, estatica })
             {
-                f.Stop();
+                Mezcla.Soltar(f, Mezcla.Efecto);     // Hilo mezcla: otra emisora u otro aparato: lo de antes se funde, sin clic
                 f.spatialBlend = espacial ? 1f : 0f;
                 f.maxDistance = Mathf.Max(2f, k.barAlcance);
                 f.panStereo = furgo ? k.furgonetaPaneo : 0f;
@@ -183,7 +183,7 @@ namespace TheFog.Sonido
 
         void Callar()
         {
-            cancion.Stop(); estatica.Stop();
+            Mezcla.Soltar(cancion, Mezcla.Efecto); Mezcla.Soltar(estatica, Mezcla.Efecto);   // Hilo mezcla
             cancion.volume = 0f; estatica.volume = 0f;
             aparato = null; plan = null; audible = false; abueloSonando = false;
         }

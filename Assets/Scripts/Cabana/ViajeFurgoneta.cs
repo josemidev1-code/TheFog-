@@ -278,7 +278,7 @@ namespace TheFog.Cabana
                     if (!v.fuente.isPlaying) v.sonido = null;
                     continue;
                 }
-                if (t >= s.fin) { v.fuente.Stop(); v.sonido = null; continue; }
+                if (t >= s.fin) { TheFog.Sonido.Mezcla.Soltar(v.fuente, TheFog.Sonido.Mezcla.Efecto); v.sonido = null; continue; }   // Hilo mezcla: sin clic al llegar a su fin
                 float vol, tono, pan;
                 s.En(t, out vol, out tono, out pan);
                 float entra = s.entra > 0f ? Mathf.Clamp01((t - s.inicio) / s.entra) : 1f;
@@ -312,7 +312,7 @@ namespace TheFog.Cabana
 
         void CallarTodo()
         {
-            foreach (var v in voces) { v.fuente.Stop(); v.sonido = null; }
+            foreach (var v in voces) { TheFog.Sonido.Mezcla.Soltar(v.fuente, TheFog.Sonido.Mezcla.Bucle); v.sonido = null; }   // Hilo mezcla: lo que quedaba se funde
             senales.Clear();
         }
 

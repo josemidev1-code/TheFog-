@@ -396,7 +396,7 @@ namespace TheFog.Infectados
         void Secuencia(IEnumerator s)
         {
             if (secuenciaCasa != null) StopCoroutine(secuenciaCasa);
-            if (fuenteCasa != null) fuenteCasa.Stop();
+            if (fuenteCasa != null) TheFog.Sonido.Mezcla.Soltar(fuenteCasa, TheFog.Sonido.Mezcla.Efecto);   // Hilo mezcla: sin clic
             secuenciaCasa = s != null && sonidosDeLasCartas ? StartCoroutine(s) : null;
         }
 

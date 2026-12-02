@@ -152,7 +152,9 @@ namespace TheFog.Sonido
                 }
                 if (k < 0) return;
                 var f = voces[k];
-                f.Stop();
+                // Hilo mezcla: si las diez voces están ocupadas (fauna, director de silencio, pueblo) se roba la más antigua,
+                // pero se funde en 80 ms en vez de cortarla a media llamada.
+                Mezcla.Soltar(f, Mezcla.Efecto);
                 f.transform.position = donde;
                 f.maxDistance = Mathf.Max(alcance, 2f);
                 f.pitch = Mathf.Clamp(tono, 0.3f, 2f);
@@ -337,6 +339,7 @@ namespace TheFog.Sonido
 
             capa2D = Plana("Capa pisada");
             ropa2D = Plana("Capa ropa");
+            capa2D.priority = ropa2D.priority = Mezcla.Prioridad.Detalle;   // Hilo mezcla: lo primero que se pierde si faltan voces
             ropa2D.reverbZoneMix = 0.5f;                     // la ropa está pegada al cuerpo: poca sala
 
             try { DirectorSilencio.Asegurar(this); }         // Hilo sonido y silencio: el director, al lado de la capa
@@ -359,6 +362,7 @@ namespace TheFog.Sonido
             var f = go.AddComponent<AudioSource>();
             f.playOnAwake = false; f.loop = enBucle; f.spatialBlend = 1f; f.dopplerLevel = 0f; f.spread = 0f;
             f.rolloffMode = AudioRolloffMode.Linear; f.minDistance = 1.5f; f.maxDistance = 20f;
+            f.priority = enBucle ? Mezcla.Prioridad.Lecho : Mezcla.Prioridad.Efecto3D;   // Hilo mezcla
             go.AddComponent<AudioLowPassFilter>().cutoffFrequency = 22000f;
             return f;
         }
@@ -528,7 +532,7 @@ namespace TheFog.Sonido
         {
             // 1) Peso y cola: el golpe sintetizado bajo la pisada grabada. Tono propio, nunca el mismo dos veces.
             var pesada = banco.Uno(CarpetaPasos, PrefijoPesado(s));
-            if (pesada != null && capa2D != null)
+            if (pesada != null && capa2D != null && Mezcla.Cabe("capa_pesada", 2, Mezcla.Duracion(pesada)))   // Hilo mezcla: al correr no se amontonan
             {
                 capa2D.pitch = Random.Range(0.9f, 1.03f);
                 capa2D.PlayOneShot(pesada, Mathf.Clamp01(volumen * mezclaPesada * Random.Range(0.8f, 1.1f)));
@@ -541,7 +545,7 @@ namespace TheFog.Sonido
                 var c = banco.Uno(CarpetaRopa, humeda ? "ropa_humeda" : "roce");
                 float vol = volRopa * Random.Range(0.55f, 1f) * (humeda ? 1.2f : 1f);
                 float tono = Random.Range(0.88f, 1.12f);
-                if (c != null) Pendiente(Random.Range(0.02f, 0.12f), () => { if (ropa2D != null) { ropa2D.pitch = tono; ropa2D.PlayOneShot(c, Mathf.Clamp01(vol)); } });
+                if (c != null && Mezcla.Cabe("ropa", 2, Mezcla.Duracion(c, tono))) Pendiente(Random.Range(0.02f, 0.12f), () => { if (ropa2D != null) { ropa2D.pitch = tono; ropa2D.PlayOneShot(c, Mathf.Clamp01(vol)); } });
             }
 
             // 3) Crujido de la estructura: solo en tablas o chapa, espaciado, en un punto de la sala (no en los pies).
