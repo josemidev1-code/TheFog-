@@ -122,6 +122,24 @@ namespace TheFog.Menu
         // Al moverse por las opciones (teclado, mando o ratón al entrar en una opción nueva): un «blip» seco y grave del
         // altavoz interno, de 30–60 ms, con una variación mínima de tono. seleccionRecurso vacío: generado por código.
         public string seleccionRecurso = "";
+
+        // Coordinador, 2/12/2026 (Josemi: «que suene como un ordenador real»): el ordenador es un PC de 1987 (Amstrad
+        // PC1512). Teclado: cada tecla suena como una tecla de muelle (varias tomas, una al azar); INTRO, la tecla grande.
+        // Ratón: el clic del botón; al moverlo, la bola rodando (sube con la velocidad; quieto no suena). Al empezar
+        // partida, la disquetera. Los genera tools/menu/sonidos_ordenador.py. Si faltan, se usa lo de antes.
+        public string[] teclaRecursos = new string[0];
+        public string[] enterRecursos = new string[0];
+        public string[] ratonClicRecursos = new string[0];
+        public string ratonRodarRecurso = "";
+        public string disqueteraRecurso = "";
+        public float teclaOrdenadorVolumen = 0.3f;
+        public float enterVolumen = 0.36f;
+        public float ratonClicVolumen = 0.3f;
+        public float ratonRodarVolumen = 0.05f;
+        public float ratonRodarVelocidad = 900f;     // píxeles por segundo a los que la bola suena entera
+        public float disqueteraVolumen = 0.22f;
+        public float variacionTono = 0.04f;          // ± en el tono de cada toma
+        public bool blipAlPasarRaton = false;        // el «blip» del altavoz al pasar el ratón (un PC real no suena)
         public float seleccionVolumen = 0.07f;
         public float seleccionFrecuencia = 240f;
         public float seleccionDuracion = 0.045f;

@@ -198,3 +198,35 @@ Sin tocar: `IEstadoPartida`, la pausa (`MenuPausa`, `PantallasMenuPausa`, `Fondo
    Screams, esa línea se quita.
 2. «with the participation of» está en inglés porque así lo escribió Josemi (como «GAME BY» del logo); en los créditos
    del menú va en castellano. Confirmar.
+
+## Sonidos del ordenador rehechos (coordinador, 2/12/2026)
+
+Josemi: «los sonidos del ordenador no suenan como un ordenador real; si el jugador acepta con INTRO, que suene la tecla;
+si hace clic con el ratón, que suene el ratón».
+
+- **El ordenador es un PC de 1987 de los que había en España: un Amstrad PC1512** (el compatible que más se vendió en
+  Europa; ratón de dos botones de serie, monitor CGA de 15,7 kHz con la fuente dentro, disquetera de 5¼", solo altavoz
+  interno). De ahí salen los sonidos, construidos a partir de lo que hace físicamente cada pieza
+  (`tools/menu/sonidos_ordenador.py`, semilla fija; salida en `Assets/Resources/Audio/Menu/Ordenador/`):
+  - `tecla_1…6`: tecla de muelle de recorrido completo (familia del Model M): el muelle que se dobla con su «ping»,
+    el golpe contra la placa y la subida. **Teclado (W/S/flechas/ESC) → tecla.**
+  - `enter_1…3`: la INTRO grande en L de los teclados españoles, con el alambre estabilizador. **Aceptar con teclado → INTRO.**
+  - `raton_clic_1…4`: microinterruptor del botón (pulsar y soltar). **Aceptar o cambiar un ajuste con el ratón → clic.**
+  - `raton_rodar_bucle`: la bola de goma rodando; sube con la velocidad del ratón y quieto no suena. **Pasar el puntero
+    por una opción ya no pita** (un PC real no hace ruido): el «blip» se puede volver a poner con `blipAlPasarRaton`.
+  - `crt_encendido`: relé, desmagnetizado a 50 Hz (red española), chasquido de alta tensión y el pitido del fly-back.
+    Sustituye al tubo generado y a la estática.
+  - `crt_bucle`: el monitor encendido (50/100 Hz y 15,6 kHz muy bajos, siseo).
+  - `disquetera`: al empezar o continuar partida, la disquetera arranca, busca pista y lee.
+  - Fuera el pitido del altavoz al aceptar (`pitidoVolumen` 0).
+- Una toma al azar cada vez, nunca la misma seguida, con ±4 % de tono. Si faltan los archivos, suena lo de antes.
+- Código: `SonidoEscritorio` (`Origen` Teclado/Raton/Mando; `Mover`, `Aceptar`, `Volver`, `Cargando`; bola del ratón en
+  `Actualizar`), `MenuPrincipal` (de dónde viene cada acción), `DatosSonidosEscritorio` y `menu.json` (recursos y volúmenes).
+- Comprobado: `tools/menu/comprobar.sh` TODO BIEN (compila contra esbozos). **No escuchado en Unity.** Los WAV van por
+  Git LFS: se suben desde un PC con Unity (desde la nube no se puede).
+
+### Cómo probarlo en Unity
+1. Abrir `Assets/Scenes/Menu.unity` y dar a Play.
+2. Esperar los logos. Al encenderse el monitor: «ker-thunk» y zumbido que se apaga.
+3. W/S: teclas. INTRO: la tecla grande. Mover el ratón: la bola rodando, flojita. Clic: el botón del ratón.
+4. NUEVA PARTIDA: la disquetera mientras funde a negro.

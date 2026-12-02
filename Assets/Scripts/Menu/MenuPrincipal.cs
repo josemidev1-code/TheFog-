@@ -133,8 +133,16 @@ namespace TheFog.Menu
         }
 
         /// <summary>Hilo menú 2: al empezar o continuar partida, la música y el ordenador se van con el fundido.</summary>
+        /// <summary>Coordinador, 2/12/2026: de dónde viene la acción, para que suene la tecla o el ratón.</summary>
+        static SonidoEscritorio.Origen Origen(EntradaMenu e, bool conRaton)
+        {
+            if (conRaton) return SonidoEscritorio.Origen.Raton;
+            return e != null && e.usaMando ? SonidoEscritorio.Origen.Mando : SonidoEscritorio.Origen.Teclado;
+        }
+
         void Irse()
         {
+            sonido.Cargando();
             TheFog.Sonido.MusicaMenu.Salir(datos.musica.fundidoSalida);
             sonido.Apagar();
         }
@@ -185,7 +193,8 @@ namespace TheFog.Menu
             var accion = extra == Extra.AvisoLargo && aceptado ? alAceptarAviso : null;
             extra = Extra.Ninguna;
             avisoLargo = null; alAceptarAviso = null;
-            if (aceptado) sonido.Aceptar(); else sonido.Volver();
+            var o = Origen(entradaExtra, entradaExtra.clic);
+            if (aceptado) sonido.Aceptar(o); else sonido.Volver(o);
             if (accion != null) accion();
         }
 
@@ -197,7 +206,7 @@ namespace TheFog.Menu
             bool clic = entradaExtra.clic && zonaExtra.Contains(entradaExtra.raton);
             // El ratón que entra en VOLVER (créditos) o en el pie (avisos): el mismo «blip» que en el resto del menú.
             bool dentro = zonaExtra.Contains(entradaExtra.raton);
-            if (dentro && !ratonEnExtra && entradaExtra.ratonMovido) sonido.Mover();
+            if (dentro && !ratonEnExtra && entradaExtra.ratonMovido) sonido.Mover(SonidoEscritorio.Origen.Raton);
             ratonEnExtra = dentro;
             if (extra == Extra.Creditos)
             {
@@ -240,9 +249,13 @@ namespace TheFog.Menu
                 {
                     float valoresDespues = AjustesJuego.Volumen + AjustesJuego.Sensibilidad * 7f + (AjustesJuego.PantallaCompleta ? 3f : 0f) + AjustesJuego.AnchoPantalla * 0.001f
                                          + AjustesJuego.AltoPantalla * 0.0001f + AjustesJuego.Brillo * 11f + AjustesJuego.Subtitulos * 13f;
-                    if (e.aceptar || (e.clic && sobre)) sonido.Aceptar();
-                    else if (e.volver && menu.ClavePantalla != clave) sonido.Volver();
-                    else if (menu.Marcada != marcada || Mathf.Abs(valoresDespues - valores) > 0.00001f) sonido.Mover();
+                    if (e.aceptar || (e.clic && sobre)) sonido.Aceptar(Origen(e, e.clic && sobre && !e.aceptar));
+                    else if (e.volver && menu.ClavePantalla != clave) sonido.Volver(Origen(e, false));
+                    else if (menu.Marcada != marcada || Mathf.Abs(valoresDespues - valores) > 0.00001f)
+                    {
+                        if (e.clic) sonido.Aceptar(SonidoEscritorio.Origen.Raton);     // un clic que cambia un ajuste: el botón
+                        else sonido.Mover(Origen(e, e.ratonMovido && !(e.arriba || e.abajo || e.izquierda || e.derecha)));
+                    }
                 }
             }
             // El corte de tubo al cambiar de pantalla en el monitor.

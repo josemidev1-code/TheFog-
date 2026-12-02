@@ -18,6 +18,12 @@ namespace TheFog.Menu
         readonly AudioSource efectos, siseo, ventilador, zumbido, soplo, ambiente;
         AudioClip tecla, teclaFirme, pitido, tubo, estatica, chasquido, tink, seleccion;
         AudioClip[] crujidos;
+        // Coordinador, 2/12/2026: teclado y ratón de verdad.
+        public enum Origen { Teclado, Raton, Mando }
+        AudioClip[] teclas, enters, clicsRaton;
+        AudioClip disquetera;
+        readonly AudioSource rodar;
+        int ultimaToma = -1;
         bool fondoEncendido;
         float tFondo;
 
@@ -43,7 +49,13 @@ namespace TheFog.Menu
             zumbido = Fuente(dueno, true);
             soplo = Fuente(dueno, true);
             ambiente = Fuente(dueno, false);
+            rodar = Fuente(dueno, true);
             var azar = new System.Random(1987);
+            teclas = CargarVarios(d.teclaRecursos);
+            enters = CargarVarios(d.enterRecursos);
+            clicsRaton = CargarVarios(d.ratonClicRecursos);
+            disquetera = Cargar(d.disqueteraRecurso);
+            rodar.clip = Cargar(d.ratonRodarRecurso);
             tecla = Cargar(d.teclaRecurso) ?? Tecla(azar, false);
             seleccion = Cargar(d.seleccionRecurso) ?? Blip(d.seleccionFrecuencia, d.seleccionDuracion);
             teclaFirme = Cargar(d.teclaFirmeRecurso) ?? Tecla(azar, true);
@@ -68,6 +80,25 @@ namespace TheFog.Menu
             return f;
         }
 
+        static AudioClip[] CargarVarios(string[] recursos)
+        {
+            var l = new System.Collections.Generic.List<AudioClip>();
+            if (recursos != null) foreach (var r in recursos) { var c = Cargar(r); if (c != null) l.Add(c); }
+            return l.ToArray();
+        }
+
+        /// <summary>Una toma al azar, nunca la misma dos veces seguidas, con el tono variando un pelo.</summary>
+        bool Toma(AudioClip[] tomas, float volumen)
+        {
+            if (tomas == null || tomas.Length == 0) return false;
+            int i = azarAmbiente.Next(tomas.Length);
+            if (tomas.Length > 1 && i == ultimaToma) i = (i + 1) % tomas.Length;
+            ultimaToma = i;
+            float v = Mathf.Clamp(d.variacionTono, 0f, 0.2f);
+            Uno(tomas[i], volumen * (0.88f + 0.12f * (float)azarAmbiente.NextDouble()), 1f + ((float)azarAmbiente.NextDouble() * 2f - 1f) * v);
+            return true;
+        }
+
         static AudioClip Cargar(string recurso)
         {
             if (string.IsNullOrEmpty(recurso)) return null;
@@ -76,14 +107,42 @@ namespace TheFog.Menu
 
         // ------------------------------------------------------------ Qué suena
 
-        /// <summary>Al entrar en otra opción (teclado, mando o ratón): el mismo «blip» en todo el menú, con el tono variando un pelo.</summary>
-        public void Mover()
+        /// <summary>
+        /// Al entrar en otra opción. Con el teclado (o el mando), una tecla. Con el ratón no suena nada: en un PC real
+        /// pasar el puntero por encima no hace ruido; lo que se oye es la bola rodando (Actualizar). Si no están las
+        /// tomas grabadas, el «blip» de antes.
+        /// </summary>
+        public void Mover(Origen o)
         {
+            if (o == Origen.Raton)
+            {
+                if (!d.blipAlPasarRaton && rodar.clip != null) return;
+                if (!d.blipAlPasarRaton && teclas.Length > 0) return;
+            }
+            else if (Toma(teclas, d.teclaOrdenadorVolumen * (o == Origen.Mando ? 0.8f : 1f))) return;
             float v = Mathf.Clamp(d.seleccionVariacion, 0f, 0.3f);
             Uno(seleccion, d.seleccionVolumen, 1f + ((float)azarAmbiente.NextDouble() * 2f - 1f) * v);
         }
-        public void Aceptar() { Uno(teclaFirme, d.teclaFirmeVolumen, 1f); Uno(pitido, d.pitidoVolumen, 1f); }
-        public void Volver() { Uno(tecla, d.teclaFirmeVolumen * 0.85f, d.volverTono); }
+        public void Mover() { Mover(Origen.Teclado); }
+
+        /// <summary>Aceptar: con el teclado, INTRO (la tecla grande); con el ratón, el clic del botón.</summary>
+        public void Aceptar(Origen o)
+        {
+            if (o == Origen.Raton ? Toma(clicsRaton, d.ratonClicVolumen) : Toma(enters, d.enterVolumen * (o == Origen.Mando ? 0.8f : 1f))) return;
+            Uno(teclaFirme, d.teclaFirmeVolumen, 1f); Uno(pitido, d.pitidoVolumen, 1f);
+        }
+        public void Aceptar() { Aceptar(Origen.Teclado); }
+
+        /// <summary>Volver: con el teclado, ESC (una tecla normal, algo más seca); con el ratón, el clic.</summary>
+        public void Volver(Origen o)
+        {
+            if (o == Origen.Raton ? Toma(clicsRaton, d.ratonClicVolumen) : Toma(teclas, d.teclaOrdenadorVolumen)) return;
+            Uno(tecla, d.teclaFirmeVolumen * 0.85f, d.volverTono);
+        }
+        public void Volver() { Volver(Origen.Teclado); }
+
+        /// <summary>Al empezar o continuar partida: la disquetera lee.</summary>
+        public void Cargando() { Uno(disquetera, d.disqueteraVolumen, 1f); }
 
         /// <summary>Al entrar al menú: el tubo se enciende con un chasquido de estática, y empieza el fondo.</summary>
         public void Encender()
@@ -115,6 +174,17 @@ namespace TheFog.Menu
             zumbido.volume = d.zumbidoVolumen * z * k;
             zumbido.pitch = nivelAntes >= 0.4f && nivelAntes < 0.9f ? d.zumbidoTonoMediaLuz : 1f;
             soplo.volume = d.soploVolumen * envNiebla * k;
+            // La bola del ratón: suena mientras se mueve, más cuanto más deprisa; quieto, nada.
+            if (rodar.clip != null)
+            {
+                var m = UnityEngine.InputSystem.Mouse.current;
+                float vel = m != null && dt > 0f ? m.delta.ReadValue().magnitude / dt : 0f;
+                float objetivo = fondoEncendido ? d.ratonRodarVolumen * Mathf.Clamp01(vel / Mathf.Max(1f, d.ratonRodarVelocidad)) : 0f;
+                rodar.volume = Mathf.MoveTowards(rodar.volume, objetivo, dt * (objetivo > rodar.volume ? 0.6f : 0.25f));
+                rodar.pitch = 0.9f + 0.2f * Mathf.Clamp01(vel / Mathf.Max(1f, d.ratonRodarVelocidad));
+                if (rodar.volume > 0.0005f) { if (!rodar.isPlaying) { rodar.timeSamples = azarAmbiente.Next(Mathf.Max(1, rodar.clip.samples)); rodar.Play(); } }
+                else if (rodar.isPlaying) rodar.Pause();
+            }
             if (!fondoEncendido && enFrase) { enFrase = false; ambiente.Stop(); }
             if (enFrase)
             {
