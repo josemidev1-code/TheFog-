@@ -202,6 +202,8 @@ namespace TheFog.Menu
         // menú. Es el mismo espacio en el que se apuntan los rectángulos de las opciones; con Screen y Mouse.position no
         // coincidía en el editor (escala de la vista Game, pantallas con escalado de Windows) y el clic caía en la opción
         // de al lado.
+        /// <summary>Qué control produjo la última acción (para la consola del editor).</summary>
+        public string origen = "";
         public static Vector2 RatonGUI;
         public static int FotogramaGUI = -100;
         public static void ApuntarRatonGUI()
@@ -225,7 +227,7 @@ namespace TheFog.Menu
                 aceptar = k.eKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame;
                 volver = k.escapeKey.wasPressedThisFrame;
                 f8 = k.f8Key.wasPressedThisFrame;
-                if (arriba || abajo || izquierda || derecha || aceptar || volver) usaMando = false;
+                if (arriba || abajo || izquierda || derecha || aceptar || volver) { usaMando = false; origen = "teclado " + k.displayName; }
             }
             if (g != null)
             {
@@ -241,7 +243,11 @@ namespace TheFog.Menu
                     ga |= dir == 1; gb |= dir == 2; gi |= dir == 3; gd |= dir == 4;
                 }
                 bool gAcepta = g.buttonSouth.wasPressedThisFrame, gVuelve = g.buttonEast.wasPressedThisFrame || (startVuelve && g.startButton.wasPressedThisFrame);
-                if (ga || gb || gi || gd || gAcepta || gVuelve) usaMando = true;
+                if (ga || gb || gi || gd || gAcepta || gVuelve)
+                {
+                    usaMando = true;
+                    origen = "mando «" + g.displayName + "» " + (gAcepta ? "A" : gVuelve ? "B/start" : dir != 0 ? "palanca " + p : "cruceta");
+                }
                 arriba |= ga; abajo |= gb; izquierda |= gi; derecha |= gd; aceptar |= gAcepta; volver |= gVuelve;
             }
             if (m != null)
@@ -251,6 +257,7 @@ namespace TheFog.Menu
                 ratonMovido = (raton - ratonAntes).sqrMagnitude > 4f;
                 ratonAntes = raton;
                 clic = m.leftButton.wasPressedThisFrame;
+                if (clic) origen = "ratón " + m.displayName;
                 if (ratonMovido || clic) usaMando = false;
             }
         }

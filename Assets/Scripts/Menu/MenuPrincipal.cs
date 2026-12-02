@@ -279,6 +279,9 @@ namespace TheFog.Menu
                 bool ocupadoAntes = menu.Ocupado;
                 menu.Actualizar();
                 var e = menu.Entrada;
+#if UNITY_EDITOR
+                if (e.arriba || e.abajo || e.izquierda || e.derecha || e.aceptar || e.volver || e.clic) Debug.Log("[Menú] entrada: " + e.origen);
+#endif
                 if (!ocupadoAntes)
                 {
                     float valoresDespues = AjustesJuego.Volumen + AjustesJuego.Sensibilidad * 7f + (AjustesJuego.PantallaCompleta ? 3f : 0f) + AjustesJuego.AnchoPantalla * 0.001f

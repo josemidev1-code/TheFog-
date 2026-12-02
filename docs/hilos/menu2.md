@@ -201,6 +201,10 @@ Sin tocar: `IEstadoPartida`, la pausa (`MenuPausa`, `PantallasMenuPausa`, `Fondo
 
 ## Sonidos del ordenador rehechos (coordinador, 2/12/2026)
 
+> **Actualización (mismo día):** a Josemi no le convencieron los generados. Todos los de `Audio/Menu/Ordenador/` y la
+> estufa (`Audio/Real/brasas_bucle`) son ahora **grabaciones reales CC0** (procedencia en `tools/audio/FUENTES.md`).
+> El generador `tools/menu/sonidos_ordenador.py` se ha quitado. Lo de abajo sigue valiendo para el código.
+
 Josemi: «los sonidos del ordenador no suenan como un ordenador real; si el jugador acepta con INTRO, que suene la tecla;
 si hace clic con el ratón, que suene el ratón».
 
