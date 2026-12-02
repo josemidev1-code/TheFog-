@@ -1,0 +1,7310 @@
+{
+ "version": 1,
+ "nota": "Generado por tools/ventana/mundo_ventana.py (no editar a mano). Lo lee MundoVentana.cs. Coordinador, 2/12/2026: el mundo de fuera de la ventana va por horas de juego y lo que aparece se queda.",
+ "probHora": [
+  0.2,
+  0.24,
+  0.28,
+  0.3
+ ],
+ "horasAtras": 18,
+ "alcanceNiebla": [
+  500,
+  120,
+  45,
+  25,
+  12,
+  6
+ ],
+ "alcanceNocheLuz": 12,
+ "alcanceNocheSinLuz": 5,
+ "factorBrilla": 2.5,
+ "probSigue": 0.75,
+ "probRecuerdo": 0.35,
+ "horasRecuerdo": 30,
+ "sitios": [
+  {
+   "id": "cristal",
+   "dist": 0.0,
+   "nota": "en el propio cristal o el alféizar"
+  },
+  {
+   "id": "cerca",
+   "dist": 4.7,
+   "nota": "la hierba de delante de la casa, a cinco pasos, junto a la furgoneta"
+  },
+  {
+   "id": "pozo",
+   "dist": 9.6,
+   "nota": "junto al pozo, a la derecha"
+  },
+  {
+   "id": "centro",
+   "dist": 10.1,
+   "nota": "el centro de la explanada, entre la ventana y el carro"
+  },
+  {
+   "id": "arbol",
+   "dist": 11.0,
+   "nota": "el árbol seco de la izquierda (en el mapa, a once metros, el primero del cono)"
+  },
+  {
+   "id": "poste",
+   "dist": 16.0,
+   "nota": "al pie del primer poste del tendido, y el poste mismo"
+  },
+  {
+   "id": "linde",
+   "dist": 23.3,
+   "nota": "la linde del claro, al pie de los primeros árboles"
+  },
+  {
+   "id": "ramal",
+   "dist": 26.7,
+   "nota": "el ramal hacia la torre, entre el primer y el segundo poste"
+  },
+  {
+   "id": "linde_lejos",
+   "dist": 28.5,
+   "nota": "la linde por el lado del ramal"
+  },
+  {
+   "id": "monte",
+   "dist": 90.0,
+   "nota": "las lomas del fondo, por encima de los árboles"
+  },
+  {
+   "id": "torre",
+   "dist": 100.0,
+   "nota": "la torre, a lo lejos, al final del tendido"
+  }
+ ],
+ "sucesos": [
+  {
+   "id": "corzo_linde",
+   "nombre": "el corzo",
+   "faseMin": 0,
+   "faseMax": 2,
+   "horas": [
+    "manana",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.7,
+    0.35,
+    0.12
+   ],
+   "sitios": [
+    "linde",
+    "linde_lejos"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.2,
+   "unaVez": false,
+   "descanso": 8,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "corzo",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "corzo_linde_0_0",
+       "texto": "Un corzo en la linde. Hace como que no me ve. Yo hago lo mismo."
+      },
+      {
+       "id": "corzo_linde_0_1",
+       "texto": "Un corzo, quieto, con las orejas hacia la casa. Si respiro fuerte, se va."
+      },
+      {
+       "id": "corzo_linde_0_2",
+       "texto": "Hay un corzo comiendo en la linde. Levanta la cabeza cada tres bocados. Cuenta algo."
+      },
+      {
+       "id": "corzo_linde_0_3",
+       "texto": "Un corzo en la linde. Cojea de la mano izquierda. Los perros de algún cazador, seguramente.",
+       "condiciones": [
+        "fase>=1"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "corzo_linde_0s_0",
+       "texto": "El corzo sigue. Ya no levanta la cabeza: ha decidido que no soy nada."
+      },
+      {
+       "id": "corzo_linde_0s_1",
+       "texto": "Sigue ahí el corzo. Mastica mirando hacia el monte, no hacia mí."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "corzo_linde_ida_0",
+     "texto": "El corzo se ha ido. No lo he visto irse. Nunca se les ve irse."
+    },
+    {
+     "id": "corzo_linde_ida_1",
+     "texto": "Donde estaba el corzo solo queda la hierba aplastada."
+    }
+   ]
+  },
+  {
+   "id": "corzos_cria",
+   "nombre": "la corza y la cría",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "manana",
+    "dia"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "linde",
+    "centro"
+   ],
+   "durMin": 0.4,
+   "durMax": 1.0,
+   "unaVez": false,
+   "descanso": 30,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "corza_cria",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "corzos_cria_0_0",
+       "texto": "Una corza con la cría del año. La cría mira la casa. La madre mira a la cría."
+      },
+      {
+       "id": "corzos_cria_0_1",
+       "texto": "Una corza y su cría cruzan el claro, despacio. En noviembre ya no deberían ir juntas.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "corzos_cria_0s_0",
+       "texto": "La corza y la cría siguen. La cría ha aprendido a no mirar."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "corzos_cria_ida_0",
+     "texto": "La corza y la cría ya no están. Mejor para ellas."
+    }
+   ]
+  },
+  {
+   "id": "corzo_furgoneta",
+   "nombre": "el corzo",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "manana"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "cerca"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.6,
+   "unaVez": false,
+   "descanso": 24,
+   "importancia": 2,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.04,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "corzo_cerca",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "corzo_furgoneta_0_0",
+       "texto": "Hay un corzo junto a la furgoneta. Me mira como si el intruso fuera yo.",
+       "condiciones": [
+        "sitio:cerca"
+       ]
+      },
+      {
+       "id": "corzo_furgoneta_0_1",
+       "texto": "Un corzo olisqueando la rueda de la furgoneta. Le gusta el gasoil o la sal del barro."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "corzo_furgoneta_0s_0",
+       "texto": "El corzo no se va de la furgoneta. Si me la raya, le cobro."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "corzo_furgoneta_ida_0",
+     "texto": "El corzo se ha ido. Ha dejado una huella perfecta en el barro de la rueda."
+    }
+   ]
+  },
+  {
+   "id": "jabalies_hozando",
+   "nombre": "los jabalíes",
+   "faseMin": 0,
+   "faseMax": 2,
+   "horas": [
+    "tarde",
+    "noche"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.7,
+    0.35,
+    0.12
+   ],
+   "sitios": [
+    "centro",
+    "linde",
+    "pozo"
+   ],
+   "durMin": 0.5,
+   "durMax": 1.5,
+   "unaVez": false,
+   "descanso": 10,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": "claro_levantado",
+   "probDespues": 0.8,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "jabalies",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "jabalies_hozando_0_0",
+       "texto": "Jabalíes hozando junto al pozo. Cuando tienen hambre, bajan. Cuando tienen miedo, también.",
+       "condiciones": [
+        "sitio:pozo"
+       ]
+      },
+      {
+       "id": "jabalies_hozando_0_1",
+       "texto": "Jabalíes en la linde, hozando entre los primeros pinos. Se oyen los resoplidos desde aquí.",
+       "condiciones": [
+        "sitio:linde"
+       ]
+      },
+      {
+       "id": "jabalies_hozando_0_2",
+       "texto": "Tres jabalíes levantando el claro. El grande hace guardia mientras los otros comen."
+      },
+      {
+       "id": "jabalies_hozando_0_3",
+       "texto": "Una piara entera en la explanada. Hacen ruido de cerdos de casa, que es lo que son con más pelo.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      },
+      {
+       "id": "jabalies_hozando_0_4",
+       "texto": "Jabalíes hozando. No paran aunque dé golpes en el cristal. Antes paraban.",
+       "condiciones": [
+        "fase>=1"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "jabalies_hozando_0s_0",
+       "texto": "Siguen los jabalíes. Ya han hecho media explanada."
+      },
+      {
+       "id": "jabalies_hozando_0s_1",
+       "texto": "Los jabalíes siguen a lo suyo. El grande me ha mirado una vez y ha decidido que no."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "jabalies_hozando_ida_0",
+     "texto": "Se han ido los jabalíes. Han dejado la explanada como si la hubieran arado."
+    },
+    {
+     "id": "jabalies_hozando_ida_1",
+     "texto": "Ni rastro de los jabalíes, salvo la tierra vuelta. Huele a tierra desde aquí."
+    }
+   ]
+  },
+  {
+   "id": "claro_levantado",
+   "nombre": "la tierra levantada",
+   "faseMin": 0,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.0,
+   "pesos": [],
+   "sitios": [
+    "centro",
+    "linde",
+    "pozo"
+   ],
+   "durMin": 6.0,
+   "durMax": 16.0,
+   "unaVez": false,
+   "descanso": 0,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "tierra_hozada",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "claro_levantado_0_0",
+       "texto": "Han levantado el claro esta noche. Jabalíes. Espero que fueran jabalíes."
+      },
+      {
+       "id": "claro_levantado_0_1",
+       "texto": "La explanada, hozada a trozos. Parece que la ha bombardeado alguien pequeño."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "claro_levantado_0s_0",
+       "texto": "La tierra hozada sigue ahí. Con la humedad se ha puesto negra."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "claro_levantado_ida_0",
+     "texto": "La tierra levantada ya ni se nota. La hierba vuelve a todo."
+    }
+   ]
+  },
+  {
+   "id": "jabalina_rayones",
+   "nombre": "la jabalina",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "linde",
+    "centro"
+   ],
+   "durMin": 0.4,
+   "durMax": 1.0,
+   "unaVez": false,
+   "descanso": 40,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "jabalina_rayones",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "jabalina_rayones_0_0",
+       "texto": "Una jabalina con rayones detrás. Cinco, seis. Van en fila como a misa."
+      },
+      {
+       "id": "jabalina_rayones_0_1",
+       "texto": "Jabalina con crías rayadas. Tarde para rayones; algo ha ido mal este año en el monte."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "jabalina_rayones_0s_0",
+       "texto": "La jabalina sigue con los rayones. Uno se queda atrás y vuelve corriendo."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "jabalina_rayones_ida_0",
+     "texto": "La jabalina se ha llevado a sus rayones. Han dejado la linde temblando."
+    }
+   ]
+  },
+  {
+   "id": "zorro_cruza",
+   "nombre": "el zorro",
+   "faseMin": 0,
+   "faseMax": 2,
+   "horas": [
+    "tarde",
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.7,
+    0.35,
+    0.12
+   ],
+   "sitios": [
+    "cerca",
+    "centro"
+   ],
+   "durMin": 0.15,
+   "durMax": 0.5,
+   "unaVez": false,
+   "descanso": 10,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.02,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "zorro",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "zorro_cruza_0_0",
+       "texto": "Un zorro cruza bajo, pegado al suelo, junto a la furgoneta. Lleva algo en la boca.",
+       "condiciones": [
+        "sitio:cerca"
+       ]
+      },
+      {
+       "id": "zorro_cruza_0_1",
+       "texto": "El zorro. Para en mitad del claro, me mira, sigue. Él también tiene trabajo."
+      },
+      {
+       "id": "zorro_cruza_0_2",
+       "texto": "Un zorro cruza la luz de la bombilla y vuelve a cruzarla al revés. Como si se le hubiera olvidado algo.",
+       "condiciones": [
+        "luz"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "zorro_cruza_0s_0",
+       "texto": "El zorro sigue ahí, sentado, como un perro que espera que le abran."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "zorro_cruza_ida_0",
+     "texto": "El zorro se ha ido. Seguramente con algo mío."
+    }
+   ]
+  },
+  {
+   "id": "zorro_ojos",
+   "nombre": "los ojos",
+   "faseMin": 0,
+   "faseMax": 2,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [
+    "luz"
+   ],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.7,
+    0.35,
+    0.12
+   ],
+   "sitios": [
+    "centro",
+    "linde"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.7,
+   "unaVez": false,
+   "descanso": 10,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.05,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "ojos_suelo",
+     "brilla": true,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "zorro_ojos_0_0",
+       "texto": "Dos ojos verdes a ras de suelo, justo donde acaba la luz. Un zorro. Seguramente."
+      },
+      {
+       "id": "zorro_ojos_0_1",
+       "texto": "Unos ojos que devuelven la luz, bajos, quietos. Parpadean. Los zorros parpadean."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "zorro_ojos_0s_0",
+       "texto": "Los ojos siguen ahí. A ras de suelo. Eso es lo importante: a ras de suelo."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "zorro_ojos_ida_0",
+     "texto": "Ya no están los ojos. Ojalá fueran los de antes, no otros."
+    }
+   ]
+  },
+  {
+   "id": "tejon",
+   "nombre": "el tejón",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [
+    "luz"
+   ],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "cerca",
+    "pozo"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.6,
+   "unaVez": false,
+   "descanso": 30,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "tejon",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "tejon_0_0",
+       "texto": "Un tejón olisqueando al pie del pozo. Anda como un viejo con las manos atrás.",
+       "condiciones": [
+        "sitio:pozo"
+       ]
+      },
+      {
+       "id": "tejon_0_1",
+       "texto": "Un tejón. Hace años que no veía uno. Antes los mataban en la carretera de La Carbonera."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "tejon_0s_0",
+       "texto": "El tejón sigue cavando. Paciente. Los tejones no tienen prisa ni por morirse."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "tejon_ida_0",
+     "texto": "El tejón se ha ido. Ha dejado un agujero al pie del pozo como un puño.",
+     "condiciones": [
+      "sitio:pozo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "liebre",
+   "nombre": "la liebre",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "manana",
+    "tarde",
+    "madrugada"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "centro",
+    "linde"
+   ],
+   "durMin": 0.1,
+   "durMax": 0.4,
+   "unaVez": false,
+   "descanso": 16,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.02,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "liebre",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "liebre_0_0",
+       "texto": "Una liebre en la explanada, sentada, con las orejas como antenas. Escucha algo que yo no oigo.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      },
+      {
+       "id": "liebre_0_1",
+       "texto": "Una liebre. Se para cada dos saltos a escuchar. No se fía de nada. Hace bien."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "liebre_0s_0",
+       "texto": "La liebre sigue quieta. Tanto, que parece un terrón."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "liebre_ida_0",
+     "texto": "La liebre se ha ido. Sin carrera, sin nada. Estaba y no está."
+    }
+   ]
+  },
+  {
+   "id": "lobo_loma",
+   "nombre": "el lobo",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "madrugada",
+    "manana"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.6,
+    0.0,
+    0.0
+   ],
+   "sitios": [
+    "monte",
+    "linde_lejos"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.6,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 4,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.015,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "lobo",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "lobo_loma_0_0",
+       "texto": "En la loma, un perro grande y gris que no es un perro. Mira hacia aquí. Se va sin prisa.",
+       "condiciones": [
+        "sitio:monte"
+       ]
+      },
+      {
+       "id": "lobo_loma_0_1",
+       "texto": "Un lobo. Arriba, recortado. El abuelo decía que si lo ves tú primero, ganas tú. No sé qué se gana.",
+       "condiciones": [
+        "sitio:monte"
+       ]
+      },
+      {
+       "id": "lobo_loma_0_2",
+       "texto": "Al final de la linde, un perro gris, grande, sentado. Mira la casa. Los perros del pueblo no suben solos hasta aquí.",
+       "condiciones": [
+        "sitio:linde_lejos"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "lobo_loma_0s_0",
+       "texto": "El lobo sigue en la loma. No viene, no se va. Espera algo que no soy yo."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "lobo_loma_ida_0",
+     "texto": "El lobo ya no está en la loma. No lo voy a contar en el pueblo: me dirían que fue un perro."
+    }
+   ]
+  },
+  {
+   "id": "buho_poste",
+   "nombre": "el búho",
+   "faseMin": 0,
+   "faseMax": 2,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [
+    "luz"
+   ],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.7,
+    0.35,
+    0.12
+   ],
+   "sitios": [
+    "poste",
+    "arbol"
+   ],
+   "durMin": 0.4,
+   "durMax": 2.0,
+   "unaVez": false,
+   "descanso": 6,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "buho",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "buho_poste_0_0",
+       "texto": "Hay un búho en el poste de la luz. Gira la cabeza cada vez que me muevo.",
+       "condiciones": [
+        "sitio:poste"
+       ]
+      },
+      {
+       "id": "buho_poste_0_1",
+       "texto": "Un búho en lo alto del poste, quieto como una pieza más. Solo se mueve cuando yo me muevo.",
+       "condiciones": [
+        "sitio:poste"
+       ]
+      },
+      {
+       "id": "buho_poste_0_2",
+       "texto": "Un cárabo en una rama del árbol seco. Hincha las plumas. Parece un viejo con abrigo.",
+       "condiciones": [
+        "sitio:arbol"
+       ]
+      },
+      {
+       "id": "buho_poste_0_3",
+       "texto": "Un cárabo en el árbol seco. Lo he oído antes de verlo. Lo he oído toda la noche.",
+       "condiciones": [
+        "sitio:arbol"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "buho_poste_0s_0",
+       "texto": "El búho sigue. Me mira mejor de lo que yo le miro a él."
+      },
+      {
+       "id": "buho_poste_0s_1",
+       "texto": "Sigue el búho. Si se va el búho, me preocupo."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "buho_poste_ida_0",
+     "texto": "Se ha ido el búho. El poste parece más alto sin él.",
+     "condiciones": [
+      "sitio:poste"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cuervos_claro",
+   "nombre": "los cuervos",
+   "faseMin": 0,
+   "faseMax": 3,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    1.0,
+    0.7,
+    0.4
+   ],
+   "sitios": [
+    "centro",
+    "arbol",
+    "poste"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.5,
+   "unaVez": false,
+   "descanso": 6,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "cuervos",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "cuervos_claro_0_0",
+       "texto": "Cuervos en el árbol seco. Cuatro. Hablan entre ellos como en la puerta de la iglesia.",
+       "condiciones": [
+        "sitio:arbol"
+       ]
+      },
+      {
+       "id": "cuervos_claro_0_1",
+       "texto": "Una bandada de cuervos en la explanada, andando a saltitos. Buscan algo. No lo encuentran aquí.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      },
+      {
+       "id": "cuervos_claro_0_2",
+       "texto": "Cuervos. Más que ayer. No hacen ruido: eso es nuevo.",
+       "condiciones": [
+        "fase>=1"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "cuervos_claro_0s_0",
+       "texto": "Los cuervos siguen. Uno se ha puesto en la furgoneta, en el retrovisor. Me ve en él.",
+       "condiciones": [
+        "sitio:cerca|centro"
+       ]
+      },
+      {
+       "id": "cuervos_claro_0s_1",
+       "texto": "Siguen los cuervos. Callados."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "cuervos_claro_ida_0",
+     "texto": "Los cuervos se han ido todos a la vez, hacia el monte. Como si los hubieran llamado."
+    }
+   ]
+  },
+  {
+   "id": "urracas_carro",
+   "nombre": "las urracas",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "manana",
+    "dia"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "centro"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.0,
+   "unaVez": false,
+   "descanso": 20,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "urracas",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "urracas_carro_0_0",
+       "texto": "Dos urracas en el carro, discutiendo. Una tiene algo que brilla. La otra lo quiere."
+      },
+      {
+       "id": "urracas_carro_0_1",
+       "texto": "Urracas en el carro. Se llevan todo lo que brilla. En casa no les dejo nada a mano."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "urracas_carro_0s_0",
+       "texto": "Siguen las urracas. Han ganado la discusión las dos."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "urracas_carro_ida_0",
+     "texto": "Se han ido las urracas. Han dejado el carro con cara de saqueado."
+    }
+   ]
+  },
+  {
+   "id": "pito_arbol",
+   "nombre": "el pito real",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "manana",
+    "dia"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "arbol"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.0,
+   "unaVez": false,
+   "descanso": 20,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "pito",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "pito_arbol_0_0",
+       "texto": "Un pito real en el árbol seco, verde y rojo como un payaso. Picotea el tronco. Algo vive dentro.",
+       "condiciones": [
+        "sitio:arbol"
+       ]
+      },
+      {
+       "id": "pito_arbol_0_1",
+       "texto": "Un pájaro carpintero dándole al árbol seco. Sabe lo que hace: ese árbol está hueco desde hace años."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "pito_arbol_0s_0",
+       "texto": "Sigue el pito real con el árbol. Lo va a tirar él solo."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "pito_arbol_ida_0",
+     "texto": "El pito real se ha ido. El árbol tiene un agujero más."
+    }
+   ]
+  },
+  {
+   "id": "petirrojo_alfeizar",
+   "nombre": "el petirrojo",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "manana",
+    "dia"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "cristal"
+   ],
+   "durMin": 0.1,
+   "durMax": 0.4,
+   "unaVez": false,
+   "descanso": 24,
+   "importancia": 2,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.05,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "petirrojo",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "petirrojo_alfeizar_0_0",
+       "texto": "Un petirrojo en el alféizar, a un palmo de mi cara. Me mira de lado. Los petirrojos no tienen miedo."
+      },
+      {
+       "id": "petirrojo_alfeizar_0_1",
+       "texto": "Un petirrojo se ha posado fuera, en el alféizar. Se infla con el frío. Parece una manzana con patas."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "petirrojo_alfeizar_0s_0",
+       "texto": "El petirrojo sigue ahí. Le he puesto nombre. No lo voy a decir."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "petirrojo_alfeizar_ida_0",
+     "texto": "Se ha ido el petirrojo. El alféizar se ha quedado más frío."
+    }
+   ]
+  },
+  {
+   "id": "aguila_poste",
+   "nombre": "la ratonera",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "poste"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.2,
+   "unaVez": false,
+   "descanso": 20,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "ratonera",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "aguila_poste_0_0",
+       "texto": "Un águila ratonera en el poste, mirando la explanada. Si yo fuera ratón, me mudaría."
+      },
+      {
+       "id": "aguila_poste_0_1",
+       "texto": "Una ratonera en el poste. Se lanza, falla, vuelve al poste con cara de que no ha pasado nada."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "aguila_poste_0s_0",
+       "texto": "La ratonera sigue en el poste, esperando su ratón."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "aguila_poste_ida_0",
+     "texto": "Se ha ido la ratonera. Algún ratón ha tenido peor tarde que yo."
+    }
+   ]
+  },
+  {
+   "id": "vaca_suelta",
+   "nombre": "la vaca",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    0.6,
+    0.8,
+    0.3,
+    0.0
+   ],
+   "sitios": [
+    "centro",
+    "linde"
+   ],
+   "durMin": 1.0,
+   "durMax": 3.0,
+   "unaVez": false,
+   "descanso": 36,
+   "importancia": 2,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "vaca",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "vaca_suelta_0_0",
+       "texto": "Una vaca en el claro. Parda, con cencerro. De alguien de Valdara que no ha subido a por ella."
+      },
+      {
+       "id": "vaca_suelta_0_1",
+       "texto": "Hay una vaca comiendo en la explanada como si fuera suya. Lleva la marca de los Arias en la oreja.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      },
+      {
+       "id": "vaca_suelta_0_2",
+       "texto": "Una vaca suelta. Nadie ha subido a buscarla. En Valdara una vaca no se pierde: se busca hasta debajo de las piedras.",
+       "condiciones": [
+        "fase>=1"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "vaca_suelta_0s_0",
+       "texto": "La vaca sigue. El cencerro suena cada vez que arranca hierba."
+      },
+      {
+       "id": "vaca_suelta_0s_1",
+       "texto": "Sigue la vaca. Si se queda a dormir, le cobro."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "vaca_suelta_ida_0",
+     "texto": "Se ha ido la vaca. Se oye el cencerro, cada vez más lejos, hacia el monte."
+    }
+   ]
+  },
+  {
+   "id": "caballo_suelto",
+   "nombre": "el caballo",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "manana",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    0.3,
+    0.6,
+    0.0,
+    0.0
+   ],
+   "sitios": [
+    "linde",
+    "centro"
+   ],
+   "durMin": 0.6,
+   "durMax": 2.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "caballo",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "caballo_suelto_0_0",
+       "texto": "Un caballo sin montura en la linde. Lleva la cabezada puesta y la cuerda arrastrando. Se ha soltado de algún sitio.",
+       "condiciones": [
+        "sitio:linde"
+       ]
+      },
+      {
+       "id": "caballo_suelto_0_1",
+       "texto": "Un caballo en el claro. Sudado, con espuma en el pecho. Ha corrido mucho y desde lejos.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "caballo_suelto_0s_0",
+       "texto": "El caballo no se va. Tiembla. Cada poco mira hacia el monte."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "caballo_suelto_ida_0",
+     "texto": "El caballo se ha ido. La cuerda ha dejado una raya en el barro."
+    }
+   ]
+  },
+  {
+   "id": "perro_caza_perdido",
+   "nombre": "el perro de caza",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    0.6,
+    0.6,
+    0.0,
+    0.0
+   ],
+   "sitios": [
+    "centro",
+    "linde",
+    "cerca"
+   ],
+   "durMin": 0.5,
+   "durMax": 2.0,
+   "unaVez": false,
+   "descanso": 48,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "perro_caza",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "perro_caza_perdido_0_0",
+       "texto": "Un perro de caza, perdido. Lleva cascabel. Va de un lado a otro con el hocico en el suelo."
+      },
+      {
+       "id": "perro_caza_perdido_0_1",
+       "texto": "Un sabueso con collar de cascabel. Se ha despistado de la cuadrilla del domingo. Hoy no es domingo."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "perro_caza_perdido_0s_0",
+       "texto": "El perro sigue buscando a alguien que no soy yo."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "perro_caza_perdido_ida_0",
+     "texto": "Se ha ido el perro. Se oye el cascabel un rato, luego nada."
+    }
+   ]
+  },
+  {
+   "id": "cazadores_linde",
+   "nombre": "los cazadores",
+   "faseMin": 0,
+   "faseMax": 0,
+   "horas": [
+    "manana"
+   ],
+   "condiciones": [],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "linde_lejos",
+    "ramal"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.0,
+   "unaVez": false,
+   "descanso": 48,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "cazadores",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "cazadores_linde_0_0",
+       "texto": "Dos cazadores en la linde, con los perros atados. Van hacia Las Peñas. Ninguno mira la casa.",
+       "condiciones": [
+        "sitio:linde_lejos"
+       ]
+      },
+      {
+       "id": "cazadores_linde_0_1",
+       "texto": "Cazadores. Chaleco naranja, escopeta abierta al hombro. Me saluda uno con la mano. Le saludo."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "cazadores_linde_0s_0",
+       "texto": "Los cazadores siguen hablando en la linde. Uno se ríe muy alto."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "cazadores_linde_ida_0",
+     "texto": "Se han ido los cazadores. A esta hora ya estarán en las Peñas, o en el bar."
+    }
+   ]
+  },
+  {
+   "id": "polilla_cristal",
+   "nombre": "la polilla",
+   "faseMin": 0,
+   "faseMax": 3,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [
+    "luz"
+   ],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    1.0,
+    0.6,
+    0.6
+   ],
+   "sitios": [
+    "cristal"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.5,
+   "unaVez": false,
+   "descanso": 8,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.05,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "polilla",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "polilla_cristal_0_0",
+       "texto": "Una polilla grande contra el cristal, por fuera. Quiere entrar. Todo quiere entrar."
+      },
+      {
+       "id": "polilla_cristal_0_1",
+       "texto": "Una polilla da golpecitos en el cristal. Toc. Toc. Paciente."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "polilla_cristal_0s_0",
+       "texto": "La polilla sigue. Ya no da golpes: solo está, pegada, con las alas abiertas."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "polilla_cristal_ida_0",
+     "texto": "Se ha ido la polilla. Ha dejado un polvillo gris en el cristal, como un dedo."
+    }
+   ]
+  },
+  {
+   "id": "arana_marco",
+   "nombre": "la araña",
+   "faseMin": 0,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    0.8,
+    0.8,
+    0.8,
+    0.8
+   ],
+   "sitios": [
+    "cristal"
+   ],
+   "durMin": 4.0,
+   "durMax": 14.0,
+   "unaVez": false,
+   "descanso": 40,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "arana",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "arana_marco_0_0",
+       "texto": "Una araña ha tejido en la esquina del marco, por fuera. Con el vaho se ve cada hilo."
+      },
+      {
+       "id": "arana_marco_0_1",
+       "texto": "Hay una telaraña nueva en la cruz de la ventana. Gotitas en cada hilo. Bonita, la cabrona."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "arana_marco_0s_0",
+       "texto": "La araña sigue en su esquina. Ha cazado algo pequeño. Lo envuelve sin prisa."
+      }
+     ]
+    },
+    {
+     "desde": 3,
+     "pieza": "arana",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "arana_marco_1_0",
+       "texto": "La telaraña tiene ya tres bultos envueltos. La araña no se ha movido."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "arana_marco_1s_0",
+       "texto": "La araña de la esquina. Me ha visto más días que nadie."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "arana_marco_ida_0",
+     "texto": "La telaraña está rota. La araña ya no está. Algo grande ha pasado pegado a la casa."
+    }
+   ]
+  },
+  {
+   "id": "sapo_escalon",
+   "nombre": "el sapo",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [
+    "luz"
+   ],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "cerca"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.5,
+   "unaVez": false,
+   "descanso": 30,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "sapo",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "sapo_escalon_0_0",
+       "texto": "Un sapo en el barro, delante de la casa. Gordo, quieto, con cara de alcalde.",
+       "condiciones": [
+        "sitio:cerca"
+       ]
+      },
+      {
+       "id": "sapo_escalon_0_1",
+       "texto": "Un sapo junto a la rueda de la furgoneta. En noviembre deberían estar enterrados. A lo mejor él tampoco puede dormir."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "sapo_escalon_0s_0",
+       "texto": "Sigue el sapo. Ni pestañea."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "sapo_escalon_ida_0",
+     "texto": "El sapo se ha ido. O lo ha pisado alguien. No, no ha venido nadie."
+    }
+   ]
+  },
+  {
+   "id": "erizo",
+   "nombre": "el erizo",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [
+    "luz"
+   ],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "cerca",
+    "pozo"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.8,
+   "unaVez": false,
+   "descanso": 30,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.02,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "erizo",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "erizo_0_0",
+       "texto": "Un erizo atraviesa la luz de la bombilla, deprisa, como si llegara tarde a algo."
+      },
+      {
+       "id": "erizo_0_1",
+       "texto": "Un erizo hocicando al pie del pozo. Hace ruido de viejo sorbiendo sopa.",
+       "condiciones": [
+        "sitio:pozo"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "erizo_0s_0",
+       "texto": "El erizo sigue a lo suyo. Se ha hecho una bola cuando ha crujido la casa."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "erizo_ida_0",
+     "texto": "Se ha ido el erizo."
+    }
+   ]
+  },
+  {
+   "id": "garduna_cajas",
+   "nombre": "la garduña",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [
+    "luz"
+   ],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "cerca"
+   ],
+   "durMin": 0.1,
+   "durMax": 0.4,
+   "unaVez": false,
+   "descanso": 30,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.02,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "garduna",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "garduna_cajas_0_0",
+       "texto": "Una garduña sobre las cajas. Mira la luz, mira la casa, se escurre. Son como agua con pelo."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "garduna_cajas_0s_0",
+       "texto": "La garduña sigue en las cajas. Me desafía."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "garduna_cajas_ida_0",
+     "texto": "Ya no está la garduña. Las gallinas de Valdara pueden respirar."
+    }
+   ]
+  },
+  {
+   "id": "murcielago",
+   "nombre": "el murciélago",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "tarde",
+    "noche"
+   ],
+   "condiciones": [
+    "luz"
+   ],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "cerca"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.6,
+   "unaVez": false,
+   "descanso": 24,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.02,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "murcielago",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "murcielago_0_0",
+       "texto": "Un murciélago dando vueltas a la bombilla. En noviembre. Este año todo va fuera de su sitio."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "murcielago_0s_0",
+       "texto": "El murciélago sigue con su vuelta. Como un pensamiento que no se va."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "murcielago_ida_0",
+     "texto": "El murciélago se ha ido. La bombilla se ha quedado sola."
+    }
+   ]
+  },
+  {
+   "id": "topera",
+   "nombre": "las toperas",
+   "faseMin": 0,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    0.5,
+    0.5,
+    0.3,
+    0.1
+   ],
+   "sitios": [
+    "centro"
+   ],
+   "durMin": 10.0,
+   "durMax": 30.0,
+   "unaVez": false,
+   "descanso": 60,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "toperas",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "topera_0_0",
+       "texto": "Han salido toperas en la explanada, en fila, como puntadas. Algo cose el claro por debajo.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      },
+      {
+       "id": "topera_0_1",
+       "texto": "Montoncitos de tierra fresca en hilera. Un topo. Va hacia la casa."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "topera_0s_0",
+       "texto": "Las toperas siguen ahí. Ayer eran seis. No las he contado hoy. No las voy a contar."
+      }
+     ]
+    },
+    {
+     "desde": 6,
+     "pieza": "toperas",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "topera_1_0",
+       "texto": "Las toperas llegan ya casi a la furgoneta. En línea recta. Los topos no van en línea recta.",
+       "condiciones": [
+        "fase>=1"
+       ]
+      },
+      {
+       "id": "topera_1_1",
+       "texto": "Más toperas. El topo trabaja de noche. Como yo."
+      }
+     ],
+     "sigue": []
+    }
+   ],
+   "ida": [
+    {
+     "id": "topera_ida_0",
+     "texto": "Las toperas se han aplastado con la lluvia. Ya no se sabe hacia dónde iban."
+    }
+   ]
+  },
+  {
+   "id": "arrendajo",
+   "nombre": "el arrendajo",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "manana",
+    "dia"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "arbol",
+    "linde"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.6,
+   "unaVez": false,
+   "descanso": 16,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "arrendajo",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "arrendajo_0_0",
+       "texto": "Un arrendajo en el árbol seco, gritando como un loco. Avisa al monte entero de que estoy aquí.",
+       "condiciones": [
+        "sitio:arbol"
+       ]
+      },
+      {
+       "id": "arrendajo_0_1",
+       "texto": "Un arrendajo chillando en la linde, de rama en rama. Le molesto yo, o le molesta algo detrás de él.",
+       "condiciones": [
+        "sitio:linde"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "arrendajo_0s_0",
+       "texto": "Sigue el arrendajo chillando. Ya lo sabemos todos."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "arrendajo_ida_0",
+     "texto": "El arrendajo se ha callado y se ha ido. Ahora el silencio es más silencio."
+    }
+   ]
+  },
+  {
+   "id": "mirlo",
+   "nombre": "el mirlo",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "manana",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.5,
+    0.15,
+    0.0
+   ],
+   "sitios": [
+    "cerca",
+    "centro"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.6,
+   "unaVez": false,
+   "descanso": 16,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "mirlo",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "mirlo_0_0",
+       "texto": "Un mirlo picoteando el barro delante de la casa. Saca una lombriz larga como un cordón."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "mirlo_0s_0",
+       "texto": "El mirlo sigue sacando lombrices. Hoy come él."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "mirlo_ida_0",
+     "texto": "El mirlo se ha ido."
+    }
+   ]
+  },
+  {
+   "id": "grajillas_tendido",
+   "nombre": "las grajillas",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    1.0,
+    0.8,
+    0.3,
+    0.0
+   ],
+   "sitios": [
+    "poste"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.0,
+   "unaVez": false,
+   "descanso": 10,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "grajillas",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "grajillas_tendido_0_0",
+       "texto": "Grajillas en el tendido, todas mirando para el mismo lado. Hacia la mina. Será el viento.",
+       "condiciones": [
+        "sitio:poste"
+       ]
+      },
+      {
+       "id": "grajillas_tendido_0_1",
+       "texto": "Una fila de grajillas en el cable. Si el cable cayera, ninguna se daría cuenta."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "grajillas_tendido_0s_0",
+       "texto": "Las grajillas siguen en el cable. Ninguna se ha movido un pelo."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "grajillas_tendido_ida_0",
+     "texto": "Las grajillas se han ido todas de golpe. El cable aún se balancea."
+    }
+   ]
+  },
+  {
+   "id": "niebla_baja_monte",
+   "nombre": "la niebla de las lomas",
+   "faseMin": 0,
+   "faseMax": 3,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [],
+   "sitios": [
+    "monte"
+   ],
+   "durMin": 1.0,
+   "durMax": 4.0,
+   "unaVez": false,
+   "descanso": 8,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "niebla_lomas",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "niebla_baja_monte_0_0",
+       "texto": "La niebla baja por las lomas como leche derramada. Despacio, pero no para."
+      },
+      {
+       "id": "niebla_baja_monte_0_1",
+       "texto": "La niebla se ha comido las lomas de arriba. Ahora va a por los pinos."
+      },
+      {
+       "id": "niebla_baja_monte_0_2",
+       "texto": "La niebla baja por las lomas contra el viento. Las nubes van para un lado y ella para el otro.",
+       "condiciones": [
+        "fase>=1"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "niebla_baja_monte_0s_0",
+       "texto": "La niebla sigue bajando. Ya no se ve dónde acaba el monte."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "niebla_baja_monte_ida_0",
+     "texto": "La niebla ha vuelto a subir. Las lomas tienen otra vez su sitio."
+    }
+   ]
+  },
+  {
+   "id": "humo_mina",
+   "nombre": "el humo de la mina",
+   "faseMin": 0,
+   "faseMax": 0,
+   "horas": [
+    "manana",
+    "dia"
+   ],
+   "condiciones": [
+    "dia<=1"
+   ],
+   "peso": 3.0,
+   "pesos": [],
+   "sitios": [
+    "monte"
+   ],
+   "durMin": 2.0,
+   "durMax": 8.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 4,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "humo_mina",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "humo_mina_0_0",
+       "texto": "Por detrás de las lomas, un humo pardo, recto, sin viento que lo tuerza. Ahí está la mina."
+      },
+      {
+       "id": "humo_mina_0_1",
+       "texto": "El humo de la mina sigue saliendo. Explosión controlada, dijeron. Lo controlado no echa humo un día entero."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "humo_mina_0s_0",
+       "texto": "Sigue el humo. Ahora es más claro. Casi blanco. No sé si eso es mejor."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "humo_mina_ida_0",
+     "texto": "Ya no sale humo por detrás de las lomas. Lo que fuera se ha apagado. O ha terminado de arder."
+    }
+   ]
+  },
+  {
+   "id": "helicoptero_lomas",
+   "nombre": "el helicóptero",
+   "faseMin": 0,
+   "faseMax": 2,
+   "horas": [
+    "manana",
+    "dia"
+   ],
+   "condiciones": [
+    "niebla<=1"
+   ],
+   "peso": 1.0,
+   "pesos": [
+    0.5,
+    0.8,
+    0.5,
+    0.0
+   ],
+   "sitios": [
+    "monte"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.6,
+   "unaVez": false,
+   "descanso": 20,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "helicoptero",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "helicoptero_lomas_0_0",
+       "texto": "Un helicóptero sobre las lomas, pequeño, verde. Va y vuelve sobre la mina. Busca algo o lo vigila."
+      },
+      {
+       "id": "helicoptero_lomas_0_1",
+       "texto": "Un helicóptero militar por encima de La Carbonera. No se oye desde aquí. Solo se ve, como un mosquito."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "helicoptero_lomas_0s_0",
+       "texto": "El helicóptero sigue dando vueltas. Siempre la misma vuelta."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "helicoptero_lomas_ida_0",
+     "texto": "El helicóptero se ha ido hacia el sur. Hacia León, o hacia quien manda."
+    }
+   ]
+  },
+  {
+   "id": "bandada_huye",
+   "nombre": "la bandada",
+   "faseMin": 0,
+   "faseMax": 0,
+   "horas": [
+    "madrugada",
+    "manana"
+   ],
+   "condiciones": [
+    "dia<=1"
+   ],
+   "peso": 2.0,
+   "pesos": [],
+   "sitios": [
+    "monte"
+   ],
+   "durMin": 0.1,
+   "durMax": 0.3,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.04,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "bandada",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "bandada_huye_0_0",
+       "texto": "Una bandada enorme sale del monte de golpe, cientos, todos hacia el sur. Ningún pájaro se queda."
+      },
+      {
+       "id": "bandada_huye_0_1",
+       "texto": "Pájaros. Muchos. Del monte hacia el valle, sin parar. Como cuando va a haber tormenta. No hay tormenta."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "bandada_huye_0s_0",
+       "texto": "Siguen pasando pájaros. Hacia abajo. Todos hacia abajo."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "bandada_huye_ida_0",
+     "texto": "Ya no pasan pájaros. El cielo está limpio y eso es lo que da miedo."
+    }
+   ]
+  },
+  {
+   "id": "escarcha_helechos",
+   "nombre": "la escarcha",
+   "faseMin": 0,
+   "faseMax": 3,
+   "horas": [
+    "madrugada",
+    "manana"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [],
+   "sitios": [
+    "cristal"
+   ],
+   "durMin": 2.0,
+   "durMax": 5.0,
+   "unaVez": false,
+   "descanso": 14,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "escarcha",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "escarcha_helechos_0_0",
+       "texto": "El cristal se ha llenado de escarcha. Helechos blancos, como siempre."
+      },
+      {
+       "id": "escarcha_helechos_0_1",
+       "texto": "Escarcha en el cristal, en hojas y plumas. De pequeño creía que la dibujaba alguien por la noche."
+      },
+      {
+       "id": "escarcha_helechos_0_2",
+       "texto": "Escarcha en el cristal. Los helechos crecen todos desde la misma esquina. Desde la de la mina.",
+       "condiciones": [
+        "fase>=2"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "escarcha_helechos_0s_0",
+       "texto": "La escarcha no se va. El sol no llega a esta ventana hasta el mediodía."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "escarcha_helechos_ida_0",
+     "texto": "Se ha derretido la escarcha. El cristal llora hacia abajo."
+    }
+   ]
+  },
+  {
+   "id": "luz_torre",
+   "nombre": "la luz de la torre",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [
+    "contexto:corriente"
+   ],
+   "peso": 0.7,
+   "pesos": [],
+   "sitios": [
+    "torre"
+   ],
+   "durMin": 1.0,
+   "durMax": 4.0,
+   "unaVez": false,
+   "descanso": 10,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "luz_torre",
+     "brilla": true,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "luz_torre_0_0",
+       "texto": "La luz roja de la torre, arriba, parpadeando. Desde aquí es lo único que se ve del mundo."
+      },
+      {
+       "id": "luz_torre_0_1",
+       "texto": "La baliza de la torre. Mientras parpadee, hay corriente allí arriba. Mientras haya corriente, hay alguien que la paga."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "luz_torre_0s_0",
+       "texto": "La baliza sigue con su parpadeo. La cuento sin querer: uno, dos. Uno, dos."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "luz_torre_ida_0",
+     "texto": "La luz de la torre se ha apagado. O la niebla se la ha tragado. Desde aquí es lo mismo."
+    }
+   ]
+  },
+  {
+   "id": "arcoiris_niebla",
+   "nombre": "el arco blanco",
+   "faseMin": 0,
+   "faseMax": 1,
+   "horas": [
+    "manana"
+   ],
+   "condiciones": [
+    "niebla>=1",
+    "niebla<=2"
+   ],
+   "peso": 0.5,
+   "pesos": [],
+   "sitios": [
+    "linde_lejos"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.6,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "arco_niebla",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "arcoiris_niebla_0_0",
+       "texto": "Un arco blanco en la niebla, sin colores. Un arco iris de niebla. El abuelo lo llamaba el arco de los muertos."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "arcoiris_niebla_0s_0",
+       "texto": "El arco sigue ahí, pálido. No se mueve aunque yo me mueva."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "arcoiris_niebla_ida_0",
+     "texto": "Se ha deshecho el arco. Mejor."
+    }
+   ]
+  },
+  {
+   "id": "corzos_huyen",
+   "nombre": "los corzos",
+   "faseMin": 1,
+   "faseMax": 2,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 1.2,
+   "pesos": [],
+   "sitios": [
+    "linde",
+    "centro"
+   ],
+   "durMin": 0.05,
+   "durMax": 0.25,
+   "unaVez": false,
+   "descanso": 10,
+   "importancia": 2,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.02,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "corzos_corriendo",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "corzos_huyen_0_0",
+       "texto": "Tres corzos cruzan el claro a la carrera, del monte hacia el valle. No me miran. No miran nada."
+      },
+      {
+       "id": "corzos_huyen_0_1",
+       "texto": "Corzos corriendo, en fila, hacia abajo. Nadie los persigue. O nadie que yo vea."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "corzos_huyen_0s_0",
+       "texto": "Pasa otro corzo, solo, detrás de los demás. Corre igual."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "corzos_huyen_ida_0",
+     "texto": "Ya han pasado los corzos. Todos iban hacia el mismo sitio: lejos de la mina."
+    }
+   ]
+  },
+  {
+   "id": "animales_quietos_mina",
+   "nombre": "los corzos quietos",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [],
+   "sitios": [
+    "linde_lejos",
+    "linde"
+   ],
+   "durMin": 0.5,
+   "durMax": 2.0,
+   "unaVez": false,
+   "descanso": 20,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "corzos_mirando",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "animales_quietos_mina_0_0",
+       "texto": "Dos corzos en la linde, quietos, mirando hacia la mina. No comen. Llevan así desde que he mirado."
+      },
+      {
+       "id": "animales_quietos_mina_0_1",
+       "texto": "Un corzo en la linde, mirando monte arriba. Le tiro un trozo de leña: no se inmuta."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "animales_quietos_mina_0s_0",
+       "texto": "Siguen los corzos mirando hacia arriba. Ninguno se ha movido. Ni las orejas."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "animales_quietos_mina_ida_0",
+     "texto": "Los corzos ya no están. Se habrán ido hacia donde miraban."
+    }
+   ]
+  },
+  {
+   "id": "pajaros_muertos",
+   "nombre": "los pájaros muertos",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [],
+   "sitios": [
+    "centro",
+    "cerca"
+   ],
+   "durMin": 12.0,
+   "durMax": 36.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "pajaros_muertos",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "pajaros_muertos_0_0",
+       "texto": "Pájaros muertos en la explanada. Cinco, seis. Sin heridas. Como si se hubieran caído del aire.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      },
+      {
+       "id": "pajaros_muertos_0_1",
+       "texto": "Hay gorriones muertos delante de la casa. Boca arriba, con las patas encogidas. Ninguno está comido.",
+       "condiciones": [
+        "sitio:cerca"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "pajaros_muertos_0s_0",
+       "texto": "Los pájaros siguen ahí. Ni los zorros los quieren."
+      }
+     ]
+    },
+    {
+     "desde": 10,
+     "pieza": "pajaros_muertos_hormigas",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "pajaros_muertos_1_0",
+       "texto": "Los pájaros muertos se han puesto negros. Ni las moscas. En noviembre no hay moscas, pero ni las moscas."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "pajaros_muertos_1s_0",
+       "texto": "Siguen los pájaros. Me tendría que acercar. No me acerco."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "pajaros_muertos_ida_0",
+     "texto": "Ya no están los pájaros muertos. Alguien o algo los ha recogido."
+    }
+   ]
+  },
+  {
+   "id": "pajaros_fila",
+   "nombre": "los pájaros en fila",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "centro"
+   ],
+   "durMin": 8.0,
+   "durMax": 30.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 5,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "pajaros_fila",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "pajaros_fila_0_0",
+       "texto": "Tres pájaros muertos en la explanada, en fila, con el pico hacia la mina. Así no se cae nada del cielo.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "pajaros_fila_0s_0",
+       "texto": "La fila de pájaros sigue. Ordenada. Alguien la ha ordenado."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "pajaros_fila_ida_0",
+     "texto": "La fila de pájaros ha desaparecido. Entera. Ni una pluma."
+    }
+   ]
+  },
+  {
+   "id": "jabalies_no_huyen",
+   "nombre": "los jabalíes",
+   "faseMin": 1,
+   "faseMax": 2,
+   "horas": [
+    "tarde",
+    "noche"
+   ],
+   "condiciones": [],
+   "peso": 0.8,
+   "pesos": [],
+   "sitios": [
+    "cerca",
+    "centro"
+   ],
+   "durMin": 0.5,
+   "durMax": 1.5,
+   "unaVez": false,
+   "descanso": 16,
+   "importancia": 2,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "jabalies_cerca",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "jabalies_no_huyen_0_0",
+       "texto": "Jabalíes junto a la furgoneta. Golpeo el cristal y no se van. Me miran. Siguen comiendo.",
+       "condiciones": [
+        "sitio:cerca"
+       ]
+      },
+      {
+       "id": "jabalies_no_huyen_0_1",
+       "texto": "Dos jabalíes casi en el porche. Ya no tienen miedo de la casa. Algo les da más miedo que yo.",
+       "condiciones": [
+        "sitio:cerca"
+       ]
+      },
+      {
+       "id": "jabalies_no_huyen_0_2",
+       "texto": "Jabalíes en mitad del claro, a plena luz. Golpeo el cristal. Uno levanta la cabeza, me mira y sigue comiendo."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "jabalies_no_huyen_0s_0",
+       "texto": "Los jabalíes siguen. Han perdido el miedo a esta casa; eso no se recupera."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "jabalies_no_huyen_ida_0",
+     "texto": "Se han ido los jabalíes. Han tardado en irse más que nunca."
+    }
+   ]
+  },
+  {
+   "id": "perro_cadena",
+   "nombre": "el perro con cadena",
+   "faseMin": 1,
+   "faseMax": 2,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 0.8,
+   "pesos": [],
+   "sitios": [
+    "centro",
+    "linde",
+    "cerca"
+   ],
+   "durMin": 0.5,
+   "durMax": 2.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "perro_cadena",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "perro_cadena_0_0",
+       "texto": "Un perro del pueblo arrastrando la cadena. Con la estaca todavía. Ha tirado hasta arrancarla."
+      },
+      {
+       "id": "perro_cadena_0_1",
+       "texto": "Un mastín con media cadena colgando del cuello. No ladra. Busca sitio donde esconderse."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "perro_cadena_0s_0",
+       "texto": "El perro de la cadena sigue ahí. Se ha tumbado debajo del carro, temblando.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "perro_cadena_ida_0",
+     "texto": "El perro se ha ido arrastrando la cadena. Se oye un rato, como un preso."
+    }
+   ]
+  },
+  {
+   "id": "gallina_sola",
+   "nombre": "la gallina",
+   "faseMin": 1,
+   "faseMax": 2,
+   "horas": [
+    "manana",
+    "dia"
+   ],
+   "condiciones": [],
+   "peso": 0.7,
+   "pesos": [],
+   "sitios": [
+    "centro",
+    "cerca"
+   ],
+   "durMin": 1.0,
+   "durMax": 4.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "gallina",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "gallina_sola_0_0",
+       "texto": "Una gallina sola en el claro. De Valdara, a seis kilómetros. Ha subido andando. Las gallinas no suben."
+      },
+      {
+       "id": "gallina_sola_0_1",
+       "texto": "Una gallina picoteando delante de la casa, como si siempre hubiera vivido aquí. Le falta media cola."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "gallina_sola_0s_0",
+       "texto": "La gallina sigue. Se ha hecho la dueña del claro."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "gallina_sola_ida_0",
+     "texto": "La gallina ya no está. Han quedado plumas junto a la linde.",
+     "condiciones": [
+      "sitio:linde"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "huellas_descalzas",
+   "nombre": "las huellas",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [],
+   "sitios": [
+    "cerca",
+    "centro"
+   ],
+   "durMin": 8.0,
+   "durMax": 24.0,
+   "unaVez": false,
+   "descanso": 30,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "huellas_descalzas",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "huellas_descalzas_0_0",
+       "texto": "Huellas en el barro, delante de la casa. De pie descalzo. Van hacia el monte. No vuelven.",
+       "condiciones": [
+        "sitio:cerca"
+       ]
+      },
+      {
+       "id": "huellas_descalzas_0_1",
+       "texto": "Pisadas descalzas, profundas, cruzando la explanada. El que las dejó iba sin prisa. Con este frío.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "huellas_descalzas_0s_0",
+       "texto": "Las huellas siguen ahí. Me he puesto la bota al lado, por dentro del cristal. Son más grandes que mi pie."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "huellas_descalzas_ida_0",
+     "texto": "La lluvia ha borrado las huellas. Como si no hubiera pasado nadie. Ha pasado alguien."
+    }
+   ]
+  },
+  {
+   "id": "bota_ramal",
+   "nombre": "la bota",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.7,
+   "pesos": [],
+   "sitios": [
+    "ramal",
+    "linde"
+   ],
+   "durMin": 12.0,
+   "durMax": 48.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 2,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "bota",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "bota_ramal_0_0",
+       "texto": "Una bota en el ramal, sola, de pie. Bota de mina, de las de puntera de hierro.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      },
+      {
+       "id": "bota_ramal_0_1",
+       "texto": "Hay una bota de agua en el camino de la torre. Una. La otra la sigue llevando alguien, o no.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      },
+      {
+       "id": "bota_ramal_0_2",
+       "texto": "Una bota de mina en la linde, de pie, entre las raíces. Con los cordones atados. Atados.",
+       "condiciones": [
+        "sitio:linde"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "bota_ramal_0s_0",
+       "texto": "La bota sigue en el ramal. De pie. Como si estuviera esperando el pie.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      },
+      {
+       "id": "bota_ramal_0s_1",
+       "texto": "La bota sigue ahí. Nadie deja una bota con los cordones atados."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "bota_ramal_ida_0",
+     "texto": "Alguien se ha llevado la bota. O ha vuelto a por ella."
+    }
+   ]
+  },
+  {
+   "id": "chaqueta_poste",
+   "nombre": "la chaqueta",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.7,
+   "pesos": [],
+   "sitios": [
+    "poste",
+    "arbol"
+   ],
+   "durMin": 12.0,
+   "durMax": 36.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "chaqueta",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "chaqueta_poste_0_0",
+       "texto": "Hay una chaqueta colgada del poste, a la altura de un hombre. Azul, de mono de mina. No estaba ayer.",
+       "condiciones": [
+        "sitio:poste"
+       ]
+      },
+      {
+       "id": "chaqueta_poste_0_1",
+       "texto": "Una chaqueta en una rama baja del árbol seco, colgada con cuidado, como en una percha.",
+       "condiciones": [
+        "sitio:arbol"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "chaqueta_poste_0s_0",
+       "texto": "La chaqueta sigue colgada. Con la humedad pesa más; se le ha estirado la forma de los hombros."
+      }
+     ]
+    },
+    {
+     "desde": 10,
+     "pieza": "chaqueta",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "chaqueta_poste_1_0",
+       "texto": "La chaqueta del poste chorrea. Nadie viene a por ella. Nadie se deja una chaqueta en noviembre.",
+       "condiciones": [
+        "sitio:poste"
+       ]
+      },
+      {
+       "id": "chaqueta_poste_1_1",
+       "texto": "La chaqueta del árbol chorrea. Nadie viene a por ella. Nadie se deja una chaqueta en noviembre.",
+       "condiciones": [
+        "sitio:arbol"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "chaqueta_poste_1s_0",
+       "texto": "La chaqueta. Me da la espalda."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "chaqueta_poste_ida_0",
+     "texto": "La chaqueta ya no está. Se la ha llevado alguien que no ha llamado a la puerta."
+    }
+   ]
+  },
+  {
+   "id": "tapa_pozo",
+   "nombre": "la tapa del pozo",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.8,
+   "pesos": [],
+   "sitios": [
+    "pozo"
+   ],
+   "durMin": 10.0,
+   "durMax": 40.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 4,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "pozo_abierto",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "tapa_pozo_0_0",
+       "texto": "La tapa del pozo está movida. Medio fuera. Pesa como un hombre; no la mueve el viento."
+      },
+      {
+       "id": "tapa_pozo_0_1",
+       "texto": "Han apartado la tapa del pozo. La dejé puesta. Siempre la dejo puesta."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "tapa_pozo_0s_0",
+       "texto": "El pozo sigue abierto. Desde aquí parece una boca."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "tapa_pozo_ida_0",
+     "texto": "La tapa del pozo está otra vez en su sitio. No la he puesto yo."
+    }
+   ]
+  },
+  {
+   "id": "arañazos_arbol",
+   "nombre": "las marcas del árbol",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "arbol"
+   ],
+   "durMin": 18.0,
+   "durMax": 48.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "marcas_corteza",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "arañazos_arbol_0_0",
+       "texto": "El árbol seco tiene la corteza arrancada a tiras, a la altura de una persona. No son de oso: no hay osos."
+      },
+      {
+       "id": "arañazos_arbol_0_1",
+       "texto": "Marcas en el árbol seco. Cinco rayas juntas. Más bajas que la mano de un hombre de pie. Más altas que un perro.",
+       "condiciones": [
+        "sitio:arbol"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "arañazos_arbol_0s_0",
+       "texto": "Las marcas del árbol siguen ahí. Con la humedad se han puesto rojizas."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "arañazos_arbol_ida_0",
+     "texto": "No consigo ver las marcas del árbol. Es la luz. Es la luz."
+    }
+   ]
+  },
+  {
+   "id": "moho_cajas",
+   "nombre": "el moho",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "cerca"
+   ],
+   "durMin": 16.0,
+   "durMax": 40.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "moho_cajas",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "moho_cajas_0_0",
+       "texto": "Las cajas de fuera tienen moho negro por un lado. Ayer eran madera. Hoy son madera con lunares."
+      },
+      {
+       "id": "moho_cajas_0_1",
+       "texto": "Moho en las cajas, negro, en manchas redondas. Huele a sótano hasta aquí, o eso me parece."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "moho_cajas_0s_0",
+       "texto": "El moho de las cajas ha crecido. No mucho. Lo justo para notarlo."
+      }
+     ]
+    },
+    {
+     "desde": 20,
+     "pieza": "moho_cajas_mas",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "moho_cajas_1_0",
+       "texto": "El moho ya cubre media caja. Tiene forma de mapa. De un sitio que no conozco."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "moho_cajas_1s_0",
+       "texto": "El moho sigue. Las manchas se han juntado."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "moho_cajas_ida_0",
+     "texto": "Las cajas están limpias. Alguien las ha frotado. No he sido yo."
+    }
+   ]
+  },
+  {
+   "id": "charco_verde",
+   "nombre": "el charco",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "centro"
+   ],
+   "durMin": 10.0,
+   "durMax": 40.0,
+   "unaVez": false,
+   "descanso": 40,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "charco_verde",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "charco_verde_0_0",
+       "texto": "El charco de la explanada tiene una película verdosa, como aceite. No hay aceite en esta casa."
+      },
+      {
+       "id": "charco_verde_0_1",
+       "texto": "Un charco verde delante del carro. No refleja nada. El agua refleja. Este no."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "charco_verde_0s_0",
+       "texto": "El charco verde sigue ahí. No se seca."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "charco_verde_ida_0",
+     "texto": "El charco se ha secado. Ha dejado un cerco oscuro en la tierra, como una quemadura."
+    }
+   ]
+  },
+  {
+   "id": "luz_mina_noche",
+   "nombre": "la luz del monte",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [],
+   "sitios": [
+    "monte"
+   ],
+   "durMin": 0.5,
+   "durMax": 3.0,
+   "unaVez": false,
+   "descanso": 14,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "luz_monte",
+     "brilla": true,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "luz_mina_noche_0_0",
+       "texto": "Por la ventana, monte arriba, una luz. Pequeña, amarilla, quieta. Donde está la mina no vive nadie."
+      },
+      {
+       "id": "luz_mina_noche_0_1",
+       "texto": "Una luz en las lomas, donde la bocamina. Se apaga. Se enciende un poco más a la izquierda."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "luz_mina_noche_0s_0",
+       "texto": "La luz del monte sigue ahí. No se mueve. Las linternas se mueven."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "luz_mina_noche_ida_0",
+     "texto": "Se ha apagado la luz del monte. Ahora el monte es todo igual de negro."
+    }
+   ]
+  },
+  {
+   "id": "linternas_ramal",
+   "nombre": "las linternas",
+   "faseMin": 1,
+   "faseMax": 2,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [],
+   "peso": 0.8,
+   "pesos": [],
+   "sitios": [
+    "ramal",
+    "linde_lejos"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.8,
+   "unaVez": false,
+   "descanso": 20,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "linternas",
+     "brilla": true,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "linternas_ramal_0_0",
+       "texto": "Linternas en el ramal. Tres, cuatro. Suben hacia la torre sin hablar. No han pedido permiso.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      },
+      {
+       "id": "linternas_ramal_0_1",
+       "texto": "Luces de linterna entre los árboles, del lado del ramal. Barren el suelo como si buscaran una moneda."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "linternas_ramal_0s_0",
+       "texto": "Las linternas siguen subiendo. Despacio. Paran. Siguen."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "linternas_ramal_ida_0",
+     "texto": "Ya no se ven las linternas. Habrán llegado a la torre. O se habrán apagado todas a la vez."
+    }
+   ]
+  },
+  {
+   "id": "guardia_civil_ramal",
+   "nombre": "el Land Rover",
+   "faseMin": 1,
+   "faseMax": 2,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "ramal"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.5,
+   "unaVez": false,
+   "descanso": 24,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "land_rover",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "guardia_civil_ramal_0_0",
+       "texto": "Un Land Rover de la Guardia Civil parado en el ramal. Nadie se baja. El motor en marcha.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      },
+      {
+       "id": "guardia_civil_ramal_0_1",
+       "texto": "El Land Rover verde en el camino de la torre. Salcedo no dijo que fueran a subir.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "guardia_civil_ramal_0s_0",
+       "texto": "El Land Rover sigue en el ramal. Con el motor encendido. Echan gasolina al aire como si les sobrara.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "guardia_civil_ramal_ida_0",
+     "texto": "El Land Rover se ha ido. Sin subir a la torre. Sin bajar a verme."
+    }
+   ]
+  },
+  {
+   "id": "traje_nbq",
+   "nombre": "el hombre del traje",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [
+    "manana",
+    "dia"
+   ],
+   "condiciones": [],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "ramal",
+    "linde_lejos"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 4,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": "banderin_ramal",
+   "probDespues": 1.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "traje_nbq",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "traje_nbq_0_0",
+       "texto": "Un hombre con un traje amarillo y careta, en el ramal. Lleva un aparato con un cable. Lo pasa por el suelo.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      },
+      {
+       "id": "traje_nbq_0_1",
+       "texto": "Uno con traje de goma y mascarilla de gas, en el camino de la torre. Toma muestras de tierra. Me ve. Apunta algo.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      },
+      {
+       "id": "traje_nbq_0_2",
+       "texto": "Un hombre con traje amarillo entre los pinos de la linde. Careta de gas. Pasa un aparato por el suelo como quien siega.",
+       "condiciones": [
+        "sitio:linde_lejos"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "traje_nbq_0s_0",
+       "texto": "El del traje sigue ahí, agachado. Ha llenado tres botes."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "traje_nbq_ida_0",
+     "texto": "Se ha ido el del traje. Ha dejado un banderín clavado en el suelo."
+    }
+   ]
+  },
+  {
+   "id": "banderin_ramal",
+   "nombre": "el banderín",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.0,
+   "pesos": [],
+   "sitios": [
+    "ramal"
+   ],
+   "durMin": 20.0,
+   "durMax": 60.0,
+   "unaVez": false,
+   "descanso": 0,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "banderin",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "banderin_ramal_0_0",
+       "texto": "Un banderín naranja clavado en el ramal, donde estuvo el del traje. Tiene un número escrito. El catorce.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "banderin_ramal_0s_0",
+       "texto": "El banderín sigue en el ramal. No ondea: no hace viento.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "banderin_ramal_ida_0",
+     "texto": "Han quitado el banderín. Ha quedado el agujero."
+    }
+   ]
+  },
+  {
+   "id": "cinta_poste",
+   "nombre": "la cinta",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.5,
+   "pesos": [],
+   "sitios": [
+    "poste"
+   ],
+   "durMin": 12.0,
+   "durMax": 40.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 2,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "cinta",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "cinta_poste_0_0",
+       "texto": "Alguien ha atado una cinta blanca y roja al poste. De balizar. Nadie me ha dicho que esto sea zona de nada."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "cinta_poste_0s_0",
+       "texto": "La cinta del poste sigue ahí, colgando floja."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "cinta_poste_ida_0",
+     "texto": "La cinta se ha soltado. Está en el barro, hacia el monte."
+    }
+   ]
+  },
+  {
+   "id": "hombre_ramal",
+   "nombre": "el hombre del ramal",
+   "faseMin": 1,
+   "faseMax": 2,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 0.8,
+   "pesos": [],
+   "sitios": [
+    "ramal",
+    "linde_lejos"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.7,
+   "unaVez": false,
+   "descanso": 16,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "hombre_andando",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "hombre_ramal_0_0",
+       "texto": "Un hombre sube por el ramal, despacio, con las manos en los bolsillos. No sé quién es.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      },
+      {
+       "id": "hombre_ramal_0_1",
+       "texto": "Alguien camina por el camino de la torre. Boina, chaqueta oscura. No mira la casa. Nadie de por aquí pasa sin mirar la casa.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      },
+      {
+       "id": "hombre_ramal_0_2",
+       "texto": "Un hombre andando por la linde, entre los pinos, hacia arriba. Boina, chaqueta oscura. No mira la casa. Aquí todo el mundo mira la casa.",
+       "condiciones": [
+        "sitio:linde_lejos"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "hombre_ramal_0s_0",
+       "texto": "El hombre sigue subiendo. Ha parado una vez a mirar el monte. Una vez, mucho rato."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "hombre_ramal_ida_0",
+     "texto": "El hombre ya no está en el ramal. No ha llegado a la torre: lo habría visto.",
+     "condiciones": [
+      "sitio:ramal"
+     ]
+    },
+    {
+     "id": "hombre_ramal_ida_1",
+     "texto": "El hombre se ha perdido entre los pinos. Hacia arriba. Hacia la mina."
+    }
+   ]
+  },
+  {
+   "id": "cuervo_comiendo",
+   "nombre": "el cuervo",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 0.7,
+   "pesos": [],
+   "sitios": [
+    "linde",
+    "centro"
+   ],
+   "durMin": 0.5,
+   "durMax": 2.0,
+   "unaVez": false,
+   "descanso": 30,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "cuervo_bulto",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "cuervo_comiendo_0_0",
+       "texto": "Un cuervo comiendo algo en la linde. Desde aquí no se distingue qué. Algo con tela.",
+       "condiciones": [
+        "sitio:linde"
+       ]
+      },
+      {
+       "id": "cuervo_comiendo_0_1",
+       "texto": "Un cuervo picotea un bulto oscuro junto a la linde. Tira de algo largo. Lo suelta. Vuelve a tirar.",
+       "condiciones": [
+        "sitio:linde"
+       ]
+      },
+      {
+       "id": "cuervo_comiendo_0_2",
+       "texto": "Un cuervo en mitad del claro, comiendo algo. Desde aquí no se distingue qué. Algo con tela.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "cuervo_comiendo_0s_0",
+       "texto": "El cuervo no se va del bulto. Ha venido otro."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "cuervo_comiendo_ida_0",
+     "texto": "Se ha ido el cuervo. El bulto también. Lo que fuera, se lo ha llevado algo más grande."
+    }
+   ]
+  },
+  {
+   "id": "niebla_suelo",
+   "nombre": "la niebla del claro",
+   "faseMin": 1,
+   "faseMax": 3,
+   "horas": [
+    "madrugada",
+    "manana"
+   ],
+   "condiciones": [],
+   "peso": 0.8,
+   "pesos": [],
+   "sitios": [
+    "centro"
+   ],
+   "durMin": 1.0,
+   "durMax": 3.0,
+   "unaVez": false,
+   "descanso": 10,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "niebla_rastrera",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "niebla_suelo_0_0",
+       "texto": "La niebla se ha quedado en el claro, a la altura de las rodillas. Por encima, todo claro. Por debajo, nada."
+      },
+      {
+       "id": "niebla_suelo_0_1",
+       "texto": "Niebla pegada al suelo, como un río que no corre. Si hubiera algo tumbado ahí, no lo vería."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "niebla_suelo_0s_0",
+       "texto": "La niebla del claro no sube ni baja. Ahí se queda, tapando el suelo."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "niebla_suelo_ida_0",
+     "texto": "La niebla del suelo se ha ido. Debajo no había nada. Esta vez."
+    }
+   ]
+  },
+  {
+   "id": "radio_lejos",
+   "nombre": "la luz del coche",
+   "faseMin": 1,
+   "faseMax": 2,
+   "horas": [
+    "noche"
+   ],
+   "condiciones": [],
+   "peso": 0.5,
+   "pesos": [],
+   "sitios": [
+    "linde_lejos",
+    "ramal"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.6,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "faros",
+     "brilla": true,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "radio_lejos_0_0",
+       "texto": "Unos faros parados entre los árboles, del lado del ramal. Encendidos, sin motor. Nadie apaga unos faros así."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "radio_lejos_0s_0",
+       "texto": "Siguen los faros encendidos. La batería se acabará antes que la noche."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "radio_lejos_ida_0",
+     "texto": "Se han apagado los faros. No he oído el motor."
+    }
+   ]
+  },
+  {
+   "id": "ropa_tendida_rama",
+   "nombre": "la sábana",
+   "faseMin": 1,
+   "faseMax": 2,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.5,
+   "pesos": [],
+   "sitios": [
+    "linde",
+    "arbol"
+   ],
+   "durMin": 8.0,
+   "durMax": 30.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 2,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "sabana",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "ropa_tendida_rama_0_0",
+       "texto": "Una sábana enganchada en una rama, en la linde. Blanca. Se ha volado de algún tendedero. De qué tendedero, a seis kilómetros.",
+       "condiciones": [
+        "sitio:linde"
+       ]
+      },
+      {
+       "id": "ropa_tendida_rama_0_1",
+       "texto": "Una sábana blanca enganchada en el árbol seco, en lo alto. Se ha volado de algún tendedero. De qué tendedero, a seis kilómetros.",
+       "condiciones": [
+        "sitio:arbol"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "ropa_tendida_rama_0s_0",
+       "texto": "La sábana sigue en la rama. Con la niebla detrás parece que alguien está de pie dentro."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "ropa_tendida_rama_ida_0",
+     "texto": "La sábana ya no está en la rama. Se habrá volado otra vez. Hoy no hay viento."
+    }
+   ]
+  },
+  {
+   "id": "jabali_destripado",
+   "nombre": "el jabalí",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 1.6,
+   "pesos": [],
+   "sitios": [
+    "centro",
+    "linde",
+    "pozo"
+   ],
+   "durMin": 40.0,
+   "durMax": 70.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 6,
+   "susto": null,
+   "hueco": 1.5,
+   "efectos": [],
+   "despues": "rastro_arrastre",
+   "probDespues": 0.8,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "jabali_abierto",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "jabali_destripado_0_0",
+       "texto": "Hay un jabalí abierto en la explanada. De arriba abajo, como en la matanza. Pero esto no lo ha hecho nadie con un cuchillo.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      },
+      {
+       "id": "jabali_destripado_0_1",
+       "texto": "Un jabalí muerto junto al pozo, con la tripa fuera. Le han comido lo de dentro y nada más. Lo blando.",
+       "condiciones": [
+        "sitio:pozo"
+       ]
+      },
+      {
+       "id": "jabali_destripado_0_2",
+       "texto": "El jabalí grande, el de la piara, tumbado en la linde. Abierto. Los ojos abiertos también.",
+       "condiciones": [
+        "sitio:linde"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "jabali_destripado_0s_0",
+       "texto": "El jabalí sigue ahí. Humea un poco con el frío. Eso quiere decir que es reciente."
+      },
+      {
+       "id": "jabali_destripado_0s_1",
+       "texto": "Sigue el jabalí. No me acostumbro. No me quiero acostumbrar."
+      }
+     ]
+    },
+    {
+     "desde": 5,
+     "pieza": "jabali_cuervos",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "jabali_destripado_1_0",
+       "texto": "Los cuervos han encontrado al jabalí. Seis, siete. Se pelean por la cabeza."
+      },
+      {
+       "id": "jabali_destripado_1_1",
+       "texto": "El jabalí lleno de cuervos. Desde aquí parece que se mueve."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "jabali_destripado_1s_0",
+       "texto": "Los cuervos siguen con el jabalí. Hacen turnos."
+      }
+     ]
+    },
+    {
+     "desde": 20,
+     "pieza": "jabali_hinchado",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "jabali_destripado_2_0",
+       "texto": "El jabalí se ha hinchado. Con la humedad, tiene la piel tirante como un tambor. Los cuervos ya no quieren."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "jabali_destripado_2s_0",
+       "texto": "El jabalí hinchado sigue ahí. El viento trae el olor si sopla de cara."
+      }
+     ]
+    },
+    {
+     "desde": 38,
+     "pieza": "jabali_huesos",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "jabali_destripado_3_0",
+       "texto": "Del jabalí ya solo quedan las costillas y el pellejo. Como una barca vuelta del revés."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "jabali_destripado_3s_0",
+       "texto": "Los huesos del jabalí siguen en la explanada. Blancos de más.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "jabali_destripado_ida_0",
+     "texto": "El jabalí ya no está. Ni los huesos. Alguien lo ha arrastrado: hay un surco hacia la linde."
+    }
+   ]
+  },
+  {
+   "id": "rastro_arrastre",
+   "nombre": "el surco",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.0,
+   "pesos": [],
+   "sitios": [
+    "centro",
+    "linde"
+   ],
+   "durMin": 10.0,
+   "durMax": 40.0,
+   "unaVez": false,
+   "descanso": 0,
+   "importancia": 1,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "rastro",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "rastro_arrastre_0_0",
+       "texto": "Un surco en la hierba, desde donde estaba el jabalí hasta la linde. Algo lo ha arrastrado. Algo que no ha tenido que pararse a descansar."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "rastro_arrastre_0s_0",
+       "texto": "El surco sigue ahí. La hierba aplastada no se levanta."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "rastro_arrastre_ida_0",
+     "texto": "El surco ya no se ve. La hierba se ha levantado."
+    }
+   ]
+  },
+  {
+   "id": "corzo_comido",
+   "nombre": "el corzo muerto",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 1.2,
+   "pesos": [],
+   "sitios": [
+    "linde",
+    "centro"
+   ],
+   "durMin": 24.0,
+   "durMax": 60.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 5,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "corzo_muerto",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "corzo_comido_0_0",
+       "texto": "Un corzo muerto en la linde. Le faltan las patas de atrás. Se las han llevado. Limpias.",
+       "condiciones": [
+        "sitio:linde"
+       ]
+      },
+      {
+       "id": "corzo_comido_0_1",
+       "texto": "Un corzo tumbado en el claro. Desde aquí parece dormido. Los corzos no duermen tumbados en mitad del claro.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "corzo_comido_0s_0",
+       "texto": "El corzo muerto sigue ahí. Le han cerrado los ojos. No, eso no puede ser."
+      }
+     ]
+    },
+    {
+     "desde": 12,
+     "pieza": "corzo_muerto_cuervos",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "corzo_comido_1_0",
+       "texto": "El corzo muerto tiene cuervos encima. Le han dejado la cara para el final."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "corzo_comido_1s_0",
+       "texto": "Los cuervos siguen con el corzo."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "corzo_comido_ida_0",
+     "texto": "El corzo muerto ya no está. Ha quedado una mancha oscura en la hierba."
+    }
+   ]
+  },
+  {
+   "id": "perro_muerto",
+   "nombre": "el perro muerto",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [
+    "visto:perro_caza_perdido"
+   ],
+   "peso": 0.9,
+   "pesos": [],
+   "sitios": [
+    "centro",
+    "cerca"
+   ],
+   "durMin": 24.0,
+   "durMax": 60.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 5,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "perro_muerto",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "perro_muerto_0_0",
+       "texto": "Hay un perro muerto delante de la furgoneta. El sabueso del cascabel. El cascabel sigue en el collar.",
+       "condiciones": [
+        "sitio:cerca"
+       ]
+      },
+      {
+       "id": "perro_muerto_0_1",
+       "texto": "Un perro muerto en la explanada, con el collar puesto. Alguien lo quería. Alguien le compró ese collar.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "perro_muerto_0s_0",
+       "texto": "El perro sigue ahí. Debería enterrarlo. Habría que salir."
+      }
+     ]
+    },
+    {
+     "desde": 14,
+     "pieza": "perro_muerto",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "perro_muerto_1_0",
+       "texto": "El perro muerto ya no parece un perro. Parece una cosa con collar."
+      }
+     ],
+     "sigue": []
+    }
+   ],
+   "ida": [
+    {
+     "id": "perro_muerto_ida_0",
+     "texto": "El perro ya no está. Alguien se lo ha llevado. Ojalá alguien que lo quisiera."
+    }
+   ]
+  },
+  {
+   "id": "plumas_gallina",
+   "nombre": "las plumas",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [
+    "visto:gallina_sola"
+   ],
+   "peso": 0.8,
+   "pesos": [],
+   "sitios": [
+    "centro",
+    "cerca",
+    "linde"
+   ],
+   "durMin": 10.0,
+   "durMax": 30.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "plumas",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "plumas_gallina_0_0",
+       "texto": "Plumas por toda la explanada. La gallina. Las plumas están mojadas y pegadas al barro en círculo."
+      },
+      {
+       "id": "plumas_gallina_0_1",
+       "texto": "Un círculo de plumas en el claro. La cabeza no está. Los zorros se llevan la gallina entera."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "plumas_gallina_0s_0",
+       "texto": "Las plumas siguen. Con el viento se mueven todas a la vez, hacia el monte."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "plumas_gallina_ida_0",
+     "texto": "Las plumas se han ido. El claro está limpio, como barrido."
+    }
+   ]
+  },
+  {
+   "id": "sangre_pozo",
+   "nombre": "la sangre del pozo",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.7,
+   "pesos": [],
+   "sitios": [
+    "pozo"
+   ],
+   "durMin": 20.0,
+   "durMax": 60.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 6,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "sangre_brocal",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "sangre_pozo_0_0",
+       "texto": "El brocal del pozo tiene una mancha oscura que baja hacia dentro. Como cuando se echa un cubo de algo."
+      },
+      {
+       "id": "sangre_pozo_0_1",
+       "texto": "Hay sangre en el pozo. En el borde. Una mano entera marcada, con los dedos hacia el agua."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "sangre_pozo_0s_0",
+       "texto": "La mancha del pozo sigue ahí. Del agua de ese pozo bebo yo."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "sangre_pozo_ida_0",
+     "texto": "La mancha del pozo ya no se ve. La ha lavado la lluvia, o alguien con un cubo."
+    }
+   ]
+  },
+  {
+   "id": "zapatilla_nino",
+   "nombre": "la zapatilla",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "cerca",
+    "centro"
+   ],
+   "durMin": 16.0,
+   "durMax": 40.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 7,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "zapatilla",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "zapatilla_nino_0_0",
+       "texto": "Una zapatilla de niño en el barro, delante de la casa. Azul, de velcro. Del treinta, como mucho.",
+       "condiciones": [
+        "sitio:cerca"
+       ]
+      },
+      {
+       "id": "zapatilla_nino_0_1",
+       "texto": "Una zapatilla de niño en mitad del claro. Azul, de velcro, del treinta como mucho. Puesta derecha, como en la puerta de casa.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "zapatilla_nino_0s_0",
+       "texto": "La zapatilla sigue ahí. Llena de agua. No la voy a mirar más."
+      },
+      {
+       "id": "zapatilla_nino_0s_1",
+       "texto": "La zapatilla. Sigo mirándola."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "zapatilla_nino_ida_0",
+     "texto": "La zapatilla ya no está. Alguien ha venido a por ella. Alguien pequeño."
+    }
+   ]
+  },
+  {
+   "id": "abrigo_empapado",
+   "nombre": "el abrigo",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.7,
+   "pesos": [],
+   "sitios": [
+    "linde",
+    "centro",
+    "arbol"
+   ],
+   "durMin": 20.0,
+   "durMax": 60.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 4,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "abrigo",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "abrigo_empapado_0_0",
+       "texto": "Un abrigo de mujer tirado en la explanada, empapado, con los brazos abiertos. Como si alguien se hubiera salido de él.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      },
+      {
+       "id": "abrigo_empapado_0_1",
+       "texto": "Un abrigo de paño en la linde, extendido. Lleva un broche. Esos broches se compran en la feria de Ponferrada.",
+       "condiciones": [
+        "sitio:linde"
+       ]
+      },
+      {
+       "id": "abrigo_empapado_0_2",
+       "texto": "Un abrigo de mujer colgado de una rama del árbol seco, abierto, con los brazos caídos. Como si siguiera puesto.",
+       "condiciones": [
+        "sitio:arbol"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "abrigo_empapado_0s_0",
+       "texto": "El abrigo sigue ahí. La lluvia lo ha aplastado contra la hierba."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "abrigo_empapado_ida_0",
+     "texto": "El abrigo ya no está. Ha dejado su forma en la hierba, con los brazos abiertos."
+    }
+   ]
+  },
+  {
+   "id": "bulto_plastico",
+   "nombre": "el bulto",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "arbol",
+    "linde"
+   ],
+   "durMin": 20.0,
+   "durMax": 70.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 6,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "bulto_plastico",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "bulto_plastico_0_0",
+       "texto": "Al pie del árbol seco hay un bulto envuelto en plástico negro, atado con cuerda de empacar. Del tamaño de un perro. Más largo que un perro.",
+       "condiciones": [
+        "sitio:arbol"
+       ]
+      },
+      {
+       "id": "bulto_plastico_0_1",
+       "texto": "En la linde hay un bulto envuelto en plástico negro, atado con cuerda de empacar. Del tamaño de un perro. Más largo que un perro.",
+       "condiciones": [
+        "sitio:linde"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "bulto_plastico_0s_0",
+       "texto": "El bulto del árbol sigue ahí. No pienso salir a ver qué es.",
+       "condiciones": [
+        "sitio:arbol"
+       ]
+      },
+      {
+       "id": "bulto_plastico_0s_1",
+       "texto": "El bulto sigue ahí. No pienso salir a ver qué es."
+      },
+      {
+       "id": "bulto_plastico_0s_2",
+       "texto": "El plástico del bulto brilla con la humedad. Ha cambiado de forma. No. No ha cambiado."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "bulto_plastico_ida_0",
+     "texto": "El bulto ya no está. Ni la cuerda."
+    }
+   ]
+  },
+  {
+   "id": "zorro_muerto",
+   "nombre": "el zorro muerto",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [
+    "visto:zorro_cruza"
+   ],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "centro",
+    "cerca"
+   ],
+   "durMin": 20.0,
+   "durMax": 50.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 4,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "zorro_muerto",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "zorro_muerto_0_0",
+       "texto": "El zorro, muerto, delante de la casa. Sin una herida. Con la boca abierta y la lengua gris."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "zorro_muerto_0s_0",
+       "texto": "El zorro muerto sigue ahí. Ni los cuervos lo tocan. Los cuervos lo tocan todo."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "zorro_muerto_ida_0",
+     "texto": "El zorro muerto ya no está."
+    }
+   ]
+  },
+  {
+   "id": "carro_movido",
+   "nombre": "el carro",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.5,
+   "pesos": [],
+   "sitios": [
+    "centro"
+   ],
+   "durMin": 18.0,
+   "durMax": 48.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 5,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "carro_movido",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "carro_movido_0_0",
+       "texto": "El carro está movido. Medio metro, hacia la casa. Pesa trescientos kilos y tiene las ruedas comidas de óxido."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "carro_movido_0s_0",
+       "texto": "El carro sigue donde lo han dejado. Más cerca."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "carro_movido_ida_0",
+     "texto": "El carro vuelve a estar en su sitio de siempre. Eso es peor."
+    }
+   ]
+  },
+  {
+   "id": "moho_poste",
+   "nombre": "el moho del poste",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.5,
+   "pesos": [],
+   "sitios": [
+    "poste"
+   ],
+   "durMin": 24.0,
+   "durMax": 72.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 3,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "moho_poste",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "moho_poste_0_0",
+       "texto": "El poste del tendido tiene moho negro hasta la altura de un hombre. Sube. Los postes están creosotados; no les sale nada."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "moho_poste_0s_0",
+       "texto": "El moho del poste ha subido otro palmo."
+      }
+     ]
+    },
+    {
+     "desde": 16,
+     "pieza": "moho_poste_alto",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "moho_poste_1_0",
+       "texto": "El moho llega ya a los aisladores del poste. Si llega al cable, a ver qué pasa."
+      }
+     ],
+     "sigue": []
+    }
+   ],
+   "ida": [
+    {
+     "id": "moho_poste_ida_0",
+     "texto": "No veo el moho del poste. Con esta luz no veo nada. Mañana."
+    }
+   ]
+  },
+  {
+   "id": "huellas_ventana",
+   "nombre": "las huellas de la ventana",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.8,
+   "pesos": [],
+   "sitios": [
+    "cerca"
+   ],
+   "durMin": 8.0,
+   "durMax": 20.0,
+   "unaVez": false,
+   "descanso": 30,
+   "importancia": 6,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "huellas_ventana",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "huellas_ventana_0_0",
+       "texto": "Hay pisadas en el barro justo debajo de la ventana. Muchas. Alguien ha estado aquí de pie, mirando hacia dentro, mucho rato."
+      },
+      {
+       "id": "huellas_ventana_0_1",
+       "texto": "Huellas descalzas debajo de la ventana. Dan vueltas. Como quien no se decide a llamar."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "huellas_ventana_0s_0",
+       "texto": "Las pisadas de debajo de la ventana siguen ahí. Las de ayer y otras. No sé cuáles son de hoy."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "huellas_ventana_ida_0",
+     "texto": "La lluvia ha borrado las pisadas de debajo de la ventana. Esta noche habrá otras o no."
+    }
+   ]
+  },
+  {
+   "id": "vaho_cristal_fuera",
+   "nombre": "el vaho",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [],
+   "peso": 0.7,
+   "pesos": [],
+   "sitios": [
+    "cristal"
+   ],
+   "durMin": 0.3,
+   "durMax": 2.0,
+   "unaVez": false,
+   "descanso": 20,
+   "importancia": 7,
+   "susto": null,
+   "hueco": 1.2,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.06,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "vaho_fuera",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "vaho_cristal_fuera_0_0",
+       "texto": "Hay vaho en el cristal. Por fuera. A la altura de mi cara. Como si alguien hubiera estado respirando contra él."
+      },
+      {
+       "id": "vaho_cristal_fuera_0_1",
+       "texto": "Un redondel de vaho en el cristal, por fuera, a la altura de la boca de un hombre. Se va borrando mientras lo miro."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "vaho_cristal_fuera_0s_0",
+       "texto": "El vaho de fuera no se va. Se renueva. Despacio. Como una respiración."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "vaho_cristal_fuera_ida_0",
+     "texto": "Ya no hay vaho fuera. Quien respiraba se ha cansado o se ha ido a otra ventana."
+    }
+   ]
+  },
+  {
+   "id": "arañazos_marco",
+   "nombre": "los arañazos",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.5,
+   "pesos": [],
+   "sitios": [
+    "cristal"
+   ],
+   "durMin": 12.0,
+   "durMax": 30.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 5,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "aranazos_marco",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "arañazos_marco_0_0",
+       "texto": "El marco de la ventana tiene arañazos por fuera. Finos, paralelos. De uñas. Las uñas de alguien que no corta las uñas."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "arañazos_marco_0s_0",
+       "texto": "Los arañazos del marco siguen ahí. Los cuento. Siempre salen once."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "arañazos_marco_ida_0",
+     "texto": "No veo los arañazos del marco. Los he mirado tanto que ya no los veo."
+    }
+   ]
+  },
+  {
+   "id": "mano_barro_cristal",
+   "nombre": "la mano",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.5,
+   "pesos": [],
+   "sitios": [
+    "cristal"
+   ],
+   "durMin": 6.0,
+   "durMax": 30.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 7,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "mano_cristal",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "mano_barro_cristal_0_0",
+       "texto": "Una mano de barro en el cristal, por fuera. Los dedos abiertos. Pequeña. No es la mía."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "mano_barro_cristal_0s_0",
+       "texto": "La mano de barro sigue en el cristal. Cuando me pongo detrás, encaja con la mía. Casi."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "mano_barro_cristal_ida_0",
+     "texto": "Ha llovido y la mano de barro se ha ido en churretes, hacia abajo."
+    }
+   ]
+  },
+  {
+   "id": "velas_ramal",
+   "nombre": "las velas",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [],
+   "peso": 0.4,
+   "pesos": [],
+   "sitios": [
+    "ramal"
+   ],
+   "durMin": 1.0,
+   "durMax": 4.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 5,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "velas",
+     "brilla": true,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "velas_ramal_0_0",
+       "texto": "Velas en el ramal. Tres, en fila, encendidas, protegidas con botes. Como las que se ponen en los nichos el día de Difuntos.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "velas_ramal_0s_0",
+       "texto": "Las velas del ramal siguen encendidas. Alguien las cuida. No veo a nadie cuidarlas."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "velas_ramal_ida_0",
+     "texto": "Las velas del ramal se han apagado. Han quedado los botes."
+    }
+   ]
+  },
+  {
+   "id": "cuervos_silencio",
+   "nombre": "los cuervos",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 0.8,
+   "pesos": [],
+   "sitios": [
+    "arbol",
+    "poste"
+   ],
+   "durMin": 0.5,
+   "durMax": 3.0,
+   "unaVez": false,
+   "descanso": 16,
+   "importancia": 4,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "cuervos_quietos",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "cuervos_silencio_0_0",
+       "texto": "El árbol seco está lleno de cuervos, quietos, todos mirando hacia la casa. Ni uno grazna.",
+       "condiciones": [
+        "sitio:arbol"
+       ]
+      },
+      {
+       "id": "cuervos_silencio_0_1",
+       "texto": "Cuervos en el tendido, uno junto a otro, todos de cara a la ventana. Como un jurado.",
+       "condiciones": [
+        "sitio:poste"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "cuervos_silencio_0s_0",
+       "texto": "Los cuervos siguen mirando hacia aquí. Si me aparto del cristal, sé que siguen mirando."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "cuervos_silencio_ida_0",
+     "texto": "Los cuervos se han ido. Sin ruido. Ni un graznido. Esa es la parte rara."
+    }
+   ]
+  },
+  {
+   "id": "infectado_mirando",
+   "nombre": "el que mira",
+   "faseMin": 3,
+   "faseMax": 3,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [],
+   "peso": 2.5,
+   "pesos": [],
+   "sitios": [
+    "cerca",
+    "centro"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.7,
+   "unaVez": false,
+   "descanso": 8,
+   "importancia": 9,
+   "susto": "Audio/Sustos/golpe_1",
+   "hueco": 2.5,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.1,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "infectado_cerca",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "infectado_mirando_0_0",
+       "texto": "Hay alguien al otro lado del cristal. Quieto. Mirándome. No parpadea. Yo tampoco puedo.",
+       "condiciones": [
+        "sitio:cerca"
+       ]
+      },
+      {
+       "id": "infectado_mirando_0_1",
+       "texto": "Alguien de pie en el barro, delante de la ventana. Con la cabeza un poco ladeada. Como un perro que oye su nombre.",
+       "condiciones": [
+        "sitio:cerca"
+       ]
+      },
+      {
+       "id": "infectado_mirando_0_2",
+       "texto": "Un hombre al borde de la luz. Mira la ventana. Me mira a mí, no a la ventana.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "infectado_mirando_0s_0",
+       "texto": "Sigue ahí. No se ha movido. Ni el vaho de la boca: no echa vaho."
+      },
+      {
+       "id": "infectado_mirando_0s_1",
+       "texto": "No se mueve. Yo tampoco. No sé cuál de los dos aguanta más."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "infectado_mirando_ida_0",
+     "texto": "Ya no está. No lo he visto irse. Estaba. Ya no está."
+    },
+    {
+     "id": "infectado_mirando_ida_1",
+     "texto": "Se ha ido. O se ha agachado. No pienso acercarme al cristal para saber cuál de las dos."
+    }
+   ]
+  },
+  {
+   "id": "silueta_linde",
+   "nombre": "la silueta",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde",
+    "madrugada"
+   ],
+   "condiciones": [],
+   "peso": 1.0,
+   "pesos": [
+    0,
+    0,
+    0.5,
+    1.2
+   ],
+   "sitios": [
+    "linde",
+    "linde_lejos"
+   ],
+   "durMin": 1.0,
+   "durMax": 4.0,
+   "unaVez": false,
+   "descanso": 12,
+   "importancia": 8,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": "silueta_centro",
+   "probDespues": 0.25,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "silueta_linde",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "silueta_linde_0_0",
+       "texto": "Hay alguien en la linde. De pie, entre los dos primeros pinos. No se mueve. Lleva así desde que he mirado."
+      },
+      {
+       "id": "silueta_linde_0_1",
+       "texto": "Una figura en la linde, medio tapada por la niebla. Podría ser un tocón. Los tocones no tienen hombros."
+      },
+      {
+       "id": "silueta_linde_0_2",
+       "texto": "Alguien en la linde, quieto, de espaldas al monte. Mirando la casa. No hace nada. Eso es lo que hace.",
+       "condiciones": [
+        "fase>=3"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "silueta_linde_0s_0",
+       "texto": "Sigue en la linde. Ni un paso. La niebla le pasa por delante y él sigue ahí cuando se va."
+      },
+      {
+       "id": "silueta_linde_0s_1",
+       "texto": "La figura de la linde. He hecho café. He vuelto. Sigue."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "silueta_linde_ida_0",
+     "texto": "La linde está vacía. Entre los dos pinos se ve el monte. Antes no se veía."
+    }
+   ]
+  },
+  {
+   "id": "silueta_centro",
+   "nombre": "la figura",
+   "faseMin": 3,
+   "faseMax": 3,
+   "horas": [],
+   "condiciones": [],
+   "peso": 0.0,
+   "pesos": [],
+   "sitios": [
+    "centro"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.5,
+   "unaVez": false,
+   "descanso": 0,
+   "importancia": 9,
+   "susto": null,
+   "hueco": 2.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "silueta_centro",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "silueta_centro_0_0",
+       "texto": "La figura de la linde está ahora en mitad del claro. No la he visto andar. Nadie la ha visto andar."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "silueta_centro_0s_0",
+       "texto": "Sigue en el claro. Más cerca que antes. Igual de quieta."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "silueta_centro_ida_0",
+     "texto": "El claro está vacío. Sé exactamente dónde estaba. Hay una marca en la hierba con la forma de dos pies."
+    }
+   ]
+  },
+  {
+   "id": "procesion_monte",
+   "nombre": "los que suben",
+   "faseMin": 3,
+   "faseMax": 3,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 0.9,
+   "pesos": [],
+   "sitios": [
+    "linde",
+    "ramal",
+    "linde_lejos"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.0,
+   "unaVez": false,
+   "descanso": 14,
+   "importancia": 8,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "procesion",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "procesion_monte_0_0",
+       "texto": "Gente subiendo hacia el monte. Cuatro, cinco, en fila, despacio, sin hablar. Uno va descalzo. Otra en zapatillas de casa."
+      },
+      {
+       "id": "procesion_monte_0_1",
+       "texto": "Una fila de personas cruzando hacia arriba, por detrás de los primeros pinos. No llevan nada en las manos. Ni bolsas, ni linternas. Van como se va a misa."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "procesion_monte_0s_0",
+       "texto": "Siguen pasando. Todos al mismo paso. Ninguno se gira."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "procesion_monte_ida_0",
+     "texto": "Ya han pasado. Hacia la mina, todos. Hacia la galería siete."
+    }
+   ]
+  },
+  {
+   "id": "asomado_pozo",
+   "nombre": "el del pozo",
+   "faseMin": 3,
+   "faseMax": 3,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde",
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [],
+   "peso": 0.7,
+   "pesos": [],
+   "sitios": [
+    "pozo"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.5,
+   "unaVez": false,
+   "descanso": 20,
+   "importancia": 8,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "asomado_pozo",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "asomado_pozo_0_0",
+       "texto": "Hay alguien asomado al pozo, doblado sobre el brocal, mirando el agua. Mucho rato. Demasiado para estar viendo su cara."
+      },
+      {
+       "id": "asomado_pozo_0_1",
+       "texto": "Una mujer junto al pozo. Mete la mano en el agua y se la lleva a la boca. Una vez. Otra.",
+       "condiciones": [
+        "sitio:pozo"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "asomado_pozo_0s_0",
+       "texto": "Sigue asomado al pozo. Ahora tiene la cabeza más abajo que el borde."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "asomado_pozo_ida_0",
+     "texto": "Ya no hay nadie en el pozo. Me da miedo pensar dónde ha ido. Pienso en el agua."
+    }
+   ]
+  },
+  {
+   "id": "cuatro_patas",
+   "nombre": "lo que cruza",
+   "faseMin": 3,
+   "faseMax": 3,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "centro",
+    "cerca"
+   ],
+   "durMin": 0.05,
+   "durMax": 0.2,
+   "unaVez": false,
+   "descanso": 24,
+   "importancia": 9,
+   "susto": "Audio/Sustos/golpe_2",
+   "hueco": 2.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.04,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "cuatro_patas",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "cuatro_patas_0_0",
+       "texto": "Algo cruza el claro a cuatro patas, muy rápido. Demasiado largo para un perro. Con ropa."
+      },
+      {
+       "id": "cuatro_patas_0_1",
+       "texto": "Algo pasa corriendo por el borde de la luz, pegado al suelo. Las rodillas le doblan al revés. No. No sé cómo le doblan."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "cuatro_patas_0s_0",
+       "texto": "Vuelve a pasar. Hacia el otro lado. Sabe que estoy aquí."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "cuatro_patas_ida_0",
+     "texto": "Ya no pasa nada por el claro. Lo cual no quiere decir nada."
+    }
+   ]
+  },
+  {
+   "id": "bajo_arbol_tararea",
+   "nombre": "la mujer del árbol",
+   "faseMin": 3,
+   "faseMax": 3,
+   "horas": [
+    "tarde",
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "arbol"
+   ],
+   "durMin": 0.5,
+   "durMax": 2.0,
+   "unaVez": false,
+   "descanso": 30,
+   "importancia": 8,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "mujer_arbol",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "bajo_arbol_tararea_0_0",
+       "texto": "Una mujer en camisón debajo del árbol seco. Descalza. Mueve la boca. Desde aquí no oigo nada. Abro un dedo la ventana. Tararea.",
+       "condiciones": [
+        "sitio:arbol"
+       ]
+      },
+      {
+       "id": "bajo_arbol_tararea_0_1",
+       "texto": "Hay una mujer bajo el árbol seco. Mece algo en los brazos. No lleva nada en los brazos."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "bajo_arbol_tararea_0s_0",
+       "texto": "La mujer del árbol sigue meciendo nada. El mismo ritmo. Exacto."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "bajo_arbol_tararea_ida_0",
+     "texto": "La mujer del árbol se ha ido. La canción la sigo oyendo. Debe de ser eso: que la sigo oyendo yo."
+    }
+   ]
+  },
+  {
+   "id": "sentado_carro",
+   "nombre": "el del carro",
+   "faseMin": 3,
+   "faseMax": 3,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "centro"
+   ],
+   "durMin": 0.5,
+   "durMax": 2.0,
+   "unaVez": false,
+   "descanso": 30,
+   "importancia": 8,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "sentado_carro",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "sentado_carro_0_0",
+       "texto": "Hay un hombre sentado en el carro, de espaldas, con la gorra puesta. Como quien espera a que le lleven al pueblo."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "sentado_carro_0s_0",
+       "texto": "Sigue sentado en el carro. Si se da la vuelta, voy a saber quién es. No quiero saber quién es."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "sentado_carro_ida_0",
+     "texto": "El carro está vacío. Ha quedado la marca del culo en el barro del asiento."
+    }
+   ]
+  },
+  {
+   "id": "fila_linde",
+   "nombre": "los de la linde",
+   "faseMin": 3,
+   "faseMax": 3,
+   "horas": [
+    "manana",
+    "tarde",
+    "madrugada"
+   ],
+   "condiciones": [],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "linde",
+    "linde_lejos"
+   ],
+   "durMin": 0.5,
+   "durMax": 2.0,
+   "unaVez": false,
+   "descanso": 36,
+   "importancia": 9,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "fila_linde",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "fila_linde_0_0",
+       "texto": "En la linde hay gente. Seis, siete, separados, todos de cara al monte. Como esperando el autobús de la mina."
+      },
+      {
+       "id": "fila_linde_0_1",
+       "texto": "Siete personas en la linde, quietas, mirando hacia la mina. Ninguna mira la casa. Por una vez, prefiero eso."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "fila_linde_0s_0",
+       "texto": "Siguen en la linde. Uno se ha girado. Solo uno. Hacia aquí."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "fila_linde_ida_0",
+     "texto": "La linde está vacía. Siete marcas en la hierba escarchada, todas iguales."
+    }
+   ]
+  },
+  {
+   "id": "lampara_carburo",
+   "nombre": "la lámpara de carburo",
+   "faseMin": 3,
+   "faseMax": 3,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [],
+   "peso": 0.7,
+   "pesos": [],
+   "sitios": [
+    "linde_lejos",
+    "ramal"
+   ],
+   "durMin": 0.5,
+   "durMax": 2.0,
+   "unaVez": false,
+   "descanso": 20,
+   "importancia": 8,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "lampara_carburo",
+     "brilla": true,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "lampara_carburo_0_0",
+       "texto": "Una lámpara de carburo encendida en la linde. Esa luz blanca, temblona, de mina. A la altura del pecho de un hombre.",
+       "condiciones": [
+        "sitio:linde_lejos"
+       ]
+      },
+      {
+       "id": "lampara_carburo_0_1",
+       "texto": "Alguien con una lámpara de minero en el ramal. Quieto. La llama no se mueve. La llama del carburo siempre se mueve.",
+       "condiciones": [
+        "sitio:ramal"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "lampara_carburo_0s_0",
+       "texto": "La lámpara sigue ahí. No baja, no sube. El carburo dura tres horas. Lleva más."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "lampara_carburo_ida_0",
+     "texto": "Se ha apagado la lámpara. Dicen que en la mina, si se apaga el carburo, es que no hay aire."
+    }
+   ]
+  },
+  {
+   "id": "ojos_altura",
+   "nombre": "los ojos",
+   "faseMin": 3,
+   "faseMax": 3,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [
+    "luz"
+   ],
+   "peso": 0.8,
+   "pesos": [],
+   "sitios": [
+    "centro",
+    "linde"
+   ],
+   "durMin": 0.2,
+   "durMax": 0.8,
+   "unaVez": false,
+   "descanso": 16,
+   "importancia": 9,
+   "susto": null,
+   "hueco": 2.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.06,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "ojos_altos",
+     "brilla": true,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "ojos_altura_0_0",
+       "texto": "Dos ojos al borde de la luz, devolviendo el brillo. A la altura de los míos. Los zorros no miden lo que yo.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      },
+      {
+       "id": "ojos_altura_0_1",
+       "texto": "Unos ojos en la oscuridad, quietos. Altos. No parpadean como los de un zorro. No parpadean."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "ojos_altura_0s_0",
+       "texto": "Los ojos siguen. A la misma altura. Si fuera un corzo, ya habría saltado. Llevan dos minutos."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "ojos_altura_ida_0",
+     "texto": "Ya no están los ojos. El corzo de la otra noche miraba así, dos segundos. Esto eran más."
+    }
+   ]
+  },
+  {
+   "id": "manta_fred",
+   "nombre": "el de la manta",
+   "faseMin": 3,
+   "faseMax": 3,
+   "horas": [
+    "manana",
+    "tarde",
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [
+    "bandera:anoche_manta_infectado"
+   ],
+   "peso": 2.0,
+   "pesos": [],
+   "sitios": [
+    "linde",
+    "centro"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.5,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 10,
+   "susto": null,
+   "hueco": 2.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "figura_manta",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "manta_fred_0_0",
+       "texto": "Alguien en la linde con una manta por los hombros. Mi manta. La de cuadros que le di a Fred.",
+       "condiciones": [
+        "sitio:linde"
+       ]
+      },
+      {
+       "id": "manta_fred_0_1",
+       "texto": "Alguien de pie en mitad del claro con una manta por los hombros. Mi manta. La de cuadros que le di a Fred.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "manta_fred_0s_0",
+       "texto": "Sigue ahí con mi manta. No hace frío para él. Se la pone por algo."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "manta_fred_ida_0",
+     "texto": "Se ha ido el de la manta. La manta no. La ha dejado en la hierba, doblada."
+    }
+   ]
+  },
+  {
+   "id": "nino_linde",
+   "nombre": "el niño",
+   "faseMin": 3,
+   "faseMax": 3,
+   "horas": [
+    "manana",
+    "dia",
+    "tarde"
+   ],
+   "condiciones": [
+    "visto:zapatilla_nino"
+   ],
+   "peso": 3.0,
+   "pesos": [],
+   "sitios": [
+    "linde",
+    "centro"
+   ],
+   "durMin": 0.2,
+   "durMax": 1.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 10,
+   "susto": null,
+   "hueco": 2.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "nino",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "nino_linde_0_0",
+       "texto": "Un niño en la linde. Un pie descalzo. El otro con una zapatilla azul de velcro.",
+       "condiciones": [
+        "sitio:linde"
+       ]
+      },
+      {
+       "id": "nino_linde_0_1",
+       "texto": "Un niño en mitad del claro. Un pie descalzo. El otro con una zapatilla azul de velcro.",
+       "condiciones": [
+        "sitio:centro"
+       ]
+      }
+     ],
+     "sigue": [
+      {
+       "id": "nino_linde_0s_0",
+       "texto": "El niño sigue en la linde. Me saluda con la mano. Le falta un dedo, o lo tiene doblado. No sé.",
+       "condiciones": [
+        "sitio:linde"
+       ]
+      },
+      {
+       "id": "nino_linde_0s_1",
+       "texto": "El niño sigue ahí. Me saluda con la mano. Le falta un dedo, o lo tiene doblado. No sé."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "nino_linde_ida_0",
+     "texto": "El niño ya no está. No he contestado al saludo. No sé si ha sido peor."
+    }
+   ]
+  },
+  {
+   "id": "golpes_cristal",
+   "nombre": "el que llama",
+   "faseMin": 3,
+   "faseMax": 3,
+   "horas": [
+    "noche",
+    "madrugada"
+   ],
+   "condiciones": [],
+   "peso": 0.5,
+   "pesos": [],
+   "sitios": [
+    "cristal"
+   ],
+   "durMin": 0.1,
+   "durMax": 0.3,
+   "unaVez": false,
+   "descanso": 40,
+   "importancia": 10,
+   "susto": "Audio/Inquietante/Puertas/golpe_doble_1",
+   "hueco": 3.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.04,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "dedos_cristal",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "golpes_cristal_0_0",
+       "texto": "Unos dedos en el cristal, por fuera. Golpean dos veces. Dos. Como se llama en esta casa."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "golpes_cristal_0s_0",
+       "texto": "Vuelven los dos golpes. Toc. Toc. No pienso apagar la luz."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "golpes_cristal_ida_0",
+     "texto": "Ya no golpean. El cristal tiene dos marcas grasientas, a la altura de los nudillos."
+    }
+   ]
+  },
+  {
+   "id": "cerca_furgoneta",
+   "nombre": "el de la furgoneta",
+   "faseMin": 3,
+   "faseMax": 3,
+   "horas": [
+    "noche",
+    "madrugada",
+    "manana"
+   ],
+   "condiciones": [],
+   "peso": 0.6,
+   "pesos": [],
+   "sitios": [
+    "cerca"
+   ],
+   "durMin": 0.3,
+   "durMax": 1.5,
+   "unaVez": false,
+   "descanso": 40,
+   "importancia": 9,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "junto_furgoneta",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "cerca_furgoneta_0_0",
+       "texto": "Hay alguien dentro de la furgoneta. En el asiento del conductor. Con las manos en el volante. Las llaves las tengo yo."
+      },
+      {
+       "id": "cerca_furgoneta_0_1",
+       "texto": "Alguien apoyado en la furgoneta, de espaldas a la casa, con la frente contra el cristal de la puerta. Como si se hubiera dormido de pie."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "cerca_furgoneta_0s_0",
+       "texto": "Sigue en la furgoneta. No se mueve. Por la mañana tengo que bajar al pueblo en ella."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "cerca_furgoneta_ida_0",
+     "texto": "La furgoneta está vacía. El cristal del conductor tiene una mancha a la altura de una frente."
+    }
+   ]
+  },
+  {
+   "id": "soldado_cordon",
+   "nombre": "los soldados",
+   "faseMin": 2,
+   "faseMax": 3,
+   "horas": [
+    "manana",
+    "dia"
+   ],
+   "condiciones": [],
+   "peso": 0.5,
+   "pesos": [],
+   "sitios": [
+    "linde",
+    "ramal",
+    "linde_lejos"
+   ],
+   "durMin": 1.0,
+   "durMax": 4.0,
+   "unaVez": true,
+   "descanso": 12.0,
+   "importancia": 6,
+   "susto": null,
+   "hueco": 0.0,
+   "efectos": [],
+   "despues": null,
+   "probDespues": 0.0,
+   "alMirar": 0.0,
+   "etapas": [
+    {
+     "desde": 0,
+     "pieza": "soldados",
+     "brilla": false,
+     "susto": null,
+     "hueco": 0.0,
+     "lineas": [
+      {
+       "id": "soldado_cordon_0_0",
+       "texto": "Soldados entre los árboles. Tienden una cinta de un tronco a otro. Nadie viene a decirme si estoy dentro o fuera de ella."
+      }
+     ],
+     "sigue": [
+      {
+       "id": "soldado_cordon_0s_0",
+       "texto": "Siguen los soldados. Uno fuma. Otro apunta hacia el monte con el fusil, por si acaso. Por si acaso qué."
+      }
+     ]
+    }
+   ],
+   "ida": [
+    {
+     "id": "soldado_cordon_ida_0",
+     "texto": "Se han ido los soldados. La cinta se ha quedado. Estoy dentro."
+    }
+   ]
+  }
+ ],
+ "sigueComun": [
+  {
+   "id": "comun_0",
+   "texto": "{nombre} sigue ahí."
+  },
+  {
+   "id": "comun_1",
+   "texto": "{nombre}, en el mismo sitio. Lo miro como quien mira el reloj."
+  },
+  {
+   "id": "comun_2",
+   "texto": "Nada ha cambiado ahí fuera. {Nombre}, la niebla, yo."
+  },
+  {
+   "id": "comun_3",
+   "texto": "{nombre} no se ha movido. Yo tampoco, si lo pienso."
+  },
+  {
+   "id": "comun_4",
+   "texto": "Ahí sigue {nombre}. Si dejo de mirar, ¿sigue igual?"
+  },
+  {
+   "id": "comun_5",
+   "texto": "{Nombre}, todavía. Aparto la vista un momento y vuelvo. Todavía."
+  },
+  {
+   "id": "comun_6",
+   "texto": "{nombre} sigue en su sitio. Como el pozo, como el carro. Ya es parte del claro."
+  },
+  {
+   "id": "comun_7",
+   "texto": "Todo igual que antes. {Nombre} también."
+  },
+  {
+   "id": "comun_8",
+   "texto": "{nombre}. Ni más cerca ni más lejos. Lo compruebo con la cruz del marco."
+  }
+ ],
+ "recuerdos": [
+  {
+   "id": "recuerdo_0",
+   "texto": "El corzo de ayer no ha vuelto.",
+   "condiciones": [
+    "ido:corzo_linde",
+    "!visto_hace<6:corzo_linde"
+   ]
+  },
+  {
+   "id": "recuerdo_1",
+   "texto": "Los jabalíes no han bajado hoy. Les gustaba el claro.",
+   "condiciones": [
+    "ido:jabalies_hozando",
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "recuerdo_2",
+   "texto": "El búho no está en el poste. Busco el bulto en lo alto aunque sé que no está.",
+   "condiciones": [
+    "ido:buho_poste",
+    "noche"
+   ]
+  },
+  {
+   "id": "recuerdo_3",
+   "texto": "No ha vuelto el petirrojo. A lo mejor se lo ha llevado la garduña. A lo mejor algo peor.",
+   "condiciones": [
+    "ido:petirrojo_alfeizar",
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "recuerdo_4",
+   "texto": "Miro dónde estaba el jabalí. La hierba sigue negra.",
+   "condiciones": [
+    "ido:jabali_destripado"
+   ]
+  },
+  {
+   "id": "recuerdo_5",
+   "texto": "Busco la figura de la linde sin querer. Entre los dos pinos. No está. La sigo buscando.",
+   "condiciones": [
+    "ido:silueta_linde"
+   ]
+  },
+  {
+   "id": "recuerdo_6",
+   "texto": "Donde estuvo el que miraba, el barro tiene dos hoyos. No se rellenan.",
+   "condiciones": [
+    "ido:infectado_mirando"
+   ]
+  },
+  {
+   "id": "recuerdo_7",
+   "texto": "La vaca de los Arias no ha vuelto. Nadie ha subido a buscarla. Nadie va a subir.",
+   "condiciones": [
+    "ido:vaca_suelta",
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "recuerdo_8",
+   "texto": "Pienso en la gente del ramal. En que uno iba descalzo.",
+   "condiciones": [
+    "ido:procesion_monte"
+   ]
+  },
+  {
+   "id": "recuerdo_9",
+   "texto": "Miro dónde estuvo la zapatilla. Ahí no hay nada que mirar. La miro.",
+   "condiciones": [
+    "ido:zapatilla_nino"
+   ]
+  },
+  {
+   "id": "recuerdo_10",
+   "texto": "El lobo no ha vuelto a la loma. No volverá. Ya ha visto lo que quería.",
+   "condiciones": [
+    "ido:lobo_loma"
+   ]
+  },
+  {
+   "id": "recuerdo_11",
+   "texto": "Ya no pasan pájaros. Desde el primer día, ni uno hacia arriba.",
+   "condiciones": [
+    "ido:bandada_huye",
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "recuerdo_12",
+   "texto": "Busco el zorro sin querer. Me había acostumbrado a él.",
+   "condiciones": [
+    "ido:zorro_cruza",
+    "!visto_hace<8:zorro_cruza"
+   ]
+  },
+  {
+   "id": "recuerdo_13",
+   "texto": "Las grajillas no han vuelto al cable. El cable se ha quedado tieso, sin peso.",
+   "condiciones": [
+    "ido:grajillas_tendido",
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "recuerdo_14",
+   "texto": "Los cuervos no han vuelto. Hasta los cuervos se cansan de algo.",
+   "condiciones": [
+    "ido:cuervos_claro",
+    "!visto_hace<10:cuervos_claro"
+   ]
+  },
+  {
+   "id": "recuerdo_15",
+   "texto": "La liebre de la otra mañana. Me acuerdo de cómo escuchaba. Ahora escucho yo.",
+   "condiciones": [
+    "ido:liebre",
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "recuerdo_16",
+   "texto": "Pienso en el caballo. En de dónde vendría corriendo.",
+   "condiciones": [
+    "ido:caballo_suelto"
+   ]
+  },
+  {
+   "id": "recuerdo_17",
+   "texto": "El perro de la cadena no ha vuelto. Ojalá haya encontrado una casa con la puerta abierta. No hay casas con la puerta abierta.",
+   "condiciones": [
+    "ido:perro_cadena"
+   ]
+  },
+  {
+   "id": "recuerdo_18",
+   "texto": "Miro el pozo. La tapa en su sitio. No me fío de la tapa.",
+   "condiciones": [
+    "ido:tapa_pozo"
+   ]
+  },
+  {
+   "id": "recuerdo_19",
+   "texto": "Donde estuvo la chaqueta, el poste tiene una marca de humedad con forma de hombros.",
+   "condiciones": [
+    "ido:chaqueta_poste"
+   ]
+  },
+  {
+   "id": "recuerdo_20",
+   "texto": "Las huellas descalzas ya no están. Me sé el camino que hacían. Hasta el monte.",
+   "condiciones": [
+    "ido:huellas_descalzas"
+   ]
+  },
+  {
+   "id": "recuerdo_21",
+   "texto": "Miro la loma donde estaba el lobo. Ahí ya no queda nada que mire.",
+   "condiciones": [
+    "ido:lobo_loma",
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "recuerdo_22",
+   "texto": "Pienso en la mujer del árbol. En la canción. La sé entera. No sé de qué la sé.",
+   "condiciones": [
+    "ido:bajo_arbol_tararea"
+   ]
+  },
+  {
+   "id": "recuerdo_23",
+   "texto": "El carro. Lo miro para ver si se ha movido. Desde que se movió, lo miro siempre.",
+   "condiciones": [
+    "ido:carro_movido"
+   ]
+  },
+  {
+   "id": "recuerdo_24",
+   "texto": "Miro la linde por si vuelve la gente de la otra mañana. Mirando hacia arriba. Todos hacia arriba.",
+   "condiciones": [
+    "ido:fila_linde"
+   ]
+  },
+  {
+   "id": "recuerdo_25",
+   "texto": "Donde estaba el bulto del árbol, la hierba está amarilla. Con la forma del bulto.",
+   "condiciones": [
+    "ido:bulto_plastico"
+   ]
+  }
+ ],
+ "vacio": [
+  {
+   "id": "vacio_0",
+   "texto": "El claro, la furgoneta, el sendero. Lo de siempre.",
+   "condiciones": [
+    "fase<=0"
+   ]
+  },
+  {
+   "id": "vacio_1",
+   "texto": "Nada. Hierba, barro, pinos. Un sitio donde no pasa nada desde hace cuatrocientos años.",
+   "condiciones": [
+    "fase<=0"
+   ]
+  },
+  {
+   "id": "vacio_2",
+   "texto": "Nada fuera. Una piña cae del pino más cercano y bota dos veces. Eso es todo el espectáculo.",
+   "condiciones": [
+    "fase<=0",
+    "!noche"
+   ]
+  },
+  {
+   "id": "vacio_3",
+   "texto": "El monte respira. Se oyen pájaros que no se ven.",
+   "condiciones": [
+    "fase<=0",
+    "!noche"
+   ]
+  },
+  {
+   "id": "vacio_4",
+   "texto": "No hay nada. El abuelo decía que mirar por la ventana sin buscar nada es de viejos. Pues eso.",
+   "condiciones": [
+    "fase<=0"
+   ]
+  },
+  {
+   "id": "vacio_5",
+   "texto": "Fuera, nada. La furgoneta tiene barro hasta las puertas. Un día la lavo.",
+   "condiciones": [
+    "fase<=0",
+    "!noche"
+   ]
+  },
+  {
+   "id": "vacio_6",
+   "texto": "Fuera no hay nada que ver. Me veo a mí, en el cristal, con cara de vigilante.",
+   "condiciones": [
+    "fase<=0",
+    "noche"
+   ]
+  },
+  {
+   "id": "vacio_7",
+   "texto": "Noche cerrada. La bombilla del porche y un círculo de barro. El resto, por fe.",
+   "condiciones": [
+    "noche",
+    "luz",
+    "fase<=1"
+   ]
+  },
+  {
+   "id": "vacio_8",
+   "texto": "Sin la bombilla, el cristal es un espejo. El claro está ahí detrás. Supongo.",
+   "condiciones": [
+    "noche",
+    "!luz"
+   ]
+  },
+  {
+   "id": "vacio_9",
+   "texto": "La niebla de la noche se ha sentado en el claro como una vaca.",
+   "condiciones": [
+    "noche",
+    "fase<=1"
+   ]
+  },
+  {
+   "id": "vacio_10",
+   "texto": "Nada. El viento mueve el pino y el pino mueve la sombra del pino.",
+   "condiciones": [
+    "fase<=1",
+    "!noche"
+   ]
+  },
+  {
+   "id": "vacio_11",
+   "texto": "Ni un pájaro. Será el frío.",
+   "condiciones": [
+    "fase<=1",
+    "!noche"
+   ]
+  },
+  {
+   "id": "vacio_12",
+   "texto": "La niebla se arrastra por el claro sin prisa. La bombilla le pone un borde amarillo.",
+   "condiciones": [
+    "fase<=0",
+    "noche",
+    "luz"
+   ]
+  },
+  {
+   "id": "vacio_13",
+   "texto": "Nada. Un ruido de rama, lejos. Un animal que pasa y no se deja ver. El monte es suyo de noche.",
+   "condiciones": [
+    "fase<=0",
+    "noche"
+   ]
+  },
+  {
+   "id": "vacio_14",
+   "texto": "Fuera, la noche y la niebla, una encima de otra. Lo que haya, está debajo.",
+   "condiciones": [
+    "fase<=0",
+    "noche"
+   ]
+  },
+  {
+   "id": "vacio_15",
+   "texto": "Nada. Se oye el generador de la torre, o me lo imagino. A estas horas uno se imagina el generador.",
+   "condiciones": [
+    "fase<=0",
+    "noche"
+   ]
+  },
+  {
+   "id": "vacio_16",
+   "texto": "El cristal está empañado por dentro. Lo limpio con la manga. Fuera, lo mismo: nada.",
+   "condiciones": [
+    "fase<=0",
+    "noche"
+   ]
+  },
+  {
+   "id": "vacio_17",
+   "texto": "Nada. El búho de todas las noches, que se oye y no se ve.",
+   "condiciones": [
+    "fase<=0",
+    "noche"
+   ]
+  },
+  {
+   "id": "vacio_18",
+   "texto": "Noche. La furgoneta es un bulto más oscuro que lo oscuro. Lo demás, ni eso.",
+   "condiciones": [
+    "fase<=0",
+    "noche"
+   ]
+  },
+  {
+   "id": "vacio_19",
+   "texto": "No se ve nada. A estas horas, en el pueblo, aún habrá luz en el bar. Aquí arriba no hay pueblo.",
+   "condiciones": [
+    "fase<=0",
+    "contexto:hora:noche"
+   ]
+  },
+  {
+   "id": "vacio_20",
+   "texto": "Nada. Me quedo mirando la niebla como se mira la lumbre. Hipnotiza igual y calienta menos.",
+   "condiciones": [
+    "fase<=0",
+    "noche"
+   ]
+  },
+  {
+   "id": "vacio_21",
+   "texto": "Las cuatro y pico. A estas horas no hay nada fuera. Nada que esté despierto.",
+   "condiciones": [
+    "fase<=0",
+    "contexto:hora:madrugada"
+   ]
+  },
+  {
+   "id": "vacio_22",
+   "texto": "Clarea por detrás de las lomas. Primero el monte, luego los pinos, luego el claro. Vacío.",
+   "condiciones": [
+    "fase<=0",
+    "contexto:hora:manana"
+   ]
+  },
+  {
+   "id": "vacio_23",
+   "texto": "Nada. Rocío en la hierba. Si hubiera pasado algo esta noche, se vería el rastro. No hay rastro.",
+   "condiciones": [
+    "fase<=0",
+    "contexto:hora:manana"
+   ]
+  },
+  {
+   "id": "vacio_24",
+   "texto": "Mediodía gris. El claro tiene la luz de una cocina sin ventanas.",
+   "condiciones": [
+    "fase<=0",
+    "contexto:hora:dia"
+   ]
+  },
+  {
+   "id": "vacio_25",
+   "texto": "Nada. Un cuervo lejos, una vez. Luego se calla, como si le hubieran mandado callar.",
+   "condiciones": [
+    "fase<=1",
+    "!noche"
+   ]
+  },
+  {
+   "id": "vacio_26",
+   "texto": "El claro, quieto. El tendido, quieto. Hasta la niebla parece que se ha parado a pensar.",
+   "condiciones": [
+    "fase<=1"
+   ]
+  },
+  {
+   "id": "vacio_27",
+   "texto": "Nada. El pozo, el carro, el árbol seco. Los mismos tres de siempre, en el mismo sitio.",
+   "condiciones": [
+    "fase<=1"
+   ]
+  },
+  {
+   "id": "vacio_28",
+   "texto": "Atardece. Los pinos se juntan en una sola mancha. Nada se mueve en ella.",
+   "condiciones": [
+    "fase<=1",
+    "contexto:hora:tarde"
+   ]
+  },
+  {
+   "id": "vacio_29",
+   "texto": "Nada. Ni el humo de una chimenea en todo el valle. El valle no está tan lejos.",
+   "condiciones": [
+    "fase>=1",
+    "!noche",
+    "niebla<=1"
+   ]
+  },
+  {
+   "id": "vacio_30",
+   "texto": "El claro vacío. Me doy cuenta de que estoy esperando ver a alguien. No sé a quién.",
+   "condiciones": [
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "vacio_31",
+   "texto": "Nada. Ayer a esta hora pasaban pájaros. Hoy no pasa nada que vuele.",
+   "condiciones": [
+    "fase>=1",
+    "!noche"
+   ]
+  },
+  {
+   "id": "vacio_32",
+   "texto": "Las lomas, los pinos, el tendido hasta la torre. Desde aquí parece una postal de las de la Caja.",
+   "condiciones": [
+    "fase<=0",
+    "niebla<=1",
+    "!noche"
+   ]
+  },
+  {
+   "id": "vacio_33",
+   "texto": "No hay nada. Ni pájaros. Ayer había pájaros.",
+   "condiciones": [
+    "fase>=1",
+    "!noche"
+   ]
+  },
+  {
+   "id": "vacio_34",
+   "texto": "El claro está vacío y quieto. Demasiado quieto. Hasta el pino ha dejado de moverse.",
+   "condiciones": [
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "vacio_35",
+   "texto": "Nada fuera. Llevo un rato esperando que pase algo. Eso es nuevo: antes no esperaba.",
+   "condiciones": [
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "vacio_36",
+   "texto": "Nada. El monte se ha callado. Cuando se calla el monte, hay que callarse también.",
+   "condiciones": [
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "vacio_37",
+   "texto": "Ni un ruido. Ni un pájaro, ni el viento. Como cuando en el cine se va a cortar la película.",
+   "condiciones": [
+    "fase>=1",
+    "!noche"
+   ]
+  },
+  {
+   "id": "vacio_38",
+   "texto": "El claro, vacío. La niebla le da un color de foto vieja. De foto de alguien que ya no está.",
+   "condiciones": [
+    "fase>=1",
+    "niebla>=2"
+   ]
+  },
+  {
+   "id": "vacio_39",
+   "texto": "Nada que ver. Me quedo mirando igual. Por si acaso. Por si acaso qué.",
+   "condiciones": [
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "vacio_40",
+   "texto": "Nada. Lo cual, a estas alturas, también es algo.",
+   "condiciones": [
+    "fase>=2"
+   ]
+  },
+  {
+   "id": "vacio_41",
+   "texto": "El claro está vacío. Lo repaso entero, de izquierda a derecha, como me enseñaron en la torre. Vacío.",
+   "condiciones": [
+    "fase>=2"
+   ]
+  },
+  {
+   "id": "vacio_42",
+   "texto": "No hay nadie. Lo digo en voz alta. No hay nadie. Suena peor en voz alta.",
+   "condiciones": [
+    "fase>=2"
+   ]
+  },
+  {
+   "id": "vacio_43",
+   "texto": "Fuera no hay nada. Aun así me aparto del cristal. Que no me vean mirando.",
+   "condiciones": [
+    "fase>=2",
+    "noche"
+   ]
+  },
+  {
+   "id": "vacio_44",
+   "texto": "La niebla. Solo la niebla. La miro tanto que empieza a tener formas.",
+   "condiciones": [
+    "fase>=2",
+    "niebla>=2"
+   ]
+  },
+  {
+   "id": "vacio_45",
+   "texto": "No se ve nada. Si hubiera alguien ahí fuera, mirando, tampoco lo vería. Él a mí sí.",
+   "condiciones": [
+    "fase>=2",
+    "noche"
+   ]
+  },
+  {
+   "id": "vacio_46",
+   "texto": "El claro está vacío. Huele a tierra mojada y a algo más, a algo dulce, como fruta pasada.",
+   "condiciones": [
+    "fase>=2"
+   ]
+  },
+  {
+   "id": "vacio_47",
+   "texto": "Nada. El árbol seco, el pozo, el carro. Los cuento. Siguen siendo tres.",
+   "condiciones": [
+    "fase>=2"
+   ]
+  },
+  {
+   "id": "vacio_48",
+   "texto": "Vacío. Lo prefiero. Que conste que lo prefiero.",
+   "condiciones": [
+    "fase>=3"
+   ]
+  },
+  {
+   "id": "vacio_49",
+   "texto": "Fuera, nada. Dentro, yo. No sé cuál de las dos cosas me tranquiliza menos.",
+   "condiciones": [
+    "fase>=3",
+    "animo<=-1"
+   ]
+  },
+  {
+   "id": "vacio_50",
+   "texto": "Nada. No me fío.",
+   "condiciones": [
+    "fase>=3"
+   ]
+  },
+  {
+   "id": "vacio_51",
+   "texto": "Con esta niebla, el claro se acaba en la furgoneta. Más allá podría haber cualquier cosa. Hay cualquier cosa.",
+   "condiciones": [
+    "niebla>=3"
+   ]
+  },
+  {
+   "id": "vacio_52",
+   "texto": "La niebla pega en el cristal. Si pongo la mano, noto el frío. Si la quito, queda la marca. Fuera no hay nada.",
+   "condiciones": [
+    "niebla>=3"
+   ]
+  },
+  {
+   "id": "vacio_53",
+   "texto": "Niebla espesa. Desde aquí, el mundo mide diez metros.",
+   "condiciones": [
+    "niebla>=4"
+   ]
+  },
+  {
+   "id": "vacio_54",
+   "texto": "La escarcha ha blanqueado la explanada. Se verían huellas. No hay huellas. Bien.",
+   "condiciones": [
+    "!noche",
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "vacio_55",
+   "texto": "El claro de siempre. Lo miro hasta que deja de parecer el de siempre."
+  },
+  {
+   "id": "vacio_56",
+   "texto": "Nada. Nada. Bien.",
+   "condiciones": [
+    "fase>=1"
+   ]
+  }
+ ],
+ "ambiente": [
+  {
+   "id": "ambiente_0",
+   "texto": "El cristal está tan frío que la frente se me pega un poco."
+  },
+  {
+   "id": "ambiente_1",
+   "texto": "Me veo en el cristal antes que el claro. Tengo cara de alguien que no duerme.",
+   "condiciones": [
+    "animo<=-2"
+   ]
+  },
+  {
+   "id": "ambiente_2",
+   "texto": "Llovizna. Las gotas bajan por el cristal y se juntan en la cruz del marco.",
+   "condiciones": [
+    "!noche"
+   ]
+  },
+  {
+   "id": "ambiente_3",
+   "texto": "La niebla lo emborrona todo. Lo de fuera parece un recuerdo de lo de fuera.",
+   "condiciones": [
+    "niebla>=2"
+   ]
+  },
+  {
+   "id": "ambiente_4",
+   "texto": "El vaho de mi boca tapa medio claro. Lo limpio con la manga. Vuelve.",
+   "condiciones": [
+    "noche"
+   ]
+  },
+  {
+   "id": "ambiente_5",
+   "texto": "La bombilla del porche zumba. Se oye desde aquí, a través del cristal.",
+   "condiciones": [
+    "noche",
+    "luz"
+   ]
+  },
+  {
+   "id": "ambiente_6",
+   "texto": "Miro demasiado rato. Me doy cuenta porque se me ha enfriado el café."
+  },
+  {
+   "id": "ambiente_7",
+   "texto": "Cuento lo que hay fuera, como cuento los bidones. Por costumbre. Por no pensar."
+  },
+  {
+   "id": "ambiente_8",
+   "texto": "El cristal tiene una burbuja vieja, de cuando se hacían a mano. Por ella todo se ve torcido.",
+   "condiciones": [
+    "fase<=1"
+   ]
+  },
+  {
+   "id": "ambiente_9",
+   "texto": "Afuera huele a monte mojado. Aquí dentro, a leña y a mí.",
+   "condiciones": [
+    "fase<=1"
+   ]
+  },
+  {
+   "id": "ambiente_10",
+   "texto": "La estufa crepita detrás. Delante, el frío. Yo en medio, como siempre."
+  },
+  {
+   "id": "ambiente_11",
+   "texto": "No me aparto del cristal. Me parece que si me aparto, algo se va a mover.",
+   "condiciones": [
+    "fase>=2"
+   ]
+  },
+  {
+   "id": "ambiente_12",
+   "texto": "Se me ha dormido la mano en el marco. No me había dado cuenta de que lo estaba apretando.",
+   "condiciones": [
+    "fase>=2"
+   ]
+  },
+  {
+   "id": "ambiente_13",
+   "texto": "Pienso en el abuelo mirando por esta misma ventana. En qué vería él. En si veía esto.",
+   "condiciones": [
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "ambiente_14",
+   "texto": "El tendido zumba hasta la torre. Si se calla, me entero antes por el oído que por la vista.",
+   "condiciones": [
+    "contexto:corriente"
+   ]
+  },
+  {
+   "id": "ambiente_15",
+   "texto": "La luz se va yendo. Lo de fuera pierde el color antes que la forma.",
+   "condiciones": [
+    "contexto:hora:tarde"
+   ]
+  },
+  {
+   "id": "ambiente_16",
+   "texto": "Amanece sin ganas. El gris de la ventana pasa de oscuro a menos oscuro y ahí se queda.",
+   "condiciones": [
+    "contexto:hora:madrugada|manana"
+   ]
+  },
+  {
+   "id": "ambiente_17",
+   "texto": "Me tiemblan un poco las manos. Del frío. Digo que del frío.",
+   "condiciones": [
+    "fase>=2",
+    "animo<=-1"
+   ]
+  },
+  {
+   "id": "ambiente_18",
+   "texto": "Desde aquí la furgoneta parece un animal dormido. Mejor que lo siga pareciendo.",
+   "condiciones": [
+    "fase>=2",
+    "!noche"
+   ]
+  },
+  {
+   "id": "ambiente_19",
+   "texto": "Toco el cristal con un dedo. Está tan frío que parece mojado. No está mojado.",
+   "condiciones": [
+    "fase>=2"
+   ]
+  }
+ ]
+}

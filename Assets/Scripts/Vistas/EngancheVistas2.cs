@@ -264,7 +264,8 @@ namespace TheFog.Entorno
                 quitar = () => { if (copia != null) UnityEngine.Object.Destroy(copia); };
             }
             // Hilo fauna: los animales del claro, puestos solo durante el fotograma de la foto, como la figura.
-            var fauna = GanchosVentana.Animales;
+            // Con el mundo de la ventana (MundoVentana), los animales salen de él: la capa de fauna no se pone.
+            var fauna = CargadorVistas.MundoVentana != null ? null : GanchosVentana.Animales;
             if (fauna != null)
             {
                 System.Action poner0 = poner, quitar0 = quitar;

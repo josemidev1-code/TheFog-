@@ -1,0 +1,1218 @@
+{
+ "abrigo": {
+  "sitios": [
+   "arbol",
+   "centro",
+   "linde"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "abrigo_empapado"
+  ]
+ },
+ "arana": {
+  "sitios": [
+   "cristal"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "arana_marco"
+  ]
+ },
+ "aranazos_marco": {
+  "sitios": [
+   "cristal"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "arañazos_marco"
+  ]
+ },
+ "arco_niebla": {
+  "sitios": [
+   "linde_lejos"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "arcoiris_niebla"
+  ]
+ },
+ "arrendajo": {
+  "sitios": [
+   "arbol",
+   "linde"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "arrendajo"
+  ]
+ },
+ "asomado_pozo": {
+  "sitios": [
+   "pozo"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "asomado_pozo"
+  ]
+ },
+ "bandada": {
+  "sitios": [
+   "monte"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "bandada_huye"
+  ]
+ },
+ "banderin": {
+  "sitios": [
+   "ramal"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "banderin_ramal"
+  ]
+ },
+ "bota": {
+  "sitios": [
+   "linde",
+   "ramal"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "bota_ramal"
+  ]
+ },
+ "buho": {
+  "sitios": [
+   "arbol",
+   "poste"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "buho_poste"
+  ]
+ },
+ "bulto_plastico": {
+  "sitios": [
+   "arbol",
+   "linde"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "bulto_plastico"
+  ]
+ },
+ "caballo": {
+  "sitios": [
+   "centro",
+   "linde"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "caballo_suelto"
+  ]
+ },
+ "carro_movido": {
+  "sitios": [
+   "centro"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "carro_movido"
+  ]
+ },
+ "cazadores": {
+  "sitios": [
+   "linde_lejos",
+   "ramal"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "cazadores_linde"
+  ]
+ },
+ "chaqueta": {
+  "sitios": [
+   "arbol",
+   "poste"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "chaqueta_poste"
+  ]
+ },
+ "charco_verde": {
+  "sitios": [
+   "centro"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "charco_verde"
+  ]
+ },
+ "cinta": {
+  "sitios": [
+   "poste"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "cinta_poste"
+  ]
+ },
+ "corza_cria": {
+  "sitios": [
+   "centro",
+   "linde"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "corzos_cria"
+  ]
+ },
+ "corzo": {
+  "sitios": [
+   "linde",
+   "linde_lejos"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "corzo_linde"
+  ]
+ },
+ "corzo_cerca": {
+  "sitios": [
+   "cerca"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "corzo_furgoneta"
+  ]
+ },
+ "corzo_muerto": {
+  "sitios": [
+   "centro",
+   "linde"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "corzo_comido"
+  ]
+ },
+ "corzo_muerto_cuervos": {
+  "sitios": [
+   "centro",
+   "linde"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "corzo_comido"
+  ]
+ },
+ "corzos_corriendo": {
+  "sitios": [
+   "centro",
+   "linde"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "corzos_huyen"
+  ]
+ },
+ "corzos_mirando": {
+  "sitios": [
+   "linde",
+   "linde_lejos"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "animales_quietos_mina"
+  ]
+ },
+ "cuatro_patas": {
+  "sitios": [
+   "centro",
+   "cerca"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "cuatro_patas"
+  ]
+ },
+ "cuervo_bulto": {
+  "sitios": [
+   "centro",
+   "linde"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "cuervo_comiendo"
+  ]
+ },
+ "cuervos": {
+  "sitios": [
+   "arbol",
+   "centro",
+   "poste"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "cuervos_claro"
+  ]
+ },
+ "cuervos_quietos": {
+  "sitios": [
+   "arbol",
+   "poste"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "cuervos_silencio"
+  ]
+ },
+ "dedos_cristal": {
+  "sitios": [
+   "cristal"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "golpes_cristal"
+  ]
+ },
+ "erizo": {
+  "sitios": [
+   "cerca",
+   "pozo"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "erizo"
+  ]
+ },
+ "escarcha": {
+  "sitios": [
+   "cristal"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "escarcha_helechos"
+  ]
+ },
+ "faros": {
+  "sitios": [
+   "linde_lejos",
+   "ramal"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": true,
+  "sucesos": [
+   "radio_lejos"
+  ]
+ },
+ "figura_manta": {
+  "sitios": [
+   "centro",
+   "linde"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "manta_fred"
+  ]
+ },
+ "fila_linde": {
+  "sitios": [
+   "linde",
+   "linde_lejos"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "fila_linde"
+  ]
+ },
+ "gallina": {
+  "sitios": [
+   "centro",
+   "cerca"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "gallina_sola"
+  ]
+ },
+ "garduna": {
+  "sitios": [
+   "cerca"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "garduna_cajas"
+  ]
+ },
+ "grajillas": {
+  "sitios": [
+   "poste"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "grajillas_tendido"
+  ]
+ },
+ "helicoptero": {
+  "sitios": [
+   "monte"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "helicoptero_lomas"
+  ]
+ },
+ "hombre_andando": {
+  "sitios": [
+   "linde_lejos",
+   "ramal"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "hombre_ramal"
+  ]
+ },
+ "huellas_descalzas": {
+  "sitios": [
+   "centro",
+   "cerca"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "huellas_descalzas"
+  ]
+ },
+ "huellas_ventana": {
+  "sitios": [
+   "cerca"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "huellas_ventana"
+  ]
+ },
+ "humo_mina": {
+  "sitios": [
+   "monte"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "humo_mina"
+  ]
+ },
+ "infectado_cerca": {
+  "sitios": [
+   "centro",
+   "cerca"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "infectado_mirando"
+  ]
+ },
+ "jabali_abierto": {
+  "sitios": [
+   "centro",
+   "linde",
+   "pozo"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "jabali_destripado"
+  ]
+ },
+ "jabali_cuervos": {
+  "sitios": [
+   "centro",
+   "linde",
+   "pozo"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "jabali_destripado"
+  ]
+ },
+ "jabali_hinchado": {
+  "sitios": [
+   "centro",
+   "linde",
+   "pozo"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "jabali_destripado"
+  ]
+ },
+ "jabali_huesos": {
+  "sitios": [
+   "centro",
+   "linde",
+   "pozo"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "jabali_destripado"
+  ]
+ },
+ "jabalies": {
+  "sitios": [
+   "centro",
+   "linde",
+   "pozo"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "jabalies_hozando"
+  ]
+ },
+ "jabalies_cerca": {
+  "sitios": [
+   "centro",
+   "cerca"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "jabalies_no_huyen"
+  ]
+ },
+ "jabalina_rayones": {
+  "sitios": [
+   "centro",
+   "linde"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "jabalina_rayones"
+  ]
+ },
+ "junto_furgoneta": {
+  "sitios": [
+   "cerca"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "cerca_furgoneta"
+  ]
+ },
+ "lampara_carburo": {
+  "sitios": [
+   "linde_lejos",
+   "ramal"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": true,
+  "sucesos": [
+   "lampara_carburo"
+  ]
+ },
+ "land_rover": {
+  "sitios": [
+   "ramal"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "guardia_civil_ramal"
+  ]
+ },
+ "liebre": {
+  "sitios": [
+   "centro",
+   "linde"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "liebre"
+  ]
+ },
+ "linternas": {
+  "sitios": [
+   "linde_lejos",
+   "ramal"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": true,
+  "sucesos": [
+   "linternas_ramal"
+  ]
+ },
+ "lobo": {
+  "sitios": [
+   "linde_lejos",
+   "monte"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "lobo_loma"
+  ]
+ },
+ "luz_monte": {
+  "sitios": [
+   "monte"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": true,
+  "sucesos": [
+   "luz_mina_noche"
+  ]
+ },
+ "luz_torre": {
+  "sitios": [
+   "torre"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": true,
+  "sucesos": [
+   "luz_torre"
+  ]
+ },
+ "mano_cristal": {
+  "sitios": [
+   "cristal"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "mano_barro_cristal"
+  ]
+ },
+ "marcas_corteza": {
+  "sitios": [
+   "arbol"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "arañazos_arbol"
+  ]
+ },
+ "mirlo": {
+  "sitios": [
+   "centro",
+   "cerca"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "mirlo"
+  ]
+ },
+ "moho_cajas": {
+  "sitios": [
+   "cerca"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "moho_cajas"
+  ]
+ },
+ "moho_cajas_mas": {
+  "sitios": [
+   "cerca"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "moho_cajas"
+  ]
+ },
+ "moho_poste": {
+  "sitios": [
+   "poste"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "moho_poste"
+  ]
+ },
+ "moho_poste_alto": {
+  "sitios": [
+   "poste"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "moho_poste"
+  ]
+ },
+ "mujer_arbol": {
+  "sitios": [
+   "arbol"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "bajo_arbol_tararea"
+  ]
+ },
+ "murcielago": {
+  "sitios": [
+   "cerca"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "murcielago"
+  ]
+ },
+ "niebla_lomas": {
+  "sitios": [
+   "monte"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "niebla_baja_monte"
+  ]
+ },
+ "niebla_rastrera": {
+  "sitios": [
+   "centro"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "niebla_suelo"
+  ]
+ },
+ "nino": {
+  "sitios": [
+   "centro",
+   "linde"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "nino_linde"
+  ]
+ },
+ "ojos_altos": {
+  "sitios": [
+   "centro",
+   "linde"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": true,
+  "sucesos": [
+   "ojos_altura"
+  ]
+ },
+ "ojos_suelo": {
+  "sitios": [
+   "centro",
+   "linde"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": true,
+  "sucesos": [
+   "zorro_ojos"
+  ]
+ },
+ "pajaros_fila": {
+  "sitios": [
+   "centro"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "pajaros_fila"
+  ]
+ },
+ "pajaros_muertos": {
+  "sitios": [
+   "centro",
+   "cerca"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "pajaros_muertos"
+  ]
+ },
+ "pajaros_muertos_hormigas": {
+  "sitios": [
+   "centro",
+   "cerca"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "pajaros_muertos"
+  ]
+ },
+ "perro_cadena": {
+  "sitios": [
+   "centro",
+   "cerca",
+   "linde"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "perro_cadena"
+  ]
+ },
+ "perro_caza": {
+  "sitios": [
+   "centro",
+   "cerca",
+   "linde"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "perro_caza_perdido"
+  ]
+ },
+ "perro_muerto": {
+  "sitios": [
+   "centro",
+   "cerca"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "perro_muerto"
+  ]
+ },
+ "petirrojo": {
+  "sitios": [
+   "cristal"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "petirrojo_alfeizar"
+  ]
+ },
+ "pito": {
+  "sitios": [
+   "arbol"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "pito_arbol"
+  ]
+ },
+ "plumas": {
+  "sitios": [
+   "centro",
+   "cerca",
+   "linde"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "plumas_gallina"
+  ]
+ },
+ "polilla": {
+  "sitios": [
+   "cristal"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "polilla_cristal"
+  ]
+ },
+ "pozo_abierto": {
+  "sitios": [
+   "pozo"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "tapa_pozo"
+  ]
+ },
+ "procesion": {
+  "sitios": [
+   "linde",
+   "linde_lejos",
+   "ramal"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "procesion_monte"
+  ]
+ },
+ "rastro": {
+  "sitios": [
+   "centro",
+   "linde"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "rastro_arrastre"
+  ]
+ },
+ "ratonera": {
+  "sitios": [
+   "poste"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "aguila_poste"
+  ]
+ },
+ "sabana": {
+  "sitios": [
+   "arbol",
+   "linde"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "ropa_tendida_rama"
+  ]
+ },
+ "sangre_brocal": {
+  "sitios": [
+   "pozo"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "sangre_pozo"
+  ]
+ },
+ "sapo": {
+  "sitios": [
+   "cerca"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "sapo_escalon"
+  ]
+ },
+ "sentado_carro": {
+  "sitios": [
+   "centro"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "sentado_carro"
+  ]
+ },
+ "silueta_centro": {
+  "sitios": [
+   "centro"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "silueta_centro"
+  ]
+ },
+ "silueta_linde": {
+  "sitios": [
+   "linde",
+   "linde_lejos"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "silueta_linde"
+  ]
+ },
+ "soldados": {
+  "sitios": [
+   "linde",
+   "linde_lejos",
+   "ramal"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "soldado_cordon"
+  ]
+ },
+ "tejon": {
+  "sitios": [
+   "cerca",
+   "pozo"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "tejon"
+  ]
+ },
+ "tierra_hozada": {
+  "sitios": [
+   "centro",
+   "linde",
+   "pozo"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "claro_levantado"
+  ]
+ },
+ "toperas": {
+  "sitios": [
+   "centro"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "topera"
+  ]
+ },
+ "traje_nbq": {
+  "sitios": [
+   "linde_lejos",
+   "ramal"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "traje_nbq"
+  ]
+ },
+ "urracas": {
+  "sitios": [
+   "centro"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "urracas_carro"
+  ]
+ },
+ "vaca": {
+  "sitios": [
+   "centro",
+   "linde"
+  ],
+  "dia": true,
+  "noche": false,
+  "brilla": false,
+  "sucesos": [
+   "vaca_suelta"
+  ]
+ },
+ "vaho_fuera": {
+  "sitios": [
+   "cristal"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "vaho_cristal_fuera"
+  ]
+ },
+ "velas": {
+  "sitios": [
+   "ramal"
+  ],
+  "dia": false,
+  "noche": true,
+  "brilla": true,
+  "sucesos": [
+   "velas_ramal"
+  ]
+ },
+ "zapatilla": {
+  "sitios": [
+   "centro",
+   "cerca"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "zapatilla_nino"
+  ]
+ },
+ "zorro": {
+  "sitios": [
+   "centro",
+   "cerca"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "zorro_cruza"
+  ]
+ },
+ "zorro_muerto": {
+  "sitios": [
+   "centro",
+   "cerca"
+  ],
+  "dia": true,
+  "noche": true,
+  "brilla": false,
+  "sucesos": [
+   "zorro_muerto"
+  ]
+ }
+}

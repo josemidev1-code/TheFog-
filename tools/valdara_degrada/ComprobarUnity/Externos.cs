@@ -76,3 +76,14 @@ namespace TheFog.Integracion
         public void LeerEntrada() { }
     }
 }
+
+namespace TheFog.Sonido
+{
+    // Hilo mezcla (Assets/Scripts/Sonido/Mezcla.cs): lo que usa TransicionNegro.
+    public static class Mezcla
+    {
+        public const float Efecto = 0.08f;
+        public const float Bucle = 0.25f;
+        public static void Soltar(AudioSource fuente, float segundos) { }
+    }
+}

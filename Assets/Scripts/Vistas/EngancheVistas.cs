@@ -202,7 +202,25 @@ namespace TheFog.Entorno
         void MirarPorLaVentana()
         {
             var d = CargadorVistas.Ventana;
+            var mundo = CargadorVistas.MundoVentana;
             var ctx = ContextoJuego.Ahora();
+            int reloj = RelojMinutos();
+            bool prologo = ctx.claves.Contains("prologo");
+            // Sin motor (el prólogo) la franja sale del reloj; con motor, de la fase.
+            if (prologo || ContextoJuego.Estado == null) ctx.hora = MundoVentana.Franja(MundoVentana.Minuto(1, null, reloj, true));
+            // Josemi, 2/12/2026: de noche, por la ventana, siempre hay niebla.
+            if ((ctx.hora == "noche" || ctx.hora == "madrugada") && ctx.niebla < 2) ctx.niebla = 2;
+            MiradaVentana mv = null;
+            if (mundo != null)
+            {
+                ctx.claves.Add("mundo_ventana");
+                bool corriente = ctx.claves.Contains("corriente");
+                if (corriente && (prologo || ctx.Cumple("bandera:luz_porche"))) ctx.claves.Add("luz_porche");
+                int minuto = MundoVentana.Minuto(ctx.dia, ctx.hora, reloj, prologo);
+                mv = MundoVentana.Mirar(mundo, ctx, minuto, MemoriaVentana());
+                if (ContextoJuego.Estado != null) foreach (string e in mv.efectos) TheFog.Partida.ServicioPartida.Aplicar(e);
+                if (!string.IsNullOrEmpty(mv.susto) && mv.hueco > 0f) TheFog.Sonido.Silencio.HuecoAntes(mv.hueco, "ventana");
+            }
             string clave = ctx.semilla + ":" + ctx.dia + ":" + ctx.hora;
             if (clave != vtnClave) { vtnClave = clave; vtnMiradas = 0; vtnFigura = null; }
             vtnMiradas++;
@@ -210,24 +228,94 @@ namespace TheFog.Entorno
             var comp = CompositorVentana.Componer(d, ctx, vtnMiradas, vtnFigura, vtnLinea);
             vtnFigura = comp.figura;
             // Hilo vistas 2: si «Alguien» aparece o se va, antes se hace el hueco de silencio (director de silencio).
+            // (Con el mundo de la ventana, «Alguien» no sale: ventana.json lo condiciona a «!contexto:mundo_ventana».)
             if ((comp.figura && figuraAntes != true) || comp.figuraIda)
                 TheFog.Sonido.Silencio.HuecoAntes(2.5f, "ventana");
-            // Hilo fauna: los animales del claro (FAUNA.md 3), solo en la foto real; su línea manda si pesa más.
-            var fauna = TheFog.Vistas.GanchosVentana.Animales;
-            if (fauna != null && !RetratosFog.Existe(comp.fondo))
+            if (mv != null)
             {
-                int prioridadFauna;
-                string lineaFauna = fauna.Preparar(ctx, vtnMiradas, comp.figura || comp.figuraIda, out prioridadFauna);
-                if (!string.IsNullOrEmpty(lineaFauna) && prioridadFauna > TheFog.Vistas.GanchosVentana.PrioridadDe(d, comp.linea)) comp.linea = lineaFauna;
+                // La línea del mundo manda salvo que la del guion pese más y no sea la que ya dijo la vez anterior.
+                int pGuion = TheFog.Vistas.GanchosVentana.PrioridadDe(d, comp.linea);
+                if (!string.IsNullOrEmpty(mv.linea) && (mv.prioridad >= pGuion || comp.linea == vtnLinea)) comp.linea = mv.linea;
+            }
+            else
+            {
+                // Hilo fauna: los animales del claro (FAUNA.md 3), solo en la foto real; su línea manda si pesa más.
+                var fauna = TheFog.Vistas.GanchosVentana.Animales;
+                if (fauna != null && !RetratosFog.Existe(comp.fondo))
+                {
+                    int prioridadFauna;
+                    string lineaFauna = fauna.Preparar(ctx, vtnMiradas, comp.figura || comp.figuraIda, out prioridadFauna);
+                    if (!string.IsNullOrEmpty(lineaFauna) && prioridadFauna > TheFog.Vistas.GanchosVentana.PrioridadDe(d, comp.linea)) comp.linea = lineaFauna;
+                }
             }
             if (!string.IsNullOrEmpty(comp.linea)) vtnLinea = comp.linea;
+            var capas = new System.Collections.Generic.List<string>(comp.capas);
+            if (mv != null) PiezasMundo(mundo, mv, capas, ctx.hora == "noche" || ctx.hora == "madrugada");
             var p = new PeticionVista { titulo = d.titulo, fondo = comp.fondo, linea = comp.linea, pie = d.pie,
                                         bucle = "Audio/Real/viento_interior_bucle", volumenBucle = 0.22f };
+            if (mv != null && !string.IsNullOrEmpty(mv.susto)) { p.golpe = mv.susto; p.volumenGolpe = 0.9f; }
             // Hilo vistas 2: sin la imagen pintada, una foto real desde la ventana con las capas del guion encima.
-            if (RetratosFog.Existe(comp.fondo)) p.capas.AddRange(comp.capas);
-            else { p.fondo = null; p.preparar = FotoVentana(p, new System.Collections.Generic.List<string>(comp.capas), ctx.semilla + ctx.dia * 31); }
-            Debug.Log("[Vistas] Ventana (" + vtnMiradas + "ª mirada): " + comp.Firma());
+            if (RetratosFog.Existe(comp.fondo)) p.capas.AddRange(capas);
+            else { p.fondo = null; p.preparar = FotoVentana(p, capas, ctx.semilla + ctx.dia * 31); }
+            Debug.Log("[Vistas] Ventana (" + vtnMiradas + "ª mirada): " + comp.Firma() + (mv != null ? " · mundo: " + mv.Firma() : ""));
             AbrirVista(p);
+        }
+
+        // ---- El mundo de la ventana (coordinador, 2/12/2026): memoria y piezas.
+        static readonly System.Collections.Generic.Dictionary<string, int> memoriaPrologo = new System.Collections.Generic.Dictionary<string, int>();
+
+        /// <summary>
+        /// Dónde apunta el mundo de la ventana: los contadores de la partida (se guardan con ella). Sin motor (el prólogo),
+        /// una memoria propia que pasa a la partida la primera vez que hay motor.
+        /// </summary>
+        static System.Collections.Generic.IDictionary<string, int> MemoriaVentana()
+        {
+            var e = ContextoJuego.Estado;
+            if (e == null) return memoriaPrologo;
+            if (memoriaPrologo.Count > 0)
+            {
+                foreach (var kv in memoriaPrologo) if (!e.contadores.ContainsKey(kv.Key)) e.contadores[kv.Key] = kv.Value;
+                memoriaPrologo.Clear();
+            }
+            return e.contadores;
+        }
+
+        /// <summary>Minutos del reloj de la partida (el de arriba a la derecha).</summary>
+        int RelojMinutos()
+        {
+            string h = HoraTexto();
+            int hh = 0, mm = 0;
+            if (!string.IsNullOrEmpty(h))
+            {
+                string[] t = h.Split(':');
+                if (t.Length == 2) { int.TryParse(t[0], out hh); int.TryParse(t[1], out mm); }
+            }
+            return hh * 60 + mm;
+        }
+
+        /// <summary>
+        /// Las piezas de lo que hay fuera, como capas (Resources/Retratos/vm_&lt;pieza&gt;_&lt;sitio&gt;, con «_noche» si la hay):
+        /// de lejos a cerca, por debajo de la niebla; lo del cristal, encima de todo. Las que aún no están pintadas no se ponen.
+        /// </summary>
+        static void PiezasMundo(DatosMundoVentana d, MiradaVentana mv, System.Collections.Generic.List<string> capas, bool noche)
+        {
+            var piezas = new System.Collections.Generic.List<PiezaVisible>(mv.piezas);
+            piezas.Sort((a, b) =>
+            {
+                var sa = d.Sitio(a.sitio); var sb = d.Sitio(b.sitio);
+                return (sb != null ? sb.dist : 0f).CompareTo(sa != null ? sa.dist : 0f);
+            });
+            int niebla = capas.FindIndex(c => c != null && c.StartsWith("ventana_niebla_"));
+            if (niebla < 0) niebla = capas.Count;
+            foreach (var pz in piezas)
+            {
+                if (string.IsNullOrEmpty(pz.pieza)) continue;
+                string nombre = "vm_" + pz.pieza + "_" + pz.sitio;
+                if (noche && RetratosFog.Existe(nombre + "_noche")) nombre += "_noche";
+                else if (!RetratosFog.Existe(nombre)) continue;
+                if (pz.sitio == "cristal") capas.Add(nombre);
+                else capas.Insert(niebla++, nombre);
+            }
         }
 
         /// <summary>Dentro del fundido de una fase (ya en negro). La mañana es despertar: el negro de dormir.</summary>
