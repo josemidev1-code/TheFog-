@@ -33,6 +33,7 @@ Aquí no hay Unity. El código sale escrito y, como mucho, compilado contra esbo
 7. **`docs/coordinacion/HILOS.md` solo lo edita el coordinador.** Cada hilo informa en su propio `docs/hilos/<tema>.md`.
 8. El canon de `CANON_Y_MOTOR.md` está marcado como propuesta en parte: si algo depende de una propuesta sin aprobar, dilo en un comentario.
 9. **Los commits son para el progreso: pocos y con muchos cambios juntos.** Nada de commits sueltos de coordinación, informes o ajustes; el informe va dentro del commit del trabajo (regla de Josemi, 2/12/2026).
+10. **Efectos de sonido: siempre grabaciones reales con licencia CC0** (Freesound u OpenGameArt), nunca generados por código ni sintetizados (decisión de Josemi, 2/12/2026; autorizado descargar CC0 sin preguntar cada vez). Cada uno se apunta en `tools/audio/FUENTES.md` (enlace, autor, licencia, trozo) y se recorta con `tools/audio/cortar_grabaciones.py`. La música es aparte (Suno).
 
 ## Al terminar una tarea
 - Commit en `claude/desarrollo` con mensaje en español (antes, `git pull --rebase`).
