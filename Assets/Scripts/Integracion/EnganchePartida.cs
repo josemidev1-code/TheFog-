@@ -281,6 +281,7 @@ namespace TheFog.Entorno
                 if (m == null || m.camaras == null) continue;
                 foreach (var k in m.camaras) if (k != null) k.backgroundColor = c;
             }
+            BaseDeLuz();      // la luz dinámica parte de aquí (BosqueJuegoLuz)
 
             // La torre: si el generador se quedó seco, no hay luz ni zumbido. Su ausencia es lo que asusta.
             bool corriente = !e.Bandera("torre_sin_corriente");

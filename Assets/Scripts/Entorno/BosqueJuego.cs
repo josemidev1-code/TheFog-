@@ -945,6 +945,8 @@ namespace TheFog.Entorno
                 return;
             }
 
+            LuzDinamica();      // la luz sigue al reloj (BosqueJuegoLuz)
+
             // 1. Fin: solo queda salir, y se pregunta antes.
             if (fase == Fase.Fin)
             {

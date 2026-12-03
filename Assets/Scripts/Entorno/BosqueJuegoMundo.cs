@@ -456,6 +456,7 @@ namespace TheFog.Entorno
                 if (m == null || m.camaras == null) continue;
                 foreach (var c in m.camaras) if (c != null) c.backgroundColor = RenderSettings.fogColor;
             }
+            BaseDeLuz();
         }
 
         static Color Por(Color c, float k) { return new Color(c.r * k, c.g * k, c.b * k, c.a); }
