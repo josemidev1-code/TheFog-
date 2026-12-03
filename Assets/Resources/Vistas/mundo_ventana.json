@@ -7306,5 +7306,1864 @@
     "fase>=2"
    ]
   }
+ ],
+ "ecos": [
+  {
+   "id": "eco_0",
+   "texto": "Pienso en la rejilla de la alcantarilla, en el vaho. Los niños se reían. Yo no.",
+   "condiciones": [
+    "bandera:echo_ninos_rejilla"
+   ]
+  },
+  {
+   "id": "eco_1",
+   "texto": "«Los que no han bajado.» La mujer del atrio lo dijo como quien dice la hora.",
+   "condiciones": [
+    "bandera:pregunto_difuntos"
+   ]
+  },
+  {
+   "id": "eco_2",
+   "texto": "El puente seguirá cortado. El lunes, dijeron. Siempre es el lunes.",
+   "condiciones": [
+    "bandera:hablo_cartero"
+   ]
+  },
+  {
+   "id": "eco_3",
+   "texto": "Mi carta para Sofía está en la cartera vacía del cartero. Más lejos que en el cajón no está.",
+   "condiciones": [
+    "bandera:carta_al_cartero"
+   ]
+  },
+  {
+   "id": "eco_4",
+   "texto": "Todavía noto el apretón de la vieja de la cola. Dedos de pájaro.",
+   "condiciones": [
+    "bandera:cedio_sitio"
+   ]
+  },
+  {
+   "id": "eco_5",
+   "texto": "«Uno abajo y uno arriba.» Lo dijo el del bar. Como cuando se carga doble.",
+   "condiciones": [
+    "bandera:pregunto_estampido"
+   ]
+  },
+  {
+   "id": "eco_6",
+   "texto": "PM y un número a medias. Lo tengo apuntado. No sé para qué lo quiero.",
+   "condiciones": [
+    "bandera:apunto_land_rover"
+   ]
+  },
+  {
+   "id": "eco_7",
+   "texto": "«Subía cuando los demás bajaban.» El abuelo, siempre al revés. Miro hacia la mina y lo pienso.",
+   "condiciones": [
+    "bandera:pregunto_abuelo_viejo"
+   ]
+  },
+  {
+   "id": "eco_8",
+   "texto": "«Eso dijo él también.» Le dije al viejo que se confundía. Me miro las manos.",
+   "condiciones": [
+    "bandera:nego_abuelo"
+   ]
+  },
+  {
+   "id": "eco_9",
+   "texto": "Una estantería de latas de pimentón llenas de polvo gris. Ella se acuerda. Alguien tiene que acordarse.",
+   "condiciones": [
+    "bandera:pregunto_lata_polvo"
+   ]
+  },
+  {
+   "id": "eco_10",
+   "texto": "Los lobos de la otra madrugada se callaron los dos a la vez. Los lobos no hacen eso.",
+   "condiciones": [
+    "bandera:oyo_lobos"
+   ]
+  },
+  {
+   "id": "eco_11",
+   "texto": "«Galería. Puerta. 7.» Con mi letra. No me acuerdo de haberlo escrito.",
+   "condiciones": [
+    "bandera:sueno_siete"
+   ]
+  },
+  {
+   "id": "eco_12",
+   "texto": "El cubo de la gotera ya va por la mitad. El miércoles sigue entrando por el techo, gota a gota.",
+   "condiciones": [
+    "bandera:gotera_cubo"
+   ]
+  },
+  {
+   "id": "eco_13",
+   "texto": "Desde el tejado, de noche, el monte parecía un animal dormido. Desde aquí parece despierto.",
+   "condiciones": [
+    "bandera:subio_tejado_noche"
+   ]
+  },
+  {
+   "id": "eco_14",
+   "texto": "La trampa saltó y estaba vacía. Ni ratón ni queso. Lo que fuera sabía cómo.",
+   "condiciones": [
+    "bandera:trampa_raton"
+   ]
+  },
+  {
+   "id": "eco_15",
+   "texto": "Hiervo el agua y deja un poso gris. El manantial sale del monte. Todo sale del monte.",
+   "condiciones": [
+    "bandera:hierve_agua"
+   ]
+  },
+  {
+   "id": "eco_16",
+   "texto": "Sigo con el sabor del agua turbia en la boca. Hierro y piedra mojada.",
+   "condiciones": [
+    "bandera:bebio_agua_turbia"
+   ]
+  },
+  {
+   "id": "eco_17",
+   "texto": "Las campanillas del porche están en el cajón, envueltas en un trapo. A veces las oigo igual.",
+   "condiciones": [
+    "bandera:quito_campanillas"
+   ]
+  },
+  {
+   "id": "eco_18",
+   "texto": "El sobre de Sofía, contra el flexo, cada vez más torcido. Lo veo reflejado en el cristal.",
+   "condiciones": [
+    "bandera:releyo_carta_daniel"
+   ]
+  },
+  {
+   "id": "eco_19",
+   "texto": "«Sin incidencias.» Lo escribí de una bandada que no hacía ruido.",
+   "condiciones": [
+    "bandera:parte_estorninos"
+   ]
+  },
+  {
+   "id": "eco_20",
+   "texto": "La grieta del cristal. Paso el dedo. Todavía no corta.",
+   "condiciones": [
+    "bandera:grieta_abierta"
+   ]
+  },
+  {
+   "id": "eco_21",
+   "texto": "Las hormigas del rincón, quietas contra la pared que da al monte, como si escucharan. Ahora escucho yo.",
+   "condiciones": [
+    "bandera:siguio_hormigas"
+   ]
+  },
+  {
+   "id": "eco_22",
+   "texto": "Limpié el polvo del alféizar y el trapo quedó negro. Ha vuelto, más fino.",
+   "condiciones": [
+    "bandera:limpio_polvo"
+   ]
+  },
+  {
+   "id": "eco_23",
+   "texto": "Llevo el calcetín del agujero. El borde quemado me roza el talón.",
+   "condiciones": [
+    "bandera:calcetin_quemado"
+   ]
+  },
+  {
+   "id": "eco_24",
+   "texto": "Los jabalíes se fueron al trote, sin prisa, como quien sabe que va a volver. Van a volver.",
+   "condiciones": [
+    "bandera:espanto_jabalies"
+   ]
+  },
+  {
+   "id": "eco_25",
+   "texto": "Salió el solitario. Mi madre diría que hoy es un buen día. Miro fuera para comprobarlo.",
+   "condiciones": [
+    "bandera:solitario_salio"
+   ]
+  },
+  {
+   "id": "eco_26",
+   "texto": "Hice trampa al solitario. Si el día sale malo, no tengo de qué quejarme.",
+   "condiciones": [
+    "bandera:solitario_trampa"
+   ]
+  },
+  {
+   "id": "eco_27",
+   "texto": "Un ciervo bramando en noviembre. Desde entonces el monte me parece que escucha.",
+   "condiciones": [
+    "bandera:oyo_berrea"
+   ]
+  },
+  {
+   "id": "eco_28",
+   "texto": "Cierro los ojos y todavía veo los colores de la carta de ajuste. Y el pitido.",
+   "condiciones": [
+    "bandera:miro_carta_ajuste"
+   ]
+  },
+  {
+   "id": "eco_29",
+   "texto": "Quedan lentejas en la olla. Mañana saben mejor, decía mi madre.",
+   "condiciones": [
+    "bandera:olla_lentejas",
+    "dia<=3"
+   ]
+  },
+  {
+   "id": "eco_30",
+   "texto": "La columna de polvo de la mina no se movía. Lo apunté. Sigo sin saber a quién se lo mando.",
+   "condiciones": [
+    "bandera:parte_columna"
+   ]
+  },
+  {
+   "id": "eco_31",
+   "texto": "El mozo de la mina firmó un papel que no sabía leer. Me acuerdo de su olor a gasoil.",
+   "condiciones": [
+    "bandera:llevo_mozo"
+   ]
+  },
+  {
+   "id": "eco_32",
+   "texto": "Me duele el nudillo de quitar las piedras del talud. Si pasó alguien, pasó.",
+   "condiciones": [
+    "bandera:quito_piedras"
+   ]
+  },
+  {
+   "id": "eco_33",
+   "texto": "Apuntaron «torre» al lado de mi nombre y lo subrayaron dos veces.",
+   "condiciones": [
+    "bandera:contesto_censo"
+   ]
+  },
+  {
+   "id": "eco_34",
+   "texto": "Le dije al de paisano que no vivía nadie conmigo. Lo apuntó sin mirarme. Lo sabía.",
+   "condiciones": [
+    "bandera:mintio_censo"
+   ]
+  },
+  {
+   "id": "eco_35",
+   "texto": "«Para que nadie se quede atrás.» La sonrisa del de paisano no le subía a los ojos.",
+   "condiciones": [
+    "bandera:pregunto_censo"
+   ]
+  },
+  {
+   "id": "eco_36",
+   "texto": "La cortinilla del coche de línea se movió un dedo. Alguien me vio golpear la puerta y siguió.",
+   "condiciones": [
+    "bandera:corrio_coche_linea"
+   ]
+  },
+  {
+   "id": "eco_37",
+   "texto": "La sombra de la cal sigue en la puerta del abuelo. CONFORME. Aunque la borres, se lee.",
+   "condiciones": [
+    "bandera:borro_conforme"
+   ]
+  },
+  {
+   "id": "eco_38",
+   "texto": "«Los de aquí sabemos leer.» Lo dijo la vecina por una rendija. Pienso en quién no sabe.",
+   "condiciones": [
+    "bandera:pregunto_conforme"
+   ]
+  },
+  {
+   "id": "eco_39",
+   "texto": "El niño del cordón cogió el coche azul sin rozarme. Su madre no me miró. Hizo bien.",
+   "condiciones": [
+    "bandera:paso_juguete"
+   ]
+  },
+  {
+   "id": "eco_40",
+   "texto": "Repaso Valdara de memoria: la iglesia, la plaza, el bar, el tejado del abuelo. Por si acaso.",
+   "condiciones": [
+    "bandera:memorizo_valdara"
+   ]
+  },
+  {
+   "id": "eco_41",
+   "texto": "La mano de Elena en mi rodilla, un segundo. Ni una palabra. Me dura todavía.",
+   "condiciones": [
+    "bandera:silencio_elena"
+   ]
+  },
+  {
+   "id": "eco_42",
+   "texto": "Tres dedos. Luego dos. Elena no dijo nada más y no hacía falta.",
+   "condiciones": [
+    "bandera:pregunto_elena_cuantos"
+   ]
+  },
+  {
+   "id": "eco_43",
+   "texto": "«Ya apareció.» No dijo quién, ni cómo. El guante rojo seguirá clavado en el tablón.",
+   "condiciones": [
+    "bandera:fue_casa_cura"
+   ]
+  },
+  {
+   "id": "eco_44",
+   "texto": "Una mesa puesta para cuatro y una dentadura en el suelo. No se me va de la cabeza.",
+   "condiciones": [
+    "bandera:entro_casa_vacia"
+   ]
+  },
+  {
+   "id": "eco_45",
+   "texto": "Me pasé media mañana cerrando puertas de casas vacías. Como si eso las cuidara.",
+   "condiciones": [
+    "bandera:cerro_puertas"
+   ]
+  },
+  {
+   "id": "eco_46",
+   "texto": "«Canelo. Casa de Tomás.» El perro de Tomás no se llamaba Canelo. O sí.",
+   "condiciones": [
+    "bandera:leyo_chapita"
+   ]
+  },
+  {
+   "id": "eco_47",
+   "texto": "El crío del campanario tocaba para que se fueran. No sé quiénes. Él sí lo sabía.",
+   "condiciones": [
+    "bandera:subio_rebato"
+   ]
+  },
+  {
+   "id": "eco_48",
+   "texto": "La jota del bar se quedó a la mitad. Me sé cómo seguía y no la canto.",
+   "condiciones": [
+    "bandera:ultima_ronda"
+   ]
+  },
+  {
+   "id": "eco_49",
+   "texto": "La mujer de Ramiro lleva dos anillos en el mismo dedo. Dejó la puerta abierta.",
+   "condiciones": [
+    "bandera:devolvio_anillo"
+   ]
+  },
+  {
+   "id": "eco_50",
+   "texto": "Contaba hasta el número de los que estamos dentro. Sin equivocarse nunca. Lo sabe.",
+   "condiciones": [
+    "bandera:oyo_contar"
+   ]
+  },
+  {
+   "id": "eco_51",
+   "texto": "La frase del que hablaba en sueños. Tres veces. No era su voz.",
+   "condiciones": [
+    "bandera:escucho_dormido"
+   ]
+  },
+  {
+   "id": "eco_52",
+   "texto": "El perro de Tomás salió contento a la niebla, como a recibir a alguien. No ha vuelto.",
+   "condiciones": [
+    "bandera:abrio_al_perro"
+   ]
+  },
+  {
+   "id": "eco_53",
+   "texto": "El perro de Tomás temblaba moviendo el rabo. Miraba la puerta como se mira a alguien que quieres.",
+   "condiciones": [
+    "bandera:sujeto_perro"
+   ]
+  },
+  {
+   "id": "eco_54",
+   "texto": "«¿Sigue ahí?» Una voz de mujer pegada al micrófono. Sigo aquí.",
+   "condiciones": [
+    "bandera:contesto_pulsador"
+   ]
+  },
+  {
+   "id": "eco_55",
+   "texto": "Desenchufé la emisora y la luz de la torre siguió encendida. Miro la torre por si parpadea.",
+   "condiciones": [
+    "bandera:desenchufo_emisora"
+   ]
+  },
+  {
+   "id": "eco_56",
+   "texto": "El nudo del abuelo. «Este no se suelta nunca.» Lo hago con el cordón de la bota sin darme cuenta.",
+   "condiciones": [
+    "bandera:recuerda_abuelo"
+   ]
+  },
+  {
+   "id": "eco_57",
+   "texto": "Cuarenta segundos sin nada, ni el generador. Ahora cada silencio lo cuento.",
+   "condiciones": [
+    "bandera:conto_silencio"
+   ]
+  },
+  {
+   "id": "eco_58",
+   "texto": "Los golpes venían de debajo de la placa de la caseta. La placa que nunca he levantado.",
+   "condiciones": [
+    "bandera:bajo_golpes"
+   ]
+  },
+  {
+   "id": "eco_59",
+   "texto": "Doce segundos entre golpe y golpe. Doce minutos hasta que pararon. Doce.",
+   "condiciones": [
+    "bandera:conto_golpes"
+   ]
+  },
+  {
+   "id": "eco_60",
+   "texto": "La bolsa sigue junto a la puerta. La miro como a un perro que espera el paseo.",
+   "condiciones": [
+    "bandera:preparo_bolsa"
+   ]
+  },
+  {
+   "id": "eco_61",
+   "texto": "Deshice la bolsa. Cada cosa en su sitio. Ninguna está en su sitio.",
+   "condiciones": [
+    "bandera:deshizo_bolsa"
+   ]
+  },
+  {
+   "id": "eco_62",
+   "texto": "Me sale un día menos de los que hay tachados. Lo cuento otra vez mirando fuera. Me sigue faltando uno.",
+   "condiciones": [
+    "bandera:conto_dias"
+   ]
+  },
+  {
+   "id": "eco_63",
+   "texto": "El mes que viene, en blanco, en la pared. Un hueco con días.",
+   "condiciones": [
+    "bandera:arranco_calendario"
+   ]
+  },
+  {
+   "id": "eco_64",
+   "texto": "«Volveremos a por ustedes.» No dijo cuándo. Miro el camino por si suben.",
+   "condiciones": [
+    "bandera:dijo_cuantos"
+   ]
+  },
+  {
+   "id": "eco_65",
+   "texto": "Le dije al sargento que vivía solo. Miró la ventana antes de apuntarlo.",
+   "condiciones": [
+    "bandera:mintio_sargento"
+   ]
+  },
+  {
+   "id": "eco_66",
+   "texto": "No le abrí al sargento. Apuntó la cabaña igual. Estamos en una lista.",
+   "condiciones": [
+    "bandera:no_abrio_sargento"
+   ]
+  },
+  {
+   "id": "eco_67",
+   "texto": "La figurita de cera sigue en el bolsillo del pecho. Templada. Sin cara.",
+   "condiciones": [
+    "bandera:guardo_figura_cera"
+   ]
+  },
+  {
+   "id": "eco_68",
+   "texto": "Borré las dos fechas del capó, 12-XI y 16-XI. El polvo nuevo ya está cayendo encima.",
+   "condiciones": [
+    "bandera:borro_fechas"
+   ]
+  },
+  {
+   "id": "eco_69",
+   "texto": "La gorra de Fred, en el cajón, con la carta de Sofía. «No me abras.»",
+   "condiciones": [
+    "bandera:guardo_gorra"
+   ]
+  },
+  {
+   "id": "eco_70",
+   "texto": "Quemé la gorra de Fred. La estufa todavía huele a lana.",
+   "condiciones": [
+    "bandera:quemo_gorra"
+   ]
+  },
+  {
+   "id": "eco_71",
+   "texto": "Las huellas subían rectas al monte, sin rodear ni una piedra. Me volví a mitad de cuesta. Sé dónde acababan.",
+   "condiciones": [
+    "bandera:siguio_cuatro"
+   ]
+  },
+  {
+   "id": "eco_72",
+   "texto": "Barrí las huellas antes de que las vieran. Nadie me preguntó. Eso es lo que me preocupa.",
+   "condiciones": [
+    "bandera:borro_cuatro"
+   ]
+  },
+  {
+   "id": "eco_73",
+   "texto": "Desde que les conté lo de las huellas, uno comprueba la tranca cada hora.",
+   "condiciones": [
+    "bandera:conto_cuatro"
+   ]
+  },
+  {
+   "id": "eco_74",
+   "texto": "Gente pequeña, en fila, entrando en la mina. Lo vi con los prismáticos, con el valle limpio.",
+   "condiciones": [
+    "bandera:vio_valle_limpio"
+   ]
+  },
+  {
+   "id": "eco_75",
+   "texto": "Al fondo de la despensa, detrás de todo, el melocotón en almíbar. Algo que guardar.",
+   "condiciones": [
+    "bandera:guardo_ultima_lata"
+   ]
+  },
+  {
+   "id": "eco_76",
+   "texto": "Dos golpes, pausa, tres. Abrí y solo estaba su gorra en la barandilla.",
+   "condiciones": [
+    "bandera:abrio_ritmo_fred"
+   ]
+  },
+  {
+   "id": "eco_77",
+   "texto": "Le pregunté el santo y seña y repitió los golpes. Igual. Como una grabación.",
+   "condiciones": [
+    "bandera:pregunto_sena"
+   ]
+  },
+  {
+   "id": "eco_78",
+   "texto": "«No es asunto suyo.» No era la voz de Salcedo.",
+   "condiciones": [
+    "bandera:llamo_incendio"
+   ]
+  },
+  {
+   "id": "eco_79",
+   "texto": "Valdara ardió tres horas. Donde estaba la niebla ahora hay una nube marrón.",
+   "condiciones": [
+    "bandera:vio_arder"
+   ]
+  },
+  {
+   "id": "eco_80",
+   "texto": "Sin linterna, el quinqué no llega a las esquinas. Las esquinas de esta casa crecen de noche.",
+   "condiciones": [
+    "bandera:sin_linterna"
+   ]
+  },
+  {
+   "id": "eco_81",
+   "texto": "El hombre del porche, de espaldas, vestido de domingo. Se metió entre los árboles sin volverse.",
+   "condiciones": [
+    "bandera:espero_espalda"
+   ]
+  },
+  {
+   "id": "eco_82",
+   "texto": "Giró la cabeza lo justo para que yo supiera que me había oído. Nada más. Bastaba.",
+   "condiciones": [
+    "bandera:hablo_espalda"
+   ]
+  },
+  {
+   "id": "eco_83",
+   "texto": "No apagué el quinqué. Él lloró de cara a la pared. O algo que sonaba a llorar.",
+   "condiciones": [
+    "bandera:no_apago_por_el"
+   ]
+  },
+  {
+   "id": "eco_84",
+   "texto": "Con la luz baja le brillaban los ojos como a un gato. No he vuelto a subirla.",
+   "condiciones": [
+    "bandera:bajo_luz_por_el"
+   ]
+  },
+  {
+   "id": "eco_85",
+   "texto": "Desde la torre, el cuartel era un cuadrado rojo. A las cuatro se apagó. No lo apagué yo.",
+   "condiciones": [
+    "bandera:noche_torre_sola"
+   ]
+  },
+  {
+   "id": "eco_86",
+   "texto": "Un órgano en una iglesia que no tiene órgano. Y después, aplausos. Pocos.",
+   "condiciones": [
+    "bandera:oyo_organo"
+   ]
+  },
+  {
+   "id": "eco_87",
+   "texto": "Le acerqué al fuego y por la mañana la pierna estaba menos gris. O eso quise ver.",
+   "condiciones": [
+    "bandera:acerco_al_fuego"
+   ]
+  },
+  {
+   "id": "eco_88",
+   "texto": "«¿Puedes apagar la linterna?» Me lo pidió muy amable. No la apagué.",
+   "condiciones": [
+    "bandera:linterna_en_mano"
+   ]
+  },
+  {
+   "id": "eco_89",
+   "texto": "La medalla de la Virgen del Carmen, en mi bolsillo. La de los mineros. Alguien la quería en el manantial.",
+   "condiciones": [
+    "bandera:quito_medalla"
+   ]
+  },
+  {
+   "id": "eco_90",
+   "texto": "Doce camiones bajando y ninguno subiendo. En el último, alguien levantó la mano.",
+   "condiciones": [
+    "bandera:conto_camiones_bajan"
+   ]
+  },
+  {
+   "id": "eco_91",
+   "texto": "Debajo del manual de la emisora, dos páginas para quien me releve. Si sube alguien.",
+   "condiciones": [
+    "bandera:escribio_relevo"
+   ]
+  },
+  {
+   "id": "eco_92",
+   "texto": "La foto del abuelo tardó más en arder que las otras.",
+   "condiciones": [
+    "bandera:quemo_fotos"
+   ]
+  },
+  {
+   "id": "eco_93",
+   "texto": "Desde la pared del cuartel me miran mi madre, Sofía y el abuelo. A mí, no a la ventana.",
+   "condiciones": [
+    "bandera:fotos_pared"
+   ]
+  },
+  {
+   "id": "eco_94",
+   "texto": "Estuve aquí con cinco años, delante de esta torre. Nadie me lo dijo nunca.",
+   "condiciones": [
+    "bandera:miro_torre_foto"
+   ]
+  },
+  {
+   "id": "eco_95",
+   "texto": "Tres rápidas, una larga. La luz de la torre y los pitidos de la radio llevan el mismo ritmo.",
+   "condiciones": [
+    "bandera:apunto_ritmo_torre"
+   ]
+  },
+  {
+   "id": "eco_96",
+   "texto": "Un triángulo dentro de un círculo, en el precinto de la caja de la luz. Lo he visto en algún sitio.",
+   "condiciones": [
+    "bandera:subio_caja_luz"
+   ]
+  },
+  {
+   "id": "eco_97",
+   "texto": "Un clic en la emisora, como alguien que aprieta para hablar. No habló. Soltó.",
+   "condiciones": [
+    "bandera:llamo_todos_canales"
+   ]
+  },
+  {
+   "id": "eco_98",
+   "texto": "Quemé la silla que cojeaba. Ahora cenamos de pie.",
+   "condiciones": [
+    "bandera:quemo_silla"
+   ]
+  },
+  {
+   "id": "eco_99",
+   "texto": "«Mi suegro, que no está bien.» El del bar subía la radio. Debajo, los golpes.",
+   "condiciones": [
+    "bandera:pregunto_arcon"
+   ]
+  },
+  {
+   "id": "eco_100",
+   "texto": "Palomas muertas en el campanario y la campana vibrando sin que nadie la tocara.",
+   "condiciones": [
+    "bandera:subio_campanario"
+   ]
+  },
+  {
+   "id": "eco_101",
+   "texto": "Alguien dejó de moverse detrás de la puerta de la cruz en cuanto llamé.",
+   "condiciones": [
+    "bandera:llamo_puerta_cruz"
+   ]
+  },
+  {
+   "id": "eco_102",
+   "texto": "«Por las personas que hay dentro. O las que había.» Cruces de cal con números.",
+   "condiciones": [
+    "bandera:pregunto_cruces"
+   ]
+  },
+  {
+   "id": "eco_103",
+   "texto": "La caja pesaba mucho para lo que era. «No la abráis.» Nadie la abrió.",
+   "condiciones": [
+    "bandera:cargo_caja"
+   ]
+  },
+  {
+   "id": "eco_104",
+   "texto": "En un dibujo de la escuela estaba esta casa, con la luz amarilla. «El señor de la torre.»",
+   "condiciones": [
+    "bandera:vio_dibujos_escuela"
+   ]
+  },
+  {
+   "id": "eco_105",
+   "texto": "Medio pueblo miraba la furgoneta. Ninguno me miraba a mí. Ahora la miro yo.",
+   "condiciones": [
+    "bandera:vigilo_furgo"
+   ]
+  },
+  {
+   "id": "eco_106",
+   "texto": "«No dejes la furgo sola de noche.» Salcedo lo dijo bajando la voz. Ahí fuera está, sola.",
+   "condiciones": [
+    "bandera:conto_furgo_salcedo"
+   ]
+  },
+  {
+   "id": "eco_107",
+   "texto": "La vieja de la hoguera no pesaba nada. Lloraba sin ruido. La manta ardió igual.",
+   "condiciones": [
+    "bandera:aparto_vieja"
+   ]
+  },
+  {
+   "id": "eco_108",
+   "texto": "«Ya sé lo que pone. Quería oírlo.» El mozo del papel.",
+   "condiciones": [
+    "bandera:leyo_papel_mozo"
+   ]
+  },
+  {
+   "id": "eco_109",
+   "texto": "Le dije al mozo que quemara el papel. Me miró como si le hubiera dicho que se pegara un tiro.",
+   "condiciones": [
+    "bandera:quemar_papel_mozo"
+   ]
+  },
+  {
+   "id": "eco_110",
+   "texto": "La mirada de Elena cuando le llevé al niño de la tos. No sé si era gracias.",
+   "condiciones": [
+    "bandera:llevo_nino_elena"
+   ]
+  },
+  {
+   "id": "eco_111",
+   "texto": "«Que no toquemos a nadie con la pierna vendada.» El soldado de los granos no tendría veinte años.",
+   "condiciones": [
+    "bandera:hablo_soldado"
+   ]
+  },
+  {
+   "id": "eco_112",
+   "texto": "«No venga de noche.» Le di el paquete entero al soldado. Me lo pagó con eso.",
+   "condiciones": [
+    "bandera:dio_tabaco_soldado"
+   ]
+  },
+  {
+   "id": "eco_113",
+   "texto": "«Que todavía están dentro.» La vieja de la vela rezaba mirando la boca de la mina.",
+   "condiciones": [
+    "bandera:pregunto_vieja_vela"
+   ]
+  },
+  {
+   "id": "eco_114",
+   "texto": "«No dejes que bajen la luz.» Con mi letra. Miro la bombilla del porche.",
+   "condiciones": [
+    "bandera:leyo_diario_cuatro"
+   ]
+  },
+  {
+   "id": "eco_115",
+   "texto": "Quemé la hoja del diario sin leerla. No sé qué me dije a las cuatro de la madrugada.",
+   "condiciones": [
+    "bandera:arranco_hoja_cuatro"
+   ]
+  },
+  {
+   "id": "eco_116",
+   "texto": "La franja blanca entre las tablas, junto a la puerta. Olía a galería y se deshacía al tocarla.",
+   "condiciones": [
+    "bandera:busco_olor"
+   ]
+  },
+  {
+   "id": "eco_117",
+   "texto": "Dos manchas oscuras en la escarcha del porche, de pie, delante de la puerta. Las he mirado tanto que las veo.",
+   "condiciones": [
+    "bandera:mirilla_pasos"
+   ]
+  },
+  {
+   "id": "eco_118",
+   "texto": "El pomo giró hasta el tope y volvió despacio. Lo miro cada vez que paso.",
+   "condiciones": [
+    "bandera:vio_pomo"
+   ]
+  },
+  {
+   "id": "eco_119",
+   "texto": "Pregunté quién era. Se fue despacio, sin miedo a que le oyera.",
+   "condiciones": [
+    "bandera:pregunto_pomo"
+   ]
+  },
+  {
+   "id": "eco_120",
+   "texto": "Cinco marcas en la cera de la vela del porche, como dedos que aprietan.",
+   "condiciones": [
+    "bandera:reencendio_vela"
+   ]
+  },
+  {
+   "id": "eco_121",
+   "texto": "Un alambre nuevo en la llave del manantial. Alguien no quiere que tengamos agua. O que la bebamos.",
+   "condiciones": [
+    "bandera:subio_manantial"
+   ]
+  },
+  {
+   "id": "eco_122",
+   "texto": "La camisa helada con los brazos en alto, como alguien a quien apuntan. No la tendí así.",
+   "condiciones": [
+    "bandera:descolgo_camisa"
+   ]
+  },
+  {
+   "id": "eco_123",
+   "texto": "Cuando pregunté por las sardinas, cada uno miró a otro. Nadie me miró a mí.",
+   "condiciones": [
+    "bandera:pregunto_despensa"
+   ]
+  },
+  {
+   "id": "eco_124",
+   "texto": "El candado del generador está en la despensa. Me preguntaron por qué. No contesté.",
+   "condiciones": [
+    "bandera:candado_despensa"
+   ]
+  },
+  {
+   "id": "eco_125",
+   "texto": "El gallinero barrido, sin una pluma. Echo de menos al gallo que odiaba.",
+   "condiciones": [
+    "bandera:bajo_gallo"
+   ]
+  },
+  {
+   "id": "eco_126",
+   "texto": "La grieta: un palmo y dos dedos. Lo apunto como si importara. Importa.",
+   "condiciones": [
+    "bandera:midio_grieta"
+   ]
+  },
+  {
+   "id": "eco_127",
+   "texto": "Ningún zapato de los de dentro coincidía con las pisadas. Uno casi.",
+   "condiciones": [
+    "bandera:comparo_pisadas"
+   ]
+  },
+  {
+   "id": "eco_128",
+   "texto": "No apunté el humo negro de Valdara. Olía a lana quemada. Salcedo lo vería mejor que yo, me dije.",
+   "condiciones": [
+    "bandera:callo_humo"
+   ]
+  },
+  {
+   "id": "eco_129",
+   "texto": "El perro de Tomás duerme junto a la estufa como si fuera suyo. Tomás no iba a ningún sitio sin él.",
+   "condiciones": [
+    "bandera:perro_en_casa"
+   ]
+  },
+  {
+   "id": "eco_130",
+   "texto": "El perro de Tomás se quedó en el porche mirando hacia el pueblo. Esperaba a alguien.",
+   "condiciones": [
+    "bandera:perro_agua_porche"
+   ]
+  },
+  {
+   "id": "eco_131",
+   "texto": "Medio bidón de gasolina del Renault de la sillita. Todavía me sabe la boca.",
+   "condiciones": [
+    "bandera:robo_gasolina_r12"
+   ]
+  },
+  {
+   "id": "eco_132",
+   "texto": "Dejé las llaves puestas en el Renault, por si volvían. La sillita vacía no se me va.",
+   "condiciones": [
+    "bandera:dejo_r12"
+   ]
+  },
+  {
+   "id": "eco_133",
+   "texto": "Dieciocho crujidos. El último no era madera. Era un nudillo, muy suave.",
+   "condiciones": [
+    "bandera:crujidos_de_mas"
+   ]
+  },
+  {
+   "id": "eco_134",
+   "texto": "«No salgas.» Salcedo, sin decir cambio. Dos disparos y luego todos los perros.",
+   "condiciones": [
+    "bandera:pregunto_disparos"
+   ]
+  },
+  {
+   "id": "eco_135",
+   "texto": "Faros sin motor. Se apagaron justo cuando pegué el ojo a la mirilla.",
+   "condiciones": [
+    "bandera:vio_faros_mudos"
+   ]
+  },
+  {
+   "id": "eco_136",
+   "texto": "Tapé la grieta con cera y silbó por otro sitio. El cristal aprende.",
+   "condiciones": [
+    "bandera:grieta_cera"
+   ]
+  },
+  {
+   "id": "eco_137",
+   "texto": "Dejé el quinqué encendido toda la noche. El que quería apagarlo amaneció con los ojos rojos.",
+   "condiciones": [
+    "bandera:luz_toda_noche"
+   ]
+  },
+  {
+   "id": "eco_138",
+   "texto": "Apagué el quinqué y alguien suspiró, aliviado. No sé cuál de los dos. Lo pienso cada vez que anochece.",
+   "condiciones": [
+    "bandera:apago_luz_noche"
+   ]
+  },
+  {
+   "id": "eco_139",
+   "texto": "La vela del porche, como hacía la abuela. Para los que están fuera. Fuera hay muchos.",
+   "condiciones": [
+    "bandera:vela_porche"
+   ]
+  },
+  {
+   "id": "eco_140",
+   "texto": "«Ni de ti.» Lo dijo bajito, sin mirarme. Yo tampoco me fío de mí.",
+   "condiciones": [
+    "bandera:pregunto_insomne"
+   ]
+  },
+  {
+   "id": "eco_141",
+   "texto": "Hicimos guardia sin hablar. Se durmió sentado y le puse la manta. Eso también es hacer guardia.",
+   "condiciones": [
+    "bandera:guardia_compartida"
+   ]
+  },
+  {
+   "id": "eco_142",
+   "texto": "«No abandonar sus domicilios.» Tres veces, palabra por palabra, y una sardana entre medias.",
+   "condiciones": [
+    "bandera:oyo_boletin"
+   ]
+  },
+  {
+   "id": "eco_143",
+   "texto": "Turismo oscuro, pista de acceso, cinco minutos parado. Lo apunté como un parte de verdad. Miro la pista.",
+   "condiciones": [
+    "bandera:apunto_coche_pista"
+   ]
+  },
+  {
+   "id": "eco_144",
+   "texto": "Salí al porche para que me viera el del coche. Se fue justo entonces. Me vio.",
+   "condiciones": [
+    "bandera:se_dejo_ver"
+   ]
+  },
+  {
+   "id": "eco_145",
+   "texto": "Me dejó ganar a las damas y los dos hicimos como que no. Los garbanzos siguen en el cartón.",
+   "condiciones": [
+    "bandera:jugo_damas"
+   ]
+  },
+  {
+   "id": "eco_146",
+   "texto": "Un metro cada cuatro segundos, sin viento. La niebla no espera al viento.",
+   "condiciones": [
+    "bandera:cronometro_niebla"
+   ]
+  },
+  {
+   "id": "eco_147",
+   "texto": "La manta enrollada sigue bajo la puerta. Por si acaso. Por si acaso qué.",
+   "condiciones": [
+    "bandera:tapo_rendijas"
+   ]
+  },
+  {
+   "id": "eco_148",
+   "texto": "El papel del racionamiento, clavado en la despensa. Todos lo leen dos veces. Yo tres.",
+   "condiciones": [
+    "bandera:racionado"
+   ]
+  },
+  {
+   "id": "eco_149",
+   "texto": "«De una rozadura.» Lo dijo demasiado rápido. Lleva el pantalón por fuera de las botas.",
+   "condiciones": [
+    "bandera:pregunto_venda"
+   ]
+  },
+  {
+   "id": "eco_150",
+   "texto": "La venda olía dulce al arder. Nadie preguntó por ella. Nadie.",
+   "condiciones": [
+    "bandera:quemo_venda"
+   ]
+  },
+  {
+   "id": "eco_151",
+   "texto": "El corzo de la carretera pesaba menos de lo que debía. Le faltaba lo de dentro.",
+   "condiciones": [
+    "bandera:aparto_corzo"
+   ]
+  },
+  {
+   "id": "eco_152",
+   "texto": "Los tacones de la mujer de la maleta sonaban mucho después de que debiera estar lejos. A veces los oigo.",
+   "condiciones": [
+    "bandera:insistio_maleta"
+   ]
+  },
+  {
+   "id": "eco_153",
+   "texto": "Conduje a ciegas, con la cabeza por la ventanilla. Llegué. No sé cómo. Esa es la parte que me asusta.",
+   "condiciones": [
+    "bandera:conduce_ciego"
+   ]
+  },
+  {
+   "id": "eco_154",
+   "texto": "Debajo del colchón, el cuaderno del abuelo. Duermo encima de lo que sé.",
+   "condiciones": [
+    "bandera:callo_cuaderno"
+   ]
+  },
+  {
+   "id": "eco_155",
+   "texto": "El cuaderno del abuelo, envuelto en periódico: «Para entregar». Sigo sin saber a quién.",
+   "condiciones": [
+    "bandera:cuaderno_para_autoridades"
+   ]
+  },
+  {
+   "id": "eco_156",
+   "texto": "Le devolví el saludo al de los monos blancos. Me pregunto de qué lado levanté la mano.",
+   "condiciones": [
+    "bandera:saludo_monos"
+   ]
+  },
+  {
+   "id": "eco_157",
+   "texto": "El corzo que se fue sin prisa. Hacía días que no veía algo vivo sin miedo.",
+   "condiciones": [
+    "bandera:miro_corzo"
+   ]
+  },
+  {
+   "id": "eco_158",
+   "texto": "Saludé a una cortina en la calle Mayor. Detrás había una niña. Sigo sintiéndome mayor.",
+   "condiciones": [
+    "bandera:saludo_nina"
+   ]
+  },
+  {
+   "id": "eco_159",
+   "texto": "«El turno de noche está en su puesto.» Y alguien tarareando detrás. Lo oigo todavía.",
+   "condiciones": [
+    "bandera:pregunto_turno"
+   ]
+  },
+  {
+   "id": "eco_160",
+   "texto": "«Torre.» «Torre.» No contesté y la voz cortó. No sé qué entendió de mi silencio.",
+   "condiciones": [
+    "bandera:silencio_voz"
+   ]
+  },
+  {
+   "id": "eco_161",
+   "texto": "«La de las galerías, 03. La mantiene usted.» La depresión. Miro el suelo antes que el monte.",
+   "condiciones": [
+    "bandera:pregunto_depresion"
+   ]
+  },
+  {
+   "id": "eco_162",
+   "texto": "Fred me pasó la petaca a las cinco y la cogí sin limpiar el gollete. Eso también es una conversación.",
+   "condiciones": [
+    "bandera:madrugada_con_fred"
+   ]
+  },
+  {
+   "id": "eco_163",
+   "texto": "La toalla del quicio amaneció mojada y fría. La niebla entró igual. Huele igual.",
+   "condiciones": [
+    "bandera:toalla_puerta"
+   ]
+  },
+  {
+   "id": "eco_164",
+   "texto": "Barro rojizo en las suelas, con brillos. En el camino de la cabaña la tierra es negra.",
+   "condiciones": [
+    "bandera:barro_mina"
+   ]
+  },
+  {
+   "id": "eco_165",
+   "texto": "Las botas se secan junto a la estufa. El cuartel huele a cuero mojado.",
+   "condiciones": [
+    "bandera:botas_secando",
+    "dia<=3"
+   ]
+  },
+  {
+   "id": "eco_166",
+   "texto": "Siete veces comprobé la tranca. Ahora la miro y cuento solo.",
+   "condiciones": [
+    "bandera:comprueba_tranca"
+   ]
+  },
+  {
+   "id": "eco_167",
+   "texto": "El soldado perdido dijo que cerraban la carretera el domingo. Que no se lo dijera a nadie. No se lo he dicho a nadie.",
+   "condiciones": [
+    "bandera:subio_soldado"
+   ]
+  },
+  {
+   "id": "eco_168",
+   "texto": "Un ojo en la mirilla de la casa del tejado. Luego, el ojo ya no estaba.",
+   "condiciones": [
+    "bandera:llamo_casa_tejado"
+   ]
+  },
+  {
+   "id": "eco_169",
+   "texto": "Fregué un escalón limpio con la mujer de la lejía. Todavía me huelen las manos.",
+   "condiciones": [
+    "bandera:ayudo_lejia"
+   ]
+  },
+  {
+   "id": "eco_170",
+   "texto": "La mujer de la lejía me miró como si el escalón lo hubiera manchado yo.",
+   "condiciones": [
+    "bandera:pregunto_lejia"
+   ]
+  },
+  {
+   "id": "eco_171",
+   "texto": "«Chaqueta de pana marrón.» Busco una chaqueta de pana entre los árboles sin querer.",
+   "condiciones": [
+    "bandera:leyo_cartel"
+   ]
+  },
+  {
+   "id": "eco_172",
+   "texto": "Arranqué un cartel del desaparecido. En la persiana quedaban tres iguales. Lo llevo doblado en cuatro.",
+   "condiciones": [
+    "bandera:arranco_cartel"
+   ]
+  },
+  {
+   "id": "eco_173",
+   "texto": "Conté lo del sargento y la cabra. Al final solo me reía yo.",
+   "condiciones": [
+    "bandera:conto_mili"
+   ]
+  },
+  {
+   "id": "eco_174",
+   "texto": "El cuento de la niña que guardaba el fuego. Lo acabé para mí. Sigue sirviendo.",
+   "condiciones": [
+    "bandera:conto_cuento_madre"
+   ]
+  },
+  {
+   "id": "eco_175",
+   "texto": "Fred se dejó ganar a la brisca. No se lo dije. Él sabe que lo sé.",
+   "condiciones": [
+    "bandera:brisca_fred"
+   ]
+  },
+  {
+   "id": "eco_176",
+   "texto": "Mi foto del carné de la Diputación, arañada de lado a lado por el hielo del parabrisas.",
+   "condiciones": [
+    "bandera:carne_rayado"
+   ]
+  },
+  {
+   "id": "eco_177",
+   "texto": "«Sus vecinos.» Catorce veranos sin venir dan para una esquela sin nombre.",
+   "condiciones": [
+    "bandera:leyo_esquela"
+   ]
+  },
+  {
+   "id": "eco_178",
+   "texto": "«No dejes que pare.» La voz del abuelo, como una cinta. Le contesté a una cinta.",
+   "condiciones": [
+    "bandera:hablo_con_abuelo"
+   ]
+  },
+  {
+   "id": "eco_179",
+   "texto": "Un hombre preguntaba por el cuartel de Boñar desde la cabina. Valdara no le sonaba de nada.",
+   "condiciones": [
+    "bandera:cogio_cabina"
+   ]
+  },
+  {
+   "id": "eco_180",
+   "texto": "Siete camiones. Ocho con el último, el que hizo temblar los cristales.",
+   "condiciones": [
+    "bandera:conto_camiones"
+   ]
+  },
+  {
+   "id": "eco_181",
+   "texto": "«Por ahí no sube nadie con luz.» La pista cerrada del 79. Miro hacia allí por si hay luz.",
+   "condiciones": [
+    "bandera:pregunto_luz"
+   ]
+  },
+  {
+   "id": "eco_182",
+   "texto": "El perro atado del pueblo bebió hasta toser y me lamió la mano. ¿Quién le pondrá agua mañana?",
+   "condiciones": [
+    "bandera:agua_perro_ajeno"
+   ]
+  },
+  {
+   "id": "eco_183",
+   "texto": "Solté al perro atado y se fue hacia el monte sin mirar atrás. Todos van hacia el monte.",
+   "condiciones": [
+    "bandera:solto_perro_ajeno"
+   ]
+  },
+  {
+   "id": "eco_184",
+   "texto": "Dos líneas a Sofía en el margen del diario. Nada importante. Me sentó bien igual.",
+   "condiciones": [
+    "bandera:sueno_sofia"
+   ]
+  },
+  {
+   "id": "eco_185",
+   "texto": "El búho se apartó como para dejar pasar a alguien. Ese minuto de silencio sigue aquí.",
+   "condiciones": [
+    "bandera:escucho_silencio"
+   ]
+  },
+  {
+   "id": "eco_186",
+   "texto": "Un sobre de Vértice, Departamento de Personal, en un buzón de Valdara. Dirigido a quien no debía.",
+   "condiciones": [
+    "bandera:miro_buzon"
+   ]
+  },
+  {
+   "id": "eco_187",
+   "texto": "Conté la leña dos veces y me salieron dos números. Ninguno de los dos me gusta.",
+   "condiciones": [
+    "bandera:conto_lena"
+   ]
+  },
+  {
+   "id": "eco_188",
+   "texto": "Las huellas pequeñas de la tiza iban hacia la iglesia. No quedaba ningún niño en la plaza.",
+   "condiciones": [
+    "bandera:pregunto_tiza"
+   ]
+  },
+  {
+   "id": "eco_189",
+   "texto": "La tiza se fue con la bota. El carbón no.",
+   "condiciones": [
+    "bandera:borro_tiza"
+   ]
+  },
+  {
+   "id": "eco_190",
+   "texto": "Lijé la marca de la puerta y ahora se ve más, más clara que la madera vieja.",
+   "condiciones": [
+    "bandera:lijo_marca"
+   ]
+  },
+  {
+   "id": "eco_191",
+   "texto": "«8:05, niebla, cinco metros.» Lo apunté. No sé para quién.",
+   "condiciones": [
+    "bandera:apunto_parte"
+   ]
+  },
+  {
+   "id": "eco_192",
+   "texto": "En la cola del pan hablaban de un tal Anselmo, que ya en el 79 decía cosas.",
+   "condiciones": [
+    "bandera:cola_pan"
+   ]
+  },
+  {
+   "id": "eco_193",
+   "texto": "Cuatro minutos de radio de madrugada y la luz del dial se apagó sola.",
+   "condiciones": [
+    "bandera:escucho_radio_madrugada"
+   ]
+  },
+  {
+   "id": "eco_194",
+   "texto": "Mi ropa olía a tierra en el armario. La leña, apilada distinta. Alguien estuvo aquí.",
+   "condiciones": [
+    "bandera:reviso_casa"
+   ]
+  },
+  {
+   "id": "eco_195",
+   "texto": "Tiré el pájaro muerto al monte y no oí dónde caía. Sigo sin oírlo.",
+   "condiciones": [
+    "bandera:pajaro_tirado"
+   ]
+  },
+  {
+   "id": "eco_196",
+   "texto": "«Aquí Vértice.» La costumbre contestó antes que la cabeza. Lo dijeron ellos, no yo.",
+   "condiciones": [
+    "bandera:voz_indicativo"
+   ]
+  },
+  {
+   "id": "eco_197",
+   "texto": "«Recibido, 03. Anotado.» Les dije adónde iba. Anotado dónde.",
+   "condiciones": [
+    "bandera:voz_sabe_salidas"
+   ]
+  },
+  {
+   "id": "eco_198",
+   "texto": "Una teja rota «de recuerdo», por sujetar una escalera. La tengo en la repisa.",
+   "condiciones": [
+    "bandera:sujeto_escalera"
+   ]
+  },
+  {
+   "id": "eco_199",
+   "texto": "La estufa tibia hasta la madrugada. Tibia. Esa palabra.",
+   "condiciones": [
+    "bandera:estufa_brasas",
+    "dia<=3"
+   ]
+  },
+  {
+   "id": "eco_200",
+   "texto": "La venda de la pierna, apretada como en la mili. No la veo, que es lo que quería.",
+   "condiciones": [
+    "bandera:pierna_vendada"
+   ]
+  },
+  {
+   "id": "eco_201",
+   "texto": "A dos centímetros, algo. Lejos, como si la pierna fuera de otro. Me froto la rodilla.",
+   "condiciones": [
+    "bandera:pincho_pierna"
+   ]
+  },
+  {
+   "id": "eco_202",
+   "texto": "Le dije al de la emisora que volviera al coche y cerrara. «Vale.» Luego, nada.",
+   "condiciones": [
+    "bandera:cb_coche"
+   ]
+  },
+  {
+   "id": "eco_203",
+   "texto": "«Sigue la luz de la torre.» «Ya la veo.» No volvió a hablar. Miro la pista.",
+   "condiciones": [
+    "bandera:cb_sube"
+   ]
+  },
+  {
+   "id": "eco_204",
+   "texto": "Apagué la emisora con el del coche al otro lado. Me quedé con la mano en el mando.",
+   "condiciones": [
+    "bandera:cb_apago"
+   ]
+  },
+  {
+   "id": "eco_205",
+   "texto": "«No apagues la torre aunque te lo pida el abuelo.» El abuelo lleva tres años muerto.",
+   "condiciones": [
+    "bandera:leyo_linea_diario"
+   ]
+  },
+  {
+   "id": "eco_206",
+   "texto": "Arranqué la hoja del diario sin leerla. Me arrepiento cada vez que paso por la estufa.",
+   "condiciones": [
+    "bandera:arranco_hoja_diario"
+   ]
+  },
+  {
+   "id": "eco_207",
+   "texto": "Apreté la bombilla con el trapo y dejó de parpadear. Durante un rato.",
+   "condiciones": [
+    "bandera:apreto_bombilla"
+   ]
+  },
+  {
+   "id": "eco_208",
+   "texto": "Media lata cada uno. Nadie dijo nada. Yo tampoco.",
+   "condiciones": [
+    "bandera:raciona"
+   ]
+  },
+  {
+   "id": "eco_209",
+   "texto": "«Daniel. Cambio.» Cuatro veces. No contesté. La ampolla sigue en la caja de las pilas.",
+   "condiciones": [
+    "bandera:no_contesto_dosis"
+   ]
+  },
+  {
+   "id": "eco_210",
+   "texto": "Las llaves del 127, en el bolso, debajo del asiento. Si vuelve, las encontrará.",
+   "condiciones": [
+    "bandera:apago_127"
+   ]
+  },
+  {
+   "id": "eco_211",
+   "texto": "Medio bidón de gasolina del 127. Nadie me vio. Eso creo.",
+   "condiciones": [
+    "bandera:robo_127"
+   ]
+  },
+  {
+   "id": "eco_212",
+   "texto": "Una D torcida y un 72 en el vaho del cristal de la torre. En el 72 yo tenía nueve años.",
+   "condiciones": [
+    "bandera:leyo_vaho"
+   ]
+  },
+  {
+   "id": "eco_213",
+   "texto": "El guardia se llevó dos dedos al tricornio y no paró.",
+   "condiciones": [
+    "bandera:saludo_guardia"
+   ]
+  },
+  {
+   "id": "eco_214",
+   "texto": "Miré al suelo cuando pasó el guardia, como si hubiera hecho algo. Igual lo he hecho.",
+   "condiciones": [
+    "bandera:miro_suelo_guardia"
+   ]
+  },
+  {
+   "id": "eco_215",
+   "texto": "La polilla del parabrisas me miró con los dibujos de las alas hasta Valdara.",
+   "condiciones": [
+    "bandera:dejo_polilla"
+   ]
+  },
+  {
+   "id": "eco_216",
+   "texto": "Di cuerda al reloj hasta el tope. A las tres y trece me dormí. Las tres y trece.",
+   "condiciones": [
+    "bandera:reloj_cuerda"
+   ]
+  },
+  {
+   "id": "eco_217",
+   "texto": "Conté hasta cien respiraciones y me dormí contando. No sé de quién eran las últimas.",
+   "condiciones": [
+    "bandera:conto_respiraciones"
+   ]
+  },
+  {
+   "id": "eco_218",
+   "texto": "«No tengo nada de lo que tienen esos.» Fred, y su vagoneta del 79.",
+   "condiciones": [
+    "bandera:pregunto_cojera_fred"
+   ]
+  },
+  {
+   "id": "eco_219",
+   "texto": "La nana de mi madre, exacta, tarareada fuera. Cerré la ventana. La tengo en la cabeza.",
+   "condiciones": [
+    "bandera:oyo_tarareo"
+   ]
+  },
+  {
+   "id": "eco_220",
+   "texto": "El del coche sin gasolina se rió de alivio cuando le dije que era el de la torre.",
+   "condiciones": [
+    "bandera:cb_contesto"
+   ]
+  },
+  {
+   "id": "eco_221",
+   "texto": "Diez veces la misma pregunta por la emisora. A la undécima ya no dijo «cambio».",
+   "condiciones": [
+    "bandera:cb_escucho"
+   ]
+  },
+  {
+   "id": "eco_222",
+   "texto": "Le dije a Fred que no tocara mis cosas. Ya no me hace café.",
+   "condiciones": [
+    "bandera:fred_rinyo_cafe"
+   ]
+  },
+  {
+   "id": "eco_223",
+   "texto": "Diez vueltas de alambre en el bidón. Si alguien lo quiere, que se corte las manos.",
+   "condiciones": [
+    "bandera:bidon_atado"
+   ]
+  },
+  {
+   "id": "eco_224",
+   "texto": "Un bidón escondido bajo el pino grande. Miro los pinos desde aquí. Todos parecen el grande.",
+   "condiciones": [
+    "bandera:bidon_escondido"
+   ]
+  },
+  {
+   "id": "eco_225",
+   "texto": "Dormí con la mano en el mango del hacha. Soñé con la galería siete.",
+   "condiciones": [
+    "bandera:duerme_con_hacha"
+   ]
+  },
+  {
+   "id": "eco_226",
+   "texto": "Grabé encima de la cinta de las cajas. Ahora la cinta dice niebla. Yo sé lo que decía.",
+   "condiciones": [
+    "bandera:borro_cajas"
+   ]
+  },
+  {
+   "id": "eco_227",
+   "texto": "«Por la pista vieja, cojeando hacia la barrera.» Fred. Miro hacia la pista vieja.",
+   "condiciones": [
+    "bandera:sabe_donde_fred"
+   ]
+  },
+  {
+   "id": "eco_228",
+   "texto": "La canción de la radio de la furgoneta, once veces. Me sé el trozo y no el resto.",
+   "condiciones": [
+    "bandera:dejo_cancion"
+   ]
+  },
+  {
+   "id": "eco_229",
+   "texto": "El perro de lejos se cortó en mitad del aullido, como si le taparan el hocico.",
+   "condiciones": [
+    "bandera:oyo_perro_lejos"
+   ]
+  },
+  {
+   "id": "eco_230",
+   "texto": "La mano en la escarcha del cristal. Por la mañana, más alta. No puede ser.",
+   "condiciones": [
+    "bandera:dejo_escarcha"
+   ]
+  },
+  {
+   "id": "eco_231",
+   "texto": "La figura de la cámara 02, una hora sin moverse. Cuando volví, no estaba.",
+   "condiciones": [
+    "bandera:miro_02"
+   ]
+  },
+  {
+   "id": "eco_232",
+   "texto": "Mi bufanda en el cuello del viejo de la silla. Tenía las manos muy blancas.",
+   "condiciones": [
+    "bandera:bufanda_viejo"
+   ]
+  },
+  {
+   "id": "eco_233",
+   "texto": "«Ya viene. Ya viene.» El viejo de la silla, mirando el monte. No dijo quién.",
+   "condiciones": [
+    "bandera:pregunto_viejo"
+   ]
+  },
+  {
+   "id": "eco_234",
+   "texto": "A la altura de mi cara, en la madera del porche, la marca. La vi por la mirilla.",
+   "condiciones": [
+    "bandera:miro_golpe"
+   ]
+  },
+  {
+   "id": "eco_235",
+   "texto": "Me quedé sentado en el catre hasta que dejó de ser de noche. El golpe no volvió.",
+   "condiciones": [
+    "bandera:golpe_madrugada"
+   ]
+  },
+  {
+   "id": "eco_236",
+   "texto": "Dentro de la iglesia hacía calor de cuerpos y de velas. Si se hace de noche, allí se sobrevive.",
+   "condiciones": [
+    "bandera:refugio_iglesia"
+   ]
+  },
+  {
+   "id": "eco_237",
+   "texto": "Subí los ochenta escalones de noche. Dormía. O estaba tumbado con los ojos abiertos.",
+   "condiciones": [
+    "bandera:subio_torre_noche"
+   ]
+  },
+  {
+   "id": "eco_238",
+   "texto": "Me llevé las pilas del transistor de una casa puesta. Una cortina se movió enfrente.",
+   "condiciones": [
+    "bandera:cogio_pilas_casa"
+   ]
+  },
+  {
+   "id": "eco_239",
+   "texto": "Bajé en camiseta a golpear el filtro del generador. Todavía tengo frío en los brazos.",
+   "condiciones": [
+    "bandera:bajo_generador_noche"
+   ]
+  },
+  {
+   "id": "eco_240",
+   "texto": "Me tapé la cabeza mientras el generador tosía. A la sexta dejé de contar.",
+   "condiciones": [
+    "bandera:generador_toso"
+   ]
+  },
+  {
+   "id": "eco_241",
+   "texto": "«3:40. Una luz en la pista de la mina. Baja.» La letra me salió temblando.",
+   "condiciones": [
+    "bandera:vio_luz_mina"
+   ]
+  },
+  {
+   "id": "eco_242",
+   "texto": "Corrí la cortina y la luz del monte se me quedó en el párpado.",
+   "condiciones": [
+    "bandera:no_miro_luz"
+   ]
+  },
+  {
+   "id": "eco_243",
+   "texto": "«Lo siento, Daniel.» A Salcedo se le escapó el tú. Me acuerdo más de eso que del acta.",
+   "condiciones": [
+    "bandera:acta_casa_abuelo"
+   ]
+  },
+  {
+   "id": "eco_244",
+   "texto": "El gato del bordillo se comió el chorizo sin dejar de mirarme.",
+   "condiciones": [
+    "bandera:gato_comida"
+   ]
+  },
+  {
+   "id": "eco_245",
+   "texto": "Doscientas cuarenta toses. Luego me dormí, o se durmió.",
+   "condiciones": [
+    "bandera:conto_toses"
+   ]
+  },
+  {
+   "id": "eco_246",
+   "texto": "La oveja de la carretera llevaba el hierro de Tomás y una pata mojada hasta arriba.",
+   "condiciones": [
+    "bandera:paro_por_oveja"
+   ]
+  }
+ ],
+ "probEco": 0.45,
+ "tapiada": [
+  {
+   "id": "tapiada_0",
+   "texto": "Tablas. Por las rendijas, una raya gris. Lo que haya fuera, que se quede fuera."
+  },
+  {
+   "id": "tapiada_1",
+   "texto": "Pego el ojo a una rendija. Niebla, o el claro, o nada. Desde aquí es lo mismo."
+  },
+  {
+   "id": "tapiada_2",
+   "texto": "La ventana ya no es una ventana. Es una pared que deja pasar un hilo de frío."
+  },
+  {
+   "id": "tapiada_3",
+   "texto": "Las tablas aguantan. Las miro como si fueran a decirme algo."
+  },
+  {
+   "id": "tapiada_4",
+   "texto": "Por la rendija de arriba entra un poco de luz. Sé la hora por el color."
+  },
+  {
+   "id": "tapiada_5",
+   "texto": "Por las rendijas se cuela el resplandor amarillo de la bombilla. Nada más.",
+   "condiciones": [
+    "noche",
+    "luz"
+   ]
+  },
+  {
+   "id": "tapiada_6",
+   "texto": "Detrás de las tablas, el claro. Lo imagino entero. Lo imagino lleno.",
+   "condiciones": [
+    "fase>=2"
+   ]
+  },
+  {
+   "id": "tapiada_7",
+   "texto": "Un roce al otro lado de las tablas. Muy suave. Como una mano que busca la junta.",
+   "condiciones": [
+    "fase>=3",
+    "noche"
+   ]
+  },
+  {
+   "id": "tapiada_8",
+   "texto": "Clavé las tablas para que nadie mirara dentro. Ahora no sé quién mira.",
+   "condiciones": [
+    "fase>=2"
+   ]
+  },
+  {
+   "id": "tapiada_9",
+   "texto": "Cuento las tablas: cinco. Las clavé yo. Lo digo para acordarme."
+  },
+  {
+   "id": "tapiada_10",
+   "texto": "Huele a madera húmeda y a resina. Es lo único que me dice la ventana ahora."
+  },
+  {
+   "id": "tapiada_11",
+   "texto": "Apoyo la frente en las tablas. Están frías. Detrás, el frío de verdad."
+  },
+  {
+   "id": "tapiada_12",
+   "texto": "Una franja de luz sucia en el suelo, de la rendija. Se mueve muy despacio con el día.",
+   "condiciones": [
+    "!noche"
+   ]
+  },
+  {
+   "id": "tapiada_13",
+   "texto": "Por la rendija, a ratos, pasa la niebla. Se ve moverse como agua.",
+   "condiciones": [
+    "niebla>=2"
+   ]
+  },
+  {
+   "id": "tapiada_14",
+   "texto": "Me pregunto si desde fuera se ve que estoy aquí. Una casa tapiada dice que dentro hay alguien."
+  },
+  {
+   "id": "tapiada_15",
+   "texto": "Ni el claro, ni el pozo, ni la furgoneta. Sigo sabiendo dónde está cada cosa."
+  },
+  {
+   "id": "tapiada_16",
+   "texto": "Un golpe seco contra las tablas. Una piña. Digo que una piña.",
+   "condiciones": [
+    "fase>=2"
+   ]
+  },
+  {
+   "id": "tapiada_17",
+   "texto": "El clavo de abajo se ha salido un dedo. Lo vuelvo a meter con el tacón de la bota."
+  },
+  {
+   "id": "tapiada_18",
+   "texto": "Con las tablas, la casa ya no tiene cara hacia el monte. Mejor. Que no nos mire.",
+   "condiciones": [
+    "fase>=1"
+   ]
+  },
+  {
+   "id": "tapiada_19",
+   "texto": "Silencio detrás de las tablas. El silencio también se cuela por las rendijas."
+  }
+ ],
+ "condicionesTapiada": [
+  "bandera:ventana_tapiada",
+  "bandera:cristal_tablas"
+ ],
+ "condicionesMedia": [
+  "bandera:ventana_media"
+ ],
+ "sitiosTapadosMedia": [
+  "cristal",
+  "cerca",
+  "pozo",
+  "centro",
+  "linde",
+  "ramal",
+  "linde_lejos"
  ]
 }

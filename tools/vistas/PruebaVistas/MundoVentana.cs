@@ -46,6 +46,10 @@ static partial class Program
             var dichas = new HashSet<string>();
             var activas = new HashSet<string>();
             foreach (string b in BanderasMundo) if (r.NextDouble() < 0.4) activas.Add(b);
+            // Decisiones de las cartas (ecos) y, a veces, la ventana tapiada entera o a medias.
+            foreach (var l in d.ecos) foreach (string c in l.condiciones) if (c.StartsWith("bandera:") && r.NextDouble() < 0.12) activas.Add(c.Substring(8));
+            double tabla = r.NextDouble();
+            if (tabla < 0.05) activas.Add("ventana_tapiada"); else if (tabla < 0.10) activas.Add("ventana_media");
             int nieblaBase = r.Next(0, 2);
             // Del prólogo (miércoles 22:31) al domingo: unas 30 a 60 miradas, a veces en ráfaga.
             int minuto = 22 * 60 + 31;

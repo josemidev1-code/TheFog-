@@ -146,3 +146,12 @@ mirada a mirada; `VM_DEPURAR=1`, lo que más se ve en las fases 2 y 3.
   (por el centro pasarían por el hueco del cristal); el modelo se desplaza hasta tocar los troncos (como mucho 0,6 m).
   Hace falta reconstruir el bosque (`THE FOG → Bosque → 2`). Escrito, no compilado (el editor no entra en los
   comprobadores) ni probado.
+
+## 3/12/2026 · Ecos y ventana tapiada
+
+- `MundoVentana`: lista `ecos` (líneas con la bandera de una decisión en sus condiciones; salen con `probEco` cuando no hay
+  nada nuevo fuera, después de «lo que se fue» y antes de «lo que sigue»), y ventana tapiada (`condicionesTapiada`,
+  `condicionesMedia`, `sitiosTapadosMedia`, `tapiada`). Tapiada: el mundo sigue corriendo pero no se ve nada; a medias,
+  lo que está a ras de suelo queda oculto y no se nota si se va. `MiradaVentana.media` → capa `ventana_tablas_media`;
+  tipo `tapiada` → solo la capa `ventana_tablas`.
+- Prueba: activa al azar banderas de ecos y, en el 10 % de las partidas, la ventana tapiada entera o a medias.

@@ -127,6 +127,19 @@ namespace TheFog.Vistas
         public List<LineaMundo> vacio = new List<LineaMundo>();
         /// <summary>Cuando hay algo fuera pero Daniel no lo comenta: el frío, el cristal, la niebla. Nunca «no hay nada».</summary>
         public List<LineaMundo> ambiente = new List<LineaMundo>();
+        /// <summary>
+        /// Ecos (coordinador, 3/12/2026): lo que Daniel recuerda de una decisión suya cuando fuera no pasa nada nuevo. Cada
+        /// línea lleva en sus condiciones la bandera de esa decisión. Así toda decisión tiene un eco más adelante.
+        /// </summary>
+        public List<LineaMundo> ecos = new List<LineaMundo>();
+        public float probEco = 0.45f;
+        /// <summary>Si se cumple cualquiera, la ventana está tapiada entera: solo tablas (línea de «tapiada»).</summary>
+        public List<string> condicionesTapiada = new List<string>();
+        /// <summary>Si se cumple cualquiera, la mitad de abajo está tapiada: solo se ve la franja alta.</summary>
+        public List<string> condicionesMedia = new List<string>();
+        /// <summary>Sitios que tapa la media ventana (todo lo que está a ras de suelo).</summary>
+        public List<string> sitiosTapadosMedia = new List<string>();
+        public List<LineaMundo> tapiada = new List<LineaMundo>();
 
         public SitioVentana Sitio(string id)
         {
@@ -187,7 +200,9 @@ namespace TheFog.Vistas
             }
             foreach (var s in ListaVista.De(sucesos))
                 if (s != null && !string.IsNullOrEmpty(s.despues) && !ids.Contains(s.despues)) e.Add(s.id + ": «despues» desconocido «" + s.despues + "»");
-            lineas(sigueComun, "sigueComun"); lineas(recuerdos, "recuerdos"); lineas(vacio, "vacío"); lineas(ambiente, "ambiente");
+            lineas(sigueComun, "sigueComun"); lineas(recuerdos, "recuerdos"); lineas(vacio, "vacío"); lineas(ambiente, "ambiente"); lineas(ecos, "ecos"); lineas(tapiada, "tapiada");
+            if (!ListaVista.Vacia(condicionesTapiada) && ListaVista.Vacia(tapiada)) e.Add("ventana tapiada sin líneas");
+            foreach (string si in ListaVista.De(sitiosTapadosMedia)) if (!sids.Contains(si)) e.Add("sitiosTapadosMedia: sitio desconocido «" + si + "»");
             if (ListaVista.Vacia(ambiente)) e.Add("sin líneas de ambiente");
             if (ListaVista.Vacia(vacio)) e.Add("sin líneas de ventana vacía");
             return e;
@@ -213,6 +228,8 @@ namespace TheFog.Vistas
         public int prioridad;
         public string susto;
         public float hueco;
+        /// <summary>La mitad de abajo de la ventana está tapiada con tablas (capa «ventana_tablas_media»).</summary>
+        public bool media;
         public readonly List<string> efectos = new List<string>();
 
         public string Firma()
@@ -459,6 +476,24 @@ namespace TheFog.Vistas
             var c = Copia(ctx, fase, mem, minuto, d);
             Simular(d, c, mem, minuto, fase);
             r.alcance = (int)Alcance(d, ctx, false);
+            bool tapiada = false, media = false;
+            foreach (string t in ListaVista.De(d.condicionesTapiada)) if (c.Cumple(t)) { tapiada = true; break; }
+            if (!tapiada) foreach (string t in ListaVista.De(d.condicionesMedia)) if (c.Cumple(t)) { media = true; break; }
+            r.media = media;
+            if (tapiada)
+            {
+                // Tablas: fuera sigue pasando todo (el mundo corre), pero no se ve nada. Lo que se fue, no se sabe.
+                foreach (var s in ListaVista.De(d.sucesos)) if (s != null && Activo(mem, s.id, minuto)) r.ocultos.Add(s.id + "@" + SitioDe(d, mem, s));
+                Decir(r, d.tapiada, c, mem, minuto, "t");
+                if (r.linea == null)
+                {
+                    var validas = new List<LineaMundo>();
+                    foreach (var l in ListaVista.De(d.tapiada)) if (l != null && c.CumpleTodas(l.condiciones)) validas.Add(l);
+                    if (validas.Count > 0) { var l = validas[new AzarCabana(c.semilla, minuto, "vm:t2").Entero(0, validas.Count)]; r.linea = ctx.Rellenar(l.texto); r.idLinea = l.id; }
+                }
+                r.tipo = "tapiada"; r.prioridad = d.prioridadSusto;
+                return r;
+            }
             AlMirar(d, c, ctx, mem, minuto, fase);
 
             // 1. Lo que hay y se ve.
@@ -474,6 +509,7 @@ namespace TheFog.Vistas
                 var sd = d.Sitio(sitio);
                 float dist = sd != null ? sd.dist : 10f;
                 if (dist > Alcance(d, ctx, et.brilla)) { r.ocultos.Add(s.id + "@" + sitio); continue; }
+                if (media && d.sitiosTapadosMedia != null && d.sitiosTapadosMedia.Contains(sitio)) { r.ocultos.Add(s.id + "@" + sitio); continue; }
                 int visto = Leer(mem, "vm_v_" + s.id);
                 var pv = new PiezaVisible { suceso = s.id, pieza = et.pieza, sitio = sitio, etapa = k, brilla = et.brilla, nueva = visto < k + 1 };
                 r.piezas.Add(pv);
@@ -530,6 +566,7 @@ namespace TheFog.Vistas
                     // Solo se nota que no está si su sitio se ve ahora (con niebla espesa, ni se sabe).
                     var sd = d.Sitio(SitioDe(d, mem, s));
                     if (sd != null && sd.dist > Alcance(d, ctx, false)) continue;
+                    if (media && sd != null && d.sitiosTapadosMedia != null && d.sitiosTapadosMedia.Contains(sd.id)) continue;
                     if (ida > cuando) { ido = s; cuando = ida; }
                 }
                 if (ido != null)
@@ -537,6 +574,16 @@ namespace TheFog.Vistas
                     Poner(mem, "vm_ida_" + ido.id, 0);
                     Decir(r, ido.ida, c, mem, minuto, "i:" + ido.id, SitioDe(d, mem, ido));
                     if (r.linea != null) { r.sobre = ido.id; r.tipo = "ida"; r.prioridad = d.prioridadIda; }
+                }
+            }
+            if (r.linea == null && !ListaVista.Vacia(d.ecos))
+            {
+                // Nada nuevo fuera: a veces Daniel se acuerda de algo que decidió (el eco de una decisión).
+                var az = new AzarCabana(c.semilla, minuto, "vm:eco");
+                if (az.Probabilidad(d.probEco))
+                {
+                    Decir(r, d.ecos, c, mem, minuto, "e");
+                    if (r.linea != null) { r.tipo = "eco"; r.prioridad = d.prioridadRecuerdo; }
                 }
             }
             if (r.linea == null && siguen.Count > 0)

@@ -250,7 +250,17 @@ namespace TheFog.Entorno
             }
             if (!string.IsNullOrEmpty(comp.linea)) vtnLinea = comp.linea;
             var capas = new System.Collections.Generic.List<string>(comp.capas);
-            if (mv != null) PiezasMundo(mundo, mv, capas, ctx.hora == "noche" || ctx.hora == "madrugada");
+            if (mv != null && mv.tipo == "tapiada")
+            {
+                // La ventana tapiada con tablas por fuera (m_tar_tablas, f_mad_grieta): solo se ven las tablas.
+                capas.Clear();
+                capas.Add("ventana_tablas");
+            }
+            else if (mv != null)
+            {
+                PiezasMundo(mundo, mv, capas, ctx.hora == "noche" || ctx.hora == "madrugada");
+                if (mv.media) capas.Add("ventana_tablas_media");
+            }
             var p = new PeticionVista { titulo = d.titulo, fondo = comp.fondo, linea = comp.linea, pie = d.pie,
                                         bucle = "Audio/Real/viento_interior_bucle", volumenBucle = 0.22f };
             if (mv != null && !string.IsNullOrEmpty(mv.susto)) { p.golpe = mv.susto; p.volumenGolpe = 0.9f; }
