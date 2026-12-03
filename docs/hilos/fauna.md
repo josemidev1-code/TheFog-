@@ -222,3 +222,18 @@ Hacen falta grabaciones mono, CC0 o propias, de 1 a 4 s, varias tomas por animal
 - **La ventana**: los sitios (`linde`, `furgoneta`, `poste`) son geometría del claro, sin probar con la cámara real. El búho busca los objetos «Luz poste N»; si no están, va a una altura supuesta de 7,4 m.
 - **Valdara sin motor**: «tarde» siempre, como el director de silencio.
 - No he cambiado el contrato `IEstadoPartida`, ni escenas, ni `.meta`, ni nada de `Menu/` ni de `Sonido/Musica/`.
+
+## 7. Segunda pasada a las siluetas (3/12/2026)
+
+Josemi pidió mejorar los diseños de los animales. Las siluetas que usa el juego son los PNG de `Assets/Resources/Fauna/Siluetas/`, trazados con curvas en `tools/fauna/arte/animales.py`. El dibujo por código de `DibujoSiluetas.cs` solo entra si falta un PNG. He redibujado los seis con proporciones de su anatomía (hoja de revisión: `tools/fauna/arte/hoja.png`):
+
+- **Corzo:** tronco más corto y hondo, con la grupa más alta que la cruz. Cuello grueso, cabeza de cuña corta, orejas grandes y cuernas de tres puntas. En las patas de atrás se marca el corvejón con la caña vertical.
+- **Jabalí:** todo el peso delante, con una crin en mechones que abulta la cruz (antes parecía una sierra). Cuña larga con el disco del hocico, colmillo, patas cortas de caña fina.
+- **Zorro:** ahora trota en diagonal en vez de galopar, porque «cruza» a 2 m/s. Patas menos de alambre, cola gruesa y baja.
+- **Lobo:** más alto de patas, pecho hondo y cintura recogida. Al andar lleva la cabeza baja, a la altura del lomo. Cola espesa que cuelga hasta el corvejón y pelo de la cruz sin dientes de sierra.
+- **Búho real:** ya no parece un gato. No tiene cuello, la cabeza es ancha y de tapa plana, y los penachos salen de las esquinas de la frente hacia fuera. Cuerpo de escudo, cola y garras en el canto del poste.
+- **Cuervos:** antes se veían de perfil y parecían patos. Ahora se ven desde abajo, que es como se ve pasar una bandada por encima: alas anchas con las primarias abiertas como dedos, cabeza con el pico grueso y cola en abanico. Como el dibujo es ahora más ancho, en `fauna.json` el `alto` de los cuervos pasa de 0,35 a 0,7, que da unos 0,9 m de envergadura.
+
+Mismo lienzo (256 × 192) y mismos nombres de archivo: Unity los reimporta con sus `.meta` de siempre. Para regenerarlos: `cd tools/fauna/arte && python3 hoja.py ../../../Assets/Resources/Fauna/Siluetas`.
+
+**Estado:** dibujado y revisado en imagen; `tools/fauna/comprobar.sh` en verde. **No visto en Unity.** Hay que comprobar en Play, con niebla 1–2, que los cuervos a 6–10 m de altura se leen como bandada y que el búho encaja en lo alto del poste.
