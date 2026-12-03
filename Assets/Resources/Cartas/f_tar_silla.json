@@ -1,0 +1,54 @@
+{
+  "id": "f_tar_silla",
+  "tipo": "casa",
+  "titulo": "La silla",
+  "tipoDecision": "recursos",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "recurso:lena<=0"
+  ],
+  "peso": 7,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Ya no queda leña. Queda la mesa, dos sillas, el banco del porche y las tablas de la leñera.\n\nLa silla de la cocina es la que cojea.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Romper la silla",
+      "condiciones": [],
+      "efectos": [
+        "recurso:lena+1",
+        "bandera:quemo_silla"
+      ],
+      "resultado": "Se rompe con un ruido de hueso. Arde muy bien. Ahora cenamos de pie.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Aguantar el frío",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "medida:exposicion+1"
+      ],
+      "resultado": "Nos ponemos toda la ropa encima, uno al lado de otro, como animales.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Madera que se rompe.",
+  "ambiente": "La cocina; la silla patas arriba.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_tar_silla",
+  "variantes": []
+}

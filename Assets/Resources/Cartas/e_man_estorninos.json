@@ -1,0 +1,50 @@
+{
+  "id": "e_man_estorninos",
+  "tipo": "exterior",
+  "titulo": "Estorninos",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Pasa una bandada de estorninos tan grande que oscurece el porche. Van hacia el sur, todos a la vez, cambiando de forma como humo.\n\nNo hacen ruido. Una bandada así siempre hace ruido.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Mirar hasta que se van",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1"
+      ],
+      "resultado": "Tardan casi un minuto en pasar. Cuando se van, el cielo se queda más grande.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apuntarlo en el parte",
+      "condiciones": [],
+      "efectos": [
+        "bandera:parte_estorninos"
+      ],
+      "resultado": "«09:15. Bandada de estorninos hacia el S. Numerosa. Sin incidencias.» Sin incidencias.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Un rumor de alas, muy bajo. Ni un chillido.",
+  "ambiente": "Cielo lechoso; la nube negra de pájaros cambiando de forma.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_man_estorninos",
+  "variantes": []
+}

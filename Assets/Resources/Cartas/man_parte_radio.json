@@ -1,0 +1,56 @@
+{
+  "id": "man_parte_radio",
+  "tipo": "radio",
+  "titulo": "El parte del tiempo",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En la radio de pilas, el parte de Radio Nacional: «Cielos despejados en toda la provincia de León. Heladas débiles.»\n\nPor la ventana no se ve la leñera.",
+  "matices": [
+    {
+      "condiciones": [
+        "niebla>=2|dia>=3"
+      ],
+      "texto": "Dicen el nombre de los pueblos uno por uno. Valdara no lo dicen. Ni para bien ni para mal."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Apuntar la hora del parte",
+      "condiciones": [],
+      "efectos": [
+        "bandera:apunto_parte"
+      ],
+      "resultado": "8:05. Apunto también: niebla, cinco metros. No sé para quién lo apunto.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apagarla",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "La apago. El silencio de después es peor que el parte.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Radio de pilas con poca señal; la sintonía del parte.",
+  "ambiente": "Blanco en la ventana, de arriba abajo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · man_parte_radio",
+  "variantes": []
+}

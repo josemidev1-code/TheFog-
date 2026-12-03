@@ -1,0 +1,66 @@
+{
+  "id": "noc_tos",
+  "tipo": "casa",
+  "titulo": "Toda la noche",
+  "tipoDecision": "confianza",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "dentro:expuesto>=1|dentro:infectado>=1"
+  ],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Alguien tose en el cuartel. Una tos seca, pequeña, constante, como un reloj.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Darle agua caliente",
+      "condiciones": [
+        "recurso:lena>=1"
+      ],
+      "efectos": [
+        "recurso:lena-1",
+        "medida:pueblo+1"
+      ],
+      "resultado": "Le pongo el vaso en las manos. Las tiene heladas. Bebe y se queda dormido sentado.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Pedirle que tosa más bajo",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo-1"
+      ],
+      "resultado": "Lo intenta. Tose en la manga. Sigue sonando como un reloj.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Contar las toses",
+      "condiciones": [],
+      "efectos": [
+        "bandera:conto_toses"
+      ],
+      "resultado": "Doscientas cuarenta. Luego me duermo, o se duerme.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Una tos seca, regular.",
+  "ambiente": "La estufa; un bulto que se mueve un poco con cada tos.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · noc_tos",
+  "variantes": []
+}

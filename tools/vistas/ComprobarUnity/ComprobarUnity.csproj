@@ -25,6 +25,8 @@
     <Compile Include="../../../Assets/Scripts/Valdara/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Cabana/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Vistas/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Interfaz/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Pixel/**/*.cs" /><!-- Hilo vistas 2: FotoEscena usa la paleta de PixelArtCamera -->
     <Compile Remove="../../../Assets/Scripts/**/Editor/**/*.cs" />
     <Compile Include="../../../Assets/Tests/BosquePruebaDriver.cs" />
   </ItemGroup>

@@ -1,0 +1,56 @@
+{
+  "id": "madr_sofia",
+  "tipo": "casa",
+  "titulo": "El teléfono",
+  "tipoDecision": "identidad",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "medida:animo<=5",
+    "!bandera:carta_rota"
+  ],
+  "peso": 8,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Sueño que suena el teléfono del piso de Valladolid. Sé que es Sofía. Sé que no lo voy a coger.\n\nMe despierto con la mano estirada hacia una mesilla que aquí no existe.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Levantarme a escribirle",
+      "condiciones": [],
+      "efectos": [
+        "bandera:sueno_sofia",
+        "medida:animo+1"
+      ],
+      "resultado": "Escribo dos líneas en el margen del diario. No digo nada importante. Me sienta bien igual.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Quedarme quieto",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Me quedo con la mano fuera de la manta hasta que se me enfría.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El timbre del sueño se apaga antes de abrir los ojos.",
+  "ambiente": "Oscuridad completa, luego la ventana gris.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · madr_sofia",
+  "variantes": []
+}

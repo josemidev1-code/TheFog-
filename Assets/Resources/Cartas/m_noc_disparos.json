@@ -1,0 +1,48 @@
+{
+  "id": "m_noc_disparos",
+  "tipo": "exterior",
+  "titulo": "Dos disparos",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Desde el pueblo, un disparo de escopeta. Seco, rebotando en el valle. Al minuto, otro.\n\nDespués, los perros de todo Valdara ladrando a la vez. Después, nada.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Llamar a Salcedo por radio",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_disparos"
+      ],
+      "resultado": "«Lo hemos oído», dice, sin decir «cambio». «No salgas.» Corta.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Contar hasta que vuelva el silencio",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Llego a trescientos. El silencio vuelve antes que el sueño.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Disparo lejano; eco; perros.",
+  "ambiente": "Oscuro; el valle adivinado.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_noc_disparos",
+  "variantes": []
+}

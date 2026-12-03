@@ -1,0 +1,49 @@
+{
+  "id": "e_man_campana_viento",
+  "tipo": "exterior",
+  "titulo": "Las campanillas del porche",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Las campanillas de latón del porche, las que dejó el vigilante de antes, se mueven solas. No hay viento.\n\nBueno: hay un poco. Sale de abajo, del suelo, tibio.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Descolgarlas",
+      "condiciones": [],
+      "efectos": [
+        "bandera:quito_campanillas"
+      ],
+      "resultado": "Las guardo en un cajón, envueltas en un trapo para que no suenen. Suenan igual cuando cierro el cajón.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Ponerme donde sale el aire",
+      "condiciones": [],
+      "efectos": [
+        "bandera:noto_aire_tibio"
+      ],
+      "resultado": "Me agacho junto a la tabla suelta del porche. Sale aire templado, que huele a sótano. Huele a mina.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Tintineo suelto, sin ritmo.",
+  "ambiente": "Porche, barandilla, tres tubos de latón.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_man_campana_viento. Pista de p_niebla sin dar la pieza",
+  "variantes": []
+}

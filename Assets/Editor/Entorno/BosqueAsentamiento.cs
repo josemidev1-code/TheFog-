@@ -96,7 +96,7 @@ namespace TheFog.EditorTools.Entorno
             casa.transform.rotation = Quaternion.FromToRotation(frente, quiero);
             Colisiones(casa);
             // 90 grados justos: la hoja llena el hueco sin holgura y, pasando de ahí, se metería en la esquina del muro.
-            Puerta(casa, puertaCasa, 90f);
+            Puerta(casa, puertaCasa, 90f, true);
             // Una sola bombilla, sobre la mesa: el rincón de dormir del fondo queda en penumbra.
             var lInterior = Luz("Luz interior", casa.transform, casa.transform.TransformPoint(new Vector3(ampliada ? -2.2f : 0f, 2.3f, 0f)),
                 new Color(1f, 0.70f, 0.40f), ampliada ? 3.9f : 3.4f, ampliada ? 10.5f : 8f, true);
@@ -130,6 +130,7 @@ namespace TheFog.EditorTools.Entorno
             Mueble("radiador", dentro, casa, new Vector3(-0.8f, SueloCasa, 2.225f), -90f, true);        // bajo la ventana
             var ventana = Mueble("ventana_cortinas", dentro, casa, new Vector3(-0.8f, 0.955f, 2.145f), -90f, false); // por dentro, tapando la ventana del pack
             ventana.transform.localScale *= 1.16f;
+            PegarALaPared(ventana, casa.transform.forward);      // Josemi, 2/12/2026: la ventana, pegada a la pared, sin hueco
             ventana.name = "Ventana";
             Accion(ventana, BosqueGuion.RotVentana, "ventana");
             Mueble("alfombra", dentro, casa, new Vector3(-1.0f, SueloCasa, 0.2f), 0f, false);
@@ -230,6 +231,9 @@ namespace TheFog.EditorTools.Entorno
             // ---------------- Torre de vigilancia y comunicaciones
             var torre = Edificio("Torre_Vigia", "TORRE DE DANIEL", root, TorrePos, 0.05f);
             torre.transform.rotation = Quaternion.Euler(0f, TorreYaw, 0f);
+            // Josemi, 3/12/2026: desde dentro de la torre se veía el exterior a través de las paredes (láminas de una sola
+            // cara, que por dentro no se dibujan). Las de estructura abiertas pasan a tener las dos caras.
+            DosCarasSiAbiertas(torre);
             // La silla de la cabina venía de espaldas a la cómoda: va a la mesa auxiliar, al final de la encimera.
             Recolocar(torre, "Cube_003", 0f, new Vector2(-2.39f, -2.12f));
             // La cocina de la cabina (encimera en L con dos fregaderos, cocina de gas y platos) se va a la casa.
@@ -264,7 +268,7 @@ namespace TheFog.EditorTools.Entorno
                 "PUESTO FORESTAL 03\n\nCircuito A: iluminación y vigilancia.\nCircuito B: sensores y equipo auxiliar de captación.\n\nEn caso de avería, mantener la alimentación de emergencia mientras se evalúa el estado de los filtros.\n\nADVERTENCIA: no accionar la purga manual sin autorización del responsable técnico.", false);
             Encima(EdifDir + "Prop_flashlight.fbx", puesto, torre, new Vector3(1.0f, 20.2f, -2.5f), 60f, null);
             var puertaTorre = torre.transform.Cast<Transform>().FirstOrDefault(t => t.name.StartsWith("Door"));
-            if (puertaTorre != null) Puerta(torre, puertaTorre, 100f);
+            if (puertaTorre != null) Puerta(torre, puertaTorre, 100f, true);
             var cabina = torre.transform.Cast<Transform>().First(t => t.name == "Cube_022"); // los cristales de la cabina
             var cb = Limites(cabina.gameObject);
             var lCabina = Luz("Luz cabina", torre.transform, new Vector3(cb.center.x, cb.max.y + 0.2f, cb.center.z), new Color(1f, 0.72f, 0.42f), 7f, 12f, true);
@@ -655,6 +659,48 @@ namespace TheFog.EditorTools.Entorno
         const float SueloCasa = -0.028f; // altura del suelo de tablas respecto al origen de la cabaña
 
         /// <summary>Un modelo de Tripo (Assets/Models/Retro/Tripo/nombre/nombre.gltf) dentro de un edificio; el pivote está en el centro de la base.</summary>
+        /// <summary>
+        /// Lleva un modelo hasta la pared que tiene detrás (dirección «haciaPared», en el mundo): mide en la malla hasta dónde
+        /// llega por detrás y lo desplaza hasta que esa cara toca la primera superficie que encuentra un rayo desde su centro.
+        /// Como mucho 0,6 m, para no atravesar nada si el rayo no encuentra la pared.
+        /// </summary>
+        static void PegarALaPared(GameObject go, Vector3 haciaPared)
+        {
+            if (go == null) return;
+            haciaPared.y = 0f;
+            if (haciaPared.sqrMagnitude < 1e-4f) return;
+            haciaPared.Normalize();
+            Physics.SyncTransforms();
+            Vector3 centro = Limites(go).center;
+            float detras = float.MinValue;
+            foreach (var mf in go.GetComponentsInChildren<MeshFilter>())
+            {
+                if (mf.sharedMesh == null || !mf.sharedMesh.isReadable) continue;
+                foreach (var v in mf.sharedMesh.vertices)
+                    detras = Mathf.Max(detras, Vector3.Dot(mf.transform.TransformPoint(v) - centro, haciaPared));
+            }
+            if (detras == float.MinValue)
+            {
+                // Malla sin leer: la caja del modelo, proyectada en la dirección de la pared.
+                var b = Limites(go);
+                detras = Mathf.Abs(b.extents.x * haciaPared.x) + Mathf.Abs(b.extents.z * haciaPared.z);
+            }
+            // Los rayos salen justo por fuera del marco (a los lados y por arriba): por el centro pasarían por el hueco del cristal.
+            var caja = Limites(go);
+            Vector3 lado = Vector3.Cross(Vector3.up, haciaPared).normalized;
+            float ancho = Mathf.Abs(caja.extents.x * lado.x) + Mathf.Abs(caja.extents.z * lado.z);
+            var origenes = new[] { centro + lado * (ancho + 0.12f), centro - lado * (ancho + 0.12f), centro + Vector3.up * (caja.extents.y + 0.12f) };
+            float mejor = float.MaxValue;
+            foreach (var o in origenes)
+                foreach (var hit in Physics.RaycastAll(o, haciaPared, 2f))
+                    if (hit.collider != null && !hit.collider.transform.IsChildOf(go.transform) && hit.distance < mejor) mejor = hit.distance;
+            if (mejor == float.MaxValue) { Debug.LogWarning("[Bosque] No encuentro la pared detrás de " + go.name + ": se queda donde estaba."); return; }
+            float mover = mejor - detras - 0.004f;
+            if (Mathf.Abs(mover) > 0.6f) { Debug.LogWarning("[Bosque] " + go.name + ": la pared queda a " + mover.ToString("F2") + " m; no se mueve."); return; }
+            go.transform.position += haciaPared * mover;
+            Debug.Log("[Bosque] " + go.name + " pegada a la pared (" + (mover * 100f).ToString("F1") + " cm).");
+        }
+
         static GameObject Mueble(string nombre, Transform parent, GameObject edificio, Vector3 local, float yawLocal, bool caja)
         {
             return Dentro(TripoDir + nombre + "/" + nombre + ".gltf", parent, edificio, local, yawLocal, caja);
@@ -755,6 +801,86 @@ namespace TheFog.EditorTools.Entorno
                 }
                 if (ok != null) mf.sharedMesh = ok;
             }
+        }
+
+        static readonly Dictionary<Mesh, Mesh> dosCaras = new Dictionary<Mesh, Mesh>();
+
+        /// <summary>
+        /// Da las dos caras a las piezas de un edificio cuya malla está abierta (tiene aristas que solo usa un triángulo: una
+        /// lámina, no un sólido). Son las paredes que, vistas desde dentro, no se dibujan y dejan ver lo de fuera. Las mallas
+        /// cerradas no se tocan, ni el cristal (ya se dibuja por las dos caras). La copia se guarda en Corregidos.
+        /// </summary>
+        static void DosCarasSiAbiertas(GameObject edificio)
+        {
+            int cambiadas = 0;
+            foreach (var mf in edificio.GetComponentsInChildren<MeshFilter>())
+            {
+                var src = mf.sharedMesh;
+                if (src == null || mf.name.StartsWith("Door")) continue;
+                if (!dosCaras.TryGetValue(src, out var ok))
+                {
+                    ok = null;
+                    if (AristasSueltas(src) > 0)
+                    {
+                        var rend = mf.GetComponent<Renderer>();
+                        var mats = rend != null ? rend.sharedMaterials : new Material[0];
+                        int n0 = src.vertexCount;
+                        EnsureFolder(CorregidosDir);
+                        ok = Object.Instantiate(src);
+                        ok.name = src.name + "_doscaras";
+                        ok.SetVertices(src.vertices.Concat(src.vertices).ToArray());
+                        ok.SetNormals(src.normals.Concat(src.normals.Select(n => -n)).ToArray());
+                        if (src.uv.Length == n0) ok.SetUVs(0, src.uv.Concat(src.uv).ToArray());
+                        if (src.tangents.Length == n0) ok.tangents = src.tangents.Concat(src.tangents.Select(t => new Vector4(-t.x, -t.y, -t.z, t.w))).ToArray();
+                        ok.subMeshCount = src.subMeshCount;
+                        for (int s = 0; s < src.subMeshCount; s++)
+                        {
+                            var tr = src.GetTriangles(s);
+                            bool cristal = s < mats.Length && mats[s] != null && mats[s].name.StartsWith("Glass");
+                            var todo = new List<int>(tr);
+                            if (!cristal) for (int i = 0; i < tr.Length; i += 3) { todo.Add(tr[i + 1] + n0); todo.Add(tr[i] + n0); todo.Add(tr[i + 2] + n0); }
+                            ok.SetTriangles(todo, s);
+                        }
+                        ok.RecalculateBounds();
+                        string origen = AssetDatabase.GetAssetPath(src);
+                        AssetDatabase.CreateAsset(ok, AssetDatabase.GenerateUniqueAssetPath(
+                            CorregidosDir + "/" + System.IO.Path.GetFileNameWithoutExtension(origen) + "_" + src.name.Replace('.', '_') + "_doscaras.asset"));
+                    }
+                    dosCaras[src] = ok;
+                }
+                if (ok != null) { mf.sharedMesh = ok; cambiadas++; }
+            }
+            Debug.Log("[Bosque] " + edificio.name + ": " + cambiadas + " piezas abiertas con las dos caras.");
+        }
+
+        /// <summary>Aristas que solo usa un triángulo (soldando vértices que coinciden en posición).</summary>
+        static int AristasSueltas(Mesh m)
+        {
+            var vs = m.vertices;
+            var id = new Dictionary<Vector3Int, int>();
+            var soldado = new int[vs.Length];
+            for (int i = 0; i < vs.Length; i++)
+            {
+                var k = new Vector3Int(Mathf.RoundToInt(vs[i].x * 1000f), Mathf.RoundToInt(vs[i].y * 1000f), Mathf.RoundToInt(vs[i].z * 1000f));
+                if (!id.TryGetValue(k, out int v)) { v = id.Count; id[k] = v; }
+                soldado[i] = v;
+            }
+            var usos = new Dictionary<long, int>();
+            for (int s = 0; s < m.subMeshCount; s++)
+            {
+                var tr = m.GetTriangles(s);
+                for (int i = 0; i < tr.Length; i += 3)
+                    for (int e = 0; e < 3; e++)
+                    {
+                        int a = soldado[tr[i + e]], b = soldado[tr[i + (e + 1) % 3]];
+                        if (a == b) continue;
+                        long clave = a < b ? ((long)a << 32) | (uint)b : ((long)b << 32) | (uint)a;
+                        usos[clave] = usos.TryGetValue(clave, out int u) ? u + 1 : 1;
+                    }
+            }
+            int sueltas = 0;
+            foreach (var veces in usos.Values) if (veces == 1) sueltas++;
+            return sueltas;
         }
 
         /// <summary>Volumen con signo de la malla dividido por el de su caja: negativo si las caras miran hacia dentro.</summary>
@@ -929,8 +1055,18 @@ namespace TheFog.EditorTools.Entorno
         /// en la esquina de la cara hacia la que abre, para que al girar no se meta en la jamba. El canto de la bisagra es
         /// el mínimo del eje del ancho en local de la hoja: el mismo de siempre, del que salen las referencias de Fred.
         /// </summary>
-        static void Puerta(GameObject edificio, Transform hoja, float angulo)
+        static void Puerta(GameObject edificio, Transform hoja, float angulo, bool mediaVuelta = false)
         {
+            // Josemi, 3/12/2026: las hojas de la cabaña y de la torre venían colocadas del revés (la cara y el pomo de
+            // fuera, mirando hacia dentro). Se les da media vuelta sobre la vertical, en su sitio, antes de medirlas: la
+            // bisagra sale así en el canto contrario al pomo y las referencias de Fred, que se toman de la puerta, siguen.
+            if (mediaVuelta)
+            {
+                var rd = hoja.GetComponent<Renderer>();
+                Vector3 eje = rd != null ? rd.bounds.center : hoja.position;
+                hoja.RotateAround(eje, Vector3.up, 180f);
+                Physics.SyncTransforms();
+            }
             var mf = hoja.GetComponent<MeshFilter>();
             var b = mf.sharedMesh.bounds; // en local de la hoja
             // Los tres ejes locales con su tamaño en el mundo: el más vertical es el alto; de los otros dos, el mayor

@@ -1,0 +1,48 @@
+{
+  "id": "m_noc_faros",
+  "tipo": "exterior",
+  "titulo": "Faros sin motor",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Por la rendija de la puerta, unos faros barren el bosque, de izquierda a derecha, despacio. Como un coche que gira en la pista.\n\nNo se oye ningún motor.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Mirar por la mirilla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:vio_faros_mudos"
+      ],
+      "resultado": "Los faros se apagan justo cuando pego el ojo. Luego, nada.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apagar el quinqué",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "A oscuras, los faros pasan otra vez. Sin ruido. Luego no vuelven.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Silencio. Solo la luz.",
+  "ambiente": "La rendija de la puerta; los troncos iluminados un segundo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_noc_faros",
+  "variantes": []
+}

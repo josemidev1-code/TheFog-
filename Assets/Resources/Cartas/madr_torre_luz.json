@@ -1,0 +1,56 @@
+{
+  "id": "madr_torre_luz",
+  "tipo": "casa",
+  "titulo": "La luz de la torre",
+  "tipoDecision": "confianza",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "torre:alguien>=1"
+  ],
+  "peso": 9,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Arriba, en la torre, la luz de la caseta se enciende y se apaga. Tres veces. Luego se queda encendida.\n\nAllí duerme alguien a quien subí yo.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Subir a ver",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1",
+        "bandera:subio_torre_noche",
+        "si(torre:infectado>=1):medida:exposicion+1"
+      ],
+      "resultado": "Subo los ochenta escalones con la linterna. Duerme. O está tumbado con los ojos abiertos. Desde la puerta no lo distingo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Esperar a que se apague",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "No se apaga. Me duermo antes que ella.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El zumbido de la torre. Nada más.",
+  "ambiente": "La torre negra contra el cielo menos negro; arriba, un cuadrado de luz.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · madr_torre_luz",
+  "variantes": []
+}

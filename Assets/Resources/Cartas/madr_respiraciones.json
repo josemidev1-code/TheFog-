@@ -1,0 +1,60 @@
+{
+  "id": "madr_respiraciones",
+  "tipo": "casa",
+  "titulo": "Respiraciones",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "dentro:infectado>=1|rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "dentro:alguien>=1"
+  ],
+  "peso": 9,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En el cuartel duermen. Desde mi catre oigo respirar a todos, cada uno a su ritmo.\n\nSin querer, empiezo a contarlas.",
+  "matices": [
+    {
+      "condiciones": [
+        "dentro:infectado>=1"
+      ],
+      "texto": "Una de ellas no va al ritmo de nadie. Coge aire muy despacio, mucho rato, y lo suelta de golpe, como quien ha estado mucho tiempo debajo del agua."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Contarlas hasta el final",
+      "condiciones": [],
+      "efectos": [
+        "bandera:conto_respiraciones",
+        "si(dentro:infectado>=1):bandera:respiracion_rara"
+      ],
+      "resultado": "Cuento hasta cien. Me duermo contando.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Darme la vuelta",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Me pongo de cara a la pared. Las sigo oyendo igual.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Respiraciones. Una más lenta que las demás, si la hay.",
+  "ambiente": "Cuartel a oscuras, bultos en los catres, la estufa en brasas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · madr_respiraciones. Informa sin decir quién: si hay un infectado dentro, una respiración no casa (respiracion_rara)",
+  "variantes": []
+}

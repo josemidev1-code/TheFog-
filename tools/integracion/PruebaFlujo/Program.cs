@@ -181,6 +181,8 @@ static class Programa
         {
             string nombre = Path.GetFileNameWithoutExtension(f);
             if (nombre == "_motor") cat.PonerMotor(JsonSerializer.Deserialize<DatosMotor>(File.ReadAllText(f), Opciones), nombre);
+            // Como el juego (CargadorPartida): los rasgos de semilla, piezas y derivadas están en _memoria.json.
+            else if (nombre == "_memoria") cat.PonerMemoria(JsonSerializer.Deserialize<DatosMemoria>(File.ReadAllText(f), Opciones), nombre);
             else if (!nombre.StartsWith("_")) cat.AgregarCarta(JsonSerializer.Deserialize<CartaDatos>(File.ReadAllText(f), Opciones), nombre);
         }
         foreach (var f in Directory.GetFiles(Path.Combine(raiz, "Assets", "Resources", "Vecinos"), "*.json").OrderBy(x => x, StringComparer.Ordinal))

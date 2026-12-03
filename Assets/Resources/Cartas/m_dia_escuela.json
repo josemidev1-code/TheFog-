@@ -1,0 +1,55 @@
+{
+  "id": "m_dia_escuela",
+  "tipo": "exterior",
+  "titulo": "La escuela",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La escuela está cerrada con candado. En las ventanas siguen pegados los dibujos de los niños: casas, árboles, un sol con cara.\n\nEn casi todos hay una nube negra encima de una montaña. En uno, la nube tiene ojos.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:pilar_espera|bandera:viaja_pilar|bandera:pilar_acogido"
+      ],
+      "texto": "Son de los niños de Pilar. Ella me dijo que pintaban la montaña así desde antes de que llegara la niebla. Desde el verano."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Mirarlos uno a uno",
+      "condiciones": [],
+      "efectos": [
+        "bandera:vio_dibujos_escuela"
+      ],
+      "resultado": "En el último, alguien ha pintado una casa pequeña en la ladera con una luz amarilla. Debajo pone, con letra de niño: «el señor de la torre».",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "El sol con cara me sigue con la mirada hasta la esquina.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada. Un columpio que cruje.",
+  "ambiente": "Escuela de una planta; dibujos en el cristal.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_dia_escuela",
+  "variantes": []
+}

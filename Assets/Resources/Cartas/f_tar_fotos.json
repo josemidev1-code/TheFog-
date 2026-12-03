@@ -1,0 +1,64 @@
+{
+  "id": "f_tar_fotos",
+  "tipo": "casa",
+  "titulo": "Las fotos",
+  "tipoDecision": "identidad",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "!bandera:rompio_foto"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En el fondo de la mochila, las fotos que traje. Mi madre en la playa de Gijón. Sofía en el portal. Yo con el abuelo, de crío, delante de una torre que no reconozco.\n\nLa estufa está encendida.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Quemarlas",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:quemo_fotos"
+      ],
+      "resultado": "Las echo de una en una. La del abuelo tarda más en arder.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Clavarlas en la pared del cuartel",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "bandera:fotos_pared"
+      ],
+      "resultado": "Tres chinchetas. Ahora alguien me mira desde la pared mientras ceno.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Mirar la torre de la foto",
+      "condiciones": [],
+      "efectos": [
+        "bandera:miro_torre_foto"
+      ],
+      "resultado": "Es esta torre. Con otra pintura, sin la antena nueva. Yo tendría cinco años.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La estufa.",
+  "ambiente": "Tres fotos en la mano, con las esquinas dobladas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_tar_fotos. La foto con el abuelo delante de la torre depende de PASADO_DANIEL (propuesta sin aprobar); se cruza con tar_vaho de EVENTOS_2",
+  "variantes": []
+}

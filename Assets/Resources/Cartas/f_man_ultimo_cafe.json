@@ -1,0 +1,59 @@
+{
+  "id": "f_man_ultimo_cafe",
+  "tipo": "casa",
+  "titulo": "El último café",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Queda café para una cafetera. La pongo. El olor llena el cuartel como el jueves.\n\nEs raro lo que se parece una mañana a otra cuando todo lo demás ha cambiado.",
+  "matices": [
+    {
+      "condiciones": [
+        "vecino:fred:dentro"
+      ],
+      "texto": "Fred lo sopla como en el cuartel, con los ojos cerrados. «A esto me refería», dice. No sé a qué se refiere. Sí lo sé."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Tomarlo en el porche",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1"
+      ],
+      "resultado": "Me quema la lengua. Me da igual.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Ofrecérselo a quien quede",
+      "condiciones": [
+        "dentro:alguien>=1"
+      ],
+      "efectos": [
+        "medida:pueblo+1",
+        "medida:animo+1"
+      ],
+      "resultado": "Lo bebemos en silencio, pasándonos la única taza buena.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La cafetera que borbotea.",
+  "ambiente": "La cafetera italiana; el vapor.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_man_ultimo_cafe",
+  "variantes": []
+}

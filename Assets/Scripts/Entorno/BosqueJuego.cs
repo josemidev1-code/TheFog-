@@ -183,6 +183,7 @@ namespace TheFog.Entorno
         public void Decir(string texto, float segundos)
         {
             if (string.IsNullOrEmpty(texto)) return;
+            if (TheFog.Vistas.VistaFog.Decir(texto)) return;     // Hilo vistas 2: con una vista abierta, lo piensa dentro de ella
             ui.Pensar(texto, segundos);
         }
 
@@ -378,6 +379,8 @@ namespace TheFog.Entorno
         {
             // Con Daniel dentro llegan apagados por la pared (BosqueSonido.BajoTecho): primero la grava, luego las tablas.
             sonido.PasoEn(tablas ? BosqueSonido.Superficie.Madera : BosqueSonido.Superficie.Grava, donde, tablas ? 0.8f : 0.55f, tablas ? 26f : 20f);
+            // Hilo sonido: el hueco antes. Al pisar el porche, el ambiente empieza a irse; los dos golpes llegan en el casi nada.
+            if (tablas && !fredLlamo && fase == Fase.Fred) TheFog.Sonido.Silencio.HuecoAntes(3f, "fred");
             if (tablas && !pasosDichos && fase == Fase.Fred && bajoTecho) { pasosDichos = true; Decir(BosqueGuion.FredPasos, 3.5f); }
         }
 
@@ -942,6 +945,9 @@ namespace TheFog.Entorno
                 return;
             }
 
+            LuzDinamica();      // la luz sigue al reloj (BosqueJuegoLuz)
+            AltavozTele();      // con la vista de la tele y su voz, el vídeo del salón se calla (BosqueJuegoLuz)
+
             // 1. Fin: solo queda salir, y se pregunta antes.
             if (fase == Fase.Fin)
             {
@@ -1029,7 +1035,7 @@ namespace TheFog.Entorno
                 ui.aviso = mirando != null ? (RotuloCabana(mirando) ?? RotuloVistas(mirando) ?? mirando.Rotulo) : null;     // Hilo vistas: RotuloVistas
                 // 10. Teclas: solo una por frame.
                 if (PInput.Interact) { if (mirando != null && !UsarCabana(mirando) && !UsarVistas(mirando)) mirando.Usar(this); }     // Hilo vistas: UsarVistas
-                else if (k != null)
+                else if (k != null && !PantallaUnica.Ocupada)     // coordinador, 2/12/2026: una sola pantalla a la vez
                 {
                     if (k.jKey.wasPressedThisFrame) AbrirDiario();
                     else if (k.mKey.wasPressedThisFrame) AbrirMapa();

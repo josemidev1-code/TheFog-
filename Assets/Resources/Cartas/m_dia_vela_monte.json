@@ -1,0 +1,50 @@
+{
+  "id": "m_dia_vela_monte",
+  "tipo": "exterior",
+  "titulo": "La vela de la vieja",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En la curva desde donde se ve la mina, una vieja de luto ha puesto una vela en un vaso. Reza mirando a la boca de la galería.\n\nLa vela no se apaga con el viento.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Preguntarle por quién reza",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_vieja_vela"
+      ],
+      "resultado": "«Por los que están dentro», dice. «Que todavía están dentro. Que les dé la luz.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarle algo de dinero",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo+1"
+      ],
+      "resultado": "No lo coge. Señala la vela: «Esto es lo que hace falta.»",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Viento; un murmullo de rezo.",
+  "ambiente": "La curva; la vela en un vaso; la mina abajo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_dia_vela_monte. «Que les dé la luz»: eco de p_pierna (la luz cálida) sin dar la pieza",
+  "variantes": []
+}

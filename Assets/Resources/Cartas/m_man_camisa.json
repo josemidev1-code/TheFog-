@@ -1,0 +1,50 @@
+{
+  "id": "m_man_camisa",
+  "tipo": "exterior",
+  "titulo": "La camisa helada",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:tiempo==escarcha|rasgo:tiempo==viento"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La ropa que tendí ayer se ha helado en la cuerda. Una camisa mía se ha quedado tiesa con los brazos levantados, como alguien a quien apuntan.\n\nNo la tendí así.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Descolgarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:descolgo_camisa"
+      ],
+      "resultado": "Cruje al doblarla. Dentro de casa, al deshelarse, gotea sobre la estufa toda la mañana.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarla al sol",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "A mediodía baja los brazos sola, despacio.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La cuerda, que cruje.",
+  "ambiente": "Tendedero; la camisa blanca con los brazos arriba.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_man_camisa",
+  "variantes": []
+}

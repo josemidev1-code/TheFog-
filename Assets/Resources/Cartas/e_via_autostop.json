@@ -1,0 +1,49 @@
+{
+  "id": "e_via_autostop",
+  "tipo": "exterior",
+  "titulo": "Un mozo en la cuneta",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "En el negro: la furgoneta frena, un portazo, una voz joven, sin aliento. Un mozo de la mina, dice, de los de la limpieza. Que le baje hasta el cruce.\n\nHuele a gasoil y a sudor. Habla todo el rato.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Llevarle hasta el cruce",
+      "condiciones": [],
+      "efectos": [
+        "bandera:llevo_mozo",
+        "medida:pueblo+1"
+      ],
+      "resultado": "Me cuenta que los de arriba les hicieron firmar un papel antes de bajar. Que él no sabe leer bien. Se baja en el cruce sin dar las gracias.",
+      "abre": "m_dia_mozo_papel",
+      "retraso": 1
+    },
+    {
+      "texto": "Decirle que no puedo",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Se queda en la cuneta. Por el espejo, nada: negro. Pero lo oigo andar detrás un rato.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Portazo, respiración agitada, voz joven.",
+  "ambiente": "Negro.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_via_autostop. Pista de p_voladura (el papel que les hicieron firmar) sin dar la pieza; abre m_dia_mozo_papel",
+  "variantes": []
+}

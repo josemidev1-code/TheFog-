@@ -1,0 +1,52 @@
+{
+  "id": "man_bidon",
+  "tipo": "casa",
+  "titulo": "La marca del bidón",
+  "tipoDecision": "recursos",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "dentro:alguien>=1|bandera:lena_movida"
+  ],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Ayer hice una raya con la navaja en el bidón, a la altura de la gasolina. Hoy la gasolina está dos dedos más abajo.\n\nEl generador no gasta tanto.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Atar la tapa con alambre",
+      "condiciones": [],
+      "efectos": [
+        "bandera:bidon_atado"
+      ],
+      "resultado": "Doy diez vueltas de alambre. Si alguien lo quiere, que se corte las manos.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Esconder un bidón en el monte",
+      "condiciones": [],
+      "efectos": [
+        "bandera:bidon_escondido"
+      ],
+      "resultado": "Lo escondo bajo las ramas del pino grande. Ahora tengo que acordarme de qué pino es el grande.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El bidón metálico, hueco, cuando lo golpeo.",
+  "ambiente": "La caseta del generador, el bidón rojo con una raya brillante.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · man_bidon",
+  "variantes": []
+}

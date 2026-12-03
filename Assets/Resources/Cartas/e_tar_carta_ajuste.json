@@ -1,0 +1,50 @@
+{
+  "id": "e_tar_carta_ajuste",
+  "tipo": "casa",
+  "titulo": "La carta de ajuste",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [
+    "!bandera:torre_sin_corriente"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La tele no da nada. Solo la carta de ajuste, con su pitido, a toda la tarde.\n\nMe siento delante igual, con el café, como si fuera a empezar algo.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Quedarme mirando",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:miro_carta_ajuste"
+      ],
+      "resultado": "Al rato los colores de la carta se me quedan en los ojos aunque cierre. El pitido se me mete en la cabeza.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apagarla",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "El punto blanco tarda en apagarse. Luego, el silencio, que es peor.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El pitido continuo de la carta de ajuste.",
+  "ambiente": "La tele con la carta; la taza humeando.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_tar_carta_ajuste",
+  "variantes": []
+}

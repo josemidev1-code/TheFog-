@@ -353,6 +353,13 @@ namespace TheFog.EditorTools
             Paso("usa «" + que + "» con [E] (rótulo «" + aviso + "»)");
         }
 
+        /// <summary>Hilo vistas 2: cierra la vista abierta (la primera E completa el texto de Daniel; la siguiente, cierra).</summary>
+        IEnumerator CerrarVista()
+        {
+            for (int i = 0; i < 4 && TheFog.Vistas.VistaFog.Abierta; i++) { yield return Pulsar(Key.E); yield return Esperar(0.6f); }
+            Comprobar(!TheFog.Vistas.VistaFog.Abierta, "la vista se cierra con [E]", "la vista no se cierra con [E]");
+        }
+
         IEnumerator Hasta(Func<bool> condicion, float limite, string que)
         {
             float t0 = Time.time;
@@ -448,7 +455,7 @@ namespace TheFog.EditorTools
             yield return Usar(Unico<Accionable>(a => a.clave == "tele"), "la tele", BosqueGuion.RotTeleMirar);
             yield return Esperar(3f);
             yield return Foto("06_tele");
-            yield return Pulsar(Key.E); yield return Esperar(0.6f);
+            yield return CerrarVista(); yield return Esperar(0.3f);     // Hilo vistas 2: la tele es una vista
             yield return Hasta(() => informe.subtitulos.Any(s => s.Contains("explosión en la mina de Valdara")), 150f, "el informativo da la explosión de la mina (antes de dormir)");
             yield return Esperar(1.2f);     // que el subtítulo acabe de entrar
             yield return Foto("07_noticia_explosion");
@@ -471,6 +478,9 @@ namespace TheFog.EditorTools
             yield return Foto("10_interruptor");
             yield return IrA(EnCasa(-1.15f, 0.85f), "delante de la ventana");
             yield return Usar(Unico<Accionable>(a => a.clave == "ventana"), "la ventana", BosqueGuion.RotVentana);
+            yield return Esperar(2.5f);
+            yield return Foto("10b_ventana");
+            yield return CerrarVista();     // Hilo vistas 2: la ventana es una vista; hasta cerrarla Daniel no anda
             yield return Hasta(() => Campo<bool>(juego, "comprobado"), 30f, "Daniel da el apagón por comprobado (interruptor y ventana)");
             yield return Ruta("ir a la mesilla", false, EnCasa(-1.6f, -0.72f), EnCasa(-5.0f, -0.72f), EnCasa(-5.35f, 1.35f));
             yield return Usar(Unico<Recogible>(r => r.clave == "linterna"), "la linterna", BosqueGuion.RotLinterna);

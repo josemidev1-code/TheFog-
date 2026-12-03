@@ -1,0 +1,51 @@
+{
+  "id": "f_dia_quema_animales",
+  "tipo": "exterior",
+  "titulo": "La era, otra vez",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:vio_humo_pueblo|carta:m_dia_hoguera"
+  ],
+  "peso": 6,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En la era ya no queman colchones. Queman animales: perros, gallinas, un mulo. Amontonados con cal viva.\n\nUno de los perros tiene un collar con chapita.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Leer la chapita",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:leyo_chapita"
+      ],
+      "resultado": "«Canelo. Casa de Tomás.» El nombre del perro de Tomás no era Canelo. O sí.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Darme la vuelta",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "El olor me sigue hasta la cabaña. Me lo noto en la ropa por la noche.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Fuego; nadie habla.",
+  "ambiente": "La era; humo blanco de cal; formas amontonadas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_dia_quema_animales. Final de la cadena de la hoguera",
+  "variantes": []
+}

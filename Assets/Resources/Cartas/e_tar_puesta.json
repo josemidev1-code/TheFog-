@@ -1,0 +1,47 @@
+{
+  "id": "e_tar_puesta",
+  "tipo": "exterior",
+  "titulo": "Rojo",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El sol se pone rojo, de un rojo que no he visto nunca, por el polvo que hay en el aire. Durante cinco minutos el monte entero parece de cobre.\n\nDesde la cocina se ve todo.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Salir al porche a verlo",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1"
+      ],
+      "resultado": "Me quedo hasta que se apaga. Durante cinco minutos se me olvida para qué estoy aquí.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir con la cena",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Lo veo por la ventana, a trozos, entre la sartén y el plato.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada. Algún grajo.",
+  "ambiente": "Cielo rojo cobre; la cabaña recortada.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_tar_puesta",
+  "variantes": []
+}

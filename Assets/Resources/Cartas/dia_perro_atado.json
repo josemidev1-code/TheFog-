@@ -1,0 +1,61 @@
+{
+  "id": "dia_perro_atado",
+  "tipo": "exterior",
+  "titulo": "Un perro atado",
+  "tipoDecision": "dilema",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 1.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Atado a la reja de una ventana, un perro de caza tiembla sin ladrar. El cuenco está vacío y volcado. La casa, cerrada.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Darle agua",
+      "condiciones": [],
+      "efectos": [
+        "bandera:agua_perro_ajeno",
+        "medida:animo+1"
+      ],
+      "resultado": "Le lleno el cuenco en la fuente. Bebe hasta toser. Me lame la mano.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Soltarlo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:solto_perro_ajeno"
+      ],
+      "resultado": "Le quito el nudo. Se va corriendo calle abajo, hacia el monte, sin mirar atrás.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Sigo. El perro me mira irme sin ladrar.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La cadena contra la reja.",
+  "ambiente": "Un perro blanco y canela, la reja verde, el cuenco del revés.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_perro_atado",
+  "variantes": []
+}

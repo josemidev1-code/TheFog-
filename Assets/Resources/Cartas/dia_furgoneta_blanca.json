@@ -1,0 +1,59 @@
+{
+  "id": "dia_furgoneta_blanca",
+  "tipo": "exterior",
+  "titulo": "Los del bocadillo",
+  "tipoDecision": "identidad",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Una furgoneta blanca aparcada detrás del ayuntamiento. Dentro, cuatro hombres con el mono blanco bajado hasta la cintura comen bocadillos.\n\nUno me ve y levanta la mano. Normal. Como un albañil.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Devolverle el saludo",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_vertice+1",
+        "bandera:saludo_monos"
+      ],
+      "resultado": "Levanto la mano. Vuelve a su bocadillo. Me pregunto de qué lado he levantado la mano.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apuntar la matrícula",
+      "condiciones": [],
+      "efectos": [
+        "bandera:apunto_matricula"
+      ],
+      "resultado": "LE-7213-M. La apunto en la palma de la mano con el bolígrafo. El que saludó deja de masticar.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Mirar a otro lado",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Miro a otro lado. Me fastidia haberlo hecho.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Una radio de furgoneta con fútbol.",
+  "ambiente": "Cuatro hombres normales comiendo; los trajes blancos colgando del respaldo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_furgoneta_blanca. Los de los monos no hablan (canon): este solo saluda. apunto_matricula es la misma bandera de valdara_trajes",
+  "variantes": []
+}

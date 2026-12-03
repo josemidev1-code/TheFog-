@@ -1433,3 +1433,26 @@ Sin `.meta` (los crea Unity al importar). No se ha regenerado ninguna escena.
 - Las condiciones dependen de banderas que el motor aún no pone (tabla del apartado 2).
 - P4 y la escena del umbral: **requieren aprobación de Josemi del tratamiento**. Los textos de los avisos convendría que
   los revisara alguien con criterio sobre prevención del suicidio antes de publicar.
+
+## 3/12/2026 · Banderas de los finales y las muertes que nadie ponía (coordinador)
+
+Los finales y las pantallas de muerte pedían banderas que nada encendía, así que esas ramas no podían salir nunca. Doce
+quedan conectadas con lo que el juego sí apunta, como banderas derivadas en `Cartas/_memoria.json` (cada una con su nota):
+
+| Bandera | Se cumple cuando | La usan |
+|---|---|---|
+| verdad_sale | parte entero (`final_parte_verdad`) o cintas a Mara (`entrego_cintas`) | finales A1, A3, B5, B7, C9, C11, D13, D15, E17, E19; epílogo |
+| vecino_dentro / vecino_infectado | hay alguien dentro / alguien de dentro infectado | perdición de la fiebre, epílogo, muerte infectado_dentro |
+| vecino_rechazado | dejó fuera a algún vecino (`<vecino>_fuera`) | epílogo |
+| solo_en_torre, nadie_dentro_dos_noches | nadie dentro (la segunda, aproximada: «y ya es sábado») | umbral, noche larga |
+| fiebre | síntoma de la pierna desde el día 4 sin haberse quedado la dosis | perdición «La fiebre» |
+| tarareo_oido, voz_abuelo_oida, corriente_cortada, figura_cam03_vista, dosis_a_otro | las cartas que lo cuentan (noc_tarareo, alu_voz_abuelo, torre sin corriente, camaras_figura_03, dilema_dosis) | muertes tarareo_monte, voz_abuelo, camara03, golpes_fred |
+
+**Siguen sin poder salir (pendientes de decisión o de motor):**
+- `julian_encontrado`: en la demo nadie encuentra a Julián (canon abierto).
+- `elena_muerta`, `fred_muerto`, `salcedo_muerto`: el motor no modela la muerte de un vecino (casi siempre se leen en
+  negativo: no estorban).
+- `abrio_etapa3_senales_claras`, `visitante_etapa3`, `puerta_abierta(_noche)`, `puerta_abierta_tras_aviso`,
+  `elena_aviso_luz`, `luz_apagada`, `subir_mina`, `bajo_galeria`, `cinta_abuelo_oida`: piden que la puerta de noche, el
+  diálogo de Elena o la casete del escritorio apunten algo que hoy no apuntan. (La casete del escritorio puede ser la del
+  abuelo o la de Sofía: lo decide el guion.)

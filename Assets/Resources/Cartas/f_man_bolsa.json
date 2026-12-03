@@ -1,0 +1,49 @@
+{
+  "id": "f_man_bolsa",
+  "tipo": "casa",
+  "titulo": "Una bolsa",
+  "tipoDecision": "identidad",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Sin decidirlo, me encuentro haciendo una bolsa: dos mudas, el diario, la linterna, la carta de Sofía, la foto.\n\nLa dejo junto a la puerta. No sé si es para irme o para que la encuentren.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Dejarla junto a la puerta",
+      "condiciones": [],
+      "efectos": [
+        "bandera:preparo_bolsa"
+      ],
+      "resultado": "Pasa la mañana ahí. Cada vez que paso, la miro como a un perro que espera el paseo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Deshacerla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:deshizo_bolsa"
+      ],
+      "resultado": "Vuelvo a poner cada cosa en su sitio. Tardo mucho más en deshacerla que en hacerla.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Una cremallera.",
+  "ambiente": "La bolsa de lona junto a la puerta.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_man_bolsa",
+  "variantes": []
+}

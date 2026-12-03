@@ -152,6 +152,13 @@ namespace TheFog.Entorno
             subSale = ahora + Mathf.Max(0.3f, segundos);
         }
 
+        /// <summary>Hilo vistas 2: el subtítulo que hay ahora (para repetirlo dentro de una vista abierta encima). false = ninguno.</summary>
+        public bool SubtituloAhora(out string hablante, out string texto, out string origen)
+        {
+            hablante = subHabla; texto = subTexto; origen = subOrigen;
+            return subTexto != null && Time.time < subSale;
+        }
+
         public void QuitarSubtitulo()
         {
             if (subTexto != null) subSale = Mathf.Min(subSale, Time.time + 0.25f);
@@ -240,6 +247,9 @@ namespace TheFog.Entorno
 
         // ---- Pantallas modales
         public Modal Abierto { get { return abierto; } }
+        static BosqueInterfaz ultima;
+        /// <summary>Coordinador, 2/12/2026: la interfaz del bosque en escena (para cerrar su pantalla si se abre otra).</summary>
+        public static BosqueInterfaz Actual { get { return ultima; } }
 
         /// <summary>
         /// Lo llama BosqueJuego una vez por frame, al principio de su Update. Atiende las teclas de la pantalla abierta
@@ -622,6 +632,7 @@ namespace TheFog.Entorno
 
         void OnGUI()
         {
+            ultima = this;
             if (Event.current == null || Event.current.type != EventType.Repaint) return;
             Preparar();
             float w = Screen.width, h = Screen.height;
@@ -632,6 +643,15 @@ namespace TheFog.Entorno
 
             // Con papel o con la tablet delante no se pintan pensamientos, y el subtítulo va compacto, pegado abajo.
             bool lectura = abierto == Modal.Nota || abierto == Modal.Diario || abierto == Modal.Mapa || abierto == Modal.Monitor;
+            // Coordinador, 2/12/2026: una sola pantalla con texto a la vez. Con una vista 2D (ventana, tele, calendario…) o una
+            // hoja del escritorio delante, el HUD no pinta nada (sus textos se solapaban); solo el negro y la pausa.
+            if (TheFog.Vistas.VistaFog.Visible || TheFog.Cabana.HojaCabana.AlgunaAbierta)
+            {
+                if (negro > 0f) Caja(new Rect(0, 0, w, h), new Color(0f, 0f, 0f, Mathf.Clamp01(negro)));
+                if (pausaPantalla != 0) DibujaPausa(w, h);
+                GUI.matrix = matriz; GUI.color = color;
+                return;
+            }
 
             // 1. HUD
             if (negro <= 0.01f && (abierto == Modal.Ninguno || abierto == Modal.Walkie)) DibujaHud(w, h, ahora);

@@ -198,6 +198,22 @@ namespace TheFog.Menu
         int dirPalanca;
         Vector2 ratonAntes;
 
+        // Coordinador, 2/12/2026: la posición del ratón en coordenadas de GUI, tomada de Event.current en el OnGUI del
+        // menú. Es el mismo espacio en el que se apuntan los rectángulos de las opciones; con Screen y Mouse.position no
+        // coincidía en el editor (escala de la vista Game, pantallas con escalado de Windows) y el clic caía en la opción
+        // de al lado.
+        /// <summary>Qué control produjo la última acción (para la consola del editor).</summary>
+        public string origen = "";
+        public static Vector2 RatonGUI;
+        public static int FotogramaGUI = -100;
+        public static void ApuntarRatonGUI()
+        {
+            var ev = Event.current;
+            if (ev == null) return;
+            RatonGUI = ev.mousePosition;
+            FotogramaGUI = Time.frameCount;
+        }
+
         public void Leer(bool startVuelve)
         {
             var k = Keyboard.current; var g = Gamepad.current; var m = Mouse.current;
@@ -211,7 +227,7 @@ namespace TheFog.Menu
                 aceptar = k.eKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame;
                 volver = k.escapeKey.wasPressedThisFrame;
                 f8 = k.f8Key.wasPressedThisFrame;
-                if (arriba || abajo || izquierda || derecha || aceptar || volver) usaMando = false;
+                if (arriba || abajo || izquierda || derecha || aceptar || volver) { usaMando = false; origen = "teclado " + k.displayName; }
             }
             if (g != null)
             {
@@ -227,16 +243,21 @@ namespace TheFog.Menu
                     ga |= dir == 1; gb |= dir == 2; gi |= dir == 3; gd |= dir == 4;
                 }
                 bool gAcepta = g.buttonSouth.wasPressedThisFrame, gVuelve = g.buttonEast.wasPressedThisFrame || (startVuelve && g.startButton.wasPressedThisFrame);
-                if (ga || gb || gi || gd || gAcepta || gVuelve) usaMando = true;
+                if (ga || gb || gi || gd || gAcepta || gVuelve)
+                {
+                    usaMando = true;
+                    origen = "mando «" + g.displayName + "» " + (gAcepta ? "A" : gVuelve ? "B/start" : dir != 0 ? "palanca " + p : "cruceta");
+                }
                 arriba |= ga; abajo |= gb; izquierda |= gi; derecha |= gd; aceptar |= gAcepta; volver |= gVuelve;
             }
             if (m != null)
             {
                 Vector2 pos = m.position.ReadValue();
-                raton = new Vector2(pos.x, Screen.height - pos.y);
+                raton = Time.frameCount - FotogramaGUI <= 2 ? RatonGUI : new Vector2(pos.x, Screen.height - pos.y);
                 ratonMovido = (raton - ratonAntes).sqrMagnitude > 4f;
                 ratonAntes = raton;
                 clic = m.leftButton.wasPressedThisFrame;
+                if (clic) origen = "ratón " + m.displayName;
                 if (ratonMovido || clic) usaMando = false;
             }
         }

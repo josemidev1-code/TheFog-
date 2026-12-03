@@ -1,0 +1,68 @@
+{
+  "id": "m_noc_vigila",
+  "tipo": "personaje",
+  "titulo": "No duerme",
+  "tipoDecision": "confianza",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "dentro:alguien>=1"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Uno de los de dentro no duerme. Está sentado en el catre, con la manta por los hombros, mirando la puerta.\n\nMe mira cuando lo miro.",
+  "matices": [
+    {
+      "condiciones": [
+        "dentro:infectado>=1"
+      ],
+      "texto": "No parpadea. Lo cuento: un minuto entero sin parpadear."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Preguntarle qué pasa",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_insomne"
+      ],
+      "resultado": "«Nada. Que no me fío de dormir.» Al rato, más bajo: «Ni de ti.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Hacer guardia con él",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:guardia_compartida"
+      ],
+      "resultado": "Pasamos la noche sentados, sin hablar. A las cinco se duerme sentado y yo le pongo la manta.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Hacer como que duermo",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Lo oigo levantarse dos veces y acercarse a la puerta. Ninguna la abre.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Respiración despierta.",
+  "ambiente": "Cuartel a oscuras; una silueta sentada.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_noc_vigila",
+  "variantes": []
+}

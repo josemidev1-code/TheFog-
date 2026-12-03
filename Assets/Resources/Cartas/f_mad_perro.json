@@ -1,0 +1,59 @@
+{
+  "id": "f_mad_perro",
+  "tipo": "exterior",
+  "titulo": "El perro, en la puerta",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "El perro de Tomás se levanta, va a la puerta y mueve el rabo. Gime bajito, contento, como cuando llega alguien conocido.\n\nFuera no se oye nada.",
+  "matices": [
+    {
+      "condiciones": [
+        "vecino:tomas:ido|bandera:tomas_fuera"
+      ],
+      "texto": "Así movía el rabo cuando llegaba Tomás. Exactamente así."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Abrir una rendija",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:abrio_al_perro"
+      ],
+      "resultado": "El perro sale disparado a la niebla. Lo oigo correr, ladrar dos veces, contento. Luego, nada. No vuelve.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Sujetarlo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:sujeto_perro"
+      ],
+      "resultado": "Tiembla entero entre mis brazos. Sigue moviendo el rabo. Hasta el alba no deja de mirar la puerta.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Gemido alegre de perro; nada fuera.",
+  "ambiente": "La puerta; el perro con el rabo moviéndose.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_mad_perro",
+  "variantes": []
+}

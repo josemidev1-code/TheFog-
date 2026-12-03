@@ -46,6 +46,12 @@ namespace TheFog.Cabana
                               cAmbar = new Color(0.91f, 0.71f, 0.40f), cRojo = new Color(0.84f, 0.22f, 0.16f);
 
         public bool Abierta { get { return abierta; } }
+        static readonly List<HojaCabana> todas = new List<HojaCabana>();
+        /// <summary>Coordinador, 2/12/2026: hay alguna hoja del escritorio abierta (para que nadie más pinte encima).</summary>
+        public static bool AlgunaAbierta { get { foreach (var h in todas) if (h != null && h.abierta) return true; return false; } }
+        public static void CerrarTodas() { foreach (var h in todas) if (h != null && h.abierta) h.Cerrar(); }
+        void OnEnable() { if (!todas.Contains(this)) todas.Add(this); }
+        void OnDisable() { todas.Remove(this); }
 
         // Hilo interfaz: papel y letra según de quién es la hoja (por el id de su imagen).
         readonly OpcionesFog escritas = new OpcionesFog();
@@ -101,6 +107,7 @@ namespace TheFog.Cabana
         void Update()
         {
             if (!abierta || Pausado() || Time.frameCount <= frameAbierta + 1) return;
+            if (TheFog.Vistas.VistaFog.Visible) return;
             bool listo = Time.unscaledTime - tAbierta > PausaTeclas;
             if (opciones.Count == 0)
             {
@@ -174,7 +181,8 @@ namespace TheFog.Cabana
         void OnGUI()
         {
             if (!abierta || Pausado()) return;
-            GUI.depth = -20;
+            if (TheFog.Vistas.VistaFog.Visible) return;     // coordinador, 2/12/2026: una sola pantalla a la vez
+            GUI.depth = -21;
             Preparar();
             float w = Screen.width, h = Screen.height;
             Caja(new Rect(0f, 0f, w, h), new Color(0f, 0f, 0f, 0.78f));

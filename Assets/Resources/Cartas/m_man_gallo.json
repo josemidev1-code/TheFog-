@@ -1,0 +1,50 @@
+{
+  "id": "m_man_gallo",
+  "tipo": "exterior",
+  "titulo": "El gallo",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Todas las mañanas, el gallo de la casa de abajo canta a las siete menos diez. Lo odio desde el primer día.\n\nHoy no ha cantado.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Bajar a ver",
+      "condiciones": [],
+      "efectos": [
+        "bandera:bajo_gallo"
+      ],
+      "resultado": "El gallinero tiene la puerta abierta. Ni gallo, ni gallinas, ni plumas. La paja está ordenada, como barrida.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Darme cuenta de que lo echo de menos",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Espero hasta las siete y cuarto con el café enfriándose. Nada.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Silencio donde tendría que haber un gallo.",
+  "ambiente": "La ladera; el tejado del gallinero abajo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_man_gallo",
+  "variantes": []
+}

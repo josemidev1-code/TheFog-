@@ -1,0 +1,50 @@
+{
+  "id": "furgo_polilla",
+  "tipo": "exterior",
+  "titulo": "El parabrisas",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Algo golpea el parabrisas. Blando. Una polilla grande, gris, aplastada contra el cristal a la altura de mis ojos.\n\nEn noviembre no hay polillas.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Poner el limpiaparabrisas",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "El limpia la arrastra y deja una raya de polvo plateado de lado a lado.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:dejo_polilla"
+      ],
+      "resultado": "La dejo. Me mira con los dibujos de las alas hasta Valdara.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Un golpe blando en el cristal.",
+  "ambiente": "Pantalla en negro.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · furgo_polilla. Familia nueva del viaje",
+  "variantes": []
+}

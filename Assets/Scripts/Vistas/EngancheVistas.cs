@@ -39,7 +39,8 @@ namespace TheFog.Entorno
         void PonerCalendario()
         {
             var d = CargadorVistas.Calendario;
-            if (d != null && calendarioPunto == null) calendarioPunto = PonerPunto("calendario", d.local, d.caja, d.rotulo);
+            // Hilo vistas 2: si ya cuelga el calendario de la cabaña (su modelo, con su Examinable), se usa ese.
+            if (d != null && calendarioPunto == null && CalendarioModelo() == null) calendarioPunto = PonerPunto("calendario", d.local, d.caja, d.rotulo);
             var e = CargadorVistas.Espejo;
             if (e != null && espejoPunto == null) espejoPunto = PonerPunto("espejo", e.local, e.caja, e.rotulo);
         }
@@ -64,8 +65,9 @@ namespace TheFog.Entorno
         /// <summary>Rótulo «[E] …» de un objeto durante los días; null = el de siempre.</summary>
         string RotuloVistas(Interactuable i)
         {
-            if (i == null || fase != Fase.Dias) return null;
+            if (i == null || fase != Fase.Dias) return null;     // Hilo vistas 2: en el prólogo, los rótulos de siempre
             PrepararVistas();
+            if (EsCalendario(i)) { var dc = CargadorVistas.Calendario; return dc != null ? dc.rotulo : null; }
             if (i == ventana) { var d = CargadorVistas.Ventana; return d != null ? d.rotulo : null; }
             if (i == tele) { var d = CargadorVistas.Tele; return d != null ? d.rotulo : null; }
             var g = i as GeneradorBosque;
@@ -76,13 +78,14 @@ namespace TheFog.Entorno
         /// <summary>E sobre un objeto durante los días. true = lo atiende el hilo vistas y el objeto no hace lo suyo.</summary>
         bool UsarVistas(Interactuable i)
         {
-            if (i == null || fase != Fase.Dias || bloqueado) return false;
+            if (i == null || bloqueado) return false;
             PrepararVistas();
+            if (fase != Fase.Dias) return UsarVistasPrologo(i);       // Hilo vistas 2: también en el prólogo
             if (TransicionNegro.EnCurso || cruzandoPuerta) return true;
             if (i == puertaCasa && PuedeCruzarPuerta()) { StartCoroutine(CruzarPuerta()); return true; }
             if (VistaFog.Abierta) return true;
             if (i == ventana && CargadorVistas.Ventana != null) { MirarPorLaVentana(); return true; }
-            if (calendarioPunto != null && i == calendarioPunto) { MirarElCalendario(); return true; }
+            if (EsCalendario(i) && CargadorVistas.Calendario != null) { MirarElCalendario(); return true; }
             if (i == tele && CargadorVistas.Tele != null) { VerLaTele(); return true; }
             if (espejoPunto != null && i == espejoPunto) { VistaSimple(CargadorVistas.Espejo, "espejo"); return true; }
             var gen = i as GeneradorBosque;
@@ -120,6 +123,15 @@ namespace TheFog.Entorno
             if (!string.IsNullOrEmpty(comp.linea)) lineasSimples[nombre] = comp.linea;
             var p = new PeticionVista { titulo = d.titulo, fondo = comp.fondo, linea = comp.linea, pie = d.pie, bucle = d.bucle, volumenBucle = d.volumen };
             p.capas.AddRange(comp.capas);
+            if (nombre == "bidon" && !RetratosFog.Existe(comp.fondo))
+            {
+                // Hilo vistas 2: sin imagen pintada, la boca del bidón con la gasolina real (4 = lleno).
+                int gas;
+                if (!ctx.numeros.TryGetValue("gasolina", out gas)) gas = 2;
+                var t = PintorBidon.Pintar(gas / 4f, ctx.hora == "noche" || ctx.hora == "madrugada");
+                p.imagen = t; p.propias.Add(t);
+                p.capas.Clear();
+            }
             AbrirVista(p);
         }
 
@@ -145,20 +157,25 @@ namespace TheFog.Entorno
             var ctx = ContextoJuego.Ahora();
             string canal = d.ruleta[teleRuleta];
             var prog = ProgramacionTele.Elegir(d, canal, ctx);
-            var p = new PeticionVista { titulo = d.titulo, pie = d.pie, tubo = true };
-            if (prog == null) { p.fondo = d.nieve; return p; }
+            var p = new PeticionVista { titulo = d.titulo, pie = d.pie, tubo = true, tele = true };     // Hilo vistas 2: tele = el mueble
+            if (prog == null) TheFog.Sonido.MusicaMundo.Tele(null);     // Hilo música: sin programa, sin canción
+            if (prog == null) { if (RetratosFog.Existe(d.nieve)) p.fondo = d.nieve; else p.imagenViva = () => PintorTele.Nieve(Time.unscaledTime); return p; }
             string img = ctx.Rellenar(prog.imagen);
-            if (!RetratosFog.Existe(img) && !string.IsNullOrEmpty(prog.respaldo)) img = ctx.Rellenar(prog.respaldo);
-            p.fondo = img;
+            if (!RetratosFog.Existe(img) && !string.IsNullOrEmpty(prog.respaldo) && RetratosFog.Existe(ctx.Rellenar(prog.respaldo))) img = ctx.Rellenar(prog.respaldo);
             p.tubo = !prog.apagada;
+            // Hilo vistas 2: si no hay imagen pintada, la pinta el juego (o la saca de una foto de la escena).
+            if (RetratosFog.Existe(img)) p.fondo = img;
+            else ImagenTeleGenerada(p, img, ctx.dia);
             p.pie = prog.apagada && !string.IsNullOrEmpty(d.pieApagada) ? d.pieApagada : d.pie;
             p.canal = prog.apagada ? null : d.Nombre(canal);
             float nieve = ProgramacionTele.Nieve(d, prog, ctx);
-            if (nieve > 0f) { p.capas.Add(d.nieve); p.alfas.Add(nieve); }
+            if (nieve > 0f) { if (RetratosFog.Existe(d.nieve)) { p.capas.Add(d.nieve); p.alfas.Add(nieve); } else p.nieve = nieve; }
             p.rotulo = prog.rotuloDeCartas ? ProgramacionTele.Rotulo(d, ctx, MaticesCarta) : prog.rotulo;
             p.linea = prog.linea;
             p.bucle = prog.apagada ? null : prog.bucle;
             p.volumenBucle = prog.volumen;
+            // Hilo música: la canción del programa (concurso, dibujos, película, himno) por el altavoz de la tele; la voz de fondo baja.
+            if (TheFog.Sonido.MusicaMundo.Tele(prog.apagada ? null : prog.id)) p.volumenBucle *= TheFog.Sonido.MusicaMundo.FactorVozTele;
             if (girando) { p.golpe = d.golpeRuleta; p.volumenGolpe = 0.45f; }
             foreach (string e in prog.efectos) TheFog.Partida.ServicioPartida.Aplicar(e);
             Debug.Log("[Vistas] Tele: canal «" + canal + "», " + prog.id + " (" + img + ")" + (p.rotulo != null ? " · «" + p.rotulo + "»" : ""));
@@ -180,34 +197,135 @@ namespace TheFog.Entorno
         // ---- El calendario (apartado 2.2)
         static string calLinea;
 
-        void MirarElCalendario()
-        {
-            var d = CargadorVistas.Calendario;
-            var ctx = ContextoJuego.Ahora();
-            var p = new PeticionVista { titulo = d.titulo, fondo = d.fondo, pie = d.pie, golpe = "Audio/Real/papel_2", volumenGolpe = 0.25f };
-            foreach (var t in CalendarioDaniel.Escribir(d, ctx))
-                p.anotaciones.Add(new AnotacionVista { x = t.x, y = t.y, ancho = t.ancho, alto = t.alto, texto = t.texto, tam = t.tam,
-                                                       giro = t.giro, tinta = t.tinta, tachar = t.tachar, circulo = t.circulo });
-            p.linea = CompositorVentana.Elegir(d.lineas, ctx, "calendario:linea:" + ctx.hora, calLinea);
-            if (!string.IsNullOrEmpty(p.linea)) calLinea = p.linea;
-            AbrirVista(p);
-        }
+        void MirarElCalendario() { CalendarioVista(false, null); }     // Hilo vistas 2: con la hoja pintada si no hay imagen
 
         void MirarPorLaVentana()
         {
             var d = CargadorVistas.Ventana;
+            var mundo = CargadorVistas.MundoVentana;
             var ctx = ContextoJuego.Ahora();
+            int reloj = RelojMinutos();
+            bool prologo = ctx.claves.Contains("prologo");
+            // Sin motor (el prólogo) la franja sale del reloj; con motor, de la fase.
+            if (prologo || ContextoJuego.Estado == null) ctx.hora = MundoVentana.Franja(MundoVentana.Minuto(1, null, reloj, true));
+            // Josemi, 2/12/2026: de noche, por la ventana, siempre hay niebla.
+            if ((ctx.hora == "noche" || ctx.hora == "madrugada") && ctx.niebla < 2) ctx.niebla = 2;
+            MiradaVentana mv = null;
+            if (mundo != null)
+            {
+                ctx.claves.Add("mundo_ventana");
+                bool corriente = ctx.claves.Contains("corriente");
+                if (corriente && (prologo || ctx.Cumple("bandera:luz_porche"))) ctx.claves.Add("luz_porche");
+                int minuto = MundoVentana.Minuto(ctx.dia, ctx.hora, reloj, prologo);
+                mv = MundoVentana.Mirar(mundo, ctx, minuto, MemoriaVentana());
+                if (ContextoJuego.Estado != null) foreach (string e in mv.efectos) TheFog.Partida.ServicioPartida.Aplicar(e);
+                if (!string.IsNullOrEmpty(mv.susto) && mv.hueco > 0f) TheFog.Sonido.Silencio.HuecoAntes(mv.hueco, "ventana");
+            }
             string clave = ctx.semilla + ":" + ctx.dia + ":" + ctx.hora;
             if (clave != vtnClave) { vtnClave = clave; vtnMiradas = 0; vtnFigura = null; }
             vtnMiradas++;
+            bool? figuraAntes = vtnFigura;
             var comp = CompositorVentana.Componer(d, ctx, vtnMiradas, vtnFigura, vtnLinea);
             vtnFigura = comp.figura;
+            // Hilo vistas 2: si «Alguien» aparece o se va, antes se hace el hueco de silencio (director de silencio).
+            // (Con el mundo de la ventana, «Alguien» no sale: ventana.json lo condiciona a «!contexto:mundo_ventana».)
+            if ((comp.figura && figuraAntes != true) || comp.figuraIda)
+                TheFog.Sonido.Silencio.HuecoAntes(2.5f, "ventana");
+            if (mv != null)
+            {
+                // La línea del mundo manda salvo que la del guion pese más y no sea la que ya dijo la vez anterior.
+                int pGuion = TheFog.Vistas.GanchosVentana.PrioridadDe(d, comp.linea);
+                if (!string.IsNullOrEmpty(mv.linea) && (mv.prioridad >= pGuion || comp.linea == vtnLinea)) comp.linea = mv.linea;
+            }
+            else
+            {
+                // Hilo fauna: los animales del claro (FAUNA.md 3), solo en la foto real; su línea manda si pesa más.
+                var fauna = TheFog.Vistas.GanchosVentana.Animales;
+                if (fauna != null && !RetratosFog.Existe(comp.fondo))
+                {
+                    int prioridadFauna;
+                    string lineaFauna = fauna.Preparar(ctx, vtnMiradas, comp.figura || comp.figuraIda, out prioridadFauna);
+                    if (!string.IsNullOrEmpty(lineaFauna) && prioridadFauna > TheFog.Vistas.GanchosVentana.PrioridadDe(d, comp.linea)) comp.linea = lineaFauna;
+                }
+            }
             if (!string.IsNullOrEmpty(comp.linea)) vtnLinea = comp.linea;
+            var capas = new System.Collections.Generic.List<string>(comp.capas);
+            if (mv != null && mv.tipo == "tapiada")
+            {
+                // La ventana tapiada con tablas por fuera (m_tar_tablas, f_mad_grieta): solo se ven las tablas.
+                capas.Clear();
+                capas.Add("ventana_tablas");
+            }
+            else if (mv != null)
+            {
+                PiezasMundo(mundo, mv, capas, ctx.hora == "noche" || ctx.hora == "madrugada");
+                if (mv.media) capas.Add("ventana_tablas_media");
+            }
             var p = new PeticionVista { titulo = d.titulo, fondo = comp.fondo, linea = comp.linea, pie = d.pie,
                                         bucle = "Audio/Real/viento_interior_bucle", volumenBucle = 0.22f };
-            p.capas.AddRange(comp.capas);
-            Debug.Log("[Vistas] Ventana (" + vtnMiradas + "ª mirada): " + comp.Firma());
+            if (mv != null && !string.IsNullOrEmpty(mv.susto)) { p.golpe = mv.susto; p.volumenGolpe = 0.9f; }
+            // Hilo vistas 2: sin la imagen pintada, una foto real desde la ventana con las capas del guion encima.
+            if (RetratosFog.Existe(comp.fondo)) p.capas.AddRange(capas);
+            else { p.fondo = null; p.preparar = FotoVentana(p, capas, ctx.semilla + ctx.dia * 31); }
+            Debug.Log("[Vistas] Ventana (" + vtnMiradas + "ª mirada): " + comp.Firma() + (mv != null ? " · mundo: " + mv.Firma() : ""));
             AbrirVista(p);
+        }
+
+        // ---- El mundo de la ventana (coordinador, 2/12/2026): memoria y piezas.
+        static readonly System.Collections.Generic.Dictionary<string, int> memoriaPrologo = new System.Collections.Generic.Dictionary<string, int>();
+
+        /// <summary>
+        /// Dónde apunta el mundo de la ventana: los contadores de la partida (se guardan con ella). Sin motor (el prólogo),
+        /// una memoria propia que pasa a la partida la primera vez que hay motor.
+        /// </summary>
+        static System.Collections.Generic.IDictionary<string, int> MemoriaVentana()
+        {
+            var e = ContextoJuego.Estado;
+            if (e == null) return memoriaPrologo;
+            if (memoriaPrologo.Count > 0)
+            {
+                foreach (var kv in memoriaPrologo) if (!e.contadores.ContainsKey(kv.Key)) e.contadores[kv.Key] = kv.Value;
+                memoriaPrologo.Clear();
+            }
+            return e.contadores;
+        }
+
+        /// <summary>Minutos del reloj de la partida (el de arriba a la derecha).</summary>
+        int RelojMinutos()
+        {
+            string h = HoraTexto();
+            int hh = 0, mm = 0;
+            if (!string.IsNullOrEmpty(h))
+            {
+                string[] t = h.Split(':');
+                if (t.Length == 2) { int.TryParse(t[0], out hh); int.TryParse(t[1], out mm); }
+            }
+            return hh * 60 + mm;
+        }
+
+        /// <summary>
+        /// Las piezas de lo que hay fuera, como capas (Resources/Retratos/vm_&lt;pieza&gt;_&lt;sitio&gt;, con «_noche» si la hay):
+        /// de lejos a cerca, por debajo de la niebla; lo del cristal, encima de todo. Las que aún no están pintadas no se ponen.
+        /// </summary>
+        static void PiezasMundo(DatosMundoVentana d, MiradaVentana mv, System.Collections.Generic.List<string> capas, bool noche)
+        {
+            var piezas = new System.Collections.Generic.List<PiezaVisible>(mv.piezas);
+            piezas.Sort((a, b) =>
+            {
+                var sa = d.Sitio(a.sitio); var sb = d.Sitio(b.sitio);
+                return (sb != null ? sb.dist : 0f).CompareTo(sa != null ? sa.dist : 0f);
+            });
+            int niebla = capas.FindIndex(c => c != null && c.StartsWith("ventana_niebla_"));
+            if (niebla < 0) niebla = capas.Count;
+            foreach (var pz in piezas)
+            {
+                if (string.IsNullOrEmpty(pz.pieza)) continue;
+                string nombre = "vm_" + pz.pieza + "_" + pz.sitio;
+                if (noche && RetratosFog.Existe(nombre + "_noche")) nombre += "_noche";
+                else if (!RetratosFog.Existe(nombre)) continue;
+                if (pz.sitio == "cristal") capas.Add(nombre);
+                else capas.Insert(niebla++, nombre);
+            }
         }
 
         /// <summary>Dentro del fundido de una fase (ya en negro). La mañana es despertar: el negro de dormir.</summary>

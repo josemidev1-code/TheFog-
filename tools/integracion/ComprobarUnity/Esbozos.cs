@@ -91,6 +91,7 @@ namespace UnityEngine
 
     public class Transform : Component, IEnumerable
     {
+        public void RotateAround(Vector3 punto, Vector3 eje, float angulo) { }   // coordinador, 2/12/2026
         public Vector3 position, localPosition, eulerAngles, localEulerAngles, localScale, lossyScale, forward, right, up;
         public Quaternion rotation, localRotation;
         public Transform parent, root;
@@ -508,6 +509,7 @@ namespace UnityEngine
         public Texture2D(int w, int h, TextureFormat f, bool mip) { }
         public Texture2D(int w, int h, TextureFormat f, bool mip, bool lin) { }
         public static Texture2D whiteTexture, blackTexture;
+        public bool isReadable;   // Hilo vistas 2
         public void SetPixels32(Color32[] p) { }
         public void SetPixels(Color[] p) { }
         public void SetPixel(int x, int y, Color c) { }
@@ -540,6 +542,7 @@ namespace UnityEngine
     public class Font : Object { public static string[] GetOSInstalledFontNames() { return new string[0]; } /* Hilo interfaz */ public static Font CreateDynamicFontFromOSFont(string n, int t) { return null; } public static Font CreateDynamicFontFromOSFont(string[] n, int t) { return null; } }
     public class Camera : Behaviour
     {
+        public void CopyFrom(Camera c) { }   // Hilo vistas 2
         public static Camera main, current;
         public RenderTexture targetTexture; public Color backgroundColor; public float fieldOfView, nearClipPlane, farClipPlane, depth, orthographicSize, aspect;
         public CameraClearFlags clearFlags; public int cullingMask; public bool orthographic;
@@ -757,7 +760,7 @@ namespace UnityEngine
     public class Terrain : Behaviour { public static Terrain activeTerrain; public TerrainData terrainData; public float SampleHeight(Vector3 p) { return 0; } public Vector3 GetPosition() { return default(Vector3); } }
     public class WindZone : Component { }
     public class Projector : Behaviour { }
-    public class RectTransform : Transform { public Vector2 anchorMin, anchorMax, pivot, anchoredPosition, sizeDelta; }
+    public class RectTransform : Transform { public Vector2 anchorMin, anchorMax, pivot, anchoredPosition, sizeDelta, offsetMin, offsetMax; }
     public enum RenderMode { ScreenSpaceOverlay, ScreenSpaceCamera, WorldSpace }
     public class Canvas : Behaviour { public RenderMode renderMode; public int sortingOrder; }
 }
@@ -813,5 +816,5 @@ namespace UnityEngine.UI
     public class Graphic : UnityEngine.Behaviour { public UnityEngine.Color color; public bool raycastTarget; }
     public class Text : Graphic { public UnityEngine.RectTransform rectTransform; public string text; public UnityEngine.Font font; public int fontSize; public UnityEngine.TextAnchor alignment; }
     public class Image : Graphic { public UnityEngine.Sprite sprite; }
-    public class RawImage : Graphic { public UnityEngine.Texture texture; }
+    public class RawImage : Graphic { public UnityEngine.Texture texture; public UnityEngine.Material material; public UnityEngine.RectTransform rectTransform; }  // Hilo vistas 2: material y rectTransform
 }

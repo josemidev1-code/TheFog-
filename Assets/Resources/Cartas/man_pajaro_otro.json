@@ -1,0 +1,50 @@
+{
+  "id": "man_pajaro_otro",
+  "tipo": "casa",
+  "titulo": "Otro",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Otro arrendajo en el porche. En el mismo sitio. En la misma postura.\n\nNo es el de ayer. El de ayer lo tiré al monte.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Enterrarlo esta vez",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pajaro_enterrado"
+      ],
+      "resultado": "Lo entierro. Pongo una piedra encima. Me siento estúpido y no quito la piedra.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Mirar hacia el monte",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Entre los pinos no se mueve nada. Ni una rama.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada.",
+  "ambiente": "Igual que ayer, exactamente.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · man_pajaro_otro. Encadenada desde man_pajaro (tirarlo)",
+  "variantes": []
+}

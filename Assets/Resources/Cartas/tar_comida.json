@@ -1,0 +1,61 @@
+{
+  "id": "tar_comida",
+  "tipo": "casa",
+  "titulo": "Lo que queda",
+  "tipoDecision": "recursos",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "recurso:comida<=5"
+  ],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Cuento lo que queda en la alacena: latas, un trozo de tocino, pan duro. Para cuántos días depende de para cuántas bocas.",
+  "matices": [
+    {
+      "condiciones": [
+        "ocupantes>=2"
+      ],
+      "texto": "Desde la mesa, los que duermen aquí me miran contar."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Racionar desde hoy",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:raciona"
+      ],
+      "resultado": "Media lata cada uno. Nadie dice nada. Yo tampoco.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Cenar como siempre",
+      "condiciones": [],
+      "efectos": [
+        "recurso:comida-1",
+        "medida:animo+1"
+      ],
+      "resultado": "Cenamos como si fuéramos a seguir cenando. Mañana se verá.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Latas que se tocan.",
+  "ambiente": "La alacena abierta, las baldas medio vacías.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · tar_comida",
+  "variantes": []
+}

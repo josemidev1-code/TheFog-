@@ -1,0 +1,49 @@
+{
+  "id": "tar_camiones",
+  "tipo": "exterior",
+  "titulo": "Los camiones",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Con la última luz, por la carretera de la mina, sube una fila de camiones con los faros apagados. Los cuento por el ruido.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Contarlos",
+      "condiciones": [],
+      "efectos": [
+        "bandera:conto_camiones"
+      ],
+      "resultado": "Siete. Ocho con el que va el último, más pesado, que hace temblar los cristales del cuartel.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "No mirar",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Pongo la radio para no oírlos. Igual los oigo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Motores diésel en fila, sin faros, marchas cortas.",
+  "ambiente": "Crepúsculo; el valle lleno de niebla; ruido sin luz.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · tar_camiones. Pista de p_voladura (están enterrando pruebas); no la cobra",
+  "variantes": []
+}

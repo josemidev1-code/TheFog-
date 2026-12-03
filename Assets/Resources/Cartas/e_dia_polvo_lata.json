@@ -1,0 +1,47 @@
+{
+  "id": "e_dia_polvo_lata",
+  "tipo": "exterior",
+  "titulo": "La mujer del polvo",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En un portal, una mujer barre el polvo gris del escalón. No lo tira. Lo recoge con la mano y lo mete en una lata de pimentón vacía.\n\nCierra la tapa con cuidado, como quien guarda algo de un muerto.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Preguntarle para qué",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_lata_polvo"
+      ],
+      "resultado": "«En el setenta y nueve también cayó», dice. «Y luego nadie se acordaba. Yo me acuerdo.» Me enseña un estante con más latas.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Pasar de largo",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "La oigo cerrar la puerta con dos vueltas de llave.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Una escoba de brezo.",
+  "ambiente": "Portal con la puerta azul; la lata roja en las manos.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_dia_polvo_lata. Pista de p_grisu (el 79) sin dar la pieza",
+  "variantes": []
+}

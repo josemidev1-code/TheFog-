@@ -1,0 +1,56 @@
+{
+  "id": "e_man_desayuno",
+  "tipo": "casa",
+  "titulo": "Huevos",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Quedan cuatro huevos en la despensa. Las yemas, al freírlos, salen muy pálidas, casi blancas.\n\nLas gallinas de abajo no comen bien desde hace días, me dijo alguien en el pueblo.",
+  "matices": [
+    {
+      "condiciones": [
+        "vecino:fred:dentro"
+      ],
+      "texto": "Fred se come el suyo de pie, mirando la ventana. Dice que en el cuartel, de chaval, los huevos eran amarillos. Que los de aquí son de otra cosa."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Freírlos todos",
+      "condiciones": [],
+      "efectos": [
+        "recurso:comida-1",
+        "medida:animo+1"
+      ],
+      "resultado": "Los mojo con pan duro. Por primera vez en días, como sentado.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Freír uno y guardar tres",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Uno. Con sal. Los otros tres, al fondo, como si fueran de otro.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El aceite en la sartén.",
+  "ambiente": "La cocina; la sartén negra; la yema blanca.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_man_desayuno",
+  "variantes": []
+}

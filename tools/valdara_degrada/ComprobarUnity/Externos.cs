@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace TheFog.Entorno
 {
-    public class BosqueJuego : MonoBehaviour { }
+    public class BosqueJuego : MonoBehaviour { public bool EnDias { get { return true; } } }
 
     public abstract class Interactuable : MonoBehaviour
     {
@@ -74,5 +74,16 @@ namespace TheFog.Integracion
         public int TomarEleccion() { return -1; }
         public bool TomarSeguir() { return false; }
         public void LeerEntrada() { }
+    }
+}
+
+namespace TheFog.Sonido
+{
+    // Hilo mezcla (Assets/Scripts/Sonido/Mezcla.cs): lo que usa TransicionNegro.
+    public static class Mezcla
+    {
+        public const float Efecto = 0.08f;
+        public const float Bucle = 0.25f;
+        public static void Soltar(AudioSource fuente, float segundos) { }
     }
 }

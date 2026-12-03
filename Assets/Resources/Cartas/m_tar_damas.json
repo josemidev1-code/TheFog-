@@ -1,0 +1,58 @@
+{
+  "id": "m_tar_damas",
+  "tipo": "casa",
+  "titulo": "Damas",
+  "tipoDecision": "confianza",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "dentro:alguien>=1"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Uno de los de dentro ha dibujado un tablero de damas en un cartón y usa garbanzos y alubias de fichas. Me ofrece la partida.\n\nHace días que nadie me ofrece nada.",
+  "matices": [
+    {
+      "condiciones": [
+        "vecino:fred:dentro"
+      ],
+      "texto": "Es Fred. Juega como en el cuartel: deprisa, riéndose, comiendo dos fichas de golpe y diciendo «¡Eso no vale!» cuando se las como yo."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Jugar",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "bandera:jugo_damas"
+      ],
+      "resultado": "Me gana tres veces. A la cuarta me deja ganar y los dos hacemos como que no.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Decir que tengo cosas que hacer",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Se pone a jugar solo, moviendo las dos fichas, en voz baja.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Garbanzos sobre cartón.",
+  "ambiente": "La mesa; el tablero de cartón.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_tar_damas",
+  "variantes": []
+}

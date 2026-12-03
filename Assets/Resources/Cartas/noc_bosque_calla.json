@@ -1,0 +1,51 @@
+{
+  "id": "noc_bosque_calla",
+  "tipo": "exterior",
+  "titulo": "El bosque se calla",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 1.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "De repente, el bosque se calla. El búho, las ramas, el agua del canalón. Todo a la vez.\n\nComo cuando se va la luz y se oye que no hay nevera.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Escuchar",
+      "condiciones": [],
+      "efectos": [
+        "bandera:escucho_silencio"
+      ],
+      "resultado": "Un minuto entero. Luego el búho, otra vez, más lejos. Como si se hubiera apartado para dejar pasar a alguien.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Hablar en voz alta",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1"
+      ],
+      "resultado": "Digo «bueno» en voz alta. Suena ridículo y me sienta bien.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Todo el ambiente se corta a la vez (director de silencio).",
+  "ambiente": "Nada cambia en la imagen. Solo el sonido.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · noc_bosque_calla. Silencio como evento (SONIDO_Y_SILENCIO.md)",
+  "variantes": []
+}

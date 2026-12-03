@@ -1,0 +1,63 @@
+{
+  "id": "dia_fuente",
+  "tipo": "exterior",
+  "titulo": "La fuente",
+  "tipoDecision": "recursos",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "dia>=2"
+  ],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El caño de la fuente de la plaza corre más fuerte que nunca. El agua sale turbia, con un brillo de aceite.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Llenar la cantimplora",
+      "condiciones": [],
+      "efectos": [
+        "recurso:comida+1",
+        "medida:exposicion+1"
+      ],
+      "resultado": "La lleno. En casa la hiervo dos veces. Sabe a lápiz.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Beber un trago",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:bebio_fuente"
+      ],
+      "resultado": "Fría hasta doler. Sabe a hierro y a algo dulce, como el aire de un sótano.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "No tocarla",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Sigo. Una paloma bebe en el pilón y no se va volando cuando paso.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El caño, fuerte, regular.",
+  "ambiente": "La fuente de cuatro caños; el agua con reflejos de colores.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_fuente. El agua viene de la sierra: pista de p_niebla sin cobrarla",
+  "variantes": []
+}

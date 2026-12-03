@@ -69,5 +69,17 @@ namespace TheFog.Vistas
                 return d;
             }
         }
+
+        /// <summary>Coordinador, 2/12/2026: el mundo de fuera de la ventana, por horas (MundoVentana). Null si no está.</summary>
+        public static DatosMundoVentana MundoVentana
+        {
+            get
+            {
+                bool nuevo = !leidos.ContainsKey("mundo_ventana");
+                var d = Cargar<DatosMundoVentana>("mundo_ventana");
+                if (nuevo && d != null) foreach (string e in d.Validar()) Debug.LogWarning("[Vistas] mundo_ventana.json: " + e);
+                return d;
+            }
+        }
     }
 }

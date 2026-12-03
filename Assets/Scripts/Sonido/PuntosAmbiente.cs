@@ -24,6 +24,9 @@ namespace TheFog.Sonido
         readonly List<Punto> puntos = new List<Punto>();
         float tBuscar;
 
+        // Hilo fauna: los sueltos que ahora hace sonar la vida del lugar (TheFog.Fauna), para no oírlos dos veces.
+        public static readonly HashSet<string> Cedidos = new HashSet<string>();
+
         void Update()
         {
             try
@@ -45,7 +48,11 @@ namespace TheFog.Sonido
                     if (Time.time < q.proximo) continue;
                     q.proximo = Time.time + Random.Range(Mathf.Max(5f, q.intervalo.x), Mathf.Max(q.intervalo.x + 1f, q.intervalo.y));
                     if (d > q.distancia) continue;
+                    if (Cedidos.Contains(q.id)) continue;                         // Hilo fauna: lo hace sonar la vida del lugar
                     if (q.id == "tarareo_lejano" && d < 12f) continue;           // se calla si te acercas
+                    // Hilo sonido y silencio: los sueltos del pueblo son inquietantes: los concede el director (uno cada
+                    // 90–180 s entre todos, nunca dos del mismo tipo seguidos, ninguno repetido antes de 10 minutos).
+                    if (!Silencio.Pedir(TipoDe(q.id), q.id)) { q.proximo = Time.time + Random.Range(15f, 30f); continue; }
                     SonidoAmbiente.Reproducir(q.id, q.t.position);
                 }
                 // El tarareo que ya suena se corta si Daniel se acerca (como las siluetas, que no están cuando llegas).
@@ -54,6 +61,20 @@ namespace TheFog.Sonido
                         SonidoAmbiente.Parar("tarareo_lejano");
             }
             catch (System.Exception x) { Debug.LogWarning("[Sonido] Puntos de ambiente: " + x.Message); enabled = false; }
+        }
+
+        /// <summary>Hilo sonido y silencio: la familia de cada punto suelto, para no oír dos del mismo tipo seguidos.</summary>
+        static string TipoDe(string id)
+        {
+            switch (id)
+            {
+                case "persiana": case "puerta_batiendo": return "golpe";
+                case "pasos_esquina": return "paso";
+                case "tarareo_lejano": return "tarareo";
+                case "perro_lejano": return "perro";
+                case "campanario_viento": return "campana";
+                default: return id;
+            }
         }
 
         void Buscar()

@@ -1,0 +1,57 @@
+{
+  "id": "e_tar_lentejas",
+  "tipo": "casa",
+  "titulo": "Lentejas",
+  "tipoDecision": "recursos",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Pongo lentejas a remojo desde la mañana y a la tarde las cocino con lo que hay: media cebolla, un hueso de jamón, pimentón.\n\nLa cocina se llena de vapor y de algo parecido a una casa.",
+  "matices": [
+    {
+      "condiciones": [
+        "dentro:alguien>=1"
+      ],
+      "texto": "Los de dentro rondan la olla como gatos. Nadie pregunta. Todos esperan."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Hacer olla para dos días",
+      "condiciones": [],
+      "efectos": [
+        "recurso:comida-1",
+        "medida:animo+1",
+        "bandera:olla_lentejas"
+      ],
+      "resultado": "Me sale demasiado. Mejor. Mañana sabrán mejor.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Hacer solo un plato",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Un plato justo. Lo como de pie.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El hervor, la tapa que baila.",
+  "ambiente": "Cocina con vapor; la olla de porcelana desconchada.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_tar_lentejas",
+  "variantes": []
+}

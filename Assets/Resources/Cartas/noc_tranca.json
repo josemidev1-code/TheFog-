@@ -1,0 +1,52 @@
+{
+  "id": "noc_tranca",
+  "tipo": "casa",
+  "titulo": "La tranca",
+  "tipoDecision": "identidad",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "medida:animo<=4"
+  ],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Ya en el catre, me levanto a comprobar la tranca de la puerta. Está echada.\n\nVuelvo al catre. Me vuelvo a levantar.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Una vez más",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:comprueba_tranca"
+      ],
+      "resultado": "Siete veces. La séptima me quedo de pie junto a la puerta hasta que me duelen los pies.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlo",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Me obligo a quedarme en el catre. Cuento los nudos de la madera del techo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La tranca de madera en sus abrazaderas.",
+  "ambiente": "Puerta atrancada; mis pies descalzos en el suelo frío.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · noc_tranca",
+  "variantes": []
+}

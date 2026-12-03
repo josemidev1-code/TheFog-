@@ -1,0 +1,48 @@
+{
+  "id": "e_tar_berrea",
+  "tipo": "exterior",
+  "titulo": "Un ciervo tarde",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Desde el monte, un bramido largo, ronco. Un ciervo en berrea, en noviembre, cuando la berrea ya pasó hace un mes.\n\nOtro le contesta más abajo. Luego, nada.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Escuchar a ver si vuelve",
+      "condiciones": [],
+      "efectos": [
+        "bandera:oyo_berrea"
+      ],
+      "resultado": "No vuelve. Pero el monte se queda escuchando conmigo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Volver a lo mío",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Cosas del monte. El monte tiene muchas.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Bramido de ciervo, lejos; luego otro, más lejos.",
+  "ambiente": "Atardecer, las crestas en sombra.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_tar_berrea",
+  "variantes": []
+}

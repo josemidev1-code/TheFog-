@@ -68,6 +68,8 @@ namespace TheFog.Menu
             Time.timeScale = 0f;
             AudioListener.pause = true;
             Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
+            // Hilo vistas 2: el juego se queda detrás, congelado, oscuro y desenfocado.
+            if (!FondoPausa.Capturar()) StartCoroutine(FondoPausa.Foto());
             walker = UnityEngine.Object.FindFirstObjectByType<EntornoWalker>();
             if (walker != null) { walkerCongeladoAntes = walker.congelado; walker.congelado = true; }
             return true;
@@ -82,6 +84,24 @@ namespace TheFog.Menu
             AudioListener.pause = audioAntes;
             Cursor.lockState = cursorAntes; Cursor.visible = cursorVisibleAntes;
             if (walker != null) walker.congelado = walkerCongeladoAntes;
+            FondoPausa.Soltar();     // Hilo vistas 2
+        }
+
+        // Hilo vistas 2: el único sonido de la pausa, un clic mínimo al moverse (suena con el oyente en pausa).
+        // Nada de ambiente: el director de silencio trata la pausa como negro.
+        AudioSource fuenteClic;
+        AudioClip clic;
+        public static void Clic()
+        {
+            var i = Instancia;
+            if (i == null) return;
+            if (i.fuenteClic == null)
+            {
+                i.fuenteClic = i.gameObject.AddComponent<AudioSource>();
+                i.fuenteClic.playOnAwake = false; i.fuenteClic.spatialBlend = 0f; i.fuenteClic.ignoreListenerPause = true;
+                i.clic = Resources.Load<AudioClip>("Audio/Real/interruptor_1");
+            }
+            if (i.clic != null) i.fuenteClic.PlayOneShot(i.clic, 0.07f);
         }
 
         void IrAlMenu()
@@ -126,11 +146,12 @@ namespace TheFog.Menu
         void OnGUI()
         {
             if (!abierto || menu == null) return;
+            EntradaMenu.ApuntarRatonGUI();
             GUI.depth = -20000;
             PintorMenu.Preparar();
-            PintorMenu.Velo(0.62f, new Color(0.02f, 0.025f, 0.02f));
+            FondoPausa.Dibujar(1f);                                  // Hilo vistas 2: sin papel, el juego detrás
             menu.Dibujar(menu.Datos.T("pausa_titulo"), false, 1f);
-            PintorMenu.Grano(0.08f);
+            PintorMenu.Grano(0.06f);
         }
     }
 }

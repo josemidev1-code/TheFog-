@@ -1,0 +1,52 @@
+{
+  "id": "tar_brisca",
+  "tipo": "personaje",
+  "titulo": "Una partida",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "vecino:fred:dentro"
+  ],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Fred saca una baraja española grasienta del bolsillo de la cazadora.\n\n—¿Sabe jugar a la brisca, vigilante?",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Jugar",
+      "condiciones": [],
+      "efectos": [
+        "medida:fred+1",
+        "medida:animo+1",
+        "bandera:brisca_fred"
+      ],
+      "resultado": "Me gana tres veces. A la cuarta creo que se deja ganar, y no se lo digo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Decirle que estoy cansado",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Guarda la baraja. Hace un solitario en la mesa, despacio, hasta que oscurece.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Naipes contra la mesa de madera.",
+  "ambiente": "El cuartel con la última luz, la baraja, las manos grandes de Fred.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · tar_brisca",
+  "variantes": []
+}
