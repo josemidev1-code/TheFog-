@@ -17,6 +17,9 @@ namespace TheFog.Infectados
     public class SonidoCazador : MonoBehaviour
     {
         AudioSource fuente;
+        // Coordinador, 3/12/2026 (mezcla, pendiente 19): la respiración y el tarareo van por una segunda fuente. Antes todo
+        // iba por la misma y cada paso le cambiaba el tono (pitch), así que la respiración se desafinaba al pisar.
+        AudioSource voz;
         AudioLowPassFilter filtro;
         System.Random azar;
         SonidosCazador s;
@@ -43,6 +46,10 @@ namespace TheFog.Infectados
             fuente.maxDistance = s.distanciaMax;
             fuente.dopplerLevel = 0f;
             fuente.volume = s.volumen;
+            voz = gameObject.AddComponent<AudioSource>();
+            voz.playOnAwake = false; voz.loop = false; voz.spatialBlend = 1f;
+            voz.rolloffMode = AudioRolloffMode.Linear; voz.minDistance = s.distanciaMin; voz.maxDistance = s.distanciaMax;
+            voz.dopplerLevel = 0f; voz.volume = s.volumen; voz.priority = fuente.priority;
             filtro = GetComponent<AudioLowPassFilter>();
             if (filtro == null) filtro = gameObject.AddComponent<AudioLowPassFilter>();
             respiracion = CargaInfectados.Clips(s.respiracion);
@@ -61,14 +68,19 @@ namespace TheFog.Infectados
 
         AudioClip Uno(AudioClip[] l) { return l == null || l.Length == 0 ? null : l[azar.Next(l.Length)]; }
 
-        void Suena(AudioClip[] l, float volumen = 1f, float tono = 1f)
+        void Suena(AudioClip[] l, float volumen = 1f, float tono = 1f) { Suena(l, volumen, tono, false); }
+
+        /// <summary>«largo»: respiración y tarareo, por su fuente propia (no se pisan el tono con los pasos ni entre sí).</summary>
+        void Suena(AudioClip[] l, float volumen, float tono, bool largo)
         {
             var c = Uno(l);
-            if (c == null || fuente == null) return;
+            var f = largo && voz != null ? voz : fuente;
+            if (c == null || f == null) return;
+            if (largo && f.isPlaying) return;          // un sonido largo a la vez: cambiar el tono desafinaría el que suena
             // Hilo mezcla: como mucho cuatro sonidos de este cazador encima (apoyos a la carrera + ropa + respiración).
             if (!TheFog.Sonido.Mezcla.Cabe("cazador" + GetInstanceID(), 4, TheFog.Sonido.Mezcla.Duracion(c, tono))) return;
-            fuente.pitch = tono;
-            fuente.PlayOneShot(c, volumen);
+            f.pitch = tono;
+            f.PlayOneShot(c, volumen);
         }
 
         /// <summary>Un sonido suelto desde el cazador (la carga contra una puerta, las uñas).</summary>
@@ -91,7 +103,7 @@ namespace TheFog.Infectados
             {
                 if (e == EstadoCazador.Mirada) TheFog.Sonido.Silencio.HuecoAntes(2f, "mirada");     // Hilo sonido: el hueco antes de la carrera
                 if (anterior == EstadoCazador.Mirada || e == EstadoCazador.Normal) TheFog.Sonido.Silencio.SoltarHueco();
-                if (e == EstadoCazador.Mirada || e == EstadoCazador.Alcanzado) TheFog.Sonido.Mezcla.Soltar(fuente, TheFog.Sonido.Mezcla.Seco);     // silencio (Hilo mezcla: 40 ms, sin clic)
+                if (e == EstadoCazador.Mirada || e == EstadoCazador.Alcanzado) { TheFog.Sonido.Mezcla.Soltar(fuente, TheFog.Sonido.Mezcla.Seco); if (voz != null) TheFog.Sonido.Mezcla.Soltar(voz, TheFog.Sonido.Mezcla.Seco); }     // silencio (Hilo mezcla: 40 ms, sin clic)
                 if (e == EstadoCazador.Carrera) { Suena(ropa, 0.8f); proxApoyo = 0.12f; apoyoEnGrupo = 0; }
                 if (e == EstadoCazador.Retrocede) Suena(retroceso, 0.7f);
                 anterior = e;
@@ -103,7 +115,7 @@ namespace TheFog.Infectados
                 case EstadoCazador.PierdeRastro:
                     proxRespiracion -= dt;
                     // Hilo sonido y silencio: antes cada 5–11 s a cualquier distancia; ahora más espaciada y solo si está cerca.
-                    if (proxRespiracion <= 0f) { if (distanciaADaniel < 18f) Suena(respiracion, 0.5f, Rango(0.85f, 0.95f)); proxRespiracion = Rango(10f, 20f); }
+                    if (proxRespiracion <= 0f) { if (distanciaADaniel < 18f) Suena(respiracion, 0.5f, Rango(0.85f, 0.95f), true); proxRespiracion = Rango(10f, 20f); }
                     if (velocidad > 0.1f)
                     {
                         proxPaso -= dt;
@@ -115,7 +127,7 @@ namespace TheFog.Infectados
                         // Hilo sonido y silencio: el tarareo es un inquietante: lo concede el director (presupuesto y memoria).
                         if (proxTarareo <= 0f)
                         {
-                            if (TheFog.Sonido.Silencio.Pedir("tarareo", "tarareo")) Suena(tarareo, 0.35f);
+                            if (TheFog.Sonido.Silencio.Pedir("tarareo", "tarareo")) Suena(tarareo, 0.35f, 1f, true);
                             proxTarareo = Rango(25f, 50f);
                         }
                     }

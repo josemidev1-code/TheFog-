@@ -101,6 +101,8 @@ namespace TheFog.Vistas
         public static bool Visible { get { return instancia != null && (instancia.abierta || instancia.alfa > 0.003f); } }
         /// <summary>Hay una vista abierta y no es la de la tele (la ventana, el espejo…): la tele del mundo se pausa.</summary>
         public static bool VisibleSinTele { get { return Visible && !(instancia.actual != null && instancia.actual.tele); } }
+        /// <summary>La vista de la tele está abierta y pone su propia voz (entonces el altavoz del vídeo del salón se baja).</summary>
+        public static bool VisibleTeleConVoz { get { return Visible && instancia.actual != null && instancia.actual.tele && !string.IsNullOrEmpty(instancia.actual.bucle); } }
 
         PeticionVista actual;
         Func<int, PeticionVista> girar;

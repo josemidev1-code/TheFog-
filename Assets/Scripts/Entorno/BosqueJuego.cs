@@ -946,6 +946,7 @@ namespace TheFog.Entorno
             }
 
             LuzDinamica();      // la luz sigue al reloj (BosqueJuegoLuz)
+            AltavozTele();      // con la vista de la tele y su voz, el vídeo del salón se calla (BosqueJuegoLuz)
 
             // 1. Fin: solo queda salir, y se pregunta antes.
             if (fase == Fase.Fin)

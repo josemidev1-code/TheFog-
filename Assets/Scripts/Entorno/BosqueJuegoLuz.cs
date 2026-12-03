@@ -69,6 +69,18 @@ namespace TheFog.Entorno
             }
         }
 
+        // Coordinador, 3/12/2026 (mezcla, pendiente 20): con la vista de la tele abierta y su propia voz, el altavoz del vídeo
+        // del salón se baja (si no, se oyen dos teles). Al cerrarla vuelve a su volumen.
+        float altavozVolumen = -1f;
+
+        void AltavozTele()
+        {
+            if (altavozTele == null) return;
+            if (altavozVolumen < 0f) altavozVolumen = altavozTele.volume;
+            float objetivo = TheFog.Vistas.VistaFog.VisibleTeleConVoz ? 0f : altavozVolumen;
+            altavozTele.volume = Mathf.MoveTowards(altavozTele.volume, objetivo, Time.unscaledDeltaTime * altavozVolumen / 0.3f);
+        }
+
         static Color Objetivo(Color c, float nivel, Color tinte)
         {
             return new Color(c.r * nivel * tinte.r, c.g * nivel * tinte.g, c.b * nivel * tinte.b, c.a);

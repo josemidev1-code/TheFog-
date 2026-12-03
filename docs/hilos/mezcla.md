@@ -143,3 +143,13 @@ Comprobado sin Unity: `tools/sonido`, `musica`, `menu`, `vistas`, `cabana`, `dia
 - `EscritorioCabana.cs` 269 usa `AudioSource.PlayClipAtPoint` para la voz del casete: crea una fuente suelta sin prioridad. No
   se toca (una sola voz, no se solapa), pero si se amontonan voces conviene pasarla por un emisor.
 - Las cifras de fuentes simultáneas son estimadas leyendo el código, no medidas.
+
+## 3/12/2026 · Los dos pendientes (coordinador)
+
+- **19, cazador:** la respiración y el tarareo van por una segunda fuente (`SonidoCazador.voz`), con su tono propio y un
+  sonido largo a la vez. Los pasos, apoyos y ropa siguen por la primera: ya no desafinan la respiración. En la mirada se
+  sueltan las dos (40 ms).
+- **20, altavoz del vídeo de la tele:** con la vista de la tele abierta y su propia voz (`VistaFog.VisibleTeleConVoz`), el
+  altavoz del vídeo del salón baja a cero en 0,3 s y vuelve al cerrarla (`BosqueJuego.AltavozTele`).
+
+Compilado contra esbozos; no probado en Unity ni escuchado.

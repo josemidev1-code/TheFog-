@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace TheFog.Entorno
 {
-    public class BosqueJuego : MonoBehaviour { }
+    public class BosqueJuego : MonoBehaviour { public bool EnDias { get { return true; } } }
 
     public abstract class Interactuable : MonoBehaviour
     {
