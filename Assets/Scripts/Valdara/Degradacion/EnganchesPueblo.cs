@@ -88,7 +88,7 @@ namespace TheFog.Valdara.Degradacion
             if (rebuscar)
             {
                 paradas.Clear();
-                paradas.AddRange(UnityEngine.Object.FindObjectsByType<PuntoParada>(FindObjectsInactive.Exclude, FindObjectsSortMode.None));
+                paradas.AddRange(UnityEngine.Object.FindObjectsByType<PuntoParada>(FindObjectsInactive.Exclude));
                 rebuscar = false;
             }
             if (!PInput.Interact) return;

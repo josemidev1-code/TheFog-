@@ -31,9 +31,9 @@ namespace TheFog.EditorTools
   {
    const string target="Assets/Scenes/DesktopEnvironment.unity";if(File.Exists(target))throw new Exception("Scene exists; refusing to overwrite manual changes");
    report=new Report{scene=target};var scene=EditorSceneManager.OpenScene("Assets/Scenes/FirstPlayable.unity");
-   foreach(var intro in UnityEngine.Object.FindObjectsByType<FogIntroduction>(FindObjectsSortMode.None))intro.playOnStart=false;
+   foreach(var intro in UnityEngine.Object.FindObjectsByType<FogIntroduction>())intro.playOnStart=false;
    // Reserve an open review area beside the existing exterior, preserving the established route.
-   foreach(var t in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Where(t=>t.parent!=null && (t.name.StartsWith("Roble")||t.name.StartsWith("Arbusto")||t.name.StartsWith("Roca"))).ToArray())
+   foreach(var t in UnityEngine.Object.FindObjectsByType<Transform>().Where(t=>t.parent!=null && (t.name.StartsWith("Roble")||t.name.StartsWith("Arbusto")||t.name.StartsWith("Roca"))).ToArray())
     if(t && t.position.x>10 && t.position.z<30 && t.position.z> -16)UnityEngine.Object.DestroyImmediate(t.gameObject);
    string[] names=Directory.GetFiles("C:/Users/josem/Desktop/TheFog","*.glb").Select(Path.GetFileName).OrderBy(n=>n).ToArray();report.desktopModels=names.Length;
    Place("ENV_CasaRural01.glb",new Vector3(18,0,34),6,180,"EXTERIOR · modelos propios");
@@ -50,11 +50,11 @@ namespace TheFog.EditorTools
     Place(file,p,height,0,zone);
    }
    // Track linked GLBs across all prefab instances, including the already placed exterior and flashlight.
-   var linked=new HashSet<string>();foreach(var t in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include,FindObjectsSortMode.None))
+   var linked=new HashSet<string>();foreach(var t in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))
    {string p=PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(t.gameObject);if(!string.IsNullOrEmpty(p)&&p.EndsWith(".glb"))linked.Add(Path.GetFileName(p));}
    report.missing=names.Where(n=>!linked.Contains(n)).ToArray();report.representedModels=names.Count(n=>linked.Contains(n));if(report.missing.Length>0)throw new Exception("Desktop models not represented: "+string.Join(",",report.missing));
    EditorSceneManager.SaveScene(scene,target);report.saved=true;AssetDatabase.SaveAssets();File.WriteAllText("docs/desktop-environment.json",JsonUtility.ToJson(report,true));
-   var camera=UnityEngine.Object.FindFirstObjectByType<FogPlayerController>().GetComponentInChildren<Camera>();camera.transform.SetPositionAndRotation(new Vector3(30,25,-22),Quaternion.identity);camera.transform.LookAt(new Vector3(1,0,18));camera.farClipPlane=180;RenderSettings.fogDensity=.007f;DanielRoomBuilder.Capture(camera,"docs/desktop-environment-overview.png");
+   var camera=UnityEngine.Object.FindAnyObjectByType<FogPlayerController>().GetComponentInChildren<Camera>();camera.transform.SetPositionAndRotation(new Vector3(30,25,-22),Quaternion.identity);camera.transform.LookAt(new Vector3(1,0,18));camera.farClipPlane=180;RenderSettings.fogDensity=.007f;DanielRoomBuilder.Capture(camera,"docs/desktop-environment-overview.png");
    Debug.Log("DESKTOP ENVIRONMENT: all "+report.representedModels+" desktop models represented; open furniture review zones are provisional");
   }
  }

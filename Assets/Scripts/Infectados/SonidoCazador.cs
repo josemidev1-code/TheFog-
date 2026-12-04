@@ -68,6 +68,9 @@ namespace TheFog.Infectados
 
         AudioClip Uno(AudioClip[] l) { return l == null || l.Length == 0 ? null : l[azar.Next(l.Length)]; }
 
+        static int siguienteIdMezcla;
+        int idMezcla;
+
         void Suena(AudioClip[] l, float volumen = 1f, float tono = 1f) { Suena(l, volumen, tono, false); }
 
         /// <summary>«largo»: respiración y tarareo, por su fuente propia (no se pisan el tono con los pasos ni entre sí).</summary>
@@ -78,7 +81,9 @@ namespace TheFog.Infectados
             if (c == null || f == null) return;
             if (largo && f.isPlaying) return;          // un sonido largo a la vez: cambiar el tono desafinaría el que suena
             // Hilo mezcla: como mucho cuatro sonidos de este cazador encima (apoyos a la carrera + ropa + respiración).
-            if (!TheFog.Sonido.Mezcla.Cabe("cazador" + GetInstanceID(), 4, TheFog.Sonido.Mezcla.Duracion(c, tono))) return;
+            // Unity 6.6 da GetInstanceID() por obsoleto (error): cada cazador lleva su propio número para la mezcla.
+            if (idMezcla == 0) idMezcla = ++siguienteIdMezcla;
+            if (!TheFog.Sonido.Mezcla.Cabe("cazador" + idMezcla, 4, TheFog.Sonido.Mezcla.Duracion(c, tono))) return;
             f.pitch = tono;
             f.PlayOneShot(c, volumen);
         }

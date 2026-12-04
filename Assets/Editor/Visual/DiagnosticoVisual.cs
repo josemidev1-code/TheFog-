@@ -26,7 +26,7 @@ namespace TheFog.EditorTools
             Directory.CreateDirectory(Salida);
             var sb = new StringBuilder();
             sb.AppendLine("== PUERTAS");
-            foreach (var p in UnityEngine.Object.FindObjectsByType<PuertaAbatible>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var p in UnityEngine.Object.FindObjectsByType<PuertaAbatible>(FindObjectsInactive.Include))
             {
                 var b = p.transform;
                 var edificio = b.parent;
@@ -104,7 +104,7 @@ namespace TheFog.EditorTools
 
             sb.AppendLine();
             sb.AppendLine("== LUCES");
-            var luces = UnityEngine.Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var luces = UnityEngine.Object.FindObjectsByType<Light>(FindObjectsInactive.Include);
             sb.AppendLine($"{luces.Length} luces, {luces.Count(l => l.shadows != LightShadows.None)} con sombra");
             foreach (var l in luces) sb.AppendLine($"{Ruta(l.transform)}  {l.type}  i={l.intensity:0.00} r={l.range:0.0} sombras={l.shadows} activa={l.isActiveAndEnabled} modo={l.lightmapBakeType}");
             var urp = GraphicsSettings.currentRenderPipeline;
@@ -119,7 +119,7 @@ namespace TheFog.EditorTools
         static void Capturas()
         {
             var puntos = new List<(string nombre, Vector3 desde, Vector3 hacia)>();
-            foreach (var p in UnityEngine.Object.FindObjectsByType<PuertaAbatible>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var p in UnityEngine.Object.FindObjectsByType<PuertaAbatible>(FindObjectsInactive.Include))
             {
                 var b = p.transform; Vector3 f = Vector3.ProjectOnPlane(b.forward, Vector3.up).normalized;
                 var rends = p.GetComponentsInChildren<Renderer>(); if (rends.Length == 0) continue;
@@ -161,7 +161,7 @@ namespace TheFog.EditorTools
         {
             if (!Application.isPlaying) { Debug.LogWarning("[Visual] Entra en Play primero."); return; }
             Directory.CreateDirectory(Salida);
-            var walker = UnityEngine.Object.FindFirstObjectByType<EntornoWalker>();
+            var walker = UnityEngine.Object.FindAnyObjectByType<EntornoWalker>();
             Camera cam = walker != null && walker.cam != null ? walker.cam : Camera.main;
             if (cam == null) { Debug.LogWarning("[Visual] No hay cámara."); return; }
             var sb = new StringBuilder();
@@ -184,7 +184,7 @@ namespace TheFog.EditorTools
                 }
                 puntos.Add(("play_torre_fuera_lejos", cb.center + new Vector3(12, 0.5f, 12), cb.center));
             }
-            foreach (var p in UnityEngine.Object.FindObjectsByType<PuertaAbatible>(FindObjectsSortMode.None))
+            foreach (var p in UnityEngine.Object.FindObjectsByType<PuertaAbatible>())
             {
                 var rr = p.GetComponentInChildren<Renderer>(); if (rr == null) continue;
                 Vector3 c = rr.bounds.center; Vector3 f = Vector3.ProjectOnPlane(p.transform.forward, Vector3.up).normalized;

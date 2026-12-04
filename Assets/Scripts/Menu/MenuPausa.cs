@@ -70,7 +70,7 @@ namespace TheFog.Menu
             Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
             // Hilo vistas 2: el juego se queda detrás, congelado, oscuro y desenfocado.
             if (!FondoPausa.Capturar()) StartCoroutine(FondoPausa.Foto());
-            walker = UnityEngine.Object.FindFirstObjectByType<EntornoWalker>();
+            walker = UnityEngine.Object.FindAnyObjectByType<EntornoWalker>();
             if (walker != null) { walkerCongeladoAntes = walker.congelado; walker.congelado = true; }
             return true;
         }
@@ -138,7 +138,7 @@ namespace TheFog.Menu
             // Fuera del bosque (que la abre él) y del menú, Esc abre la pausa.
             if (!PInput.Pause || GestorGuardado.Cargando) return;
             string escena = SceneManager.GetActiveScene().name;
-            if (escena == GestorGuardado.EscenaMenu || UnityEngine.Object.FindFirstObjectByType<BosqueJuego>() != null) return;
+            if (escena == GestorGuardado.EscenaMenu || UnityEngine.Object.FindAnyObjectByType<BosqueJuego>() != null) return;
             if (TheFog.Cabana.ViajeFurgoneta.EnCurso) return;
             Abrir();
         }

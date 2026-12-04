@@ -73,14 +73,14 @@ namespace TheFog.Cabana
         {
             if (cartas == null) { Debug.LogWarning("[Cabaña] En Valdara sin motor ni datos de la cabaña: no hay reloj de luz ni vuelta en furgoneta."); yield break; }
             dia = new DiaValdara(cartas);
-            walker = UnityEngine.Object.FindFirstObjectByType<EntornoWalker>();
+            walker = UnityEngine.Object.FindAnyObjectByType<EntornoWalker>();
             if (walker != null) cam = walker.GetComponentInChildren<Camera>();
             if (cam == null) cam = Camera.main;
             var go = GameObject.Find("Furgoneta");
             if (go == null) go = GameObject.Find("Coche");
             furgoneta = go != null ? go.transform : null;
             if (furgoneta == null) Debug.LogWarning("[Cabaña] No encuentro la furgoneta en Valdara: no se podrá volver al cuartel. Reconstruye Valdara (THE FOG → Valdara → 1).");
-            foreach (var l in UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
+            foreach (var l in UnityEngine.Object.FindObjectsByType<Light>())
                 if (l.type == LightType.Directional && (sol == null || l.intensity > sol.intensity)) sol = l;
             if (sol != null) solBase = sol.intensity;
             ambienteBase = RenderSettings.ambientIntensity;

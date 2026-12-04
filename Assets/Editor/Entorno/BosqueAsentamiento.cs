@@ -761,7 +761,7 @@ namespace TheFog.EditorTools.Entorno
                     if (vol < -0.05f)
                     {
                         EnsureFolder(CorregidosDir);
-                        ok = Object.Instantiate(src);
+                        ok = UnityEngine.Object.Instantiate(src);
                         ok.name = src.name + "_derecho";
                         if (vol < -0.3f)
                         {
@@ -826,7 +826,7 @@ namespace TheFog.EditorTools.Entorno
                         var mats = rend != null ? rend.sharedMaterials : new Material[0];
                         int n0 = src.vertexCount;
                         EnsureFolder(CorregidosDir);
-                        ok = Object.Instantiate(src);
+                        ok = UnityEngine.Object.Instantiate(src);
                         ok.name = src.name + "_doscaras";
                         ok.SetVertices(src.vertices.Concat(src.vertices).ToArray());
                         ok.SetNormals(src.normals.Concat(src.normals.Select(n => -n)).ToArray());

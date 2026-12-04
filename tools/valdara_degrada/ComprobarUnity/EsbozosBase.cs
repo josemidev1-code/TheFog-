@@ -15,6 +15,7 @@ namespace UnityEngine
         public static T FindAnyObjectByType<T>() where T : Object { return null; }
         public static T FindFirstObjectByType<T>() where T : Object { return null; }
         public static T[] FindObjectsByType<T>(FindObjectsSortMode m) where T : Object { return new T[0]; }
+        public static T[] FindObjectsByType<T>() where T : Object { return new T[0]; }   // Unity 6.6: sin orden (4/12/2026)
         public static T[] FindObjectsByType<T>(FindObjectsInactive i, FindObjectsSortMode m = FindObjectsSortMode.None) where T : Object { return new T[0]; }
         public static T FindObjectOfType<T>() where T : Object { return null; }
         public static void DontDestroyOnLoad(Object o) { }

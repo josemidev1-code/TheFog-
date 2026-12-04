@@ -360,11 +360,11 @@ namespace TheFog.Sonido
             {
                 tCazadores = Time.unscaledTime + 2f;
                 cazadores.Clear();
-                foreach (var m in UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
+                foreach (var m in UnityEngine.Object.FindObjectsByType<MonoBehaviour>())
                     if (m != null && m.GetType().FullName == TipoCazador) cazadores.Add(m);
             }
             dialogos.Clear();
-            dialogos.AddRange(UnityEngine.Object.FindObjectsByType<DialogoReproductor>(FindObjectsSortMode.None));
+            dialogos.AddRange(UnityEngine.Object.FindObjectsByType<DialogoReproductor>());
         }
 
         /// <summary>Lo que cambia despacio: la hora, el sitio, el día, la niebla, el ánimo, el visitante y el cazador.</summary>

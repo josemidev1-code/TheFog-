@@ -28,7 +28,7 @@ namespace TheFog.EditorTools
    var old=GameObject.Find("Suelo PROVISIONAL · pendiente de GLB Hunyuan");if(!old)throw new Exception("Expected temporary floor missing; inspect scene");UnityEngine.Object.DestroyImmediate(old);
    EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();
    File.WriteAllText("docs/ground-unity-install.json",JsonUtility.ToJson(new Report{saved=true,tiles=tiles,trianglesPerTile=tris,source=source,prefab=prefab,size=b.size},true));
-   var camera=UnityEngine.Object.FindFirstObjectByType<FogPlayerController>().GetComponentInChildren<Camera>();camera.transform.position=new Vector3(-4,1.65f,-5);camera.transform.LookAt(GameObject.Find("CasaDaniel").transform.position+Vector3.up*2.3f);DanielRoomBuilder.Capture(camera,"docs/playable-stage-generated-ground.png");
+   var camera=UnityEngine.Object.FindAnyObjectByType<FogPlayerController>().GetComponentInChildren<Camera>();camera.transform.position=new Vector3(-4,1.65f,-5);camera.transform.LookAt(GameObject.Find("CasaDaniel").transform.position+Vector3.up*2.3f);DanielRoomBuilder.Capture(camera,"docs/playable-stage-generated-ground.png");
   }
  }
 }
