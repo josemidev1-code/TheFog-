@@ -58,7 +58,7 @@ P = {
     "urracas": ("dos urracas blanquinegras peleándose por algo brillante, sobre la hierba", "0,4 m cada una"),
     "pito": ("un pito real (pájaro carpintero verde con la cabeza roja) agarrado al tronco del árbol seco, picoteándolo", "0,3 m"),
     "petirrojo": ("un petirrojo ahuecado por el frío, mirando hacia dentro", "12 cm",
-                  {"cristal": "posado en el alféizar de madera, por fuera, al pie del cristal de abajo a la izquierda, muy cerca"}),
+                  {"cristal": "posado por fuera, al pie del cristal de abajo a la izquierda, pegado al borde de la imagen, muy cerca"}),
     "ratonera": ("un águila ratonera posada, mirando hacia abajo", "0,5 m",
                  {"poste": "en lo alto del primer poste del tendido, el de la derecha"}),
     "vaca": ("una vaca parda de montaña con cencerro, pastando", "1,4 m de alto"),
@@ -67,7 +67,7 @@ P = {
     "cazadores": ("dos cazadores con chaleco naranja descolorido y escopeta abierta al hombro, con dos perros atados, caminando", "1,8 m de alto"),
     "polilla": ("una polilla grande y parda con las alas abiertas, iluminada desde dentro", "6 cm", None, None, "noche"),
     "arana": ("una telaraña grande con gotitas de agua en los hilos y una araña en el centro", "40 cm de ancho",
-              {"cristal": "en la esquina de arriba a la derecha del marco, por fuera del cristal"}),
+              {"cristal": "en la esquina de arriba a la derecha de la imagen, por fuera del cristal, cogida a la cruz de madera"}),
     "sapo": ("un sapo gordo en el barro, quieto, iluminado por la bombilla del porche", "12 cm", None, None, "noche"),
     "erizo": ("un erizo hozando entre la hierba, iluminado por la bombilla del porche", "15 cm", None, None, "noche"),
     "garduna": ("una garduña (marta) mirando hacia la luz", "0,25 m", {"cerca": "sobre las cajas de madera que hay delante de la casa, a unos 4 metros, a la derecha"}, None, "noche"),
@@ -158,8 +158,8 @@ P = {
                         {"cerca": "en el barro de justo debajo de la ventana, abajo de la imagen, a 1 o 2 metros"}),
     "vaho_fuera": ("un redondel de vaho en el cristal, por fuera, a la altura de una cara, como de alguien que ha respirado contra él", "30 cm",
                    {"cristal": "en el cristal de arriba a la derecha, por fuera, a la altura de los ojos"}, None, "noche"),
-    "aranazos_marco": ("once arañazos finos y paralelos en la madera del marco de la ventana, por fuera, como hechos con uñas", "20 cm",
-                       {"cristal": "en el travesaño de madera de la cruz de la ventana y el marco de la derecha"}),
+    "aranazos_marco": ("once arañazos finos y paralelos en la madera de la cruz de la ventana, por fuera, como hechos con uñas", "20 cm",
+                       {"cristal": "en el travesaño horizontal de la cruz, en su mitad derecha"}),
     "mano_cristal": ("la huella de una mano pequeña de barro en el cristal, por fuera, con los dedos abiertos y churretes hacia abajo", "mano pequeña",
                      {"cristal": "en el cristal de abajo a la izquierda, por fuera"}),
     "velas": ("tres velas encendidas en fila dentro de botes de cristal, en el suelo", "20 cm cada una",
@@ -220,7 +220,7 @@ def main():
             lugar = donde.get(si, DONDE[si])
             otros = [x for x in v["sitios"] if x != si and x not in propios]
             texto = (f"Edita esta imagen. Añade SOLO esto: {que}, {lugar}. Tamaño real para esa distancia ({alto}). "
-                     f"Que encaje con la luz, la niebla, el grano y el estilo de la imagen, como si siempre hubiera estado ahí. "
+                     f"Que encaje con la luz, la niebla, la pincelada y el estilo de la imagen, como si siempre hubiera estado ahí. "
                      f"No cambies nada más: ni el encuadre, ni la ventana, ni los árboles, ni la luz, ni los colores. Sin texto.")
             grupos[fases.get(k, 0)].append((f"vm_{k}_{si}.png", base, texto, otros))
     with open(SALIDA, "w", encoding="utf-8") as f:

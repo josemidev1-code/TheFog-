@@ -1,0 +1,150 @@
+{
+  "id": "d15_noche_larga",
+  "tipo": "puerta",
+  "titulo": "La noche larga",
+  "tipoDecision": "dilema",
+  "fases": [
+    "noche",
+    "madrugada"
+  ],
+  "dias": [
+    4
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "A las once hay nueve en el porche. No llaman: están. Los críos, sentados en el escalón; los demás, de pie, de cara a la puerta, sin apartarse de la bombilla.\n\nTengo cuatro camas en el cuartel y dos catres en la torre. Alguien, detrás, dice lo que piensan todos: «Con la luz nos vale. Pero dentro hay estufa.»",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:remedios_fuera"
+      ],
+      "texto": "Remedios no ha subido. La segunda vez ya no se sube."
+    },
+    {
+      "condiciones": [
+        "bandera:fiado_remedios",
+        "!bandera:remedios_fuera"
+      ],
+      "texto": "Remedios trae la libreta de lo fiado. No la abre. La trae."
+    },
+    {
+      "condiciones": [
+        "bandera:pilar_retenida"
+      ],
+      "texto": "Pilar tiene de la mano a dos críos que no son suyos."
+    },
+    {
+      "condiciones": [
+        "cuenta:c_no_abrio>=2"
+      ],
+      "texto": "Han subido de todas formas. Eso es lo que no sé contar."
+    },
+    {
+      "condiciones": [
+        "dentro:infectado>=1"
+      ],
+      "texto": "Dentro, uno de los míos se ha levantado y mira la puerta desde este lado."
+    },
+    {
+      "condiciones": [
+        "bandera:camino_postes"
+      ],
+      "texto": "Dos traen ya el hato hecho, para mañana."
+    },
+    {
+      "condiciones": [
+        "bandera:dispensario_arriba"
+      ],
+      "texto": "Dentro ya están los siete de Elena. Ella mira la puerta y luego me mira a mí. No dice nada: es mi casa."
+    },
+    {
+      "condiciones": [
+        "bandera:gato_dentro"
+      ],
+      "texto": "El gato sale de debajo de la estufa, mira la puerta y bufa. A uno solo. No sé a cuál."
+    },
+    {
+      "condiciones": [
+        "bandera:echo_gato"
+      ],
+      "texto": "El gato está con ellos, en brazos de un crío. A él sí le abrieron."
+    },
+    {
+      "condiciones": [
+        "bandera:paso_hambre"
+      ],
+      "texto": "Ya pasamos hambre el otro día, y éramos menos."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Abrir. Que quepan como puedan",
+      "condiciones": [],
+      "efectos": [
+        "bandera:noche_larga_todos",
+        "medida:pueblo+3",
+        "medida:exposicion+2",
+        "medida:animo+1",
+        "recurso:comida-2",
+        "cuenta:c_abrio+1"
+      ],
+      "resultado": "Entran sin empujarse. Diecinueve pies alrededor de una estufa: uno va descalzo de un lado. Nadie se tumba. A las cuatro, el más pequeño pregunta si mañana también, y nadie le dice que mañana es lunes.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Solo los críos y los viejos",
+      "condiciones": [],
+      "efectos": [
+        "bandera:noche_larga_eligio",
+        "medida:pueblo+1",
+        "medida:animo-1",
+        "cuenta:c_abrio+1",
+        "testigo:t_echo_a_alguien"
+      ],
+      "resultado": "Señalo yo. Cinco dentro, cuatro fuera. Los de fuera no protestan: se arriman a la pared, debajo de la bombilla, y se reparten el sitio por turnos de espalda. A una madre le toca fuera. Mira por el ventanuco toda la noche. No a su hijo. A mí.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Sacarles mantas y lumbre al porche",
+      "condiciones": [
+        "recurso:mantas>=1",
+        "recurso:lena>=1"
+      ],
+      "efectos": [
+        "bandera:noche_larga_porche",
+        "recurso:mantas-1",
+        "recurso:lena-1",
+        "medida:pueblo+1"
+      ],
+      "resultado": "Hago lumbre en el bidón viejo, bajo la bombilla. Se sientan alrededor, por fuera, como en San Martín. Del otro lado de la luz, en la linde, cuento tres que están de pie y no se acercan a calentarse. A las seis ya no están.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Apagar la bombilla y no abrir]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:noche_larga_cerro",
+        "medida:pueblo-3",
+        "medida:animo-2",
+        "cuenta:c_no_abrio+1"
+      ],
+      "resultado": "La apago. Tardan en entender que es la respuesta. Bajan a oscuras, despacio, agarrados de la ropa del de delante. Abajo, en el primer recodo, alguien corre. No sé contar cuántos pies eran.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 45,
+  "opcionPorDefecto": 3,
+  "sonido": "Nueve respiraciones del otro lado de la madera. Un crío que sorbe. Nadie llama.",
+  "ambiente": "La mirilla: caras de abajo arriba, amarillas de bombilla; detrás, negro.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · domingo 15 · d15_noche_larga. PROPUESTA pendiente de aprobar. La noche larga (DIAS.md): más gente que camas. Abrir a todos es una de las rutas a C. Apagar la bombilla tiene el precio del canon: a oscuras, alguien corre.",
+  "variantes": []
+}

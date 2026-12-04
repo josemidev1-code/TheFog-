@@ -1,0 +1,146 @@
+{
+  "id": "d16_cuaderno",
+  "tipo": "casa",
+  "titulo": "Cuarenta y seis páginas",
+  "tipoDecision": "dilema",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [
+    "bandera:cuaderno_daniel"
+  ],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "El cuaderno del abuelo ya no cabe debajo del colchón: todo el mundo sabe que existe, o lo va a saber esta noche.\n\nHule negro, esquinas comidas. La página cuarenta se abre sola. Antes de las diez tiene que estar en unas manos. Las mías cuentan.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:callo_cuaderno"
+      ],
+      "texto": "Nadie me lo ha pedido porque a nadie se lo he dicho. Hasta hoy eso parecía una ventaja."
+    },
+    {
+      "condiciones": [
+        "bandera:cuaderno_para_autoridades"
+      ],
+      "texto": "Sigue envuelto en el periódico, con el «Para entregar» encima. Sigo sin saber a quién."
+    },
+    {
+      "condiciones": [
+        "bandera:varela_visto"
+      ],
+      "texto": "Varela dijo cuarenta y tantas. Las he contado: cuarenta y seis."
+    },
+    {
+      "condiciones": [
+        "testigo:t_cuaderno:infectado"
+      ],
+      "texto": "Anoche alguien lo cambió de sitio. Poco: un palmo, hacia la ventana."
+    },
+    {
+      "condiciones": [
+        "bandera:sabe_valvula"
+      ],
+      "texto": "La válvula buena la llevo apuntada en la mano. Se está borrando con el sudor."
+    },
+    {
+      "condiciones": [
+        "bandera:elena_certificados"
+      ],
+      "texto": "Elena firmó tres certificados en el 79. Aquí pone qué había debajo de la palabra."
+    },
+    {
+      "condiciones": [
+        "bandera:carta_sin_abrir"
+      ],
+      "texto": "La carta del sótano sigue cerrada, dentro, de marcapáginas."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Bajárselo a Elena",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cuaderno_elena",
+        "bandera:!cuaderno_daniel",
+        "medida:elena+2"
+      ],
+      "resultado": "Lo abre por la cuarenta sin buscarla. Lee de pie. «Tu abuelo me pidió una vez que le mirase la pierna y le dije que era la ciática.» Lo cierra. «A las diez lo subo yo. Así sé que me esperas.»",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "!bandera:elena_muerta"
+      ]
+    },
+    {
+      "texto": "Dárselo a Salcedo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cuaderno_salcedo",
+        "bandera:cuaderno_entregado",
+        "bandera:!cuaderno_daniel",
+        "medida:lealtad_pueblo+2",
+        "medida:lealtad_gobierno+1"
+      ],
+      "resultado": "Lo coge con las dos manos, como un misal. «Esto lo llevo yo al Gobierno Civil. En persona. Aunque me tengan en un banco.» Me hace firmar un recibí en una hoja de multas. Es el único papel con mi firma que no me da vergüenza.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "!bandera:salcedo_muerto"
+      ]
+    },
+    {
+      "texto": "Dárselo a Mara Ríos",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cuaderno_gobierno",
+        "bandera:trato_gobierno",
+        "bandera:!cuaderno_daniel",
+        "medida:lealtad_gobierno+3"
+      ],
+      "resultado": "Pasa las hojas deprisa hasta una que no es la cuarenta. Se para en la del 84. «Esto es lo que buscábamos.» Dice buscábamos. Lo mete en la carpeta de abajo, la que no abre delante de nadie.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "bandera:oferta_gobierno"
+      ]
+    },
+    {
+      "texto": "Echarlo a la estufa",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cuaderno_quemado",
+        "bandera:!cuaderno_daniel",
+        "medida:animo-1",
+        "medida:lealtad_vertice+1"
+      ],
+      "resultado": "Arde mal. El hule huele a goma. La cuarenta se queda un segundo entera, negra, con las dos cerraduras en blanco. Lo que sabía el abuelo ya solo lo sé yo, y yo lo sé a medias.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Quedármelo]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cuaderno_conmigo"
+      ],
+      "resultado": "Lo meto en el forro del chaquetón, del lado de la pierna mala. Pesa poco. A cada paso me da en la cadera, como una mano que avisa.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 4,
+  "sonido": "Las hojas. La estufa. Abajo, muy lejos, un camión que maniobra.",
+  "ambiente": "El cuaderno sobre la mesa, abierto solo por la cuarenta.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · lunes 16 · d16_cuaderno. PROPUESTA pendiente de aprobar. Decisión de giro 1 (DIAS.md). El cuaderno es la válvula buena (A) y es la prueba (verdad_sale por Salcedo). No se puede usar para las dos cosas.",
+  "variantes": []
+}

@@ -2231,6 +2231,13 @@
         {
           "condiciones": [
             "bandera:fred_muerto",
+            "bandera:vio_fred"
+          ],
+          "texto": "A Fred lo subiste tú de la bocamina de la dos. No pesaba. El casco que tenía en las rodillas lo enterraron con él, sin que nadie leyera el nombre."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_muerto",
             "bandera:fred_dijo_nombre"
           ],
           "texto": "A Fred lo enterraron en Valdara. Pidió que en la lápida pusiera «padre de Julián». Fue lo único que pidió."
@@ -2253,6 +2260,14 @@
             "bandera:fred_se_fue"
           ],
           "texto": "A Fred lo vieron subir hacia Las Peñas, sin cojear, detrás de los otros. Para los que lo conocían, eso fue lo peor."
+        },
+        {
+          "condiciones": [
+            "bandera:dosis_a_fred",
+            "!bandera:fred_muerto",
+            "!bandera:fred_se_fue"
+          ],
+          "texto": "Fred no recuerda la tarde de la ampolla. Sí recuerda a la cría de los Peña, y no pregunta por ella. Cuando pasa por delante de su casa, se quita la gorra."
         },
         {
           "condiciones": [
@@ -2377,6 +2392,18 @@
         },
         {
           "condiciones": [
+            "bandera:dosis_elena_decide"
+          ],
+          "texto": "Elena nunca dijo a quién le puso la ampolla. En su cuaderno de síntomas falta una hoja, arrancada con mucho cuidado, a regla."
+        },
+        {
+          "condiciones": [
+            "bandera:dispensario_arriba"
+          ],
+          "texto": "Elena subió una noche a siete enfermos a tu cuartel y bajó con siete. Lo apuntó así en el libro del dispensario: «Siete. Estufa ajena.»"
+        },
+        {
+          "condiciones": [
             "desenlace:C"
           ],
           "texto": "Elena fue la última en salir de Valdara. Llevaba un maletín y ni un solo certificado."
@@ -2421,9 +2448,22 @@
         },
         {
           "condiciones": [
+            "bandera:julian_encontrado",
+            "bandera:llamo_julian"
+          ],
+          "texto": "Julián contestó una vez, con dos golpes, cuando dijiste su nombre a través de la chapa. Vértice dice que ahí abajo no había nadie. La placa de la trampilla es nueva."
+        },
+        {
+          "condiciones": [
             "bandera:julian_encontrado"
           ],
           "texto": "Julián volvió a Valdara en una caja sellada de Vértice. Pone «galería 7». No se permite abrirla. Fred la abrió."
+        },
+        {
+          "condiciones": [
+            "bandera:trampilla_candado"
+          ],
+          "texto": "Al turno de noche le echaste el candado. La llave sigue en tu bolsillo, junto a la de tu abuelo. Nadie te la ha pedido."
         },
         {
           "condiciones": [
@@ -2447,6 +2487,13 @@
             "!bandera:salcedo_muerto"
           ],
           "texto": "Salcedo sigue llamando al Puesto Tres todas las noches a las diez, aunque arriba ya hay otro. El nuevo ha aprendido a contestar «aquí sigo»."
+        },
+        {
+          "condiciones": [
+            "bandera:salcedo_muerto",
+            "bandera:lista_salcedo"
+          ],
+          "texto": "A Salcedo lo encontraste tú, en el pilón de la fuente. Su libreta está en tu caja de las pilas: diecisiete nombres y el suyo, con peor letra. Su mujer no te la ha pedido."
         },
         {
           "condiciones": [
@@ -2481,6 +2528,12 @@
           "texto": "Salcedo llevó el cuaderno en persona al Gobierno Civil. Lo tuvieron dos horas esperando en un banco. No lo soltó."
         },
         {
+          "condiciones": [
+            "bandera:salcedo_espero"
+          ],
+          "texto": "Salcedo no bajó solo a la calle sur aquella noche. No lo comenta. Desde entonces, por la emisora, dice «corto» y espera un segundo antes de cortar."
+        },
+        {
           "condiciones": [],
           "texto": "Salcedo sigue de cabo en Valdara. Todas las noches, a las diez, pregunta por la emisora si hay corriente en la torre. Siempre le contesta alguien que sí."
         }
@@ -2495,6 +2548,12 @@
             "final:P4"
           ],
           "texto": "{vecino} subió unas flores a la torre. Las dejó al lado del generador, porque no sabía dónde dejarlas."
+        },
+        {
+          "condiciones": [
+            "bandera:noche_larga_cerro"
+          ],
+          "texto": "{vecino} estaba en tu porche la noche que apagaste la bombilla. Bajó a oscuras, agarrado a la ropa del de delante. Cuando os cruzáis, mira primero si llevas luz."
         },
         {
           "condiciones": [

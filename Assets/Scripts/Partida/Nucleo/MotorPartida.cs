@@ -96,6 +96,25 @@ namespace TheFog.Partida
         }
 
         List<string> pendientesDeRepetir;
+        /// <summary>Coordinador, 4/12/2026: al repetir un guardado, la carta que salió de verdad en ese paso (ver CartaRepetida).</summary>
+        string repetirCarta;
+
+        /// <summary>
+        /// Al repetir las acciones de un guardado, la carta elegida tiene que ser la que salió en la partida original. Casi
+        /// siempre lo es (mismo azar, mismo estado). Deja de serlo si entre el principio de la fase y el sorteo otra capa
+        /// cambió el estado sin pasar por el motor (un diálogo, la cabaña): la repetición parte de la foto del principio de la
+        /// fase, no conoce ese cambio y puede sortear otra carta. El guardado apunta el id («k:id») y aquí se respeta.
+        /// </summary>
+        CartaDatos CartaRepetida(CartaDatos elegida)
+        {
+            if (repetirCarta == null || elegida == null || elegida.id == repetirCarta) return elegida;
+            var buena = Catalogo.Carta(repetirCarta);
+            if (buena == null) return elegida;
+            int i = Estado.cartasVistas.LastIndexOf(elegida.id);
+            if (i >= 0) Estado.cartasVistas.RemoveAt(i);
+            Estado.cartasVistas.Add(buena.id);
+            return buena;
+        }
 
         /// <summary>Repite las acciones guardadas (mismo azar → mismo resultado). Sin avisar de decisiones.</summary>
         void Repetir(List<string> l)
@@ -106,6 +125,7 @@ namespace TheFog.Partida
                 foreach (string a in l)
                 {
                     if (a == "k") Continuar();
+                    else if (a.StartsWith("k:")) { repetirCarta = a.Substring(2); try { Continuar(); } finally { repetirCarta = null; } }
                     else if (a == "t") AgotarTiempo();
                     else if (a == "a") Abrir();
                     else if (a == "m") DarManta();
@@ -189,6 +209,10 @@ namespace TheFog.Partida
             CartaActualTexto = null;
             VisitanteActual = null;
             UltimoTexto = null;
+            // Coordinador, 4/12/2026: las banderas derivadas se ponen al día al entrar en cada fase. Solo se recalculaban al
+            // aplicar un efecto, y las que dependen del día o de la fase (daniel_infectado, daniel_etapa4, fiebre) iban un paso
+            // por detrás: una partida cargada, que las trae al día, se separaba de la original.
+            Estado.ActualizarDerivadas();
             inicioFase = PartidaGuardada.Desde(Estado);
             acciones.Clear();
             salidasFase.Clear();
@@ -240,7 +264,7 @@ namespace TheFog.Partida
             if (forzadasHechas < ForzadasPorFase)
             {
                 var c = Baraja.ElegirForzada(Estado.fase);
-                if (c != null) { forzadasHechas++; Mostrar(c); return; }
+                if (c != null) { forzadasHechas++; Mostrar(CartaRepetida(c)); return; }
                 forzadasHechas = ForzadasPorFase;
             }
             foreach (var v in fila)
@@ -256,7 +280,7 @@ namespace TheFog.Partida
             {
                 sorteosRestantes--;
                 var c = Baraja.ElegirPorPeso(Estado.fase, salidasFase);
-                if (c != null) { Mostrar(c); return; }
+                if (c != null) { Mostrar(CartaRepetida(c)); return; }
             }
             AvanzarFase();
         }
@@ -267,7 +291,7 @@ namespace TheFog.Partida
             c = Baraja.Efectiva(c);   // Hilo caminos: variantes de carta y de opciones según el estado de ahora
             CartaActual = c;
             CartaActualTexto = Baraja.TextoDe(c);
-            Anota("k", false);
+            Anota("k:" + c.id, false);   // con el id: ver CartaRepetida. Los guardados viejos traen «k» a secas y siguen valiendo
             if (CartaMostrada != null) CartaMostrada(c);
         }
 

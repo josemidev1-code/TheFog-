@@ -1,0 +1,185 @@
+{
+  "id": "d16_palanca",
+  "tipo": "casa",
+  "titulo": "Las diez menos cinco",
+  "tipoDecision": "dilema",
+  "fases": [
+    "noche",
+    "madrugada"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "Las diez menos cinco. Desde la cabina se ve todo.\n\nEn el claro, el coche limpio de Varela con las luces cortas. Al pie de la escalera, Mara Ríos y un soldado con un folio. Por el sendero suben faroles, despacio: Valdara.\n\nDelante de mí, el seccionador. Aquí lo llaman la palanca. Debajo, tras la trampilla, las dos cerraduras del abuelo. El generador zumba igual que la primera noche.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:mano_fred",
+        "!vecino:fred:ido",
+        "!bandera:fred_muerto"
+      ],
+      "texto": "Fred está junto a la trampilla, con la lámpara encendida y una llave en la mano. No me mete prisa. Mira la hora en mi cara."
+    },
+    {
+      "condiciones": [
+        "bandera:cuaderno_elena",
+        "!bandera:elena_muerta"
+      ],
+      "texto": "Elena sube la escalera con el cuaderno contra el pecho. Se queda en el último peldaño, sin entrar, como en casa ajena."
+    },
+    {
+      "condiciones": [
+        "bandera:fred_muerto"
+      ],
+      "texto": "La lámpara de Fred está en el escalón. Apagada."
+    },
+    {
+      "condiciones": [
+        "bandera:elena_muerta"
+      ],
+      "texto": "Abajo, el dispensario no tiene luz."
+    },
+    {
+      "condiciones": [
+        "bandera:salcedo_muerto"
+      ],
+      "texto": "A las diez nadie pregunta por la emisora si hay corriente."
+    },
+    {
+      "condiciones": [
+        "bandera:salcedo_bajo_solo",
+        "!bandera:salcedo_muerto"
+      ],
+      "texto": "A las diez, la emisora: «¿Hay corriente, Daniel?» Ha vuelto de la calle sur. No dice cuántos ha contado."
+    },
+    {
+      "condiciones": [
+        "bandera:camino_postes"
+      ],
+      "texto": "Los faroles se paran en el primer poste. Esperan a que yo haga algo con la luz."
+    },
+    {
+      "condiciones": [
+        "bandera:julian_encontrado"
+      ],
+      "texto": "Bajo la trampilla, el tarareo. Esta noche sé cómo se llama."
+    },
+    {
+      "condiciones": [
+        "bandera:daniel_pierna"
+      ],
+      "texto": "Estoy de pie, con el peso en una pierna. Como el de la cámara 03."
+    },
+    {
+      "condiciones": [
+        "recurso:gasolina<=0"
+      ],
+      "texto": "El bidón está en la reserva. Decida lo que decida, la torre se para de madrugada."
+    },
+    {
+      "condiciones": [
+        "bandera:pajaro_enterrado"
+      ],
+      "texto": "Junto a la leñera, la piedra del pájaro sigue en su sitio."
+    },
+    {
+      "condiciones": [
+        "bandera:posdata_escrita"
+      ],
+      "texto": "La carta para Sofía salió el viernes. Llegará cuando esto ya esté decidido."
+    },
+    {
+      "condiciones": [
+        "bandera:trampilla_candado"
+      ],
+      "texto": "La llave del candado pesa en el bolsillo, junto a la del abuelo."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "«Las dos llaves. A la vez»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:final_purga",
+        "medida:exposicion+2"
+      ],
+      "resultado": "Bajo a la trampilla. Dos cerraduras a dos metros diez. Cuento hasta tres en voz alta, como el abuelo no pudo. Los extractores callan un segundo entero. Luego arrancan al revés.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "bandera:plan_purga|bandera:cinta_abuelo_oida"
+      ]
+    },
+    {
+      "texto": "Firmarle el relevo a Varela",
+      "condiciones": [
+        "medida:lealtad_vertice>=2|bandera:trato_vertice|bandera:cuaderno_vendido|bandera:fragmento_vertice|bandera:trampilla_candado|recurso:gasolina<=0"
+      ],
+      "efectos": [
+        "bandera:final_cuarentena",
+        "bandera:torre_vertice",
+        "medida:lealtad_vertice+2"
+      ],
+      "resultado": "Varela sube sin agarrarse a la barandilla. Trae su pluma. Firmo donde ya hubo una firma a lápiz, borrada: la del guarda anterior. «El generador no lo toque», dice. «Ya no es suyo.»",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "bandera:varela_visto"
+      ]
+    },
+    {
+      "texto": "Firmarle el relevo a Mara Ríos",
+      "condiciones": [
+        "medida:lealtad_gobierno>=1|bandera:trato_gobierno|bandera:cuaderno_gobierno|bandera:cuaderno_salcedo|bandera:conto_salcedo|recurso:gasolina<=0"
+      ],
+      "efectos": [
+        "bandera:final_cuarentena",
+        "bandera:torre_gobierno",
+        "medida:lealtad_gobierno+2"
+      ],
+      "resultado": "El soldado sujeta el folio contra la pared para que firme. Mara mira el reloj y apunta la hora con los minutos. «Baje a dormir.» Abajo, alguien desenrolla alambre desde un camión. Suena como una persiana.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "bandera:oferta_gobierno"
+      ]
+    },
+    {
+      "texto": "Bajar la palanca y sacarlos por los postes",
+      "condiciones": [],
+      "efectos": [
+        "bandera:final_se_van",
+        "medida:pueblo+2"
+      ],
+      "resultado": "La bajo con las dos manos. El zumbido se va muriendo desde abajo, como un pozo que se vacía. Se apaga la torre; se apagan los postes, uno a uno, hasta el collado. Abajo, los faroles echan a andar. Yo cojo el mío.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "bandera:camino_postes|medida:pueblo>=3|cuenta:c_abrio>=4|bandera:noche_larga_todos"
+      ]
+    },
+    {
+      "texto": "[Quedarme en la silla]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:final_me_quedo"
+      ],
+      "resultado": "No toco nada. A las diez y un minuto, la emisora: nadie. Varela arranca el coche y no se va. Mara sigue al pie de la escalera. Los faroles, quietos. El generador es mío otra noche. Eso es todo lo que he decidido.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 75,
+  "opcionPorDefecto": 4,
+  "sonido": "El generador. Un motor al ralentí. Faroles que tintinean, lejos. A las diez en punto, la emisora no dice nada.",
+  "ambiente": "La cabina de noche: la palanca roja, el monitor en la cámara 03, y abajo tres luces distintas esperando.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · lunes 16 · d16_palanca. PROPUESTA pendiente de aprobar. Decisión de giro 3: la palanca. Pone final_purga, final_cuarentena (+ torre_vertice o torre_gobierno) o final_se_van; no decidir (o dejar que pase el tiempo) es D. Cada salida pide algo sembrado antes, por tres rutas o más (GUION_MAESTRO §8).",
+  "variantes": []
+}

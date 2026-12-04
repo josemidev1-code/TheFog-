@@ -1,0 +1,128 @@
+{
+  "id": "d15_trampilla",
+  "tipo": "casa",
+  "titulo": "El turno de noche",
+  "tipoDecision": "identidad",
+  "fases": [
+    "tarde",
+    "noche"
+  ],
+  "dias": [
+    4
+  ],
+  "condiciones": [
+    "pieza:p_torre|bandera:varela_turno|bandera:pista_julian_3|bandera:pregunto_turno"
+  ],
+  "peso": 60,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Bajo la torre, entre las cuatro patas, la trampilla con la placa de Vértice. Hoy está tibia. La escarcha se ha retirado un palmo alrededor.\n\nPego la oreja. Los extractores. Y por debajo, flojo, a destiempo, alguien que tararea. Luego una voz que conozco de la emisora: «…no interrumpan.» No sale de ningún altavoz.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:varela_turno"
+      ],
+      "texto": "Varela miró aquí esta mañana. Solo un momento."
+    },
+    {
+      "condiciones": [
+        "bandera:pista_julian_3"
+      ],
+      "texto": "La fiambrera estaba llena. No salió a comer. No ha salido."
+    },
+    {
+      "condiciones": [
+        "bandera:hablo_con_voz"
+      ],
+      "texto": "La primera noche le contesté. Le dije «recibido»."
+    },
+    {
+      "condiciones": [
+        "bandera:noto_aire_tibio"
+      ],
+      "texto": "Es el aire templado de la alcantarilla y de la tabla suelta del porche. Venía de aquí."
+    },
+    {
+      "condiciones": [
+        "bandera:dos_golpes"
+      ],
+      "texto": "Los dos golpes de las tres y diez. Empiezo a saber desde dónde subían."
+    },
+    {
+      "condiciones": [
+        "bandera:julian_vivo_pista"
+      ],
+      "texto": "Cuando pregunté por Julián en el canal cinco contestó otra voz, más joven. Esta."
+    },
+    {
+      "condiciones": [
+        "bandera:oyo_pitidos"
+      ],
+      "texto": "Y los pitidos de la otra madrugada, los de cuatro minutos. Abajo siguen sonando, sin radio."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "«¿Julián?»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:julian_encontrado",
+        "bandera:llamo_julian",
+        "medida:exposicion+1",
+        "medida:animo-1"
+      ],
+      "resultado": "El tarareo se para. Los extractores no. Luego, del otro lado de la chapa, dos golpes. Espaciados, con educación. Como en una puerta.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Subir a por Fred",
+      "condiciones": [],
+      "efectos": [
+        "bandera:julian_encontrado",
+        "bandera:fred_sabe_juli",
+        "medida:fred+2",
+        "medida:animo-1"
+      ],
+      "resultado": "Fred tarda en arrodillarse, por la pierna. Pone la mano abierta en la chapa y no dice el nombre. Dice: «Soy yo.» Del otro lado, el tarareo cambia de canción. Fred la conoce. Se queda con la mano ahí hasta que se le duerme.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "!vecino:fred:ido",
+        "!bandera:fred_muerto"
+      ]
+    },
+    {
+      "texto": "Echarle el candado",
+      "condiciones": [],
+      "efectos": [
+        "bandera:trampilla_candado",
+        "medida:lealtad_vertice+1",
+        "medida:animo-1"
+      ],
+      "resultado": "El candado de la leñera vale. Lo cierro y me guardo la llave con la del abuelo. Al levantarme, la voz dice, sin altavoz y sin prisa: «Gracias, torre.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Escuchar y no decir nada]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:oyo_trampilla",
+        "cuenta:c_callo+1"
+      ],
+      "resultado": "Me quedo hasta que se me enfría la oreja. Sé contar turnos: el de noche lleva cinco noches sin relevo. Me levanto sin hacer ruido, como si fuera a despertarle.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 3,
+  "sonido": "Extractores, graves. Un tarareo humano medio compás por detrás. Dos golpes en chapa.",
+  "ambiente": "Debajo de la torre: cuatro patas de hierro, la chapa con la placa, un cerco de tierra sin escarcha.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · domingo 15 · d15_trampilla. PROPUESTA pendiente de aprobar. CANON ABIERTO: propone que la voz del turno de noche es Julián y que sigue en el cuarto de los extractores, bajo la torre (lo apuntan los epílogos de finales.json). Pone julian_encontrado. Si Josemi no lo aprueba, esta carta se retira sin tocar nada más.",
+  "variantes": []
+}

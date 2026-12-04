@@ -1,0 +1,152 @@
+{
+  "id": "d15_iglesia",
+  "tipo": "exterior",
+  "titulo": "Misa de doce",
+  "tipoDecision": "dilema",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    4
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "Las doce. La campana la toca alguien que no sabe: tres golpes, uno, dos. Dentro no hay cura. Hay treinta y tantos, con la manta puesta, repartidos por los bancos como en un velatorio sin muerto.\n\nTomás se vuelve desde el primer banco. «Tú que lo ves desde arriba. ¿Por el monte se sale?»\n\nSe vuelven todos.",
+  "matices": [
+    {
+      "condiciones": [
+        "cuenta:c_abrio>=3"
+      ],
+      "texto": "Remedios se corre en el banco y da dos palmadas en la madera, a su lado."
+    },
+    {
+      "condiciones": [
+        "cuenta:c_no_abrio>=2"
+      ],
+      "texto": "Nadie se corre en el banco. Me quedo de pie, junto a la pila."
+    },
+    {
+      "condiciones": [
+        "bandera:no_freno"
+      ],
+      "texto": "Alguien dice bajo, sin volverse: «Ese es el que no para la furgoneta.»"
+    },
+    {
+      "condiciones": [
+        "bandera:eusebio_delatado"
+      ],
+      "texto": "Maruja está sola en el último banco. No se vuelve."
+    },
+    {
+      "condiciones": [
+        "bandera:lena_maruja",
+        "!bandera:eusebio_delatado"
+      ],
+      "texto": "Maruja me hace un gesto con la cabeza. La leña."
+    },
+    {
+      "condiciones": [
+        "bandera:tienda_abierta_todos"
+      ],
+      "texto": "En el banco de la epístola hay un saco de la tienda, abierto. Cada uno coge un puñado al pasar."
+    },
+    {
+      "condiciones": [
+        "bandera:fred_conto_barrera",
+        "!vecino:fred:ido",
+        "!bandera:fred_muerto"
+      ],
+      "texto": "Fred, de pie al fondo: «Por La Carbonera. La niebla no la pisa. No sé por qué.»"
+    },
+    {
+      "condiciones": [
+        "vecino:tomas==infectado"
+      ],
+      "texto": "El perro de Tomás se ha quedado en el atrio. No ha querido entrar con él."
+    },
+    {
+      "condiciones": [
+        "bandera:secreto_maruja",
+        "!bandera:eusebio_delatado"
+      ],
+      "texto": "Maruja me sostiene la mirada un momento de más. Sigo sin decírselo a nadie. Ella sigue sin creer que dure."
+    },
+    {
+      "condiciones": [
+        "bandera:eusebio_con_elena"
+      ],
+      "texto": "Maruja se sienta lejos. Eusebio está con la médica desde que hablé."
+    },
+    {
+      "condiciones": [
+        "bandera:remedios_trato_justo"
+      ],
+      "texto": "Remedios me guarda el sitio con el bolso."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "«Por los postes, hasta el collado»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:camino_postes",
+        "medida:pueblo+2",
+        "medida:lealtad_pueblo+1"
+      ],
+      "resultado": "Lo explico con el dedo en el polvo del banco: los postes del tendido, uno detrás de otro, hasta el collado. Cuatro horas con críos. «¿Y la luz de los postes?», pregunta una mujer. «Mientras yo no la corte, hay.» Nadie pregunta por qué iba a cortarla.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "«Arriba es peor que aquí»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:dijo_no_salir",
+        "medida:pueblo-1",
+        "si(pieza:p_niebla):medida:lealtad_pueblo+1"
+      ],
+      "resultado": "«La niebla sale de arriba», digo. Tomás asiente despacio, como si le devolviera algo suyo. Los demás miran las vidrieras. Alguien empieza un padrenuestro y lo deja a medias.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Decirles lo que hay bajo la torre",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pueblo_sabe_torre",
+        "bandera:camino_postes",
+        "medida:pueblo+1",
+        "medida:lealtad_pueblo+2"
+      ],
+      "resultado": "Se lo digo. Los extractores, el aire, el generador. Remedios lo entiende la primera: «O sea, que si tú apagas, salimos. Y si apagas, baja todo.» Nadie me pide nada. Es peor.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "pieza:p_torre"
+      ]
+    },
+    {
+      "texto": "[Quedarme al fondo y callar]",
+      "condiciones": [],
+      "efectos": [
+        "cuenta:c_callo+1",
+        "medida:pueblo-1"
+      ],
+      "resultado": "No contesto. Tomás espera lo justo para que no sea un desprecio y se vuelve hacia el altar vacío. A la salida nadie me cede el paso. Nadie me lo quita.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 3,
+  "sonido": "Toses. Un banco que cruje. La campana, mal tocada, todavía vibrando.",
+  "ambiente": "La nave fría, vidrieras sucias, velas de cumpleaños en los candelabros. Todas las cabezas vueltas.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · domingo 15 · d15_iglesia. PROPUESTA pendiente de aprobar. Siembra C (camino_postes). El pueblo recuerda: a quién abrió Daniel, si paró la furgoneta, Maruja y Eusebio.",
+  "variantes": []
+}

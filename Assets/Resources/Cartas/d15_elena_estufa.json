@@ -1,0 +1,111 @@
+{
+  "id": "d15_elena_estufa",
+  "tipo": "radio",
+  "titulo": "Te informo",
+  "tipoDecision": "recursos",
+  "fases": [
+    "tarde",
+    "noche"
+  ],
+  "dias": [
+    4
+  ],
+  "condiciones": [
+    "!bandera:elena_muerta"
+  ],
+  "peso": 50,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Elena, por la emisora, sin saludar. «Se me ha parado el generador a las cuatro. Tengo a siete con la pierna fría en la sala de espera y una estufa de butano con media bombona.»\n\nDe fondo, alguien tararea. Ella sube la voz para taparlo. «No te pido nada, Daniel. Te informo.»",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:nego_gasolina_elena"
+      ],
+      "texto": "No dice «otra vez». No hace falta."
+    },
+    {
+      "condiciones": [
+        "bandera:trato_vertice"
+      ],
+      "texto": "Tengo tres bidones rojos al pie del poste cuatro. Ella no lo sabe. O sí."
+    },
+    {
+      "condiciones": [
+        "recurso:gasolina<=1"
+      ],
+      "texto": "Miro el nivel del bidón. Un dedo y medio."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Bajarle un bidón",
+      "condiciones": [
+        "recurso:gasolina>=1"
+      ],
+      "efectos": [
+        "recurso:gasolina-1",
+        "medida:elena+2",
+        "medida:pueblo+1",
+        "bandera:gasolina_elena_d15"
+      ],
+      "resultado": "Lo bajo yo, con la niebla por la cintura. Elena lo echa al depósito sin embudo, sin tirar una gota. Cuando arranca, los siete de la sala giran la cabeza hacia la bombilla, a la vez. Ella hace como que no lo ve.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "«Súbelos aquí. Hay estufa»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:dispensario_arriba",
+        "medida:pueblo+2",
+        "medida:elena+1",
+        "medida:exposicion+2",
+        "recurso:comida-2"
+      ],
+      "resultado": "Suben en fila, despacio, con Elena detrás, contando. No caben: duermen sentados, espalda con espalda, alrededor de la estufa. A las tres uno se levanta y se queda de pie frente a la ventana. Elena le pone la mano en el hombro y lo sienta. Tres veces.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "«No me llega ni para la torre»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:elena_a_oscuras",
+        "medida:elena-2"
+      ],
+      "resultado": "«Recibido.» Es la palabra de Salcedo; en ella suena a otra cosa. «Entonces esta noche, velas. Las velas no sé si cuentan.» Corta antes de que pueda decirle que yo tampoco.",
+      "abre": "d16_dispensario",
+      "retraso": 1
+    },
+    {
+      "texto": "[No contestar]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:elena_a_oscuras",
+        "medida:elena-3",
+        "cuenta:c_callo+1"
+      ],
+      "resultado": "«Te informo», repite, más bajo. El tarareo de fondo ya son dos. Corta ella.",
+      "abre": "d16_dispensario",
+      "retraso": 1
+    }
+  ],
+  "presionSegundos": 40,
+  "opcionPorDefecto": 3,
+  "sonido": "La emisora. Un tarareo tapado por una voz. Una bombona que silba, casi vacía.",
+  "ambiente": "El dial verde. Por la ventana, abajo, la única ventana de Valdara que debería tener luz y no la tiene.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · domingo 15 · d15_elena_estufa. PROPUESTA pendiente de aprobar. El dilema de la gasolina, por última vez. A oscuras, los siete de la sala de espera pasan a fase cazadora (CALIDAD §3): siembra la muerte de Elena (d16_dispensario).",
+  "variantes": [
+    {
+      "condiciones": [
+        "bandera:dio_gasolina_elena"
+      ],
+      "texto": "Elena, por la emisora. «El bidón que me diste se acaba esta noche. Lo he estirado con aceite de la freidora del bar; no te rías.»\n\nDe fondo, respiraciones, y alguien que tararea. «Tengo a siete con la pierna fría. Con luz están quietos. Te informo, nada más.»",
+      "matices": []
+    }
+  ]
+}

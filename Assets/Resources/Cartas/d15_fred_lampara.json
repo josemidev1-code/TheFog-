@@ -1,0 +1,128 @@
+{
+  "id": "d15_fred_lampara",
+  "tipo": "personaje",
+  "titulo": "Para que lo sepa alguien",
+  "tipoDecision": "dilema",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    4
+  ],
+  "condiciones": [
+    "!vecino:fred:ido",
+    "!bandera:fred_muerto",
+    "!bandera:entro_galeria",
+    "vecino:fred!=infectado",
+    "bandera:fred_dijo_nombre|bandera:fred_julian_hecho|carta:fred_julian_1|carta:fred_julian_2"
+  ],
+  "peso": 50,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Fred, en el porche, con la lámpara de carburo ya cargada. No entra.\n\n«Esta noche bajo por la dos. No vengo a pedirte nada.» Mira la lámpara, no a mí. «Vengo a que lo sepa alguien.»",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:mano_fred"
+      ],
+      "texto": "«A las diez de mañana estoy aquí. Si no estoy, es que no hacía falta.»"
+    },
+    {
+      "condiciones": [
+        "bandera:fred_manta"
+      ],
+      "texto": "Lleva la manta al hombro, doblada a lo largo, como una cuerda."
+    },
+    {
+      "condiciones": [
+        "bandera:fred_arrastrado"
+      ],
+      "texto": "«Y esta vez no me agarres.»"
+    },
+    {
+      "condiciones": [
+        "bandera:julian_encontrado",
+        "bandera:fred_sabe_juli"
+      ],
+      "texto": "«Ya sé dónde está. Por eso bajo por la dos: por abajo se llega.»"
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "«Voy contigo»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:entro_galeria",
+        "bandera:pista_julian_3",
+        "medida:exposicion+3",
+        "medida:fred+2",
+        "vecino:fred=expuesto",
+        "pieza:p_torre"
+      ],
+      "resultado": "Bajamos con la llama por delante. A cien metros la llama se tumba hacia dentro, contra nosotros. Abajo se oye aspirar. Encontramos un casco con el nombre a punzón y una fiambrera llena. Fred la sopesa. «No ha comido.» Subimos sin hablar.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "«Mañana hay otra manera»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:fred_espera_lunes",
+        "bandera:mano_fred",
+        "medida:fred+1"
+      ],
+      "resultado": "Le enseño la raya entre las dos cerraduras. La mira mucho. «¿Y si mañana ya no está?» «¿Y si está, y lo quemas tú esta noche con una lámpara?» Apaga el carburo con dos dedos. No se quema, o no lo dice.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "bandera:plan_purga"
+      ]
+    },
+    {
+      "texto": "Quitarle la lámpara",
+      "condiciones": [
+        "medida:fred>=2"
+      ],
+      "efectos": [
+        "bandera:tengo_lampara",
+        "bandera:fred_sin_lampara",
+        "medida:fred-2"
+      ],
+      "resultado": "Se la quito de la mano. Me deja. «Sin luz no bajo, eso es verdad.» Se sienta en el escalón. «Sin luz tampoco subo.» Duerme en el porche, por fuera, con la espalda en la puerta.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "«Dime por dónde. Por si no subes»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:fred_bajo_domingo",
+        "medida:animo-2"
+      ],
+      "resultado": "«Por la dos hasta el cruce, y a mano izquierda donde gotea.» Me lo hace repetir. Luego baja el sendero con la luz a la altura de la rodilla mala. La veo media hora. Luego hay niebla.",
+      "abre": "d16_fred_casco",
+      "retraso": 1
+    },
+    {
+      "texto": "[No decir nada]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:fred_bajo_domingo",
+        "medida:animo-2",
+        "cuenta:c_callo+1"
+      ],
+      "resultado": "Asiente, como si callar fuera la respuesta que traía apuntada. La luz baja el sendero a la altura de la rodilla mala.",
+      "abre": "d16_fred_casco",
+      "retraso": 1
+    }
+  ],
+  "presionSegundos": 30,
+  "opcionPorDefecto": 4,
+  "sonido": "El siseo del carburo. El generador. Fred respira por la boca.",
+  "ambiente": "El porche a última luz. La llama de la lámpara, la única cosa cálida fuera de la bombilla.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · domingo 15 · d15_fred_lampara. PROPUESTA pendiente de aprobar. Siembra la muerte de Fred (d16_fred_casco) si Daniel le deja bajar solo. Con el plan de la purga se le puede retener: es la otra mano de A.",
+  "variantes": []
+}

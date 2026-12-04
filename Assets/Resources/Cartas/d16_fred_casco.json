@@ -1,0 +1,67 @@
+{
+  "id": "d16_fred_casco",
+  "tipo": "casa",
+  "titulo": "La boquilla limpia",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana",
+    "dia"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Lunes. En el escalón del porche, la lámpara de carburo. Apagada, fría, con la boquilla limpia.\n\nFred no limpia la boquilla. Alguien la ha subido hasta aquí y la ha dejado bien puesta, de pie, mirando a la puerta.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Bajar a la bocamina de la dos",
+      "condiciones": [],
+      "efectos": [
+        "bandera:fred_muerto",
+        "bandera:vio_fred",
+        "medida:exposicion+2",
+        "medida:animo-2"
+      ],
+      "resultado": "Está sentado contra la entibación, a veinte metros de la boca, con el casco de otro en las rodillas. El nombre a punzón lo tapa con la mano. No hay golpe ni sangre. Tiene la boca llena de ese polvo gris, como harina.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Preguntar por la emisora quién la ha subido",
+      "condiciones": [],
+      "efectos": [
+        "bandera:fred_muerto",
+        "medida:animo-2"
+      ],
+      "resultado": "Nadie de Valdara. Al rato, el canal cinco, sin que yo lo ponga: «Torre. Un hombre mayor. Se le ha devuelto lo suyo.» La voz tarda. «Cojeaba de antes.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Meter la lámpara en casa]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:fred_muerto",
+        "bandera:tengo_lampara",
+        "medida:animo-3",
+        "cuenta:c_callo+1"
+      ],
+      "resultado": "La pongo en la repisa, junto a la foto. No la enciendo. A mediodía ya sé que no va a subir, y sigo sin encenderla.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 2,
+  "sonido": "Nada. Ni el siseo. El generador, lejos.",
+  "ambiente": "El escalón del porche con escarcha, y en medio un redondel seco donde está la lámpara.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · lunes 16 · d16_fred_casco. PROPUESTA pendiente de aprobar. Pone fred_muerto (epílogo: «alguien dejó encima una lámpara de carburo, apagada»).",
+  "variantes": []
+}
