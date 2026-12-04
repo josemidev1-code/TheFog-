@@ -67,14 +67,14 @@ namespace TheFog.Entorno
                 + "El contrato no lo firma el Servicio Forestal. Lo firma una contrata de la mina. No pregunté por qué." },
             new[] { "Lunes, 9 de noviembre",
                 "Tres noches en la torre con el guarda que se jubila. Cámaras, emisora y el parte de incidencias. No hay mucho más que aprender.\n\n"
-                + "Solo insistió en una cosa: si se va la luz, lo primero es el generador. Antes que avisar a nadie. Está aquí, a un lado de la cabaña, y alimenta la torre por el tendido. La torre no puede quedarse sin corriente.\n\n"
+                + "Solo insistió en una cosa: si se va la luz, lo primero es el generador. Antes que avisar a nadie. Está aquí, a un lado de la cabaña, y alimenta la torre por el tendido. El depósito, siempre vacío: la gasolina parada se pudre y atasca el carburador. El bidón, siempre lleno y siempre al lado. La torre no puede quedarse sin corriente.\n\n"
                 + "Le pregunté por qué. Me dijo que eran órdenes, y que él tampoco lo había preguntado nunca.\n\n"
                 + "El jueves entro solo, a las seis de la mañana." },
             new[] { "Miércoles, 11 de noviembre",
                 "San Martín. En casa se mataba el cerdo este día y el abuelo nunca estaba: tenía turno en la mina, o decía que lo tenía.\n\n"
                 + "Murió en su casa, eso me dicen. De qué, nadie lo tiene claro. Llevo la llave desde que llegué y cada día encuentro otra cosa que hacer antes de entrar.\n\n"
                 + "He sacado la foto de Sofía de la cartera y la he vuelto a guardar. Ya no llama. Hace bien.\n\n"
-                + "La furgoneta no arranca desde ayer. Le eché gasolina del bidón por si era eso. No era, y el bidón se quedó allí al lado. Mañana iré andando.\n\n"
+                + "La furgoneta se me caló dos veces en la cuesta del puerto. Le eché gasolina del bidón por si iba justa. Iba justa, y el bidón se quedó allí, junto a la furgoneta. Mañana lo devuelvo a su sitio.\n\n"
                 + "De crío el abuelo me subía a este monte y decía que la mina respiraba. Ahora, cuando para el viento, me quedo escuchando sin querer." },
         };
 

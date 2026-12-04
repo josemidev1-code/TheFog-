@@ -2,7 +2,7 @@
 
 # THE FOG — Conciliar el prólogo con la biblia narrativa
 
-**Estado:** propuesta. Nada de lo nuevo es canon hasta que Josemi lo apruebe (apartado 7).
+**Estado:** aplicada el 4/12/2026 por orden de Josemi («arregla todos los fallos»). Lo hecho, en el apartado 6.
 
 **Fuentes comparadas:**
 
@@ -177,18 +177,25 @@ la fotografía minera (el expediente), la cabina iluminada (`p_torre`), la llama
 
 ---
 
-## 6. Resumen de cambios concretos propuestos
+## 6. Cambios aplicados (4/12/2026)
 
-Ninguno está aplicado. Si Josemi los aprueba:
+1. `BosqueGuion.cs`, entrada del lunes 9: la regla del depósito vacío y el bidón al lado. **Hecho.**
+2. `BosqueGuion.cs`, entrada del miércoles 11: la furgoneta se cala; fuera «no arranca» y «mañana iré andando».
+   **Hecho.** También la nota al mirar la furgoneta (`BosqueAsentamiento.cs`): «Se me caló dos veces en la cuesta del
+   puerto. Con este frío, arranca a la segunda.»
+3. La voz no dice «Daniel». **Ya lo cumplía:** la voz se quitó del prólogo el 27/11, y en `voz_canal5` llama al puesto
+   «torre». No hacía falta tocar nada.
+4. La hoja de mantenimiento del Puesto Forestal 03. **Ya estaba** en el archivador de la cabina
+   (`BosqueAsentamiento.cs`), con el texto del documento 05.
+5. Cabecera de `biblia_narrativa_propuesta_1.md`: aviso de que manda el canon y enlace a este documento. **Hecho.**
+   Documento 01 con Anselmo en vez de Julián. **Hecho.**
+6. `CANON_Y_MOTOR.md`: apartado «Conciliación del prólogo con la biblia 1.0» con la edad de Elena, Mara en Protección
+   Civil (como ya dice `d15_mara_torre.json`) y sin OAN. **Hecho.**
 
-1. `BosqueGuion.cs`, entrada del lunes 9: la regla del depósito vacío y el bidón al lado (apartado 3.1).
-2. `BosqueGuion.cs`, entrada del miércoles 11: la furgoneta se cala en vez de no arrancar; fuera «mañana iré andando».
-3. La voz del prólogo dice «03», no «Daniel».
-4. La hoja de mantenimiento del Puesto Forestal 03 (documento 05) en el archivador de la cabina.
-5. Cabecera de `biblia_narrativa_propuesta_1.md`: añadir que la sustituye en lo que choque este documento y el canon.
-6. En el canon vivo: Elena de unos 45–55 años; Mara, técnica de Protección Civil; el documento 01 con Anselmo.
+Sin hacer, porque son contenido nuevo que reparte el coordinador: meter los documentos 01, 02, 03, 04, 06, 07 y 08 en
+sus escenas y pasar las reglas 7 y 10 a `CALIDAD.md`.
 
-## 7. Lo que Josemi tiene que decidir
+## 7. Lo que Josemi decidió (4/12: aplicar todo, con lo recomendado)
 
 1. **El depósito vacío por norma y el bidón movido por Daniel** como explicación del despertar sin combustible.
 2. **Que la voz no diga el nombre de Daniel** en el prólogo, solo «03».
