@@ -76,8 +76,9 @@ namespace TheFog.Entorno
             if (c != null) casa = c.transform;
             var t = GameObject.Find("TORRE DE DANIEL");
             if (t != null) torre = t.transform;
-            // ¿Cabaña del pack o cuartel ampliado? Se mide el fondo de la estructura en la propia escena.
-            MundoBosque.Fondo = 0f;
+            // ¿Casa del guarda, cuartel ampliado o cabaña del pack? Se mide la estructura en la propia escena: la casa del
+            // guarda es la ancha (costados en z local ±4,28; las otras, ±2,73) y, si no lo es, cuenta el fondo.
+            MundoBosque.Fondo = 0f; MundoBosque.Guarda = false;
             if (casa != null)
             {
                 var hut = BuscarHijo(casa, "hut");
@@ -86,14 +87,17 @@ namespace TheFog.Entorno
                 {
                     // El modelo no tiene Read/Write: no se pueden leer sus vértices en Play. Se usan las 8 esquinas
                     // de su caja (bounds), que sí están siempre disponibles.
-                    float atras = 0f;
+                    float atras = 0f, ancho = 0f;
                     var b = mf.sharedMesh.bounds;
                     for (int i = 0; i < 8; i++)
                     {
                         var v = new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z);
-                        atras = Mathf.Min(atras, casa.InverseTransformPoint(hut.TransformPoint(v)).x);
+                        Vector3 l = casa.InverseTransformPoint(hut.TransformPoint(v));
+                        atras = Mathf.Min(atras, l.x);
+                        ancho = Mathf.Max(ancho, Mathf.Abs(l.z));
                     }
-                    MundoBosque.Fondo = Mathf.Max(0f, Mathf.Round((-atras - 3.89f) * 10f) / 10f);
+                    MundoBosque.Guarda = ancho > 3.6f;
+                    MundoBosque.Fondo = MundoBosque.Guarda ? PlantaCasa.Explanada : Mathf.Max(0f, Mathf.Round((-atras - 3.89f) * 10f) / 10f);
                 }
             }
         }

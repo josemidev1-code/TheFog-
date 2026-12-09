@@ -7,8 +7,11 @@ namespace TheFog.Entorno
     /// Coordenadas de mundo en planta: Vector2(x, z). Coordenadas «locales» = del objeto CASA DE DANIEL (x hacia la puerta)
     /// o TORRE DE DANIEL. Si el constructor cambia una posición, hay que cambiarla también aquí.
     ///
-    /// La casa es el cuartel ampliado: la cabaña del pack alargada «Fondo» metros por detrás (tools/bosque_cuartel.py).
-    /// El frente no se ha movido; lo que estaba contra la pared del fondo (cama, mesilla) queda «Fondo» metros más atrás.
+    /// La casa es la CASA DEL GUARDA (hilo cabaña, 9/12/2026): planta casi cuadrada con salón, cocina, pasillo, dormitorio,
+    /// baño y despensa (modelo Edificios/Cabana_Guarda.fbx, hecho con tools/cabana_guarda.py). Sus medidas están en
+    /// «PlantaCasa», más abajo en este archivo. La pared de la puerta no se ha movido respecto a la cabaña de antes.
+    /// Una escena sin reconstruir sigue teniendo el cuartel alargado («Guarda» = false, «Fondo» = lo que se alargó):
+    /// BosqueJuego lo mide al empezar y los puntos «Local…» dan entonces los sitios de antes.
     /// </summary>
     public static class MundoBosque
     {
@@ -18,15 +21,33 @@ namespace TheFog.Entorno
         /// cuartel; ahora queda a 69 m en línea recta y a unos 80 andando.
         /// </summary>
         public static readonly Vector2 Torre = new Vector2(-58f, 0f);
-        public static readonly Vector2 Generador = new Vector2(12.62f, -3.74f);   // costado de la leñera
+        /// <summary>
+        /// El generador, en el costado de la leñera, a 1,7 m de la pared. Con la casa del guarda, más ancha, queda 1,55 m
+        /// más afuera que antes: (13.56, -2.44) en vez de (12.62, -3.74). Sale de las mismas cuentas que el constructor.
+        /// </summary>
+        public static Vector2 Generador
+        {
+            get
+            {
+                Vector2 frente = (-Casa).normalized, lado = new Vector2(frente.y, -frente.x);
+                return Casa + frente * 1.2f + lado * (Guarda ? 6.0f : 4.4f);
+            }
+        }
         public static readonly Vector2 Bidon = new Vector2(6.34f, 0.21f);         // junto a la furgoneta
         public static readonly Vector2 Furgoneta = new Vector2(7.14f, 2.84f);
 
         /// <summary>
-        /// Metros que se ha alargado la cabaña por detrás: 4 en el cuartel ampliado, 0 en la cabaña del pack.
-        /// BosqueJuego lo mide en la escena al empezar (una escena sin reconstruir sigue teniendo la cabaña corta).
+        /// ¿Es la casa del guarda (la de planta cuadrada)? BosqueJuego lo mide en la escena al empezar, por el ancho de la
+        /// estructura; el constructor lo fija al construir.
         /// </summary>
-        public static float Fondo = 7f;
+        public static bool Guarda = true;
+
+        /// <summary>
+        /// Metros que se alarga hacia atrás la explanada de la casa (y, en el cuartel de antes, lo que se alargó la cabaña
+        /// del pack: 7, o 0 en la cabaña corta). Con la casa del guarda vale «PlantaCasa.Explanada». BosqueJuego lo mide
+        /// en la escena al empezar. OJO: solo en el cuartel de antes significa «lo del fondo queda Fondo metros más atrás».
+        /// </summary>
+        public static float Fondo = PlantaCasa.Explanada;
 
         public static readonly Vector2[][] Senderos =
         {
@@ -88,12 +109,19 @@ namespace TheFog.Entorno
         }
 
         // Puntos en coordenadas locales de la casa.
-        public static Vector3 LocalDespertar { get { return new Vector3(-1.7f - Fondo, 0.15f, 1.1f); } }   // de pie junto a la cama
-        public static Vector3 LocalTele { get { return Fondo > 0.5f ? new Vector3(-1.10f, 1.15f, -2.00f) : new Vector3(-1.60f, 1.10f, -1.95f); } }   // sobre la cómoda de la sala (en la cabaña corta, sobre la encimera)
-        public static Vector3 LocalMesilla { get { return new Vector3(-1.93f - Fondo, 0.70f, 2.11f); } }   // el despertador
-        public static readonly Vector3 LocalBrasas = new Vector3(0.48f, 0.5f, 1.2f);
+        // Con la casa del guarda salen de PlantaCasa; con el cuartel de antes, de donde estaban.
+        public static Vector3 LocalDespertar { get { return Guarda ? PlantaCasa.Despertar : new Vector3(-1.7f - Fondo, 0.15f, 1.1f); } }   // de pie junto a la cama
+        public static Vector3 LocalTele { get { return Guarda ? PlantaCasa.Tele : Fondo > 0.5f ? new Vector3(-1.10f, 1.15f, -2.00f) : new Vector3(-1.60f, 1.10f, -1.95f); } }   // sobre la cómoda
+        public static Vector3 LocalMesilla { get { return Guarda ? PlantaCasa.Mesilla : new Vector3(-1.93f - Fondo, 0.70f, 2.11f); } }   // el despertador
+        public static Vector3 LocalBrasas { get { return Guarda ? PlantaCasa.Brasas : new Vector3(0.48f, 0.5f, 1.2f); } }
         public static readonly Vector3 LocalPuerta = new Vector3(1.96f, 1.1f, 0.06f);
-        public static Vector3 LocalBombilla { get { return new Vector3(Fondo > 0.5f ? -2.2f : 0f, 2.3f, 0f); } }
+        public static Vector3 LocalBombilla { get { return Guarda ? PlantaCasa.Bombilla : new Vector3(Fondo > 0.5f ? -2.2f : 0f, 2.3f, 0f); } }
+        /// <summary>Sobre el tejado, junto a la chimenea, y en el alero del lado contrario (para lo que anda por el tejado).</summary>
+        public static Vector3 LocalTejadoChimenea { get { return Guarda ? PlantaCasa.TejadoChimenea : new Vector3(-0.5f, 3.4f, 0.8f); } }
+        public static Vector3 LocalTejadoAlero { get { return Guarda ? PlantaCasa.TejadoAlero : new Vector3(1.8f, 2.9f, -1.2f); } }
+        /// <summary>Fuera, pegado a la pared del fondo (del lado del dormitorio), y monte adentro por detrás de la casa.</summary>
+        public static Vector3 LocalTrasCasa { get { return Guarda ? PlantaCasa.TrasCasa : new Vector3(-6f, 0.3f, 3f); } }
+        public static readonly Vector3 LocalMonteDetras = new Vector3(-20f, 0.3f, 12f);
         // Punto en coordenadas locales de la torre.
         public static readonly Vector3 LocalEmisora = new Vector3(0.58f, 18.65f, -2.85f);
 
@@ -102,6 +130,7 @@ namespace TheFog.Entorno
         {
             if (casa == null) return Vector2.Distance(new Vector2(p.x, p.z), Casa) < 3.5f;
             Vector3 l = casa.InverseTransformPoint(p);
+            if (Guarda) return PlantaCasa.Dentro(l);
             return l.x > -3.7f - Fondo && l.x < 2.05f && l.z > -2.5f && l.z < 2.5f && l.y > -0.5f && l.y < 3.6f;
         }
 
@@ -135,7 +164,7 @@ namespace TheFog.Entorno
         /// </summary>
         public static float DistanciaAExplanada(Vector2 p)
         {
-            Vector2 atras = Casa + Casa.normalized * Fondo;      // la puerta mira al cruce (0, 0): lo alargado va hacia el otro lado
+            Vector2 atras = Casa + Casa.normalized * Fondo;      // la puerta mira al cruce (0, 0): la casa se alarga hacia el otro lado
             return Mathf.Min(Vector2.Distance(p, MasCercano(p, Casa, atras)) - 6.5f, Vector2.Distance(p, Torre) - 9f);
         }
 
@@ -259,5 +288,107 @@ namespace TheFog.Entorno
             float t = ab.sqrMagnitude < 1e-6f ? 0f : Mathf.Clamp01(Vector2.Dot(p - a, ab) / ab.sqrMagnitude);
             return a + ab * t;
         }
+    }
+
+    /// <summary>
+    /// La planta de la casa del guarda (hilo cabaña, 9/12/2026), en coordenadas locales de «CASA DE DANIEL»: x hacia la
+    /// puerta, z de lado (z negativa = costado del generador y la leñera), y hacia arriba. Son las mismas medidas que
+    /// tools/cabana_guarda.py (el modelo) y Assets/Editor/Entorno/BosqueCabana.cs (los muebles): si cambia una, cambian
+    /// las tres.
+    ///
+    ///        z = +3,90 ┌───────────────────────┬───────────────────────┐
+    ///                  │                       │ estufa                │
+    ///                  │      DORMITORIO       │         SALÓN         │
+    ///                  │                       │                       │
+    ///        z = +0,20 ├───────────────┐  ╷    │                       │
+    ///                  │    PASILLO    └──┘                        puerta  →  porche, cruce de senderos
+    ///        z = -1,00 ├────────────┬──┐  ┌────┴────────┐
+    ///                  │            │  └──┘             ╵              │
+    ///                  │    BAÑO    │ DESPENSA │        COCINA         │
+    ///        z = -3,90 └────────────┴──────────┴───────────────────────┘
+    ///                x = -7,00   -4,60      -2,66                 x = +1,66
+    ///
+    /// Por dentro mide 8,66 × 7,80 m. Los cuartos de noche (dormitorio, pasillo, baño, despensa) tienen techo de tablas a
+    /// 2,60 m, con una trampilla al desván en el pasillo; salón y cocina están abiertos hasta el tejado (cumbrera a 4,55).
+    /// </summary>
+    public static class PlantaCasa
+    {
+        /// <summary>Caras interiores de los muros.</summary>
+        public const float XFrente = 1.66f, XFondo = -7.00f, ZLado = 3.90f;
+        /// <summary>Caras exteriores de los muros del fondo y de los costados (la de la puerta está en x = 2,02).</summary>
+        public const float XFondoFuera = -7.36f, ZFuera = 4.28f;
+        /// <summary>El tabique mayor (día | noche), de x = -2,72 a -2,60. El pasillo sale al salón por un hueco sin puerta.</summary>
+        public const float XTabique = -2.66f;
+        /// <summary>El pasillo, entre los tabiques z = -1,00 y z = +0,10.</summary>
+        public const float ZPasilloMin = -1.00f, ZPasilloMax = 0.10f, ZPasillo = -0.45f;
+        /// <summary>El tabique entre el baño y la despensa (x de -4,66 a -4,54).</summary>
+        public const float XBano = -4.60f;
+        /// <summary>El murete entre el salón y la cocina: del tabique mayor a x = -1,10, en z de -1,10 a -1,00.</summary>
+        public const float XMurete = -1.10f;
+        /// <summary>Centro (en x) de las puertas del dormitorio, de la despensa y del baño; miden 0,95 de ancho.</summary>
+        public const float XPuertaDormitorio = -3.375f, XPuertaDespensa = -3.625f, XPuertaBano = -5.775f;
+        public const float Suelo = -0.028f, Techo = 2.60f, Alero = 2.60f, Cumbrera = 4.55f;
+        /// <summary>Lo que se alarga hacia atrás la explanada llana y sin árboles (MundoBosque.Fondo).</summary>
+        public const float Explanada = 5.4f;
+
+        // ---- Sitios que usa el juego.
+        /// <summary>De pie junto a la cama, entre la cama y la mesilla.</summary>
+        public static readonly Vector3 Despertar = new Vector3(-5.70f, 0.15f, 2.35f);
+        /// <summary>La pantalla del televisor, sobre la cómoda, junto a la puerta de la calle.</summary>
+        public static readonly Vector3 Tele = new Vector3(1.35f, 1.15f, 1.40f);
+        /// <summary>El despertador, sobre la mesilla.</summary>
+        public static readonly Vector3 Mesilla = new Vector3(-6.70f, 0.70f, 2.50f);
+        /// <summary>La estufa (en el rincón del salón, contra el tabique mayor) y la boca, que mira al centro del salón.</summary>
+        public static readonly Vector3 Estufa = new Vector3(-2.02f, 0f, 3.32f);
+        public static readonly Vector3 Brasas = new Vector3(-1.70f, 0.5f, 3.00f);
+        /// <summary>De pie ante la boca de la estufa (donde se queda Fred si Daniel le abre).</summary>
+        public static readonly Vector3 AnteLaEstufa = new Vector3(-1.15f, 0f, 2.45f);
+        /// <summary>La bombilla del salón, entre las dos cerchas.</summary>
+        public static readonly Vector3 Bombilla = new Vector3(-0.47f, 2.3f, 1.20f);
+        public static readonly Vector3 Escritorio = new Vector3(1.265f, 0.76f, 2.75f);
+        public static readonly Vector3 TejadoChimenea = new Vector3(-2.0f, 3.4f, 2.9f);
+        public static readonly Vector3 TejadoAlero = new Vector3(1.6f, 3.1f, -3.4f);
+        public static readonly Vector3 TrasCasa = new Vector3(-8.4f, 0.3f, 3.0f);
+
+        public enum Cuarto { Fuera, Salon, Cocina, Pasillo, Dormitorio, Bano, Despensa }
+
+        /// <summary>¿De paredes adentro? (punto en coordenadas locales de la casa).</summary>
+        public static bool Dentro(Vector3 l)
+        {
+            return l.x > XFondo - 0.2f && l.x < 2.05f && l.z > -ZLado - 0.2f && l.z < ZLado + 0.2f && l.y > -0.5f && l.y < 4.7f;
+        }
+
+        /// <summary>En qué cuarto cae un punto (coordenadas locales de la casa).</summary>
+        public static Cuarto CuartoDe(Vector3 l)
+        {
+            if (!Dentro(l)) return Cuarto.Fuera;
+            if (l.x > XTabique) return l.z > ZPasilloMin - 0.05f ? Cuarto.Salon : Cuarto.Cocina;
+            if (l.z > ZPasilloMax + 0.05f) return Cuarto.Dormitorio;
+            if (l.z > ZPasilloMin - 0.05f) return Cuarto.Pasillo;
+            return l.x < XBano ? Cuarto.Bano : Cuarto.Despensa;
+        }
+
+        // ---- Recorridos a pie por dentro (x, z locales), para la prueba automática y para quien tenga que andar la casa.
+        /// <summary>Junto a la puerta de la calle, por dentro.</summary>
+        public static readonly Vector2 Entrada = new Vector2(0.90f, 0.06f);
+        /// <summary>En el paso de la puerta al pasillo, a la altura del murete.</summary>
+        public static readonly Vector2 Paso = new Vector2(-1.50f, -0.35f);
+        /// <summary>Del salón a la cama: el paso, el pasillo, la puerta del dormitorio (por su mitad libre) y el hueco entre la cama y la mesilla.</summary>
+        public static readonly Vector2[] DelSalonALaCama =
+        {
+            new Vector2(-1.50f, -0.35f), new Vector2(-3.42f, -0.45f), new Vector2(-3.42f, 0.95f), new Vector2(-5.65f, 2.30f),
+        };
+        /// <summary>De la cama al salón (lo mismo, al revés, hasta el paso).</summary>
+        public static readonly Vector2[] DeLaCamaAlSalon =
+        {
+            new Vector2(-3.42f, 0.95f), new Vector2(-3.42f, -0.45f), new Vector2(-1.50f, -0.35f),
+        };
+        /// <summary>
+        /// Dónde ponerse para la tele, el escritorio (la radio), la ventana del salón, el interruptor y la mesilla.
+        /// De la ventana al paso hay que rodear la mesa baja: se pasa por delante de la tele.
+        /// </summary>
+        public static readonly Vector2 AnteLaTele = new Vector2(-0.10f, 0.75f), AnteElEscritorio = new Vector2(0.50f, 2.10f),
+                                       AnteLaVentana = new Vector2(-0.30f, 3.00f), AnteElInterruptor = new Vector2(0.60f, 0.35f),
+                                       AnteLaMesilla = new Vector2(-5.75f, 2.40f);
     }
 }

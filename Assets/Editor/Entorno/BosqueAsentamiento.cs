@@ -12,6 +12,9 @@ namespace TheFog.EditorTools.Entorno
     /// la torre de vigilancia con la cabina de comunicaciones (claro del oeste) y el tendido de postes entre ambas.
     /// Casa, torre y muebles salen del mismo pack que el bosque (Elbolilloduro, CC0), así todo comparte estilo.
     ///
+    /// Desde el 9/12/2026 la casa es la CASA DEL GUARDA, de planta casi cuadrada (Edificios/Cabana_Guarda.fbx): se amuebla
+    /// en BosqueCabana.cs. Lo que sigue describe el cuartel de antes, que se sigue construyendo si falta ese modelo.
+    ///
     /// La casa es el CUARTEL: la misma cabaña de troncos del pack, alargada 7 m por detrás (Edificios/Cabana_Ampliada.fbx,
     /// hecha con tools/bosque_cuartel.py; mismas texturas). En la escena se sigue llamando «CASA DE DANIEL». Es a la vez
     /// la caseta donde empieza la partida y el cuartel al que Daniel vuelve desde la torre: un solo edificio, a 110 m de la
@@ -85,11 +88,17 @@ namespace TheFog.EditorTools.Entorno
             despejado.Clear(); derechos.Clear();
             AssetDatabase.DeleteAsset(CorregidosDir);
             // ---------------- Casa de Daniel: el cuartel ampliado (o la cabaña del pack, si falta el modelo alargado)
+            // Hilo cabaña, 9/12/2026: la casa del guarda (planta casi cuadrada, BosqueCabana.cs) si está su modelo.
+            bool guarda = Hay(GuardaFbx);
+            casaGuarda = guarda;
             bool ampliada = Hay(CuartelFbx);
             float f = ampliada ? FondoCuartel : 0f;   // lo que iba contra la pared del fondo queda f metros más atrás
-            var casa = Edificio(ampliada ? "Cabana_Ampliada" : "Cabana", "CASA DE DANIEL", root, CasaPos, 0.25f);
+            var casa = Edificio(guarda ? "Cabana_Guarda" : ampliada ? "Cabana_Ampliada" : "Cabana", "CASA DE DANIEL", root, CasaPos, 0.25f);
             casaGo = casa;
-            if (!ampliada) Debug.LogWarning("[Bosque] Falta " + CuartelFbx + " (tools/bosque_cuartel.py): se usa la cabaña corta.");
+            if (!guarda) Debug.LogWarning("[Bosque] Falta " + GuardaFbx + " (tools/cabana_guarda.py): se usa el cuartel de antes.");
+            if (!guarda && !ampliada) Debug.LogWarning("[Bosque] Falta " + CuartelFbx + " (tools/bosque_cuartel.py): se usa la cabaña corta.");
+            if (!guarda)
+            {
             // El pack trae la estufa de lado, con la boca hacia la pared de la puerta: va en la esquina, mirando a la habitación.
             Recolocar(casa, "oven_003", 45f, new Vector2(1.02f, 1.74f));
             // La silla suelta del pack se quita: las dos sillas se colocan más abajo, cada una mirando a lo suyo.
@@ -100,6 +109,7 @@ namespace TheFog.EditorTools.Entorno
             // Cama, mesilla y cómoda del pack: en su lugar van los muebles que hizo Josemi en Tripo (cama de hierro,
             // mesita con despertador y librería), colocados más abajo.
             foreach (var pieza in new[] { "Bed_003", "drawer_003", "drawer_d_003", "drawer_01_003" }) Quitar(casa, pieza);
+            }
             var puertaCasa = casa.transform.Cast<Transform>().First(t => t.name.StartsWith("Door"));
             Vector3 frente = Vector3.ProjectOnPlane(Limites(puertaCasa.gameObject).center - Limites(casa).center, Vector3.up).normalized;
             Vector3 quiero = new Vector3(-CasaPos.x, 0f, -CasaPos.y).normalized; // la puerta mira al cruce de senderos
@@ -109,6 +119,10 @@ namespace TheFog.EditorTools.Entorno
             // Josemi, 9/12/2026: la hoja del pack tiene la manilla pintada y cuatro huecos por cristales. Se cambia por la
             // puerta de tablas (BosquePuertas); si falta su modelo, se cuelga la del pack como hasta ahora.
             if (!BosquePuertas.Colgar(casa, puertaCasa, 90f, true)) Puerta(casa, puertaCasa, 90f, true);
+            if (guarda) InteriorDelGuarda(casa, quiero);
+            else
+            {   // ======== El cuartel de antes (sin sangrar, para no mover sus líneas): hasta el cierre de más abajo.
+            fredDentroLocal = new Vector3(0.35f, SueloCasa, 0.62f); estufaLocal = new Vector3(1.02f, SueloCasa, 1.74f);
             // Una sola bombilla, sobre la mesa: el rincón de dormir del fondo queda en penumbra.
             // 5/12/2026 (aspecto tipo MOLDRISE): menos alcance y algo más de fuerza, un charco de luz y rincones oscuros.
             var lInterior = Luz("Luz interior", casa.transform, casa.transform.TransformPoint(new Vector3(ampliada ? -2.2f : 0f, 2.3f, 0f)),
@@ -238,8 +252,7 @@ namespace TheFog.EditorTools.Entorno
             // nada suyo (relevo del 25/11/2026). El modelo del detector sigue en Tripo/detector para entonces.
             var carta = Encima(EdifDir + "Prop_Documents.fbx", dentro, casa, new Vector3(0.05f, 1.6f, -1.82f), 15f, "Carta de incorporacion");
             Tumbar(carta); // el modelo viene de canto; va tumbado sobre el escritorio
-            Nota(carta, "leer la carta", "Carta de incorporación",
-                "SERVICIO FORESTAL · COMARCA DE VALDARA\n\nSe comunica a D. Daniel su incorporación como guarda forestal y vigilante del Puesto Forestal 03, monte de Valdara, con efectos del jueves 12 de noviembre de 1987, a las 06:00 horas.\n\nCon la plaza se le cede el uso del cuartel del guarda y de la torre de control.\n\nEl servicio de vigilancia se presta por cuenta de la contrata de la mina.\n\nAl margen, a lápiz, con tu letra:\n«Primer trabajo. No lo estropees.»", false);
+            Nota(carta, BosqueGuion.RotCartaIncorporacion, BosqueGuion.TituloCartaIncorporacion, BosqueGuion.TextoCartaIncorporacion, false);
             // Modelos de Josemi que aún pueden no existir (diario, walkie, mapa, interruptor, cuadro, bombilla, aplique).
             Physics.SyncTransforms();
             Opcionales(dentro, casa, lInterior, lPorche, quiero, ampliada ? -2.2f : 0f);
@@ -266,15 +279,18 @@ namespace TheFog.EditorTools.Entorno
             Dentro(EdifDir + "Prop_Matches.fbx", dentro, casa, new Vector3(-1.2f + kx, enc, -1.62f), 25f, false);
             Dentro(EdifDir + "Prop_frying_pan.fbx", dentro, casa, new Vector3(-0.66f + kx, gas, -1.9f), 35f, false);
             Dentro(EdifDir + "Prop_tray.fbx", dentro, casa, new Vector3(1.58f, SueloCasa, -2.08f), 0f, false); // el cubo, en el rincón
-            Nota(Dentro(EdifDir + "Prop_calendar.fbx", dentro, casa, new Vector3(-3.52f - f, ampliada ? 1.45f : 1.32f, ampliada ? 0.1f : 0.08f), 0f, false), "mirar el calendario", "Calendario",
-                "Las últimas noches están tachadas. La de hoy, todavía no.", true);
-            Nota(Dentro(EdifDir + "Prop_Photos.fbx", dentro, casa, new Vector3(-3.52f - f, 1.55f, 1.25f), 0f, false), "mirar la foto", "Fotografía",
-                "Mina de Valdara. Nueve hombres en la bocamina, con los cascos en la mano. El abuelo es el segundo por la izquierda.\n\nDetrás, a lápiz:\n«Galería vieja. El último día que bajamos todos.»", false);
+            Nota(Dentro(EdifDir + "Prop_calendar.fbx", dentro, casa, new Vector3(-3.52f - f, ampliada ? 1.45f : 1.32f, ampliada ? 0.1f : 0.08f), 0f, false),
+                BosqueGuion.RotCalendario, BosqueGuion.TituloCalendario, BosqueGuion.TextoCalendario, true);
+            Nota(Dentro(EdifDir + "Prop_Photos.fbx", dentro, casa, new Vector3(-3.52f - f, 1.55f, 1.25f), 0f, false),
+                BosqueGuion.RotFotoMina, BosqueGuion.TituloFotoMina, BosqueGuion.TextoFotoMina, false);
+            }   // ======== fin del cuartel de antes
 
             // Alrededor de la casa: leña, pozo, carro, coche, herramientas.
             Vector3 lado = Vector3.Cross(Vector3.up, quiero);
             var alrededor = Group(root, "Alrededor de la casa");
-            Prop(TripoDir + "lena/lena.gltf", alrededor, En(CasaPos, quiero, lado, -1.5f, 5.6f), Yaw(quiero) + 90f, 1f, true, 1.6f);
+            // Con la casa del guarda, 1,55 m más ancha por cada lado, lo del costado del generador se corre eso hacia fuera.
+            float masAncha = guarda ? MasAncha : 0f;
+            Prop(TripoDir + "lena/lena.gltf", alrededor, En(CasaPos, quiero, lado, -1.5f, 5.6f + masAncha), Yaw(quiero) + 90f, 1f, true, 1.6f);
             Prop(TripoDir + "pozo/pozo.gltf", alrededor, En(CasaPos, quiero, lado, 8.5f, -8.5f), 20f, 1f, true, 2f);
             Prop(TripoDir + "carro/carro.gltf", alrededor, En(CasaPos, quiero, lado, -3f, -8.5f), Yaw(quiero) + 70f, 1f, true, 2.5f);
             Nota(Prop(EdifDir + "Coche.fbx", alrededor, En(CasaPos, quiero, lado, 9.5f, 6.5f), Yaw(quiero) + 160f, 1f, true, 3f), "mirar la furgoneta", "",
@@ -284,7 +300,7 @@ namespace TheFog.EditorTools.Entorno
             if (bidon != null) { bidon.name = "Garrafa de combustible"; Usable<Recogible>(bidon, BosqueGuion.RotBidon).clave = "garrafa"; }
             // La pala, apoyada en la pared del lado de la leñera (inclinada hasta tocar los troncos).
             {
-                var pala = Prop(EdifDir + "Prop_Shovel.fbx", alrededor, En(CasaPos, quiero, lado, 0.6f, 2.72f + 0.27f), 0f, 1f, false, 0.3f);
+                var pala = Prop(EdifDir + "Prop_Shovel.fbx", alrededor, En(CasaPos, quiero, lado, 0.6f, 2.72f + masAncha + 0.27f), 0f, 1f, false, 0.3f);
                 if (pala != null) pala.transform.rotation = Quaternion.AngleAxis(15f, casa.transform.right) * Quaternion.Euler(0f, casa.transform.eulerAngles.y + 90f, 0f);
             }
             Prop(EdifDir + "Prop_Box.fbx", alrededor, En(CasaPos, quiero, lado, 4.5f, -2.6f), 15f, 1f, true, 0.5f);
@@ -339,7 +355,7 @@ namespace TheFog.EditorTools.Entorno
             // Generador de la casa del guarda, en el costado de la leñera: da corriente a la casa, al sendero y a la torre.
             // Es el modelo de Josemi (el generador anterior sigue en Tripo/generador por si se quiere volver).
             var gen = Group(root, "Generador");
-            Vector2 g = En(CasaPos, quiero, lado, 1.2f, 4.4f);                       // mundo ≈ (12.62, -3.74), a 1,7 m de la pared
+            Vector2 g = En(CasaPos, quiero, lado, 1.2f, 4.4f + masAncha);            // MundoBosque.Generador: a 1,7 m de la pared
             generadorGo = Prop(TripoDir + "generador_daniel/generador_daniel.gltf", gen, g, Yaw(quiero) + 20f, 1.3f, true, 1.2f);
             if (generadorGo == null)
             {   // sin el modelo no se pone otro: queda un punto usable e invisible para que la partida se pueda acabar
@@ -349,7 +365,7 @@ namespace TheFog.EditorTools.Entorno
                 var caja = generadorGo.AddComponent<BoxCollider>(); caja.center = new Vector3(0f, 0.4f, 0f); caja.size = Vector3.one * 0.8f;
             }
             taken.Add(new Vector3(g.x, g.y, 3f));
-            Prop(EdifDir + "Prop_toolbox.fbx", gen, En(CasaPos, quiero, lado, 0.5f, 5.0f), 12f, 1f, false, 0.3f);
+            Prop(EdifDir + "Prop_toolbox.fbx", gen, En(CasaPos, quiero, lado, 0.5f, 5.0f + masAncha), 12f, 1f, false, 0.3f);
             var lGen = Luz("Luz generador", gen, Suelo(g, 0f) + Vector3.up * 1.6f, new Color(1f, 0.75f, 0.45f), 3f, 7f, false);
             var deCasa = lucesGenerador.ToArray();                                   // Luz interior, Luz porche (las dos únicas apuntadas hasta aquí)
             lCabina.gameObject.AddComponent<LuzParpadeo>().cantidad = 0.08f;
@@ -404,12 +420,18 @@ namespace TheFog.EditorTools.Entorno
         /// (hueco de la puerta en z de -0,43 a 0,55, ventanas en z de ±1,13 a ±2,11); la fachada del generador tiene la cara
         /// exterior en z ≈ -2,73. Por eso lo de dentro va en x = 1,58, el aplique en x = 2,10 y el cuadro en z = -2,80.
         /// </summary>
-        static void Opcionales(Transform dentro, GameObject casa, Light lInterior, Light lPorche, Vector3 quiero, float xBombilla)
+        /// <remarks>
+        /// Hilo cabaña, 9/12/2026: lo que ha cambiado de sitio con la casa del guarda (diario y walkie sobre el escritorio,
+        /// con el giro del escritorio; el cuadro en el costado, más afuera; la bombilla en el salón) llega por parámetro.
+        /// Sin ellos, todo va donde iba en el cuartel de antes.
+        /// </remarks>
+        static void Opcionales(Transform dentro, GameObject casa, Light lInterior, Light lPorche, Vector3 quiero, float xBombilla,
+            Vector3? diario = null, Vector3? walkie = null, float giroEscritorio = 0f, Vector3? cuadro = null, float zBombilla = 0f)
         {
             if (Hay(Tripo("diario")))        // sobre el escritorio
-                Accion(Encima(Tripo("diario"), dentro, casa, new Vector3(0.62f, 1.6f, -1.68f), 20f, "Diario"), BosqueGuion.RotDiario, "diario");
+                Accion(Encima(Tripo("diario"), dentro, casa, diario ?? new Vector3(0.62f, 1.6f, -1.68f), 20f + giroEscritorio, "Diario"), BosqueGuion.RotDiario, "diario");
             if (Hay(Tripo("walkie")))        // sobre el escritorio
-                Accion(Encima(Tripo("walkie"), dentro, casa, new Vector3(1.08f, 1.6f, -1.66f), 60f, "Walkie"), BosqueGuion.RotWalkie, "walkie");
+                Accion(Encima(Tripo("walkie"), dentro, casa, walkie ?? new Vector3(1.08f, 1.6f, -1.66f), 60f + giroEscritorio, "Walkie"), BosqueGuion.RotWalkie, "walkie");
             if (Hay(Tripo("mapa")))
             {   // pared de la puerta, por dentro, entre la puerta y la ventana
                 var mapa = Dentro(Tripo("mapa"), dentro, casa, new Vector3(1.58f, 1.45f, -0.79f), 0f, false);
@@ -427,13 +449,13 @@ namespace TheFog.EditorTools.Entorno
             }
             if (Hay(Tripo("cuadro_electrico")))
             {   // fachada lateral, por fuera, sobre el generador
-                var cuadro = Dentro(Tripo("cuadro_electrico"), dentro, casa, new Vector3(1.2f, 1.35f, -2.80f), -90f, false);
-                cuadro.name = "Cuadro electrico";
-                Accion(cuadro, BosqueGuion.RotCuadro, "cuadro");
+                var cuadroGo = Dentro(Tripo("cuadro_electrico"), dentro, casa, cuadro ?? new Vector3(1.2f, 1.35f, -2.80f), -90f, false);
+                cuadroGo.name = "Cuadro electrico";
+                Accion(cuadroGo, BosqueGuion.RotCuadro, "cuadro");
             }
             if (Hay(Tripo("bombilla")))
             {   // colgada sobre la mesa de la estancia: la luz de dentro sale de ella
-                var bombilla = Dentro(Tripo("bombilla"), dentro, casa, new Vector3(xBombilla, 2.05f, 0f), 0f, false);
+                var bombilla = Dentro(Tripo("bombilla"), dentro, casa, new Vector3(xBombilla, 2.05f, zBombilla), 0f, false);
                 bombilla.name = "Bombilla";
                 if (lInterior != null) lInterior.transform.position = Limites(bombilla).center;
             }
@@ -566,8 +588,9 @@ namespace TheFog.EditorTools.Entorno
                 if (Physics.Raycast(p + Vector3.up * 1.5f, Vector3.down, out h, 5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) p.y = h.point.y;
                 salida[i] = Referencia(refs, "Fred salida " + (i + 1), p, Quaternion.identity);
             }
-            Vector3 anteLaEstufa = casa.transform.TransformPoint(new Vector3(0.35f, SueloCasa, 0.62f));
-            Vector3 haciaLaEstufa = Vector3.ProjectOnPlane(casa.transform.TransformPoint(new Vector3(1.02f, SueloCasa, 1.74f)) - anteLaEstufa, Vector3.up);
+            // (Los dos sitios los fija quien amuebla la casa: en la del guarda la estufa está en otro rincón.)
+            Vector3 anteLaEstufa = casa.transform.TransformPoint(fredDentroLocal);
+            Vector3 haciaLaEstufa = Vector3.ProjectOnPlane(casa.transform.TransformPoint(estufaLocal) - anteLaEstufa, Vector3.up);
             var tDentro = Referencia(refs, "Fred dentro", anteLaEstufa, Quaternion.LookRotation(haciaLaEstufa));
 
             // Donde se le ve por la cámara 03: en la pista, de cara al cruce, a unos 8 m de la cámara. Más lejos, con la

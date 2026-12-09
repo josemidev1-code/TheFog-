@@ -1,6 +1,6 @@
 {
  "version": 1,
- "nota": "Hilo cabaña. Escritorio de la cabaña (CARTAS_SOFIA.md) y cosas de Daniel (PASADO_DANIEL.md), rama claude/guion. El texto de las cartas está copiado tal cual del guion (los saltos de línea dentro de un párrafo eran del markdown); ~~así~~ = tachado. local = coordenadas locales de la cabaña (las del constructor); fondo = se le resta MundoBosque.Fondo a x; apoyar = se deja caer hasta la primera superficie. Condición especial @corriente: hay corriente en la cabaña. La posdata (CARTAS_SOFIA §5) no es de este hilo: solo se ponen las banderas.",
+ "nota": "Hilo cabaña. Escritorio de la cabaña (CARTAS_SOFIA.md) y cosas de Daniel (PASADO_DANIEL.md), rama claude/guion. El texto de las cartas está copiado tal cual del guion (los saltos de línea dentro de un párrafo eran del markdown); ~~así~~ = tachado. local = coordenadas locales de la casa (las del constructor; desde el 9/12/2026, la casa del guarda: planta en MundoBosque.cs, clase PlantaCasa); fondo = se le resta MundoBosque.Fondo a x (solo valía para el cuartel de antes: ahora todo va en falso); apoyar = se deja caer hasta la primera superficie. Condición especial @corriente: hay corriente en la cabaña. La posdata (CARTAS_SOFIA §5) no es de este hilo: solo se ponen las banderas.",
  "cartas": [
   {
    "id": "carta_sofia_1",
@@ -52,9 +52,9 @@
    "clave": "lata",
    "rotulo": "rotulo_lata",
    "local": [
-    0.85,
+    1.365,
     1.6,
-    -2.05
+    3.35
    ],
    "caja": [
     0.22,
@@ -167,14 +167,14 @@
    "clave": "libreta",
    "rotulo": "rotulo_libreta",
    "local": [
-    0.3,
+    1.035,
     1.6,
-    -1.72
+    2.8
    ],
    "caja": [
-    0.2,
+    0.25,
     0.05,
-    0.25
+    0.2
    ],
    "fondo": false,
    "apoyar": true,
@@ -199,14 +199,14 @@
    "clave": "sobre",
    "rotulo": "rotulo_sobre",
    "local": [
-    0.62,
+    1.515,
     1.6,
-    -2.2
+    3.12
    ],
    "caja": [
-    0.17,
+    0.05,
     0.13,
-    0.05
+    0.17
    ],
    "fondo": false,
    "apoyar": true,
@@ -256,14 +256,14 @@
    "clave": "casete",
    "rotulo": "rotulo_casete",
    "local": [
-    0.18,
+    1.295,
     1.6,
-    -1.98
+    2.68
    ],
    "caja": [
-    0.12,
+    0.09,
     0.04,
-    0.09
+    0.12
    ],
    "fondo": false,
    "apoyar": true,
@@ -306,9 +306,9 @@
    "clave": "petate",
    "rotulo": "rotulo_petate",
    "local": [
-    1.3,
+    1.38,
     0.6,
-    0.9
+    -1.05
    ],
    "caja": [
     0.35,
@@ -340,14 +340,14 @@
    "clave": "postales",
    "rotulo": "rotulo_postales",
    "local": [
-    0.5,
+    0.87,
     0.62,
-    -1.6
+    3.15
    ],
    "caja": [
-    0.35,
+    0.06,
     0.1,
-    0.06
+    0.35
    ],
    "fondo": false,
    "apoyar": false,
@@ -375,16 +375,16 @@
    "clave": "manual",
    "rotulo": "rotulo_manual",
    "local": [
-    -3.02,
+    -3.13,
     1.0,
-    -0.75
+    2.4
    ],
    "caja": [
-    0.08,
+    0.18,
     0.25,
-    0.18
+    0.08
    ],
-   "fondo": true,
+   "fondo": false,
    "apoyar": false,
    "requiere": "",
    "sinPunto": false,
@@ -409,16 +409,16 @@
    "clave": "cartilla",
    "rotulo": "rotulo_cartilla",
    "local": [
-    -3.3,
-    0.9,
-    0.08
+    -6.68,
+    1.3,
+    0.72
    ],
    "caja": [
     0.15,
     0.05,
     0.12
    ],
-   "fondo": true,
+   "fondo": false,
    "apoyar": true,
    "requiere": "",
    "sinPunto": false,
@@ -443,9 +443,9 @@
    "clave": "postal_madre",
    "rotulo": "rotulo_postal_madre",
    "local": [
-    -0.05,
+    -1.0,
     1.45,
-    2.2
+    3.87
    ],
    "caja": [
     0.15,
@@ -478,16 +478,16 @@
    "clave": "cartera",
    "rotulo": "rotulo_cartera",
    "local": [
-    -2.05,
+    -6.62,
     0.9,
-    1.98
+    2.74
    ],
    "caja": [
     0.11,
     0.03,
     0.09
    ],
-   "fondo": true,
+   "fondo": false,
    "apoyar": true,
    "requiere": "",
    "sinPunto": false,
@@ -512,9 +512,9 @@
    "clave": "titulo",
    "rotulo": "rotulo_titulo",
    "local": [
-    -4.7,
+    -5.6,
     2.2,
-    2.02
+    0.45
    ],
    "caja": [
     0.6,
@@ -523,7 +523,7 @@
    ],
    "fondo": false,
    "apoyar": true,
-   "requiere": "Comoda",
+   "requiere": "Armario",
    "sinPunto": false,
    "titulo": "",
    "imagen": "",
@@ -546,16 +546,16 @@
    "clave": "maleta",
    "rotulo": "rotulo_maleta",
    "local": [
-    -2.2,
+    -4.75,
     0.12,
-    0.8
+    3.45
    ],
    "caja": [
     0.3,
     0.22,
     0.55
    ],
-   "fondo": true,
+   "fondo": false,
    "apoyar": false,
    "requiere": "",
    "sinPunto": false,
@@ -580,16 +580,16 @@
    "clave": "despertador",
    "rotulo": "rotulo_despertador",
    "local": [
-    -1.93,
+    -6.72,
     0.7,
-    2.11
+    2.5
    ],
    "caja": [
-    0.12,
+    0.1,
     0.14,
-    0.1
+    0.12
    ],
-   "fondo": true,
+   "fondo": false,
    "apoyar": false,
    "requiere": "",
    "sinPunto": false,

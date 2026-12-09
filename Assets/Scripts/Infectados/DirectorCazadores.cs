@@ -368,8 +368,9 @@ namespace TheFog.Infectados
 
         /// <summary>Puntos de la cabaña (coordenadas locales de «CASA DE DANIEL», las de MundoBosque.LocalPuerta, por fuera).</summary>
         static readonly Vector3 LocalFueraPuerta = new Vector3(2.6f, 0.45f, 0.06f);
-        static readonly Vector3 LocalTejadoChimenea = new Vector3(-0.5f, 3.4f, 0.8f);
-        static readonly Vector3 LocalTejadoAlero = new Vector3(1.8f, 2.9f, -1.2f);
+        // Hilo cabaña, 9/12/2026: el tejado y la trasera dependen de qué casa haya en la escena; salen de MundoBosque.
+        static Vector3 LocalTejadoChimenea { get { return TheFog.Entorno.MundoBosque.LocalTejadoChimenea; } }
+        static Vector3 LocalTejadoAlero { get { return TheFog.Entorno.MundoBosque.LocalTejadoAlero; } }
 
         Transform Casa()
         {
@@ -414,7 +415,7 @@ namespace TheFog.Infectados
             // noche_generador: si hay algo fuera, se oye alejarse por detrás de la leñera. Nada más.
             if (plan == null || !plan.HayCruce || plan.ocasion != Ocasion.Generador) return;
             var casa = Casa();
-            if (casa != null) Secuencia(Apoyos(casa.TransformPoint(new Vector3(-6f, 0.3f, 3f)), casa.TransformPoint(new Vector3(-20f, 0.3f, 12f)), 3, 0.6f));
+            if (casa != null) Secuencia(Apoyos(casa.TransformPoint(TheFog.Entorno.MundoBosque.LocalTrasCasa), casa.TransformPoint(TheFog.Entorno.MundoBosque.LocalMonteDetras), 3, 0.6f));
         }
 
         void AlMostrarCarta(CartaDatos c)

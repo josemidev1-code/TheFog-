@@ -116,7 +116,16 @@ namespace TheFog.EditorTools.Entorno
             var hut = todos.FirstOrDefault(t => t.name == "hut" && t.parent != null && t.parent.name == "CASA DE DANIEL");
             var mfHut = hut != null ? hut.GetComponent<MeshFilter>() : null;
             float largo = mfHut != null && mfHut.sharedMesh != null ? Mathf.Max(mfHut.sharedMesh.bounds.size.x, mfHut.sharedMesh.bounds.size.z) : 0f;
-            Linea(largo > 10f, "Cuartel ampliado (la cabaña mide " + largo.ToString("0.0") + " m de fondo)", "es la cabaña corta: falta Edificios/Cabana_Ampliada.fbx (tools/bosque_cuartel.py) o reconstruir (menú 2)");
+            // Hilo cabaña, 9/12/2026: la casa es la del guarda, de planta casi cuadrada (11,4 × 8,6 m con el porche; el
+            // cuartel de antes medía 12,9 × 5,5). Se mide la estructura: de sus tres medidas, la segunda es el ancho.
+            var medidas = mfHut != null && mfHut.sharedMesh != null
+                ? new[] { mfHut.sharedMesh.bounds.size.x, mfHut.sharedMesh.bounds.size.y, mfHut.sharedMesh.bounds.size.z }.OrderByDescending(v => v).ToArray()
+                : new[] { 0f, 0f, 0f };
+            bool esGuarda = medidas[1] > 7f;
+            Linea(esGuarda, "Casa del guarda (" + medidas[0].ToString("0.0") + " × " + medidas[1].ToString("0.0") + " m con el porche)",
+                largo > 10f ? "es el cuartel alargado de antes: falta Edificios/Cabana_Guarda.fbx (tools/cabana_guarda.py) o reconstruir (menú 2)"
+                            : "es la cabaña corta: falta Edificios/Cabana_Guarda.fbx (tools/cabana_guarda.py) o reconstruir (menú 2)");
+            if (esGuarda && casaT != null) CasaDelGuarda(todos, casaT);
             Objeto(todos, "Mesa");
             ConAccionable(todos, "Interruptor", "interruptor");
             var mon = todos.Select(t => t.GetComponent<MonitorCamaras>()).FirstOrDefault(m => m != null);
@@ -240,6 +249,81 @@ namespace TheFog.EditorTools.Entorno
             sb.AppendLine(faltan == 0 ? "RESULTADO: todo lo necesario está." : "RESULTADO: faltan " + faltan + " cosas (líneas FALTA).");
             if (faltan == 0) Debug.Log(sb.ToString()); else Debug.LogWarning(sb.ToString());
             sb = null;
+        }
+
+        /// <summary>
+        /// La casa del guarda por dentro (hilo cabaña, 9/12/2026): que estén sus piezas, las luces de cada cuarto y los
+        /// muebles, y que Daniel quepa en los sitios donde lo pone el juego y pueda andar de la puerta a la cama sin
+        /// tropezar con un mueble. Los sitios y recorridos son los de MundoBosque.cs (PlantaCasa), los mismos de la prueba
+        /// automática: si aquí sale un estorbo, la prueba se atascará en ese punto.
+        /// </summary>
+        static void CasaDelGuarda(Transform[] todos, Transform casa)
+        {
+            foreach (var pieza in new[] { "Tabiques", "Techo", "oven_003" })
+                Linea(casa.Find(pieza) != null, "Casa del guarda: pieza «" + pieza + "»", "no está en el modelo (volver a generar Cabana_Guarda.fbx)");
+            foreach (var luz in new[] { "Luz cocina", "Luz dormitorio", "Luz bano", "Luz pasillo" })
+            {
+                var t = casa.Find(luz);
+                Linea(t != null && t.GetComponent<LuzSigue>() != null && t.GetComponent<LuzSigue>().maestra != null, luz + " (sigue a la bombilla del salón)", "no está o no sigue a ninguna");
+            }
+            foreach (var mueble in new[] { "Cocina", "Cocina de gas", "Comoda", "Estanteria de la despensa" })
+                Linea(todos.Any(t => t.name == mueble && t.IsChildOf(casa)), mueble, "no está en la casa");
+            var psx = new[] { "Sofa", "Mesa baja", "Escritorio", "Silla del escritorio", "Radiador", "Nevera", "Cama", "Mesilla", "Armario", "Libreria",
+                              "Banera", "Retrete", "Lavabo", "Espejo", "Puerta del dormitorio", "Puerta del bano", "Puerta de la despensa" };
+            var faltanPsx = psx.Where(m => !todos.Any(t => t.name == m && t.IsChildOf(casa))).ToArray();
+            Opcional(faltanPsx.Length == 0, "Muebles del pack PSX (" + psx.Length + ")", "faltan " + string.Join(", ", faltanPsx) + " (el pack no va en el repositorio: Assets/Models/Retro/PSXInterior)");
+
+            Physics.SyncTransforms();
+            var sitios = new (string, Vector2)[]
+            {
+                ("donde despierta", new Vector2(PlantaCasa.Despertar.x, PlantaCasa.Despertar.z)), ("la entrada", PlantaCasa.Entrada), ("el paso al pasillo", PlantaCasa.Paso),
+                ("ante la tele", PlantaCasa.AnteLaTele), ("ante el escritorio", PlantaCasa.AnteElEscritorio), ("ante la ventana", PlantaCasa.AnteLaVentana),
+                ("ante el interruptor", PlantaCasa.AnteElInterruptor), ("ante la mesilla", PlantaCasa.AnteLaMesilla),
+                ("ante la estufa (Fred)", new Vector2(PlantaCasa.AnteLaEstufa.x, PlantaCasa.AnteLaEstufa.z)), ("tras cruzar la puerta", new Vector2(1.05f, -0.3f)),
+            };
+            var ocupados = new List<string>();
+            foreach (var (nombre, p) in sitios)
+            {
+                string estorbo = Estorbo(casa, p);
+                if (estorbo != null) ocupados.Add(nombre + " (" + estorbo + ")");
+            }
+            Linea(ocupados.Count == 0, "Daniel cabe en los " + sitios.Length + " sitios de la casa donde lo pone el juego o la prueba", "ocupados: " + string.Join("; ", ocupados));
+
+            var recorridos = new (string, Vector2[])[]
+            {
+                ("de la entrada al paso", new[] { PlantaCasa.Entrada, PlantaCasa.Paso }),
+                ("del salón a la cama", PlantaCasa.DelSalonALaCama),
+                ("de donde despierta al salón", new[] { new Vector2(PlantaCasa.Despertar.x, PlantaCasa.Despertar.z) }.Concat(PlantaCasa.DeLaCamaAlSalon).ToArray()),
+                ("del paso a la tele, la ventana y el escritorio", new[] { PlantaCasa.Paso, PlantaCasa.AnteLaTele, PlantaCasa.AnteLaVentana, PlantaCasa.AnteLaTele, PlantaCasa.AnteElEscritorio }),
+                ("del paso al interruptor", new[] { PlantaCasa.Paso, PlantaCasa.AnteElInterruptor }),
+            };
+            foreach (var (nombre, ruta) in recorridos)
+            {
+                string tropieza = null;
+                for (int i = 0; i < ruta.Length - 1 && tropieza == null; i++)
+                {
+                    int pasos = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(ruta[i], ruta[i + 1]) / 0.2f));
+                    for (int k = 0; k <= pasos && tropieza == null; k++)
+                    {
+                        Vector2 p = Vector2.Lerp(ruta[i], ruta[i + 1], k / (float)pasos);
+                        string estorbo = Estorbo(casa, p);
+                        if (estorbo != null) tropieza = estorbo + " en (" + p.x.ToString("0.00") + ", " + p.y.ToString("0.00") + ")";
+                    }
+                }
+                Linea(tropieza == null, "Recorrido libre: " + nombre, "tropieza con " + tropieza + " (coordenadas locales de la casa)");
+            }
+        }
+
+        /// <summary>Lo que estorba a Daniel de pie en un punto de la casa (x, z locales): el nombre del primer collider, o null si cabe.</summary>
+        static string Estorbo(Transform casa, Vector2 p)
+        {
+            Vector3 abajo = casa.TransformPoint(new Vector3(p.x, 0.40f, p.y)), arriba = casa.TransformPoint(new Vector3(p.x, 1.55f, p.y));
+            foreach (var c in Physics.OverlapCapsule(abajo, arriba, 0.3f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                if (c == null || c is CharacterController || c.GetComponentInParent<CharacterController>() != null) continue;
+                return c.transform.parent != null && c.transform.parent != casa && c.name.Length < 12 ? c.transform.parent.name + "/" + c.name : c.name;
+            }
+            return null;
         }
 
         static Transform Buscar(IEnumerable<Transform> todos, string nombre) => todos.FirstOrDefault(t => t.name == nombre);

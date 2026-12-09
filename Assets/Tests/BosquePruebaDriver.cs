@@ -326,6 +326,23 @@ namespace TheFog.EditorTools
         }
 
         Vector3 EnCasa(float x, float z) { return casa.TransformPoint(new Vector3(x, 0.2f, z)); }
+        // Hilo cabaña, 9/12/2026: por dentro de la casa del guarda se anda con los sitios y recorridos de PlantaCasa.
+        Vector3 EnCasa(Vector2 p) { return EnCasa(p.x, p.y); }
+        Vector3[] PorCasa(Vector2[] recorrido, params Vector2[] luego)
+        {
+            var r = new Vector3[recorrido.Length + luego.Length];
+            for (int i = 0; i < recorrido.Length; i++) r[i] = EnCasa(recorrido[i]);
+            for (int i = 0; i < luego.Length; i++) r[recorrido.Length + i] = EnCasa(luego[i]);
+            return r;
+        }
+        /// <summary>A la puerta de la calle, por dentro, desde el cuarto donde esté Daniel (de noche puede llamar alguien estando él en la cama).</summary>
+        Vector3[] HastaLaEntrada()
+        {
+            var cuarto = PlantaCasa.CuartoDe(casa.InverseTransformPoint(juego.transform.position + Vector3.up * 0.5f));
+            if (cuarto == PlantaCasa.Cuarto.Dormitorio) return PorCasa(PlantaCasa.DeLaCamaAlSalon, PlantaCasa.Entrada);
+            if (cuarto == PlantaCasa.Cuarto.Pasillo) return PorCasa(new[] { PlantaCasa.Paso }, PlantaCasa.Entrada);
+            return new[] { EnCasa(PlantaCasa.Entrada) };
+        }
         Vector3 EnTorre(float x, float y, float z) { return torre.TransformPoint(new Vector3(x, y, z)); }
 
         /// <summary>Anda hasta un punto con la W, mirando hacia él. correr = con Mayús. Si no avanza en 5 s, lo apunta como fallo.</summary>
@@ -473,7 +490,7 @@ namespace TheFog.EditorTools
             yield return Pulsar(Key.T); yield return Esperar(0.6f);
 
             // La tele: se mira con E y se deja de mirar con E. El informativo sigue de fondo.
-            yield return IrA(EnCasa(-1.5f, -0.5f), "delante de la tele");
+            yield return IrA(EnCasa(PlantaCasa.AnteLaTele), "delante de la tele");
             yield return Usar(Unico<Accionable>(a => a.clave == "tele"), "la tele", BosqueGuion.RotTeleMirar);
             yield return Esperar(3f);
             yield return Foto("06_tele");
@@ -483,7 +500,7 @@ namespace TheFog.EditorTools
             yield return Foto("07_noticia_explosion");
             yield return Hasta(() => informe.subtitulos.Any(s => s.Contains("cerrada temporalmente")), 40f, "el informativo dice que la mina queda cerrada temporalmente");
             yield return Hasta(() => Campo<bool>(juego, "puedeDormir"), 60f, "ya se puede acostar");
-            yield return Ruta("ir a la cama", false, EnCasa(-1.6f, -0.72f), EnCasa(-5.0f, -0.72f), EnCasa(-5.6f, 1.05f));
+            yield return Ruta("ir a la cama", false, PorCasa(PlantaCasa.DelSalonALaCama));
             yield return Foto("08_rincon_de_dormir");
             yield return Usar(Unico<Accionable>(a => a.clave == "cama"), "la cama", BosqueGuion.RotCama);
             yield return Hasta(() => juego.FaseActual >= BosqueJuego.Fase.Madrugada && !Campo<bool>(juego, "bloqueado"), 120f, "se duerme y despierta de madrugada");
@@ -494,21 +511,23 @@ namespace TheFog.EditorTools
             Comprobar(!juego.HayCorriente && gen != null && gen.luces.All(l => l == null || !l.enabled), "al despertar no hay corriente: las 10 luces están apagadas (hora " + juego.HoraTexto() + ")", "al despertar queda alguna luz encendida");
             yield return Esperar(4f);
             yield return Foto("09_despertar_apagon");
-            yield return Ruta("ir al interruptor", false, EnCasa(-4.9f, -0.72f), EnCasa(0.1f, -0.72f), EnCasa(0.7f, 0.55f));
+            yield return Ruta("ir al interruptor", false, PorCasa(PlantaCasa.DeLaCamaAlSalon, PlantaCasa.AnteElInterruptor));
             yield return Usar(Unico<Accionable>(a => a.clave == "interruptor"), "el interruptor", BosqueGuion.RotInterruptor);
             yield return Esperar(1.5f);
             yield return Foto("10_interruptor");
-            yield return IrA(EnCasa(-1.15f, 0.85f), "delante de la ventana");
+            yield return IrA(EnCasa(PlantaCasa.AnteLaVentana), "delante de la ventana");
             yield return Usar(Unico<Accionable>(a => a.clave == "ventana"), "la ventana", BosqueGuion.RotVentana);
             yield return Esperar(2.5f);
             yield return Foto("10b_ventana");
             yield return CerrarVista();     // Hilo vistas 2: la ventana es una vista; hasta cerrarla Daniel no anda
             yield return Hasta(() => Campo<bool>(juego, "comprobado"), 30f, "Daniel da el apagón por comprobado (interruptor y ventana)");
-            yield return Ruta("ir a la mesilla", false, EnCasa(-1.6f, -0.72f), EnCasa(-5.0f, -0.72f), EnCasa(-5.35f, 1.35f));
+            yield return IrA(EnCasa(PlantaCasa.AnteLaTele), "rodear la mesa baja");
+            yield return Ruta("ir a la mesilla", false, PorCasa(PlantaCasa.DelSalonALaCama));
+            yield return IrA(EnCasa(PlantaCasa.AnteLaMesilla), "delante de la mesilla");
             yield return Usar(Unico<Recogible>(r => r.clave == "linterna"), "la linterna", BosqueGuion.RotLinterna);
             yield return Esperar(0.5f);
             Comprobar(juego.Tiene("linterna"), "lleva la linterna", "no ha cogido la linterna");
-            yield return Ruta("ir a la puerta", false, EnCasa(-5.0f, -0.72f), EnCasa(0.1f, -0.72f), EnCasa(0.9f, 0.06f));
+            yield return Ruta("ir a la puerta", false, PorCasa(PlantaCasa.DeLaCamaAlSalon, PlantaCasa.Entrada));
             var puerta = casa.GetComponentInChildren<PuertaAbatible>();
             if (puerta != null && !puerta.abierta)
             {
@@ -925,7 +944,7 @@ namespace TheFog.EditorTools
                 else
                 {
                     yield return Hasta(() => golpes >= 4 || fred == null, 25f, "Fred vuelve a llamar una vez");
-                    yield return IrA(EnCasa(1.0f, -1.0f), "la radio del escritorio");
+                    yield return Ruta("la radio del escritorio", false, EnCasa(PlantaCasa.AnteElInterruptor), EnCasa(PlantaCasa.AnteElEscritorio));
                     yield return Usar(juego.radioCasa, "la radio de casa");
                     yield return Hasta(() => fred == null || fred.estado == FredLlegada.Estado.Oculto, 60f, "mientras Daniel prueba la radio, Fred se marcha");
                 }
@@ -1004,7 +1023,7 @@ namespace TheFog.EditorTools
                 {
                     puertas++;
                     Comprobar(walker != null && !walker.congelado, "llaman a la puerta y Daniel puede ir andando", "llaman a la puerta y Daniel no se puede mover");
-                    yield return Ruta("ir a la puerta, llaman", false, EnCasa(-5.0f, -0.72f), EnCasa(0.1f, -0.72f), EnCasa(0.9f, 0.06f));
+                    yield return Ruta("ir a la puerta, llaman", false, HastaLaEntrada());
                     yield return Usar(puerta, "la puerta, llaman de noche", "abrir");
                     yield return Hasta(() => juego.Pantalla.Abierta || !juego.LlamanALaPuerta, 5f, "al usar la puerta se abre la pantalla de la puerta");
                 }

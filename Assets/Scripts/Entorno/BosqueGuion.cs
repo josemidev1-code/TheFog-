@@ -434,6 +434,15 @@ namespace TheFog.Entorno
         public const string RotCama = "acostarse", RotVentana = "mirar por la ventana", RotInterruptor = "dar al interruptor",
                             RotCuadro = "abrir el cuadro", RotDiario = "abrir el diario", RotMapa = "mirar el mapa", RotWalkie = "coger el walkie",
                             RotLinterna = "coger la linterna", RotBidon = "coger el bidón";
+        // Los tres papeles de la casa (antes estaban escritos en el constructor; hilo cabaña, 9/12/2026: mismo texto, aquí).
+        public const string RotCartaIncorporacion = "leer la carta", TituloCartaIncorporacion = "Carta de incorporación";
+        public const string TextoCartaIncorporacion =
+            "SERVICIO FORESTAL · COMARCA DE VALDARA\n\nSe comunica a D. Daniel su incorporación como guarda forestal y vigilante del Puesto Forestal 03, monte de Valdara, con efectos del jueves 12 de noviembre de 1987, a las 06:00 horas.\n\nCon la plaza se le cede el uso del cuartel del guarda y de la torre de control.\n\nEl servicio de vigilancia se presta por cuenta de la contrata de la mina.\n\nAl margen, a lápiz, con tu letra:\n«Primer trabajo. No lo estropees.»";
+        public const string RotCalendario = "mirar el calendario", TituloCalendario = "Calendario",
+                            TextoCalendario = "Las últimas noches están tachadas. La de hoy, todavía no.";
+        public const string RotFotoMina = "mirar la foto", TituloFotoMina = "Fotografía";
+        public const string TextoFotoMina =
+            "Mina de Valdara. Nueve hombres en la bocamina, con los cascos en la mano. El abuelo es el segundo por la izquierda.\n\nDetrás, a lápiz:\n«Galería vieja. El último día que bajamos todos.»";
         public const string RotArmarioAbrir = "abrir el armario", RotArmarioCerrar = "cerrar el armario",
                             RotAlacenaAbrir = "abrir el armario de la cocina", RotAlacenaCerrar = "cerrar el armario de la cocina",
                             RotNeveraAbrir = "abrir la nevera", RotNeveraCerrar = "cerrar la nevera";

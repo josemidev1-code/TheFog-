@@ -79,8 +79,16 @@
    "condiciones": []
   }
  ],
- "local": [],
- "caja": [],
+ "local": [
+  -4.72,
+  1.5,
+  -2.6
+ ],
+ "caja": [
+  0.08,
+  0.83,
+  0.67
+ ],
  "bucle": "Audio/Inquietante/Agua/goteo_bucle",
  "volumen": 0.15
 }

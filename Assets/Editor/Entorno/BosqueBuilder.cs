@@ -136,7 +136,10 @@ namespace TheFog.EditorTools.Entorno
             SceneManager.SetActiveScene(scene);
             AspectoMoldrise();
 
-            fondoCasa = Hay(CuartelFbx) ? FondoCuartel : 0f;   // el cuartel ampliado necesita la explanada más larga
+            // La explanada se alarga hacia atrás con la casa: 5,4 m con la del guarda (hilo cabaña, 9/12/2026), 7 con el cuartel de antes.
+            casaGuarda = Hay(GuardaFbx);
+            fondoCasa = casaGuarda ? TheFog.Entorno.PlantaCasa.Explanada : Hay(CuartelFbx) ? FondoCuartel : 0f;
+            TheFog.Entorno.MundoBosque.Guarda = casaGuarda; TheFog.Entorno.MundoBosque.Fondo = fondoCasa;   // lo que mide el juego al empezar
             Terreno();
             taken.Clear(); troncos.Clear();
             Random.InitState(1987);
@@ -197,6 +200,7 @@ namespace TheFog.EditorTools.Entorno
         /// </summary>
         static int DespejarAmpliacion(Transform root)
         {
+            if (casaGuarda) return DespejarCasaDelGuarda(root);
             if (fondoCasa <= 0f || casaGo == null) return 0;
             int n = 0;
             foreach (Transform grupo in root)
