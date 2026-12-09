@@ -106,7 +106,9 @@ namespace TheFog.EditorTools.Entorno
             casa.transform.rotation = Quaternion.FromToRotation(frente, quiero);
             Colisiones(casa);
             // 90 grados justos: la hoja llena el hueco sin holgura y, pasando de ahí, se metería en la esquina del muro.
-            Puerta(casa, puertaCasa, 90f, true);
+            // Josemi, 9/12/2026: la hoja del pack tiene la manilla pintada y cuatro huecos por cristales. Se cambia por la
+            // puerta de tablas (BosquePuertas); si falta su modelo, se cuelga la del pack como hasta ahora.
+            if (!BosquePuertas.Colgar(casa, puertaCasa, 90f, true)) Puerta(casa, puertaCasa, 90f, true);
             // Una sola bombilla, sobre la mesa: el rincón de dormir del fondo queda en penumbra.
             // 5/12/2026 (aspecto tipo MOLDRISE): menos alcance y algo más de fuerza, un charco de luz y rincones oscuros.
             var lInterior = Luz("Luz interior", casa.transform, casa.transform.TransformPoint(new Vector3(ampliada ? -2.2f : 0f, 2.3f, 0f)),
@@ -328,7 +330,7 @@ namespace TheFog.EditorTools.Entorno
                 "PUESTO FORESTAL 03\n\nCircuito A: iluminación y vigilancia.\nCircuito B: sensores y equipo auxiliar de captación.\n\nEn caso de avería, mantener la alimentación de emergencia mientras se evalúa el estado de los filtros.\n\nADVERTENCIA: no accionar la purga manual sin autorización del responsable técnico.", false);
             Encima(EdifDir + "Prop_flashlight.fbx", puesto, torre, new Vector3(1.0f, 20.2f, -2.5f), 60f, null);
             var puertaTorre = torre.transform.Cast<Transform>().FirstOrDefault(t => t.name.StartsWith("Door"));
-            if (puertaTorre != null) Puerta(torre, puertaTorre, 100f, true);
+            if (puertaTorre != null && !BosquePuertas.Colgar(torre, puertaTorre, 100f, true)) Puerta(torre, puertaTorre, 100f, true);
             var cabina = torre.transform.Cast<Transform>().First(t => t.name == "Cube_022"); // los cristales de la cabina
             var cb = Limites(cabina.gameObject);
             var lCabina = Luz("Luz cabina", torre.transform, new Vector3(cb.center.x, cb.max.y + 0.2f, cb.center.z), new Color(1f, 0.72f, 0.42f), 7f, 12f, true);

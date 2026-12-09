@@ -108,6 +108,10 @@ namespace TheFog.EditorTools
         readonly List<Vector3> fredVerts = new List<Vector3>();
         Plane hojaFuera; Bounds hojaLocal; bool hayHoja;
         int golpePorMedir;
+        // El puño en cada golpe: lo que la malla llevaba puesto al pintarse ese fotograma (se lee al empezar el siguiente,
+        // antes de que el Animator vuelva a evaluar: así cuenta lo que se vio, lo ponga quien lo ponga).
+        int punoPorLeer;
+        readonly float[] punoEnGolpe = { float.NaN, float.NaN };
         readonly float[] manoEnGolpe = { float.NaN, float.NaN };
         readonly Vector3[] manoDondeGolpe = new Vector3[2];
         float manoMasDentro = float.MaxValue, cuerpoMasDentro = float.MaxValue, pieMin = float.MaxValue, pieMax = float.MinValue;
@@ -176,6 +180,11 @@ namespace TheFog.EditorTools
 
         void Update()
         {
+            if (punoPorLeer > 0 && juego != null && juego.Fred != null)
+            {
+                punoEnGolpe[Mathf.Clamp(punoPorLeer - 1, 0, 1)] = juego.Fred.PunoEnLaMalla;
+                punoPorLeer = 0;
+            }
             if (ui == null) return;
             // Todo subtítulo y pensamiento que sale en pantalla, una vez cada uno, con la hora de la partida.
             string sub = Campo<string>(ui, "subTexto");
@@ -207,7 +216,19 @@ namespace TheFog.EditorTools
             if (puerta == null) return;
             // La hoja ocupa, en coordenadas de la casa, esta caja; la puerta mira hacia +x local.
             bool primero = true;
-            foreach (var r in puerta.GetComponentsInChildren<Renderer>())
+            // La madera es la caja de la hoja (su BoxCollider). Lo que se pinta puede ser más grueso: la puerta de tablas
+            // lleva manilla y pernios que sobresalen, y la mano de Fred llama en la madera, no en el aire delante de ella.
+            var cajaHoja = puerta.GetComponentInChildren<BoxCollider>();
+            if (cajaHoja != null)
+            {
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector3 esquina = cajaHoja.center + Vector3.Scale(cajaHoja.size * 0.5f, new Vector3((i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f));
+                    Vector3 l = casa.InverseTransformPoint(cajaHoja.transform.TransformPoint(esquina));
+                    if (primero) { hojaLocal = new Bounds(l, Vector3.zero); primero = false; } else hojaLocal.Encapsulate(l);
+                }
+            }
+            else foreach (var r in puerta.GetComponentsInChildren<Renderer>())
             {
                 var lb = r.localBounds;
                 for (int i = 0; i < 8; i++)
@@ -277,6 +298,7 @@ namespace TheFog.EditorTools
             {
                 int i = Mathf.Clamp(golpePorMedir - 1, 0, 1);
                 manoEnGolpe[i] = mano; manoDondeGolpe[i] = punto;
+                punoPorLeer = golpePorMedir;
                 golpePorMedir = 0;
             }
         }
@@ -820,6 +842,13 @@ namespace TheFog.EditorTools
                 bool llega = !float.IsNaN(manoEnGolpe[0]) && !float.IsNaN(manoEnGolpe[1]) && manoEnGolpe[0] > -0.015f && manoEnGolpe[0] < 0.035f && manoEnGolpe[1] > -0.015f && manoEnGolpe[1] < 0.035f;
                 Comprobar(llega, "la mano de Fred llega a la hoja en los dos golpes (queda a " + Mm(manoEnGolpe[0]) + " y " + Mm(manoEnGolpe[1]) + " de la madera)",
                     "la mano de Fred no da en la hoja al golpear: queda a " + Mm(manoEnGolpe[0]) + " y " + Mm(manoEnGolpe[1]) + " de la madera");
+                if (fred.TienePuno)
+                    Comprobar(punoEnGolpe[0] > 0.9f && punoEnGolpe[1] > 0.9f,
+                        "Fred da los dos golpes con el puño cerrado (la forma «Puno» de su malla, al " + (punoEnGolpe[0] * 100f).ToString("0") + " % y al " + (punoEnGolpe[1] * 100f).ToString("0") + " %)",
+                        "Fred llama con la mano abierta: en los golpes su malla lleva la forma «Puno» al " + (punoEnGolpe[0] * 100f).ToString("0") + " % y al " + (punoEnGolpe[1] * 100f).ToString("0")
+                        + " % (algo la pisa después de FredLlegada.LateUpdate, o el puño no llega a tiempo)");
+                else
+                    Comprobar(false, "", "la malla de Fred no trae la forma «Puno»: llama con la mano abierta (tools/fred_puno.py, tools/fred_exportar.py y THE FOG → Fred → 1)");
                 Comprobar(manoMasDentro > -0.015f, "la mano no atraviesa la hoja (lo más que se arrima: " + Mm(manoMasDentro) + ")", "la mano de Fred atraviesa la hoja: " + Mm(manoMasDentro));
                 Comprobar(cuerpoMasDentro > -0.015f, "ni el brazo ni el cuerpo de Fred se meten en la hoja (lo más: " + Mm(cuerpoMasDentro) + ")", "alguna parte de Fred se mete en la hoja: " + Mm(cuerpoMasDentro));
                 Comprobar(pieMin > -0.03f && pieMax < 0.04f, "esperando, Fred pisa las tablas (su punto más bajo, entre " + (pieMin * 100f).ToString("0.0") + " y " + (pieMax * 100f).ToString("0.0") + " cm)",

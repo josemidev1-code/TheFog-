@@ -18,7 +18,7 @@ from mathutils import Vector
 
 args = sys.argv[sys.argv.index("--") + 1:]
 SALIDA, ACCION, FOTOGRAMA, VISTAS = os.path.abspath(args[0]), args[1], int(args[2]), args[3:]
-LADO = 440
+LADO = int(__import__("os").environ.get("LADO", "440"))
 
 esc = bpy.context.scene
 arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")

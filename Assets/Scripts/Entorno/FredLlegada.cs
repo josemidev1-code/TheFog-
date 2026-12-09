@@ -407,15 +407,12 @@ namespace TheFog.Entorno
         void Update()
         {
             tEstado += Time.deltaTime;
-            // El puño: se cierra al levantar la mano para llamar y se abre al bajarla.
+            // El puño: se cierra al levantar la mano para llamar y se abre al bajarla. Aquí solo se calcula; se aplica
+            // en LateUpdate (ver allí por qué).
             if (formaPuno >= 0 && piel != null)
             {
                 float meta = estado == Estado.Llamando ? 1f : 0f;
-                if (puno != meta)
-                {
-                    puno = Mathf.MoveTowards(puno, meta, Time.deltaTime / (meta > puno ? 0.28f : 0.5f));
-                    piel.SetBlendShapeWeight(formaPuno, puno * 100f);
-                }
+                if (puno != meta) puno = Mathf.MoveTowards(puno, meta, Time.deltaTime / (meta > puno ? 0.28f : 0.5f));
             }
             if (animator != null || cuerpo == null || !cuerpoGuardado) return;
 
@@ -447,6 +444,26 @@ namespace TheFog.Entorno
             cuerpo.localPosition = Vector3.Lerp(cuerpo.localPosition, pos, Time.deltaTime * 8f);
             cuerpo.localRotation = Quaternion.Slerp(cuerpo.localRotation, rot, Time.deltaTime * 8f);
         }
+
+        /// <summary>
+        /// El puño se aplica aquí, después del Animator y en todos los fotogramas. Hasta el 9/12/2026 se ponía en Update y
+        /// solo cuando cambiaba: las cuatro tomas de Fred.fbx traían una curva de la forma «Puno» fijada a 0 (Blender la
+        /// exporta siempre que la malla tiene formas) y el Animator, que evalúa después de Update, la devolvía a 0 en
+        /// cada fotograma. Fred llamaba con la mano abierta aunque la malla trajera el puño y el menú 3 lo diera por bueno.
+        /// Desde esa fecha la toma «Fred_Llamar» trae además su propia curva del puño (tools/fred_exportar.py), por si
+        /// algún día se reproduce sin este componente; mientras esté, manda lo que se pone aquí.
+        /// </summary>
+        void LateUpdate()
+        {
+            if (formaPuno < 0 || piel == null) return;
+            piel.SetBlendShapeWeight(formaPuno, puno * 100f);
+        }
+
+        /// <summary>
+        /// Lo que tiene puesto de verdad la malla en la forma del puño, de 0 a 1 (no lo que este componente quiere poner).
+        /// Para la prueba de Play: si algo lo pisa después de LateUpdate, aquí se ve.
+        /// </summary>
+        public float PunoEnLaMalla { get { return formaPuno >= 0 && piel != null ? piel.GetBlendShapeWeight(formaPuno) / 100f : 0f; } }
 
         static float Pulso(float t) { return Mathf.Clamp01(1f - Mathf.Abs(t + 0.08f) / 0.16f); }
     }
