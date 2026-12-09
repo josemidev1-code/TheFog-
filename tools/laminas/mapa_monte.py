@@ -198,6 +198,7 @@ class Mapa:
     def arbolado(self, pista, sendero, penas):
         d, rnd = self.d, self.r
         claros = [(self.px(c[0], c[1]), c[2] * self.ppm) for c in d["claros"]]
+        linea = [self.px(*p) for p in d.get("linea_collado", [])]
         # Manchas de arbolado: nadie dibuja todos los árboles de un monte; se dibujan rodales y se deja papel entre ellos.
         densidad = T.ruido(self.H, self.W, 150, 21, 2, 0.5)
         puestos, celdas, lado = [], {}, 30.0
@@ -217,6 +218,8 @@ class Mapa:
             if dist_polilinea(x, y, pista) < 11 + r * 0.85 or dist_polilinea(x, y, sendero) < 5 + r * 0.8:
                 continue
             if self.en_calva(x, y, r * 0.6):
+                continue
+            if linea and dist_polilinea(x, y, linea) < 3 + r * 0.8:      # la calle del tendido viejo
                 continue
             if any(math.hypot(x - qx, y - qy) < qr + r + 3 for (qx, qy, qr) in penas):
                 continue
@@ -324,6 +327,21 @@ class Mapa:
         for (x, y) in pts[1:-1]:
             lp.curva(x, y, 3.4, 0, 360, grosor=1.3, presion=0.9, temblor=0.1, paso=2)
             lp.trazo([(x - 6, y - 5), (x + 6, y + 5)], grosor=1.2, presion=0.8, temblor=0.1)
+
+    def linea_muerta(self):
+        """La línea del Collado (hilo sendero, 9/12/2026): tendido viejo, sin servicio, FUERA del sendero. Raya fina de
+        puntos de poste a poste y, en cada poste, un redondel con su travesaño. No se une ni a la casa ni a la torre."""
+        d, lp = self.d, self.lp
+        if not d.get("linea_collado"):
+            return
+        pts = [self.px(*p) for p in d["linea_collado"]]
+        lp.trazo(pts, grosor=1.3, presion=0.8, temblor=0.15, paso=4, discontinuo=(6, 6), afinar=False)
+        for i, (x, y) in enumerate(pts):
+            (ax, ay), (bx, by) = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]
+            l = math.hypot(bx - ax, by - ay) or 1.0
+            nx, ny = -(by - ay) / l, (bx - ax) / l                       # de través a la línea
+            lp.curva(x, y, 4.2, 0, 360, grosor=1.5, presion=0.95, temblor=0.1, paso=2)
+            lp.trazo([(x - nx * 10, y - ny * 10), (x + nx * 10, y + ny * 10)], grosor=1.4, presion=0.9, temblor=0.1)
 
     def hierba(self):
         """Matas sueltas en los claros."""
@@ -516,6 +534,7 @@ def main():
     mp.hierba()
     mp.caminos(pista, sendero)
     mp.tendido()
+    mp.linea_muerta()
     for (x, y, r) in penas:
         mp.pena(x, y, r)
     mp.casa()

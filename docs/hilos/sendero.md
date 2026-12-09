@@ -307,9 +307,12 @@ esta es la parte de la escena.
   del poste, por el lado de la torre: para los bidones de `voz_trato`), `VanoCaido`, `AltoPoste`, `DistanciaALaLinea`.
 - **Comprobación (menú 3):** «Ningún poste en el sendero» (ninguno a menos de 5 m del camino), «Ningún poste con luz»,
   que sean seis y que el cuatro esté en su sitio.
-- **Mapa de papel:** línea fina de puntos con una crucecita por poste y el rótulo «LÍNEA DEL COLLADO» con «sin
-  servicio» debajo (en un renglón no cabía). Para hacerle sitio, «TORRE DE CONTROL» pasa a la izquierda de la torre,
-  «LAS PEÑAS» sube y las dos notas de la luz quedan una sobre otra.
+- **Mapa a lápiz** (el del hilo de interfaces, que es el que se ve ahora con la M): la línea, de trazos, con un
+  redondel y su travesaño en cada poste, y el rótulo «Línea del Collado / sin servicio» escrito a lo largo. Para
+  hacerle sitio, «Torre de Control» sube a la izquierda de la torre y las notas de Daniel «sin luz» y «luz: ha vuelto»
+  cambian de hueco. Hecho como pide ese hilo: `tools/laminas/datos/monte.json` al día y `mapa_monte.py` vuelto a
+  lanzar; a la herramienta le añadí el dibujo de la línea (`linea_muerta`) y que no pinte árboles en su calle.
+- **Mapa de píxel** (el antiguo, que queda de respaldo): lo mismo, con el rótulo en dos renglones.
 - **El búho** vuelve a tener poste: desde la ventana, el uno; fuera, cualquiera de los seis o los árboles secos.
 
 ### 8.2 Lo que no es como se pedía, y por qué
@@ -323,7 +326,8 @@ esta es la parte de la escena.
 ### 8.3 Archivos tocados en este añadido
 `MundoBosque.cs`, `BosqueSendero.cs` (postes, cables, calle), `BosqueComprobacion.cs`, `BosqueGuion.cs` (los dos
 rótulos del mapa), `BosqueInterfazPantallas.cs`, `CapaFaunaVentana.cs`, `VidaDelLugar.cs`, `tools/genera_mapa.py`,
-`Assets/Resources/UI/mapa.bytes`.
+`Assets/Resources/UI/mapa.bytes`, y del mapa a lápiz: `tools/laminas/datos/monte.json`, `tools/laminas/mapa_monte.py`,
+`Assets/Resources/UI/laminas/mapa_monte.bytes`, `mapa_monte_datos.json` y `docs/capturas/laminas/mapa_monte.jpg`.
 
 ### 8.4 Qué mirar en Unity
 1. Reconstruir (menú 2). La consola debe decir «Línea del Collado: 6 postes apagados fuera del sendero».

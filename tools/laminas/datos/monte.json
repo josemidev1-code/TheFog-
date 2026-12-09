@@ -81,6 +81,32 @@
    3
   ]
  ],
+ "linea_collado": [
+  [
+   -9.5,
+   -1.4
+  ],
+  [
+   -27.5,
+   -15.5
+  ],
+  [
+   -46,
+   -20.5
+  ],
+  [
+   -68,
+   -14
+  ],
+  [
+   -88.6,
+   -7.9
+  ],
+  [
+   -109.2,
+   -1.8
+  ]
+ ],
  "claros": [
   [
    3,
@@ -146,13 +172,13 @@
   {
    "guion": "MapaTorre",
    "en": [
-    -104,
-    -27
+    -116,
+    26
    ],
    "ancla": "izq",
    "flecha": [
-    -61,
-    -4
+    -62,
+    5
    ]
   },
   {
@@ -217,6 +243,24 @@
     -91
    ],
    "ancla": "izq"
+  },
+  {
+   "guion": "MapaLinea",
+   "en": [
+    -88.1,
+    -15.9
+   ],
+   "ancla": "centro",
+   "giro": -16.5
+  },
+  {
+   "guion": "MapaLineaEstado",
+   "en": [
+    -90.1,
+    -22.6
+   ],
+   "ancla": "centro",
+   "giro": -16.5
   }
  ],
  "notas": {
@@ -224,16 +268,16 @@
   "sin_luz": {
    "guion": "MapaNotaSinLuz",
    "en": [
-    -85,
-    -11
+    -46,
+    -8
    ],
    "ancla": "centro"
   },
   "luces": {
    "guion": "MapaNotaLuces",
    "en": [
-    -29,
-    -17
+    -30,
+    -31
    ],
    "ancla": "centro",
    "giro": 0
@@ -277,5 +321,5 @@
   "PUESTO 03",
   "VALDARA"
  ],
- "_origen": "Copia a mano de Assets/Scripts/Entorno/MundoBosque.cs (Casa, Torre, Senderos, Claros, Postes). Puesta al día el 9/12/2026 con el sendero corto y la torre en (-58, 0); sin postes, el tendido no se dibuja."
+ "_origen": "Copia a mano de Assets/Scripts/Entorno/MundoBosque.cs (Casa, Torre, Senderos, Claros, Postes). Puesta al día el 9/12/2026 con el sendero corto y la torre en (-58, 0); sin postes, el tendido no se dibuja. Añadida el mismo día la línea del Collado (MundoBosque.LineaDelCollado): seis postes apagados fuera del sendero; por ella se han movido el rótulo de la torre y las notas «sin luz» y «luz: ha vuelto»."
 }
