@@ -16,9 +16,9 @@ tiene que decir cada frase en su tramo:
    8,95 - 15,80   «La feria de ganado de San Martín ha cerrado hoy con más de mil reses vendidas.»
   15,80 - 22,15   «Los ganaderos se quejan del precio: el ternero se pagó peor que hace un año.»
   22,15 - 29,00   «El coche de línea de la sierra cambia de horario el lunes. Saldrá a las siete.»
-  29,00 - 35,85   «En Valdara, varios vecinos han dado aviso de temblores leves durante la noche.»
-  35,85 - 42,70   «La concesionaria de la antigua mina los atribuye al asiento de galerías viejas.»
-  42,70 - 49,05   «La empresa insiste: en la galería clausurada no se realiza trabajo alguno.»
+  29,00 - 35,85   «Última hora. Esta tarde se ha registrado una explosión en la mina de Valdara.»
+  35,85 - 42,20   «Se investigan las causas. Por el momento no hay más datos oficiales.»
+  42,20 - 49,05   «La mina queda cerrada temporalmente y el acceso, cortado hasta nuevo aviso.»
   49,05 - 54,90   «El tiempo. Nieblas densas en los valles a partir de la medianoche.»
   54,90 - 60,75   «Se recomienda no circular de madrugada por las carreteras de montaña.»
   60,75 - 65,10   «Es todo por hoy. Que tengan ustedes buenas noches.»
@@ -39,5 +39,9 @@ DOS LIMITACIONES CONOCIDAS
    ejecutable el reproductor de vídeo, porque el juego lo usa solo por reflexión. Cuando exista el vídeo y se vaya a
    compilar un ejecutable, hay que añadir un archivo Assets/link.xml que conserve el ensamblado UnityEngine.VideoModule.
    Dentro del editor (Play) no hace falta.
+
+CÓMO HACERLO: prompts de Higgsfield, voces de ElevenLabs y guion de montaje en docs/medios/VIDEO_TELE_HIGGSFIELD.md
+(tools/medios/montar_informativo.sh lo deja con estos tiempos exactos). Tiempos y textos revisados el 9/12/2026 contra
+BosqueGuion.cs y BosqueJuegoFases.cs.
 
 Nada de esto se ha podido probar todavía: el hueco del vídeo se ha escrito sin poder abrir Unity.
