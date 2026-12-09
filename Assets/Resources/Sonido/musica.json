@@ -1,9 +1,9 @@
 {
- "version": 2,
- "nota": "Hilo música (docs/hilos/musica.md, BANDA_SONORA.md apartado 4). Lo lee DirectorMusica. Tres pistas de juego de un solo archivo (juego_dia, juego_noche, juego_peligro) que suenan siempre, muy de fondo (volumenGeneral 0,045 ≈ −27 dB respecto a un efecto a 1) con paso bajo suave (corteGeneral). La adaptación: color de cada día (dias: volumen, vacíos a ratos, tono inestable, paso bajo), niebla alta (corteNiebla, volumenNiebla), ánimo bajo (corteAnimoBajo, volumenAnimoBajo, eco) y peligro (subePeligro). Factores que la bajan: conversacion, mundo (radio, tele, vistas), hueco (director de silencio), inquietante (−3 dB medio segundo). Cambios de pista al compás (bpm, pulsosPorCompas) con fundido de compasesFundido compases. Momentos contados: cierrePistas, creditosPistas, final_bueno / final_malo (cuál, en Finales/finales.json). Las canciones dentro del mundo (radio, truco, tele) están preparadas, sin archivos. Si no hay archivos, no suena nada.",
+ "version": 3,
+ "nota": "Hilo música (docs/hilos/musica.md, BANDA_SONORA.md apartado 4). Lo lee DirectorMusica. Tres pistas de juego de un solo archivo (juego_dia, juego_noche, juego_peligro) que suenan siempre, muy de fondo (volumenGeneral 0,16 ≈ −16 dB respecto a un efecto a 1: con las pistas a −17 dBFS de media queda a unos −33 dBFS, a la altura de lo más alto del lecho de viento; más de 0,16 y, con peligro, capas y lecho a la vez, la suma pasa de 0,6; hasta el 9/12/2026 era 0,045, por debajo del viento, y no había pistas) con paso bajo suave (corteGeneral). La adaptación: color de cada día (dias: volumen, vacíos a ratos, tono inestable, paso bajo), niebla alta (corteNiebla, volumenNiebla), ánimo bajo (corteAnimoBajo, volumenAnimoBajo, eco) y peligro (subePeligro). Factores que la bajan: conversacion, mundo (radio, tele, vistas), hueco (director de silencio), inquietante (−3 dB medio segundo). Cambios de pista al compás (bpm, pulsosPorCompas) con fundido de compasesFundido compases. Momentos contados: cierrePistas, creditosPistas, final_bueno / final_malo (cuál, en Finales/finales.json). Las canciones dentro del mundo (radio, truco, tele) están preparadas, sin archivos. Si no hay archivos, no suena nada. HILO MÚSICA 2 (9/12/2026, docs/hilos/musica-tension.md): encima de las pistas van la TENSIÓN (un valor de 0 a 1: tension*; mueve las «capas», bucles que entran entre «desde» y «hasta»; tensionBosqueOscuro y tensionATientas son del sendero a oscuras), el lecho de cada ZONA («zonas»: cabana, bosque, torre, pueblo, mina; fundido zonaFundido) y los ACENTOS («acentos»: una nota suelta DESPUÉS de un momento fuerte, nunca antes y nunca por encima de acentoTope; «trasHueco» dice qué acento sigue a cada hueco del director de silencio por su motivo; los motivos que no están se quedan en silencio a propósito). Para apagar cada cosa: tensionActiva, zonasActivas, acentosActivos.",
  "activo": true,
  "carpeta": "Audio/Musica/",
- "volumenGeneral": 0.045,
+ "volumenGeneral": 0.16,
  "corteGeneral": 2400,
  "bpm": 60,
  "pulsosPorCompas": 4,
@@ -245,6 +245,155 @@
    "programa": "fin_emision",
    "pista": "tele_himno",
    "volumen": 0.26
+  }
+ ],
+ "tensionActiva": true,
+ "tensionTarde": 0.05,
+ "tensionNoche": 0.18,
+ "tensionMadrugada": 0.25,
+ "tensionPorNiebla": 0.05,
+ "tensionPorDia": 0.05,
+ "tensionAnimoBajo": 0.15,
+ "tensionOscuras": 0.2,
+ "tensionFueraDeNoche": 0.1,
+ "tensionBosqueOscuro": 0.2,
+ "tensionATientas": 0.62,
+ "tensionTopeAmbiente": 0.55,
+ "tensionVisitante": 0.7,
+ "tensionCazaMin": 0.75,
+ "tensionSube": 5,
+ "tensionBaja": 30,
+ "empujeDura": 35,
+ "capasVolumen": 1.0,
+ "capas": [
+  {
+   "id": "capa_pulso",
+   "nota": "Un pulso grave y lento, casi un latido. Empieza a notarse de noche con niebla o a oscuras y está entero cuando hay alguien en la puerta.",
+   "desde": 0.3,
+   "hasta": 0.7,
+   "volumen": 0.9
+  },
+  {
+   "id": "capa_filo",
+   "nota": "Un filo agudo y disonante (metal frotado, cuerdas). Solo con peligro de verdad: un cazador cerca, alguien en la puerta o justo después de un acento.",
+   "desde": 0.6,
+   "hasta": 0.95,
+   "volumen": 0.7
+  }
+ ],
+ "zonasActivas": true,
+ "zonasVolumen": 0.8,
+ "zonaFundido": 5,
+ "zonaPermanencia": 2.5,
+ "zonaBajoPeligro": 0.5,
+ "zonas": [
+  {
+   "zona": "cabana",
+   "pista": "zona_cabana",
+   "nota": "Dentro de la cabaña (y de cualquier interior de madera): un tono de habitación grave, cerrado, casi cálido.",
+   "volumen": 0.8
+  },
+  {
+   "zona": "bosque",
+   "pista": "zona_bosque",
+   "nota": "El monte y el sendero: aire oscuro y ancho, sin melodía.",
+   "volumen": 1.0
+  },
+  {
+   "zona": "torre",
+   "pista": "zona_torre",
+   "nota": "La torre: metal que resuena con el viento.",
+   "volumen": 0.9
+  },
+  {
+   "zona": "pueblo",
+   "pista": "zona_pueblo",
+   "nota": "Las calles de Valdara: un pueblo vacío, lejano y frío.",
+   "volumen": 1.0
+  },
+  {
+   "zona": "mina",
+   "pista": "zona_mina",
+   "nota": "La mina y sus galerías (para más adelante): rumor de piedra, muy grave.",
+   "volumen": 1.0
+  }
+ ],
+ "acentosActivos": true,
+ "acentosVolumen": 1.0,
+ "acentoTope": 0.3,
+ "acentoSeparacion": 25,
+ "acentoEnConversacion": 0.5,
+ "acentos": [
+  {
+   "id": "grave",
+   "nota": "Una nota grave que se queda sonando. Después de que llamen a la puerta.",
+   "pistas": [
+    "acento_grave_1",
+    "acento_grave_2"
+   ],
+   "volumen": 0.22,
+   "empuje": 0.3,
+   "enfriamiento": 60
+  },
+  {
+   "id": "frio",
+   "nota": "Un roce agudo y frío, sin golpe. Después de ver a alguien donde no debería haber nadie.",
+   "pistas": [
+    "acento_frio_1",
+    "acento_frio_2"
+   ],
+   "volumen": 0.18,
+   "empuje": 0.35,
+   "enfriamiento": 90
+  },
+  {
+   "id": "resaca",
+   "nota": "Una ola oscura que sube y se va. Después de un portazo o de algo que se rompe en el silencio.",
+   "pistas": [
+    "acento_resaca_1",
+    "acento_resaca_2"
+   ],
+   "volumen": 0.2,
+   "empuje": 0.25,
+   "enfriamiento": 90
+  },
+  {
+   "id": "cuerda",
+   "nota": "Cuerdas que se tuercen un instante. A disposición de cartas y diálogos (DirectorMusica.Acento(\"cuerda\")); nada lo dispara solo.",
+   "pistas": [
+    "acento_cuerda_1",
+    "acento_cuerda_2"
+   ],
+   "volumen": 0.18,
+   "empuje": 0.3,
+   "enfriamiento": 120
+  }
+ ],
+ "trasHueco": [
+  {
+   "motivo": "puerta_noche",
+   "acento": "grave",
+   "demora": 1.6
+  },
+  {
+   "motivo": "golpes_carta",
+   "acento": "grave",
+   "demora": 1.6
+  },
+  {
+   "motivo": "silueta",
+   "acento": "frio",
+   "demora": 0.6
+  },
+  {
+   "motivo": "ventana",
+   "acento": "frio",
+   "demora": 0.6
+  },
+  {
+   "motivo": "portazo",
+   "acento": "resaca",
+   "demora": 0.5
   }
  ]
 }

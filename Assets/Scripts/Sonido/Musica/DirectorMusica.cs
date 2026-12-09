@@ -21,6 +21,15 @@ namespace TheFog.Sonido
     ///   · Los momentos contados (cierre de la demo, final_bueno / final_malo, créditos) los piden PedirCierreDemo, PedirFinal y PedirCreditos:
     ///     suenan en un objeto propio que sobrevive al cambio de escena, y mientras tanto la música de juego calla.
     /// Si no hay ninguna de las tres pistas de juego, no hace nada (ni avisa más de una vez). Nunca lanza excepción.
+    ///
+    /// Hilo música 2 (9/12/2026; docs/hilos/musica-tension.md): encima de las pistas van
+    ///   · las CAPAS DE TENSIÓN (un bucle por capa de musica.json; suben con NucleoMusica.Tension),
+    ///   · el LECHO DE LA ZONA (dos voces con fundido: cabaña, bosque, torre, pueblo, mina; la zona sale del espacio acústico
+    ///     de SonidoInquietante) y
+    ///   · los ACENTOS, una nota suelta DESPUÉS de un momento fuerte: tras un hueco del director de silencio según su motivo
+    ///     (musica.json → trasHueco), cuando Fred acaba de llamar, cuando Daniel reporta a quien está en la pista, o cuando
+    ///     alguien lo pide con DirectorMusica.Acento("grave"). Nunca antes del momento y nunca altos.
+    /// Para otros hilos: DirectorMusica.Tension (0–1), DirectorMusica.Tensar(0.3f), DirectorMusica.Acento(id, demora).
     /// </summary>
     public class DirectorMusica : MonoBehaviour
     {
@@ -97,6 +106,30 @@ namespace TheFog.Sonido
             int d = 0;
             for (int k = 1; k <= 12; k++) { if (ServicioPartida.Cumple("dia>=" + k)) d = k; else break; }
             return d;
+        }
+
+        // ================================================================== Hilo música 2: tensión y acentos para otros hilos
+
+        /// <summary>La tensión de ahora, de 0 (calma) a 1 (lo tienes encima). 0 si no hay director o no hay música.</summary>
+        public static float Tension { get { var d = Instancia; return d != null && d.nucleo != null ? d.nucleo.Tension : 0f; } }
+
+        /// <summary>Algo acaba de pasar: empuja la tensión (0–1). Se va sola en unos 35 s (musica.json → empujeDura).</summary>
+        public static void Tensar(float cuanto)
+        {
+            var d = Instancia;
+            if (d != null && d.nucleo != null) d.nucleo.Empujar(cuanto);
+        }
+
+        /// <summary>
+        /// Un acento de musica.json → acentos (grave, frio, resaca, cuerda), dentro de «demora» segundos. Llamarlo cuando el
+        /// momento YA ha pasado: la música no avisa. false si no hay archivo, si sonó otro hace poco o si está en su enfriamiento.
+        /// </summary>
+        public static bool Acento(string id, float demora = 0f)
+        {
+            var d = Instancia;
+            if (d == null || d.nucleo == null || d.sinMusica) return false;
+            try { return d.nucleo.PedirAcento(Time.unscaledTime, id, demora); }
+            catch (System.Exception) { return false; }
         }
 
         // ================================================================== momentos contados
@@ -263,6 +296,15 @@ namespace TheFog.Sonido
         readonly AudioReverbFilter[] ecos = new AudioReverbFilter[2];
         bool listo, sinMusica;
         float tContexto, tBuscar;
+        // Hilo música 2
+        AudioSource[] fuentesCapa = new AudioSource[0];
+        float[] capaMuda = new float[0];
+        readonly AudioSource[] fuentesZona = new AudioSource[2];
+        readonly AudioLowPassFilter[] filtrosZona = new AudioLowPassFilter[2];
+        AudioSource fuenteAcento;
+        int huecosVistos = -1;
+        bool fredEsperaba, observabaPista, estadoJuegoLeido;
+        float tensionForzadaHasta;
         double ultimoInquietante = double.NegativeInfinity;
         BosqueJuego juego;
         // Los cazadores se buscan por nombre de tipo: así este archivo no depende de Infectados (ni de Muerte) y compila en
@@ -289,9 +331,10 @@ namespace TheFog.Sonido
                     if (!avisadoSinMusica) { avisadoSinMusica = true; Debug.Log("[Música] No hay pistas de juego en Resources/" + k.carpeta + " (juego_dia, juego_noche, juego_peligro): la música de juego calla."); }
                     return;
                 }
-                nucleo.AlRegistrar = r => { if (registrarEnConsola && (r.que == "entra" || r.que == "cambia")) Debug.Log("[Música] " + r); };
+                nucleo.AlRegistrar = r => { if (registrarEnConsola && (r.que == "entra" || r.que == "cambia" || r.que == "zona" || r.que == "acento")) Debug.Log("[Música] " + r); };
                 Preparar();
                 Debug.Log("[Música] Pistas de juego con archivo: " + string.Join(", ", new List<string>(nucleo.TemasConArchivo).ToArray()) + ".");
+                Debug.Log("[Música] Capas, zonas y acentos con archivo: " + string.Join(", ", new List<string>(nucleo.OtrosConArchivo).ToArray()) + ".");
             }
             catch (System.Exception x) { Fallo("Awake", x); nucleo = null; }
         }
@@ -332,7 +375,53 @@ namespace TheFog.Sonido
                 e.decayTime = 3.5f;
                 ecos[v] = e;
             }
+            PrepararDinamica();
             listo = true;
+        }
+
+        /// <summary>Hilo música 2: las fuentes de las capas de tensión, del lecho de zona y de los acentos.</summary>
+        void PrepararDinamica()
+        {
+            var k = Datos;
+            int n = k.capas != null ? k.capas.Count : 0;
+            fuentesCapa = new AudioSource[n];
+            capaMuda = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                var capa = k.capas[i];
+                var c = capa != null ? Clip(capa.id) : null;
+                if (c == null) continue;
+                var f = Plana("Capa " + capa.id, true, Mezcla.Prioridad.Musica);
+                f.clip = c;
+                fuentesCapa[i] = f;
+            }
+            for (int v = 0; v < 2; v++)
+            {
+                var f = Plana("Zona " + (v == 0 ? "A" : "B"), true, Mezcla.Prioridad.Musica);
+                fuentesZona[v] = f;
+                var lp = f.gameObject.AddComponent<AudioLowPassFilter>();
+                lp.cutoffFrequency = k.corteGeneral;
+                lp.lowpassResonanceQ = 1f;
+                filtrosZona[v] = lp;
+            }
+            fuenteAcento = Plana("Acentos", false, Mezcla.Prioridad.Interfaz);
+            fuenteAcento.volume = 1f;
+        }
+
+        AudioSource Plana(string nombre, bool bucle, int prioridad)
+        {
+            var go = new GameObject("Música · " + nombre);
+            go.transform.SetParent(transform, false);
+            var f = go.AddComponent<AudioSource>();
+            f.playOnAwake = false;
+            f.loop = bucle;
+            f.spatialBlend = 0f;
+            f.dopplerLevel = 0f;
+            f.reverbZoneMix = 0f;
+            f.bypassReverbZones = true;
+            f.priority = prioridad;
+            f.volume = 0f;
+            return f;
         }
 
         // ================================================================== cada fotograma
@@ -349,6 +438,7 @@ namespace TheFog.Sonido
                 ctx.inquietante = false;
                 foreach (var o in nucleo.Ordenes) Arrancar(o);
                 Aplicar();
+                AplicarDinamica();
             }
             catch (System.Exception x) { Fallo("Update", x); }
         }
@@ -401,6 +491,15 @@ namespace TheFog.Sonido
             ctx.niebla = Mathf.Clamp(Mathf.FloorToInt(n * 5f + 0.01f), 0, 5);
             var motor = ArranquePartida.Motor;
             ctx.visitante = motor != null && motor.VisitanteActual != null;
+            // Hilo música 2: Fred esperando en el porche también es «alguien en la puerta»; la zona, la corriente y el aire libre.
+            if (juego != null && juego.FaseActual == BosqueJuego.Fase.Fred && juego.FredEspera) ctx.visitante = true;
+            ctx.zona = ZonaDe(capa, enValdara);
+            ctx.fuera = ctx.zona == "bosque" || ctx.zona == "pueblo";
+            ctx.oscuras = !enValdara && juego != null && !juego.HayCorriente && juego.FaseActual >= BosqueJuego.Fase.Madrugada;
+            // Hilo sendero: el bosque cerrado de noche y andar a tientas (solo en el monte y con la partida en marcha).
+            bool enElMonte = !enValdara && juego != null;
+            ctx.oscuridadBosque = enElMonte ? BosqueJuego.OscuridadDelBosque : 0f;
+            ctx.aTientas = enElMonte && BosqueJuego.ATientas;
 
             // El cazador más cerca y el peligro.
             Vector3 o = Oyente();
@@ -446,6 +545,105 @@ namespace TheFog.Sonido
             }
             ctx.apagado = HayContada || ViajeFurgoneta.EnCurso || MuerteEnPantalla()
                           || EnCierre();
+            AcentosDelJuego(ns);
+        }
+
+        // ================================================================== Hilo música 2: zona, acentos y hacer sonar
+
+        /// <summary>El sitio para el lecho de zona, según el espacio acústico de SonidoInquietante (casa, torre, calles, mina).</summary>
+        static string ZonaDe(SonidoInquietante capa, bool enValdara)
+        {
+            if (capa == null) return enValdara ? "pueblo" : "";
+            switch (capa.Espacio)
+            {
+                case EspacioAcustico.Cuartel: return "cabana";
+                case EspacioAcustico.CabinaTorre:
+                case EspacioAcustico.EscaleraTorre: return "torre";
+                case EspacioAcustico.CallesValdara: return "pueblo";
+                case EspacioAcustico.Galeria: return "mina";
+                default: return enValdara ? "pueblo" : "bosque";
+            }
+        }
+
+        /// <summary>
+        /// Los acentos que salen solos del juego, siempre DESPUÉS del momento: tras un hueco del director de silencio (según
+        /// su motivo, musica.json → trasHueco), cuando Fred acaba de dar los dos golpes y cuando Daniel reporta a quien está
+        /// parado en la pista de la mina.
+        /// </summary>
+        void AcentosDelJuego(NucleoSilencio ns)
+        {
+            var k = Datos;
+            if (!k.acentosActivos) return;
+            if (ns != null && ns.HuecosPedidos != huecosVistos)
+            {
+                bool primero = huecosVistos < 0;
+                huecosVistos = ns.HuecosPedidos;
+                var regla = primero ? null : k.TrasHueco(ns.MotivoHueco);
+                if (regla != null)
+                    nucleo.PedirAcento(Time.unscaledTime, regla.acento, Mathf.Max(0f, (float)(ns.MomentoHueco - Time.time)) + regla.demora);
+            }
+            if (juego == null) return;
+            bool fred = juego.FaseActual == BosqueJuego.Fase.Fred && juego.FredEspera;
+            bool pista = juego.ObservoLaPista;
+            if (estadoJuegoLeido)
+            {
+                if (fred && !fredEsperaba) nucleo.PedirAcento(Time.unscaledTime, "grave", 1.2f);
+                if (pista && !observabaPista) nucleo.PedirAcento(Time.unscaledTime, "frio", 0.6f);
+            }
+            fredEsperaba = fred; observabaPista = pista; estadoJuegoLeido = true;
+        }
+
+        void AplicarDinamica()
+        {
+            float vm = Mathf.Clamp01(BosqueSonido.VolumenMusica);
+            if (tensionForzadaHasta > Time.unscaledTime) nucleo.Empujar(1f);
+            // Capas de tensión: suenan solo mientras hacen falta (a los 4 s de quedarse mudas, se paran).
+            for (int i = 0; i < fuentesCapa.Length && i < nucleo.VolCapas.Length; i++)
+            {
+                var f = fuentesCapa[i];
+                if (f == null) continue;
+                float vol = Mathf.Clamp01(nucleo.VolCapas[i] * vm);
+                f.volume = vol;
+                if (vol > 0.0004f)
+                {
+                    capaMuda[i] = 0f;
+                    if (!f.isPlaying) { f.time = f.clip != null && f.clip.length > 2f ? Random.Range(0f, f.clip.length - 1f) : 0f; f.Play(); }
+                }
+                else if (f.isPlaying)
+                {
+                    capaMuda[i] += Time.unscaledDeltaTime;
+                    if (capaMuda[i] > 4f) f.Stop();
+                }
+            }
+            // El lecho de la zona.
+            foreach (var o in nucleo.OrdenesZona)
+            {
+                var f = fuentesZona[o.voz];
+                Mezcla.Soltar(f, Mezcla.Musica);
+                f.volume = 0f;
+                var c = Clip(o.tema);
+                f.clip = c;
+                if (c == null) continue;
+                f.time = Mathf.Clamp(c.length > 0.1f ? o.desde % c.length : 0f, 0f, Mathf.Max(0f, c.length - 0.05f));
+                f.Play();
+            }
+            for (int v = 0; v < 2; v++)
+            {
+                var voz = nucleo.VocesZona[v];
+                var f = fuentesZona[v];
+                if (f == null) continue;
+                if (voz.tema == null) { if (f.isPlaying) Mezcla.Soltar(f, Mezcla.Bucle); f.volume = 0f; continue; }
+                f.volume = Mathf.Clamp01(voz.volumen * vm);
+                filtrosZona[v].cutoffFrequency = Mathf.Clamp(voz.corte, 100f, 22000f);
+            }
+            // Los acentos: una vez, sin posición, nunca dos del mismo a la vez.
+            foreach (var o in nucleo.OrdenesAcento)
+            {
+                var c = Clip(o.pista);
+                if (c == null || fuenteAcento == null) continue;
+                if (!Mezcla.Cabe("musica_acento", 2, Mezcla.Duracion(c))) continue;
+                fuenteAcento.PlayOneShot(c, Mathf.Clamp01(o.volumen * vm));
+            }
         }
 
         static System.Reflection.PropertyInfo propCierre;
@@ -526,6 +724,30 @@ namespace TheFog.Sonido
 
         [ContextMenu("Probar: parar la pista contada")]
         void ProbarParar() { PararContada(2f); }
+
+        // Hilo música 2
+        [ContextMenu("Probar: tensión al máximo (20 s)")]
+        void ProbarTension() { tensionForzadaHasta = Time.unscaledTime + 20f; Debug.Log("[Música] Tensión forzada 20 s."); }
+
+        [ContextMenu("Probar: acento grave")]
+        void ProbarAcentoGrave() { Debug.Log("[Música] Acento grave: " + Acento("grave")); }
+
+        [ContextMenu("Probar: acento frío")]
+        void ProbarAcentoFrio() { Debug.Log("[Música] Acento frío: " + Acento("frio")); }
+
+        [ContextMenu("Probar: acento resaca")]
+        void ProbarAcentoResaca() { Debug.Log("[Música] Acento resaca: " + Acento("resaca")); }
+
+        [ContextMenu("Probar: acento cuerda")]
+        void ProbarAcentoCuerda() { Debug.Log("[Música] Acento cuerda: " + Acento("cuerda")); }
+
+        [ContextMenu("Decir: tensión, zona y pista de ahora")]
+        void DecirEstado()
+        {
+            if (nucleo == null) { Debug.Log("[Música] Sin núcleo."); return; }
+            Debug.Log("[Música] Tensión " + nucleo.Tension.ToString("0.00") + " (va a " + nucleo.TensionObjetivo.ToString("0.00") + ", empuje " + nucleo.Empuje.ToString("0.00")
+                      + "), zona «" + ctx.zona + "» → " + (nucleo.ZonaSonando ?? "calla") + ", pista " + (nucleo.TemaActual ?? "ninguna") + ", fase " + ctx.fase + ", día " + ctx.dia + ", niebla " + ctx.niebla + ".");
+        }
 
         readonly HashSet<string> avisados = new HashSet<string>();
         void Fallo(string sitio, System.Exception x)
