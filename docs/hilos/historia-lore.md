@@ -9,8 +9,8 @@ queda el canon ahora que el sendero no tiene postes.
 
 | | |
 |---|---|
-| Código escrito | **Ninguno.** Este hilo solo entrega documentos y dibujos |
-| Compilado | No aplica. No se ha tocado ningún `.cs`, ningún JSON de `Assets/Resources` ni ninguna escena |
+| Código escrito | **Ninguno.** Este hilo entrega documentos, dibujos y, tras la decisión de Josemi sobre los postes, cinco frases cambiadas en los datos (apartado 1 bis) |
+| Compilado | No aplica. No se ha tocado ningún `.cs` ni ninguna escena. Los seis JSON tocados se leen sin errores de formato |
 | Probado en Unity | **No.** Aquí no hay Unity. La revisión sale de leer el repositorio, de una auditoría de datos hecha con un programa y de las capturas; no de jugar |
 
 **Todo lo nuevo de historia es propuesta pendiente de que Josemi lo apruebe.** Va marcado con ★ en los documentos.
@@ -29,12 +29,35 @@ coordinador decida cuáles pasan al guion.
 | `docs/lore/bocetos/` | Tres dibujos, en PNG y en SVG: plano del pueblo, plano del valle y lámina de ocho modelos que faltan con medidas. Dibujados por código, sin assets de terceros |
 | `docs/lore/datos/banderas_huerfanas.txt` | Las 13 banderas que se leen y nadie pone, y las 87 que se ponen y nadie lee |
 
-No se ha tocado `docs/coordinacion/HILOS.md`, ni `RELEVO.md`, ni el contrato, ni ningún archivo de otro hilo.
+No se ha tocado `docs/coordinacion/HILOS.md`, ni `RELEVO.md`, ni el contrato.
+
+## 1 bis. La línea muerta del Collado (decisión de Josemi, 9/12/2026)
+
+Josemi eligió en una tarjeta que los postes que nombran los textos sean los de una línea muerta, apartada del
+sendero (`TEXTOS_PROPUESTOS.md`, apartado 8.1). Con eso valen 55 de los 60 textos. Los cinco que dejaban de ser
+verdad están cambiados, solo en su texto, sin tocar efectos ni condiciones:
+
+| Archivo | Qué frase |
+|---|---|
+| `Assets/Resources/Cartas/d15_iglesia.json` | La mujer ya no pregunta por «la luz de los postes» |
+| `Assets/Resources/Cartas/d16_palanca.json` | Al bajar la palanca se apaga la torre; los postes no, porque ya no alumbran |
+| `Assets/Resources/Cartas/tarea_generador.json` | Daniel sigue el zumbido por el sendero, no de poste en poste |
+| `Assets/Resources/Cartas/camaras_niebla.json` | La veleta es la de la torre |
+| `Assets/Resources/Vistas/mundo_ventana.json` (`ambiente_14`) | Zumba el generador, no el tendido |
+| `Assets/Resources/Finales/finales.json` | Solo la nota de diseño del final C (el «eco» de la primera noche) |
+
+Para que no se pierdan al regenerar, el mismo cambio está en `tools/eventos/dias_15_16.py`,
+`tools/ventana/mundo_ventana.py` y `docs/coordinacion/guion/DIAS_15_16.md`.
+
+**Falta la parte de la escena**, que es del hilo del sendero y se le ha pedido: cinco o seis postes sin luz fuera
+del camino, el primero al borde del claro del cuartel, y un punto con nombre para «el poste cuatro». Hasta que
+estén, los textos hablan de unos postes que en la escena no se ven.
 
 ## 2. Cómo probarlo en Unity
 
-No hay nada que probar en Unity: no cambia el juego. Para revisar el trabajo basta con leer `REVISION_2026-12-09.md`
-(diez minutos) y mirar los tres dibujos de `docs/lore/bocetos/`.
+Los documentos no cambian el juego. Las cinco frases se ven así: `THE FOG → Bosque → 2` no hace falta; basta con
+entrar en Play en la partida por días y llegar a esas cartas (la de la iglesia y la de la palanca son del domingo y
+del lunes; la del generador y la de las cámaras salen desde el jueves). **No se han visto en Play.**
 
 ## 3. Lo que no he podido comprobar
 
@@ -54,8 +77,8 @@ No hay nada que probar en Unity: no cambia el juego. Para revisar el trabajo bas
 
 **Para decidir con Josemi** (por orden de cuánto cambian el juego):
 
-1. **Los postes.** El sendero ya no tiene, y 60 textos de 23 archivos los nombran. Dos salidas en
-   `TEXTOS_PROPUESTOS.md`, apartado 8. Recomiendo la A: una línea muerta apartada del sendero, cinco frases.
+1. **Los postes: decidido** (apartado 1 bis). Queda actualizar `RELEVO.md`, secciones 3 y 5, que aún nombran
+   `BosqueTendido.cs` y las luces del sendero.
 2. **El grisú.** No existe en una mina de plomo. Propongo dejarlo como la mentira descarada que es
    (`VALDARA_EL_PUEBLO.md`, apartado 3).
 3. **Nombres antes de grabar voces:** Daniel y Manuel **Arintero**, la mina **La Encontrada**, Fred como **Alfredo
@@ -76,5 +99,5 @@ No hay nada que probar en Unity: no cambia el juego. Para revisar el trabajo bas
 - Los ocho textos que cambió el hilo del sendero en `BosqueGuion.cs` valen. Dos retoques opcionales en
   `TEXTOS_PROPUESTOS.md`, apartado 8.3.
 
-**Para el hilo del sendero**, si se elige la opción A de los postes: cinco o seis postes sin luz fuera del sendero
-(detalle en el apartado 8.1).
+**Para el hilo del sendero** (pedido el 9/12): cinco o seis postes sin luz fuera del sendero, el vano caído y el
+punto del «poste cuatro» (`TEXTOS_PROPUESTOS.md`, apartado 8.1).

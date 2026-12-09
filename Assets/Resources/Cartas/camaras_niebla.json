@@ -30,7 +30,7 @@
   "unaVez": false,
   "obligatoria": false,
   "soloEncadenada": false,
-  "texto": "En la cámara 02 la niebla sube por el sendero. La veleta del poste marca viento del norte. La niebla sube desde el sur.\n\nSe pega al suelo. Se mete entre los tablones del porche.",
+  "texto": "En la cámara 02 la niebla sube por el sendero. La veleta de la torre marca viento del norte. La niebla sube desde el sur.\n\nSe pega al suelo. Se mete entre los tablones del porche.",
   "matices": [
     {
       "condiciones": [

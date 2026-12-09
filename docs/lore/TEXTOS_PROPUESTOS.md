@@ -325,9 +325,11 @@ que pidió Josemi el 9/12. Pero **60 textos de 23 archivos** siguen hablando de 
 - y el **final C** entero es esa imagen: el pueblo sale del valle a pie, de noche, «siguiendo los postes del tendido
   hasta el collado», y Daniel deja su farol «en el último poste».
 
-Hay dos maneras de arreglarlo. La decisión es de Josemi.
+Había dos maneras de arreglarlo. **Josemi eligió la opción A el 9/12/2026** («Línea muerta fuera del sendero»). Las
+cinco frases de 8.1 ya están cambiadas en los datos; lo que pide al constructor está encargado al hilo del sendero.
+La opción B se deja escrita por si algún día se quitan todos los postes.
 
-### 8.1 Opción A (la que recomiendo): la línea muerta
+### 8.1 Opción A (aprobada): la línea muerta
 
 **El sendero se queda como está ahora: sin postes y sin luces.** Los postes de los que hablan los textos son otros:
 los de **la línea del Collado** ★, el tendido viejo de la Compañía que entra al valle por el collado, baja por una
@@ -352,7 +354,8 @@ Cómo se numeran, para que todos los textos cuadren: se cuenta **desde el cuarte
 cuatro, donde la línea pasa por detrás de la torre: ahí aparecen los bidones. A partir del cuatro, monte arriba,
 «se pierden».
 
-**Las cinco frases que cambian** (las demás no se tocan):
+**Las cinco frases que cambian** (las demás no se tocan). Hechas el 9/12 en los JSON, en sus generadores
+(`tools/eventos/dias_15_16.py`, `tools/ventana/mundo_ventana.py`) y en `docs/coordinacion/guion/DIAS_15_16.md`:
 
 | Archivo | Dice | Por qué deja de valer | Propuesta |
 |---|---|---|---|
@@ -362,7 +365,7 @@ cuatro, donde la línea pasa por detrás de la torre: ahí aparecen los bidones.
 | `Cartas/camaras_niebla.json` | La veleta del poste marca viento del norte. | Un poste de la luz con veleta ya era raro | La veleta de la torre marca viento del norte. |
 | `Vistas/mundo_ventana.json`, `ambiente_14` (con corriente) | El tendido zumba hasta la torre. Si se calla, me entero antes por el oído que por la vista. | La línea está muerta: lo que zumba es el generador | El generador zumba y la torre le contesta. Si se callan, me entero antes por el oído que por la vista. |
 
-Y una nota de diseño, no un texto de juego: en `Finales/finales.json`, el final C dice que seguir los postes es el
+Y una nota de diseño, no un texto de juego (también cambiada): en `Finales/finales.json`, el final C decía que seguir los postes es el
 «eco invertido de las luces del sendero que se encendían poste a poste la primera noche». Ese eco ya no existe.
 El nuevo: **la primera noche, Daniel cruza solo un sendero a oscuras hacia una luz; la última, es el pueblo el que
 lleva las luces y él quien apaga la suya.**
@@ -377,7 +380,7 @@ nada nuevo que comprar):
 - La comprobación del menú 3 pasaría de «0 postes» a «ningún poste en el sendero y ninguno con luz».
 - En el mapa de papel, una línea fina con el rótulo «LÍNEA DEL COLLADO · sin servicio».
 
-### 8.2 Opción B: ni un poste
+### 8.2 Opción B (descartada): ni un poste
 
 Es la que propone el hilo del sendero en su apartado 5.1, y es limpia: los sitios pasan a llamarse por lo que hay
 ahora en el camino.
