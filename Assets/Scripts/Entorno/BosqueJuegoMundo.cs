@@ -635,8 +635,10 @@ namespace TheFog.Entorno
                 Vector3 ojos = cam != null ? cam.transform.position : pos + Vector3.up * 1.6f;
                 Vector3 frente = cam != null ? cam.transform.forward : transform.forward;
                 Vector3 a = figuraSendero.transform.position + Vector3.up * 1.2f - ojos;
-                bool alumbrada = linterna != null && linterna.enabled && Vector3.Angle(frente, a) < 7f && a.magnitude < 24f;
-                if (alumbrada || a.magnitude < 10f)
+                // Hilo sendero, 9/12/2026: sin luces en el sendero la silueta solo se ve dentro del haz, recortada contra el
+                // cercado de piedra. Antes se iba al alumbrarla a 24 m (ya no se vería) o al acercarse a 10.
+                bool alumbrada = linterna != null && linterna.enabled && Vector3.Angle(frente, a) < 7f && a.magnitude < 15f;
+                if (alumbrada || a.magnitude < 6.5f)
                 {
                     siluetaVista = true;
                     StartCoroutine(QuitarSilueta());

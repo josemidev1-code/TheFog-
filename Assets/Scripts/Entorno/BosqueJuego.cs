@@ -947,6 +947,9 @@ namespace TheFog.Entorno
 
             LuzDinamica();      // la luz sigue al reloj (BosqueJuegoLuz)
             AltavozTele();      // con la vista de la tele y su voz, el vídeo del salón se calla (BosqueJuegoLuz)
+            // Hilo sendero: a oscuras bajo los árboles Daniel anda a tientas y la linterna flojea (BosqueJuegoSendero).
+            SenderoOscuro(fase != Fase.Fin && !bloqueado && !conversando && !conversandoPorDatos && !PantallaDiasAbierta && monitor == null
+                          && ui.Abierto == BosqueInterfaz.Modal.Ninguno && !(llamando && !llamadaHecha));
 
             // 1. Fin: solo queda salir, y se pregunta antes.
             if (fase == Fase.Fin)

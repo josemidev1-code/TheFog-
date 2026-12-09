@@ -132,6 +132,17 @@ namespace TheFog.Fauna
                         float nota = Vector3.Angle(monte, h);
                         if (nota < mejor) { mejor = nota; p = cima; hay = true; }
                     }
+                    // Hilo sendero (9/12/2026): ya no hay postes. Vale lo alto de los árboles secos del sendero.
+                    var posaderos = MundoBosque.Posaderos;
+                    for (int i = 0; i < posaderos.Length; i++)
+                    {
+                        Vector2 q = new Vector2(posaderos[i].x, posaderos[i].z);
+                        Vector3 cima = new Vector3(q.x, MundoBosque.Altura(q) + posaderos[i].y, q.y);
+                        Vector3 h = cima - e.porche; h.y = 0f;
+                        if (h.magnitude > 60f || h.magnitude < 6f) continue;
+                        float nota = Vector3.Angle(monte, h);
+                        if (nota < mejor) { mejor = nota; p = cima; hay = true; }
+                    }
                     if (!hay || k > 0) return false;
                     yFija = p.y;
                     return true;

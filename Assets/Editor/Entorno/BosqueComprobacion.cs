@@ -21,8 +21,8 @@ namespace TheFog.EditorTools.Entorno
 
         static readonly string[] OrdenLuces =
         {
-            "Luz generador", "Luz interior", "Luz porche", "Luz poste 0", "Luz poste 1", "Luz poste 2", "Luz poste 3", "Luz poste 4",
-            "Luz pie de torre", "Luz cabina",
+            // Hilo sendero, 9/12/2026: sin postes. El sendero no tiene luces; se recorre con la linterna.
+            "Luz generador", "Luz interior", "Luz porche", "Luz pie de torre", "Luz cabina",
         };
 
         // Modelos que Josemi todavía puede no haber hecho: nombre de carpeta y para qué sirve.
@@ -37,7 +37,6 @@ namespace TheFog.EditorTools.Entorno
             new[] { "cuadro_electrico", "el cuadro eléctrico, en la fachada del generador" },
             new[] { "bombilla", "la bombilla del techo de la cabaña" },
             new[] { "aplique", "el aplique del porche" },
-            new[] { "farola_camino", "la farola de cada poste del sendero (sin ella la luz sale del poste)" },
         };
 
         static StringBuilder sb;
@@ -72,7 +71,34 @@ namespace TheFog.EditorTools.Entorno
             ConRecogible(todos, "Garrafa de combustible", "garrafa");
             Con<RadioBosque>(todos, "Radio de casa");
             Con<RadioBosque>(todos, "Emisora de la torre");
-            for (int k = 0; k < 5; k++) Con<Light>(todos, "Luz poste " + k);
+            // El sendero de la torre (hilo sendero, 9/12/2026): sin postes ni luces, cerrado de árboles y con su cercado.
+            var sendero = Buscar(todos, "Sendero de la torre");
+            Linea(sendero != null, "Sendero de la torre (árboles pegados al camino, cercado de piedra, bordes)", "no está (escena sin reconstruir: menú 2)");
+            int postes = todos.Count(t => t.name.StartsWith("Luz poste") || t.name.StartsWith("poste_luz"));
+            Linea(postes == 0, "Sin postes ni luces de poste en el sendero", "quedan " + postes + " (escena sin reconstruir: menú 2)");
+            if (sendero != null)
+            {
+                int arboles = sendero.GetComponentsInChildren<LODGroup>(true).Length;
+                Linea(arboles >= 20, "El sendero tiene " + arboles + " árboles, troncos y matas propios", "solo tiene " + arboles + ": falta el kit de vegetación o el bosque ha ocupado el sitio");
+                Opcional(todos.Any(t => t.name == "Muro de piedra"), "Cercado de piedra seca en el tramo del medio", "falta el modelo muro_piedra (Tripo)");
+                Opcional(todos.Any(t => t.name == "Encina del recodo"), "Encina del primer recodo", "falta el modelo encina (Tripo)");
+            }
+            var torreT = Buscar(todos, "TORRE DE DANIEL");
+            var casaT = Buscar(todos, "CASA DE DANIEL");
+            if (torreT != null && casaT != null)
+            {
+                float lejos = Vector2.Distance(new Vector2(torreT.position.x, torreT.position.z), new Vector2(casaT.position.x, casaT.position.z));
+                Linea(lejos < 80f, "La torre está a " + lejos.ToString("0") + " m del cuartel (antes, 111)", "sigue a " + lejos.ToString("0") + " m (escena sin reconstruir: menú 2)");
+                Linea(Vector2.Distance(new Vector2(torreT.position.x, torreT.position.z), MundoBosque.Torre) < 1f, "La torre está donde dice MundoBosque.Torre",
+                    "no coincide con MundoBosque.Torre: el juego mediría mal el pie de la torre");
+            }
+            var silueta = Buscar(todos, "Silueta del sendero");
+            if (silueta != null)
+            {
+                Vector2 sxz = new Vector2(silueta.position.x, silueta.position.z);
+                Linea(MundoBosque.DistanciaAClaro(sxz) > 3f && MundoBosque.DistanciaASendero(sxz) < 12f, "La silueta está en el tramo oscuro del sendero nuevo",
+                    "está fuera del sendero o en un claro (escena sin reconstruir: menú 2)");
+            }
 
             // El cuartel ampliado, las cámaras de la primera vigilancia y la llegada de Fred.
             var hut = todos.FirstOrDefault(t => t.name == "hut" && t.parent != null && t.parent.name == "CASA DE DANIEL");
@@ -151,10 +177,10 @@ namespace TheFog.EditorTools.Entorno
             {
                 var gb = gens[0];
                 var nombres = (gb.luces ?? new Light[0]).Select(l => l != null ? l.name : "(vacía)").ToArray();
-                bool diez = nombres.Length == 10;
-                Linea(diez, "GeneradorBosque en «" + gb.name + "» con 10 luces", "tiene " + nombres.Length + " (escena sin reconstruir: menú 2)");
+                bool diez = nombres.Length == OrdenLuces.Length;
+                Linea(diez, "GeneradorBosque en «" + gb.name + "» con " + OrdenLuces.Length + " luces", "tiene " + nombres.Length + " (escena sin reconstruir: menú 2)");
                 if (diez)
-                    Linea(nombres.SequenceEqual(OrdenLuces), "Orden de encendido: generador, interior, porche, postes 0-4, pie de torre, cabina",
+                    Linea(nombres.SequenceEqual(OrdenLuces), "Orden de encendido: generador, interior, porche, pie de torre, cabina",
                         "el orden es: " + string.Join(", ", nombres));
                 if (casa != null)
                 {

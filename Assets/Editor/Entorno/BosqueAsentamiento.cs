@@ -34,11 +34,11 @@ namespace TheFog.EditorTools.Entorno
         static string Psx(string nombre) => PsxDir + nombre + "/" + nombre + ".gltf";
 
         static readonly Vector2 CasaPos = new Vector2(11f, -8f);
-        static readonly Vector2 TorrePos = new Vector2(-100f, -8f);
+        static readonly Vector2 TorrePos = MundoBosque.Torre;   // hilo sendero, 9/12/2026: la torre se ha acercado (medida en MundoBosque)
         const float TorreYaw = 180f;   // la escalera arranca del lado por donde llega el sendero
         const bool TorreDeMetal = true; // estructura de metal oxidado (la cabina sigue siendo de madera)
         // x, z, radio de la explanada (también zona sin vegetación)
-        static readonly Vector3[] Edificios = { new Vector3(11f, -8f, 6.5f), new Vector3(-100f, -8f, 9f) };
+        static readonly Vector3[] Edificios = { new Vector3(11f, -8f, 6.5f), new Vector3(MundoBosque.Torre.x, MundoBosque.Torre.y, 9f) };
 
         // Lo que el constructor deja preparado para cablear en Daniel (BosqueJuego).
         static readonly List<Light> lucesGenerador = new List<Light>();
@@ -357,14 +357,16 @@ namespace TheFog.EditorTools.Entorno
 
             // La silueta del sendero del tendido (la del porche, que solo se veía por la cámara de la casa, se ha retirado:
             // quien llega ahora al porche es Fred).
-            zonaSilueta = Suelo(new Vector2(-34f, 7.5f), 0f);
-            figuraSendero = Figura(root, new Vector2(-52f, 10.8f), 0f, "Silueta del sendero");
+            // Hilo sendero, 9/12/2026: con el sendero nuevo queda pasado el segundo recodo, en la prolongación del tramo del
+            // medio: justo donde apunta la linterna de quien viene del cuartel (BosqueSendero.SitioSilueta).
+            zonaSilueta = Suelo(SitioZonaSilueta, 0f);
+            figuraSendero = Figura(root, SitioSilueta, 0f, "Silueta del sendero");
 
             // Cámaras de la tablet: el sendero del tendido, el camino de Valdara (sur), la pista de la mina (norte) y el cuartel.
             // La segunda es el encargo del cabo; en la tercera se ve la niebla cruzar la pista y, parado en ella, a Fred.
             // Sus nombres están en BosqueGuion.CamarasNombres, en este mismo orden.
             var cams = Group(root, "Camaras");
-            var c1 = Camara(cams, "CAM 01", Suelo(new Vector2(-48f, 13.5f), 0f) + Vector3.up * 4.2f, Suelo(new Vector2(-20f, 5f), 0f) + Vector3.up);
+            var c1 = Camara(cams, "CAM 01", Suelo(SitioCamaraSendero, 0f) + Vector3.up * 4.2f, Suelo(MiraCamaraSendero, 0f) + Vector3.up);   // hilo sendero
             var c2 = Camara(cams, "CAM 02", Suelo(new Vector2(1.5f, -9f), 0f) + Vector3.up * 4.4f, Suelo(new Vector2(-4.5f, -34f), 0f) + Vector3.up * 0.8f);
             var c3 = Camara(cams, "CAM 03", Suelo(new Vector2(6f, 14f), 0f) + Vector3.up * 4.4f, Suelo(new Vector2(20f, 28f), 0f) + Vector3.up * 1.0f);
             var c4 = Camara(cams, "CAM 04", casa.transform.position + quiero * 11f + lado * 3.5f + Vector3.up * 3.4f, casa.transform.position + quiero * 3f + Vector3.up * 1.3f);

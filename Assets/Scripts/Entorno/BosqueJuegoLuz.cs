@@ -45,20 +45,25 @@ namespace TheFog.Entorno
             CurvaLuz.Tinte(ahora, out r1, out g1, out b1);
             CurvaLuz.Tinte(luzBaseMin, out r0, out g0, out b0);
             var tinte = new Color(r1 / r0, g1 / g0, b1 / b0, 1f);
+            // Hilo sendero, 9/12/2026: bajo los árboles, de noche, la luz de fondo se apaga (BosqueJuegoSendero). Mientras
+            // Daniel entra o sale del bosque la luz lo sigue en menos de un segundo, no en varios.
+            bool sombraSeMueve;
+            float sombra = SombraDelBosque(paso, out sombraSeMueve);
+            if (sombraSeMueve) k = 1f - Mathf.Exp(-paso / 0.6f);
 
-            RenderSettings.ambientLight = Color.Lerp(RenderSettings.ambientLight, Objetivo(baseAmb, nivel, tinte), k);
-            RenderSettings.ambientSkyColor = Color.Lerp(RenderSettings.ambientSkyColor, Objetivo(baseCielo, nivel, tinte), k);
-            RenderSettings.ambientEquatorColor = Color.Lerp(RenderSettings.ambientEquatorColor, Objetivo(baseEcuador, nivel, tinte), k);
-            RenderSettings.ambientGroundColor = Color.Lerp(RenderSettings.ambientGroundColor, Objetivo(baseSuelo, nivel, tinte), k);
+            RenderSettings.ambientLight = Color.Lerp(RenderSettings.ambientLight, Objetivo(baseAmb, nivel * sombra, tinte), k);
+            RenderSettings.ambientSkyColor = Color.Lerp(RenderSettings.ambientSkyColor, Objetivo(baseCielo, nivel * sombra, tinte), k);
+            RenderSettings.ambientEquatorColor = Color.Lerp(RenderSettings.ambientEquatorColor, Objetivo(baseEcuador, nivel * sombra, tinte), k);
+            RenderSettings.ambientGroundColor = Color.Lerp(RenderSettings.ambientGroundColor, Objetivo(baseSuelo, nivel * sombra, tinte), k);
             // La niebla cambia menos que la luz: de noche se oscurece, pero nunca se va a negro.
-            Color niebla = Color.Lerp(RenderSettings.fogColor, Objetivo(baseNiebla, Mathf.Lerp(1f, nivel, 0.6f), tinte), k);
+            Color niebla = Color.Lerp(RenderSettings.fogColor, Objetivo(baseNiebla, Mathf.Lerp(1f, nivel, 0.6f) * Mathf.Lerp(1f, sombra, 0.9f), tinte), k);
             niebla.a = 1f;
             RenderSettings.fogColor = niebla;
             if (cam != null) cam.backgroundColor = niebla;
 
             if (luna != null)
             {
-                luna.intensity = Mathf.Lerp(luna.intensity, baseLuna * nivel, k);
+                luna.intensity = Mathf.Lerp(luna.intensity, baseLuna * nivel * sombra, k);
                 luna.color = Color.Lerp(luna.color, new Color(lunaColor0.r * tinte.r, lunaColor0.g * tinte.g, lunaColor0.b * tinte.b, lunaColor0.a), k);
                 float elev, rumbo, peso;
                 CurvaLuz.Sol(ahora, out elev, out rumbo, out peso);

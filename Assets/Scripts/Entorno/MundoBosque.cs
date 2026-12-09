@@ -13,7 +13,11 @@ namespace TheFog.Entorno
     public static class MundoBosque
     {
         public static readonly Vector2 Casa = new Vector2(11f, -8f);
-        public static readonly Vector2 Torre = new Vector2(-100f, -8f);
+        /// <summary>
+        /// La torre de control. Josemi, 9/12/2026: «acercaría la torre de control». Estaba en (-100, -8), a 111 m del
+        /// cuartel; ahora queda a 69 m en línea recta y a unos 80 andando.
+        /// </summary>
+        public static readonly Vector2 Torre = new Vector2(-58f, 0f);
         public static readonly Vector2 Generador = new Vector2(12.62f, -3.74f);   // costado de la leñera
         public static readonly Vector2 Bidon = new Vector2(6.34f, 0.21f);         // junto a la furgoneta
         public static readonly Vector2 Furgoneta = new Vector2(7.14f, 2.84f);
@@ -28,15 +32,23 @@ namespace TheFog.Entorno
         {
             new[] { new Vector2(0, -150), new Vector2(-12, -110), new Vector2(10, -70), new Vector2(-5, -30), new Vector2(0, 0),
                     new Vector2(25, 35), new Vector2(62, 62), new Vector2(70, 105), new Vector2(40, 150) },
-            new[] { new Vector2(0, 0), new Vector2(-45, 10), new Vector2(-90, -5) },
+            // El sendero de la torre (Josemi, 9/12/2026): corto (57 m), con dos recodos para que desde un claro no se vea
+            // el otro, sin postes ni luces. De noche se recorre con la linterna. Antes: (0,0), (-45,10), (-90,-5).
+            new[] { new Vector2(0, 0), new Vector2(-15, 9), new Vector2(-33, -5), new Vector2(-48, 3) },
         };
 
-        /// <summary>Postes del tendido, de la casa a la torre.</summary>
-        public static readonly Vector2[] Postes =
-        {
-            new Vector2(-9.52f, -1.37f), new Vector2(-30.02f, 3.19f), new Vector2(-48.58f, 5.22f),
-            new Vector2(-68.50f, -1.42f), new Vector2(-88.42f, -8.06f),
-        };
+        /// <summary>
+        /// Los tres claros (x, z, radio): el del cuartel, el de la torre y la carbonera. El constructor los despeja y
+        /// de noche son lo único que no está a oscuras (ver Espesura).
+        /// </summary>
+        public static readonly Vector3[] Claros = { new Vector3(3, -3, 17f), new Vector3(-54f, 1.5f, 12f), new Vector3(62, 62, 8f) };
+
+        /// <summary>
+        /// Postes del tendido. Ya no hay (Josemi, 9/12/2026: «quitaría los postes de cables»): la torre se alimenta por un
+        /// cable enterrado a lo largo del sendero. La lista queda vacía para que lo que la recorre (el búho de la fauna,
+        /// las luces de una escena sin reconstruir) no encuentre ninguno en vez de fallar.
+        /// </summary>
+        public static readonly Vector2[] Postes = { };
 
         // Puntos en coordenadas locales de la casa.
         public static Vector3 LocalDespertar { get { return new Vector3(-1.7f - Fondo, 0.15f, 1.1f); } }   // de pie junto a la cama
@@ -71,6 +83,102 @@ namespace TheFog.Entorno
             return l.x > -3.8f && l.x < 4.3f && l.z > -3.4f && l.z < 3.9f && l.y > 17.3f && l.y < 21.6f;
         }
 
+        /// <summary>Distancia al borde del claro más cercano (negativa dentro).</summary>
+        public static float DistanciaAClaro(Vector2 p)
+        {
+            float d = float.MaxValue;
+            foreach (var c in Claros) d = Mathf.Min(d, Vector2.Distance(p, new Vector2(c.x, c.y)) - c.z);
+            return d;
+        }
+
+        /// <summary>
+        /// Distancia al borde de la explanada del cuartel o de la torre (negativa dentro). Son las mismas explanadas que
+        /// despeja el constructor: 6,5 m alrededor del cuartel, que no es un punto sino el tramo que va de su centro al
+        /// centro de la parte alargada (Fondo), y 9 m alrededor de la torre.
+        /// </summary>
+        public static float DistanciaAExplanada(Vector2 p)
+        {
+            Vector2 atras = Casa + Casa.normalized * Fondo;      // la puerta mira al cruce (0, 0): lo alargado va hacia el otro lado
+            return Mathf.Min(Vector2.Distance(p, MasCercano(p, Casa, atras)) - 6.5f, Vector2.Distance(p, Torre) - 9f);
+        }
+
+        /// <summary>
+        /// Cuánto bosque hay encima: 0 en los claros y en las explanadas de los edificios (se ve el cielo), 1 bajo los
+        /// árboles. Sube en seis metros, de metro y medio antes del borde a cuatro y medio después. Con ella oscurece
+        /// BosqueJuego el monte de noche.
+        /// </summary>
+        public static float Espesura(Vector2 p)
+        {
+            float d = Mathf.Min(DistanciaAClaro(p), DistanciaAExplanada(p));
+            return Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-1.5f, 4.5f, d));
+        }
+
+        /// <summary>El sendero de la torre, del cruce al claro de la torre.</summary>
+        public static Vector2[] SenderoTorre { get { return Senderos[1]; } }
+
+        // ---- Hitos del sendero de la torre (hilo sendero, 9/12/2026). Salen del trazado: si se cambia, se mueven solos.
+        //      El constructor (BosqueSendero) pone cada cosa en su sitio; aquí están para que el juego, la fauna, las cartas
+        //      o la ventana puedan nombrarlos sin copiar números.
+        static Vector2 Recodo1 { get { return Senderos[1][1]; } }
+        static Vector2 Recodo2 { get { return Senderos[1][2]; } }
+        static Vector2 RumboMedio { get { return (Recodo2 - Recodo1).normalized; } }
+        /// <summary>A la izquierda de quien anda con ese rumbo, en planta (x, z).</summary>
+        public static Vector2 Izquierda(Vector2 rumbo) { return new Vector2(-rumbo.y, rumbo.x); }
+
+        /// <summary>La encina grande, por fuera del primer recodo: desde ella deja de verse el cuartel.</summary>
+        public static Vector2 EncinaDelRecodo
+        {
+            get
+            {
+                Vector2 entra = (Recodo1 - Senderos[1][0]).normalized;
+                Vector2 dentro = (RumboMedio - entra).normalized;      // hacia dentro de la curva
+                return Recodo1 - dentro * 5.8f;
+            }
+        }
+        /// <summary>
+        /// El rincón del cercado de piedra: pasado el segundo recodo, en la prolongación del tramo del medio, justo donde
+        /// apunta la linterna de quien viene del cuartel. Ahí está la silueta.
+        /// </summary>
+        public static Vector2 RinconDelCercado { get { return Recodo2 + RumboMedio * 6.5f; } }
+        /// <summary>El árbol seco que queda detrás del rincón del cercado.</summary>
+        public static Vector2 ArbolSecoDelRincon { get { return Recodo2 + RumboMedio * 11.2f - Izquierda(RumboMedio) * 0.8f; } }
+        /// <summary>El árbol seco de media recta, al lado contrario del cercado.</summary>
+        public static Vector2 ArbolSecoDeLaRecta { get { return Recodo1 + RumboMedio * 10.5f - Izquierda(RumboMedio) * 4.2f; } }
+        /// <summary>
+        /// Sitios altos y pelados a la vista del sendero (x, altura sobre el suelo, z): las ramas de los dos árboles secos.
+        /// Para lo que antes se posaba en un poste (el búho). Alturas calculadas sobre el modelo, sin verlas en Unity.
+        /// </summary>
+        public static Vector3[] Posaderos
+        {
+            get
+            {
+                Vector2 a = ArbolSecoDeLaRecta, b = ArbolSecoDelRincon;
+                return new[] { new Vector3(a.x, 4.7f, a.y), new Vector3(b.x, 5.5f, b.y) };
+            }
+        }
+
+        /// <summary>Longitud de una línea de puntos.</summary>
+        public static float Longitud(Vector2[] linea)
+        {
+            float l = 0f;
+            for (int i = 0; i < linea.Length - 1; i++) l += Vector2.Distance(linea[i], linea[i + 1]);
+            return l;
+        }
+
+        /// <summary>Punto de una línea a «metros» de su principio, y hacia dónde sigue desde ahí.</summary>
+        public static Vector2 PuntoEn(Vector2[] linea, float metros, out Vector2 direccion)
+        {
+            direccion = (linea[1] - linea[0]).normalized;
+            for (int i = 0; i < linea.Length - 1; i++)
+            {
+                float tramo = Vector2.Distance(linea[i], linea[i + 1]);
+                direccion = (linea[i + 1] - linea[i]).normalized;
+                if (metros <= tramo || i == linea.Length - 2) return linea[i] + direccion * Mathf.Clamp(metros, 0f, tramo);
+                metros -= tramo;
+            }
+            return linea[linea.Length - 1];
+        }
+
         /// <summary>Distancia en planta al sendero más cercano.</summary>
         public static float DistanciaASendero(Vector2 p)
         {
@@ -80,7 +188,7 @@ namespace TheFog.Entorno
             return d;
         }
 
-        /// <summary>Punto del ramal casa-torre más cercano a p (para orientar hacia el sendero la luz de un poste).</summary>
+        /// <summary>Punto del sendero de la torre más cercano a p.</summary>
         public static Vector2 PuntoDelRamal(Vector2 p)
         {
             var r = Senderos[1];

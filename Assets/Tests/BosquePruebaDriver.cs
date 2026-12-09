@@ -527,7 +527,7 @@ namespace TheFog.EditorTools
                 Comprobar(gen.Repostado && !juego.Tiene("garrafa"), "el generador queda repostado y el bidón, gastado", "el generador no se ha repostado");
                 for (int i = 0; i < 3 && !gen.enMarcha; i++) { yield return Usar(gen, "el generador (tirón " + (i + 1) + ")", BosqueGuion.RotGenArrancar); yield return Esperar(2.6f); }
                 Comprobar(gen.enMarcha, "el generador arranca al tercer tirón", "el generador no arranca");
-                yield return Hasta(() => Campo<bool>(juego, "lucesHechas"), 100f, "vuelve la luz, poste a poste, y entra el aviso del cabo por el walkie");
+                yield return Hasta(() => Campo<bool>(juego, "lucesHechas"), 100f, "vuelve la luz a la casa y a la torre, y entra el aviso del cabo por el walkie");
                 int enc = gen.luces.Count(l => l != null && l.enabled);
                 Comprobar(enc == gen.luces.Length, "el generador alimenta " + enc + " de " + gen.luces.Length + " luces: " + string.Join(", ", gen.luces.Select(l => l.name)),
                     "solo se encienden " + enc + " de " + gen.luces.Length + " luces");
@@ -537,10 +537,22 @@ namespace TheFog.EditorTools
             // ---------------- El sendero hasta la torre grande, a pie
             float tSendero = Time.time; Vector3 p0 = juego.transform.position;
             yield return Ruta("volver al cruce", true, EnCasa(6.8f, 2.2f), Suelo(0f, 0f));
-            yield return Foto("14_cruce_luces_del_sendero");
-            yield return Ruta("el sendero del tendido", true, Suelo(-22f, 5f), Suelo(-45f, 10f));
-            yield return Foto("15_sendero_medio");
-            yield return Ruta("el sendero del tendido", true, Suelo(-68f, 2.3f), Suelo(-90f, -5f));
+            yield return Foto("14_cruce_entrada_del_sendero");
+            // Hilo sendero, 9/12/2026: el sendero nuevo, sin postes ni luces (los puntos son los de MundoBosque.SenderoTorre).
+            var st = MundoBosque.SenderoTorre;
+            Comprobar(juego.Tiene("linterna"), "lleva la linterna para el sendero", "va al sendero sin linterna");
+            yield return Ruta("el sendero de la torre, primer tramo", true, Suelo(st[1].x, st[1].y));
+            yield return Foto("15_sendero_primer_recodo");
+            Comprobar(BosqueJuego.OscuridadDelBosque > 0.6f, "en el primer recodo el bosque está a oscuras (" + BosqueJuego.OscuridadDelBosque.ToString("0.00") + ")",
+                "en el primer recodo el bosque no está a oscuras (" + BosqueJuego.OscuridadDelBosque.ToString("0.00") + ")");
+            Comprobar(!BosqueJuego.ATientas, "con la linterna encendida Daniel no anda a tientas", "anda a tientas con la linterna encendida");
+            yield return Ruta("el sendero de la torre, tramo del medio", true, Suelo((st[1].x + st[2].x) * 0.5f, (st[1].y + st[2].y) * 0.5f));
+            yield return Foto("15b_sendero_medio_cercado");
+            yield return Ruta("el sendero de la torre, segundo recodo", true, Suelo(st[2].x, st[2].y));
+            yield return Foto("15c_sendero_segundo_recodo");
+            yield return Ruta("el sendero de la torre, llegada", true, Suelo(st[3].x, st[3].y));
+            Comprobar(BosqueJuego.OscuridadDelBosque < 0.2f, "en el claro de la torre vuelve a verse (" + BosqueJuego.OscuridadDelBosque.ToString("0.00") + ")",
+                "el claro de la torre sigue a oscuras (" + BosqueJuego.OscuridadDelBosque.ToString("0.00") + ")");
             yield return Foto("16_torre_desde_el_sendero");
             Paso("del cuartel al pie de la torre: " + (Time.time - tSendero).ToString("0") + " s corriendo; " + Vector3.Distance(p0, juego.transform.position).ToString("0") + " m en línea recta");
             yield return SubirALaTorre();
@@ -566,9 +578,10 @@ namespace TheFog.EditorTools
                 Fallo("Daniel no puede bajar de la torre: se deja la prueba aquí (el resto del recorrido no se ha probado en esta pasada)");
                 yield break;
             }
-            yield return Ruta("el sendero de vuelta", true, Suelo(-90f, -5f), Suelo(-68f, 2.3f), Suelo(-45f, 10f));
-            yield return Foto("24_vuelta_luces_y_niebla");
-            yield return Ruta("el sendero de vuelta", true, Suelo(-22f, 5f), Suelo(0f, 0f), EnCasa(6.8f, 0.06f));
+            var sv = MundoBosque.SenderoTorre;   // hilo sendero: la vuelta, por el sendero nuevo
+            yield return Ruta("el sendero de vuelta", true, Suelo(sv[3].x, sv[3].y), Suelo(sv[2].x, sv[2].y));
+            yield return Foto("24_vuelta_a_oscuras_y_niebla");
+            yield return Ruta("el sendero de vuelta", true, Suelo(sv[1].x, sv[1].y), Suelo(0f, 0f), EnCasa(6.8f, 0.06f));
             yield return Foto("25_cuartel_desde_el_cruce");
             Paso("de la cabina a la puerta del cuartel: " + (Time.time - tVuelta).ToString("0") + " s");
             yield return EntrarYEsperarAFred(puerta);

@@ -436,6 +436,20 @@ namespace TheFog.Fauna
                 float nota = Mathf.Abs(d - distancia) + ang * 0.3f;
                 if (nota < mejor) { mejor = nota; sitio = p; }
             }
+            // Hilo sendero (9/12/2026): ya no hay postes. El búho se posa en lo alto de los árboles secos del sendero.
+            var posaderos = MundoBosque.Posaderos;
+            for (int i = 0; i < posaderos.Length; i++)
+            {
+                Vector2 q = new Vector2(posaderos[i].x, posaderos[i].z);
+                Vector3 p = new Vector3(q.x, MundoBosque.Altura(q) + posaderos[i].y, q.y);
+                Vector3 h = p - ojo; h.y = 0f;
+                float d = h.magnitude;
+                if (d < cfg.siluetas.distanciaMinima + 3f || d > 65f) continue;
+                float ang = Vector3.Angle(frente, h);
+                if (ang > 60f) continue;
+                float nota = Mathf.Abs(d - distancia) + ang * 0.3f;
+                if (nota < mejor) { mejor = nota; sitio = p; }
+            }
             return mejor < float.MaxValue;
         }
 

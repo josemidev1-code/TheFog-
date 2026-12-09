@@ -34,14 +34,10 @@ namespace TheFog.EditorTools.Entorno
         const float Celda = 6.2f;      // separación media entre árboles
         const float Lejos = 130f;      // plano lejano de la cámara (la niebla ya lo tapa todo antes)
 
-        // Trazado: sendero principal de sur a norte y un ramal al oeste. Tres claros.
-        static readonly Vector2[][] Senderos =
-        {
-            new[] { new Vector2(0, -150), new Vector2(-12, -110), new Vector2(10, -70), new Vector2(-5, -30), new Vector2(0, 0),
-                    new Vector2(25, 35), new Vector2(62, 62), new Vector2(70, 105), new Vector2(40, 150) },
-            new[] { new Vector2(0, 0), new Vector2(-45, 10), new Vector2(-90, -5) },
-        };
-        static readonly Vector3[] Claros = { new Vector3(3, -3, 17f), new Vector3(-96, -6, 17f), new Vector3(62, 62, 8f) }; // x, z, radio
+        // Trazado: sendero principal de sur a norte y el sendero de la torre, al oeste. Tres claros (x, z, radio).
+        // Hilo sendero, 9/12/2026: las medidas están una sola vez, en MundoBosque (antes se copiaban aquí a mano).
+        static readonly Vector2[][] Senderos = TheFog.Entorno.MundoBosque.Senderos;
+        static readonly Vector3[] Claros = TheFog.Entorno.MundoBosque.Claros;
         static readonly Vector2 Salida = new Vector2(0, -146);
 
         static Terrain terrain;

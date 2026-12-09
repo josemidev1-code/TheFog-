@@ -67,7 +67,7 @@ namespace TheFog.Entorno
                 + "El contrato no lo firma el Servicio Forestal. Lo firma una contrata de la mina. No pregunté por qué." },
             new[] { "Lunes, 9 de noviembre",
                 "Tres noches en la torre con el guarda que se jubila. Cámaras, emisora y el parte de incidencias. No hay mucho más que aprender.\n\n"
-                + "Solo insistió en una cosa: si se va la luz, lo primero es el generador. Antes que avisar a nadie. Está aquí, a un lado de la cabaña, y alimenta la torre por el tendido. El depósito, siempre vacío: la gasolina parada se pudre y atasca el carburador. El bidón, siempre lleno y siempre al lado. La torre no puede quedarse sin corriente.\n\n"
+                + "Solo insistió en una cosa: si se va la luz, lo primero es el generador. Antes que avisar a nadie. Está aquí, a un lado de la cabaña, y alimenta la torre por un cable enterrado a lo largo del sendero. El depósito, siempre vacío: la gasolina parada se pudre y atasca el carburador. El bidón, siempre lleno y siempre al lado. La torre no puede quedarse sin corriente.\n\n"
                 + "Le pregunté por qué. Me dijo que eran órdenes, y que él tampoco lo había preguntado nunca.\n\n"
                 + "El jueves entro solo, a las seis de la mañana." },
             new[] { "Miércoles, 11 de noviembre",
@@ -94,7 +94,7 @@ namespace TheFog.Entorno
         {
             "Jueves, 12 de noviembre. Antes de amanecer",
             "Depósito lleno. Arrancó al tercer tirón.\n\n"
-            + "Ha vuelto la luz a la cabaña y se han encendido las del sendero, una detrás de otra, hasta la torre.\n\n"
+            + "Ha vuelto la luz a la cabaña y, al fondo, la de la torre. El sendero, entre las dos, sigue a oscuras.\n\n"
             + "Hacia Valdara no se ve nada. Ni una ventana. Y huele a tierra mojada sin que haya llovido.\n\n"
             + "Subo a la torre a llamar al pueblo."
         };
@@ -319,14 +319,14 @@ namespace TheFog.Entorno
         /// <summary>Escena sin reconstruir: la garrafa sigue dentro de la cabaña.</summary>
         public static readonly string[] MBidonDentro = { "Coge la garrafa de gasolina", "Está en la cabaña, junto a la puerta." };
         public static readonly string[] MRepostar = { "Llena el generador de gasolina", "Está en el costado del cuartel, junto a la leñera." };
-        public static readonly string[] MRepostarLejos = { "Llena el generador de gasolina", "Está al pie de la torre. Sigue los postes del tendido." };
+        public static readonly string[] MRepostarLejos = { "Llena el generador de gasolina", "Está al pie de la torre. Sigue el sendero." };
         public static readonly string[] MArrancar = { "Arranca el generador", "Tira del arranque hasta que prenda." };
-        public static readonly string[] MTorre = { "Ve a la torre de control", "Sigue las luces del sendero y sube a la cabina." };
+        public static readonly string[] MTorre = { "Ve a la torre de control", "El sendero está a oscuras: llévate la linterna. Sube a la cabina." };
         public static readonly string[] MEmisora = { "Contesta a la emisora", "Alguien llama por el canal de Valdara." };
         /// <summary>El encargo del cabo. El detalle cambia al coger la tablet (mismo título: no suena «misión nueva»).</summary>
         public static readonly string[] MCamaras = { "Comprueba el camino de Valdara", "Coge la tablet de las cámaras: está en el banco de la cabina." };
         public static readonly string[] MCamarasTablet = { "Comprueba el camino de Valdara", "Abre la tablet con [C], busca la cámara del camino y reporta lo que veas." };
-        public static readonly string[] MVolver = { "Vuelve al cuartel", "Salcedo te quiere dentro. Las luces del sendero llevan hasta la puerta." };
+        public static readonly string[] MVolver = { "Vuelve al cuartel", "Salcedo te quiere dentro. Vuelve por el sendero, con la linterna." };
         public static readonly string[] MPuerta = { "Llaman a la puerta", "Hay alguien en el porche." };
         public static readonly string[] MRadio = { "Prueba la radio", "Está en el escritorio. A ver si contesta Salcedo." };
 
@@ -366,6 +366,8 @@ namespace TheFog.Entorno
         public const string Linterna = "Linterna de petaca. Aún alumbra.";
         public const string LinternaTecla = "[F] linterna";
         public const string SinLinterna = "A oscuras no veo nada. La linterna está en la mesilla.";
+        /// <summary>Hilo sendero: Daniel anda a tientas por el bosque de noche, sin luz. PENDIENTE DE REVISAR.</summary>
+        public const string SenderoAOscuras = "No veo dónde piso.";
         public const string Salir1 = "Niebla. Anoche no la había.";
         public const string Salir2 = "Huele a tierra mojada. No ha llovido.";
         public const string Salir3 = "Ni un grillo. Anoche los había.";
@@ -380,7 +382,9 @@ namespace TheFog.Entorno
         public const string Tiron2 = "Tose. Se cala.";
         public const string Arranca = "Arranca.";
         public const string GeneradorBien = "Ronronea. Mientras tenga gasolina, hay luz.";
-        public const string Luces1 = "Las luces del sendero. Una detrás de otra, hasta la torre.";
+        // Hilo sendero, 9/12/2026 (Josemi: sin postes; el sendero se recorre con la linterna). Antes: «Las luces del sendero.
+        // Una detrás de otra, hasta la torre.» Los textos de este hilo están PENDIENTES DE REVISAR por el coordinador.
+        public const string Luces1 = "La torre también. El sendero, entre medias, sigue a oscuras.";
         public const string Luces2 = "Hacia el pueblo, nada. Ni una ventana.";
         public const string WalkieLlamando = "El walkie. Alguien llama, pero no llega entero.";
         public const string WalkieNoOye = "No me oye. Hay que contestar desde la emisora de la torre.";
@@ -477,11 +481,11 @@ namespace TheFog.Entorno
         public const string MapaTitulo = "MONTE DE VALDARA";
         public const string MapaPuesto = "PUESTO 03";
         public const string MapaPie = "[M] cerrar";
-        public const string MapaCasa = "CUARTEL DEL GUARDA", MapaTorre = "TORRE DE CONTROL", MapaCruce = "CRUCE", MapaSendero = "SENDERO DEL TENDIDO",
+        public const string MapaCasa = "CUARTEL DEL GUARDA", MapaTorre = "TORRE DE CONTROL", MapaCruce = "CRUCE", MapaSendero = "SENDERO DE LA TORRE",
                             MapaCarbonera = "LA CARBONERA", MapaPenas = "LAS PEÑAS", MapaValdara = "VALDARA (sur) · 4 km",
                             MapaPista = "PISTA DE LA MINA (norte)", MapaCortada = "CORTADA", MapaYo = "yo";
         // Anotaciones a lápiz de Daniel, según avanza la noche.
-        public const string MapaNotaSinLuz = "sin luz", MapaNotaLuces = "luces: funcionan",
+        public const string MapaNotaSinLuz = "sin luz", MapaNotaLuces = "luz: ha vuelto",
                             MapaNotaValdara = "Valdara: sin luz, sin teléfono", MapaNotaExplosion = "explosión. cerrada",
                             MapaNotaCamino = "camino: niebla cerrada", MapaNotaAtajo = "al dorso: el atajo de Fred";
 
