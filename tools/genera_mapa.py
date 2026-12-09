@@ -23,7 +23,9 @@ SENDEROS = [
     [(0, -150), (-12, -110), (10, -70), (-5, -30), (0, 0), (25, 35), (62, 62), (70, 105), (40, 150)],
     [(0, 0), (-15, 9), (-33, -5), (-48, 3)],                # sendero de la torre (hilo sendero, 9/12/2026)
 ]
-POSTES = []                                                 # ya no hay postes ni tendido (Josemi, 9/12/2026)
+POSTES = []                                                 # ya no hay postes con luz en el sendero (Josemi, 9/12/2026)
+# La linea del Collado: tendido viejo, sin servicio, fuera del sendero (MundoBosque.LineaDelCollado). Del cuartel al monte.
+LINEA = [(-9.5, -1.4), (-27.5, -15.5), (-46, -20.5), (-68, -14), (-88.6, -7.9), (-109.2, -1.8)]
 CLAROS = [(3, -3, 17), (-54, 1.5, 12), (62, 62, 8)]         # x, z, radio
 CASA_UV = (136, 108)
 TORRE_UV = (67, 100)                                        # la torre, en (-58, 0)
@@ -32,16 +34,18 @@ TORRE_UV = (67, 100)                                        # la torre, en (-58,
 # Tienen que corresponder con las posiciones de BosqueInterfaz (tabla de la seccion 6).
 CALVAS = [
     (140, 110, 190, 118),   # CASA DEL GUARDA
-    (44, 116, 92, 124),     # TORRE DE CONTROL
+    (2, 90, 52, 98),        # TORRE DE CONTROL (a la izquierda de la torre: debajo pasa la linea del Collado)
     (112, 79, 130, 87),     # CRUCE
     (40, 70, 98, 78),       # SENDERO DE LA TORRE
     (148, 22, 186, 30),     # LA CARBONERA
-    (22, 94, 52, 102),      # LAS PENAS
+    (20, 80, 50, 88),       # LAS PENAS
+    (2, 114, 57, 122),      # LINEA DEL COLLADO
+    (2, 121, 42, 129),      # sin servicio
     (130, 188, 186, 196),   # VALDARA (sur) 4 km
     (126, 3, 190, 17),      # PISTA DE LA MINA (norte) / CORTADA
     (138, 15, 192, 22),     # explosion. no subir
-    (46, 126, 68, 133),     # sin luz
-    (70, 126, 112, 133),    # luz: ha vuelto
+    (58, 126, 82, 133),     # sin luz
+    (58, 133, 104, 140),    # luz: ha vuelto
     (137, 169, 194, 186),   # Valdara: sin luz, sin telefono
 ]
 
@@ -79,6 +83,12 @@ def en_claro(px, py, margen=0.0):
         if math.hypot(px - c[0], py - c[1]) < r + margen:
             return True
     return False
+
+
+def a_linea(px, py):
+    """Distancia, en px del plano, a la linea del Collado."""
+    pts = [uv(*p) for p in LINEA]
+    return min(dist_segmento(px, py, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1])[0] for i in range(len(pts) - 1))
 
 
 def en_calva(px, py):
@@ -146,6 +156,8 @@ def plano():
                 continue
             if en_claro(x, y, 2.0) or ds[y][x][0] < 5.0 or en_calva(x, y) or en_pena(x, y, 3.0):
                 continue
+            if a_linea(x, y) < 3.0:                          # la calle del tendido
+                continue
             if 4 <= x <= 40 and 180 <= y <= 196:            # sitio de la barra de escala
                 continue
             if math.hypot(x - 181, y - 142) < 15:            # sitio de la rosa de los vientos
@@ -188,15 +200,15 @@ def plano():
 
     d = ImageDraw.Draw(im)
 
-    # Tendido: linea fina de puntos casa -> postes -> torre, con una crucecita en cada poste. Sin postes no se dibuja.
-    puntos = ([CASA_UV] + [uv(*p) for p in POSTES] + [TORRE_UV]) if POSTES else []
+    # Linea del Collado: linea fina de puntos de poste a poste, con una crucecita en cada poste. No toca el sendero.
+    puntos = [uv(*p) for p in LINEA]
     for i in range(len(puntos) - 1):
         (ax, ay), (bx, by) = puntos[i], puntos[i + 1]
         n = int(math.hypot(bx - ax, by - ay))
         for k in range(0, n + 1, 2):
             t = k / float(max(1, n))
             px[int(round(ax + (bx - ax) * t)), int(round(ay + (by - ay) * t))] = TINTA
-    for p in POSTES:
+    for p in LINEA:
         qx, qy = [int(round(c)) for c in uv(*p)]
         for k in (-1, 0, 1):
             px[qx + k, qy] = TINTA

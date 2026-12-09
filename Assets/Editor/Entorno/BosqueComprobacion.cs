@@ -74,8 +74,20 @@ namespace TheFog.EditorTools.Entorno
             // El sendero de la torre (hilo sendero, 9/12/2026): sin postes ni luces, cerrado de árboles y con su cercado.
             var sendero = Buscar(todos, "Sendero de la torre");
             Linea(sendero != null, "Sendero de la torre (árboles pegados al camino, cercado de piedra, bordes)", "no está (escena sin reconstruir: menú 2)");
-            int postes = todos.Count(t => t.name.StartsWith("Luz poste") || t.name.StartsWith("poste_luz"));
-            Linea(postes == 0, "Sin postes ni luces de poste en el sendero", "quedan " + postes + " (escena sin reconstruir: menú 2)");
+            // Los únicos postes son los de la línea del Collado (muerta): ninguno en el sendero y ninguno con luz.
+            var postes = todos.Where(t => (t.name.StartsWith("Poste ") && t.name.EndsWith(" de la linea"))
+                                         || (t.name.StartsWith("poste_luz") && t.parent != null && t.parent.name == "Postes")).ToArray();   // lo segundo: los de una escena vieja
+            int enElSendero = postes.Count(t => EntornoLayout.SegmentDistance(new Vector2(t.position.x, t.position.z), MundoBosque.SenderoTorre[0], MundoBosque.SenderoTorre[1]) < 5f
+                                                || EntornoLayout.SegmentDistance(new Vector2(t.position.x, t.position.z), MundoBosque.SenderoTorre[1], MundoBosque.SenderoTorre[2]) < 5f
+                                                || EntornoLayout.SegmentDistance(new Vector2(t.position.x, t.position.z), MundoBosque.SenderoTorre[2], MundoBosque.SenderoTorre[3]) < 5f);
+            int conLuz = todos.Count(t => t.name.StartsWith("Luz poste")) + postes.Count(t => t.GetComponentInChildren<Light>(true) != null);
+            Linea(enElSendero == 0, "Ningún poste en el sendero", "hay " + enElSendero + " a menos de 5 m del camino (escena sin reconstruir: menú 2)");
+            Linea(conLuz == 0, "Ningún poste con luz", "quedan " + conLuz + " luces de poste (escena sin reconstruir: menú 2)");
+            Opcional(postes.Length == MundoBosque.LineaDelCollado.Length, "Línea del Collado: " + postes.Length + " postes apagados, fuera del sendero",
+                "hay " + postes.Length + " postes y deberían ser " + MundoBosque.LineaDelCollado.Length + " (falta el modelo poste_luz o la escena está sin reconstruir)");
+            var cuatro = Buscar(todos, "Poste 4 de la linea");
+            Opcional(cuatro != null && Vector2.Distance(new Vector2(cuatro.position.x, cuatro.position.z), MundoBosque.PosteCuatro) < 1f,
+                "El poste cuatro está detrás de la torre, donde dice MundoBosque.PosteCuatro", "no está en su sitio: los bidones de voz_trato no tendrían dónde aparecer");
             if (sendero != null)
             {
                 int arboles = sendero.GetComponentsInChildren<LODGroup>(true).Length;

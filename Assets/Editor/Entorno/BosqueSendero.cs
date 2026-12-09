@@ -10,9 +10,13 @@ namespace TheFog.EditorTools.Entorno
     /// El sendero de la torre (hilo sendero, 9/12/2026). Josemi: «quitaría los postes de cables y haría un sendero que
     /// tengas que ir con la linterna, pero no muy largo, y acercaría la torre de control».
     ///
-    /// Sustituye a BosqueTendido.cs. Ya no hay postes, ni cables entre postes, ni una luz por poste: el sendero va del
-    /// cruce al claro de la torre en 57 m, con dos recodos, y el bosque se cierra sobre él. De noche no llega ninguna
-    /// luz: lo oscurece el juego (BosqueJuegoSendero) y se recorre con la linterna.
+    /// Sustituye a BosqueTendido.cs. En el sendero ya no hay postes, ni cables, ni una luz por poste: va del cruce al
+    /// claro de la torre en 57 m, con dos recodos, y el bosque se cierra sobre él. De noche no llega ninguna luz: lo
+    /// oscurece el juego (BosqueJuegoSendero) y se recorre con la linterna.
+    ///
+    /// Los postes que quedan son los de la línea del Collado (decisión de Josemi del mismo día, «Línea muerta fuera
+    /// del sendero»): seis postes apagados que corren al otro lado del cercado, pasan por detrás de la torre y se
+    /// pierden monte arriba, con el vano del dos al tres caído. Ver PostesDeLaLinea y CablesMuertos.
     ///
     /// Lo que pone, todo con modelos que ya estaban en el proyecto (ninguno nuevo):
     /// - dos filas de árboles a cada lado, pegadas al camino, con muchos secos (kit de Elbolilloduro);
@@ -22,6 +26,7 @@ namespace TheFog.EditorTools.Entorno
     /// - troncos caídos, tocones, peñas, ramas en el suelo y matorral en los bordes;
     /// - el cableado que queda: la manguera del generador a la pared del cuartel y el cable que sube por una pata de la
     ///   torre (la torre se alimenta por un cable enterrado a lo largo del sendero).
+    /// - la línea del Collado: postes (poste_luz, de Josemi) y cables muertos, fuera del sendero.
     ///
     /// Nada usa UnityEngine.Random: todo sale de un System.Random con semilla fija, para no alterar el resto del bosque.
     /// Las medidas del trazado están en MundoBosque (Senderos, Claros, Torre).
@@ -32,11 +37,15 @@ namespace TheFog.EditorTools.Entorno
         const string CableMat = MatDir + "Cable.mat";
         const float CableRadio = 0.02f;
 
-        // ---- Lo que usaba el tendido y siguen nombrando BosqueBuilder.Arboles y Asentamiento. Se conservan vacíos para no
-        //      tocar esos archivos (otro hilo los está cambiando): ya no hay calle bajo los cables ni luces de poste.
-        const float CalleTendido = 0f;
+        const float Comba = 0.028f;          // flecha de un cable tenso, en proporción a la longitud del vano
+        /// <summary>Sin árboles a esta distancia de la línea del Collado: la calle abierta entre los pinos.</summary>
+        const float CalleTendido = 4f;
+
+        // Asentamiento sigue recorriendo esta lista para conectar las luces del camino al generador: está vacía, porque
+        // ni el sendero ni la línea muerta llevan luces.
         static readonly List<Light> lucesCamino = new List<Light>();
-        static bool BajoElTendido(Vector2 p, float margen) { return false; }
+        /// <summary>Bajo los cables de la línea del Collado (BosqueBuilder.Arboles quita ahí los árboles).</summary>
+        static bool BajoElTendido(Vector2 p, float margen) { return MundoBosque.DistanciaALaLinea(p) < margen; }
 
         // ---- Sitios del sendero. Los hitos (encina, rincón del cercado, árboles secos) están en MundoBosque, para que el
         //      juego y los demás hilos puedan nombrarlos; si se cambia MundoBosque.Senderos[1], se mueven solos.
@@ -63,15 +72,138 @@ namespace TheFog.EditorTools.Entorno
         static void Tendido(Transform root, GameObject casa, GameObject torre, Vector3 frenteCasa)
         {
             lucesCamino.Clear();
+            // Primero los postes de la línea muerta: así lo del sendero los encuentra ocupando su sitio y no se les echa encima.
+            var cabezas = PostesDeLaLinea(Group(root, "Linea del Collado"));
             var rnd = new System.Random(1987);
             var grupo = Group(root, "Sendero de la torre");
             Cercado(Group(grupo, "Cercado de piedra"), rnd);
             Hitos(Group(grupo, "Arboles grandes"), rnd);
             int n = Flanco(Group(grupo, "Arboles del sendero"), rnd);
             int m = Bordes(Group(grupo, "Bordes"), rnd);
-            Cableado(Group(root, "Cableado"), casa, torre);
+            Cableado(Group(root, "Cableado"), casa, torre, cabezas);
             Debug.Log("[Bosque] Sendero de la torre: " + MundoBosque.Longitud(MundoBosque.SenderoTorre).ToString("0") + " m, "
-                      + n + " árboles pegados al camino y " + m + " cosas en los bordes. Sin postes ni luces.");
+                      + n + " árboles pegados al camino y " + m + " cosas en los bordes. Sin postes ni luces. Línea del Collado: "
+                      + cabezas.Count + " postes apagados fuera del sendero, con el vano del " + (MundoBosque.VanoCaido + 1) + " al "
+                      + (MundoBosque.VanoCaido + 2) + " en el suelo.");
+        }
+
+        // ---------------------------------------------------------------- La línea del Collado (muerta)
+
+        /// <summary>
+        /// Los postes de la línea del Collado (decisión de Josemi, 9/12/2026: «Línea muerta fuera del sendero»; detalle en
+        /// docs/lore/TEXTOS_PROPUESTOS.md, 8.1). El modelo es el poste que ya había (poste_luz). Sin luz ninguna. Están
+        /// donde dice MundoBosque.LineaDelCollado y se llaman «Poste N de la linea», contando desde el cuartel.
+        /// Devuelve los cuatro aisladores de cada poste, para colgar los cables; vacío si falta el modelo.
+        /// </summary>
+        static List<Vector3[]> PostesDeLaLinea(Transform parent)
+        {
+            var cabezas = new List<Vector3[]>();
+            // El modelo entero, no el de bajo detalle: los aisladores se miden en su malla.
+            string modelo = TripoDir + "poste_luz/poste_luz.gltf";
+            if (!Hay(modelo)) { Debug.LogWarning("[Bosque] Falta poste_luz: la línea del Collado se queda sin postes."); return cabezas; }
+            var linea = MundoBosque.LineaDelCollado;
+            var rnd = new System.Random(1988);
+            for (int k = 0; k < linea.Length; k++)
+            {
+                // Cada poste mira de través a la línea: el travesaño (eje z del modelo) queda perpendicular a los cables.
+                // En los postes de ángulo (el dos y el tres), a la bisectriz.
+                Vector2 antes = k == 0 ? linea[0] - (linea[1] - linea[0]) : linea[k - 1];
+                Vector2 despues = k == linea.Length - 1 ? linea[k] + (linea[k] - linea[k - 1]) : linea[k + 1];
+                Vector2 d = (despues - antes).normalized;
+                float giro = Entre(rnd, -3f, 3f);
+                var poste = Prop(modelo, parent, linea[k], Yaw(new Vector3(d.x, 0f, d.y)) + 90f + giro, 1f, false, 0.6f);
+                if (poste == null) { cabezas.Clear(); return cabezas; }
+                poste.name = "Poste " + (k + 1) + " de la linea";
+                var c = poste.AddComponent<CapsuleCollider>(); c.direction = 1; c.radius = 0.18f; c.height = 6f;
+                c.center = poste.transform.InverseTransformPoint(poste.transform.position + Vector3.up * 3f);
+                cabezas.Add(Aisladores(poste));
+            }
+            Physics.SyncTransforms();
+            return cabezas;
+        }
+
+        /// <summary>Los cuatro aisladores del travesaño, medidos en la malla del poste: el punto donde apoya el hilo.</summary>
+        static Vector3[] Aisladores(GameObject poste)
+        {
+            var mf = poste.GetComponentInChildren<MeshFilter>();
+            var vs = mf.sharedMesh.vertices;
+            float[][] bandas = { new[] { -2.6f, -1.95f }, new[] { -1.95f, -1.3f }, new[] { 1.0f, 1.75f }, new[] { 1.75f, 2.6f } }; // en z local
+            var res = new Vector3[4];
+            for (int i = 0; i < 4; i++)
+            {
+                Vector3 cima = new Vector3(0f, float.MinValue, 0f);
+                foreach (var p in vs) if (p.z >= bandas[i][0] && p.z < bandas[i][1] && p.y > cima.y) cima = p;
+                if (cima.y == float.MinValue) cima = new Vector3(0f, mf.sharedMesh.bounds.max.y, (bandas[i][0] + bandas[i][1]) * 0.5f);
+                res[i] = mf.transform.TransformPoint(cima + Vector3.down * 0.1f);
+            }
+            return res;
+        }
+
+        /// <summary>
+        /// Los cables de la línea muerta: cuatro hilos tensos de poste a poste, salvo el vano caído (MundoBosque.VanoCaido,
+        /// del poste dos al tres). Ahí los hilos se partieron junto al dos: del dos cuelgan cuatro cabos sueltos y, desde
+        /// el tres, cada hilo baja hasta el suelo y queda tendido en la calle, hacia el dos, sin llegar.
+        /// </summary>
+        static void CablesMuertos(List<Vector3> v, List<int> tri, List<Vector3[]> cabezas)
+        {
+            var linea = MundoBosque.LineaDelCollado;
+            if (cabezas.Count != linea.Length) return;
+            var rnd = new System.Random(1989);
+            for (int k = 0; k < linea.Length - 1; k++)
+            {
+                if (k != MundoBosque.VanoCaido)
+                {
+                    for (int i = 0; i < 4; i++) Vano(v, tri, cabezas[k][i], cabezas[k + 1][i], Comba);
+                    continue;
+                }
+                Vector2 a = linea[k], b = linea[k + 1], haciaDos = (a - b).normalized, lado = new Vector2(-haciaDos.y, haciaDos.x);
+                float largo = Vector2.Distance(a, b);
+                for (int i = 0; i < 4; i++)
+                {
+                    // Todos los números al azar, antes de hacer nada.
+                    float cabo = Entre(rnd, 0.7f, 3.1f), cae = Entre(rnd, 2.4f, 4.4f), tendido = Entre(rnd, 7f, 12f);
+                    float onda = Entre(rnd, 0.12f, 0.3f), fase = Entre(rnd, 0f, 6.28f), vuelve = Entre(rnd, 0.25f, 0.6f);
+                    // Cabo suelto del poste dos: cuelga a plomo, apenas vencido hacia el vano.
+                    Vector3 arriba = cabezas[k][i], hacia = new Vector3(-haciaDos.x, 0f, -haciaDos.y);
+                    Tubo(v, tri, new[] { arriba, arriba + Vector3.down * (cabo * 0.5f) + hacia * 0.05f, arriba + Vector3.down * cabo + hacia * 0.12f }, CableRadio);
+                    // Hilo del poste tres: baja casi a plomo, se tiende al llegar abajo y sigue por el suelo.
+                    Vector3 cabeza = cabezas[k + 1][i];
+                    Vector2 c = new Vector2(cabeza.x, cabeza.z);
+                    float aUnLado = Vector2.Dot(c - b, lado);                       // lo que se aparta el aislador del eje de la línea
+                    tendido = Mathf.Min(tendido, largo - cae - 2.5f);
+                    Vector2 toca = c + haciaDos * cae;
+                    float ySuelo = Suelo(toca, 0f).y + CableRadio * 1.2f;
+                    var pts = new List<Vector3>();
+                    const int N = 10;
+                    for (int j = 0; j < N; j++)
+                    {
+                        float t = j / (float)N;
+                        Vector2 xz = Vector2.Lerp(c, toca, t * t);
+                        pts.Add(new Vector3(xz.x, Mathf.Lerp(cabeza.y, ySuelo, 1f - (1f - t) * (1f - t)), xz.y));
+                    }
+                    for (float s = 0f; s <= tendido; s += 0.8f)
+                    {
+                        float t = s / Mathf.Max(0.1f, tendido);
+                        Vector2 xz = toca + haciaDos * s + lado * (-aUnLado * vuelve * t + Mathf.Sin(s * 0.9f + fase) * onda * Mathf.Min(1f, s));
+                        pts.Add(Suelo(xz, 0f) + Vector3.up * (CableRadio * 1.2f));
+                    }
+                    Tubo(v, tri, pts, CableRadio);
+                }
+            }
+        }
+
+        /// <summary>Hilo colgado entre dos puntos, con su comba.</summary>
+        static void Vano(List<Vector3> v, List<int> tri, Vector3 a, Vector3 b, float comba)
+        {
+            const int N = 14;
+            float flecha = Vector3.Distance(a, b) * comba;
+            var pts = new Vector3[N + 1];
+            for (int i = 0; i <= N; i++)
+            {
+                float t = i / (float)N;
+                pts[i] = Vector3.Lerp(a, b, t) + Vector3.down * (flecha * 4f * t * (1f - t));
+            }
+            Tubo(v, tri, pts, CableRadio);
         }
 
         // ---------------------------------------------------------------- Cercado de piedra seca
@@ -170,6 +302,7 @@ namespace TheFog.EditorTools.Entorno
                     if (PathDistance(p) < (fila == 0 ? 2.3f : 4.2f)) continue;               // en los recodos caería sobre el otro tramo
                     if (EntornoLayout.SegmentDistance(p, Recodo2, silueta) < 2.2f) continue; // la línea de vista a la silueta, libre
                     if (Vector2.Distance(p, SitioCamaraSendero) < 2.2f) continue;            // ni un tronco delante de la cámara 01
+                    if (BajoElTendido(p, 3.5f)) continue;                                    // ni bajo los cables de la línea del Collado
                     if (!Free(p, 1.6f)) continue;
                     var lista = tipo < 0.5f ? pinos : tipo < 0.82f ? hojaSeca : pinosSecos;
                     var go = Poner(lista[cual % lista.Count], parent, p, yaw, escala, 0.2f * escala, cabeceoX, cabeceoZ);
@@ -287,10 +420,13 @@ namespace TheFog.EditorTools.Entorno
         /// ve lo de siempre en los dos extremos: la manguera del generador a la pared del cuartel y el cable que sale del
         /// suelo al pie de la torre y sube por una pata hasta la cabina. Una sola malla de tubo fino, guardada como asset.
         /// </summary>
-        static void Cableado(Transform parent, GameObject casa, GameObject torre)
+        static void Cableado(Transform parent, GameObject casa, GameObject torre, List<Vector3[]> cabezas)
         {
             var v = new List<Vector3>(); var tri = new List<int>();
             cableNormales.Clear();
+
+            // Los cables de la línea del Collado, sin corriente.
+            CablesMuertos(v, tri, cabezas);
 
             // Subida por la pata de la torre más cercana a la llegada del sendero.
             {

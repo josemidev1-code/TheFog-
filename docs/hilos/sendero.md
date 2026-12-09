@@ -12,6 +12,10 @@ assets de la estética para el pueblo y el entorno y sugerir mejoras de jugabili
 | Compilado | El juego (`Assets/Scripts`, `Assets/Tests`) compila con `tools/menu/errores.sh`: **0 errores**. El constructor de la escena (`Assets/Editor/Entorno`) no entra en esa comprobación; lo compilé aparte contra los mismos esbozos y **no aparece ningún error nuevo** respecto a la rama sin mis cambios (los que salen son huecos de los esbozos, los mismos de antes) |
 | Probado en Unity | **No.** Aquí no hay Unity. Ni la escena reconstruida ni el Play están vistos |
 
+**Añadido el mismo día (apartado 8):** Josemi eligió que los postes de los textos sean los de una **línea muerta fuera
+del sendero**. El sendero sigue sin postes ni luces; hay seis postes apagados que corren por detrás del cercado y de la
+torre. Lo que este informe dice de «ningún poste» se refiere al sendero.
+
 **Importante:** `Assets/Scenes/Bosque.unity` del repositorio sigue siendo la escena vieja (con postes y la torre lejos)
 hasta que alguien, con Unity abierto, lance `THE FOG → Bosque → 2`. Al reconstruir, **se recoloca todo el bosque**, no
 solo el sendero: los árboles salen de una semilla y el trazado nuevo cambia qué sitios se aceptan.
@@ -65,13 +69,14 @@ Dos valores públicos por si los quiere la música o el sonido: `BosqueJuego.Osc
 - **Mapa de papel:** `tools/genera_mapa.py` y `Assets/Resources/UI/mapa.bytes` rehechos con la torre y el sendero nuevos
   y sin el tendido; los rótulos de `BosqueInterfazPantallas.cs`, recolocados.
 - **Comprobación (`THE FOG → Bosque → 3`):** ya no pide luces de poste. Pide que exista «Sendero de la torre», que no
-  quede ningún poste, que haya al menos 20 árboles en el sendero, que la torre esté a menos de 80 m y en su sitio, y
-  que la silueta caiga en el tramo oscuro.
+  haya ningún poste en el sendero ni ninguno con luz (apartado 8), que haya al menos 20 árboles en el sendero, que la
+  torre esté a menos de 80 m y en su sitio, y que la silueta caiga en el tramo oscuro.
 - **Prueba automática (`THE FOG → Bosque → 4`):** recorre el sendero por sus recodos, saca fotos nuevas (`14_…` a
   `16_…`, `15b`, `15c`, `24_vuelta_a_oscuras_y_niebla`) y comprueba que en el primer recodo hay oscuridad (> 0,6), que
   con la linterna no se va a tientas y que en el claro de la torre vuelve la luz (< 0,2).
-- **El búho** se posaba en un poste. Ahora se posa en lo alto de los árboles secos (`MundoBosque.Posaderos`). Son seis
-  líneas en `VidaDelLugar.cs` y en `CapaFaunaVentana.cs`, del hilo de fauna: las toqué para no dejarlo sin sitio.
+- **El búho** se posaba en un poste con luz. Ahora, fuera, se posa en lo alto de los postes apagados o de los árboles
+  secos (`MundoBosque.Posaderos`), y desde la ventana, en el poste uno. Son unas líneas en `VidaDelLugar.cs` y en
+  `CapaFaunaVentana.cs`, del hilo de fauna: las toqué para no dejarlo sin sitio.
 - Los hitos del sendero (`EncinaDelRecodo`, `RinconDelCercado`, `ArbolSecoDelRincon`, `ArbolSecoDeLaRecta`,
   `Posaderos`) están en `MundoBosque` para que cualquier hilo los nombre sin copiar números.
 
@@ -161,8 +166,12 @@ En el constructor no hay ninguna llamada a `UnityEngine.Random`: todo sale de `S
 
 ## 5. Lo que queda para el coordinador y otros hilos
 
-### 5.1 El canon sigue hablando de postes
-Quitar los postes choca con texto y datos que **no he tocado** (no me corresponde inventar diálogos):
+### 5.1 El canon sigue hablando de postes (resuelto: ver apartado 8)
+**Josemi lo decidió el 9/12 en el hilo de lore: «Línea muerta fuera del sendero».** Los textos se quedan y los postes
+vuelven, apagados y apartados del camino. La propuesta de más abajo (encina, cercado, árbol seco) queda descartada; la
+dejo escrita por si un día se quitan todos.
+
+Quitar los postes chocaba con texto y datos que **no he tocado** (no me corresponde inventar diálogos):
 
 | Mención | Veces | Dónde |
 |---|---|---|
@@ -266,3 +275,73 @@ Son propuestas. Ninguna está construida, y todo lo que lleve texto o evento tie
    Una sola vez en toda la partida, para que el jugador deje de fiarse de las cámaras.
 9. **Volver es peor que ir.** A la ida se va hacia una luz (la de la torre). A la vuelta, con niebla, la del porche no
    se ve hasta el último recodo. Ya ocurre con el trazado nuevo; se puede reforzar apagando el porche alguna noche.
+
+---
+
+## 8. Añadido: la línea muerta del Collado (9/12/2026)
+
+Decisión de Josemi en la tarjeta del hilo de lore: **«Línea muerta fuera del sendero»**. Detalle del canon en
+`docs/lore/TEXTOS_PROPUESTOS.md`, apartado 8.1. Las cinco frases que cambiaban las hizo el hilo de lore (`68cd337`);
+esta es la parte de la escena.
+
+**Estado:** escrito; el juego compila (0 errores) y el constructor no da errores nuevos contra los esbozos.
+**No probado en Unity.**
+
+### 8.1 Qué hay
+- **Seis postes apagados**, con el modelo que ya existía (`poste_luz`). Ninguna luz. Se llaman «Poste N de la linea» y
+  se cuentan **desde el cuartel**, como en los textos. Sus sitios están en `MundoBosque.LineaDelCollado`:
+
+  | Poste | Sitio (x, z) | Dónde queda |
+  |---|---|---|
+  | 1 | (-9,5, -1,4) | Al borde del claro del cuartel, a 6 m del sendero. **Es el mismo sitio del antiguo primer poste**, el que espera la ventana de la cocina (sitio `poste`, a 16 m) |
+  | 2 | (-27,5, -15,5) | En la calle del tendido, al otro lado del cercado, a 12 m del sendero |
+  | 3 | (-46, -20,5) | En la calle, a 20 m del sendero |
+  | 4 | (-68, -14) | **Detrás de la torre**, a 17 m de ella y 9 m por fuera de su claro, tras las peñas. `MundoBosque.PosteCuatro` |
+  | 5 y 6 | (-88,6, -7,9) y (-109,2, -1,8) | Monte arriba, en línea recta con el cuatro. Se pierden en la niebla |
+
+- **Cables muertos**, cuatro hilos por vano. Tensos en todos menos en **el vano del dos al tres, que está en el
+  suelo**: del poste dos cuelgan cuatro cabos sueltos y, desde el tres, cada hilo baja y queda tendido en la calle,
+  hacia el dos, sin llegar. Quedan a unos 6 m del final del cercado y a 9 m por detrás de la silueta.
+- **La calle del tendido:** el bosque no planta árboles a menos de 4 m de la línea (antes, sin línea, no había calle).
+- **Puntos con nombre** en `MundoBosque`: `LineaDelCollado`, `PosteUno`, `PosteCuatro`, `PieDelPosteCuatro` (a un paso
+  del poste, por el lado de la torre: para los bidones de `voz_trato`), `VanoCaido`, `AltoPoste`, `DistanciaALaLinea`.
+- **Comprobación (menú 3):** «Ningún poste en el sendero» (ninguno a menos de 5 m del camino), «Ningún poste con luz»,
+  que sean seis y que el cuatro esté en su sitio.
+- **Mapa de papel:** línea fina de puntos con una crucecita por poste y el rótulo «LÍNEA DEL COLLADO» con «sin
+  servicio» debajo (en un renglón no cabía). Para hacerle sitio, «TORRE DE CONTROL» pasa a la izquierda de la torre,
+  «LAS PEÑAS» sube y las dos notas de la luz quedan una sobre otra.
+- **El búho** vuelve a tener poste: desde la ventana, el uno; fuera, cualquiera de los seis o los árboles secos.
+
+### 8.2 Lo que no es como se pedía, y por qué
+- **La línea no es recta del uno al seis.** El uno tiene que estar donde lo espera la ventana y, desde ahí, una recta
+  hasta detrás de la torre cruzaría el sendero o pasaría por encima del cercado y de la silueta. Hace dos ángulos
+  suaves, en el dos (23°) y en el tres (32°); del tres en adelante sí es recta. En una línea de monte es normal.
+- **`MundoBosque.Postes` sigue vacío a propósito.** Esa lista era de postes con luz y hay código que le pone una a cada
+  uno. Los postes muertos van en `LineaDelCollado`.
+- No sé hacia dónde sube el terreno: aquí no puedo medirlo. «Monte arriba» es hacia fuera del valle, por el oeste.
+
+### 8.3 Archivos tocados en este añadido
+`MundoBosque.cs`, `BosqueSendero.cs` (postes, cables, calle), `BosqueComprobacion.cs`, `BosqueGuion.cs` (los dos
+rótulos del mapa), `BosqueInterfazPantallas.cs`, `CapaFaunaVentana.cs`, `VidaDelLugar.cs`, `tools/genera_mapa.py`,
+`Assets/Resources/UI/mapa.bytes`.
+
+### 8.4 Qué mirar en Unity
+1. Reconstruir (menú 2). La consola debe decir «Línea del Collado: 6 postes apagados fuera del sendero».
+2. Menú 3: las cuatro líneas nuevas de los postes.
+3. Desde la **ventana de la cocina**: que el poste uno se vea, a unos 16 m. Si la cabaña nueva ha movido la ventana,
+   puede que haya que correr el poste (es el primer número de `LineaDelCollado`).
+4. Desde el sendero, en el tramo del medio, alumbrar por encima del cercado: deben adivinarse los postes dos y tres.
+5. **El vano caído:** que los cables descansen en el suelo y no floten ni se hundan, y que los cabos del poste dos
+   cuelguen de los aisladores.
+6. **Detrás de la torre:** que el poste cuatro no quede dentro de una peña. Las peñas del claro salen al azar y no pude
+   comprobar el cruce.
+7. Que los cables tensos no atraviesen copas: si alguna rama los toca, subir `CalleTendido` (4 m) en `BosqueSendero.cs`.
+8. El mapa (tecla del mapa): la línea, sus dos rótulos y que ninguno pise otro.
+
+### 8.5 Para otros hilos
+- **Ventana y vistas:** `tools/ventana/composicion.py` sigue con la torre vieja y cinco postes viejos. El poste uno no
+  se ha movido, pero los demás sí; quien rehaga las vistas debe leerlos de `MundoBosque.LineaDelCollado`.
+- **Eventos:** los bidones de `voz_trato` pueden colocarse en `MundoBosque.PieDelPosteCuatro`.
+- **Lore:** la arqueta del cable enterrado («¿Quién entierra un cable teniendo la línea a veinte pasos?») sigue sin
+  modelo; está en la lista de 5.3.
+

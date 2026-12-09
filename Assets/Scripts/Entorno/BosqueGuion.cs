@@ -485,6 +485,9 @@ namespace TheFog.Entorno
                             MapaCarbonera = "LA CARBONERA", MapaPenas = "LAS PEÑAS", MapaValdara = "VALDARA (sur) · 4 km",
                             MapaPista = "PISTA DE LA MINA (norte)", MapaCortada = "CORTADA", MapaYo = "yo";
         // Anotaciones a lápiz de Daniel, según avanza la noche.
+        // La línea del Collado, sin corriente desde el apagón (Josemi, 9/12/2026; rótulo de docs/lore/TEXTOS_PROPUESTOS.md,
+        // 8.1: «LÍNEA DEL COLLADO · sin servicio»). En el plano va en dos renglones porque en uno no cabe.
+        public const string MapaLinea = "LÍNEA DEL COLLADO", MapaLineaEstado = "sin servicio";
         public const string MapaNotaSinLuz = "sin luz", MapaNotaLuces = "luz: ha vuelto",
                             MapaNotaValdara = "Valdara: sin luz, sin teléfono", MapaNotaExplosion = "explosión. cerrada",
                             MapaNotaCamino = "camino: niebla cerrada", MapaNotaAtajo = "al dorso: el atajo de Fred";

@@ -44,11 +44,48 @@ namespace TheFog.Entorno
         public static readonly Vector3[] Claros = { new Vector3(3, -3, 17f), new Vector3(-54f, 1.5f, 12f), new Vector3(62, 62, 8f) };
 
         /// <summary>
-        /// Postes del tendido. Ya no hay (Josemi, 9/12/2026: «quitaría los postes de cables»): la torre se alimenta por un
-        /// cable enterrado a lo largo del sendero. La lista queda vacía para que lo que la recorre (el búho de la fauna,
-        /// las luces de una escena sin reconstruir) no encuentre ninguno en vez de fallar.
+        /// Postes CON LUZ del sendero. Ya no hay (Josemi, 9/12/2026: «quitaría los postes de cables»): la torre se alimenta
+        /// por un cable enterrado a lo largo del sendero. La lista queda vacía para que lo que la recorre (las luces de una
+        /// escena sin reconstruir) no encuentre ninguno en vez de fallar. Los postes apagados que sí hay están en
+        /// LineaDelCollado.
         /// </summary>
         public static readonly Vector2[] Postes = { };
+
+        /// <summary>
+        /// La línea del Collado (Josemi, 9/12/2026, tarjeta del hilo de lore: «Línea muerta fuera del sendero»; detalle en
+        /// docs/lore/TEXTOS_PROPUESTOS.md, 8.1). El tendido viejo de la Compañía: entra al valle por el collado, pasa por
+        /// detrás de la torre y muere en un último poste al borde del claro del cuartel. Sin corriente desde el apagón:
+        /// no lleva luces ni alumbra nada. No va por el sendero; corre al otro lado del cercado, a 8 m o más del camino.
+        ///
+        /// Los postes se cuentan DESDE EL CUARTEL, como en los textos: el uno ([0]) al borde del claro, donde lo espera
+        /// la ventana de la cocina (sitio «poste» de las vistas); el dos y el tres, en la calle del tendido; el cuatro
+        /// ([3]), detrás de la torre; del cuatro en adelante, monte arriba, se pierden.
+        /// No están en «Postes» a propósito: aquella lista era de postes con luz y hay código que les pone una.
+        /// </summary>
+        public static readonly Vector2[] LineaDelCollado =
+        {
+            new Vector2(-9.5f, -1.4f), new Vector2(-27.5f, -15.5f), new Vector2(-46f, -20.5f),
+            new Vector2(-68f, -14f), new Vector2(-88.6f, -7.9f), new Vector2(-109.2f, -1.8f),
+        };
+        /// <summary>El vano que está en el suelo: el que sale del poste de este índice (1 = del poste dos al tres).</summary>
+        public const int VanoCaido = 1;
+        /// <summary>Altura sobre el suelo de lo alto de un poste (donde se posa el búho).</summary>
+        public const float AltoPoste = 7.4f;
+        /// <summary>El primer poste, al borde del claro del cuartel: el que se ve desde la ventana de la cocina.</summary>
+        public static Vector2 PosteUno { get { return LineaDelCollado[0]; } }
+        /// <summary>«El poste cuatro»: donde la línea pasa por detrás de la torre. A su pie aparecen los bidones (voz_trato).</summary>
+        public static Vector2 PosteCuatro { get { return LineaDelCollado[3]; } }
+        /// <summary>El pie del poste cuatro por el lado de la torre, a un paso: sitio para dejar algo a la vista de quien llega.</summary>
+        public static Vector2 PieDelPosteCuatro { get { return PosteCuatro + (Torre - PosteCuatro).normalized * 1.2f; } }
+
+        /// <summary>Distancia en planta a la línea del Collado (a sus vanos).</summary>
+        public static float DistanciaALaLinea(Vector2 p)
+        {
+            float d = float.MaxValue;
+            for (int i = 0; i < LineaDelCollado.Length - 1; i++)
+                d = Mathf.Min(d, (MasCercano(p, LineaDelCollado[i], LineaDelCollado[i + 1]) - p).magnitude);
+            return d;
+        }
 
         // Puntos en coordenadas locales de la casa.
         public static Vector3 LocalDespertar { get { return new Vector3(-1.7f - Fondo, 0.15f, 1.1f); } }   // de pie junto a la cama
@@ -145,15 +182,20 @@ namespace TheFog.Entorno
         /// <summary>El árbol seco de media recta, al lado contrario del cercado.</summary>
         public static Vector2 ArbolSecoDeLaRecta { get { return Recodo1 + RumboMedio * 10.5f - Izquierda(RumboMedio) * 4.2f; } }
         /// <summary>
-        /// Sitios altos y pelados a la vista del sendero (x, altura sobre el suelo, z): las ramas de los dos árboles secos.
-        /// Para lo que antes se posaba en un poste (el búho). Alturas calculadas sobre el modelo, sin verlas en Unity.
+        /// Sitios altos y pelados (x, altura sobre el suelo, z): lo alto de los postes de la línea del Collado y las ramas
+        /// de los dos árboles secos del sendero. Para el búho. Las alturas de los árboles están calculadas sobre el modelo,
+        /// sin verlas en Unity.
         /// </summary>
         public static Vector3[] Posaderos
         {
             get
             {
                 Vector2 a = ArbolSecoDeLaRecta, b = ArbolSecoDelRincon;
-                return new[] { new Vector3(a.x, 4.7f, a.y), new Vector3(b.x, 5.5f, b.y) };
+                var res = new Vector3[LineaDelCollado.Length + 2];
+                for (int i = 0; i < LineaDelCollado.Length; i++) res[i] = new Vector3(LineaDelCollado[i].x, AltoPoste, LineaDelCollado[i].y);
+                res[LineaDelCollado.Length] = new Vector3(a.x, 4.7f, a.y);
+                res[LineaDelCollado.Length + 1] = new Vector3(b.x, 5.5f, b.y);
+                return res;
             }
         }
 

@@ -436,7 +436,8 @@ namespace TheFog.Fauna
                 float nota = Mathf.Abs(d - distancia) + ang * 0.3f;
                 if (nota < mejor) { mejor = nota; sitio = p; }
             }
-            // Hilo sendero (9/12/2026): ya no hay postes. El búho se posa en lo alto de los árboles secos del sendero.
+            // Hilo sendero (9/12/2026): los postes con luz ya no existen. El búho se posa en lo alto de los postes
+            // apagados de la línea del Collado o en los árboles secos del sendero.
             var posaderos = MundoBosque.Posaderos;
             for (int i = 0; i < posaderos.Length; i++)
             {

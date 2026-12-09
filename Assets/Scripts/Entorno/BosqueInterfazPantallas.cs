@@ -358,18 +358,22 @@ namespace TheFog.Entorno
             Rotulo(m, 142, 112, BosqueGuion.MapaCasa, cTinta);
             // Hilo sendero, 9/12/2026: la torre se ha acercado; torre, cruce, sendero, peñas y las dos notas de la luz se han
             // movido con ella (mismas posiciones en CALVAS de tools/genera_mapa.py).
-            Rotulo(m, 46, 118, BosqueGuion.MapaTorre, cTinta);
+            // Mismo día, después: la línea del Collado (muerta) pasa por debajo de la torre en el plano. El rótulo de la
+            // torre sube a su izquierda, las peñas encima, y las dos notas de la luz bajan una sobre otra.
+            Rotulo(m, 4, 92, BosqueGuion.MapaTorre, cTinta);
+            Rotulo(m, 4, 116, BosqueGuion.MapaLinea, cTinta);
+            Rotulo(m, 4, 123, BosqueGuion.MapaLineaEstado, cTinta);
             Rotulo(m, 114, 81, BosqueGuion.MapaCruce, cTinta);
             Rotulo(m, 42, 72, BosqueGuion.MapaSendero, cTinta);
             Rotulo(m, 150, 24, BosqueGuion.MapaCarbonera, cTinta);
-            Rotulo(m, 24, 96, BosqueGuion.MapaPenas, cTinta);
+            Rotulo(m, 22, 82, BosqueGuion.MapaPenas, cTinta);
             Rotulo(m, 132, 190, BosqueGuion.MapaValdara, cTinta);
             Rotulo(m, 128, 5, BosqueGuion.MapaPista, cTinta);
             Rotulo(m, 150, 11, BosqueGuion.MapaCortada, cRojo);
 
             // Anotaciones a lápiz de Daniel.
-            if ((mapaNotas & NotaMapa.SinLuz) != 0) Rotulo(m, 48, 128, BosqueGuion.MapaNotaSinLuz, cLapiz);
-            if ((mapaNotas & NotaMapa.LucesFuncionan) != 0) Rotulo(m, 72, 128, BosqueGuion.MapaNotaLuces, cLapiz);
+            if ((mapaNotas & NotaMapa.SinLuz) != 0) Rotulo(m, 60, 128, BosqueGuion.MapaNotaSinLuz, cLapiz);
+            if ((mapaNotas & NotaMapa.LucesFuncionan) != 0) Rotulo(m, 60, 135, BosqueGuion.MapaNotaLuces, cLapiz);
             if ((mapaNotas & NotaMapa.ValdaraSinLuz) != 0)
                 Texto(R(m.x + (5 + 139) * e, m.y + (18 + 171) * e, 56 * e, 16 * e), BosqueGuion.MapaNotaValdara, sMapa, cLapiz, 1f, TextAnchor.UpperLeft, true, false);
             if ((mapaNotas & NotaMapa.Explosion) != 0) Rotulo(m, 140, 17, BosqueGuion.MapaNotaExplosion, cLapiz);
