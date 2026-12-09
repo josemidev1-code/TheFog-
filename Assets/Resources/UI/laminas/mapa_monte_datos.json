@@ -1,0 +1,62 @@
+{
+ "ancho": 1236,
+ "alto": 1016,
+ "origenX": 60,
+ "origenY": 58,
+ "pxPorMetro": 4.4,
+ "x0": -135,
+ "z1": 100,
+ "x1": 115,
+ "z0": -100,
+ "letra": 36,
+ "notas": [
+  {
+   "id": "sin_luz",
+   "x": 280.0,
+   "y": 546.4,
+   "ancla": 1,
+   "giro": 0.0,
+   "ancho": 0.0
+  },
+  {
+   "id": "luces",
+   "x": 526.4,
+   "y": 572.8,
+   "ancla": 1,
+   "giro": 0,
+   "ancho": 0.0
+  },
+  {
+   "id": "valdara",
+   "x": 689.2,
+   "y": 814.8,
+   "ancla": 0,
+   "giro": 0.0,
+   "ancho": 211.2
+  },
+  {
+   "id": "explosion",
+   "x": 1142.4,
+   "y": 172.4,
+   "ancla": 2,
+   "giro": 0.0,
+   "ancho": 0.0
+  },
+  {
+   "id": "camino",
+   "x": 601.2,
+   "y": 726.8,
+   "ancla": 2,
+   "giro": 0.0,
+   "ancho": 0.0
+  },
+  {
+   "id": "atajo",
+   "x": 86.4,
+   "y": 894.0,
+   "ancla": 0,
+   "giro": 0.0,
+   "ancho": 0.0
+  }
+ ]
+}

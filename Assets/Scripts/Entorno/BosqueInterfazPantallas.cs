@@ -221,8 +221,127 @@ namespace TheFog.Entorno
             return new Vector2(Mathf.Round(mapa.x + (5 + u) * e), Mathf.Round(mapa.y + (18 + v) * e));
         }
 
+        // ---- Hilo interfaces 2: el mapa es una hoja a lápiz pintada de una pieza (tools/laminas/mapa_monte.py).
+        GUIStyle sMapaMano;
+        bool mapaLaminaFallo;
+
+        /// <summary>
+        /// El mapa del monte: una hoja doblada, dibujada a lápiz (guía de interfaces, página 4), sobre la mesa. Los rótulos
+        /// fijos van ya dibujados en la lámina; encima, a lápiz rojo y con la letra de Daniel, lo que él va apuntando
+        /// (como en Silent Hill 2), el círculo del sitio al que hay que ir y la flecha de dónde está. Devuelve false si
+        /// falta la lámina o sus datos: entonces se dibuja el mapa de píxel de antes.
+        /// </summary>
+        bool DibujaMapaLamina(float w, float h, float ahora)
+        {
+            var hoja = TheFog.Interfaz.LaminasFog.Textura("mapa_monte");
+            var d = TheFog.Interfaz.LaminasFog.Datos<TheFog.Interfaz.DatosMapaLamina>("mapa_monte_datos");
+            if (hoja == null || d == null || d.pxPorMetro <= 0f) return false;
+
+            Caja(new Rect(0, 0, w, h), cVelo);
+            DibujaBruma(w, h, 0.45f);
+
+            // La hoja entera cabe siempre: escala de lámina, reducida si la pantalla es más estrecha o baja de lo normal.
+            float sitioAlto = h - 36 * e;                        // abajo queda el sitio del subtítulo del walkie
+            float k = Mathf.Min(TheFog.Interfaz.LaminasFog.Escala, Mathf.Min(sitioAlto / hoja.height, (w - 8 * e) / hoja.width));
+            float mw = hoja.width * k, mh = hoja.height * k;
+            Rect m = new Rect(Mathf.Round((w - mw) * 0.5f), Mathf.Round(Mathf.Max(2 * e, (sitioAlto - mh) * 0.5f + 2 * e)), Mathf.Round(mw), Mathf.Round(mh));
+
+            Matrix4x4 antes = GUI.matrix;
+            GUIUtility.RotateAroundPivot(-0.8f, m.center);      // dejada sobre la mesa, no cuadrada con la pantalla
+            GUI.color = Color.white;
+            GUI.DrawTexture(m, hoja, ScaleMode.StretchToFill, true);
+
+            if (sMapaMano == null) sMapaMano = Estilo(TheFog.Interfaz.PapelFog.Manuscrita, 12);
+            sMapaMano.font = TheFog.Interfaz.PapelFog.Manuscrita;
+            sMapaMano.fontSize = Mathf.Max(11, Mathf.RoundToInt(d.letra * k));
+            Color rojo = new Color(0.56f, 0.13f, 0.10f, 0.92f);
+
+            // Anotaciones a lápiz de Daniel.
+            NotaLamina(m, k, d, "sin_luz", NotaMapa.SinLuz, BosqueGuion.MapaNotaSinLuz, rojo);
+            NotaLamina(m, k, d, "luces", NotaMapa.LucesFuncionan, BosqueGuion.MapaNotaLuces, rojo);
+            NotaLamina(m, k, d, "valdara", NotaMapa.ValdaraSinLuz, BosqueGuion.MapaNotaValdara, rojo);
+            NotaLamina(m, k, d, "explosion", NotaMapa.Explosion, BosqueGuion.MapaNotaExplosion, rojo);
+            NotaLamina(m, k, d, "camino", NotaMapa.CaminoCerrado, BosqueGuion.MapaNotaCamino, rojo);
+            NotaLamina(m, k, d, "atajo", NotaMapa.Atajo, BosqueGuion.MapaNotaAtajo, rojo);
+
+            // Objetivo de la misión: un círculo a lápiz rojo que respira (no un parpadeo de aparato: es papel).
+            if (mapaHayObjetivo)
+            {
+                Vector2 c = EnLamina(m, k, d, mapaObjetivo);
+                float pulso = 0.62f + 0.38f * Mathf.Sin(ahora * 3.2f);
+                float lado = 96f * k * (1f + 0.04f * pulso);
+                Rect ro = new Rect(c.x - lado * 0.5f, c.y - lado * 0.5f, lado, lado);
+                if (!TheFog.Interfaz.LaminasFog.Dibujar("mapa_marca_objetivo", ro, 0.55f + 0.45f * pulso))
+                    Caja(R(c.x - 2 * e, c.y - 2 * e, 4 * e, 4 * e), cRojo);
+            }
+
+            // Jugador: la flecha a lápiz, girada según el rumbo (0 = +z = arriba), y «yo» al lado.
+            if (jugador != null)
+            {
+                Vector2 c = EnLamina(m, k, d, jugador.position);
+                float lado = 64f * k;
+                Matrix4x4 sinGiro = GUI.matrix;
+                GUIUtility.RotateAroundPivot(jugador.eulerAngles.y, c);
+                if (!TheFog.Interfaz.LaminasFog.Dibujar("mapa_marca_yo", new Rect(c.x - lado * 0.5f, c.y - lado * 0.5f, lado, lado), 1f))
+                {
+                    GUI.color = Color.white;
+                    GUI.DrawTexture(new Rect(c.x - 3.5f * e, c.y - 3.5f * e, 7 * e, 7 * e), Flecha(), ScaleMode.StretchToFill, true);
+                }
+                GUI.matrix = sinGiro;
+                float hr = Renglon(sMapaMano);
+                // El «yo» se pone del lado donde hay hoja: a la derecha, salvo pegado al canto derecho.
+                bool aLaIzquierda = c.x > m.xMax - 90f * k;
+                Rect ry = aLaIzquierda ? new Rect(c.x - lado * 0.45f - 80 * e, c.y - hr * 0.5f, 80 * e, hr) : new Rect(c.x + lado * 0.45f, c.y - hr * 0.5f, 80 * e, hr);
+                Texto(ry, BosqueGuion.MapaYo, sMapaMano, rojo, 1f, aLaIzquierda ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft, false, false);
+            }
+            GUI.matrix = antes;
+
+            // El pie, en la esquina de abajo a la derecha: en el centro lo pisaba el subtítulo cuando alguien habla por el walkie.
+            TheFog.Interfaz.PapelFog.Pie(R(0, h - 12 * e, w - 8 * e, TheFog.Interfaz.PapelFog.LadoTecla(sPeq)), BosqueGuion.MapaPie, sPeq, cTexto, 0.85f, TextAnchor.UpperRight, true);
+            return true;
+        }
+
+        /// <summary>Metros del mundo → píxel de pantalla sobre la lámina. Lo que cae fuera del dibujo se sujeta al borde.</summary>
+        static Vector2 EnLamina(Rect m, float k, TheFog.Interfaz.DatosMapaLamina d, Vector3 mundo)
+        {
+            float x = Mathf.Clamp(mundo.x, d.x0 + 3f, d.x1 - 3f), z = Mathf.Clamp(mundo.z, d.z0 + 3f, d.z1 - 3f);
+            return new Vector2(m.x + (d.origenX + (x - d.x0) * d.pxPorMetro) * k, m.y + (d.origenY + (d.z1 - z) * d.pxPorMetro) * k);
+        }
+
+        void NotaLamina(Rect m, float k, TheFog.Interfaz.DatosMapaLamina d, string id, NotaMapa bandera, string texto, Color color)
+        {
+            if ((mapaNotas & bandera) == 0) return;
+            var n = d.Nota(id);
+            if (n == null) return;
+            float x = m.x + n.x * k, y = m.y + n.y * k;
+            float hr = Renglon(sMapaMano);
+            bool partida = n.ancho > 1f;
+            float ancho = partida ? n.ancho * k : 150 * e;
+            float alto = partida ? Alto(sMapaMano, texto, ancho) : hr;
+            Rect r = n.ancla == 0 ? new Rect(x, y - alto * 0.5f, ancho, alto)
+                   : n.ancla == 2 ? new Rect(x - ancho, y - alto * 0.5f, ancho, alto)
+                   : new Rect(x - ancho * 0.5f, y - alto * 0.5f, ancho, alto);
+            TextAnchor ancla = n.ancla == 0 ? TextAnchor.MiddleLeft : n.ancla == 2 ? TextAnchor.MiddleRight : TextAnchor.MiddleCenter;
+            Matrix4x4 antes = GUI.matrix;
+            if (Mathf.Abs(n.giro) > 0.1f) GUIUtility.RotateAroundPivot(-n.giro, new Vector2(x, y));
+            Texto(r, texto, sMapaMano, color, 1f, ancla, partida, false);
+            GUI.matrix = antes;
+        }
+
         void DibujaMapa(float w, float h, float ahora)
         {
+            // Hilo interfaces 2: la hoja a lápiz; el mapa de píxel de abajo queda de respaldo si falta la lámina o falla algo.
+            if (!mapaLaminaFallo)
+            {
+                Matrix4x4 matriz = GUI.matrix;
+                try { if (DibujaMapaLamina(w, h, ahora)) return; }
+                catch (System.Exception ex)
+                {
+                    mapaLaminaFallo = true;
+                    GUI.matrix = matriz; GUI.color = Color.white;
+                    Debug.LogWarning("[Interfaz] El mapa a lápiz no se pudo dibujar: " + ex);
+                }
+            }
             Caja(new Rect(0, 0, w, h), cVelo);
             Rect m = RectSubido(w, h, 210, 223);
             if (!Pieza("UI/mapa", m, 1f))
@@ -312,7 +431,9 @@ namespace TheFog.Entorno
         void DibujaWalkie(float w, float h, float ahora)
         {
             Rect r = RectWalkie(w, h);
-            if (!Pieza("UI/walkie", r, 1f))
+            // Hilo interfaces 2: el aparato pintado (la caja son 640 × 400 px de la lámina; por arriba sobran la antena y los mandos).
+            bool pintado = TheFog.Interfaz.LaminasFog.Encajada("walkie_cuerpo", r, 48f, 218f, 48f, 48f);
+            if (!pintado && !Pieza("UI/walkie", r, 1f))
             {
                 Respaldo(r, cRespaldo, 1f);
                 Caja(R(r.x + 8 * e, r.y + 24 * e, 144 * e, 52 * e), Color.black);
@@ -335,7 +456,14 @@ namespace TheFog.Entorno
                 float lado = 3 * e, hueco = 3 * e;
                 float x0 = r.x + r.width * 0.5f - (n * lado + (n - 1) * hueco) * 0.5f;
                 for (int i = 0; i < n; i++)
-                    Caja(R(x0 + i * (lado + hueco), r.y + 84 * e, lado, lado), i == canal ? cFosforo : new Color(cFosforo.r, cFosforo.g, cFosforo.b, 0.2f));
+                {
+                    Color cp = i == canal ? cFosforo : new Color(cFosforo.r * 0.35f, cFosforo.g * 0.35f, cFosforo.b * 0.35f, 0.5f);
+                    Rect rp = R(x0 + i * (lado + hueco), r.y + 84 * e, lado, lado);
+                    // Un piloto redondo por canal; encendido, el sintonizado.
+                    float lp = 9 * e;
+                    if (!pintado || !TheFog.Interfaz.LaminasFog.Dibujar("piloto", new Rect(rp.center.x - lp * 0.5f, rp.center.y - lp * 0.5f, lp, lp), cp))
+                        Caja(rp, i == canal ? cFosforo : new Color(cFosforo.r, cFosforo.g, cFosforo.b, 0.2f));
+                }
             }
             Texto(R(r.x, r.yMax + e, r.width, Renglon(sPeq)), BosqueGuion.WalkiePie, sPeq, cTexto, 0.85f, TextAnchor.UpperCenter, false, true);
         }
@@ -474,6 +602,8 @@ namespace TheFog.Entorno
 
             if (tabPestana == 0) TabletCamaras(s, fino, ahora);
             else TabletAvisosLista(s, fino);
+            // Hilo interfaces 2: el cristal por encima de todo lo que muestra (sombra del marco, reflejo, huellas, polvo).
+            TheFog.Interfaz.LaminasFog.Dibujar("tablet_cristal", s, 1f);
 
             // Teclas, bajo la tablet; y encima, la indicación del momento (el tutorial de la guía).
             Texto(R(quieta.x - 9 * e, quieta.yMax + 13 * e, quieta.width + 18 * e, Renglon(sPeq)),
@@ -490,6 +620,9 @@ namespace TheFog.Entorno
         /// <summary>El cuerpo de la tablet: carcasa con cantos, cantoneras de goma con su tornillo, agarres y el cristal.</summary>
         void MarcoTablet(Rect s)
         {
+            // Hilo interfaces 2: el monitor es una lámina pintada (carcasa rozada, cantoneras de goma, tornillos, chapa);
+            // sobran 118 px de imagen a los lados y 94 arriba y abajo de la pantalla. Si falta, el marco de rectángulos.
+            if (TheFog.Interfaz.LaminasFog.Encajada("tablet_cuerpo", s, 118f, 94f, 118f, 94f)) return;
             float b = 9 * e;
             Rect c = new Rect(s.x - b, s.y - b, s.width + 2 * b, s.height + 2 * b);
             Caja(new Rect(c.x + 3 * e, c.y + 4 * e, c.width, c.height), new Color(0f, 0f, 0f, 0.45f));   // sombra

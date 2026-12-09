@@ -1,0 +1,281 @@
+{
+ "_": "Datos del mapa del monte (tools/laminas/mapa_monte.py). Coordenadas de mundo en metros: x al este, z al norte. Copia de Assets/Scripts/Entorno/MundoBosque.cs: si allí cambia el sitio de la casa, la torre, los senderos o los postes, cambiarlo aquí y volver a lanzar la herramienta.",
+ "ventana": {
+  "x0": -135,
+  "x1": 115,
+  "z0": -100,
+  "z1": 100
+ },
+ "px_por_metro": 4.4,
+ "margen": 46,
+ "casa": [
+  11,
+  -8
+ ],
+ "casa_giro": 0,
+ "furgoneta": [
+  7.14,
+  2.84
+ ],
+ "generador": [
+  12.62,
+  -3.74
+ ],
+ "torre": [
+  -58,
+  0
+ ],
+ "pista": [
+  [
+   0,
+   -150
+  ],
+  [
+   -12,
+   -110
+  ],
+  [
+   10,
+   -70
+  ],
+  [
+   -5,
+   -30
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   25,
+   35
+  ],
+  [
+   62,
+   62
+  ],
+  [
+   70,
+   105
+  ],
+  [
+   40,
+   150
+  ]
+ ],
+ "sendero": [
+  [
+   0,
+   0
+  ],
+  [
+   -15,
+   9
+  ],
+  [
+   -33,
+   -5
+  ],
+  [
+   -48,
+   3
+  ]
+ ],
+ "claros": [
+  [
+   3,
+   -3,
+   17
+  ],
+  [
+   -54,
+   1.5,
+   12
+  ],
+  [
+   62,
+   62,
+   8
+  ]
+ ],
+ "penas": {
+  "centro": [
+   -54,
+   1.5
+  ],
+  "radio": [
+   13.5,
+   16.5
+  ],
+  "desde": 60,
+  "hasta": 300,
+  "cuantas": 13
+ },
+ "titulo": {
+  "guion": "MapaTitulo",
+  "sub": "MapaPuesto",
+  "en": [
+   -128,
+   90
+  ]
+ },
+ "rosa": [
+  93,
+  -42
+ ],
+ "escala": {
+  "en": [
+   60,
+   -71
+  ],
+  "metros": 50
+ },
+ "rotulos": [
+  {
+   "guion": "MapaCasa",
+   "en": [
+    27,
+    -17
+   ],
+   "ancla": "izq",
+   "flecha": [
+    15,
+    -9
+   ]
+  },
+  {
+   "guion": "MapaTorre",
+   "en": [
+    -104,
+    -27
+   ],
+   "ancla": "izq",
+   "flecha": [
+    -61,
+    -4
+   ]
+  },
+  {
+   "guion": "MapaPenas",
+   "en": [
+    -104,
+    15
+   ],
+   "ancla": "izq"
+  },
+  {
+   "guion": "MapaCruce",
+   "en": [
+    -10,
+    36
+   ],
+   "ancla": "centro",
+   "flecha": [
+    -3,
+    4
+   ]
+  },
+  {
+   "guion": "MapaSendero",
+   "en": [
+    -27,
+    22
+   ],
+   "ancla": "centro",
+   "giro": 4
+  },
+  {
+   "guion": "MapaCarbonera",
+   "en": [
+    75,
+    60
+   ],
+   "ancla": "izq"
+  },
+  {
+   "guion": "MapaPista",
+   "en": [
+    57,
+    91
+   ],
+   "ancla": "der"
+  },
+  {
+   "guion": "MapaCortada",
+   "en": [
+    79,
+    86
+   ],
+   "ancla": "izq",
+   "rojo": true,
+   "tam": 34
+  },
+  {
+   "guion": "MapaValdara",
+   "en": [
+    7,
+    -91
+   ],
+   "ancla": "izq"
+  }
+ ],
+ "notas": {
+  "_": "Sitio de las anotaciones a lápiz rojo de Daniel, que escribe el juego encima (BosqueInterfaz.NotaMapa). Aquí solo se reserva el hueco sin árboles.",
+  "sin_luz": {
+   "guion": "MapaNotaSinLuz",
+   "en": [
+    -85,
+    -11
+   ],
+   "ancla": "centro"
+  },
+  "luces": {
+   "guion": "MapaNotaLuces",
+   "en": [
+    -29,
+    -17
+   ],
+   "ancla": "centro",
+   "giro": 0
+  },
+  "valdara": {
+   "guion": "MapaNotaValdara",
+   "en": [
+    8,
+    -72
+   ],
+   "ancla": "izq",
+   "ancho": 48
+  },
+  "explosion": {
+   "guion": "MapaNotaExplosion",
+   "en": [
+    111,
+    74
+   ],
+   "ancla": "der"
+  },
+  "camino": {
+   "guion": "MapaNotaCamino",
+   "en": [
+    -12,
+    -52
+   ],
+   "ancla": "der"
+  },
+  "atajo": {
+   "guion": "MapaNotaAtajo",
+   "en": [
+    -129,
+    -90
+   ],
+   "ancla": "izq"
+  }
+ },
+ "sello": [
+  "SERVICIO FORESTAL",
+  "PUESTO 03",
+  "VALDARA"
+ ],
+ "_origen": "Copia a mano de Assets/Scripts/Entorno/MundoBosque.cs (Casa, Torre, Senderos, Claros, Postes). Puesta al día el 9/12/2026 con el sendero corto y la torre en (-58, 0); sin postes, el tendido no se dibuja."
+}

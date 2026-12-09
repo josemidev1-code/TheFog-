@@ -441,6 +441,7 @@ namespace TheFog.Entorno
         {
             estilosHechos = false;
             UiFog.Vaciar();
+            LaminasFog.Vaciar();   // Hilo interfaces 2
             barrido = null; ruido = null; flecha = null; iconos = null; bruma = null;
             if (matCamara != null) { Destroy(matCamara); matCamara = null; }
             matCamaraBuscado = false;
@@ -763,12 +764,50 @@ namespace TheFog.Entorno
         float DibujaReloj(float w)
         {
             if (string.IsNullOrEmpty(hora)) return 6 * e;
+            // Hilo interfaces 2: reloj de dígitos ámbar tras un cristal ahumado (guía, página 6). Si faltan las láminas o la
+            // hora no es «HH:MM», la hora a máquina de antes.
+            float bajo = RelojDigital(w);
+            if (bajo > 0f) return bajo;
             // Hilo interfaz: la hora a máquina, sin caja, con sombra fina (VT323 queda para la emisora y el monitor).
             float tw = Ancho(sMisTitulo, hora), th = Renglon(sMisTitulo);
             Rect r = R(w - 8 * e - tw, 6 * e, tw + 2 * e, th);
             Texto(r, hora, sMisTitulo, cPensamiento, 0.95f, TextAnchor.MiddleLeft, false, true);
             Caja(R(r.x, r.yMax, tw, Mathf.Max(1f, Mathf.Round(e * 0.5f))), new Color(cPensamiento.r, cPensamiento.g, cPensamiento.b, 0.35f));
             return r.yMax + e;
+        }
+
+        /// <summary>Dígitos de siete segmentos (lámina «reloj_digitos»: 12 celdas de 44 × 72) en su ventanilla. 0 si no se pudo.</summary>
+        float RelojDigital(float w)
+        {
+            var tira = LaminasFog.Textura("reloj_digitos");
+            if (tira == null || !LaminasFog.Hay("reloj_caja")) return 0f;
+            for (int i = 0; i < hora.Length; i++)
+                if (!(hora[i] >= '0' && hora[i] <= '9') && hora[i] != ':') return 0f;
+            float k = LaminasFog.Escala;
+            Rect caja = new Rect(Mathf.Round(w - 8 * e - 196f * k), Mathf.Round(4 * e), Mathf.Round(196f * k), Mathf.Round(84f * k));
+            LaminasFog.Encajada("reloj_caja", caja, 24f, 24f, 24f, 24f);
+            const float CeldaW = 44f, CeldaH = 72f, Puntos = 18f;      // de los dos puntos solo se pinta el centro de su celda
+            float alto = 58f * k, kd = alto / CeldaH;
+            float total = 0f;
+            for (int i = 0; i < hora.Length; i++) total += (hora[i] == ':' ? Puntos : CeldaW - 6f) * kd;
+            float x = caja.center.x - total * 0.5f, y = caja.center.y - alto * 0.5f;
+            Color encendido = new Color(1f, 0.66f, 0.22f, 0.96f), apagado = new Color(1f, 0.66f, 0.22f, 0.13f);
+            for (int i = 0; i < hora.Length; i++)
+            {
+                char c = hora[i];
+                if (c == ':')
+                {
+                    LaminasFog.Trozo("reloj_digitos", new Rect(x, y, Puntos * kd, alto), new Rect(10 * CeldaW + (CeldaW - Puntos) * 0.5f, 0f, Puntos, CeldaH), encendido);
+                    x += Puntos * kd;
+                    continue;
+                }
+                // Cada cifra se dibuja sin los 3 px de aire de cada lado de su celda, para que queden juntas.
+                Rect dst = new Rect(x, y, (CeldaW - 6f) * kd, alto);
+                LaminasFog.Trozo("reloj_digitos", dst, new Rect(11 * CeldaW + 3f, 0f, CeldaW - 6f, CeldaH), apagado);        // el «8» fantasma
+                LaminasFog.Trozo("reloj_digitos", dst, new Rect((c - '0') * CeldaW + 3f, 0f, CeldaW - 6f, CeldaH), encendido);
+                x += (CeldaW - 6f) * kd;
+            }
+            return caja.yMax + e;
         }
 
         /// <summary>
@@ -785,6 +824,8 @@ namespace TheFog.Entorno
             float pxGrado = ancho * 0.5f / Vista;
             float r = Mathf.Repeat(rumbo, 360f);
 
+            // Hilo interfaces 2: la cinta va tras una ventanilla de cristal ahumado con marco de latón gastado y su índice.
+            bool ventanilla = LaminasFog.Encajada("brujula_caja", new Rect(x0 - 5 * e, 3 * e, ancho + 10 * e, 18 * e), 24f, 24f, 24f, 24f);
             Caja(new Rect(x0, yLinea, ancho, fino), new Color(cTexto.r, cTexto.g, cTexto.b, 0.28f));
             float hPeq = Renglon(sPeq), hHud = Renglon(sHud);
             for (int k = Mathf.CeilToInt((r - Vista) / 15f); k * 15f <= r + Vista; k++)
@@ -802,7 +843,7 @@ namespace TheFog.Entorno
                 else Texto(R(x - 20 * e, yLinea + e + (hHud - hPeq) * 0.5f, 40 * e, hPeq), t, sPeq, cApagado, borde, TextAnchor.UpperCenter, false, true);
             }
             // El índice: una muesca fija en el centro, por encima de la cinta.
-            Caja(R(cx - e * 0.5f, yLinea - 5 * e, e, 3 * e), cResaltado);
+            if (!ventanilla) Caja(R(cx - e * 0.5f, yLinea - 5 * e, e, 3 * e), cResaltado);
         }
 
         // Iconos de 11×11, dibujados por código (el kit no trae): mapa plegado, cuaderno, walkie de antena y tablet.
