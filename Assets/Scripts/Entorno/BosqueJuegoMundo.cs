@@ -84,8 +84,15 @@ namespace TheFog.Entorno
                 var mf = hut != null ? hut.GetComponent<MeshFilter>() : null;
                 if (mf != null && mf.sharedMesh != null)
                 {
+                    // El modelo no tiene Read/Write: no se pueden leer sus vértices en Play. Se usan las 8 esquinas
+                    // de su caja (bounds), que sí están siempre disponibles.
                     float atras = 0f;
-                    foreach (var v in mf.sharedMesh.vertices) atras = Mathf.Min(atras, casa.InverseTransformPoint(hut.TransformPoint(v)).x);
+                    var b = mf.sharedMesh.bounds;
+                    for (int i = 0; i < 8; i++)
+                    {
+                        var v = new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z);
+                        atras = Mathf.Min(atras, casa.InverseTransformPoint(hut.TransformPoint(v)).x);
+                    }
                     MundoBosque.Fondo = Mathf.Max(0f, Mathf.Round((-atras - 3.89f) * 10f) / 10f);
                 }
             }

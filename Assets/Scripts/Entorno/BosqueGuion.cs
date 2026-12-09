@@ -430,6 +430,9 @@ namespace TheFog.Entorno
         public const string RotCama = "acostarse", RotVentana = "mirar por la ventana", RotInterruptor = "dar al interruptor",
                             RotCuadro = "abrir el cuadro", RotDiario = "abrir el diario", RotMapa = "mirar el mapa", RotWalkie = "coger el walkie",
                             RotLinterna = "coger la linterna", RotBidon = "coger el bidón";
+        public const string RotArmarioAbrir = "abrir el armario", RotArmarioCerrar = "cerrar el armario",
+                            RotAlacenaAbrir = "abrir el armario de la cocina", RotAlacenaCerrar = "cerrar el armario de la cocina",
+                            RotNeveraAbrir = "abrir la nevera", RotNeveraCerrar = "cerrar la nevera";
         public const string RotGenRepostar = "repostar", RotGenArrancar = "tirar del arranque", RotGenerador = "generador";
         public const string RotTabletCoger = "coger la tablet de las cámaras", RotTabletMirar = "mirar las cámaras";
 

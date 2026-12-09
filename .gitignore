@@ -50,6 +50,14 @@ mono_crash.*.json
 /Assets/Screenshots/
 /Assets/Screenshots.meta
 
+# Pack PSX de interiores de DissonantVoid: su licencia prohíbe redistribuir los modelos y el repositorio es público.
+# Solo en local; cómo regenerarlo: docs/hilos/remodelacion-cabana.md
+/Assets/Models/Retro/PSXInterior/
+/Assets/Models/Retro/PSXInterior.meta
+
+# Ajustes locales de otras herramientas
+/.codex/
+
 # Pack original comprimido: ya está descomprimido al lado
 /ArtSource/Elbolilloduro/*.zip
 

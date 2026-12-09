@@ -39,3 +39,6 @@ Aquí no hay Unity. El código sale escrito y, como mucho, compilado contra esbo
 - Commit en `claude/desarrollo` con mensaje en español (antes, `git pull --rebase`).
 - Informe en `docs/hilos/<tema>.md`: qué hiciste, archivos tocados, cómo probarlo en Unity paso a paso, y qué no has podido comprobar.
 - No toques `docs/coordinacion/HILOS.md`: lo actualiza el coordinador con tu informe.
+
+## Estudio de Claude
+Agentes, skills, MCP de Blender y Unity y el proceso para producir assets: `docs/estudio/ESTUDIO.md` (no cambia ninguna norma de este archivo).

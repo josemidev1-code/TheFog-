@@ -138,6 +138,7 @@ namespace TheFog.EditorTools.Entorno
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             CopiarDeTorre(scene);
             SceneManager.SetActiveScene(scene);
+            AspectoMoldrise();
 
             fondoCasa = Hay(CuartelFbx) ? FondoCuartel : 0f;   // el cuartel ampliado necesita la explanada más larga
             Terreno();
@@ -164,7 +165,9 @@ namespace TheFog.EditorTools.Entorno
                 var cc = daniel.GetComponent<CharacterController>();
                 if (cc != null) { cc.stepOffset = 0.45f; cc.slopeLimit = 50f; } // los peldaños de la torre miden más que un bordillo
                 var pixel = daniel.GetComponentInChildren<TheFog.Pixel.PixelArtCamera>();
-                if (pixel != null) { pixel.fidelidad = 0.45f; pixel.tramado = 0.25f; }
+                // Aspecto tipo MOLDRISE (5/12/2026): algo menos de resolución, color casi libre (la paleta solo tiñe) y poco tramado.
+                // La viñeta y el grano los pone el volumen «PostProceso Bosque» (AspectoMoldrise).
+                if (pixel != null) { pixel.altura = 480; pixel.fidelidad = 0.72f; pixel.tramado = 0.15f; pixel.brillo = 1f; pixel.contraste = 1f; pixel.vineta = 0.2f; }
                 var juego = daniel.GetComponent<TheFog.Entorno.BosqueJuego>();
                 if (juego == null) juego = daniel.AddComponent<TheFog.Entorno.BosqueJuego>();
                 juego.fuenteHud = AssetDatabase.LoadAssetAtPath<Font>("Assets/Art/Puesto/Fuentes/BarlowCondensed-Medium.ttf");
@@ -227,6 +230,56 @@ namespace TheFog.EditorTools.Entorno
             var c = new Vector2(Edificios[i].x, Edificios[i].y);
             if (i == 0 && fondoCasa > 0f) return EntornoLayout.SegmentDistance(p, c, c - CasaFrente * fondoCasa);
             return Vector2.Distance(p, c);
+        }
+
+        const string PerfilBosque = "Assets/Art/Retro/BosquePostProceso.asset";
+
+        /// <summary>
+        /// Gradación propia del bosque, en la línea de MOLDRISE: negros hundidos, sombras verdosas, luces ámbar,
+        /// halo marcado en bombillas y brasas, grano y viñeta. Va en un volumen global con más prioridad que el
+        /// «PostProceso» copiado de la torre, así que TorreDaniel no cambia.
+        /// </summary>
+        static void AspectoMoldrise()
+        {
+            AssetDatabase.DeleteAsset(PerfilBosque);
+            var p = ScriptableObject.CreateInstance<VolumeProfile>();
+            AssetDatabase.CreateAsset(p, PerfilBosque);
+            void Add<T>(System.Action<T> setup) where T : VolumeComponent
+            {
+                var c = p.Add<T>(true); setup(c); c.name = typeof(T).Name; AssetDatabase.AddObjectToAsset(c, p);
+            }
+            Add<UnityEngine.Rendering.Universal.ColorAdjustments>(c =>
+            {
+                c.postExposure.Override(0.25f); c.contrast.Override(20f); c.saturation.Override(-18f);
+                c.colorFilter.Override(new Color(1f, 0.97f, 0.92f));
+            });
+            Add<UnityEngine.Rendering.Universal.ShadowsMidtonesHighlights>(s =>
+            {
+                s.shadows.Override(new Vector4(0.92f, 1.02f, 0.98f, -0.03f));    // sombras verdosas y más hondas
+                s.midtones.Override(new Vector4(1f, 0.99f, 0.95f, 0f));
+                s.highlights.Override(new Vector4(1.06f, 0.99f, 0.88f, 0f)); // luces de bombilla, ámbar
+            });
+            Add<UnityEngine.Rendering.Universal.LiftGammaGain>(l => l.lift.Override(new Vector4(1f, 1f, 1f, -0.015f)));
+            Add<UnityEngine.Rendering.Universal.Bloom>(b =>
+            {
+                b.intensity.Override(1.1f); b.threshold.Override(0.85f); b.scatter.Override(0.75f);
+                b.tint.Override(new Color(1f, 0.86f, 0.68f));
+            });
+            Add<UnityEngine.Rendering.Universal.FilmGrain>(f =>
+            {
+                f.type.Override(UnityEngine.Rendering.Universal.FilmGrainLookup.Medium4); f.intensity.Override(0.42f); f.response.Override(0.6f);
+            });
+            Add<UnityEngine.Rendering.Universal.Vignette>(v =>
+            {
+                v.intensity.Override(0.42f); v.smoothness.Override(0.5f); v.color.Override(new Color(0.01f, 0.02f, 0.015f));
+            });
+            EditorUtility.SetDirty(p); AssetDatabase.SaveAssets();
+
+            var go = new GameObject("PostProceso Bosque");
+            var vol = go.AddComponent<Volume>();
+            vol.isGlobal = true; vol.priority = 10f; vol.sharedProfile = p;
+            var ambiente = GameObject.Find("AMBIENTE");
+            if (ambiente != null) go.transform.SetParent(ambiente.transform, false);
         }
 
         /// <summary>Daniel, la luna, el post-proceso, los sistemas y la niebla, iguales que en TorreDaniel.</summary>

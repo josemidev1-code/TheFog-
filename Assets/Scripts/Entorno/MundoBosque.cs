@@ -22,7 +22,7 @@ namespace TheFog.Entorno
         /// Metros que se ha alargado la cabaña por detrás: 4 en el cuartel ampliado, 0 en la cabaña del pack.
         /// BosqueJuego lo mide en la escena al empezar (una escena sin reconstruir sigue teniendo la cabaña corta).
         /// </summary>
-        public static float Fondo = 4f;
+        public static float Fondo = 7f;
 
         public static readonly Vector2[][] Senderos =
         {
@@ -40,7 +40,7 @@ namespace TheFog.Entorno
 
         // Puntos en coordenadas locales de la casa.
         public static Vector3 LocalDespertar { get { return new Vector3(-1.7f - Fondo, 0.15f, 1.1f); } }   // de pie junto a la cama
-        public static readonly Vector3 LocalTele = new Vector3(-1.60f, 1.10f, -1.95f);      // sobre la encimera (no en el fregadero)
+        public static Vector3 LocalTele { get { return Fondo > 0.5f ? new Vector3(-1.10f, 1.15f, -2.00f) : new Vector3(-1.60f, 1.10f, -1.95f); } }   // sobre la cómoda de la sala (en la cabaña corta, sobre la encimera)
         public static Vector3 LocalMesilla { get { return new Vector3(-1.93f - Fondo, 0.70f, 2.11f); } }   // el despertador
         public static readonly Vector3 LocalBrasas = new Vector3(0.48f, 0.5f, 1.2f);
         public static readonly Vector3 LocalPuerta = new Vector3(1.96f, 1.1f, 0.06f);

@@ -132,6 +132,7 @@ namespace TheFog.Menu
             {
                 if (abiertoEsteFotograma) { abiertoEsteFotograma = false; return; }   // la tecla que la abrió no la cierra
                 if (walker != null) walker.congelado = true;
+                Time.timeScale = 0f;      // la tarjeta de ayuda, al cerrarse, devolvía el tiempo a 1 con la pausa aún abierta
                 if (menu.Actualizar()) Cerrar();          // Esc o B en la lista: reanudar
                 return;
             }
@@ -146,6 +147,8 @@ namespace TheFog.Menu
         void OnGUI()
         {
             if (!abierto || menu == null) return;
+            // Con la tarjeta de ayuda encima no se pinta la pausa: la tapaba y el juego parecía colgado (partida del 7/12/2026).
+            if (TheFog.Muerte.PantallaAviso.Activa) return;
             EntradaMenu.ApuntarRatonGUI();
             GUI.depth = -20000;
             PintorMenu.Preparar();
