@@ -18,7 +18,7 @@ espera leerla.
 | **C** | **Las cintas del abuelo** (4 versiones) y su voz en la radio | Falta engancharla en el final |
 | **D** | Sofía en la casete (6 s) y Daniel en su cinta del final | Falta engancharla |
 | **E** | Telediario de cada mañana y parte de radio | Falta engancharla en la vista de la tele y la carta del parte |
-| **F** | Fred, Salcedo y el relevo en el prólogo (diálogo) | **Lo decide Josemi**: cambia la decisión de diálogos en texto. Ver apartado 7 |
+| **F** | Fred, Salcedo y el relevo en el prólogo (diálogo) | **Descartado** (Josemi, 9/12/2026: solo voces del mundo). Ver apartado 7 |
 
 Lo que no se hace con ElevenLabs: **efectos de sonido** (clics, soplido de cinta, estática, carraspeos sueltos sin
 frase). La norma 10 de `CLAUDE.md` pide grabaciones reales CC0. Los carraspeos y pausas que van *dentro* de una frase sí
@@ -241,7 +241,10 @@ cassette recorder in a cellar at night. Understated, no drama.
 Dónde dejar los archivos para que otro hilo los enganche: `Assets/Resources/Audio/Voces/<Tele|Vertice|Abuelo|Sofia|Daniel>/<archivo>.wav`
 (los nombres de la tabla, sin acentos). Los del vídeo (L01–L10) no van al proyecto: solo al montaje.
 
-## 7. Bloque F · Fred, Salcedo y el relevo (lo decide Josemi)
+## 7. Bloque F · Fred, Salcedo y el relevo (descartado)
+
+**Decisión de Josemi (9/12/2026): solo se pone voz a lo que suena dentro del mundo** (tele, radio, emisora, cintas y
+casete). Los diálogos siguen en texto sobre imagen 2D. Lo que sigue se guarda solo como referencia.
 
 Hoy los diálogos del prólogo suenan con «voces sintetizadas sin palabras» y el texto en subtítulos
 (`BosqueGuion.cs`: `FredApertura`, `FredDeDonde`, `FredLaPista`, `FredAbrir*`, `FredManta*`, `FredNoAbrir`,

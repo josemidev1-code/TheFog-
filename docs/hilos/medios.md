@@ -53,5 +53,5 @@ este informe. Ningún `.cs`, `.json` del juego ni `.unity`.
 - **Integraciones pendientes** (otro hilo, con Unity): reproducir los WAV de `Audio/Voces/` en `voz_canal5`,
   `voz_trato`, `furgo_radio_sola`, `alu_voz_abuelo`, la casete de Sofía, la cinta del abuelo del final y la vista de
   la tele. Hoy todas usan voces sin palabras.
-- **Decisión de Josemi:** si se doblan también los diálogos (Fred, Salcedo, el relevo y Daniel) o solo las voces
-  grabadas del mundo (tele, radio, emisora, cintas).
+- **Decisión de Josemi (9/12/2026):** solo voces del mundo (tele, radio, emisora, cintas y casete). Los diálogos con
+  Fred, Salcedo y el relevo siguen en texto sobre imagen 2D.
