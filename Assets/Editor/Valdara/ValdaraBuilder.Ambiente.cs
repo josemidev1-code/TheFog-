@@ -99,7 +99,7 @@ namespace TheFog.EditorTools.Valdara
         /// <summary>Distancia a los caminos y a la carretera (el camino de la casa de Daniel lleva la carretera encima).</summary>
         static float DistanciaACaminos(Vector2 p) => Mathf.Min(EntornoLayout.SenderoDistance(p), EntornoLayout.CalleDistance(p));
 
-        static List<GameObject> Kit(params string[] nombres)
+        static List<GameObject> KitAmb(params string[] nombres)
         {
             var l = new List<GameObject>();
             foreach (var n in nombres)
@@ -172,10 +172,10 @@ namespace TheFog.EditorTools.Valdara
         /// </summary>
         static int Monte(Transform g)
         {
-            var pinos = Kit("Pino_A", "Pino_B", "Pino_C", "Pino_D");
-            var pinosSecos = Kit("Pino_A_Seco", "Pino_B_Seco", "Pino_C_Seco", "Pino_D_Seco");
-            var hoja = Kit("Arbol_A", "Arbol_B", "Arbol_C", "Arbol_D", "Arbol_E", "Arbol_F", "Arbol_G");
-            var hojaSeca = Kit("Arbol_A_Seco", "Arbol_B_Seco", "Arbol_C_Seco", "Arbol_D_Seco", "Arbol_E_Seco", "Arbol_F_Seco", "Arbol_G_Seco");
+            var pinos = KitAmb("Pino_A", "Pino_B", "Pino_C", "Pino_D");
+            var pinosSecos = KitAmb("Pino_A_Seco", "Pino_B_Seco", "Pino_C_Seco", "Pino_D_Seco");
+            var hoja = KitAmb("Arbol_A", "Arbol_B", "Arbol_C", "Arbol_D", "Arbol_E", "Arbol_F", "Arbol_G");
+            var hojaSeca = KitAmb("Arbol_A_Seco", "Arbol_B_Seco", "Arbol_C_Seco", "Arbol_D_Seco", "Arbol_E_Seco", "Arbol_F_Seco", "Arbol_G_Seco");
             if (pinos.Count + hoja.Count == 0) { faltan.Add("árboles del kit del bosque (" + KitBosque + ")"); return 0; }
             var P = EntornoLayout.Plaza;
             int n = 0;
@@ -212,8 +212,8 @@ namespace TheFog.EditorTools.Valdara
         /// </summary>
         static int Paseo(Transform g)
         {
-            var hoja = Kit("Arbol_A", "Arbol_C", "Arbol_E", "Arbol_G");
-            var desnudos = Kit("Arbol_A_Seco", "Arbol_C_Seco", "Arbol_E_Seco", "Arbol_G_Seco");
+            var hoja = KitAmb("Arbol_A", "Arbol_C", "Arbol_E", "Arbol_G");
+            var desnudos = KitAmb("Arbol_A_Seco", "Arbol_C_Seco", "Arbol_E_Seco", "Arbol_G_Seco");
             if (hoja.Count + desnudos.Count == 0) return 0;
             int n = 0;
             var camino = EntornoLayout.Senderos[1].Reverse().ToList();
@@ -248,10 +248,10 @@ namespace TheFog.EditorTools.Valdara
         /// <summary>Rocas, troncos caídos, tocones y arbustos en el monte, y una orla de arbustos y hierba en el borde del pueblo.</summary>
         static int Sotobosque(Transform g)
         {
-            var rocas = Kit("Roca_01", "Roca_02", "Roca_03", "Roca_05", "Roca_07", "Roca_01_Musgo", "Roca_03_Musgo", "Roca_06_Musgo", "Roca_08_Musgo");
-            var troncos = Kit("Tronco_A", "Tronco_B", "Tronco_C", "Tronco_A_Musgo", "Tronco_B_Musgo", "Tocon_A", "Tocon_A_Musgo", "Rama_Caida");
-            var arbustos = Kit("Arbusto_A", "Arbusto_A_Seco", "Arbusto_B_Seco", "Arbusto_C_Seco");
-            var hierba = Kit("Hierba_A", "Hierba_B", "Hierba_C", "Hierba_Mancha", "Hierba_A_Seca", "Hierba_B_Seca", "Hierba_C_Seca", "Hierba_Mancha_Seca");
+            var rocas = KitAmb("Roca_01", "Roca_02", "Roca_03", "Roca_05", "Roca_07", "Roca_01_Musgo", "Roca_03_Musgo", "Roca_06_Musgo", "Roca_08_Musgo");
+            var troncos = KitAmb("Tronco_A", "Tronco_B", "Tronco_C", "Tronco_A_Musgo", "Tronco_B_Musgo", "Tocon_A", "Tocon_A_Musgo", "Rama_Caida");
+            var arbustos = KitAmb("Arbusto_A", "Arbusto_A_Seco", "Arbusto_B_Seco", "Arbusto_C_Seco");
+            var hierba = KitAmb("Hierba_A", "Hierba_B", "Hierba_C", "Hierba_Mancha", "Hierba_A_Seca", "Hierba_B_Seca", "Hierba_C_Seca", "Hierba_Mancha_Seca");
             var P = EntornoLayout.Plaza;
             int n = 0;
             Vector2 Punto(float dMin, float dMax)
@@ -293,8 +293,8 @@ namespace TheFog.EditorTools.Valdara
         /// </summary>
         static int HierbaEnElPueblo(Transform g)
         {
-            var pie = Kit("Hierba_A_Seca", "Hierba_B_Seca", "Hierba_C_Seca", "Hierba_Mancha_Seca", "Hierba_A", "Hierba_C");
-            var solar = Kit("Hierba_Mancha", "Hierba_Mancha_Seca", "Hierba_B", "Arbusto_A_Seco", "Arbusto_C_Seco");
+            var pie = KitAmb("Hierba_A_Seca", "Hierba_B_Seca", "Hierba_C_Seca", "Hierba_Mancha_Seca", "Hierba_A", "Hierba_C");
+            var solar = KitAmb("Hierba_Mancha", "Hierba_Mancha_Seca", "Hierba_B", "Arbusto_A_Seco", "Arbusto_C_Seco");
             var poly = new[] { "Assets/Models/Optimized/PolyHaven/nettle_plant/nettle_plant.gltf", "Assets/Models/Optimized/PolyHaven/weed_plant_02/weed_plant_02.gltf",
                                "Assets/Models/Retro/PolyHaven/grass_medium_01/grass_medium_01_1k.gltf", "Assets/Models/Retro/PolyHaven/grass_medium_02/grass_medium_02_1k.gltf" }
                        .Select(r => AssetDatabase.LoadAssetAtPath<GameObject>(r)).Where(x => x != null).ToList();
@@ -361,7 +361,7 @@ namespace TheFog.EditorTools.Valdara
                 Tramo(MValla, gc, "Valla", esquinas[0], medio - new Vector2(1.3f, 0f), 1.1f);
                 Tramo(MValla, gc, "Valla", medio + new Vector2(1.3f, 0f), esquinas[1], 1.1f);
                 // Dentro: hierba, leña y un bidón (Tripo), si están.
-                var dentro = Kit("Hierba_Mancha_Seca", "Hierba_B_Seca", "Hierba_Mancha");
+                var dentro = KitAmb("Hierba_Mancha_Seca", "Hierba_B_Seca", "Hierba_Mancha");
                 for (int i = 0; i < 8 && dentro.Count > 0; i++)
                     PlantarAmb(Uno(dentro), gc, k + new Vector2(AzarA(-hx + 0.8f, hx - 0.8f), AzarA(-hz + 0.8f, hz - 0.8f)), AzarA(0.7f, 1.2f), 0.05f);
                 Modelo(Tripo + "lena/lena.gltf", gc, "Leña", Suelo(k + new Vector2(hx - 1.2f, hz - 0.9f)), AzarA(0f, 30f), 0f, true);
