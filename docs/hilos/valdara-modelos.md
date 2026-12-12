@@ -3,7 +3,30 @@
 12/12/2026. Rama `claude/desarrollo`. Modelos que subió Jose el 10/12: 12 casas (dos son bloques de pisos), 4 coches,
 un banco, una papelera, una farola y la «carretera corregida».
 
-## Estado: código escrito, sin compilar y sin probar en Unity
+## Estado
+- **12/12, primera prueba en Unity (en el PC de Josemi):** compila; las fachadas dan a la calle (`GiroFachada` se
+  queda en 180); escala, color y los cuatro coches, bien. Salieron cinco fallos, arreglados en la segunda tanda (abajo).
+- **Segunda tanda: escrita, sin compilar ni probar.**
+
+### Segunda tanda (arreglos tras la prueba)
+1. **Carretera girada, suelta del camino y hundida** (solo se veían los bordillos): ahora sigue el camino de tierra
+   que entra en la calle Real (`EntornoLayout.Senderos[1]`), con tres tramos de 24 m que se solapan 1,5 m. Cada tramo
+   lleva el rumbo del camino, la pendiente y el peralte del terreno, y se sube lo justo para que el asfalto quede
+   3 cm por encima del terreno en 15 puntos. La furgoneta y Daniel se apoyan en la carretera (`SueloFirme`).
+2. **Farola delante del portal de los pisos:** ninguna farola de calle queda a menos de 2,2 m de una puerta (de piezas,
+   de modelo, la del bar o un portón). Si cae cerca, se corre por la acera hasta 4 m.
+3. **Farola de Valdara tumbada y flotando sobre el banco, y cartel de entrada tumbado** (ya pasaba antes): glTFast deja
+   en la raíz del prefab el giro del nodo (+90° en X, de Blender), y `Modelo()` lo pisaba con el rumbo. Ahora, en
+   `.glb`/`.gltf`, se conservan el giro y la escala de la raíz del prefab. Los modelos que ya salían bien tenían la
+   raíz sin giro, así que no cambian.
+4. **Solo 6 casas cambiadas y 4 modelos usados:** el ancho se mide ahora en el muro de fachada (antes contaba el vuelo
+   del tejado). La escala admitida va de 0,85 a 1,2, y en los huecos anchos se ponen **dos modelos adosados**. Se
+   cambian 3 de cada 4 casas, y entre los modelos que caben se elige el menos usado. En la consola sale cuántas casas
+   se han cambiado y qué modelos no han tenido sitio.
+5. **Pisos al final de la calle, sobre la tierra:** ahora van en el tramo empedrado. Empiezan dos casas después de la
+   casa reservada de la fila, hacia el fondo, sin llegar al final de la calle.
+
+## Estado de la primera tanda (antes de la prueba)
 - **Modelos preparados (comprobado aquí):** se prepararon con Blender (bpy 5.3) en la nube. Se renderizaron antes y
   después para comprobar la forma, el tamaño y el color.
 - **Código del constructor (escrito, sin compilar):** en esta nube no hay .NET ni Unity, y `tools/integracion` no compila
@@ -58,14 +81,13 @@ archivos del proyecto. Las láminas de antes y después están en `valdara_model
 Corre justo después de `PuebloBuilder.Build()` y antes del apagón, la humedad y las puertas. Usa su propio
 `System.Random` (1987 + 11), así que todo lo que ya colocaba ValdaraBuilder sale igual. Solo afecta a `Valdara.unity`:
 TorreDaniel y el bosque no cambian.
-- **Casas:** en cada fila, más o menos el 60 % de las casas de piezas pasan a ser un modelo. Se elige el de ancho más
-  parecido (sin escalarlo más de un ±15 %, para que las plantas no cambien de altura) y, entre los que valen, el menos
-  usado. La raíz `Casa N` se queda con el mismo nombre, sitio y giro, así que **el id de la puerta llamable no cambia**.
+- **Casas:** en cada fila, unas 3 de cada 4 casas de piezas pasan a ser un modelo (o dos adosados si el hueco es ancho),
+  con una escala de entre 0,85 y 1,2 (ver la segunda tanda). La raíz `Casa N` se queda con el mismo nombre, sitio y giro, así que **el id de la puerta llamable no cambia**.
   La puerta del modelo está pintada: se le pone una `Puerta` sin malla (solo colisión) encima de la pintada. No se
   tocan las casas abandonadas (las usa la humedad) ni la primera casa habitada de cada fila: ahí están el vecino, el
   dispensario, la casa de la radio y la de la tele, que necesitan una hoja de puerta de verdad.
-- **Pisos (PROPUESTA, sin canon):** dos bloques al fondo de la calle Mayor, uno a cada lado, como viviendas de la
-  Compañía. Juntan las últimas casas de la fila. El lore no habla de pisos, así que hace falta el visto bueno de
+- **Pisos (PROPUESTA, sin canon):** dos bloques en la calle Mayor, uno a cada lado, como viviendas de la Compañía,
+  en el tramo empedrado. El lore no habla de pisos, así que hace falta el visto bueno de
   Josemi. Si no los quiere, se pone `PisosActivos = false`.
 - **Coches:** el utilitario rojo en la calle Real, la berlina azul en la plaza ante el ayuntamiento, el compacto blanco
   en la calle Mayor y el todoterreno en la calle de abajo, frente al cuartel viejo. El todoterreno sería el «Land Rover
@@ -73,8 +95,9 @@ TorreDaniel y el bosque no cambian.
 - **Plaza:** dos bancos a los lados de la fuente, mirándola, cada uno con su papelera.
 - **Farolas de calle:** una cada 16 m, alternando acera, con el brazo hacia la calle. No llevan luz porque hay apagón;
   con `Apagon = false` se les pone una. Si una choca con una fachada, se quita.
-- **Carretera:** dos tramos de 24 m desde la boca de la calle Real hacia el norte, por el lado de la gasolinera,
-  inclinados según el terreno, con MeshCollider. El firme queda a 4 cm sobre el terreno en el centro del tramo.
+- **Carretera:** tres tramos de 24 m sobre el camino de tierra que entra por la calle Real, con MeshCollider (ver la
+  segunda tanda). Ojo: el lore dice que la carretera del puerto entra por el norte. Aquí sigue el camino por el que
+  llega la furgoneta, que es el que se ve en la escena.
 
 ## Cómo probarlo en Unity
 1. `bash tools/compilar_sin_unity.sh`: tiene que salir sin errores.
@@ -91,7 +114,10 @@ TorreDaniel y el bosque no cambian.
    - Huecos o solapes entre casas de modelo y casas de piezas. Las de modelo tienen menos fondo, así que por detrás
      puede verse hueco desde las bocacalles.
    - Que la carretera no flote ni se hunda, y que no tape la furgoneta ni a Daniel al aparecer.
-5. `THE FOG → Bosque → 4` (la prueba automática) para comprobar que no se ha roto nada del resto.
+5. Tras la segunda tanda, mirar en concreto: la carretera encima del camino (sin hundirse ni flotar en las curvas), la
+   furgoneta y Daniel sobre el asfalto, la farola de la plaza y el cartel de pie, ninguna farola ante un portal, los
+   pisos sobre el empedrado y las casas de dos modelos adosados (que no se solapen).
+6. `THE FOG → Bosque → 4` (la prueba automática) para comprobar que no se ha roto nada del resto.
 
 ## Lo que no se ha podido comprobar o queda pendiente
 - No se ha compilado ni probado en Play (ver arriba).
@@ -107,5 +133,6 @@ TorreDaniel y el bosque no cambian.
 - Nuevos: `Assets/Editor/Valdara/ValdaraBuilder.Tripo.cs`, `Assets/Models/Retro/Tripo/Valdara/**` (19 modelos),
   `Assets/Models/Retro/Valdara/carretera/carretera_corregida.glb`, `tools/valdara_preparar.py`,
   `tools/valdara_texturas.py`, `tools/valdara_preparar_tanda.sh`, este informe.
-- Cambiados: `Assets/Editor/Valdara/ValdaraBuilder.cs` (`partial` y una llamada), `docs/asset-inventory.json`.
+- Cambiados: `Assets/Editor/Valdara/ValdaraBuilder.cs` (`partial`, la llamada, `Modelo()` conserva el giro y la escala
+  de la raíz de los glTF, y la furgoneta y Daniel usan `SueloFirme`), `docs/asset-inventory.json`.
 - Sin `.meta`: Unity los genera al abrir.

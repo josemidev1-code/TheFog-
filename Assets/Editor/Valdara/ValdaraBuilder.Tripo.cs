@@ -11,14 +11,15 @@ namespace TheFog.EditorTools.Valdara
     /// (tamaño real, fondo ensanchado en las casas «planas», la grande aligerada de 5 M a 24.000 triángulos y el color
     /// llevado a la paleta). Están en Assets/Models/Retro/Tripo/Valdara/.
     ///
-    /// - Casas: en cada fila de PuebloBuilder, algunas casas de piezas se cambian por un modelo de ancho parecido. La
-    ///   raíz «Casa N» se queda (mismo nombre, sitio y giro), así que siguen funcionando la puerta llamable, el apagón,
-    ///   la humedad y la degradación. La puerta del modelo está pintada en la textura: se le pone una «Puerta» sin malla
-    ///   (solo colisión) en el sitio de la puerta pintada. No se toca la primera casa habitada de ninguna fila: ahí
-    ///   están el vecino, el dispensario, la casa de la radio y la de la tele, que necesitan una hoja de puerta de verdad.
-    /// - Pisos: dos bloques al fondo de la calle Mayor, uno a cada lado, como viviendas de la Compañía (PROPUESTA sin canon: el lore no habla de pisos; si Josemi no los
-    ///   quiere, poner PisosActivos = false).
-    /// - Coches de época, bancos y papeleras de la plaza, farolas de calle (apagadas: hay apagón) y la carretera de entrada.
+    /// - Casas: en cada fila de PuebloBuilder, unas tres de cada cuatro casas de piezas se cambian por un modelo de
+    ///   ancho parecido (escala 0,85–1,2) o, si el hueco es ancho, por dos modelos adosados. La raíz «Casa N» se queda
+    ///   (mismo nombre, sitio y giro), así que siguen funcionando la puerta llamable y su id. La puerta del modelo está
+    ///   pintada en la textura: se le pone una «Puerta» sin malla (solo colisión) en el sitio de la puerta pintada. No se
+    ///   tocan las abandonadas (humedad) ni la primera casa habitada de cada fila: ahí están el vecino, el dispensario, la
+    ///   casa de la radio y la de la tele, que necesitan una hoja de puerta de verdad.
+    /// - Pisos: dos bloques en la calle Mayor, uno a cada lado, en el tramo empedrado, como viviendas de la Compañía
+    ///   (PROPUESTA sin canon: el lore no habla de pisos; si Josemi no los quiere, poner PisosActivos = false).
+    /// - Coches de época, bancos y papeleras de la plaza, farolas de calle (apagadas: hay apagón; nunca delante de una puerta) y la carretera sobre el camino de entrada.
     /// Usa su propio System.Random (semilla 1987 + 11): no cambia nada de lo que ya colocaba ValdaraBuilder.
     /// </summary>
     public static partial class ValdaraBuilder
@@ -29,7 +30,7 @@ namespace TheFog.EditorTools.Valdara
         /// <summary>Con false no se ponen los dos bloques de pisos (son propuesta, no canon).</summary>
         public const bool PisosActivos = true;
         /// <summary>Proporción de casas de piezas (no reservadas) que pasan a ser un modelo de Tripo.</summary>
-        const float ParteDeCasasTripo = 0.6f;
+        const float ParteDeCasasTripo = 0.75f;
         /// <summary>
         /// Giro del modelo dentro de la raíz de la casa. La raíz mira con la fachada hacia -Z local; los modelos se
         /// exportan con la fachada hacia +Z (glTF), así que van girados 180°. Si en Play las casas dan la espalda a la
@@ -59,6 +60,7 @@ namespace TheFog.EditorTools.Valdara
         static void CosasDeTripo(Transform pueblo, Transform vida)
         {
             rngTripo = new System.Random(Semilla + 11);
+            anchosTripo = null;
             if (PisosActivos)
             {
                 Pisos(pueblo, "Calles/Calle este, sur", "pisos_portal");
@@ -75,22 +77,41 @@ namespace TheFog.EditorTools.Valdara
 
         // ------------------------------------------------------------------ Casas
 
-        static void CasasDeTripo(Transform pueblo)
+        static Dictionary<string, float> anchosTripo;
+
+        /// <summary>Ancho de fachada de cada modelo, medido una vez (los que no están en el proyecto se apuntan y no se usan).</summary>
+        static Dictionary<string, float> AnchosTripo()
         {
-            // Ancho de cada modelo, medido una vez.
-            var anchos = new Dictionary<string, float>();
+            if (anchosTripo != null) return anchosTripo;
+            anchosTripo = new Dictionary<string, float>();
             foreach (var c in CasasTripo)
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(RutaTripo(c.nombre));
                 if (prefab == null) { faltan.Add("casa de Tripo " + c.nombre + " (" + RutaTripo(c.nombre) + ")"); continue; }
                 var prueba = UnityEngine.Object.Instantiate(prefab);
-                anchos[c.nombre] = LimitesLocales(prueba).size.x;
+                anchosTripo[c.nombre] = LimitesLocales(prueba).size.x;
                 UnityEngine.Object.DestroyImmediate(prueba);
             }
-            if (anchos.Count == 0) return;
+            return anchosTripo;
+        }
 
-            int puestas = 0;
-            var usos = new Dictionary<string, int>();
+        /// <summary>Ancho de la casa de piezas: el de su muro de fachada (sin el vuelo del tejado ni el balcón).</summary>
+        static float AnchoDeCasa(Transform casa)
+        {
+            var fachada = casa.Find("Fachada");
+            float w = fachada != null ? LimitesLocalesEn(fachada.gameObject, casa).size.x : 0f;
+            return w > 1f ? w : LimitesLocalesEn(casa.gameObject, casa).size.x - 0.7f;
+        }
+
+        static void CasasDeTripo(Transform pueblo)
+        {
+            var anchos = AnchosTripo();
+            if (anchos.Count == 0) return;
+            var modelos = CasasTripo.Where(m => anchos.ContainsKey(m.nombre)).ToList();
+            int puestas = 0, dobles = 0;
+            var usos = modelos.ToDictionary(m => m.nombre, m => 0);
+            int Uso(CasaTripo m) => usos[m.nombre];
+
             foreach (var fila in pueblo.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("Calle ") || t.name.StartsWith("Plaza ")).ToList())
             {
                 Transform reservada = null;
@@ -98,54 +119,96 @@ namespace TheFog.EditorTools.Valdara
                     if (c.name.StartsWith("Casa ") && !c.name.Contains("abandonada") && c.Find("Puerta") != null) { reservada = c; break; }
                 foreach (var casa in fila.Cast<Transform>().ToList())
                 {
-                    if (!casa.name.StartsWith("Casa ") || casa == reservada || casa.name.Contains("(") || casa.name.Contains("abandonada")) continue;   // las abandonadas se quedan: las usa la humedad
+                    if (!casa.name.StartsWith("Casa ") || casa == reservada || casa.name.Contains("(pisos)") || casa.name.Contains("abandonada")) continue;   // las abandonadas se quedan: las usa la humedad
                     if (rngTripo.NextDouble() > ParteDeCasasTripo) continue;
-                    var lb = LimitesLocales(casa.gameObject);
-                    float ancho = lb.size.x;
-                    // El modelo de ancho más parecido, sin escalarlo más de un 15 % (si no, cambiaría la altura de las plantas).
-                    // Entre los que valen, el menos usado, para que no se repitan seguidos.
-                    var validos = CasasTripo.Where(m => anchos.ContainsKey(m.nombre) && ancho / anchos[m.nombre] > 0.85f && ancho / anchos[m.nombre] < 1.15f).ToList();
-                    if (validos.Count == 0) continue;
-                    int menos = validos.Min(m => usos.TryGetValue(m.nombre, out var u) ? u : 0);
-                    var candidatos = validos.Where(m => (usos.TryGetValue(m.nombre, out var u) ? u : 0) == menos).ToList();
-                    var elegido = candidatos[rngTripo.Next(candidatos.Count)];
-                    if (CambiarPorModelo(casa, elegido.nombre, ancho / anchos[elegido.nombre], elegido.puerta))
+                    float ancho = AnchoDeCasa(casa);
+
+                    // 1) Un modelo de ancho parecido: escala entre 0,85 y 1,2 (más cambiaría mucho la altura de las plantas).
+                    //    Entre los que valen, el menos usado, para que salgan todos y no se repitan seguidos.
+                    var uno = modelos.Where(m => ancho / anchos[m.nombre] >= 0.85f && ancho / anchos[m.nombre] <= 1.2f).ToList();
+                    List<CasaTripo> elegidos = null;
+                    if (uno.Count > 0)
                     {
-                        usos[elegido.nombre] = (usos.TryGetValue(elegido.nombre, out var u2) ? u2 : 0) + 1;
+                        int menos = uno.Min(m => Uso(m));
+                        var cand = uno.Where(m => Uso(m) == menos).ToList();
+                        elegidos = new List<CasaTripo> { cand[rngTripo.Next(cand.Count)] };
+                    }
+                    else
+                    {
+                        // 2) Hueco ancho: dos casas juntas (adosadas), con la misma escala.
+                        var pares = new List<(CasaTripo a, CasaTripo b)>();
+                        foreach (var a in modelos)
+                            foreach (var b in modelos)
+                            {
+                                if (a.nombre == b.nombre) continue;
+                                float r = ancho / (anchos[a.nombre] + anchos[b.nombre]);
+                                if (r >= 0.85f && r <= 1.2f) pares.Add((a, b));
+                            }
+                        if (pares.Count > 0)
+                        {
+                            int menos = pares.Min(pr => Uso(pr.a) + Uso(pr.b));
+                            var cand = pares.Where(pr => Uso(pr.a) + Uso(pr.b) == menos).ToList();
+                            var pr0 = cand[rngTripo.Next(cand.Count)];
+                            elegidos = new List<CasaTripo> { pr0.a, pr0.b };
+                        }
+                    }
+                    if (elegidos == null) continue;
+                    float suma = elegidos.Sum(m => anchos[m.nombre]);
+                    if (CambiarPorModelos(casa, elegidos, ancho / suma))
+                    {
+                        foreach (var m in elegidos) usos[m.nombre]++;
                         puestas++;
+                        if (elegidos.Count > 1) dobles++;
                     }
                 }
             }
-            if (puestas > 0) puestos.Add(puestas + " casas de Tripo (" + string.Join(", ", usos.Select(kv => kv.Key + " ×" + kv.Value)) + ")");
+            if (puestas > 0)
+                puestos.Add(puestas + " casas de Tripo" + (dobles > 0 ? " (" + dobles + " con dos modelos juntos)" : "") + ": "
+                            + string.Join(", ", usos.Where(kv => kv.Value > 0).Select(kv => kv.Key + " ×" + kv.Value)));
+            var sinUsar = usos.Where(kv => kv.Value == 0).Select(kv => kv.Key).ToList();
+            if (sinUsar.Count > 0) Debug.Log("[Valdara] Casas de Tripo sin sitio esta vez: " + string.Join(", ", sinUsar));
         }
 
-        /// <summary>Vacía la raíz de la casa (las piezas de PuebloBuilder) y pone dentro el modelo, con la fachada en la línea de la calle.</summary>
-        static bool CambiarPorModelo(Transform casa, string nombre, float escala, float puerta)
+        /// <summary>
+        /// Vacía la raíz de la casa (las piezas de PuebloBuilder) y pone dentro uno o dos modelos seguidos, con la misma
+        /// escala, llenando el ancho y con la fachada en la línea de la calle. La «Puerta» (sin malla) va sobre la puerta
+        /// pintada del primero.
+        /// </summary>
+        static bool CambiarPorModelos(Transform casa, List<CasaTripo> modelos, float escala)
         {
-            var ruta = RutaTripo(nombre);
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(ruta) == null) return false;
+            if (modelos.Any(m => AssetDatabase.LoadAssetAtPath<GameObject>(RutaTripo(m.nombre)) == null)) return false;
             for (int i = casa.childCount - 1; i >= 0; i--) UnityEngine.Object.DestroyImmediate(casa.GetChild(i).gameObject);
             foreach (var c in casa.GetComponents<Collider>()) UnityEngine.Object.DestroyImmediate(c);
-
-            var m = Modelo(ruta, casa, "Modelo " + nombre, casa.position, casa.eulerAngles.y + GiroFachada, 0f, true);
-            if (m == null) return false;
-            m.transform.localScale = Vector3.one * escala;
-            Physics.SyncTransforms();
-            // La fachada (cara más cercana a la calle, -Z de la raíz) justo en la línea de la calle.
-            var lb = LimitesLocalesEn(m, casa);
-            m.transform.position += casa.TransformVector(new Vector3(-lb.center.x, 0f, -lb.min.z));
-            var b = LimitesMundo(m);
             float suelo = Suelo(new Vector2(casa.position.x, casa.position.z)).y;
-            m.transform.position += Vector3.up * (suelo - b.min.y - 0.05f);   // 5 cm hundida: no se ve la junta con el suelo
+
+            var puestosAqui = new List<GameObject>();
+            foreach (var m in modelos)
+            {
+                var go = Modelo(RutaTripo(m.nombre), casa, "Modelo " + m.nombre, casa.position, casa.eulerAngles.y + GiroFachada, 0f, true);
+                if (go == null) return false;
+                go.transform.localScale = Vector3.one * escala;
+                puestosAqui.Add(go);
+            }
+            Physics.SyncTransforms();
+            // Anchos ya escalados y colocación de izquierda a derecha (X de la raíz), centrados en la raíz.
+            var cajas = puestosAqui.Select(go => LimitesLocalesEn(go, casa)).ToList();
+            float total = cajas.Sum(b => b.size.x), x = -total / 2f;
+            for (int i = 0; i < puestosAqui.Count; i++)
+            {
+                var go = puestosAqui[i]; var lb = cajas[i];
+                float cx = x + lb.size.x / 2f; x += lb.size.x;
+                // La fachada (la cara más cercana a la calle, -Z de la raíz) justo en la línea de la calle.
+                go.transform.position += casa.TransformVector(new Vector3(cx - lb.center.x, 0f, -lb.min.z));
+                var b = LimitesMundo(go);
+                go.transform.position += Vector3.up * (suelo - b.min.y - 0.05f);   // 5 cm hundida: no se ve la junta con el suelo
+            }
             Physics.SyncTransforms();
 
-            // Puerta sin malla en el sitio de la pintada, para llamar (PuertaLlamable la busca por nombre).
-            lb = LimitesLocalesEn(m, casa);
+            var l0 = LimitesLocalesEn(puestosAqui[0], casa);
             var hoja = new GameObject("Puerta").transform;
             hoja.SetParent(casa, false);
-            hoja.localPosition = new Vector3(lb.min.x + puerta * lb.size.x, 1.05f, lb.min.z + 0.05f);
-            var col = hoja.gameObject.AddComponent<BoxCollider>();
-            col.size = new Vector3(1.1f, 2.1f, 0.3f);
+            hoja.localPosition = new Vector3(l0.min.x + modelos[0].puerta * l0.size.x, 1.05f, l0.min.z + 0.05f);
+            hoja.gameObject.AddComponent<BoxCollider>().size = new Vector3(1.1f, 2.1f, 0.3f);
             // El nombre de la raíz no cambia: el id de la puerta («<fila>.<casa>») tiene que seguir siendo el mismo.
             return true;
         }
@@ -170,48 +233,49 @@ namespace TheFog.EditorTools.Valdara
         // ------------------------------------------------------------------ Pisos
 
         /// <summary>
-        /// Un bloque de pisos al fondo de la fila (lo más lejos de la plaza): junta las últimas casas (o corrales) hasta tener sitio, las vacía y pone
-        /// el bloque en la primera, que pasa a llamarse «Casa N (pisos)». Las demás raíces se borran.
+        /// Un bloque de pisos en la fila, en el tramo empedrado: junta casas seguidas desde la casa reservada (la primera
+        /// habitada) hacia el fondo, hasta tener sitio, las vacía y pone el bloque en la primera, que pasa a llamarse
+        /// «Casa N (pisos)». Las demás raíces se borran. No se va al final de la fila porque ahí se acaba el empedrado.
         /// </summary>
         static void Pisos(Transform pueblo, string fila, string nombre)
         {
             var f = pueblo.Find(fila);
             var ruta = RutaTripo(nombre);
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(ruta);
-            if (f == null || prefab == null) { if (prefab == null) faltan.Add("bloque de pisos " + nombre + " (" + ruta + ")"); return; }
+            if (prefab == null) { faltan.Add("bloque de pisos " + nombre + " (" + ruta + ")"); return; }
+            if (f == null) return;
             var prueba = UnityEngine.Object.Instantiate(prefab);
             float anchoModelo = LimitesLocales(prueba).size.x;
             UnityEngine.Object.DestroyImmediate(prueba);
 
-            var hijos = f.Cast<Transform>().ToList();
-            Transform reservada = hijos.FirstOrDefault(c => c.name.StartsWith("Casa ") && !c.name.Contains("abandonada") && c.Find("Puerta") != null);
-            // Desde el fondo de la fila (lo más lejos de la plaza) hacia la plaza, hasta la casa reservada.
+            // De la plaza hacia el fondo.
             var plaza = new Vector3(EntornoLayout.Plaza.x, 0f, EntornoLayout.Plaza.y);
-            hijos = hijos.OrderByDescending(c => Vector3.Distance(new Vector3(c.position.x, 0f, c.position.z), plaza)).ToList();
+            var hijos = f.Cast<Transform>().OrderBy(c => Vector3.Distance(new Vector3(c.position.x, 0f, c.position.z), plaza)).ToList();
+            int r = hijos.FindIndex(c => c.name.StartsWith("Casa ") && !c.name.Contains("abandonada") && c.Find("Puerta") != null);
+            var eje = f.childCount > 0 ? f.GetChild(0).right : Vector3.right;   // a lo largo de la fila (X local de las raíces)
             var tomadas = new List<Transform>();
             float desde = float.MaxValue, hasta = float.MinValue;
-            var eje = f.childCount > 0 ? f.GetChild(0).right : Vector3.right;   // a lo largo de la fila (X local de las raíces)
-            for (int i = 0; i < hijos.Count; i++)
+            // Se deja una casa de piezas entre la reservada y el bloque, y se para antes de los últimos 6 m de la calle.
+            for (int i = r + 2; i < hijos.Count; i++)
             {
                 var c = hijos[i];
-                if (c == reservada) break;
                 var b = LimitesMundo(c.gameObject);
                 float p0 = Vector3.Dot(b.min, eje), p1 = Vector3.Dot(b.max, eje);
                 tomadas.Add(c);
                 desde = Mathf.Min(desde, Mathf.Min(p0, p1)); hasta = Mathf.Max(hasta, Mathf.Max(p0, p1));
-                if (hasta - desde >= anchoModelo * 0.9f) break;
+                if (hasta - desde >= anchoModelo * 0.95f) break;
             }
             float hueco = hasta - desde;
-            if (tomadas.Count == 0 || hueco < anchoModelo * 0.85f) { Debug.LogWarning("[Valdara] No hay sitio para «" + nombre + "» en " + fila + "."); return; }
+            if (tomadas.Count == 0 || hueco < anchoModelo * 0.8f) { Debug.LogWarning("[Valdara] No hay sitio para «" + nombre + "» en " + fila + "."); return; }
 
-            // La raíz que se queda: la primera tomada (la del fondo), movida al centro del hueco.
             var raiz = tomadas[0];
             var centro = raiz.position + eje * ((desde + hasta) / 2f - Vector3.Dot(raiz.position, eje));
             foreach (var c in tomadas.Skip(1)) UnityEngine.Object.DestroyImmediate(c.gameObject);
             raiz.position = new Vector3(centro.x, raiz.position.y, centro.z);
             raiz.name = "Casa " + (f.childCount + 1) + " (pisos)";   // número nuevo: no repite el de ninguna casa de la fila
             float escala = Mathf.Min(1f, hueco / anchoModelo);
-            if (CambiarPorModelo(raiz, nombre, escala, 0.5f)) puestos.Add("bloque de pisos " + nombre + " al fondo de " + fila + " (propuesta)");
+            if (CambiarPorModelos(raiz, new List<CasaTripo> { new CasaTripo(nombre, 0.5f) }, escala))
+                puestos.Add("bloque de pisos " + nombre + " en " + fila + " (propuesta)");
         }
 
         // ------------------------------------------------------------------ Coches, bancos, farolas
@@ -263,11 +327,18 @@ namespace TheFog.EditorTools.Valdara
 
         /// <summary>
         /// Farolas de forja por las calles, una cada ~16 m, alternando acera, con el brazo hacia el centro de la calle.
+        /// Ninguna delante de una puerta (ni de piezas ni de modelo): si cae a menos de 2 m de una, se corre por la acera.
         /// Sin luz: con el apagón no hace falta; si Apagon = false, se les pone una luz como a las de la plaza.
         /// </summary>
         static void FarolasDeCalle(Transform g)
         {
             if (AssetDatabase.LoadAssetAtPath<GameObject>(RutaTripo("farola_calle")) == null) { faltan.Add("farola de calle (" + RutaTripo("farola_calle") + ")"); return; }
+            var pueblo = GameObject.Find("PUEBLO DE VALDARA");
+            var puertas = pueblo != null
+                ? pueblo.GetComponentsInChildren<Transform>(true).Where(t => t.name == "Puerta" || t.name == "PuertaCristal" || t.name == "Porton").Select(t => new Vector2(t.position.x, t.position.z)).ToList()
+                : new List<Vector2>();
+            bool LibreDePuertas(Vector2 p) => puertas.All(q => Vector2.Distance(p, q) > 2.2f);
+
             float acera = EntornoLayout.CalleMedia - 0.6f;
             int n = 0, k = 0;
             foreach (var calle in EntornoLayout.Calles)
@@ -278,14 +349,22 @@ namespace TheFog.EditorTools.Valdara
                 for (float s = 5f; s < len - 3f; s += 16f, k++)
                 {
                     float lado = (k % 2 == 0) ? 1f : -1f;
-                    var p = a + dir * s + normal * (lado * acera);
+                    // Se prueba en el sitio y, si hay una puerta cerca, corriéndola por la acera hasta 4 m a cada lado.
+                    Vector2? sitio = null;
+                    foreach (var corrimiento in new[] { 0f, 1.5f, -1.5f, 3f, -3f, 4f, -4f })
+                    {
+                        var q = a + dir * Mathf.Clamp(s + corrimiento, 2f, len - 2f) + normal * (lado * acera);
+                        if (LibreDePuertas(q)) { sitio = q; break; }
+                    }
+                    if (!sitio.HasValue) continue;
+                    var p = sitio.Value;
                     var brazo = new Vector3(-normal.x * lado, 0f, -normal.y * lado);   // hacia el eje de la calle
                     // El brazo sale hacia la derecha del modelo visto de frente: frente = up × brazo.
                     var frente = Vector3.Cross(Vector3.up, brazo);
                     float yaw = Mathf.Atan2(frente.x, frente.z) * Mathf.Rad2Deg;
                     var f = Modelo(RutaTripo("farola_calle"), g, "Farola de calle", Suelo(p), yaw + GiroFachada + 180f, 0f, true);
                     if (f == null) continue;
-                    if (Choca(f)) { UnityEngine.Object.DestroyImmediate(f); continue; }   // contra una fachada o un portal: se quita
+                    if (Choca(f)) { UnityEngine.Object.DestroyImmediate(f); continue; }   // contra una fachada, un coche o un escalón: se quita
                     n++;
                     if (!Apagon)
                     {
@@ -302,37 +381,89 @@ namespace TheFog.EditorTools.Valdara
 
         // ------------------------------------------------------------------ Carretera
 
+        const string RutaCarretera = "Assets/Models/Retro/Valdara/carretera/carretera_corregida.glb";   // de Jose, ya en metros (no es de Tripo)
+        /// <summary>Largo útil de cada tramo: el modelo mide 24 m; se solapan 1,5 m para que no se vea la junta en las curvas.</summary>
+        const float PasoCarretera = 22.5f;
+        /// <summary>Altura del asfalto sobre la base del modelo (base a 0; asfalto a 0,15 m; bordillos a 0,30 m).</summary>
+        const float AsfaltoSobreBase = 0.15f;
+
         /// <summary>
-        /// La carretera del puerto (lore 4.1): entra por el norte y muere en la calle Real. Tramos de 24 m de la
-        /// «carretera corregida» de Jose, desde la boca de la calle Real hacia el norte, inclinados con el terreno.
+        /// La carretera por la que llega la furgoneta: sigue el camino de tierra que entra en la calle Real
+        /// (EntornoLayout.Senderos[1], de la calle hacia la casa de Daniel) durante tres tramos y luego sigue la pista.
+        /// Cada tramo va con el rumbo del camino, inclinado con la pendiente y el peralte del terreno, y subido lo justo
+        /// para que el asfalto no quede por debajo del terreno en ningún punto.
         /// </summary>
         static void Carretera(Transform g)
         {
-            const string ruta = "Assets/Models/Retro/Valdara/carretera/carretera_corregida.glb";   // de Jose, ya en metros (no es de Tripo)
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(ruta) == null) { faltan.Add("carretera (" + ruta + ")"); return; }
-            // Puntos del eje: de la calle Real (0, -107) hacia el puerto, por el lado de la gasolinera (11, -96).
-            var eje = new[] { new Vector2(0f, -107f), new Vector2(3.5f, -84f), new Vector2(9f, -61f) };
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(RutaCarretera) == null) { faltan.Add("carretera (" + RutaCarretera + ")"); return; }
+            // El camino, empezando por la calle Real (sentido contrario al de EntornoLayout).
+            var camino = EntornoLayout.Senderos[1].Reverse().ToList();
+            const int Tramos = 3;
             int n = 0;
-            for (int i = 0; i + 1 < eje.Length; i++)
+            for (int i = 0; i < Tramos; i++)
             {
-                var a = eje[i]; var b = eje[i + 1];
-                var c = (a + b) / 2f; var d = b - a;
+                float s0 = i * PasoCarretera, s1 = s0 + 24f;
+                var a = PuntoDelCamino(camino, s0); var b = PuntoDelCamino(camino, s1);
+                if ((b - a).sqrMagnitude < 1f) break;
+                var c = (a + b) / 2f; var d = (b - a).normalized;
                 float yaw = Mathf.Atan2(d.x, d.y) * Mathf.Rad2Deg;
-                var t = Modelo(ruta, g, "Carretera " + (i + 1), Suelo(c), yaw - 90f, 0f, false);
+                var lado = new Vector2(d.y, -d.x);   // derecha según se avanza
+                // Pendiente (entre los extremos) y peralte (entre los dos bordes, en el centro).
+                float pend = Mathf.Atan2(Suelo(b).y - Suelo(a).y, Vector2.Distance(a, b)) * Mathf.Rad2Deg;
+                float per = Mathf.Atan2(Suelo(c + lado * 4.2f).y - Suelo(c - lado * 4.2f).y, 8.4f) * Mathf.Rad2Deg;
+                var t = Modelo(RutaCarretera, g, "Carretera " + (i + 1), Suelo(c), 0f, 0f, false);
                 if (t == null) continue;
-                // El modelo es largo en X (24 m × 8,4 m × 0,3 m): Y(-90) lleva su X al norte, luego se inclina con la
-                // pendiente entre los extremos del tramo y se gira hacia el siguiente punto.
-                float pend = Mathf.Atan2(Suelo(b).y - Suelo(a).y, d.magnitude) * Mathf.Rad2Deg;
-                t.transform.rotation = Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(-pend, 0f, 0f) * Quaternion.Euler(0f, -90f, 0f);
-                // El firme 4 cm por encima del terreno en el centro del tramo (Daniel aparece encima, a 10 cm del suelo).
+                // El modelo es largo en su X: Y(-90) lleva su X hacia +Z (el rumbo), X(-pend) la sube con la cuesta y
+                // Z(per) levanta el borde derecho si el terreno sube por ese lado.
+                t.transform.rotation = Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(-pend, 0f, per) * Quaternion.Euler(0f, -90f, 0f) * t.transform.rotation;
                 Physics.SyncTransforms();
-                var bb = LimitesMundo(t);
-                t.transform.position += Vector3.up * (Suelo(c).y + 0.04f - 0.15f - bb.center.y);
+                // Base del modelo en el plano del tramo; se sube lo que haga falta para que el asfalto quede 3 cm por encima
+                // del terreno en 15 puntos (5 a lo largo × 3 a lo ancho).
+                var arriba = t.transform.up; var origen = t.transform.position;
+                float subir = float.MinValue;
+                for (int u = 0; u <= 4; u++)
+                    for (int v = -1; v <= 1; v++)
+                    {
+                        var q = Vector2.Lerp(a, b, u / 4f) + lado * (v * 2.3f);
+                        var enPlano = new Vector3(q.x, 0f, q.y);
+                        // Altura del plano de la base en ese punto (plano que pasa por origen con normal «arriba»).
+                        float yPlano = origen.y - (arriba.x * (enPlano.x - origen.x) + arriba.z * (enPlano.z - origen.z)) / Mathf.Max(arriba.y, 0.2f);
+                        subir = Mathf.Max(subir, Suelo(q).y + 0.03f - (yPlano + AsfaltoSobreBase));
+                    }
+                t.transform.position += Vector3.up * subir;
                 foreach (var mf in t.GetComponentsInChildren<MeshFilter>())
                     if (mf.sharedMesh != null && mf.GetComponent<Collider>() == null) mf.gameObject.AddComponent<MeshCollider>().sharedMesh = mf.sharedMesh;
+                foreach (var tr in t.GetComponentsInChildren<Transform>(true)) tr.gameObject.isStatic = true;
                 n++;
             }
-            if (n > 0) puestos.Add("carretera de entrada (" + n + " tramos)");
+            Physics.SyncTransforms();
+            if (n > 0) puestos.Add("carretera de entrada sobre el camino de tierra (" + n + " tramos)");
+        }
+
+        /// <summary>Punto del camino a s metros de su principio (más allá del final, sigue en línea recta).</summary>
+        static Vector2 PuntoDelCamino(List<Vector2> camino, float s)
+        {
+            for (int i = 0; i + 1 < camino.Count; i++)
+            {
+                float l = Vector2.Distance(camino[i], camino[i + 1]);
+                if (s <= l || i + 2 == camino.Count) return camino[i] + (camino[i + 1] - camino[i]).normalized * s;
+                s -= l;
+            }
+            return camino[camino.Count - 1];
+        }
+
+        /// <summary>El suelo donde se pisa: el terreno o, si pasa por ahí, la carretera (para la furgoneta y Daniel).</summary>
+        static Vector3 SueloFirme(Vector2 xz)
+        {
+            var p = Suelo(xz);
+            Physics.SyncTransforms();
+            foreach (var h in Physics.RaycastAll(p + Vector3.up * 20f, Vector3.down, 40f, ~0, QueryTriggerInteraction.Ignore))
+            {
+                var t = h.transform;
+                while (t != null && !t.name.StartsWith("Carretera")) t = t.parent;
+                if (t != null && h.point.y > p.y) p.y = h.point.y;
+            }
+            return p;
         }
     }
 }
