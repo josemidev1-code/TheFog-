@@ -23,7 +23,7 @@ namespace TheFog.EditorTools.Valdara
     /// Semilla fija (1987, System.Random propio): mismo resultado cada vez. Rehace la escena entera.
     /// Norma de Josemi: nada de cubos ni primitivas haciendo de objetos. Los límites del pueblo son colliders sin malla.
     /// </summary>
-    public static class ValdaraBuilder
+    public static partial class ValdaraBuilder
     {
         public const string ScenePath = "Assets/Scenes/Valdara.unity";
         const string TorrePath = "Assets/Scenes/TorreDaniel.unity";
@@ -126,6 +126,8 @@ namespace TheFog.EditorTools.Valdara
 
             rng = new System.Random(Semilla);
             var vida = new GameObject("VALDARA VIDA").transform;
+            Physics.SyncTransforms();
+            CosasDeTripo(pueblo.transform, vida);   // casas, pisos, coches y mobiliario de Tripo (ValdaraBuilder.Tripo.cs)
             Physics.SyncTransforms();
             Farolas(pueblo.transform);
             if (Apagon) ApagarPueblo(pueblo.transform);
