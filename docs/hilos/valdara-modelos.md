@@ -84,6 +84,22 @@ Prueba de 4b427df en el PC: compila y la comprobación de Valdara pasa. **Esta t
 - **Fachada del cuartel:** usa el mismo código y el mismo giro que el resto de casas de Tripo, que ya dan a la calle.
   Falta verlo de frente en una captura desde la calle de abajo.
 
+### Quinta tanda (12/12): el suelo seguía pareciendo arena
+Prueba de b43002c: compila, las cinco capas se crean, la carretera queda limpia y el cuartel da a la calle de abajo.
+Pero desde arriba el suelo nuevo se veía como un cuadrado de bordes rectos, y más allá de los árboles seguía la «arena».
+**Escrito, sin compilar ni probar.**
+- **Por qué:** todas las texturas de suelo del proyecto son de tierra clara y seca (también la del suelo del bosque),
+  así que pintar con ellas no quitaba el aspecto de desierto. No se ha descargado nada: `tools/valdara_suelos.py` saca
+  cuatro texturas de color de las que ya hay (CC0), graduadas a hojarasca oscura, prado verde apagado, barro y camino
+  gris, en `Assets/Art/Retro/Suelo/Valdara/`. Las normales son las originales.
+- **Sin bordes rectos:** la tierra pisada sale de la distancia a las calles y el prado de la distancia al pueblo, las
+  dos con ruido. El prado se pierde en el monte entre 25 y 60 m. La hojarasca oscura cubre todo el terreno, también
+  más allá de los árboles.
+- **Casas negras en la vista aérea desde el norte:** en la captura `01_suelo_aereo.png` las que salen negras son las
+  casas de piezas de PuebloBuilder y algunas rocas del kit. Los modelos de Tripo (los marrones) se ven bien. No parece
+  un fallo de las normales de los modelos de Tripo. Falta mirar en Unity qué luz y qué material tienen esas piezas
+  desde ese lado. No se ha cambiado nada por esto.
+
 ## Estado de la primera tanda (antes de la prueba)
 - **Modelos preparados (comprobado aquí):** se prepararon con Blender (bpy 5.3) en la nube. Se renderizaron antes y
   después para comprobar la forma, el tamaño y el color.
