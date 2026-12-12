@@ -37,11 +37,23 @@ namespace TheFog.EditorTools.Valdara
             ocupadoAmb.Clear(); troncosAmb.Clear();
             Physics.SyncTransforms();
             Plantas(pueblo);
-            // Lo que ya hay en el monte copiado de la torre: no se planta encima.
+            // Lo que ya hay en el monte copiado de la torre: no se planta encima. Y lo que ese monte tenga pegado a la
+            // carretera (allí solo había un sendero de 1 m) se quita: un pino quedaba en el mismo bordillo (prueba del 12/12).
             var entorno = GameObject.Find("ENTORNO TRIPO");
             if (entorno != null)
+            {
+                var monte = entorno.transform.Find("Monte");
+                int quitados = 0;
+                if (monte != null)
+                    for (int i = monte.childCount - 1; i >= 0; i--)
+                    {
+                        var t = monte.GetChild(i);
+                        if (DistanciaACarretera(new Vector2(t.position.x, t.position.z)) < MargenCarretera) { UnityEngine.Object.DestroyImmediate(t.gameObject); quitados++; }
+                    }
+                if (quitados > 0) Debug.Log("[Valdara] Quitados " + quitados + " árboles, rocas o matas del monte de la torre que pisaban la carretera.");
                 foreach (Transform grupo in entorno.transform)
                     foreach (Transform t in grupo) ocupadoAmb.Add(new Vector3(t.position.x, t.position.z, 2.5f));
+            }
 
             var raiz = new GameObject("AMBIENTE DE VALDARA").transform;
             int arboles = Monte(Grupo(raiz, "Monte"));
@@ -98,6 +110,19 @@ namespace TheFog.EditorTools.Valdara
 
         /// <summary>Distancia a los caminos y a la carretera (el camino de la casa de Daniel lleva la carretera encima).</summary>
         static float DistanciaACaminos(Vector2 p) => Mathf.Min(EntornoLayout.SenderoDistance(p), EntornoLayout.CalleDistance(p));
+
+        /// <summary>La carretera mide 4,2 m a cada lado del eje; un árbol necesita además sitio para la copa.</summary>
+        const float MargenCarretera = 9.5f;
+
+        /// <summary>Distancia al eje del tramo asfaltado (los tres tramos de Carretera(), ~70 m desde la calle Real).</summary>
+        static float DistanciaACarretera(Vector2 p)
+        {
+            var camino = EntornoLayout.Senderos[1].Reverse().ToList();
+            float d = float.MaxValue;
+            for (float s = 0f; s < 70f; s += 4f)
+                d = Mathf.Min(d, EntornoLayout.SegmentDistance(p, PuntoDelCamino(camino, s), PuntoDelCamino(camino, s + 4f)));
+            return d;
+        }
 
         static List<GameObject> KitAmb(params string[] nombres)
         {
@@ -188,7 +213,7 @@ namespace TheFog.EditorTools.Valdara
                 float d = EntornoLayout.PuebloDistance(p);
                 float densidad = d < 7f ? 0f : Mathf.Lerp(0.18f, 0.8f, Suave(10f, 30f, d));
                 if (tirada > densidad) continue;
-                if (DistanciaACaminos(p) < 6.5f || EnEdificio(p, 4f) || !LibreAmb(p, 2.4f)) continue;
+                if (DistanciaACaminos(p) < 6.5f || DistanciaACarretera(p) < MargenCarretera || EnEdificio(p, 4f) || !LibreAmb(p, 2.4f)) continue;
                 if (Vector2.Distance(p, Llegada) < 12f || Vector2.Distance(p, new Vector2(11f, -96f)) < 9f) continue;   // furgoneta y gasolinera
                 float pinar = Suave(0.38f, 0.55f, Mathf.PerlinNoise(p.x * 0.011f + 201f, p.y * 0.011f + 47f));
                 bool esPino = tipo < Mathf.Lerp(0.2f, 0.9f, pinar);
@@ -260,7 +285,7 @@ namespace TheFog.EditorTools.Valdara
                 {
                     var p = P + new Vector2(AzarA(-RadioMonte, RadioMonte), AzarA(-RadioMonte, RadioMonte));
                     float d = EntornoLayout.PuebloDistance(p);
-                    if (d >= dMin && d <= dMax && DistanciaACaminos(p) > 4.5f && !EnEdificio(p, 1f)) return p;
+                    if (d >= dMin && d <= dMax && DistanciaACaminos(p) > 4.5f && DistanciaACarretera(p) > 5.2f && !EnEdificio(p, 1f)) return p;
                 }
                 return new Vector2(float.NaN, float.NaN);
             }

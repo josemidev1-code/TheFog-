@@ -68,7 +68,21 @@ ambientar el pueblo: árboles, fuentes, parques, carreteras, bosque, vegetación
 **Qué mirar en Unity (tercera tanda):** cuántas casas salen («Puesto:» en la consola), que el monte no tape caminos,
 la carretera ni la furgoneta, que no haya hierba dentro de las casas ni en mitad de la calle, que los corrales no
 pisen casas, el cuartel en la calle de abajo y el rendimiento (unos 500 árboles más, con LOD que los quita de lejos).
-El terreno de Valdara sigue con la textura de tierra de TorreDaniel: es un asset compartido y no se ha tocado.
+(El suelo se cambia en la cuarta tanda.)
+
+### Cuarta tanda (12/12): suelo de Valdara y pino en la carretera
+Prueba de 4b427df en el PC: compila y la comprobación de Valdara pasa. **Esta tanda está escrita, sin compilar ni probar.**
+- **Suelo** (`ValdaraBuilder.Suelo.cs`): la escena usaba el terreno de TorreDaniel, con su tierra seca anaranjada.
+  Ahora Valdara tiene su propio `SueloValdara.asset`: el mismo relieve (se copian las alturas, así que no se mueve
+  nada), pintado con texturas que ya estaban en el proyecto. Hojarasca oscura en el monte, prado alrededor del pueblo,
+  tierra pisada con manchas de hierba en patios y corrales, y el mismo empedrado y los mismos caminos.
+  `SueloDaniel.asset` no se toca. Unity creará cinco capas `Valdara_*.terrainlayer` y el asset al construir: hay que
+  subirlos con sus `.meta`.
+- **Pino en el borde de la carretera:** el monte copiado de la torre respetaba un sendero de 1 m, no una carretera de
+  8,4 m. Ahora se quita lo que ese monte tenga a menos de 9,5 m del eje del asfalto, y el monte nuevo guarda la misma
+  distancia. Los árboles del paseo siguen a 6,8 m del eje, a propósito.
+- **Fachada del cuartel:** usa el mismo código y el mismo giro que el resto de casas de Tripo, que ya dan a la calle.
+  Falta verlo de frente en una captura desde la calle de abajo.
 
 ## Estado de la primera tanda (antes de la prueba)
 - **Modelos preparados (comprobado aquí):** se prepararon con Blender (bpy 5.3) en la nube. Se renderizaron antes y
@@ -174,7 +188,8 @@ TorreDaniel y el bosque no cambian.
 - La farola de Tripo es de forja, como la de Josemi. Sigue faltando la farola de sodio de los 80.
 
 ## Archivos
-- Nuevos: `Assets/Editor/Valdara/ValdaraBuilder.Tripo.cs`, `Assets/Editor/Valdara/ValdaraBuilder.Ambiente.cs`, `Assets/Models/Retro/Tripo/Valdara/**` (19 modelos),
+- Nuevos: `Assets/Editor/Valdara/ValdaraBuilder.Tripo.cs`, `Assets/Editor/Valdara/ValdaraBuilder.Ambiente.cs`,
+  `Assets/Editor/Valdara/ValdaraBuilder.Suelo.cs`, `Assets/Models/Retro/Tripo/Valdara/**` (19 modelos),
   `Assets/Models/Retro/Valdara/carretera/carretera_corregida.glb`, `tools/valdara_preparar.py`,
   `tools/valdara_texturas.py`, `tools/valdara_preparar_tanda.sh`, este informe.
 - Cambiados: `Assets/Editor/Valdara/ValdaraBuilder.cs` (`partial`, la llamada, `Modelo()` conserva el giro y la escala

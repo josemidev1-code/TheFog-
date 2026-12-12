@@ -119,6 +119,8 @@ namespace TheFog.EditorTools.Valdara
                 terrain = UnityEngine.Object.FindAnyObjectByType<Terrain>();
             }
 
+            SueloDeValdara();   // mismo relieve, pintado de monte, prado y tierra en vez de la tierra seca de la torre (ValdaraBuilder.Suelo.cs)
+
             // El pueblo, tal cual lo hace PuebloBuilder (misma semilla, mismo resultado que en TorreDaniel).
             PuebloBuilder.Build();
             var pueblo = GameObject.Find("PUEBLO DE VALDARA");
