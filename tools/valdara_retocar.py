@@ -17,6 +17,7 @@ import sys
 
 import bmesh
 import bpy
+import numpy as np
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 carpeta, name, corte = os.path.abspath(argv[0]), argv[1], float(argv[2])
@@ -76,8 +77,13 @@ def mat_destino(nombre, imagen):
     return m
 
 
+# Se hornea en una imagen aparte, toda de un color que no existe en la casa, para saber después qué píxeles ha
+# pintado el horneado y cuáles no (y copiar solo los pintados sobre la textura de color).
+MARCA = (1.0, 0.0, 1.0, 1.0)
+horneado = bpy.data.images.new("horneado", img.size[0], img.size[1], alpha=False)
+horneado.pixels = list(MARCA) * (img.size[0] * img.size[1])
 me.materials.clear()
-me.materials.append(mat_destino("trasera", img))
+me.materials.append(mat_destino("trasera", horneado))
 me.materials.append(mat_destino("tirar", tirar))
 traseras = 0
 for p in me.polygons:
@@ -91,8 +97,11 @@ sc.cycles.samples = 1
 bake = sc.render.bake
 bake.use_selected_to_active = True
 bake.use_pass_direct = False; bake.use_pass_indirect = False; bake.use_pass_color = True
-bake.margin = 0          # el atlas de Tripo ya trae relleno entre islas; con margen se mancharía el muro de debajo
-bake.use_clear = False   # donde el rayo no encuentra fachada (por debajo del corte) se queda el muro que había
+# Margen: el muro de atrás está repartido en varias islas de UV. Sin margen, los píxeles del borde de cada isla se
+# quedaban con el color viejo del muro y salían rayas claras cruzando las ventanas por las costuras.
+bake.margin = 4
+bake.margin_type = "EXTEND"
+bake.use_clear = False   # la imagen tiene que conservar la marca donde no se pinta
 bake.cage_extrusion = 0.5
 bake.max_ray_distance = 1.0
 bpy.ops.object.select_all(action="DESELECT")
@@ -100,6 +109,14 @@ espejo.select_set(True); obj.select_set(True)
 bpy.context.view_layer.objects.active = obj
 bpy.ops.object.bake(type="DIFFUSE")
 
+# Solo lo pintado pasa a la textura: donde el rayo no encontró fachada (por debajo del corte) se queda el muro.
+w, h = img.size
+nuevo = np.array(horneado.pixels[:], dtype=np.float32).reshape(h, w, 4)
+viejo = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, -1)
+pintado = np.abs(nuevo[..., :3] - np.array(MARCA[:3], dtype=np.float32)).max(-1) > 0.02
+viejo[..., :3][pintado] = nuevo[..., :3][pintado]
+img.pixels = viejo.ravel()
+print(f"VALDARA_RETOCAR {name}: {int(pintado.sum())} pixeles pintados de {w * h}")
 img.filepath_raw = os.path.join(carpeta, name + "_Grande_Color.png")
 img.file_format = "PNG"
 img.save()

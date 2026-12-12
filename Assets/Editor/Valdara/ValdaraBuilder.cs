@@ -130,6 +130,7 @@ namespace TheFog.EditorTools.Valdara
             var vida = new GameObject("VALDARA VIDA").transform;
             Physics.SyncTransforms();
             CosasDeTripo(pueblo.transform, vida);   // casas, pisos, coches y mobiliario de Tripo (ValdaraBuilder.Tripo.cs)
+            PlazaDeCodex(pueblo.transform, vida);   // fuente, ayuntamiento, portada y campanas de Codex (ValdaraBuilder.Plaza.cs)
             Physics.SyncTransforms();
             Farolas(pueblo.transform);
             if (Apagon) ApagarPueblo(pueblo.transform);
