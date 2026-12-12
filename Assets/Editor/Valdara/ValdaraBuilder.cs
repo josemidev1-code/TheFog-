@@ -23,7 +23,7 @@ namespace TheFog.EditorTools.Valdara
     /// Semilla fija (1987, System.Random propio): mismo resultado cada vez. Rehace la escena entera.
     /// Norma de Josemi: nada de cubos ni primitivas haciendo de objetos. Los límites del pueblo son colliders sin malla.
     /// </summary>
-    public static class ValdaraBuilder
+    public static partial class ValdaraBuilder
     {
         public const string ScenePath = "Assets/Scenes/Valdara.unity";
         const string TorrePath = "Assets/Scenes/TorreDaniel.unity";
@@ -119,6 +119,8 @@ namespace TheFog.EditorTools.Valdara
                 terrain = UnityEngine.Object.FindAnyObjectByType<Terrain>();
             }
 
+            SueloDeValdara();   // mismo relieve, pintado de monte, prado y tierra en vez de la tierra seca de la torre (ValdaraBuilder.Suelo.cs)
+
             // El pueblo, tal cual lo hace PuebloBuilder (misma semilla, mismo resultado que en TorreDaniel).
             PuebloBuilder.Build();
             var pueblo = GameObject.Find("PUEBLO DE VALDARA");
@@ -126,6 +128,9 @@ namespace TheFog.EditorTools.Valdara
 
             rng = new System.Random(Semilla);
             var vida = new GameObject("VALDARA VIDA").transform;
+            Physics.SyncTransforms();
+            CosasDeTripo(pueblo.transform, vida);   // casas, pisos, coches y mobiliario de Tripo (ValdaraBuilder.Tripo.cs)
+            PlazaDeCodex(pueblo.transform, vida);   // fuente, ayuntamiento, portada y campanas de Codex (ValdaraBuilder.Plaza.cs)
             Physics.SyncTransforms();
             Farolas(pueblo.transform);
             if (Apagon) ApagarPueblo(pueblo.transform);
@@ -135,6 +140,7 @@ namespace TheFog.EditorTools.Valdara
             Bar(pueblo.transform, Grupo(vida, "Bar"));
             Vehiculos(Grupo(vida, "Vehiculos aparcados"));
             ZonaAcordonada(Grupo(vida, "Zona acordonada"));
+            Ambiente(pueblo.transform);   // monte, paseo, hierba, corrales (ValdaraBuilder.Ambiente.cs)
             faltan.Add("ropa tendida (no hay modelo de tendedero ni de ropa en el proyecto)");
             faltan.Add("bicicleta tirada en la calle (no hay modelo)");
             var puertas = Puertas(pueblo.transform);
@@ -171,7 +177,7 @@ namespace TheFog.EditorTools.Valdara
         static void CopiarDeTorre(Scene dst)
         {
             var src = EditorSceneManager.OpenScene(TorrePath, OpenSceneMode.Additive);
-            foreach (var name in new[] { "TERRENO", "AMBIENTE", "Daniel", "SISTEMAS" })
+            foreach (var name in new[] { "TERRENO", "AMBIENTE", "Daniel", "SISTEMAS", "ENTORNO TRIPO" })   // ENTORNO TRIPO: el monte y los postes que se ven desde la torre
             {
                 var go = src.GetRootGameObjects().FirstOrDefault(g => g.name == name);
                 if (go == null) { Debug.LogWarning("[Valdara] TorreDaniel no tiene " + name); continue; }
@@ -210,7 +216,7 @@ namespace TheFog.EditorTools.Valdara
         {
             var daniel = GameObject.Find("Daniel");
             if (daniel == null) { Debug.LogError("[Valdara] No hay Daniel en la escena."); return; }
-            var p = Suelo(InicioDaniel); p.y += 0.1f;   // la raíz de Daniel está a la altura de los pies
+            var p = SueloFirme(InicioDaniel); p.y += 0.1f;   // la raíz de Daniel está a la altura de los pies (sobre la carretera si la hay)
             var mira = MiraDaniel - InicioDaniel;
             daniel.transform.SetPositionAndRotation(p, Quaternion.Euler(0f, Mathf.Atan2(mira.x, mira.y) * Mathf.Rad2Deg, 0f));
             var cc = daniel.GetComponent<CharacterController>();
@@ -250,7 +256,7 @@ namespace TheFog.EditorTools.Valdara
             // La furgoneta que trae a Daniel, parada en el camino, de cara al pueblo.
             var dir = new Vector2(0f, -110f) - Llegada;
             float yaw = Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg;
-            var furgo = Modelo(MFurgoneta, g, "Furgoneta", Suelo(Llegada), yaw, 0f, true);
+            var furgo = Modelo(MFurgoneta, g, "Furgoneta", SueloFirme(Llegada), yaw, 0f, true);   // sobre la carretera si la hay
             if (furgo != null) puestos.Add("furgoneta (Coche.fbx del kit del bosque) a la entrada");
             // Cartel de entrada al pueblo, a la izquierda del camino según se llega.
             var cartel = Modelo(MCartel, g, "Cartel de entrada", Suelo(new Vector2(-8.2f, -104.5f)), 15f, 2.2f, true);
@@ -800,12 +806,17 @@ namespace TheFog.EditorTools.Valdara
             var go = PrefabUtility.InstantiatePrefab(prefab, padre) as GameObject;
             if (go == null) go = UnityEngine.Object.Instantiate(prefab, padre);
             go.name = nombre;
-            go.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, yaw, 0f));
-            go.transform.localScale = Vector3.one;
+            // glTFast, con un solo nodo raíz, deja el giro y la escala de ese nodo en la raíz del prefab (la farola y el
+            // cartel de Josemi vienen de Blender con +90° en X para ponerlos de pie). Pisarlos los tumbaba: se conservan.
+            bool gltf = ruta.EndsWith(".glb", System.StringComparison.OrdinalIgnoreCase) || ruta.EndsWith(".gltf", System.StringComparison.OrdinalIgnoreCase);
+            var giroPrefab = gltf ? prefab.transform.localRotation : Quaternion.identity;
+            var escalaPrefab = gltf ? prefab.transform.localScale : Vector3.one;
+            go.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, yaw, 0f) * giroPrefab);
+            go.transform.localScale = escalaPrefab;
             var b = LimitesMundo(go);
             if (alto > 0f && b.size.y > 0.001f)
             {
-                go.transform.localScale = Vector3.one * (alto / b.size.y);
+                go.transform.localScale = escalaPrefab * (alto / b.size.y);
                 b = LimitesMundo(go);
             }
             go.transform.position += Vector3.up * (pos.y - b.min.y);   // apoyado en el suelo, sea donde sea su pivote

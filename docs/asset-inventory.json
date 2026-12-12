@@ -287,6 +287,17 @@
       "animations": 0,
       "extensionsRequired": [],
       "externalDependencies": []
+    },
+    {
+      "file": "Assets/Models/Retro/Valdara/carretera/carretera_corregida.glb",
+      "bytes": 1129556,
+      "sha256": "5de2621d147f302a749bdf18b5bd76c08965c27492c4e73468b0f98dae184034",
+      "meshes": 1,
+      "materials": 1,
+      "images": 1,
+      "animations": 0,
+      "extensionsRequired": [],
+      "externalDependencies": []
     }
   ]
 }
