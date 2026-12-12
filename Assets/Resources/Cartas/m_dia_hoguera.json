@@ -1,0 +1,61 @@
+{
+  "id": "m_dia_hoguera",
+  "tipo": "exterior",
+  "titulo": "La era",
+  "tipoDecision": "dilema",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3,
+    4
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "En la era arden colchones, mantas, ropa, sillas. Los de los monos blancos echan más con horcas. Un guardia mantiene a la gente lejos.\n\nUna vieja se ha colado y tira de una manta de lana que aún no ha prendido.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Ayudar a la vieja a sacarla",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo+1",
+        "medida:exposicion+1",
+        "bandera:salvo_manta"
+      ],
+      "resultado": "La sacamos entre los dos. El guardia nos grita. La vieja se aprieta la manta contra el pecho: «Era de mi Ramiro.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Llevármela del brazo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:aparto_vieja"
+      ],
+      "resultado": "No pesa nada. Llora sin ruido hasta la esquina.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Mirar desde lejos",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Uno de los monos blancos me mira dos segundos y sigue echando.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Fuego grande; voces; el crujido de los muelles.",
+  "ambiente": "La era; humo negro; los monos blancos.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_dia_hoguera. «Ramiro» enlaza con m_dia_cartel",
+  "variantes": []
+}

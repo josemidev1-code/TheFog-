@@ -1,0 +1,48 @@
+{
+  "id": "f_dia_rebato",
+  "tipo": "exterior",
+  "titulo": "A rebato",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Las campanas tocan a rebato. Rápido, desordenado, como cuando hay fuego. La gente sale a la plaza y mira a todas partes.\n\nNo hay fuego. No hay nada.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Subir a la torre de la iglesia",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:subio_rebato"
+      ],
+      "resultado": "Arriba hay un crío de doce años tocando como un loco, llorando. «Para que se vayan», dice. No sé quiénes.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Esperar en la plaza",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Paran de golpe. Nadie vuelve a casa enseguida.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Campanas a rebato.",
+  "ambiente": "La plaza llena de gente mirando al cielo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_dia_rebato",
+  "variantes": []
+}

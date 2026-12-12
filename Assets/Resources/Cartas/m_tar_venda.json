@@ -1,0 +1,61 @@
+{
+  "id": "m_tar_venda",
+  "tipo": "personaje",
+  "titulo": "Una venda tendida",
+  "tipoDecision": "confianza",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "dentro:expuesto>=1|dentro:infectado>=1"
+  ],
+  "peso": 6,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En la cuerda de detrás del cuartel, alguien de dentro ha tendido una venda lavada. Larga. Con una mancha que no se ha ido, marrón, del tamaño de una mano.\n\nNadie de dentro me ha dicho que esté herido.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Preguntar de quién es",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_venda",
+        "medida:pueblo-1"
+      ],
+      "resultado": "«Mía», dice uno demasiado rápido. «De una rozadura.» Lleva el pantalón por fuera de las botas.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Quitarla y quemarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:quemo_venda"
+      ],
+      "resultado": "Huele raro al arder. Dulce. Nadie pregunta por ella.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "No decir nada",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Por la noche la venda ya no está en la cuerda.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Viento en la cuerda.",
+  "ambiente": "Detrás del cuartel; la venda blanca con la mancha.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_tar_venda",
+  "variantes": []
+}

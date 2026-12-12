@@ -7,6 +7,7 @@
       "nombre": "Aire limpio",
       "prioridad": 1,
       "tema": "Herencia",
+      "musica": "final_bueno",
       "pregunta": "¿Se hereda la deuda además de la llave?",
       "resumen": "La purga de Manuel sale bien: el tiro invertido de los extractores y el aire caliente de la caldera de la galería 2 barren las galerías viejas durante una noche entera. La niebla se retira. Para que salga bien hacen falta tres cosas, y las tres las ha puesto el jugador: saber lo bastante (verdad ≥ 6), el cuaderno del abuelo en manos de Daniel o de Elena (la válvula buena está en la página cuarenta) y otra persona viva para las dos llaves a la vez (Elena o Fred). El precio: lo que había dentro de las galerías también se quema, y el apellido de Daniel queda unido para siempre a los extractores.",
       "alternativas": [
@@ -266,6 +267,7 @@
       "nombre": "Pueblo cerrado",
       "prioridad": 3,
       "tema": "Culpa",
+      "musica": "final_malo",
       "pregunta": "¿Qué habrías firmado tú?",
       "resumen": "Daniel entrega la torre: a Vértice (bandera torre_vertice) o al Gobierno (torre_gobierno). Los extractores siguen y Valdara queda cerrada en cuarentena. Nadie se va y nadie se salva del todo. Daniel hace lo mismo que Elena en 1979: firma lo que le ponen delante para que el mal sea menor. Si la verdad sale, la cuarentena es oficial y tiene valla; si se entierra, se llama «riesgo geológico» y tiene toque de queda.",
       "alternativas": [
@@ -507,6 +509,7 @@
       "nombre": "Los que se van",
       "prioridad": 4,
       "tema": "Comunidad",
+      "musica": "final_bueno",
       "pregunta": "¿A quién le debías la verdad: a los tuyos o al pueblo del otro lado de la sierra?",
       "resumen": "Daniel baja el seccionador de la torre (los extractores se paran) y saca al pueblo del valle a pie, de noche, por los caminos de pastores del monte, siguiendo los postes del tendido, ya sin corriente, hasta el otro lado de la sierra. La niebla los sigue sin que lo sepan. Salvar a los tuyos es llevarles el mal a otros. Lo que decide la variante es si se lo dicen a quien les abre la puerta.",
       "alternativas": [
@@ -659,7 +662,7 @@
               "texto": "Plano 3: Fred, con la manta sobre los hombros, se para a veces a mirar atrás."
             }
           ],
-          "notas": "El final más trabajado: es el que mejor abre una ampliación («la niebla ha salido de Valdara»). Dentro del juego no se marca como canon. Villar de Abajo es inventado; no usar un pueblo real. Nada de vehículos: todo a pie, por los caminos de pastores y siguiendo los postes del tendido (eco invertido de las luces del sendero que se encendían poste a poste la primera noche). La Virgen envuelta en una manta y la mentira repetida («un escape de gas») son la herencia del «grisú» de 1979: el pueblo entero hace ahora lo que hizo Elena. Los dos golpes del último plano son los de Fred en la primera noche: ahora son los de Valdara en la puerta de otros."
+          "notas": "El final más trabajado: es el que mejor abre una ampliación («la niebla ha salido de Valdara»). Dentro del juego no se marca como canon. Villar de Abajo es inventado; no usar un pueblo real. Nada de vehículos: todo a pie, por los caminos de pastores y siguiendo los postes de la línea del Collado, muerta desde el apagón (eco invertido de la primera noche: entonces Daniel cruzó solo un sendero a oscuras hacia una luz; ahora es el pueblo el que lleva las luces y él quien apaga la suya). La Virgen envuelta en una manta y la mentira repetida («un escape de gas») son la herencia del «grisú» de 1979: el pueblo entero hace ahora lo que hizo Elena. Los dos golpes del último plano son los de Fred en la primera noche: ahora son los de Valdara en la puerta de otros."
         },
         {
           "id": "C11",
@@ -770,6 +773,7 @@
       "nombre": "Turno de noche",
       "prioridad": 5,
       "tema": "Sacrificio",
+      "musica": "final_malo",
       "pregunta": "¿Quién vigila al que se queda vigilando?",
       "resumen": "Nadie toma la torre: ni Vértice, ni el Gobierno, ni el pueblo. Daniel se queda de vigilante, como quería el abuelo al pedir la plaza para él. Es también el desenlace de no decidir: si llega la última noche sin final_purga, final_cuarentena ni final_se_van, la torre sigue siendo de Daniel. No hacer nada también es quedarse.",
       "alternativas": [
@@ -1005,6 +1009,7 @@
       "nombre": "Ceniza",
       "prioridad": 2,
       "tema": "Impunidad",
+      "musica": "final_malo",
       "pregunta": "¿Para qué sirve saber, si la palabra que queda escrita es otra?",
       "resumen": "La purga se intenta (final_purga) y falla porque falta algo de lo que pide A: saber más, el cuaderno o la otra mano para las dos llaves. Un fogonazo en la galería, humo, muertos, y la versión oficial vuelve a ser «grisú». Es la familia de la muerte de todo el pueblo: E19 y E20 la contienen. La causa exacta la piensa Daniel en el primer plano, para que el jugador sepa qué faltó.",
       "alternativas": [
@@ -2226,6 +2231,13 @@
         {
           "condiciones": [
             "bandera:fred_muerto",
+            "bandera:vio_fred"
+          ],
+          "texto": "A Fred lo subiste tú de la bocamina de la dos. No pesaba. El casco que tenía en las rodillas lo enterraron con él, sin que nadie leyera el nombre."
+        },
+        {
+          "condiciones": [
+            "bandera:fred_muerto",
             "bandera:fred_dijo_nombre"
           ],
           "texto": "A Fred lo enterraron en Valdara. Pidió que en la lápida pusiera «padre de Julián». Fue lo único que pidió."
@@ -2248,6 +2260,14 @@
             "bandera:fred_se_fue"
           ],
           "texto": "A Fred lo vieron subir hacia Las Peñas, sin cojear, detrás de los otros. Para los que lo conocían, eso fue lo peor."
+        },
+        {
+          "condiciones": [
+            "bandera:dosis_a_fred",
+            "!bandera:fred_muerto",
+            "!bandera:fred_se_fue"
+          ],
+          "texto": "Fred no recuerda la tarde de la ampolla. Sí recuerda a la cría de los Peña, y no pregunta por ella. Cuando pasa por delante de su casa, se quita la gorra."
         },
         {
           "condiciones": [
@@ -2372,6 +2392,18 @@
         },
         {
           "condiciones": [
+            "bandera:dosis_elena_decide"
+          ],
+          "texto": "Elena nunca dijo a quién le puso la ampolla. En su cuaderno de síntomas falta una hoja, arrancada con mucho cuidado, a regla."
+        },
+        {
+          "condiciones": [
+            "bandera:dispensario_arriba"
+          ],
+          "texto": "Elena subió una noche a siete enfermos a tu cuartel y bajó con siete. Lo apuntó así en el libro del dispensario: «Siete. Estufa ajena.»"
+        },
+        {
+          "condiciones": [
             "desenlace:C"
           ],
           "texto": "Elena fue la última en salir de Valdara. Llevaba un maletín y ni un solo certificado."
@@ -2416,9 +2448,22 @@
         },
         {
           "condiciones": [
+            "bandera:julian_encontrado",
+            "bandera:llamo_julian"
+          ],
+          "texto": "Julián contestó una vez, con dos golpes, cuando dijiste su nombre a través de la chapa. Vértice dice que ahí abajo no había nadie. La placa de la trampilla es nueva."
+        },
+        {
+          "condiciones": [
             "bandera:julian_encontrado"
           ],
           "texto": "Julián volvió a Valdara en una caja sellada de Vértice. Pone «galería 7». No se permite abrirla. Fred la abrió."
+        },
+        {
+          "condiciones": [
+            "bandera:trampilla_candado"
+          ],
+          "texto": "Al turno de noche le echaste el candado. La llave sigue en tu bolsillo, junto a la de tu abuelo. Nadie te la ha pedido."
         },
         {
           "condiciones": [
@@ -2442,6 +2487,13 @@
             "!bandera:salcedo_muerto"
           ],
           "texto": "Salcedo sigue llamando al Puesto Tres todas las noches a las diez, aunque arriba ya hay otro. El nuevo ha aprendido a contestar «aquí sigo»."
+        },
+        {
+          "condiciones": [
+            "bandera:salcedo_muerto",
+            "bandera:lista_salcedo"
+          ],
+          "texto": "A Salcedo lo encontraste tú, en el pilón de la fuente. Su libreta está en tu caja de las pilas: diecisiete nombres y el suyo, con peor letra. Su mujer no te la ha pedido."
         },
         {
           "condiciones": [
@@ -2476,6 +2528,12 @@
           "texto": "Salcedo llevó el cuaderno en persona al Gobierno Civil. Lo tuvieron dos horas esperando en un banco. No lo soltó."
         },
         {
+          "condiciones": [
+            "bandera:salcedo_espero"
+          ],
+          "texto": "Salcedo no bajó solo a la calle sur aquella noche. No lo comenta. Desde entonces, por la emisora, dice «corto» y espera un segundo antes de cortar."
+        },
+        {
           "condiciones": [],
           "texto": "Salcedo sigue de cabo en Valdara. Todas las noches, a las diez, pregunta por la emisora si hay corriente en la torre. Siempre le contesta alguien que sí."
         }
@@ -2490,6 +2548,12 @@
             "final:P4"
           ],
           "texto": "{vecino} subió unas flores a la torre. Las dejó al lado del generador, porque no sabía dónde dejarlas."
+        },
+        {
+          "condiciones": [
+            "bandera:noche_larga_cerro"
+          ],
+          "texto": "{vecino} estaba en tu porche la noche que apagaste la bombilla. Bajó a oscuras, agarrado a la ropa del de delante. Cuando os cruzáis, mira primero si llevas luz."
         },
         {
           "condiciones": [

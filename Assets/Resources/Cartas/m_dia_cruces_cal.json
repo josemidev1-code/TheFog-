@@ -1,0 +1,52 @@
+{
+  "id": "m_dia_cruces_cal",
+  "tipo": "exterior",
+  "titulo": "Cruces de cal",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "!bandera:vio_cruces"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En tres puertas de la calle Real alguien ha pintado una cruz con cal. Grande, chorreando. Debajo, un número: 2, 3, 1.\n\nLas puertas están cerradas por dentro.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Llamar a una",
+      "condiciones": [],
+      "efectos": [
+        "bandera:llamo_puerta_cruz"
+      ],
+      "resultado": "Nadie abre. Dentro, alguien deja de moverse en cuanto llamo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Preguntar quién las pinta",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_cruces"
+      ],
+      "resultado": "«Los de blanco», me dice uno sin pararse. «Por las personas que hay dentro. O las que había.»",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Calle vacía.",
+  "ambiente": "Fachadas; tres cruces blancas chorreando.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_dia_cruces_cal",
+  "variantes": []
+}

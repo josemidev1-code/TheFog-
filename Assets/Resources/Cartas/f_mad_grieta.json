@@ -1,0 +1,52 @@
+{
+  "id": "f_mad_grieta",
+  "tipo": "casa",
+  "titulo": "El cristal",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Un chasquido seco. La grieta del cristal ha llegado al marco. El cristal aguanta, entero, partido en dos por una línea que brilla.\n\nAl otro lado de la línea, la noche parece un poco más cerca.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Clavar una tabla por dentro",
+      "condiciones": [],
+      "efectos": [
+        "recurso:lena-1",
+        "bandera:cristal_tablas"
+      ],
+      "resultado": "Ya no hay ventana en el cuartel. Solo la madera, y por las rendijas, a ratos, un hilo de aire frío.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlo",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Duermo de cara a la ventana. Si se rompe, quiero verlo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Chasquido de cristal; luego nada.",
+  "ambiente": "La ventana partida; la línea brillante.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_mad_grieta",
+  "variantes": []
+}

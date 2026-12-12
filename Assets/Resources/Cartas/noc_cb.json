@@ -1,0 +1,63 @@
+{
+  "id": "noc_cb",
+  "tipo": "radio",
+  "titulo": "La voz de la carretera vieja",
+  "tipoDecision": "dilema",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La banda ciudadana otra vez. La voz joven de esta tarde, más bajito: «Torre, ¿me copia? Me he bajado del coche. Hay alguien en la carretera. No se mueve. Cambio.»",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Decirle que vuelva al coche y cierre",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cb_coche"
+      ],
+      "resultado": "«Vuelve al coche, echa el seguro, no abras a nadie hasta que sea de día.» Silencio. Luego: «Vale.» Luego, nada.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Decirle que suba hacia la torre",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cb_sube",
+        "medida:exposicion+1"
+      ],
+      "resultado": "«Sube por la pista, sigue la luz de la torre.» «Ya la veo», dice. No vuelve a hablar. Por la mañana, en el camino, no hay nadie.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apagar",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:cb_apago"
+      ],
+      "resultado": "Apago. Me quedo con la mano en el mando un buen rato.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "CB con estática; una respiración entre frases.",
+  "ambiente": "La luz roja de la emisora; la ventana negra.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · noc_cb. Encadenada desde tar_cb. Quien hay en la carretera no se dice nunca",
+  "variantes": []
+}

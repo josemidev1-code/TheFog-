@@ -1,0 +1,49 @@
+{
+  "id": "tar_hacha",
+  "tipo": "casa",
+  "titulo": "El hacha",
+  "tipoDecision": "identidad",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Afilo el hacha en el porche con la piedra del abuelo. Nadie me ha dicho que lo haga.\n\nCuando acabo, corta el aire.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Guardarla en la leñera",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "La clavo en el tocón, donde siempre.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Meterla debajo del catre",
+      "condiciones": [],
+      "efectos": [
+        "bandera:hacha_catre"
+      ],
+      "resultado": "La meto debajo del catre, con el mango hacia la mano. No pienso en por qué.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Piedra contra acero, rítmico.",
+  "ambiente": "Atardecer, el porche, chispas pequeñas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · tar_hacha",
+  "variantes": []
+}

@@ -35,6 +35,7 @@ namespace TheFog.Entorno
         IEnumerator SecuenciaCierre(DatosCierre d)
         {
             EnCierreDeLaDemo = true;
+            TheFog.Sonido.DirectorMusica.PedirCierreDemo();     // Hilo música: «cierre_demo» bajo la tarjeta y Varela (si existe)
             var r = CierreDemo.Componer(d, ServicioPartida.Cumple);
             string fecha = flujo != null && pasoDias != null ? flujo.TituloDia(pasoDias.dia, "madrugada") : "";
             fase = Fase.Fin;                 // desde aquí, Update solo atiende la pausa
@@ -74,6 +75,7 @@ namespace TheFog.Entorno
             yield return new WaitForSecondsRealtime(2.5f);
 
             // 4. Fundido a negro y «Continuará».
+            TheFog.Sonido.DirectorSilencio.MusicaCierre(sonido);     // Hilo sonido: la única música del juego, en el cierre
             p.MostrarFinal(d.continuara, d.creditos, d.pieFinal);
             while (!p.TomarSeguir()) yield return null;
             Destroy(p.gameObject);

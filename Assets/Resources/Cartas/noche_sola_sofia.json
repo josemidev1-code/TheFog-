@@ -80,7 +80,7 @@
         "si(bandera:pilar_fuera&vecino:pilar:ido):bandera:posdata_esquela",
         "si(bandera:dejo_fuera_fred&vecino:fred:ido):bandera:posdata_esquela"
       ],
-      "resultado": "Dos caras. Del tiempo, del pueblo, de la niebla. De lo demás, nada. La meto en un sobre sin sello. No hay correo hasta que abran el puente.",
+      "resultado": "Dos caras. Del tiempo, del pueblo, de la niebla. De lo demás, nada. Despego la solapa del sobre de la mesa, la meto detrás de la otra y lo vuelvo a cerrar. El sello sigue puesto. No hay correo hasta que abran el puente.",
       "abre": "",
       "retraso": 0
     },
@@ -108,5 +108,5 @@
   "sonido": "El bolígrafo Bic rascando el papel. El zumbido de debajo de la torre.",
   "ambiente": "Torre de noche, la lámpara de mesa haciendo un círculo pequeño de luz cálida.",
   "alucinacion": false,
-  "nota": "Pensamientos a solas. Canon: Sofía (diario de la primera entrega: «Ya no llama. Hace bien.»). Hilo menú (CARTAS_SOFIA §5): «Escribirle» añade la posdata al sobre: deja posdata_escrita y congela en banderas posdata_* las líneas que se cumplen al escribirla (las enseña demo_cierre, Resources/Menu/cierre.json). «Escribir y romperla» (carta_rota) la pierde. Los textos de la carta no se han cambiado: el resultado de «Escribirle» habla de un sobre sin sello y el guion dice que se añade al sobre sellado (carta 5); lo tiene que reescribir el coordinador."
+  "nota": "Pensamientos a solas. Canon: Sofía (diario de la primera entrega: «Ya no llama. Hace bien.»). Hilo menú (CARTAS_SOFIA §5): «Escribirle» añade la posdata al sobre: deja posdata_escrita y congela en banderas posdata_* las líneas que se cumplen al escribirla (las enseña demo_cierre, Resources/Menu/cierre.json). «Escribir y romperla» (carta_rota) la pierde. El resultado de «Escribirle» lo reescribió el coordinador (2/12/2026): la posdata entra en el sobre sellado de la carta 5."
 }

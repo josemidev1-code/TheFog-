@@ -1,0 +1,54 @@
+{
+  "id": "madr_cocina",
+  "tipo": "casa",
+  "titulo": "Un vaso de agua",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "ocupantes==0",
+    "medida:animo<=6"
+  ],
+  "peso": 8,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "No puedo dormir. Me levanto a por agua. La cocina está helada y el grifo tarda en dar.\n\nMe quedo de pie, descalzo, con el vaso en la mano.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Beber y volver a la cama",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "El agua sabe a cañería. Vuelvo a la cama y me tapo hasta la nariz.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Sentarme a esperar que amanezca",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:espero_amanecer"
+      ],
+      "resultado": "Me siento en la silla de la cocina. A las seis, la ventana se pone gris. Nadie me ha visto.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El grifo, que tose antes de dar agua. Después, el frigorífico.",
+  "ambiente": "La cocina sin luz; la ventana, un rectángulo negro.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · madr_cocina",
+  "variantes": []
+}

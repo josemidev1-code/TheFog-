@@ -1,0 +1,59 @@
+{
+  "id": "m_dia_entierro",
+  "tipo": "exterior",
+  "titulo": "Cuatro hombres y una caja",
+  "tipoDecision": "dilema",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Por la calle del cementerio bajan cuatro hombres con una caja de pino a hombros. Sin cura, sin acompañamiento. Uno cojea y la caja va torcida.\n\nMe miran. Necesitan a otro.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:salvo_manta"
+      ],
+      "texto": "Uno es el hijo de la vieja de la manta. Me reconoce y me hace sitio sin decir nada."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Cargar con ellos",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo+1",
+        "medida:exposicion+1",
+        "bandera:cargo_caja"
+      ],
+      "resultado": "Pesa mucho para lo que es. Al dejarla en el hoyo, uno dice: «No la abráis.» Nadie la abre.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apartarme",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo-1"
+      ],
+      "resultado": "Pasan rozándome. El que cojea me escupe a los pies, sin rabia, como un trámite.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Pasos lentos; la caja que cruje.",
+  "ambiente": "Calle empinada; la tapia blanca del cementerio.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_dia_entierro",
+  "variantes": []
+}

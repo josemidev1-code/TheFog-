@@ -1,0 +1,56 @@
+{
+  "id": "e_mad_gotera",
+  "tipo": "casa",
+  "titulo": "Gotera",
+  "tipoDecision": "recursos",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "rasgo:tiempo!=calma"
+  ],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Plic. Plic. Una gotera en el techo del cuartel, justo encima de la mesa. La escarcha del tejado se derrite con el calor de la estufa.\n\nEl estampido del miércoles movió alguna teja.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Poner un cubo y apuntarlo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:gotera_cubo"
+      ],
+      "resultado": "El plic cambia de nota al caer en el cubo. Me duermo con un metrónomo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Subir al tejado con la linterna",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1",
+        "bandera:subio_tejado_noche"
+      ],
+      "resultado": "Recoloco la teja a tientas, con las manos heladas. El monte, desde arriba, de noche, es un animal dormido.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Gotas, regulares.",
+  "ambiente": "El techo; la mancha oscura en la madera.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_mad_gotera",
+  "variantes": []
+}

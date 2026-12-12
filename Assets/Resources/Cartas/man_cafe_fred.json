@@ -1,0 +1,54 @@
+{
+  "id": "man_cafe_fred",
+  "tipo": "personaje",
+  "titulo": "El café de Fred",
+  "tipoDecision": "confianza",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "vecino:fred:dentro"
+  ],
+  "peso": 2.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Fred ha hecho café antes de que me levante. Ha usado mi cazo, mi café, mi taza.\n\nEstá tan cargado que se queda pegado a la loza.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Tomármelo",
+      "condiciones": [],
+      "efectos": [
+        "medida:fred+1",
+        "medida:animo+1"
+      ],
+      "resultado": "—Así lo hacíamos abajo —dice—. Para no dormirse en el relevo.\nNo vuelvo a dormir hasta la noche.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Decirle que no toque mis cosas",
+      "condiciones": [],
+      "efectos": [
+        "medida:fred-1",
+        "bandera:fred_rinyo_cafe"
+      ],
+      "resultado": "Asiente. Lava la taza. No vuelve a tocar nada mío. Tampoco me vuelve a hacer café.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El cazo en la chapa. Fred sorbiendo.",
+  "ambiente": "La cocina con vaho, Fred de espaldas, la gorra en la mesa.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · man_cafe_fred",
+  "variantes": []
+}

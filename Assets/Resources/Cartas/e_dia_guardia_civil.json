@@ -1,0 +1,47 @@
+{
+  "id": "e_dia_guardia_civil",
+  "tipo": "exterior",
+  "titulo": "El Land Rover",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Un Land Rover de la Guardia Civil cruza la plaza despacio, sin parar. Dentro, dos tricornios y uno de paisano que mira las ventanas una por una.\n\nSigue hacia la pista de la mina.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Apuntar la matrícula",
+      "condiciones": [],
+      "efectos": [
+        "bandera:apunto_land_rover"
+      ],
+      "resultado": "PM-, y luego un número que no me da tiempo a ver entero. Lo apunto igual.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Meterme en el bar",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Desde el bar, por el cristal que queda, lo veo perderse en la niebla de la pista.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Motor diésel, despacio.",
+  "ambiente": "Plaza; el verde oscuro del coche.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_dia_guardia_civil",
+  "variantes": []
+}

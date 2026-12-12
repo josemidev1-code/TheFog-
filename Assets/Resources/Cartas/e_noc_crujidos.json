@@ -1,0 +1,47 @@
+{
+  "id": "e_noc_crujidos",
+  "tipo": "casa",
+  "titulo": "La casa se enfría",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Apago el quinqué. Al enfriarse, la cabaña cruje: un tronco, otro, la viga del techo. Cada noche igual, a esta misma hora.\n\nEsta noche cuento.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Contar los crujidos",
+      "condiciones": [],
+      "efectos": [
+        "bandera:conto_crujidos"
+      ],
+      "resultado": "Diecisiete. Los apunto en el margen del diario. Mañana veré si son diecisiete otra vez.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Taparme y no contar",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Uno, dos… Me duermo antes del cinco.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Crujidos de madera, separados.",
+  "ambiente": "Oscuro. Vigas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_noc_crujidos. Siembra conto_crujidos (la lee m_noc_crujidos)",
+  "variantes": []
+}

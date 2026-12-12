@@ -1,0 +1,50 @@
+{
+  "id": "e_via_vacas",
+  "tipo": "exterior",
+  "titulo": "Vacas en la carretera",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "En el negro, la furgoneta frena en seco. Un mugido, otro, cencerros. Vacas: un rebaño entero cruzando sin prisa.\n\nNadie las guía. Una se para delante del parachoques y me mira con los ojos muy abiertos.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Tocar la bocina",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "La bocina suena enorme en el valle. Se apartan despacio, como ofendidas.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Esperar a que pasen",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1"
+      ],
+      "resultado": "Paso el tiempo contando cencerros. Diecinueve. Ni un pastor.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Cencerros, mugidos, el motor al ralentí.",
+  "ambiente": "Negro. Solo el sonido.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_via_vacas",
+  "variantes": []
+}

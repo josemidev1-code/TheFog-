@@ -1,0 +1,50 @@
+{
+  "id": "m_noc_crujidos",
+  "tipo": "casa",
+  "titulo": "Dieciocho",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "bandera:conto_crujidos"
+  ],
+  "peso": 6,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Vuelvo a contar los crujidos de la cabaña al enfriarse, como la primera noche.\n\nDieciocho.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Volver a contarlos",
+      "condiciones": [],
+      "efectos": [
+        "bandera:crujidos_de_mas"
+      ],
+      "resultado": "Dieciocho otra vez. El último no es de madera. Es como un nudillo, muy suave, en algún sitio del techo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlo estar",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Uno más. La madera se mueve. Eso es todo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Crujidos; el último distinto.",
+  "ambiente": "Oscuro; las vigas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_noc_crujidos",
+  "variantes": []
+}

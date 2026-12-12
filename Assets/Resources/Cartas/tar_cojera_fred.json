@@ -1,0 +1,52 @@
+{
+  "id": "tar_cojera_fred",
+  "tipo": "personaje",
+  "titulo": "La cojera de Fred",
+  "tipoDecision": "confianza",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "vecino:fred:dentro"
+  ],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Fred cojea más que esta mañana. O yo lo miro más. Se sienta y se frota la rodilla derecha despacio.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Preguntarle",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_cojera_fred",
+        "si(medida:fred>=6):medida:fred+1",
+        "si(medida:fred<=4):medida:fred-1"
+      ],
+      "resultado": "—Del 79 —dice—. Una vagoneta. Si me quiere mirar la pierna, mírela. No tengo nada de lo que tienen esos.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Callar",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "No digo nada. Él sabe que lo he mirado.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La silla al sentarse.",
+  "ambiente": "Fred con la pernera subida, la rodilla vieja, cicatrices de hace años.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · tar_cojera_fred. La cojera de Fred es señal falsa (canon, vecinos/fred.json)",
+  "variantes": []
+}

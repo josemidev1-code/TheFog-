@@ -256,7 +256,7 @@ namespace TheFog.Vistas
         {
             negro = 0f;
             AudioListener.volume = volumenOyente;
-            foreach (var v in voces) { v.fuente.Stop(); v.golpe = null; }
+            foreach (var v in voces) { TheFog.Sonido.Mezcla.Soltar(v.fuente, TheFog.Sonido.Mezcla.Bucle); v.golpe = null; }   // Hilo mezcla: lo que quedaba se funde
             enCurso = false;
         }
 
@@ -297,7 +297,7 @@ namespace TheFog.Vistas
                 var g = v.golpe;
                 if (g == null) continue;
                 if (!g.bucle) { if (!v.fuente.isPlaying) v.golpe = null; continue; }
-                if (t >= g.fin) { v.fuente.Stop(); v.golpe = null; continue; }
+                if (t >= g.fin) { TheFog.Sonido.Mezcla.Soltar(v.fuente, TheFog.Sonido.Mezcla.Efecto); v.golpe = null; continue; }   // Hilo mezcla: sin clic al llegar a su fin
                 float entra = g.entra > 0f ? Mathf.Clamp01((t - g.inicio) / g.entra) : 1f;
                 float sale = g.sale > 0f ? Mathf.Clamp01((g.fin - t) / g.sale) : 1f;
                 v.fuente.volume = Mathf.Clamp01(g.volumen * entra * sale * maestro);

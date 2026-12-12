@@ -1,0 +1,52 @@
+{
+  "id": "m_mad_vela",
+  "tipo": "exterior",
+  "titulo": "La vela, apagada",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    2,
+    3,
+    4
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La vela del porche se ha apagado. Desde dentro se ve el bote, a oscuras, en la barandilla.\n\nNo hay viento.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Salir a encenderla otra vez",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:reencendio_vela"
+      ],
+      "resultado": "La cera está fría. En la cera, cinco marcas pequeñas en fila, como de dedos que han apretado.",
+      "abre": "f_man_cera",
+      "retraso": 1
+    },
+    {
+      "texto": "Dejarla apagada",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Por la ventana, el bote negro. Me parece que ya no hay otra casa en la niebla.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada.",
+  "ambiente": "La barandilla; el bote oscuro.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_mad_vela",
+  "variantes": []
+}

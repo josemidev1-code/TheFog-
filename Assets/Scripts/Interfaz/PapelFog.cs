@@ -106,7 +106,31 @@ namespace TheFog.Interfaz
         /// <summary>true si la letra a mano es de verdad manuscrita (y no la de máquina de respaldo).</summary>
         public static bool HayManuscrita { get { var f = Manuscrita; return hayManuscrita && f != null; } }
 
-        public static Font Fuente(Letra l) { return l == Letra.Maquina ? Maquina : Manuscrita; }
+        // Hilo interfaces 2: cada mano tiene su letra, si su fuente está en Resources/Fuentes/ (Manuscrita-Sofia, Manuscrita-Abuelo).
+        // Si falta alguna, escribe con la de Daniel, como antes.
+        static Font manoSofia, manoAbuelo;
+        static bool sinSofia, sinAbuelo;
+
+        public static Font Fuente(Letra l)
+        {
+            if (l == Letra.Maquina) return Maquina;
+            if (l == Letra.Sofia)
+            {
+                if (manoSofia == null && !sinSofia) { manoSofia = Carga("Fuentes/Manuscrita-Sofia"); sinSofia = manoSofia == null; }
+                if (manoSofia != null) return manoSofia;
+            }
+            else if (l == Letra.Abuelo)
+            {
+                if (manoAbuelo == null && !sinAbuelo) { manoAbuelo = Carga("Fuentes/Manuscrita-Abuelo"); sinAbuelo = manoAbuelo == null; }
+                if (manoAbuelo != null) return manoAbuelo;
+            }
+            return Manuscrita;
+        }
+
+        static Font Carga(string ruta)
+        {
+            try { return Resources.Load<Font>(ruta); } catch (System.Exception) { return null; }
+        }
 
         /// <summary>Tamaño relativo: la de Daniel, pequeña y recta; la de Sofía, redonda y más grande; la del abuelo, temblona.</summary>
         public static float Tam(Letra l)
@@ -224,6 +248,20 @@ namespace TheFog.Interfaz
                 case TipoPapel.Cebolla: return "Retratos/papel_cebolla";
                 case TipoPapel.Cartulina: return "Retratos/papel_cartulina";
                 default: return "Retratos/papel_hueso";
+            }
+        }
+
+        /// <summary>Hilo interfaces 2: nombre de la lámina pintada de cada papel suelto; null para la tapa y las hojas de libreta.</summary>
+        static string Lamina(TipoPapel p)
+        {
+            switch (p)
+            {
+                case TipoPapel.Cuartilla: return "papel_cuartilla";
+                case TipoPapel.Hueso: return "papel_hueso";
+                case TipoPapel.Membrete: return "papel_membrete";
+                case TipoPapel.Cebolla: return "papel_cebolla";
+                case TipoPapel.Cartulina: return "papel_cartulina";
+                default: return null;
             }
         }
 
@@ -541,6 +579,14 @@ namespace TheFog.Interfaz
             int e = Escala;
             if (Mathf.Abs(angulo) > 0.01f) GUIUtility.RotateAroundPivot(angulo, r.center);
             Color previo = GUI.color;
+            // Hilo interfaces 2: si hay lámina pintada para este papel (Resources/UI/laminas/papel_*.bytes), es la hoja, con
+            // su sombra y su luz ya dentro. Lo de abajo (papel generado por código) queda de respaldo.
+            string lamina = Lamina(p);
+            if (lamina != null && LaminasFog.Hoja(lamina, r, new Color(tinte.r, tinte.g, tinte.b, tinte.a * alfa)))
+            {
+                GUI.color = previo;
+                return antes;
+            }
             int au = Mathf.Max(8, Mathf.RoundToInt(r.width / e)), hu = Mathf.Max(8, Mathf.RoundToInt(r.height / e));
             if (sombra)
             {
@@ -833,11 +879,15 @@ namespace TheFog.Interfaz
             if (alfa <= 0.003f) return;
             float e = Escala;
             Color previo = GUI.color;
-            var t = TexturaTecla();
-            GUI.color = new Color(0f, 0f, 0f, 0.55f * alfa);
-            GUI.DrawTexture(new Rect(r.x + e, r.y + e, r.width, r.height), t, ScaleMode.StretchToFill, true);
-            GUI.color = new Color(1f, 1f, 1f, alfa);
-            GUI.DrawTexture(r, t, ScaleMode.StretchToFill, true);
+            // Hilo interfaces 2: la tecla pintada (aro de metal, cara negra); si falta la lámina, la de píxel de antes.
+            if (!LaminasFog.Encajada("tecla", r, 12f, 12f, 12f, 12f, alfa))
+            {
+                var t = TexturaTecla();
+                GUI.color = new Color(0f, 0f, 0f, 0.55f * alfa);
+                GUI.DrawTexture(new Rect(r.x + e, r.y + e, r.width, r.height), t, ScaleMode.StretchToFill, true);
+                GUI.color = new Color(1f, 1f, 1f, alfa);
+                GUI.DrawTexture(r, t, ScaleMode.StretchToFill, true);
+            }
             GUI.color = previo;
             if (string.IsNullOrEmpty(letra) || s == null) return;
             var f = s.font; int tam = s.fontSize; var al = s.alignment;
@@ -923,10 +973,14 @@ namespace TheFog.Interfaz
         public static void Placa(Rect r, string letra, GUIStyle s, float alfa)
         {
             float e = Escala;
-            Caja(new Rect(r.x + e, r.y + e, r.width, r.height), new Color(0f, 0f, 0f, 0.55f * alfa));
-            Caja(r, new Color(0.30f, 0.30f, 0.28f, alfa));
-            Caja(new Rect(r.x, r.y, r.width, e), new Color(0.62f, 0.62f, 0.58f, alfa));
-            Caja(new Rect(r.x + e, r.y + e, r.width - 2 * e, r.height - 2 * e), new Color(0.09f, 0.09f, 0.09f, alfa));
+            // Hilo interfaces 2: la tecla larga pintada (esc, espacio); si falta, la placa de rectángulos de antes.
+            if (!LaminasFog.TresCortes("tecla_larga", r, 12f, 48f, alfa))
+            {
+                Caja(new Rect(r.x + e, r.y + e, r.width, r.height), new Color(0f, 0f, 0f, 0.55f * alfa));
+                Caja(r, new Color(0.30f, 0.30f, 0.28f, alfa));
+                Caja(new Rect(r.x, r.y, r.width, e), new Color(0.62f, 0.62f, 0.58f, alfa));
+                Caja(new Rect(r.x + e, r.y + e, r.width - 2 * e, r.height - 2 * e), new Color(0.09f, 0.09f, 0.09f, alfa));
+            }
             var f = s.font; int tam = s.fontSize; var al = s.alignment;
             if (Maquina != null) s.font = Maquina;
             s.fontSize = Mathf.Max(8, Mathf.RoundToInt(r.height * 0.5f));

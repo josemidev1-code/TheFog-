@@ -1,0 +1,70 @@
+{
+  "id": "d16_salcedo_canal",
+  "tipo": "radio",
+  "titulo": "Canal ocupado",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana",
+    "dia"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [
+    "niebla>=3"
+  ],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Lunes. A las ocho no llama nadie.\n\nA las ocho y diez recorro el dial. Lo encuentro en el cinco, donde habla la voz: una portadora abierta, alguien con el pulsador apretado. Se oye la fuente de la plaza. Se oye una linterna rodar por el empedrado, de un lado a otro, con el aire.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "«Salcedo. Cambio»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:salcedo_muerto",
+        "medida:animo-2"
+      ],
+      "resultado": "Lo digo once veces. A la doce contesta otra voz, joven, con la máscara puesta: «Canal ocupado. Despeje.» La fuente se sigue oyendo por debajo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Bajar a la plaza",
+      "condiciones": [],
+      "efectos": [
+        "bandera:salcedo_muerto",
+        "bandera:vio_salcedo",
+        "bandera:lista_salcedo",
+        "medida:exposicion+2",
+        "medida:animo-2",
+        "medida:lealtad_pueblo+1"
+      ],
+      "resultado": "Está sentado en el pilón, con la libreta en la rodilla y el walkie en la mano, apretado. Diecisiete nombres y, debajo, con peor letra, el suyo. Me llevo la libreta. El walkie no consigo quitárselo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Apagar la emisora]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:salcedo_muerto",
+        "medida:animo-3",
+        "cuenta:c_callo+1"
+      ],
+      "resultado": "La apago. El piloto verde tarda en irse. Esta noche a las diez nadie va a preguntar si hay corriente.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 2,
+  "sonido": "Portadora. Agua de fuente. Una linterna metálica rodando sobre piedra.",
+  "ambiente": "La emisora. Fuera, la niebla quieta a media ladera.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · lunes 16 · d16_salcedo_canal. PROPUESTA pendiente de aprobar. Solo con niebla 3 o más: con menos, Salcedo vuelve de la calle sur y el lunes a las diez pregunta por la corriente (matiz de d16_palanca). Pone salcedo_muerto (epílogo: «sentado en el pilón de la fuente, con el walkie encendido en el canal cinco»).",
+  "variantes": []
+}

@@ -281,6 +281,7 @@ namespace TheFog.Entorno
                 if (m == null || m.camaras == null) continue;
                 foreach (var k in m.camaras) if (k != null) k.backgroundColor = c;
             }
+            BaseDeLuz();      // la luz dinámica parte de aquí (BosqueJuegoLuz)
 
             // La torre: si el generador se quedó seco, no hay luz ni zumbido. Su ausencia es lo que asusta.
             bool corriente = !e.Bandera("torre_sin_corriente");
@@ -338,7 +339,7 @@ namespace TheFog.Entorno
             sonido.Sonar(BosqueSonido.Efecto.Papel, 0.35f);
             switch (c.tipo)
             {
-                case "puerta": StartCoroutine(Golpes(datosInt.Golpes(""))); break;
+                case "puerta": StartCoroutine(GolpesTrasHueco(datosInt.Golpes(""), 2.5f)); break;     // Hilo sonido: el hueco antes
                 case "radio":
                     sonido.Emisor("radio_carta", BosqueSonido.Bucle.EstaticaRadio, radioCasa != null ? radioCasa.transform.position : transform.position, 0.12f, 12f, 0.3f);
                     StartCoroutine(ApagarLuego("radio_carta", 3.5f));
@@ -347,6 +348,15 @@ namespace TheFog.Entorno
                 case "exterior": sonido.Sonar(BosqueSonido.Efecto.Racha, 0.5f); break;
             }
             if (c.presionSegundos > 0f) sonido.Musica(BosqueSonido.Pista.Ninguna, 0f, 1.5f);
+        }
+
+        /// <summary>Hilo sonido: el ambiente se va (2–4 s de casi nada) y luego los golpes. Lo que da miedo es el hueco.</summary>
+        IEnumerator GolpesTrasHueco(GolpesVecino g, float hueco)
+        {
+            TheFog.Sonido.Silencio.HuecoAntes(hueco, "golpes_carta");
+            yield return Espera(hueco);
+            yield return Golpes(g);
+            TheFog.Sonido.Silencio.SoltarHueco();
         }
 
         IEnumerator ApagarLuego(string id, float segundos)
@@ -387,7 +397,8 @@ namespace TheFog.Entorno
         {
             estadoDias = EstadoDias.Llaman;
             tLlaman = Time.time;
-            tGolpes = Time.time + 1.5f;
+            TheFog.Sonido.Silencio.HuecoAntes(3f, "puerta_noche");     // Hilo sonido: el viento para, la estufa se calla… y llaman
+            tGolpes = Time.time + 3.2f;                                // Hilo sonido: antes 1,5 s
             llamadas = 0;
             miroMirilla = false;
             decisionPuerta = null;
@@ -501,6 +512,8 @@ namespace TheFog.Entorno
             {
                 case -1:
                     miroMirilla = true;
+                    TheFog.Sonido.Silencio.HuecoAntes(2.5f, "mirilla");     // Hilo sonido: al acercar el ojo, el ambiente se va
+                    TheFog.Sonido.Silencio.AvisarMiedo(0.6f);
                     sonido.Sonar(BosqueSonido.Efecto.Clic, 0.3f);
                     RefrescarPuerta();
                     return;
@@ -514,6 +527,7 @@ namespace TheFog.Entorno
                     return;
             }
             if (r == null) { RefrescarPuerta(); return; }
+            TheFog.Sonido.Silencio.SoltarHueco();     // Hilo sonido: decidido; el ambiente vuelve despacio
             if (decisionPuerta == "abrir") Seguro(AbrirPuertaCasa);
             else if (decisionPuerta == "manta") Seguro(() => sonido.SonarEn(BosqueSonido.Efecto.PuertaAbrir, ventana != null ? ventana.transform.position : posPuerta, 0.4f, 15f));
             pantalla.MostrarResultado(r, datosInt.T("pie_seguir"));
@@ -580,7 +594,7 @@ namespace TheFog.Entorno
             sonido.ApagarTodo(2f);
             sonido.Escena(BosqueSonido.Momento.Silencio, 3f);
             yield return Espera(2.5f);
-            sonido.Musica(BosqueSonido.Pista.Torre, 0.45f, 4f);
+            TheFog.Sonido.DirectorSilencio.MusicaCierre(sonido);     // Hilo sonido: la única música del juego, en el cierre
             ui.Tarjeta(datosInt.T("fin_titulo"), string.Join("\n\n", l.ToArray()), datosInt.T("fin_pie"));
         }
     }

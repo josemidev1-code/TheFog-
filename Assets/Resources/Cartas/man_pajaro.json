@@ -1,0 +1,58 @@
+{
+  "id": "man_pajaro",
+  "tipo": "casa",
+  "titulo": "Un pájaro en el porche",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En el porche hay un arrendajo muerto. Entero, sin una marca, con las alas pegadas al cuerpo como si se hubiera dormido al vuelo.\n\nEstá helado.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Enterrarlo junto a la leñera",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pajaro_enterrado"
+      ],
+      "resultado": "La tierra está dura. Hago un agujero pequeño con la pala. No sé por qué me tomo tantas molestias.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Tirarlo al monte",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pajaro_tirado"
+      ],
+      "resultado": "Lo cojo por una pata y lo lanzo lejos. No oigo dónde cae.",
+      "abre": "man_pajaro_otro",
+      "retraso": 1
+    },
+    {
+      "texto": "Dejarlo",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Lo dejo donde está. Al volver por la tarde ya no está. No han quedado plumas.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada en el monte. Ni un pájaro.",
+  "ambiente": "Las tablas del porche con escarcha, el pájaro azul y pardo en el centro.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · man_pajaro",
+  "variantes": []
+}

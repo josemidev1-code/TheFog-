@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hilo música: prueba SIN Unity del director de música (Assets/Scripts/Sonido/Musica/NucleoMusica.cs) con
+       Assets/Resources/Sonido/musica.json. Simula 30 minutos de juego (huecos, diálogos, radio, tele, cazador, días) e
+       imprime la línea de tiempo de qué suena. Uso (desde tools/musica):  bash comprobar.sh [semillas] -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="../../../Assets/Scripts/Sonido/Musica/NucleoMusica.cs" />
+    <Compile Include="../../../Assets/Scripts/Muerte/DatosFinales.cs" />
+  </ItemGroup>
+</Project>

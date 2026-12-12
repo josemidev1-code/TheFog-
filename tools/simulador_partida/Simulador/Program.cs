@@ -367,7 +367,9 @@ public static class Programa
             }
 
             // Hilo caminos: finales de perdición (los comprueba quien integre las muertes; aquí solo se mide si se dan).
-            if (finales != null && corte < 0)
+            // Coordinador, 4/12/2026: también en la partida con carga (corte >= 0). Desde que las perdiciones se dan de verdad,
+            // cortar solo la partida entera hacía comparar una partida truncada con otra completa.
+            if (finales != null)
             {
                 var e2 = motor.Estado;
                 if (!r.umbralPosible && e2.fase == "noche" && finales.UmbralPosible(e2.Cumple)) r.umbralPosible = true;

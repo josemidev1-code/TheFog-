@@ -1,0 +1,52 @@
+{
+  "id": "f_man_fecha_polvo",
+  "tipo": "exterior",
+  "titulo": "La fecha",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:fecha_en_polvo"
+  ],
+  "peso": 7,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En el capó de la furgoneta sigue la fecha que escribí con el dedo en el polvo del jueves: «12-XI».\n\nDebajo, en el polvo nuevo, alguien ha escrito otra, con letra torpe: «16-XI».",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Borrarlas las dos",
+      "condiciones": [],
+      "efectos": [
+        "bandera:borro_fechas"
+      ],
+      "resultado": "Con la manga. Queda una mancha limpia en forma de nada.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlas",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "El lunes 16. Mañana, o hoy, o cuando sea.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Viento suave.",
+  "ambiente": "El capó gris; las dos fechas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_man_fecha_polvo",
+  "variantes": []
+}

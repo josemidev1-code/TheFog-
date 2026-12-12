@@ -18,6 +18,7 @@ namespace TheFog.EditorTools.Entorno
     ///   BOSQUE_REF     objeto de referencia (por defecto «CASA DE DANIEL»).
     ///   BOSQUE_SALIDA  archivo de texto del informe o carpeta de las capturas.
     ///   BOSQUE_VISTAS  «nombre;x,y,z;x,y,z[;fov]» separadas por «|»: cámara y punto al que mira, en local de la referencia.
+    ///   BOSQUE_ABIERTOS «1» para fotografiar abiertos los muebles que se abren (Abrible).
     ///   BOSQUE_LUZ     «x,y,z;intensidad;alcance» de la luz de trabajo, en local de la referencia (opcional).
     /// </summary>
     public static class BosqueInforme
@@ -77,6 +78,8 @@ namespace TheFog.EditorTools.Entorno
                 l.intensity = p.Length > 1 ? float.Parse(p[1], Inv) : 6f;
                 l.range = p.Length > 2 ? float.Parse(p[2], Inv) : 12f;
             }
+            if (Env("BOSQUE_ABIERTOS", "") == "1")   // enseña abiertos los muebles que se abren (no se guarda en la escena)
+                foreach (var ab in Object.FindObjectsByType<TheFog.Entorno.Abrible>(FindObjectsInactive.Include)) { ab.estaAbierto = true; ab.Aplicar(); }
             var camGo = new GameObject("Camara de comprobacion");
             var cam = camGo.AddComponent<Camera>();
             cam.nearClipPlane = 0.05f; cam.farClipPlane = 200f;

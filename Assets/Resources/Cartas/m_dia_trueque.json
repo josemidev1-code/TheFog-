@@ -1,0 +1,64 @@
+{
+  "id": "m_dia_trueque",
+  "tipo": "exterior",
+  "titulo": "Trueque en la plaza",
+  "tipoDecision": "recursos",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En los soportales, una mesa plegable: un hombre cambia cosas. No acepta dinero. Pilas por gasolina, latas por mantas, velas por lo que tengas.\n\n«El dinero ya no calienta», dice.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Cambiar comida por pilas",
+      "condiciones": [
+        "recurso:comida>=2"
+      ],
+      "efectos": [
+        "recurso:comida-1",
+        "recurso:pilas+2"
+      ],
+      "resultado": "Me da dos pilas de petaca por una lata de fabada. Me parece un robo. Para uno de los dos.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Cambiar pilas por leña",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1",
+        "recurso:lena+1"
+      ],
+      "resultado": "Me da un saco de leña seca que no sé de dónde ha sacado.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "No cambiar nada",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Me mira irme como se mira a alguien que se va a arrepentir.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Murmullo bajo los soportales.",
+  "ambiente": "Soportales; la mesa plegable; latas, pilas, velas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_dia_trueque",
+  "variantes": []
+}

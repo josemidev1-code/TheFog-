@@ -16,6 +16,15 @@ Juego de terror psicológico en primera persona, Unity 6000.6.8f1 + URP. España
 - Cabo Salcedo: Policía Municipal, habla con Daniel por la emisora. Honrado.
 - La voz de la emisora («mantenga la corriente… no interrumpan») es el turno de noche de Vértice.
 
+## Conciliación del prólogo con la biblia 1.0 (4/12/2026, aplicada por orden de Josemi)
+Detalle en `docs/lore/CONCILIACION_PROLOGO_BIBLIA.md`.
+- El regreso tras catorce años (diario del 11) y el despertar sin combustible (04:17 del 12) son la misma noche.
+- El depósito del generador se deja vacío por norma (la gasolina parada atasca el carburador) y el bidón, lleno al lado. Daniel usó el bidón en la furgoneta y lo dejó junto a ella: por eso despierta sin combustible a mano.
+- La furgoneta no está averiada: se cala con el frío y arranca a la segunda.
+- La voz no dice el nombre de Daniel; llama al puesto «torre» o «03».
+- Elena ronda los 45–55 años (firmó los certificados de 1979). Mara Ríos es de Protección Civil; la OAN de la biblia no existe.
+- De la biblia se aprovechan el tema, las reglas del terror y los documentos encontrables adaptados (el cuaderno de 1978 nombra a Anselmo, no a Julián).
+
 ## Decisiones de Josemi (1/12/2026)
 - **Día jugable, noche encerrado.** Cada día empieza siempre en el mismo sitio: la cabaña de Daniel. Allí puede hacer cosas antes de salir (mirar las noticias en la tele, la radio, el diario…). Después sube a la furgoneta. De noche Daniel está encerrado en la cabaña: la noche es la puerta (visitantes y decisiones). Solo se cruza con cazadores si la noche le pilla fuera o si abre a quien no debía.
 - **Viaje en furgoneta: pantalla en negro con sonido.** Al subir a la furgoneta, la pantalla se queda en negro unos segundos y solo se oye el motor, la carretera y la niebla. Es la carga del pueblo y un momento de tensión (homenaje a las puertas de Resident Evil, sin copiarlas): el jugador no sabe qué se va a encontrar al llegar. Sustituye a la cinemática del viaje.

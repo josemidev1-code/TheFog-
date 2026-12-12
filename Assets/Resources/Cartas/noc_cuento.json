@@ -1,0 +1,63 @@
+{
+  "id": "noc_cuento",
+  "tipo": "casa",
+  "titulo": "Para dormir",
+  "tipoDecision": "confianza",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "ocupantes>=2"
+  ],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Ya a oscuras, alguien en los catres dice:\n\n—Vigilante, ¿por qué no cuenta algo? Para dormir.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Contar lo de la mili",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "bandera:conto_mili"
+      ],
+      "resultado": "Cuento lo del sargento y la cabra en el cuartel de transmisiones. Se ríen bajito. Al final solo me río yo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Contar un cuento de mi madre",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "bandera:conto_cuento_madre"
+      ],
+      "resultado": "El de la niña que guardaba el fuego. A la mitad ya duermen. Lo acabo igual, para mí.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Decir que se duerman",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "—A dormir. —Nadie protesta.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La estufa; voces bajas.",
+  "ambiente": "Oscuridad, bultos en los catres, el reflejo de las brasas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · noc_cuento",
+  "variantes": []
+}

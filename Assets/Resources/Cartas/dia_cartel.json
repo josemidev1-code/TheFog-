@@ -1,0 +1,66 @@
+{
+  "id": "dia_cartel",
+  "tipo": "exterior",
+  "titulo": "Se busca",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 1.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Pegado en la persiana de la mercería, un papel escrito a mano: «SE BUSCA». Debajo, una foto de carné fotocopiada.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Leerlo entero",
+      "condiciones": [],
+      "efectos": [
+        "bandera:leyo_cartel"
+      ],
+      "resultado": "«Salió el miércoles a ver el ganado y no ha vuelto. Lleva chaqueta de pana marrón.» Y un teléfono que ya no da señal.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Arrancar uno",
+      "condiciones": [],
+      "efectos": [
+        "bandera:arranco_cartel"
+      ],
+      "resultado": "Lo arranco y lo doblo en cuatro. En la persiana quedan otros tres iguales.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Papel pegado que se despega con el viento.",
+  "ambiente": "Persiana metálica bajada, papeles con cinta.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_cartel. Cambia con el rasgo caso_tele (la noticia de la tele)",
+  "variantes": [
+    {
+      "condiciones": [
+        "rasgo:caso_tele==desaparecido"
+      ],
+      "texto": "Pegado en la persiana de la mercería, el mismo hombre del telediario. «SE BUSCA.» Han pegado diez carteles iguales, uno al lado de otro, hasta tapar la persiana entera.",
+      "matices": []
+    },
+    {
+      "condiciones": [
+        "rasgo:caso_tele==ganado"
+      ],
+      "texto": "Pegado en la persiana de la mercería: «SE BUSCA PERRO MASTÍN. NO MUERDE.» Alguien ha tachado «NO MUERDE» con bolígrafo.",
+      "matices": []
+    }
+  ]
+}

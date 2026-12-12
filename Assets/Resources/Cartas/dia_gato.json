@@ -1,0 +1,53 @@
+{
+  "id": "dia_gato",
+  "tipo": "exterior",
+  "titulo": "Un gato",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 1.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Un gato pardo me sigue de parada en parada, a diez metros. Si me paro, se para. Si le miro, se lava.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Darle algo de comer",
+      "condiciones": [
+        "recurso:comida>=1"
+      ],
+      "efectos": [
+        "recurso:comida-1",
+        "medida:animo+1",
+        "bandera:gato_comida"
+      ],
+      "resultado": "Le dejo un trozo de chorizo en el bordillo. Se lo come sin dejar de mirarme.",
+      "abre": "noc_gato",
+      "retraso": 0
+    },
+    {
+      "texto": "Echarlo",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Pateo el suelo. Se va. Al rato está otra vez a diez metros.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada. Las uñas del gato en el empedrado.",
+  "ambiente": "Un gato pardo flaco en la acera de enfrente.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_gato. Abre noc_gato esa misma noche si se le da de comer",
+  "variantes": []
+}

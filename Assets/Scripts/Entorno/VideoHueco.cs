@@ -152,5 +152,8 @@ namespace TheFog.Entorno
 
         /// <summary>Admite null.</summary>
         public static void Parar(Component video) { Llamar(video, "Stop"); }
+
+        /// <summary>VideoPlayer.Pause(); se sigue con Reproducir. Admite null.</summary>
+        public static void Pausar(Component video) { Llamar(video, "Pause"); }
     }
 }

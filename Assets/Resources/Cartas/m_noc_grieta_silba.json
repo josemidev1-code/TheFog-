@@ -1,0 +1,51 @@
+{
+  "id": "m_noc_grieta_silba",
+  "tipo": "casa",
+  "titulo": "La grieta silba",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    2,
+    3,
+    4
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Con el viento de la noche, la grieta del cristal silba. Una nota fina, aguda, como alguien que sopla muy bajito por un hueco.\n\nCuando el viento para, el silbido sigue un poco más.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Taparla con cera",
+      "condiciones": [],
+      "efectos": [
+        "bandera:grieta_cera"
+      ],
+      "resultado": "Paso una vela por la grieta. El silbido se calla. Al rato, otro, en otro sitio del cristal.",
+      "abre": "f_mad_grieta",
+      "retraso": 1
+    },
+    {
+      "texto": "Escucharla",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Me duermo con la nota en el oído. Sueño que alguien silba mi nombre.",
+      "abre": "f_mad_grieta",
+      "retraso": 1
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Silbido agudo, intermitente.",
+  "ambiente": "La ventana negra; la grieta.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_noc_grieta_silba",
+  "variantes": []
+}

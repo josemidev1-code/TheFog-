@@ -1,0 +1,49 @@
+{
+  "id": "dia_tejado",
+  "tipo": "exterior",
+  "titulo": "El del tejado",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 1.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Un hombre arregla tejas subido a un tejado, en mitad de la niebla, con una escalera de madera apoyada en la fachada. Canta una jota, bajito.\n\n—¡Que no se le caiga, que esto sube rápido! —me grita, riéndose.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Sujetarle la escalera",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo+1",
+        "bandera:sujeto_escalera"
+      ],
+      "resultado": "Le sujeto la escalera diez minutos. Baja, me da las gracias y una teja rota «de recuerdo».",
+      "abre": "dia_escalera",
+      "retraso": 1
+    },
+    {
+      "texto": "Saludar y seguir",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Le saludo. Sigue cantando hasta que dejo de oírle.",
+      "abre": "dia_escalera",
+      "retraso": 1
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La jota, desafinada; tejas.",
+  "ambiente": "Un hombre en el tejado, medio borrado por la niebla.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_tejado",
+  "variantes": []
+}

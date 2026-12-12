@@ -1,0 +1,60 @@
+{
+  "id": "man_diario",
+  "tipo": "casa",
+  "titulo": "Una línea en el diario",
+  "tipoDecision": "identidad",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "bandera:daniel_no_fiable|bandera:espero_amanecer|bandera:reloj_parado"
+  ],
+  "peso": 2.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Abro el diario para apuntar el parte. En la página de ayer, debajo de lo último que escribí, hay una línea más.\n\nEs mi letra.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:reloj_parado"
+      ],
+      "texto": "Al lado, una hora apuntada: 3:12."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Leerla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:leyo_linea_diario"
+      ],
+      "resultado": "«No apagues la torre aunque te lo pida el abuelo.» No recuerdo haberla escrito. El abuelo lleva tres años muerto.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Arrancar la hoja",
+      "condiciones": [],
+      "efectos": [
+        "bandera:arranco_hoja_diario",
+        "medida:animo-1"
+      ],
+      "resultado": "La arranco y la meto en la estufa sin leerla. Durante el resto del día me arrepiento.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Papel.",
+  "ambiente": "El diario de hule negro abierto sobre la mesa, la línea con la tinta más fresca que las demás.",
+  "alucinacion": true,
+  "nota": "EVENTOS_2.md · man_diario. Alucinación: la escribió Daniel de madrugada (exposición). Liga con p_torre sin darla",
+  "variantes": []
+}

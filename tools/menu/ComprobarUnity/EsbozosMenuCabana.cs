@@ -39,3 +39,19 @@ namespace UnityEngine
         public static void DrawTexture(Rect r, Texture t, Rect src, int l, int rr, int tt, int b, Color c, Material m) { }
     }
 }
+
+// Hilo menú 2: el importador de las imágenes del menú.
+namespace UnityEditor
+{
+    public class AssetImporter : UnityEngine.Object { public string assetPath; }
+    public enum TextureImporterType { Default, NormalMap, Sprite }
+    public enum TextureImporterNPOTScale { None, ToNearest, ToLarger, ToSmaller }
+    public enum TextureImporterCompression { Uncompressed, Compressed, CompressedHQ, CompressedLQ }
+    public class TextureImporter : AssetImporter
+    {
+        public TextureImporterType textureType; public bool mipmapEnabled, isReadable, alphaIsTransparency, sRGBTexture;
+        public TextureImporterNPOTScale npotScale; public TextureImporterCompression textureCompression;
+        public UnityEngine.TextureWrapMode wrapMode; public UnityEngine.FilterMode filterMode; public int maxTextureSize;
+    }
+    public class AssetPostprocessor { public string assetPath; public AssetImporter assetImporter; }
+}

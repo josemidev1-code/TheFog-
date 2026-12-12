@@ -1,0 +1,64 @@
+{
+  "id": "e_man_agua_te",
+  "tipo": "casa",
+  "titulo": "Agua color té",
+  "tipoDecision": "recursos",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [
+    "!bandera:bebio_fuente"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Abro el grifo y sale agua turbia, de color té. Dejo correr. Sigue saliendo así.\n\nEl depósito se llena del manantial de arriba. El manantial sale del monte.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Hervirla antes de usarla",
+      "condiciones": [],
+      "efectos": [
+        "recurso:lena-1",
+        "bandera:hierve_agua"
+      ],
+      "resultado": "La hiervo en la olla grande. Al enfriarse deja un poso gris en el fondo, como arena muy fina.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Usarla así",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:bebio_agua_turbia"
+      ],
+      "resultado": "Sabe a hierro y a piedra mojada. Bebo medio vaso y tiro el resto.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Tirar de las botellas",
+      "condiciones": [],
+      "efectos": [
+        "recurso:comida-1"
+      ],
+      "resultado": "Abro una de las botellas de agua de la despensa. Las cuento: quedan menos de las que creía.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El grifo, que tose.",
+  "ambiente": "La pila de piedra; el chorro marrón.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_man_agua_te",
+  "variantes": []
+}

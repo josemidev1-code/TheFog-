@@ -1,0 +1,50 @@
+{
+  "id": "m_via_corzo_abierto",
+  "tipo": "exterior",
+  "titulo": "Un corzo en la calzada",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "En el negro: un golpe blando contra la rueda. Freno. Bajo con la linterna: un corzo en la calzada. No lo he atropellado yo.\n\nEstá abierto de arriba abajo. Muy limpio.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Apartarlo a la cuneta",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:aparto_corzo"
+      ],
+      "resultado": "Pesa menos de lo que debería. Le falta casi todo lo de dentro.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Rodearlo",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "La rueda pisa algo blando al pasar. Sigo sin mirar.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Golpe sordo; el motor al ralentí; mi respiración.",
+  "ambiente": "Negro.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_via_corzo_abierto",
+  "variantes": []
+}

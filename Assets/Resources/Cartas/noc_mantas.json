@@ -1,0 +1,68 @@
+{
+  "id": "noc_mantas",
+  "tipo": "casa",
+  "titulo": "Frío",
+  "tipoDecision": "recursos",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "ocupantes>=1",
+    "rasgo:tiempo==escarcha|rasgo:tiempo==viento|niebla>=2"
+  ],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La temperatura cae de golpe a medianoche. El cristal cruje. En los catres alguien tirita tan fuerte que oigo los dientes.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Darle mi manta",
+      "condiciones": [
+        "recurso:mantas>=1"
+      ],
+      "efectos": [
+        "recurso:mantas-1",
+        "medida:animo+1",
+        "medida:exposicion+1"
+      ],
+      "resultado": "Se la echo encima sin decir nada. Tiembla menos. Yo, más.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Echar otro leño",
+      "condiciones": [
+        "recurso:lena>=1"
+      ],
+      "efectos": [
+        "recurso:lena-1"
+      ],
+      "resultado": "La estufa ruge. El cuartel deja de crujir.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Aguantar",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Tirita hasta las tres. Luego deja de tiritar. No sé si eso es bueno.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Dientes que castañetean; el cristal.",
+  "ambiente": "Vaho de las bocas a la luz de la estufa.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · noc_mantas",
+  "variantes": []
+}

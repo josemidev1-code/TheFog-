@@ -1,0 +1,54 @@
+{
+  "id": "m_mad_pasos",
+  "tipo": "exterior",
+  "titulo": "Pasos que paran",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "dia>=2"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Pasos en el porche. Lentos, de madera vieja que cruje. Llegan justo delante de la puerta y se paran.\n\nNo llaman. Están ahí.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Esperar a que se vayan",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Se van al cabo de un rato largo, con el mismo paso. No bajan los escalones. No sé por dónde se van.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Acercarme a la mirilla",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:mirilla_pasos"
+      ],
+      "resultado": "Por la mirilla, el porche vacío. La escarcha de las tablas tiene dos manchas oscuras, de pie, delante de la puerta.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Crujidos de porche; silencio largo.",
+  "ambiente": "La puerta desde dentro; la mirilla.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_mad_pasos",
+  "variantes": []
+}

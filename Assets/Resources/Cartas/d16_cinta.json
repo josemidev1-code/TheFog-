@@ -1,0 +1,103 @@
+{
+  "id": "d16_cinta",
+  "tipo": "casa",
+  "titulo": "Para el chico. Al final",
+  "tipoDecision": "identidad",
+  "fases": [
+    "manana",
+    "dia"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [
+    "bandera:sotano_abierto"
+  ],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "La TDK 60 del sótano. Cara B. En la etiqueta, la letra del abuelo: «Para el chico. Al final.»\n\nEl radiocasete es el de la cocina, el de los partidos. Llevo tres días sin encontrar el momento. Hoy es lunes: ya no hay otro.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:oyo_cinta"
+      ],
+      "texto": "La cara A ya me la sé. Esta no la he puesto nunca."
+    },
+    {
+      "condiciones": [
+        "medida:verdad<=3"
+      ],
+      "texto": "No sé si voy a entender ni la mitad."
+    },
+    {
+      "condiciones": [
+        "dentro:alguien>=1"
+      ],
+      "texto": "Los de dentro se callan cuando ven la cinta. Nadie sale de la cocina."
+    },
+    {
+      "condiciones": [
+        "bandera:oyo_danielito|bandera:oyo_misa_abuelo"
+      ],
+      "texto": "Esta semana ya le he oído: en la radio de la furgoneta, en la boca de uno que dormía. Aquí, por lo menos, sé que es él."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Oírla hasta el final",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cinta_abuelo_oida",
+        "bandera:plan_purga",
+        "pieza:p_elegido",
+        "medida:animo-1",
+        "testigo:t_cinta"
+      ],
+      "resultado": "Explica lo de las dos llaves como explicaba cómo se ceba un sifón. Al final carraspea. «Pedí la plaza para ti porque no le debes nada a nadie en Valdara.» Luego la estufa, un rato largo. «Abrígate.» La cinta sigue girando sin nada.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Pararla cuando dice mi nombre",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cinta_parada",
+        "medida:animo+1"
+      ],
+      "resultado": "«Daniel», dice, y paro. Me quedo con el dedo en la tecla. Es la primera vez en cinco días que alguien me llama sin pedirme nada. Lo demás puede esperar. No tiene adónde ir.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Grabar encima",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cinta_grabada",
+        "medida:animo-1"
+      ],
+      "resultado": "Aprieto las dos teclas a la vez. La cinta corre en limpio. Tardo en saber qué decir. Digo: «Si estás oyendo esto, es que has entrado en casa.» Me sale su voz. Paro. Ya hay un minuto del abuelo borrado, y no sé cuál.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No ponerla]",
+      "condiciones": [],
+      "efectos": [
+        "cuenta:c_callo+1"
+      ],
+      "resultado": "La dejo sobre el radiocasete, sin meterla. «Al final», pone. Todavía no se ha acabado nada.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 3,
+  "sonido": "El clic de la tecla. Ruido de sala. Una estufa que ya no existe.",
+  "ambiente": "La cocina. El radiocasete entre el pan y la caja de las pilas.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · lunes 16 · d16_cinta. PROPUESTA pendiente de aprobar. La última cinta del abuelo (DIAS.md, lunes). Pone cinta_abuelo_oida (la leía el umbral y nadie la ponía) y abre la purga a quien no vio los planos.",
+  "variantes": []
+}

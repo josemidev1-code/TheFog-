@@ -206,3 +206,28 @@ manuscrita; `VT323` solo en la tablet, el walkie y la emisora.
   (para el círculo de la opción elegida; hoy no suena nada nuevo).
 - Al coordinador: decidir si la hoja arrancada va donde la he puesto y si las cartas que deberían ir con membrete
   (Vértice, Gobierno Civil) llevan ya `"papel": "membrete"` en sus datos; ninguna carta actual lo tiene.
+
+## Una sola pantalla con texto a la vez (coordinador, 2/12/2026)
+
+Josemi: «los textos de la tele, la ventana y el diario se solapan». Causas: la vista 2D (`VistaFog`) y las hojas del escritorio
+(`HojaCabana`) pintaban a la misma profundidad (-20); con la vista abierta, J/M/T/C seguían abriendo el diario, el mapa, el
+walkie o la tablet debajo, y mientras la vista fundía se veía el HUD (pensamientos, subtítulos, misión, rótulo de «mirar»).
+Arreglo (`Assets/Scripts/Interfaz/PantallaUnica.cs`):
+- Al abrirse una vista se cierran la hoja del escritorio y la pantalla modal del bosque.
+- Mientras se ve una vista (abierta o fundiéndose) o una hoja, `BosqueInterfaz` no pinta texto (solo el negro y la pausa) y
+  `HojaCabana` no pinta ni lee teclas bajo la vista.
+- J, M, T y C no abren nada con una vista o una hoja delante.
+Compilado contra esbozos (vistas, cabaña, diálogos 2 y menú: TODO BIEN). **No probado en Unity**: mirar por la ventana, ver la
+tele y pulsar J dentro; abrir una carta de Sofía y mirar la ventana después.
+
+## 2/12/2026 · La tele se pausa con otra pantalla abierta (decisión de Josemi)
+
+El informativo del prólogo seguía corriendo mientras se miraba por la ventana o se leía el diario: se pisaba con lo que
+piensa Daniel y el jugador se perdía la noticia de la mina. Ahora, mientras haya otra pantalla abierta (una vista que no
+sea la tele, o una hoja de la cabaña), el informativo se queda parado donde iba: el vídeo se pausa (`VideoHueco.Pausar`),
+o la voz de respaldo baja a cero, y el tiempo de cada frase no corre. Al cerrar, sigue, y la frase que se quedó a medias
+vuelve a salir con el tiempo que le quedaba. Mirar la tele en su vista no la para (`VistaFog.VisibleSinTele`).
+
+Archivos: `Entorno/BosqueJuegoFases.cs` (`EsperaTele`, `PausarTele`), `Entorno/VideoHueco.cs`, `Vistas/VistaFog.cs`.
+Compilado contra esbozos; no probado en Unity. Cómo probarlo: en el prólogo, con el informativo en marcha, abrir la
+ventana unos segundos y cerrarla: el presentador debe seguir en la misma frase, sin saltarse ninguna.

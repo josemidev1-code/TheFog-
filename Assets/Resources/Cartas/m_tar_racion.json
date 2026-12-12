@@ -1,0 +1,58 @@
+{
+  "id": "m_tar_racion",
+  "tipo": "casa",
+  "titulo": "Hacer cuentas",
+  "tipoDecision": "recursos",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "recurso:comida<=4"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Saco todo lo que queda de comida y lo pongo en la mesa: latas, legumbre, un trozo de tocino. Lo cuento. Lo divido por días. Lo divido por bocas.\n\nNo sale.",
+  "matices": [
+    {
+      "condiciones": [
+        "dentro:alguien>=2"
+      ],
+      "texto": "Divido por cuatro y luego, sin querer, por tres. Me miro la mano como si la mano hubiera decidido."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Racionar a la mitad",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:racionado"
+      ],
+      "resultado": "Lo apunto en un papel y lo clavo en la despensa. Nadie protesta. Todos lo leen dos veces.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir como hasta ahora",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Ya veremos. Mañana igual bajo al pueblo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Latas sobre la mesa.",
+  "ambiente": "La mesa de la cocina llena; un lápiz.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_tar_racion",
+  "variantes": []
+}

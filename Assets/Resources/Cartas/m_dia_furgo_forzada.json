@@ -1,0 +1,60 @@
+{
+  "id": "m_dia_furgo_forzada",
+  "tipo": "exterior",
+  "titulo": "La furgoneta, forzada",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "recurso:gasolina>=1"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Al volver a la furgoneta, la cerradura del depósito está rayada, como trabajada con un destornillador. No han podido abrirla.\n\nAlguien del pueblo. Alguien que me conoce el coche.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Quedarme vigilando un rato",
+      "condiciones": [],
+      "efectos": [
+        "bandera:vigilo_furgo"
+      ],
+      "resultado": "Veo pasar a medio pueblo. Todos miran la furgoneta. Ninguno me mira a mí.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Contárselo a Salcedo por radio",
+      "condiciones": [],
+      "efectos": [
+        "bandera:conto_furgo_salcedo"
+      ],
+      "resultado": "«Lo apunto, chaval.» Y luego, más bajo: «Tú no dejes la furgo sola de noche.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "No darle importancia",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Si hubieran querido de verdad, la habrían abierto.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Calle; un perro lejos.",
+  "ambiente": "La furgoneta; los arañazos en la tapa.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_dia_furgo_forzada",
+  "variantes": []
+}

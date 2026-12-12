@@ -1,0 +1,55 @@
+{
+  "id": "m_tar_lengua",
+  "tipo": "exterior",
+  "titulo": "La lengua de niebla",
+  "tipoDecision": "identidad",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "niebla>=2|dia==3"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Desde la torre la veo bajar: una lengua de niebla que sale de la boca de la mina y baja por la ladera, despacio, siguiendo la vaguada como el agua.\n\nPero va cuesta arriba al final. Hacia nosotros.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Cronometrarla con el reloj",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cronometro_niebla"
+      ],
+      "resultado": "Un metro cada cuatro segundos. No hay viento. Lo apunto: «Avanza sin viento.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Bajar a cerrar las rendijas",
+      "condiciones": [
+        "recurso:mantas>=1"
+      ],
+      "efectos": [
+        "recurso:mantas-1",
+        "bandera:tapo_rendijas"
+      ],
+      "resultado": "Meto una manta enrollada bajo la puerta del cuartel. Por si acaso. Por si acaso qué.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Viento que no se mueve.",
+  "ambiente": "La ladera; la lengua blanca; la torre.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_tar_lengua. Pista hacia p_niebla sin dar la pieza",
+  "variantes": []
+}

@@ -1,0 +1,51 @@
+{
+  "id": "dia_tiza",
+  "tipo": "exterior",
+  "titulo": "Tiza",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 1.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En el suelo de la plaza, unos niños han dibujado con tiza una rayuela. En la última casilla, en vez del «cielo», una torre.\n\nDebajo de la torre, una mancha negra hecha con carbón.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Preguntar quién lo ha dibujado",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_tiza"
+      ],
+      "resultado": "No queda ningún niño en la plaza. Solo la tiza, y unas huellas pequeñas que van hacia la iglesia.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Borrarlo con la bota",
+      "condiciones": [],
+      "efectos": [
+        "bandera:borro_tiza"
+      ],
+      "resultado": "Froto con la suela. La tiza se va. El carbón no.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada.",
+  "ambiente": "Empedrado mojado, colores de tiza deslavados.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_tiza. No es la pieza de los dibujos de los niños de Pilar (p_fuga): es su eco en la calle",
+  "variantes": []
+}

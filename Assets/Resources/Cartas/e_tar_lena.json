@@ -1,0 +1,53 @@
+{
+  "id": "e_tar_lena",
+  "tipo": "casa",
+  "titulo": "Partir leña",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [
+    "!bandera:hacha_dentro"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Me paso la tarde partiendo leña detrás del cuartel. El hacha se hunde, se atasca, se suelta. Al rato tengo las manos ardiendo y la cabeza vacía.\n\nEs lo mejor que me ha pasado en días.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Seguir hasta que oscurezca",
+      "condiciones": [],
+      "efectos": [
+        "recurso:lena+1",
+        "medida:animo+1"
+      ],
+      "resultado": "Apilo la leña contra la pared. Huele a resina. Por la noche me duelen hasta los dientes.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Parar a mitad",
+      "condiciones": [],
+      "efectos": [
+        "recurso:lena+1"
+      ],
+      "resultado": "Suficiente para dos noches. Me siento en el tajo a mirar cómo cae la luz.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Golpes de hacha, el eco en el monte.",
+  "ambiente": "Tajo, astillas, la pared de troncos.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_tar_lena",
+  "variantes": []
+}

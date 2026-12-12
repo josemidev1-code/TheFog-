@@ -1,0 +1,53 @@
+{
+  "id": "madr_golpe",
+  "tipo": "puerta",
+  "titulo": "Un golpe",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "niebla>=2|!bandera:luz_porche"
+  ],
+  "peso": 7,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Un golpe en la puerta. Uno solo. No es una llamada: es como si alguien hubiera apoyado el hombro.\n\nEspero el segundo. No llega.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Mirar por la mirilla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:miro_golpe"
+      ],
+      "resultado": "El porche, la niebla, la tabla floja que cruje sola cuando hiela. Nadie. En la madera, a la altura de mi cara, una marca húmeda.",
+      "abre": "man_marca_puerta",
+      "retraso": 1
+    },
+    {
+      "texto": "Quedarme sentado",
+      "condiciones": [],
+      "efectos": [
+        "bandera:golpe_madrugada"
+      ],
+      "resultado": "Me quedo sentado en el borde del catre hasta que deja de ser de noche.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Un golpe sordo, de cuerpo, no de nudillos. Después, el crujido de la tabla del porche.",
+  "ambiente": "La puerta atrancada; la mirilla, un punto gris.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · madr_golpe. Abre man_marca_puerta la mañana siguiente",
+  "variantes": []
+}

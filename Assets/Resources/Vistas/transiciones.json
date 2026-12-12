@@ -1,7 +1,7 @@
 {
  "version": 1,
  "nota": "Hilo vistas: transiciones en negro con sonido (VISTAS_E_INTERFAZ.md, apartado 1). Lo compone GuionNegro y lo hace sonar TransicionNegro. Variantes por noche (contexto:hora:), niebla y ánimo (medida:animo); condiciones del motor y claves contexto: de la escena y de quien llama. Una de cada diez (probRaro) con algo que no encaja. La furgoneta es aparte (Cabana/viaje.json).",
- "fundidoEntrada": 0.35,
+ "fundidoEntrada": 0.7,
  "fundidoSalida": 0.9,
  "saltarDesde": 1.0,
  "probRaro": 0.1,

@@ -421,6 +421,8 @@ static class Programa
             try
             {
                 if (nombre == "_motor") cat.PonerMotor(JsonSerializer.Deserialize<DatosMotor>(File.ReadAllText(f), Opciones), nombre);
+                // Hilo eventos: el libro de memoria (rasgos de semilla, piezas, hechos); sin él, toda condición «rasgo:» da error.
+                else if (nombre == "_memoria") cat.PonerMemoria(JsonSerializer.Deserialize<DatosMemoria>(File.ReadAllText(f), Opciones), nombre);
                 else if (!nombre.StartsWith("_")) cat.AgregarCarta(JsonSerializer.Deserialize<CartaDatos>(File.ReadAllText(f), Opciones), "Cartas/" + nombre);
             }
             catch (Exception ex) { cat.erroresCarga.Add(nombre + ": " + ex.Message); }

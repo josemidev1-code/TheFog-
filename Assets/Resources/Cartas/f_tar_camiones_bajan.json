@@ -1,0 +1,47 @@
+{
+  "id": "f_tar_camiones_bajan",
+  "tipo": "exterior",
+  "titulo": "Los camiones bajan",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Por la carretera del valle bajan camiones militares en fila, con las luces encendidas aunque es de día. Doce. Los cuento.\n\nNinguno sube.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Contarlos otra vez con los prismáticos",
+      "condiciones": [],
+      "efectos": [
+        "bandera:conto_camiones_bajan"
+      ],
+      "resultado": "En la caja del último, alguien me mira. Levanta la mano. No sé si saluda o si pide algo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Darles la espalda",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "El ruido tarda mucho en irse del valle.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Motores en fila, lejos.",
+  "ambiente": "La carretera del valle; la fila de faros.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_tar_camiones_bajan",
+  "variantes": []
+}

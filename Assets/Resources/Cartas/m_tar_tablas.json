@@ -1,0 +1,64 @@
+{
+  "id": "m_tar_tablas",
+  "tipo": "casa",
+  "titulo": "Clavar tablas",
+  "tipoDecision": "dilema",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "recurso:lena>=2",
+    "dia>=2"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Con tablas de la leñera podría tapiar la ventana del cuartel por fuera. Nadie podría mirar dentro. Nadie podría entrar.\n\nTampoco entraría la luz.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Clavarlas",
+      "condiciones": [],
+      "efectos": [
+        "recurso:lena-1",
+        "bandera:ventana_tapiada",
+        "medida:animo-1"
+      ],
+      "resultado": "Al acabar, el cuartel a mediodía parece de noche. Encendemos el quinqué a las cuatro.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Clavar solo la mitad de abajo",
+      "condiciones": [],
+      "efectos": [
+        "recurso:lena-1",
+        "bandera:ventana_media"
+      ],
+      "resultado": "Arriba queda una franja de cielo. Basta para saber si es de día.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "No clavar nada",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "La luz es lo único que tenemos que no se gasta.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Martillazos; el eco en el monte.",
+  "ambiente": "La ventana desde fuera; tablas grises.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_tar_tablas",
+  "variantes": []
+}

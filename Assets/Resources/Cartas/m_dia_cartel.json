@@ -1,0 +1,50 @@
+{
+  "id": "m_dia_cartel",
+  "tipo": "exterior",
+  "titulo": "SE BUSCA",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En la puerta del ayuntamiento, en las farolas, en la fuente: carteles escritos a mano. «SE BUSCA. Ramiro Ferrero, 58 años, salió el miércoles.» Una foto de carnet, un hombre con bigote.\n\nAlgunos carteles tienen debajo, a lápiz: «Lo vi el jueves en la pista.»",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Llevarme uno",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cartel_ramiro"
+      ],
+      "resultado": "Lo doblo en cuatro. El bigote se me queda mirando desde el bolsillo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Preguntar en el bar por él",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_ramiro"
+      ],
+      "resultado": "«Barrenista», dice el dueño. «De los de la carga.» Y ya no dice más.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Papel que se mueve con el viento.",
+  "ambiente": "Fachada del ayuntamiento; carteles a mano.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_dia_cartel. Ramiro, barrenista: pista hacia p_voladura sin dar la pieza",
+  "variantes": []
+}

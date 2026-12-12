@@ -1,0 +1,65 @@
+{
+  "id": "f_noc_golpes_fred",
+  "tipo": "puerta",
+  "titulo": "El ritmo de Fred",
+  "tipoDecision": "confianza",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "!vecino:fred:dentro",
+    "bandera:dejo_fuera_fred|bandera:fred_rechazado|vecino:fred:ido|bandera:fred_va_solo"
+  ],
+  "peso": 8,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Llaman a la puerta: dos golpes, pausa, tres. El ritmo de Fred. El mismo con que llamó el miércoles.\n\nFred no está.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Abrir",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+2",
+        "bandera:abrio_ritmo_fred"
+      ],
+      "resultado": "No hay nadie en el porche. En la barandilla, la gorra de Fred, mojada de niebla. La meto dentro y la dejo junto a la estufa.",
+      "abre": "f_man_gorra",
+      "retraso": 1
+    },
+    {
+      "texto": "Preguntar el santo y seña del cuartel",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_sena"
+      ],
+      "resultado": "Silencio. Luego, otra vez: dos golpes, pausa, tres. Exactamente igual. Como una grabación.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "No abrir",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Llaman una tercera vez. La tercera, más despacio, como quien se cansa de esperar a alguien que sabe que está.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Dos golpes, pausa, tres.",
+  "ambiente": "La puerta; la tranca; la mirilla negra.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_noc_golpes_fred. Cadena de Fred: f_noc_golpes_fred → f_man_gorra",
+  "variantes": []
+}

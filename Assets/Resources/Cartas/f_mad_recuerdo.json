@@ -1,0 +1,53 @@
+{
+  "id": "f_mad_recuerdo",
+  "tipo": "casa",
+  "titulo": "La última noche",
+  "tipoDecision": "identidad",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "No duermo. Me pongo a recordar, por orden, todo lo que ha pasado desde el miércoles. No me sale por orden.\n\nMe sale el abuelo, que no tiene nada que ver.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Dejarme ir con el recuerdo",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "bandera:recuerda_abuelo"
+      ],
+      "resultado": "El abuelo enseñándome a hacer nudos en el porche de su casa. «Este no se suelta nunca.» Me quedo dormido haciendo el nudo con la sábana.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apuntar todo lo que ha pasado",
+      "condiciones": [],
+      "efectos": [
+        "bandera:hizo_cronologia"
+      ],
+      "resultado": "Una página entera, por días. Al acabar, veo que me he saltado el viernes. No sé qué hice el viernes.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La estufa.",
+  "ambiente": "Techo; la oscuridad; los ojos abiertos.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_mad_recuerdo. Recuerdo del abuelo: depende de PASADO_DANIEL (propuesta sin aprobar)",
+  "variantes": []
+}

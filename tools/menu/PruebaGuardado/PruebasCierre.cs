@@ -67,7 +67,7 @@ static class PruebasCierre
         comprueba(r.lineaCarta.Contains("Zamora"), "la carta va camino de Zamora con la maestra");
         e5.Aplicar("bandera:pilar_retenida");
         r = CierreDemo.Componer(d, e5.Cumple);
-        comprueba(r.lineaCarta.Length == 0, "si el control retiene a Pilar no se dice que va a Zamora (línea pendiente del guion)");
+        comprueba(r.lineaCarta.Contains("carpeta de Mara"), "si el control retiene a Pilar, la carta está en la carpeta de Mara");
 
         // 7. Esquela: alguien que dejó fuera se fue.
         var e6 = Nuevo(cat);
@@ -89,7 +89,7 @@ static class PruebasCierre
         var e8 = Nuevo(cat);
         e8.Aplicar("pieza:p_torre"); e8.Aplicar("pieza:p_firma"); e8.Aplicar("vecino:fred:entra");
         r = CierreDemo.Componer(d, e8.Cumple);
-        comprueba(r.lineas.Count == 2 && r.lineas[0].StartsWith("Fred duerme") && r.lineas[1] == "Sé por qué no puede pararse. Sé quién firmó.", "tarjeta: quién duerme y qué sabe (" + string.Join(" | ", r.lineas) + ")");
+        comprueba(r.lineas.Count == 3 && r.lineas[0].StartsWith("Fred duerme") && r.lineas[1] == "Sé por qué no puede pararse. Sé quién firmó." && r.lineas[2].StartsWith("Del abuelo"), "tarjeta: quién duerme, qué sabe y qué lleva del abuelo (" + string.Join(" | ", r.lineas) + ")");
         comprueba(r.lineas.Count <= d.maxLineas, "la tarjeta no pasa de " + d.maxLineas + " líneas");
     }
 

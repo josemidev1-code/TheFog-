@@ -1,0 +1,48 @@
+{
+  "id": "f_dia_curva",
+  "tipo": "exterior",
+  "titulo": "Desde la curva",
+  "tipoDecision": "identidad",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Paro la furgoneta en la curva desde donde se ve todo Valdara. Me bajo. Me quedo mirando.\n\nEl lunes que llegué, el pueblo me pareció feo.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Mirar hasta memorizarlo",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "bandera:memorizo_valdara"
+      ],
+      "resultado": "La iglesia, la plaza, el bar, la tienda, el tejado de mi abuelo. Lo repaso dos veces, como quien estudia.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir sin mirar",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "No miro. Ya lo veré cuando cierre los ojos.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Viento; un perro.",
+  "ambiente": "La curva; el pueblo entero abajo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_dia_curva",
+  "variantes": []
+}

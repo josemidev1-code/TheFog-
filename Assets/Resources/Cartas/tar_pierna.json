@@ -1,0 +1,65 @@
+{
+  "id": "tar_pierna",
+  "tipo": "casa",
+  "titulo": "La venda",
+  "tipoDecision": "identidad",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "bandera:daniel_pierna"
+  ],
+  "peso": 2.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Me quito el pantalón para mirarme la pierna con luz. Desde la rodilla hacia abajo, la piel está gris, como la de un pescado al día siguiente.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Vendarla fuerte",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pierna_vendada"
+      ],
+      "resultado": "La vendo como me enseñaron en la mili. Apretada. No la veo, que es lo que quería.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Calentarla con agua",
+      "condiciones": [
+        "recurso:lena>=1"
+      ],
+      "efectos": [
+        "recurso:lena-1",
+        "medida:exposicion-1"
+      ],
+      "resultado": "Media hora con la pierna en un barreño de agua caliente. Vuelve el rosa, a trozos.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Pincharla con una aguja",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pincho_pierna"
+      ],
+      "resultado": "Clavo la aguja de coser un centímetro. Nada. A dos centímetros, algo. Lejos, como si fuera de otro.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La estufa; un barreño.",
+  "ambiente": "Luz de lámpara sobre una pierna desnuda.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · tar_pierna. El calor frena (canon)",
+  "variantes": []
+}

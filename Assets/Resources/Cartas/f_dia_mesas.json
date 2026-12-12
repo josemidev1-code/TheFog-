@@ -1,0 +1,51 @@
+{
+  "id": "f_dia_mesas",
+  "tipo": "exterior",
+  "titulo": "Mesas puestas",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Media Valdara está vacía. Las puertas abiertas. En una cocina, por la ventana, una mesa puesta para cuatro, con la sopa en los platos.\n\nLa sopa tiene nata. De días.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Entrar",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:entro_casa_vacia"
+      ],
+      "resultado": "Las sillas están retiradas como si se hubieran levantado todos a la vez. En el suelo, una servilleta y una dentadura.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Cerrar la puerta y seguir",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cerro_puertas"
+      ],
+      "resultado": "Cierro esa. Y la de al lado. Y la otra. Me paso media mañana cerrando puertas de gente que no está.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Una puerta que golpea con el viento.",
+  "ambiente": "Calle vacía; ventanas abiertas; una mesa puesta.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_dia_mesas",
+  "variantes": []
+}

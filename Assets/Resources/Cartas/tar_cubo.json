@@ -1,0 +1,54 @@
+{
+  "id": "tar_cubo",
+  "tipo": "casa",
+  "titulo": "El cubo",
+  "tipoDecision": "recursos",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:tiempo==escarcha|rasgo:tiempo==viento"
+  ],
+  "peso": 1.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El agua del cubo de la puerta se ha helado entera. Dentro se ha quedado atrapada una hoja.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Romper el hielo con el hacha",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Tres golpes. El hielo salta en trozos que parecen cristal de botella.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Calentar agua en la estufa",
+      "condiciones": [
+        "recurso:lena>=1"
+      ],
+      "efectos": [
+        "recurso:lena-1",
+        "medida:animo+1"
+      ],
+      "resultado": "Me lavo la cara con agua caliente. Por primera vez hoy me noto la cara.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Hielo que se parte.",
+  "ambiente": "Un cubo de zinc en el porche.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · tar_cubo",
+  "variantes": []
+}

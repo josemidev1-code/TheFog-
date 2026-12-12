@@ -1,0 +1,56 @@
+{
+  "id": "m_man_grieta_crece",
+  "tipo": "casa",
+  "titulo": "La grieta ha crecido",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3,
+    4
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La grieta del cristal ha llegado al centro. Ha echado una rama hacia abajo, como un río en un mapa.\n\nNadie ha tocado la ventana.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:grieta_tapada"
+      ],
+      "texto": "Ha salido por debajo del esparadrapo. Las tiras están levantadas en una esquina, como si alguien las hubiera rascado con la uña."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Medirla con el dedo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:midio_grieta"
+      ],
+      "resultado": "Un palmo y dos dedos. Ayer, menos de un palmo. Lo apunto como si importara.",
+      "abre": "m_noc_grieta_silba",
+      "retraso": 0
+    },
+    {
+      "texto": "Correr la cortina",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Con la cortina corrida no hay grieta.",
+      "abre": "m_noc_grieta_silba",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Un tic del cristal.",
+  "ambiente": "La ventana; la rama nueva de la grieta.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_man_grieta_crece",
+  "variantes": []
+}

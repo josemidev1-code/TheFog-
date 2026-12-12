@@ -27,6 +27,7 @@
  ],
  "condicionesFrio": [],
  "condicionesFigura": [
+  "!contexto:mundo_ventana",
   "contexto:hora:noche|madrugada",
   "niebla>=2",
   "contexto:infectado_suelto"

@@ -1,0 +1,56 @@
+{
+  "id": "f_dia_coche_linea",
+  "tipo": "exterior",
+  "titulo": "El coche de línea",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Por la carretera baja el coche de línea. El de las siete, el que no llegaba. Viene a mediodía, despacio, con las cortinillas echadas.\n\nNo para. No lleva conductor que yo vea.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:pilar_espera|bandera:viaja_pilar"
+      ],
+      "texto": "Pilar llevaba días esperando este coche. Pienso en ella, en la parada, con la maleta, hace tres días. Ojalá no lo esté viendo."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Correr detrás",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:corrio_coche_linea"
+      ],
+      "resultado": "Lo alcanzo en la curva. Golpeo la puerta. Una cortinilla se mueve un dedo. Sigue.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Quedarme mirando",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Se pierde hacia el puente cortado. No se oye que pare.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Motor de autobús viejo, lento.",
+  "ambiente": "La carretera; el autocar con las cortinillas echadas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_dia_coche_linea",
+  "variantes": []
+}

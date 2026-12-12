@@ -1,0 +1,53 @@
+{
+  "id": "m_mad_olor",
+  "tipo": "casa",
+  "titulo": "Olor a carbón",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "niebla>=2"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Me despierta un olor: carbón húmedo, piedra recién partida, aire de túnel. Dentro del cuartel.\n\nLa estufa está encendida y no huele así.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Buscar de dónde sale",
+      "condiciones": [],
+      "efectos": [
+        "bandera:busco_olor"
+      ],
+      "resultado": "Del suelo, de entre las tablas, junto a la puerta. Una franja blanca, finísima, que se deshace al tocarla.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Abrir un poco la ventana",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1"
+      ],
+      "resultado": "Fuera huele igual. Peor. Cierro.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada. El olfato despierto.",
+  "ambiente": "Oscuro; la franja blanca junto a la puerta.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_mad_olor. Pista hacia p_niebla sin dar la pieza",
+  "variantes": []
+}

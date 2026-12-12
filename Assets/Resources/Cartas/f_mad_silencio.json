@@ -1,0 +1,53 @@
+{
+  "id": "f_mad_silencio",
+  "tipo": "casa",
+  "titulo": "Todo se para",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "De golpe, todo se para. El generador. El viento. El tic de la estufa. Hasta mi reloj, juraría.\n\nUn silencio tan entero que oigo la sangre en los oídos.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Contar",
+      "condiciones": [],
+      "efectos": [
+        "bandera:conto_silencio"
+      ],
+      "resultado": "Cuarenta segundos. Luego, todo vuelve a la vez, como si alguien hubiera soltado un botón.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Contener la respiración",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "No la suelto hasta que vuelve el ruido. Cuando vuelve, me doy cuenta de que no era el único que la contenía.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "SILENCIO TOTAL durante cuarenta segundos.",
+  "ambiente": "Oscuro.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_mad_silencio. Pide al director de silencio un hueco largo",
+  "variantes": []
+}

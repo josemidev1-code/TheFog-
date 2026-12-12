@@ -1,0 +1,50 @@
+{
+  "id": "tar_vaho",
+  "tipo": "casa",
+  "titulo": "El vaho",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "bandera:entro_casa_abuelo|bandera:cuaderno_daniel|dia>=3"
+  ],
+  "peso": 1.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Al encender la estufa, los cristales se empañan. En el del cuarto, en el vaho, se marcan rayas finas. Dedos.\n\nAlguien escribió en este cristal hace mucho, y el vaho lo saca.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Leerlo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:leyo_vaho"
+      ],
+      "resultado": "Una D. torcida y un número: 72. En el 72 yo tenía nueve años. No recuerdo haber subido nunca a la torre.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Pasar la mano",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Paso la mano. El cristal queda limpio, y frío.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La estufa al prender.",
+  "ambiente": "Cristal empañado, letras infantiles.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · tar_vaho. PROPUESTA (PASADO_DANIEL es propuesta): sugiere que el abuelo subió a Daniel a la torre de niño, antes de 1973, y él no lo recuerda. Si no se aprueba, quitar la variante del 72",
+  "variantes": []
+}

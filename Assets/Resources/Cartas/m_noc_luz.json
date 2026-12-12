@@ -1,0 +1,60 @@
+{
+  "id": "m_noc_luz",
+  "tipo": "personaje",
+  "titulo": "La luz encendida",
+  "tipoDecision": "dilema",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "dentro:alguien>=2"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Uno de los de dentro quiere apagar el quinqué para dormir. Otro quiere dejarlo encendido toda la noche. Discuten en voz baja, muy rápido.\n\nLos dos me miran a mí.",
+  "matices": [
+    {
+      "condiciones": [
+        "dentro:infectado>=1"
+      ],
+      "texto": "El que quiere apagarla no mira la llama. Ni una vez. Como quien no mira el sol."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Dejarla encendida",
+      "condiciones": [],
+      "efectos": [
+        "bandera:luz_toda_noche",
+        "recurso:comida-1"
+      ],
+      "resultado": "El que quería apagarla se tapa la cabeza con la manta. Por la mañana tiene los ojos rojos, como si no hubiera dormido nada.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Apagarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:apago_luz_noche"
+      ],
+      "resultado": "En la oscuridad, alguien suspira, muy hondo, como aliviado. No sé cuál de los dos.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Susurros rápidos; el siseo del quinqué.",
+  "ambiente": "El quinqué en la mesa; dos caras a la luz.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_noc_luz. Pista hacia p_pierna (la luz cálida) sin dar la pieza",
+  "variantes": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "m_dia_mozo_papel",
+  "tipo": "personaje",
+  "titulo": "El mozo del cruce",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "En la plaza vuelvo a ver al mozo que llevé hasta el cruce. Está sentado en el bordillo, muy pálido, con el papel que les hicieron firmar en la mano.\n\nMe lo tiende sin decir nada.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Leérselo en voz alta",
+      "condiciones": [],
+      "efectos": [
+        "bandera:leyo_papel_mozo"
+      ],
+      "resultado": "«El abajo firmante se compromete a no comentar con terceros…» Me para con la mano. «Ya está. Ya sé lo que pone. Quería oírlo.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Decirle que lo queme",
+      "condiciones": [],
+      "efectos": [
+        "bandera:quemar_papel_mozo"
+      ],
+      "resultado": "Me mira como si le hubiera dicho que se pegara un tiro. Lo dobla y se lo guarda.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Plaza; un camión que arranca.",
+  "ambiente": "Bordillo; el papel arrugado.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_dia_mozo_papel. Final de la cadena del mozo (e_via_autostop). Pista hacia p_voladura; Matías tiene el otro camino",
+  "variantes": []
+}

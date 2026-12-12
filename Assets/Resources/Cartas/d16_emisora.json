@@ -1,0 +1,109 @@
+{
+  "id": "d16_emisora",
+  "tipo": "radio",
+  "titulo": "Canal dieciséis",
+  "tipoDecision": "identidad",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [
+    "medida:verdad>=3"
+  ],
+  "peso": 45,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La emisora tiene un canal que no uso: el dieciséis, el de socorro. Lo oyen la Guardia Civil de tres provincias, los camioneros del puerto y cualquier pastor con un walkie.\n\nSé lo que sé. Tengo el micro en la mano y el generador en marcha.",
+  "matices": [
+    {
+      "condiciones": [
+        "medida:verdad>=6"
+      ],
+      "texto": "Sé casi todo. Me falta por qué a mí, y eso fuera no le importa a nadie."
+    },
+    {
+      "condiciones": [
+        "medida:verdad<=3"
+      ],
+      "texto": "Sé poco. Lo bastante para que no me crean."
+    },
+    {
+      "condiciones": [
+        "bandera:trato_vertice"
+      ],
+      "texto": "La gasolina que me deja hablar es de ellos."
+    },
+    {
+      "condiciones": [
+        "bandera:lista_salcedo"
+      ],
+      "texto": "Tengo la libreta de Salcedo. Diecisiete nombres y el suyo."
+    },
+    {
+      "condiciones": [
+        "bandera:posdata_escrita"
+      ],
+      "texto": "A Sofía le escribí dos caras del tiempo y de la niebla. De esto, nada."
+    },
+    {
+      "condiciones": [
+        "bandera:apunto_matricula"
+      ],
+      "texto": "Tengo una matrícula apuntada. Las matrículas se entienden bien por radio."
+    },
+    {
+      "condiciones": [
+        "bandera:copia_nombres"
+      ],
+      "texto": "Y los nombres del 79, copiados a mano."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Contarlo todo, con nombres",
+      "condiciones": [],
+      "efectos": [
+        "bandera:conto_emisora",
+        "medida:lealtad_pueblo+2",
+        "medida:lealtad_vertice-2",
+        "medida:animo+1"
+      ],
+      "resultado": "Hablo once minutos. La galería siete, los extractores, la voladura, Manuel. Mi apellido lo digo dos veces, para que conste. Al soltar el pulsador, una voz de camionero, lejos: «Compañero, ¿eso es de broma?» No contesto. Que lo decida él.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Leer solo los nombres de los que faltan",
+      "condiciones": [],
+      "efectos": [
+        "bandera:leyo_nombres",
+        "medida:pueblo+1",
+        "medida:lealtad_pueblo+1"
+      ],
+      "resultado": "Los leo despacio, por casas. No digo de qué. Al acabar, silencio, y luego un pastor de la otra vertiente: «Recibido, Valdara. ¿Los rezamos o los buscamos?»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Dejar el micro]",
+      "condiciones": [],
+      "efectos": [
+        "cuenta:c_callo+1"
+      ],
+      "resultado": "Lo cuelgo. El canal dieciséis sigue ahí, limpio, con su soplido de mar. Fuera nadie sabe que hoy es distinto de ayer.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 2,
+  "sonido": "El soplido del canal de socorro. El pulsador del micro.",
+  "ambiente": "El dial, por primera vez en el 16. El micro pesa más que otros días.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · lunes 16 · d16_emisora. PROPUESTA pendiente de aprobar. Otra ruta a verdad_sale (la deriva _memoria.json de conto_emisora): contarlo sin saber bastante (verdad < 4) sigue contando como enterrarla.",
+  "variantes": []
+}

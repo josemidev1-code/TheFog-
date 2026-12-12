@@ -1,0 +1,54 @@
+{
+  "id": "madr_niebla_puerta",
+  "tipo": "casa",
+  "titulo": "Por debajo de la puerta",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "niebla>=2|bandera:torre_paro_noche|bandera:ventana_abierta"
+  ],
+  "peso": 10,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La niebla entra por debajo de la puerta. Muy despacio, pegada al suelo, como leche derramada.\n\nHuele a sótano.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Poner una toalla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:toalla_puerta"
+      ],
+      "resultado": "Enrollo la toalla y la pego al quicio. Por la mañana está mojada y fría, y huele igual.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Mirarla avanzar",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1"
+      ],
+      "resultado": "Llega hasta la pata de la mesa. Ahí se queda, como si esperara permiso.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada. La niebla no suena.",
+  "ambiente": "El suelo de madera, una franja blanca que entra del porche.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · madr_niebla_puerta. Niebla aire de la mina (canon p_niebla): el olor a sótano es pista, no pieza",
+  "variantes": []
+}

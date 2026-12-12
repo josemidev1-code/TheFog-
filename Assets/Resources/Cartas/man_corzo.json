@@ -1,0 +1,52 @@
+{
+  "id": "man_corzo",
+  "tipo": "exterior",
+  "titulo": "El corzo",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "niebla<=2"
+  ],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En el linde, un corzo. Quieto, mirando la cabaña. No come, no mueve las orejas.\n\nNos miramos un rato largo.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Quedarme mirando",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "bandera:miro_corzo"
+      ],
+      "resultado": "Al final se da la vuelta y se va sin prisa. Hacía días que no veía algo vivo que no tuviera miedo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dar una palmada",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Se va de un salto. Me queda la palmada en las manos, picando.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada. Luego, ramas.",
+  "ambiente": "Niebla baja entre los pinos; un corzo en el borde, gris como ella.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · man_corzo. Fauna (FAUNA.md): siempre lejos y en silueta",
+  "variantes": []
+}

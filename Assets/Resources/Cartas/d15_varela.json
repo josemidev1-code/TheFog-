@@ -1,0 +1,163 @@
+{
+  "id": "d15_varela",
+  "tipo": "personaje",
+  "titulo": "El coche limpio",
+  "tipoDecision": "identidad",
+  "fases": [
+    "manana",
+    "dia"
+  ],
+  "dias": [
+    4
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "Domingo. Un coche gris en el claro, limpio hasta los tapacubos. Aquí no sube nadie con un coche limpio.\n\nEl hombre espera de pie junto al pozo, con el abrigo abrochado y un sobre en la mano. «Usted es el nieto de Manuel. Soy Varela.» No me da la mano: mira la bombilla del porche, encendida a pleno día. «Su abuelo se llevaba trabajo a casa. Yo no reclamo nada. Compro.»\n\n«Mañana a las diez de la noche la empresa se hace cargo del Puesto 03. Preferiría que me lo entregase usted.»",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:cuaderno_daniel"
+      ],
+      "texto": "«Un cuaderno de tapas de hule, por ejemplo. Cuarenta y tantas páginas.» Sabe las páginas."
+    },
+    {
+      "condiciones": [
+        "bandera:tiene_fragmento"
+      ],
+      "texto": "«Y un frasco. No lo agite.» Lo dice como quien pide que no se pise lo fregado."
+    },
+    {
+      "condiciones": [
+        "bandera:cinta_guardada"
+      ],
+      "texto": "«Las cintas del jueves también tienen precio. Las cintas se estropean solas, con la humedad.»"
+    },
+    {
+      "condiciones": [
+        "bandera:trato_vertice"
+      ],
+      "texto": "«Los bidones llegaron bien, espero.» No lo pregunta."
+    },
+    {
+      "condiciones": [
+        "bandera:rechazo_trato"
+      ],
+      "texto": "«Por la emisora fue usted poco hablador. En persona la gente se entiende.»"
+    },
+    {
+      "condiciones": [
+        "bandera:sobre_vertice"
+      ],
+      "texto": "El sobre es igual que el del parabrisas. Más gordo."
+    },
+    {
+      "condiciones": [
+        "!bandera:cuaderno_daniel",
+        "!bandera:tiene_fragmento",
+        "!bandera:cinta_guardada"
+      ],
+      "texto": "«¿Nada? Entonces le compro lo que ha visto. Eso también se estropea solo.»"
+    },
+    {
+      "condiciones": [
+        "bandera:apunto_matricula"
+      ],
+      "texto": "Detrás, entre los pinos, la furgoneta blanca sin rótulo. La matrícula ya la llevo apuntada. Él lo sabe: me mira la mano."
+    },
+    {
+      "condiciones": [
+        "bandera:julian_vivo_pista"
+      ],
+      "texto": "«Y no pregunte más por nombres en el canal cinco. Pone nervioso al personal.»"
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "«¿Cuánto por el cuaderno?»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cuaderno_vendido",
+        "bandera:!cuaderno_daniel",
+        "medida:lealtad_vertice+3",
+        "recurso:gasolina+4",
+        "medida:animo-2",
+        "bandera:varela_visto",
+        "testigo:t_cuaderno"
+      ],
+      "resultado": "Dice una cifra. Es lo que gano en dos años. Cuenta los billetes sobre el brocal del pozo, sin prisa, y encima deja un vale por cuatro bidones. El cuaderno se lo guarda sin abrirlo. «Su abuelo tenía muy buena letra.»",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "bandera:cuaderno_daniel"
+      ]
+    },
+    {
+      "texto": "Darle el frasco",
+      "condiciones": [],
+      "efectos": [
+        "bandera:fragmento_vertice",
+        "bandera:!tiene_fragmento",
+        "medida:lealtad_vertice+2",
+        "medida:exposicion-1",
+        "bandera:varela_visto"
+      ],
+      "resultado": "Lo coge con un pañuelo y lo levanta contra la bombilla del porche. Dentro, el polvo se aparta de la luz. «Seis años en un sótano.» Por primera vez parece cansado. «Y decían que no servía para nada.»",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "bandera:tiene_fragmento"
+      ]
+    },
+    {
+      "texto": "«Aquí no hay nada suyo»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:nego_varela",
+        "medida:lealtad_pueblo+1",
+        "si(bandera:cuaderno_daniel):cuenta:c_mintio+1",
+        "bandera:varela_visto"
+      ],
+      "resultado": "«Claro.» Deja el sobre en el brocal y le pone una piedra encima, para el aire. «A las diez vuelvo a por la respuesta. A por la torre vuelvo de todas formas.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "«¿Dónde está el turno de noche?»",
+      "condiciones": [],
+      "efectos": [
+        "pieza:p_voladura",
+        "bandera:varela_turno",
+        "bandera:varela_visto"
+      ],
+      "resultado": "Tarda. «En su puesto. Hay gente que no deja el puesto ni cuando se le dice.» Mira al suelo, entre las patas de la torre. Solo un momento. Luego se sube al coche limpio.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "bandera:pregunto_turno|bandera:fred_dijo_nombre|bandera:pista_julian_1"
+      ]
+    },
+    {
+      "texto": "[No decir nada]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:tarjeta_varela",
+        "cuenta:c_callo+1",
+        "bandera:varela_visto"
+      ],
+      "resultado": "Espera lo que dura un cigarro que no enciende. Luego deja una tarjeta en el brocal: un nombre y un teléfono de Madrid. «La torre cambia de manos o cambia de dueño. Usted elige cuál de las dos cosas firma.»",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 4,
+  "sonido": "Un motor que se enfría: tic, tic. El generador. Ni un pájaro.",
+  "ambiente": "El claro a media mañana. Niebla baja, sucia; el coche gris demasiado limpio. La bombilla del porche encendida de día.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · domingo 15 · d15_varela. PROPUESTA pendiente de aprobar. Varela en persona (DIAS.md, domingo). Educado, eufemismos, no levanta la voz. Pone el plazo: lunes a las diez. Vender el cuaderno abre B y cierra A (ruta E3). «Seis años en un sótano» apunta a que la empresa quiere la veta.",
+  "variantes": []
+}

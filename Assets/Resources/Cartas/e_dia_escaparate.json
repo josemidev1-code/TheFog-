@@ -1,0 +1,58 @@
+{
+  "id": "e_dia_escaparate",
+  "tipo": "exterior",
+  "titulo": "El escaparate del bar",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El escaparate del bar reventó con el estampido del miércoles. El dueño barre los cristales a la acera, con una colilla apagada en la boca.\n\nMe mira sin decir nada.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Ayudarle a barrer",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo+1",
+        "bandera:ayudo_bar"
+      ],
+      "resultado": "Barremos sin hablar. Al acabar me pone un café con coñac y no me deja pagarlo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Preguntarle qué oyó",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_estampido"
+      ],
+      "resultado": "«Dos golpes», dice. «Uno abajo y uno arriba. Como cuando se carga doble.» Luego se calla, como si hubiera hablado de más.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Sus cristales; su acera.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Escoba sobre cristales.",
+  "ambiente": "Fachada de cal; el hueco del escaparate tapado con cartón.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_dia_escaparate. «Como cuando se carga doble»: pista de p_voladura sin dar la pieza",
+  "variantes": []
+}

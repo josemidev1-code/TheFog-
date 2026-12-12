@@ -1,0 +1,50 @@
+{
+  "id": "e_dia_nieto",
+  "tipo": "personaje",
+  "titulo": "Las manos de Manuel",
+  "tipoDecision": "identidad",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Un viejo con boina me para a la puerta del estanco. Me coge la mano sin pedir permiso y la gira.\n\n«Tú eres el nieto de Manuel. Tienes sus manos. Manos de no haber picado nunca.»",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Preguntarle por el abuelo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_abuelo_viejo"
+      ],
+      "resultado": "«Manuel subía cuando los demás bajaban», dice. «Siempre al revés.» No dice más. Me suelta la mano.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Decirle que se confunde",
+      "condiciones": [],
+      "efectos": [
+        "bandera:nego_abuelo"
+      ],
+      "resultado": "«Eso dijo él también, una vez», contesta, y se va riéndose sin dientes.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La campanilla del estanco.",
+  "ambiente": "Calle Real; la boina; los dedos nudosos.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_dia_nieto",
+  "variantes": []
+}

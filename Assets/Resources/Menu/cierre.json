@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nota": "Hilo menú: el cierre de la demo (EVENTOS.md grupo G, demo_cierre; CARTAS_SOFIA.md §5). Textos copiados tal cual del guion. Categorías de la tarjeta en el orden del guion; de cada una sale la primera línea que se cumpla, hasta maxLineas. «duerme» repite las líneas de quién duerme en el cuartel de Resources/Integracion/integracion.json (finMatices, hilo integración). «sabe» usa las dos frases que da el guion. «debe», «abuelo» y «tratado» están vacías: el guion no da su texto y ningún hilo lo inventa; las escribe el coordinador. La posdata la escribe noche_sola_sofia («Escribirle») en banderas posdata_*. De la línea de dónde está la carta, el guion da dos («o la que toque»): las demás (Matías a León, la carpeta de Mara, la hoja suelta si se quemó el sobre) están pendientes del coordinador.",
+  "nota": "Cierre de la demo (EVENTOS.md grupo G, demo_cierre; CARTAS_SOFIA.md §5). Las líneas de «sabe», «debe», «abuelo», «tratado» y las de dónde está la carta que el guion no daba las escribió el coordinador el 2/12/2026.",
   "maxLineas": 3,
   "categorias": [
     {
@@ -14,35 +14,114 @@
     },
     {
       "id": "sabe",
-      "nota": "Qué sabe Daniel (número de piezas, dicho con palabras). El guion da dos frases: p_torre y p_firma. Faltan las demás piezas.",
+      "nota": "Qué sabe Daniel. Primero la cuenta grande, luego parejas que se explican juntas, luego cada pieza sola (coordinador, 2/12/2026).",
       "lineas": [
+        { "condiciones": ["medida:verdad>=5"], "texto": "Sé bastante para no poder decir que no lo sabía." },
         { "condiciones": ["bandera:sabe_p_torre", "bandera:sabe_p_firma"], "texto": "Sé por qué no puede pararse. Sé quién firmó." },
+        { "condiciones": ["bandera:sabe_p_elegido", "bandera:sabe_p_firma"], "texto": "Sé quién firmó. Y sé para quién pidió la plaza." },
+        { "condiciones": ["bandera:sabe_p_fuga", "bandera:sabe_p_firma"], "texto": "Sé quién firmó y de qué murió." },
+        { "condiciones": ["bandera:sabe_p_niebla", "bandera:sabe_p_torre"], "texto": "Sé de dónde sale la niebla. Y qué la aguanta debajo." },
         { "condiciones": ["bandera:sabe_p_torre"], "texto": "Sé por qué no puede pararse." },
-        { "condiciones": ["bandera:sabe_p_firma"], "texto": "Sé quién firmó." }
+        { "condiciones": ["bandera:sabe_p_firma"], "texto": "Sé quién firmó." },
+        { "condiciones": ["bandera:sabe_p_voladura"], "texto": "Sé que lo del miércoles no fue un accidente." },
+        { "condiciones": ["bandera:sabe_p_elegido"], "texto": "Sé que la plaza venía con mi nombre." },
+        { "condiciones": ["bandera:sabe_p_fuga"], "texto": "Sé de qué murió el abuelo." },
+        { "condiciones": ["bandera:sabe_p_grisu"], "texto": "Sé que en el 79 no fue grisú." },
+        { "condiciones": ["bandera:sabe_p_niebla"], "texto": "Sé que la niebla no es tiempo." },
+        { "condiciones": ["bandera:sabe_p_pierna"], "texto": "Sé que empieza por una pierna. Y que el calor la frena." },
+        { "condiciones": ["medida:verdad<=0"], "texto": "No sé nada que pueda contar sin que se rían." }
       ]
     },
-    { "id": "debe", "nota": "A quién le debe algo. PENDIENTE: el guion no da el texto.", "lineas": [] },
-    { "id": "abuelo", "nota": "Qué lleva del abuelo. PENDIENTE: el guion no da el texto.", "lineas": [] },
-    { "id": "tratado", "nota": "Con quién ha tratado. PENDIENTE: el guion no da el texto.", "lineas": [] }
+    {
+      "id": "debe",
+      "nota": "A quién le debe algo (coordinador, 2/12/2026).",
+      "lineas": [
+        { "condiciones": ["bandera:fiado_remedios"], "texto": "Remedios me fió. Lo fiado se cobra en cama." },
+        { "condiciones": ["bandera:mensaje_turno"], "texto": "Le hice un favor al hombre del cordón. Esa gente apunta los favores." },
+        { "condiciones": ["bandera:elena_aliada"], "texto": "Le debo una a Elena. Ella no lo apunta. Yo sí." },
+        { "condiciones": ["bandera:galletas_remedios"], "texto": "Me comí las galletas de Remedios. Aquí eso también es deber algo." },
+        { "condiciones": ["bandera:dio_gasolina_elena"], "texto": "Elena me debe medio bidón. No pienso cobrárselo." }
+      ]
+    },
+    {
+      "id": "abuelo",
+      "nota": "Qué lleva del abuelo (coordinador, 2/12/2026).",
+      "lineas": [
+        { "condiciones": ["bandera:fragmento_entregado|bandera:fragmento_destruido|bandera:cuaderno_entregado"], "texto": "Del abuelo ya no llevo nada. Lo di, y no sé si a quien debía." },
+        { "condiciones": ["bandera:tiene_fragmento"], "texto": "Llevo la piedra que el abuelo subió de la mina. La noto a través de la tela." },
+        { "condiciones": ["bandera:cuaderno_daniel"], "texto": "Llevo el cuaderno del abuelo. La letra se le va torciendo hacia el final." },
+        { "condiciones": ["bandera:leyo_carta_abuelo"], "texto": "Llevo su carta. La he leído dos veces y ninguna entera." },
+        { "condiciones": ["bandera:planos_abuelo"], "texto": "Llevo los planos del sótano, doblados en cuatro." },
+        { "condiciones": ["bandera:grabo_abuelo"], "texto": "Llevo una cinta con su voz. No la he vuelto a poner." },
+        { "condiciones": ["bandera:entro_casa_abuelo"], "texto": "Del abuelo llevo el olor de su casa en la chaqueta." },
+        { "condiciones": ["!bandera:entro_casa_abuelo"], "texto": "Del abuelo llevo una llave que todavía no he usado." }
+      ]
+    },
+    {
+      "id": "tratado",
+      "nota": "Con quién ha tratado (coordinador, 2/12/2026).",
+      "lineas": [
+        { "condiciones": ["bandera:trato_vertice", "bandera:trato_gobierno"], "texto": "He tratado con los dos lados. Ninguno se fía de mí, y hacen bien." },
+        { "condiciones": ["bandera:trato_vertice"], "texto": "He hecho un trato con la voz de la emisora. Cumple. Eso es lo peor." },
+        { "condiciones": ["bandera:trato_gobierno"], "texto": "He tratado con Mara Ríos. Sabe de mí más de lo que le he contado." },
+        { "condiciones": ["bandera:engano_mara"], "texto": "Le mentí a Mara Ríos a la cara. Creo que lo apuntó." },
+        { "condiciones": ["bandera:rechazo_trato"], "texto": "Le dije que no a la voz de la emisora. Todavía espero la factura." },
+        { "condiciones": ["bandera:mintio_salcedo"], "texto": "A Salcedo le he mentido. Me tuteaba." },
+        { "condiciones": ["bandera:conto_salcedo"], "texto": "Con quien más hablo es con Salcedo. Por radio, y diciendo cambio." }
+      ]
+    }
   ],
   "banderaPosdata": "posdata_escrita",
   "banderaPosdataPerdida": "carta_rota",
   "maxPosdata": 3,
   "posdata": [
-    { "bandera": "posdata_casa", "texto": "He entrado en la casa. Tenías razón: las cosas no se esperan." },
-    { "bandera": "posdata_llave", "texto": "Sigo sin entrar en la casa. La llave sí la llevo." },
-    { "bandera": "posdata_abro", "texto": "Aquí llama gente de noche. Abro. Tú dirías que no parezco yo." },
-    { "bandera": "posdata_no_abro", "texto": "Aquí llama gente de noche. No abro. Ya sé lo que vas a decir." },
-    { "bandera": "posdata_sin_novedad", "texto": "He dado un parte que ponía \"sin novedad\". Me acordé de ti al escribirlo." },
-    { "bandera": "posdata_salcedo", "texto": "Le he contado a un cabo de la municipal más cosas en dos días que a ti en un año. No es justo. Ya lo sé." },
-    { "bandera": "posdata_callo", "texto": "Aquí también me preguntan cosas. Tampoco contesto." },
-    { "bandera": "posdata_fred", "texto": "Tengo a un hombre durmiendo en la cocina. Cojea. No ronca." },
-    { "bandera": "posdata_gasolina", "texto": "He dado gasolina que no me sobraba. No me preguntes por qué; todavía lo estoy pensando." },
-    { "bandera": "posdata_esquela", "texto": "Hay un nombre en la puerta de la iglesia que es cosa mía." }
+    {
+      "bandera": "posdata_casa",
+      "texto": "He entrado en la casa. Tenías razón: las cosas no se esperan."
+    },
+    {
+      "bandera": "posdata_llave",
+      "texto": "Sigo sin entrar en la casa. La llave sí la llevo."
+    },
+    {
+      "bandera": "posdata_abro",
+      "texto": "Aquí llama gente de noche. Abro. Tú dirías que no parezco yo."
+    },
+    {
+      "bandera": "posdata_no_abro",
+      "texto": "Aquí llama gente de noche. No abro. Ya sé lo que vas a decir."
+    },
+    {
+      "bandera": "posdata_sin_novedad",
+      "texto": "He dado un parte que ponía \"sin novedad\". Me acordé de ti al escribirlo."
+    },
+    {
+      "bandera": "posdata_salcedo",
+      "texto": "Le he contado a un cabo de la municipal más cosas en dos días que a ti en un año. No es justo. Ya lo sé."
+    },
+    {
+      "bandera": "posdata_callo",
+      "texto": "Aquí también me preguntan cosas. Tampoco contesto."
+    },
+    {
+      "bandera": "posdata_fred",
+      "texto": "Tengo a un hombre durmiendo en la cocina. Cojea. No ronca."
+    },
+    {
+      "bandera": "posdata_gasolina",
+      "texto": "He dado gasolina que no me sobraba. No me preguntes por qué; todavía lo estoy pensando."
+    },
+    {
+      "bandera": "posdata_esquela",
+      "texto": "Hay un nombre en la puerta de la iglesia que es cosa mía."
+    }
   ],
   "posdataNinguna": "Sin novedad. Es broma. No es broma.",
   "lineaCarta": [
+    { "condiciones": ["bandera:carta_sale", "bandera:pilar_retenida"], "texto": "La carta está en una carpeta de Mara Ríos. No le han quitado el sello." },
     { "condiciones": ["bandera:carta_sale", "bandera:pilar_salio", "!bandera:pilar_retenida"], "texto": "La carta va camino de Zamora en el bolso de una maestra." },
+    { "condiciones": ["bandera:carta_sale", "bandera:viaja_matias"], "texto": "La carta va camino de León en la cazadora de Matías." },
+    { "condiciones": ["bandera:carta_quemada"], "texto": "El sobre se quemó. La hoja la llevo suelta, doblada por donde ya se rompía." },
     { "condiciones": ["!bandera:carta_sale", "!bandera:carta_quemada"], "texto": "La carta sigue en la mesa, con el sello puesto." }
   ],
   "varela": [

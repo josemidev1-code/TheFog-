@@ -1,0 +1,54 @@
+{
+  "id": "f_dia_elena_fuma",
+  "tipo": "personaje",
+  "titulo": "Elena fuma",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "!bandera:elena_cerro_consulta",
+    "medida:elena>=1|bandera:elena_aliada"
+  ],
+  "peso": 6,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Elena sale del dispensario y se sienta en el escalón. Enciende un cigarro con las manos temblando. No me ve hasta que me siento a su lado.\n\nNo dice nada. Yo tampoco.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Quedarme callado con ella",
+      "condiciones": [],
+      "efectos": [
+        "medida:elena+1",
+        "bandera:silencio_elena"
+      ],
+      "resultado": "Fuma el cigarro entero. Al acabar, me pone la mano en la rodilla un segundo y se levanta. Ni una palabra. No hacía falta.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Preguntarle cuántos quedan",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_elena_cuantos"
+      ],
+      "resultado": "Levanta tres dedos. Luego dobla uno. Luego tira el cigarro y entra.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El mechero; el silencio del pueblo.",
+  "ambiente": "El escalón del dispensario; el humo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_dia_elena_fuma",
+  "variantes": []
+}

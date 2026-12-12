@@ -1,0 +1,49 @@
+{
+  "id": "e_man_grieta",
+  "tipo": "casa",
+  "titulo": "Una grieta en el cristal",
+  "tipoDecision": "recursos",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 6,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Con la luz de la mañana la veo: una grieta en el cristal de la ventana del cuartel, de la esquina hasta casi el centro. Fina como un pelo.\n\nAnoche no estaba. El estampido del miércoles llegó hasta aquí.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Tapar la grieta con esparadrapo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:grieta_tapada"
+      ],
+      "resultado": "Dos tiras de esparadrapo en cruz. Queda feo. Queda.",
+      "abre": "m_man_grieta_crece",
+      "retraso": 1
+    },
+    {
+      "texto": "Dejarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:grieta_abierta"
+      ],
+      "resultado": "Paso el dedo por encima. No corta. Todavía.",
+      "abre": "m_man_grieta_crece",
+      "retraso": 1
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El cristal hace un tic minúsculo cuando le da el sol.",
+  "ambiente": "La ventana, la grieta brillando.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_man_grieta. Cadena del cristal: e_man_grieta → m_man_grieta_crece → m_noc_grieta_silba → f_mad_grieta",
+  "variantes": []
+}

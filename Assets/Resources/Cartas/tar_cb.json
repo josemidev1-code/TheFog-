@@ -1,0 +1,52 @@
+{
+  "id": "tar_cb",
+  "tipo": "radio",
+  "titulo": "Alguien en la banda ciudadana",
+  "tipoDecision": "confianza",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "!bandera:torre_sin_corriente"
+  ],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En la emisora pequeña, la de la banda ciudadana, una voz de hombre joven: «¿Alguien me copia? ¿Alguien en Valdara me copia? Cambio.»\n\nNo es Salcedo. No es la voz de la empresa.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Contestar",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cb_contesto"
+      ],
+      "resultado": "Le digo que soy el de la torre. Se ríe de alivio. Dice que está en un coche, sin gasolina, en la carretera vieja. Que mañana intentará llegar. Cambio.",
+      "abre": "noc_cb",
+      "retraso": 0
+    },
+    {
+      "texto": "Escuchar sin contestar",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cb_escucho"
+      ],
+      "resultado": "Repite la pregunta diez veces. A la undécima ya no dice «cambio».",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Estática de CB; una voz joven, nerviosa.",
+  "ambiente": "La emisora con su luz roja.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · tar_cb. Abre noc_cb esa misma noche si se contesta",
+  "variantes": []
+}

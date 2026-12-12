@@ -31,7 +31,7 @@ namespace TheFog.Valdara.Degradacion
             hoy.SetParent(raiz, false);
 
             var puertas = new Dictionary<string, PuertaLlamable>();
-            foreach (var pl in UnityEngine.Object.FindObjectsByType<PuertaLlamable>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            foreach (var pl in UnityEngine.Object.FindObjectsByType<PuertaLlamable>(FindObjectsInactive.Exclude))
                 if (pl != null && !string.IsNullOrEmpty(pl.id) && !puertas.ContainsKey(pl.id)) puertas[pl.id] = pl;
 
             Casas(datos, p, plantillas, puertas);
@@ -236,7 +236,7 @@ namespace TheFog.Valdara.Degradacion
 
         static AnclaGuion BuscarAncla(string id)
         {
-            foreach (var a in UnityEngine.Object.FindObjectsByType<AnclaGuion>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            foreach (var a in UnityEngine.Object.FindObjectsByType<AnclaGuion>(FindObjectsInactive.Exclude))
                 if (a != null && a.id == id) return a;
             return null;
         }

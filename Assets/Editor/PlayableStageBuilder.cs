@@ -14,7 +14,7 @@ namespace TheFog.EditorTools
   {
    if(File.Exists(ScenePath))throw new System.Exception("Existing staging scene preserved; edit it directly");
    var scene=EditorSceneManager.OpenScene("Assets/Scenes/FirstPlayable.unity");
-   foreach(var intro in Object.FindObjectsByType<FogIntroduction>(FindObjectsSortMode.None))intro.playOnStart=false;
+   foreach(var intro in Object.FindObjectsByType<FogIntroduction>())intro.playOnStart=false;
    var house=GameObject.Find("CasaDaniel");if(!house)throw new System.Exception("Verified house instance not found");
    // Fit collision to the real exterior instead of a whole-building bounding box.
    foreach(var c in house.GetComponents<Collider>())Object.DestroyImmediate(c);
@@ -33,7 +33,7 @@ namespace TheFog.EditorTools
    RenderSettings.fogDensity=.016f;
    EditorSceneManager.SaveScene(scene,ScenePath);AssetDatabase.SaveAssets();
    // Capture at human height, without saving this camera change into the scene.
-   var camera=Object.FindFirstObjectByType<FogPlayerController>().GetComponentInChildren<Camera>();camera.transform.position=new Vector3(-4,1.65f,-5);camera.transform.LookAt(house.transform.position+Vector3.up*2.3f);DanielRoomBuilder.Capture(camera,"docs/playable-stage-house.png");
+   var camera=Object.FindAnyObjectByType<FogPlayerController>().GetComponentInChildren<Camera>();camera.transform.position=new Vector3(-4,1.65f,-5);camera.transform.LookAt(house.transform.position+Vector3.up*2.3f);DanielRoomBuilder.Capture(camera,"docs/playable-stage-house.png");
    File.WriteAllText("docs/playable-stage-build.json","{\"saved\":true,\"scene\":\""+ScenePath+"\",\"houseExteriorMeshColliders\":true,\"connectedInterior\":false,\"groundModelGenerated\":false,\"browserBlock\":\"Local browser use disabled in Work settings\"}");
   }
  }

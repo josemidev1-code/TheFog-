@@ -1,0 +1,50 @@
+{
+  "id": "f_dia_guante",
+  "tipo": "exterior",
+  "titulo": "El guante rojo",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "bandera:busco_r12"
+  ],
+  "peso": 8,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En el tablón de la iglesia hay un guante pequeño de lana roja, clavado con una chincheta. Debajo: «¿De quién es? Preguntar en la casa del cura.»\n\nEs igual que el de la zarza del camino.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Ir a la casa del cura",
+      "condiciones": [],
+      "efectos": [
+        "bandera:fue_casa_cura"
+      ],
+      "resultado": "Abre una mujer mayor. «Ya no hace falta», dice antes de que hable. «Ya apareció.» No dice quién. No dice cómo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlo",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "El guante se mueve con el viento, como si saludara.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Viento; la chincheta que vibra.",
+  "ambiente": "El tablón de anuncios; el guante rojo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_dia_guante",
+  "variantes": []
+}

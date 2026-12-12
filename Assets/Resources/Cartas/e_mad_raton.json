@@ -1,0 +1,50 @@
+{
+  "id": "e_mad_raton",
+  "tipo": "casa",
+  "titulo": "El ratón",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Algo roe en la despensa. Rasca, roe, para, roe. Un ratón. O una rata grande.\n\nSi se come el pan no hay pan.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Poner la trampa",
+      "condiciones": [],
+      "efectos": [
+        "bandera:trampa_raton"
+      ],
+      "resultado": "Por la mañana la trampa está saltada y vacía. Ni ratón ni queso.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Meter el pan en la lata",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "La lata de galletas de mi madre, la de los dibujos de Toledo. El ratón sigue royendo otra cosa.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Roer, rascar, silencio, roer.",
+  "ambiente": "Despensa a oscuras.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_mad_raton",
+  "variantes": []
+}

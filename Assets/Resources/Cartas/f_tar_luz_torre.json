@@ -1,0 +1,54 @@
+{
+  "id": "f_tar_luz_torre",
+  "tipo": "exterior",
+  "titulo": "La luz roja",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "!bandera:torre_sin_corriente"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La luz roja de la torre, la que avisa a los aviones, parpadea fuera de su ritmo. Tres rápidas, una larga. Tres rápidas, una larga.\n\nNunca ha hecho eso.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Apuntar el ritmo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:apunto_ritmo_torre"
+      ],
+      "resultado": "Lo apunto con rayas y puntos. Cuando lo leo, me doy cuenta de que es el mismo ritmo que los pitidos de la radio.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Subir a mirar la caja",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:subio_caja_luz"
+      ],
+      "resultado": "La caja está precintada. El precinto es nuevo, con el sello de una empresa que no conozco: un triángulo dentro de un círculo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El zumbido de la torre.",
+  "ambiente": "La torre; la luz roja contra el gris.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_tar_luz_torre. El triángulo dentro de un círculo: logotipo de Vértice; eco de p_torre sin dar la pieza",
+  "variantes": []
+}

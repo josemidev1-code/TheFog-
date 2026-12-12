@@ -1,0 +1,53 @@
+{
+  "id": "e_noc_jabalies_cubo",
+  "tipo": "exterior",
+  "titulo": "Jabalíes en la basura",
+  "tipoDecision": "recursos",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Un estruendo detrás del cuartel. El cubo de la basura, por el suelo. Gruñidos, cosas que ruedan. Jabalíes: una piara.\n\nComen de todo. Y se llevan lo que no comen.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Salir con la linterna y gritar",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1",
+        "bandera:espanto_jabalies"
+      ],
+      "resultado": "La linterna les pilla los ojos verdes. Se van al trote, sin prisa, como quien sabe que va a volver.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlos",
+      "condiciones": [],
+      "efectos": [
+        "recurso:comida-1"
+      ],
+      "resultado": "Por la mañana falta un saco de patatas que estaba fuera. Y hay hoyos por todas partes.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Metal que rueda, gruñidos, pezuñas.",
+  "ambiente": "Detrás del cuartel; el cubo volcado.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_noc_jabalies_cubo. Naturaleza del early (Josemi: «al principio, animales»)",
+  "variantes": []
+}

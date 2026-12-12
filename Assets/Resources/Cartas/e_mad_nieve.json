@@ -1,0 +1,52 @@
+{
+  "id": "e_mad_nieve",
+  "tipo": "exterior",
+  "titulo": "La primera nevada",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "rasgo:tiempo==escarcha|rasgo:tiempo==llovizna"
+  ],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Me despierta una luz rara, azul. Ha nevado. Poco: un dedo, lo justo para que el monte entero se vuelva blanco y callado.\n\nNi una huella en el porche.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Salir a pisarla",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "bandera:piso_nieve"
+      ],
+      "resultado": "Dejo mis huellas hasta la caseta del generador. Las únicas.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Mirarla desde la cama",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "La luz azul me deja dormir otra hora.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Silencio de nieve.",
+  "ambiente": "Todo blanco; la cabaña oscura en medio.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_mad_nieve. Siembra piso_nieve (la lee f_man_huellas_cuatro)",
+  "variantes": []
+}

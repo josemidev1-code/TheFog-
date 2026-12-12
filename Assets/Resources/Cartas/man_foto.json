@@ -1,0 +1,53 @@
+{
+  "id": "man_foto",
+  "tipo": "casa",
+  "titulo": "La foto",
+  "tipoDecision": "identidad",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "!bandera:foto_boca_abajo",
+    "rasgo:tiempo==viento|bandera:ventana_abierta"
+  ],
+  "peso": 2.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La foto de Sofía se ha caído de la repisa. Boca abajo, en el suelo, con el cristal entero.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Levantarla",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Sale riéndose de algo que dije yo en el 85. No me acuerdo de qué.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarla así",
+      "condiciones": [],
+      "efectos": [
+        "bandera:foto_boca_abajo"
+      ],
+      "resultado": "La dejo boca abajo. Paso por encima todo el día.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Viento en la chapa del tejado.",
+  "ambiente": "La repisa con el hueco del marco y una línea de polvo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · man_foto",
+  "variantes": []
+}

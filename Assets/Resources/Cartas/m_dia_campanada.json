@@ -1,0 +1,51 @@
+{
+  "id": "m_dia_campanada",
+  "tipo": "exterior",
+  "titulo": "Una campanada",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "niebla>=2|dia==3"
+  ],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Una sola campanada, a deshora. Las cuatro y veinte. La gente se para en la plaza y mira la torre de la iglesia.\n\nEn el campanario no hay nadie. La cuerda está atada a su gancho.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Subir al campanario",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:subio_campanario"
+      ],
+      "resultado": "Arriba, solo palomas muertas y viento. La campana todavía vibra si le pones la mano.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir con lo mío",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "La gente vuelve a moverse. Nadie lo comenta.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Una campanada grave, larga.",
+  "ambiente": "La plaza; la torre de la iglesia.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_dia_campanada",
+  "variantes": []
+}

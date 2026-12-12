@@ -1,0 +1,151 @@
+{
+  "id": "d16_ultima_dosis",
+  "tipo": "puerta",
+  "titulo": "La del pañuelo",
+  "tipoDecision": "dilema",
+  "fases": [
+    "tarde",
+    "noche"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [
+    "recurso:dosis>=1"
+  ],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "Queda una ampolla. La del pañuelo con la M.\n\nLa de los Peña sube a media tarde con la pequeña en brazos. La cría arrastra el pie izquierdo desde el desayuno. La madre no pide: me enseña el pie, descalzo, gris hasta el tobillo, y me lo deja mirar todo el tiempo que quiera.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:dosis_al_crio"
+      ],
+      "texto": "Al mayor le di la otra. Come. Dos de la misma casa ya es elegir familia."
+    },
+    {
+      "condiciones": [
+        "bandera:dosis_para_mi"
+      ],
+      "texto": "La otra me la puse yo. La madre lo sabe: en Valdara se sabe."
+    },
+    {
+      "condiciones": [
+        "bandera:no_contesto_dosis"
+      ],
+      "texto": "La otra vez no contesté. Por eso ha subido en persona."
+    },
+    {
+      "condiciones": [
+        "bandera:daniel_pierna"
+      ],
+      "texto": "Me duele la mía. Cargo el peso en la otra para que no se note. Se nota."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Para la cría",
+      "condiciones": [],
+      "efectos": [
+        "recurso:dosis-1",
+        "bandera:dosis_a_la_cria",
+        "bandera:dosis_a_otro",
+        "medida:pueblo+2",
+        "medida:animo+1",
+        "testigo:t_dosis"
+      ],
+      "resultado": "Se la pongo yo, en el muslo, con la aguja hervida. No llora. La madre me coge la muñeca un segundo, fuerte, y la suelta como si quemara. A la hora, la cría pide pan.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Para Fred",
+      "condiciones": [],
+      "efectos": [
+        "recurso:dosis-1",
+        "bandera:dosis_a_fred",
+        "bandera:dosis_a_otro",
+        "vecino:fred=expuesto",
+        "medida:fred+3",
+        "medida:pueblo-1",
+        "testigo:t_dosis"
+      ],
+      "resultado": "Le hago subir a la luz. Se resiste dos pasos, como un perro al veterinario. Con la aguja dentro dice «Julián», y luego, al rato, con su voz de siempre: «¿Qué hago yo aquí con esta pinta?» La de los Peña baja el sendero sin volverse. La cría me mira por encima del hombro de su madre.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "vecino:fred==infectado",
+        "!vecino:fred:ido",
+        "!bandera:fred_muerto"
+      ]
+    },
+    {
+      "texto": "Para mí",
+      "condiciones": [],
+      "efectos": [
+        "recurso:dosis-1",
+        "bandera:dosis_para_mi",
+        "bandera:dosis_ultima_mia",
+        "medida:exposicion-4",
+        "medida:pueblo-2",
+        "medida:animo-2",
+        "testigo:t_dosis"
+      ],
+      "resultado": "«No queda», digo. Miento mal y da igual. Me la pongo de noche, a oscuras, para no verme. El dolor se retira de la pierna como el agua de una acequia. Esta noche hacen falta dos manos y dos piernas. Eso me digo.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "bandera:daniel_pierna|medida:exposicion>=6"
+      ]
+    },
+    {
+      "texto": "Bajársela a Elena. Que decida ella",
+      "condiciones": [],
+      "efectos": [
+        "recurso:dosis-1",
+        "bandera:dosis_elena_decide",
+        "bandera:dosis_a_otro",
+        "medida:elena+2",
+        "medida:lealtad_pueblo+1"
+      ],
+      "resultado": "Elena mira la ampolla al trasluz. «¿Sabes lo que me pides?» «Sí.» «No. Me pides que firme otra vez.» Se la guarda en el bolsillo de la bata. No me dice a quién. No se lo pregunto.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "!bandera:elena_muerta"
+      ]
+    },
+    {
+      "texto": "[Guardarla]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:dosis_guardada",
+        "medida:animo-2",
+        "cuenta:c_callo+1"
+      ],
+      "resultado": "La madre espera a que yo diga algo. Luego calza a la cría, despacio, primero el pie bueno. La ampolla sigue en la caja de las pilas. Es lo único de esta casa que todavía puede servir para algo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 50,
+  "opcionPorDefecto": 4,
+  "sonido": "Un zapato pequeño que arrastra por la tarima. El cristal de la ampolla contra las pilas.",
+  "ambiente": "El porche bajo la bombilla. Un pie de niña, descalzo, gris hasta el tobillo.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · lunes 16 · d16_ultima_dosis. PROPUESTA pendiente de aprobar. Decisión de giro 2 (DIAS.md; CALIDAD §2: «la última dosis: Fred o la niña del vecino»). A Fred lo devuelve (otra mano para A). A Daniel le baja la exposición y deja de estar infectado.",
+  "variantes": [
+    {
+      "condiciones": [
+        "vecino:fred==infectado",
+        "!vecino:fred:ido",
+        "!bandera:fred_muerto"
+      ],
+      "texto": "Queda una ampolla. La del pañuelo con la M.\n\nLa de los Peña sube con la pequeña en brazos: la cría arrastra el pie izquierdo desde el desayuno. Detrás, sin pisar el porche, Fred. Hoy cojea de la otra. De la buena.\n\nNo pide nada. Se queda donde la bombilla no le da de lleno y dice que Julián está arriba, bien, y que de día no se le ve.",
+      "matices": []
+    }
+  ]
+}

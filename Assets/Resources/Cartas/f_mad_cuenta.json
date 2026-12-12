@@ -1,0 +1,61 @@
+{
+  "id": "f_mad_cuenta",
+  "tipo": "exterior",
+  "titulo": "Alguien cuenta",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "niebla>=2"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Desde fuera, junto a la pared, una voz baja cuenta. «Uno. Dos. Tres.» Despacio. Como quien cuenta bultos.\n\nSe para en el número de los que estamos dentro. Luego empieza otra vez.",
+  "matices": [
+    {
+      "condiciones": [
+        "ocupantes==0"
+      ],
+      "texto": "Se para en el uno. Siempre en el uno."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Gritar que se vaya",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1"
+      ],
+      "resultado": "La voz se calla. Al rato, más cerca de la puerta: «Uno.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "No respirar",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:oyo_contar"
+      ],
+      "resultado": "Cuenta hasta el alba. En voz baja. Sin equivocarse nunca.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Una voz que cuenta, en susurro.",
+  "ambiente": "Oscuro; la pared de troncos.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_mad_cuenta",
+  "variantes": []
+}

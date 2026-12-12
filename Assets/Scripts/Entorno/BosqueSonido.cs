@@ -75,6 +75,8 @@ namespace TheFog.Entorno
                 // Los efectos con tono propio (Boton) van por otra fuente para no desafinar lo que ya esté sonando.
                 var f = Mathf.Approximately(tono, 1f) ? efectos : efectosTono;
                 if (f == null) return;
+                // Hilo mezcla: el mismo efecto pedido dos veces a la vez suena una; como mucho tres del mismo encima.
+                if (!TheFog.Sonido.Mezcla.Cabe("efecto:" + clip.name, 3, TheFog.Sonido.Mezcla.Duracion(clip, tono))) return;
                 f.pitch = tono;
                 f.PlayOneShot(clip, Mathf.Clamp01(volumen * nivel * VolumenEfectos));
             }
@@ -141,7 +143,7 @@ namespace TheFog.Entorno
                 if (k < 0) return;
                 var f = puntuales[k];
                 float tapado = Tapado(donde);
-                f.Stop();
+                TheFog.Sonido.Mezcla.Soltar(f, TheFog.Sonido.Mezcla.Efecto);   // Hilo mezcla: el anterior se funde, no se corta
                 f.transform.position = donde;
                 f.maxDistance = Mathf.Max(alcance, MinDistancia + 0.1f);
                 f.pitch = tono;
@@ -169,7 +171,7 @@ namespace TheFog.Entorno
                 turnoPaso = (turnoPaso + 1) % fuentesPasos.Length;
                 var f = fuentesPasos[turnoPaso];
                 if (f == null) return;
-                f.Stop();
+                TheFog.Sonido.Mezcla.Soltar(f, TheFog.Sonido.Mezcla.Efecto);   // Hilo mezcla: la cola de la pisada de hace tres se funde
                 f.pitch = Random.Range(0.94f, 1.06f);
                 f.clip = clip;
                 f.volume = Mathf.Clamp01(volumen * VolumenPasos);
@@ -219,6 +221,7 @@ namespace TheFog.Entorno
                 if (nuevo)
                 {
                     c = new Canal();
+                    c.id = id;                           // Hilo sonido: el director ajusta cada emisor por su id
                     c.objeto = new GameObject("Emisor " + id);
                     c.fuente = c.objeto.AddComponent<AudioSource>();
                     Basica(c.fuente, true);
@@ -233,10 +236,12 @@ namespace TheFog.Entorno
                 {
                     c.bucle = b;
                     c.voz = b == Bucle.TeleVoz || b == Bucle.VozRadio || b == Bucle.VozIntrusa;
+                    c.fuente.priority = c.voz ? TheFog.Sonido.Mezcla.Prioridad.Voz : TheFog.Sonido.Mezcla.Prioridad.Lecho;   // Hilo mezcla
                     float nivel;
                     var clip = ClipDe(b, out nivel);
                     c.ganancia = nivel;
-                    c.fuente.Stop();
+                    // Hilo mezcla: el bucle anterior se funde en un cuarto de segundo en vez de cortarse a media onda.
+                    if (nuevo) c.fuente.Stop(); else TheFog.Sonido.Mezcla.Soltar(c.fuente, TheFog.Sonido.Mezcla.Bucle);
                     c.fuente.clip = clip;
                     if (clip != null)
                     {
@@ -283,6 +288,25 @@ namespace TheFog.Entorno
             }
         }
 
+        /// <summary>
+        /// Hilo música: cuánto se oye un emisor desde «oyente» (0 si no existe, está callado o queda fuera de su alcance). Las
+        /// voces cuentan con VolumenVoces. Lo usa el director de música para apartarse de la tele y de las voces por radio.
+        /// </summary>
+        public float NivelEmisor(string id, Vector3 oyente)
+        {
+            Canal c;
+            if (string.IsNullOrEmpty(id) || !canales.TryGetValue(id, out c) || c == null || c.fuente == null || c.muriendo) return 0f;
+            float n = c.nivel * (c.voz ? Limpio(VolumenVoces) : 1f);
+            if (n <= 0f || !c.fuente.isPlaying) return 0f;
+            if (c.espacial && c.objeto != null)
+            {
+                float d = Vector3.Distance(c.objeto.transform.position, oyente), max = Mathf.Max(0.1f, c.fuente.maxDistance);
+                if (d >= max) return 0f;
+                n *= 1f - d / max;
+            }
+            return n;
+        }
+
         /// <summary>Apaga todos los emisores.</summary>
         public void ApagarTodo(float segundos = 0.4f)
         {
@@ -297,6 +321,8 @@ namespace TheFog.Entorno
             {
                 Preparar();
                 if (musica[0] == null || musica[1] == null) return;
+                // Hilo sonido: en el juego no hay música de fondo (SONIDO_Y_SILENCIO.md, regla 9). Solo el cierre de la demo la abre.
+                if (p != Pista.Ninguna && !TheFog.Sonido.Silencio.MusicaPermitida) p = Pista.Ninguna;
                 volumen = Limpio(volumen * GananciaMusica);
                 if (p == pistaActual)
                 {
@@ -311,7 +337,7 @@ namespace TheFog.Entorno
                 var clip = Cargar(ruta, false);
                 if (clip == null) return;
                 int otra = 1 - musicaActiva;
-                musica[otra].Stop();
+                TheFog.Sonido.Mezcla.Soltar(musica[otra], TheFog.Sonido.Mezcla.Musica);   // Hilo mezcla: si aún sonaba, se funde
                 musica[otra].clip = clip;
                 musica[otra].volume = 0f;
                 musicaNivel[otra] = 0f;
@@ -346,6 +372,9 @@ namespace TheFog.Entorno
             catch (System.Exception x) { Fallo("Escena", x); }
         }
 
+        /// <summary>Hilo sonido: el lecho que está puesto (Tarde, Madrugada o Silencio). Lo lee el director de silencio en el prólogo.</summary>
+        public Momento MomentoActual { get { return momento; } }
+
         /// <summary>0 = al aire libre, 1 = bajo techo. Se llama cada frame; el gestor suaviza el cambio (0,6 s).</summary>
         public void Interior(float cuanto)
         {
@@ -377,12 +406,14 @@ namespace TheFog.Entorno
         {
             public GameObject objeto;
             public AudioSource fuente;
+            public string id;                               // Hilo sonido
             public Bucle bucle;
             public bool voz, muriendo;
             public float nivel, objetivo, vel;              // vel en unidades de volumen por segundo
             public float ganancia = 1f;                     // corrección de nivel del clip (ver Ganancia)
             public bool espacial, dentro;                   // 3D, y si su sitio está bajo techo
             public AudioLowPassFilter filtro;               // para oírlo apagado al otro lado de una pared
+            public float factor = -1f;                      // Hilo mezcla: factor del director de silencio y de la vista, suavizado
         }
 
         bool preparado;
@@ -399,6 +430,11 @@ namespace TheFog.Entorno
 
         readonly AudioSource[] lechos = new AudioSource[NLechos];
         readonly float[] lechoNivel = new float[NLechos], lechoObjetivo = new float[NLechos], lechoVel = new float[NLechos];
+        // Hilo mezcla: factor externo de cada lecho (director de silencio, vista abierta) suavizado: un umbral de niebla o un
+        // cambio de hora ya no quita el viento de un fotograma a otro. -1 = sin empezar (toma el valor en el acto).
+        readonly float[] lechoFactor = { -1f, -1f, -1f, -1f, -1f };
+        /// <summary>Hilo mezcla: lo más rápido que puede cambiar un factor externo (unidades por segundo): 0→1 en 0,35 s.</summary>
+        const float VelFactor = 1f / 0.35f;
         readonly bool[] lechoCargado = new bool[NLechos];
         readonly AudioLowPassFilter[] lechoFiltro = new AudioLowPassFilter[NLechos];   // solo los lechos de fuera
         Momento momento = Momento.Silencio;
@@ -446,15 +482,17 @@ namespace TheFog.Entorno
             preparado = true;
             efectos = Plana("Efectos", false);
             efectosTono = Plana("Efectos con tono", false);
+            efectos.priority = efectosTono.priority = TheFog.Sonido.Mezcla.Prioridad.Interfaz;   // Hilo mezcla
             for (int i = 0; i < fuentesPasos.Length; i++)
             {
                 fuentesPasos[i] = Plana("Pasos " + i, false);
                 filtrosPasos[i] = fuentesPasos[i].gameObject.AddComponent<AudioLowPassFilter>();
                 filtrosPasos[i].cutoffFrequency = 22000f;
+                fuentesPasos[i].priority = TheFog.Sonido.Mezcla.Prioridad.Pasos;   // Hilo mezcla
             }
             musica[0] = Plana("Música A", true);
             musica[1] = Plana("Música B", true);
-            musica[0].priority = 64; musica[1].priority = 64;
+            musica[0].priority = musica[1].priority = TheFog.Sonido.Mezcla.Prioridad.Musica;   // Hilo mezcla: tabla común
             lechos[0] = Plana("Lecho viento", true);
             lechos[1] = Plana("Lecho viento interior", true);
             lechos[2] = Plana("Lecho grillos", true);
@@ -463,6 +501,7 @@ namespace TheFog.Entorno
             for (int i = 0; i < NLechos; i++)
             {
                 lechos[i].volume = 0f;
+                lechos[i].priority = TheFog.Sonido.Mezcla.Prioridad.Lecho;   // Hilo mezcla
                 if (i == 1 || i == 3) continue;             // el viento interior y el dron no pasan por ninguna pared
                 lechoFiltro[i] = lechos[i].gameObject.AddComponent<AudioLowPassFilter>();
                 lechoFiltro[i].cutoffFrequency = 22000f;
@@ -512,6 +551,7 @@ namespace TheFog.Entorno
             var f = go.AddComponent<AudioSource>();
             Basica(f, false);
             f.spatialBlend = 1f;
+            f.priority = TheFog.Sonido.Mezcla.Prioridad.Efecto3D;   // Hilo mezcla
             puntuales[i] = f;
             puntualFiltro[i] = go.AddComponent<AudioLowPassFilter>();
             puntualFiltro[i].cutoffFrequency = 22000f;
@@ -553,12 +593,19 @@ namespace TheFog.Entorno
         }
 
         /// <summary>Volumen real de un emisor: su nivel, la corrección del clip, su familia y lo que le quita la pared.</summary>
-        float VolumenDe(Canal c)
+        float VolumenDe(Canal c, float dt)
         {
             float tapado = c.espacial ? Mathf.Abs(techo - (c.dentro ? 1f : 0f)) : 0f;
             if (c.filtro != null) c.filtro.cutoffFrequency = Corte(tapado);
-            return Mathf.Clamp01(c.nivel * c.ganancia * (c.voz ? Limpio(VolumenVoces) : Limpio(VolumenEfectos)) * Mathf.Lerp(1f, VolumenTrasPared, tapado));
+            // Hilo sonido: base casi muda y el hueco antes. Hilo mezcla: la tele del mundo calla mientras su vista 2D está
+            // abierta (allí suena la de la vista), y el factor se suaviza para que no salte de un fotograma a otro.
+            float fx = TheFog.Sonido.Silencio.FactorEmisor(c.id, c.voz) * (EsTele(c.id) ? TheFog.Sonido.Mezcla.ObjetivoTeleMundo : 1f);
+            c.factor = c.factor < 0f ? fx : Mathf.MoveTowards(c.factor, fx, VelFactor * dt);
+            return Mathf.Clamp01(c.nivel * c.ganancia * (c.voz ? Limpio(VolumenVoces) : Limpio(VolumenEfectos)) * Mathf.Lerp(1f, VolumenTrasPared, tapado)
+                                 * c.factor);
         }
+
+        static bool EsTele(string id) { return id == "tele" || id == "tele_z"; }
 
         static float Limpio(float v) { return float.IsNaN(v) ? 0f : Mathf.Clamp01(v); }
 
@@ -568,7 +615,7 @@ namespace TheFog.Entorno
             if (segundos <= 0f)
             {
                 c.nivel = c.objetivo; c.vel = 0f;
-                if (c.fuente != null) c.fuente.volume = VolumenDe(c);
+                if (c.fuente != null) c.fuente.volume = VolumenDe(c, 0f);
             }
             else c.vel = Mathf.Abs(c.objetivo - c.nivel) / segundos;
         }
@@ -644,14 +691,18 @@ namespace TheFog.Entorno
                 var f = lechos[i];
                 if (f == null) continue;
                 lechoNivel[i] = Hacia(lechoNivel[i], lechoObjetivo[i], lechoVel[i], dt);
-                f.volume = lechoNivel[i] * FactorTecho(i, techo) * va * (inquietante != null ? inquietante.FactorLecho(i) : 1f);
+                // Hilo mezcla: si la vista abierta ya suena con este mismo bucle (viento interior en la ventana o el diario), aquí calla.
+                float fx = (inquietante != null ? inquietante.FactorLecho(i) : 1f) * (TheFog.Sonido.Mezcla.TapaClip(f.clip) ? 0f : 1f);
+                lechoFactor[i] = lechoFactor[i] < 0f ? fx : Mathf.MoveTowards(lechoFactor[i], fx, VelFactor * dt);
+                f.volume = lechoNivel[i] * FactorTecho(i, techo) * va * lechoFactor[i];
                 // Lo de fuera, oído desde dentro, pierde los agudos: queda el rumor.
                 if (lechoFiltro[i] != null) lechoFiltro[i].cutoffFrequency = 22000f * Mathf.Pow(CorteLechoDentro / 22000f, techo);
                 if (lechoNivel[i] <= Minimo && lechoObjetivo[i] <= Minimo && f.isPlaying) f.Stop();
             }
 
-            // Rachas sueltas: solo de madrugada.
-            if (momento == Momento.Madrugada)
+            // Rachas sueltas: solo de madrugada. Hilo sonido: ahora las reparte el director de silencio (silencio.json, «racha»),
+            // dentro del presupuesto; este temporizador solo suena si no hay director.
+            if (momento == Momento.Madrugada && !TheFog.Sonido.Silencio.Activo)
             {
                 esperaRacha -= Time.deltaTime;
                 if (esperaRacha <= 0f)
@@ -679,7 +730,7 @@ namespace TheFog.Entorno
                 var c = par.Value;
                 if (c == null || c.objeto == null || c.fuente == null) { sobran.Add(par.Key); continue; }
                 c.nivel = Hacia(c.nivel, c.objetivo, c.vel, dt);
-                c.fuente.volume = VolumenDe(c);
+                c.fuente.volume = VolumenDe(c, dt);
                 if (c.muriendo && c.nivel <= Minimo)
                 {
                     Destroy(c.objeto);

@@ -1,0 +1,64 @@
+{
+  "id": "e_man_polvo",
+  "tipo": "casa",
+  "titulo": "Polvo gris",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [],
+  "peso": 6,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "En el alféizar, en el capó de la furgoneta, en la barandilla del porche: una capa de polvo gris, finísimo, como harina sucia.\n\nAyer no estaba. Viene de la mina.",
+  "matices": [
+    {
+      "condiciones": [
+        "rasgo:tiempo==llovizna"
+      ],
+      "texto": "La llovizna lo ha convertido en barro en las esquinas: regueros grises que bajan por el cristal como si el cristal llorase ceniza."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Limpiarlo con un trapo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:limpio_polvo"
+      ],
+      "resultado": "El trapo queda negro. El polvo no huele a nada. Lo sacudo lejos del porche.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Escribir la fecha con el dedo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:fecha_en_polvo"
+      ],
+      "resultado": "Escribo «12-XI» en el capó. Las letras se quedan muy limpias, como un sitio por donde no ha pasado el tiempo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlo",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Que lo limpie la lluvia. No llueve.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Viento suave. Algún pájaro.",
+  "ambiente": "Mañana blanca. Todo con una película gris.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_man_polvo. Siembra fecha_en_polvo (la lee f_man_fecha_polvo)",
+  "variantes": []
+}

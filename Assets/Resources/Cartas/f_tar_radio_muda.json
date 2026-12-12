@@ -1,0 +1,56 @@
+{
+  "id": "f_tar_radio_muda",
+  "tipo": "radio",
+  "titulo": "Nadie contesta",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Llamo a Salcedo por la emisora a la hora de siempre. No contesta. Llamo al canal del turno de noche. No contesta.\n\nPruebo todos los canales. En todos, el mismo soplido de nada.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:conto_salcedo"
+      ],
+      "texto": "Salcedo siempre contestaba al segundo intento. Siempre. Le dejo dicho al vacío lo que no le dije en persona."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Seguir llamando cada media hora",
+      "condiciones": [],
+      "efectos": [
+        "bandera:llamo_todos_canales"
+      ],
+      "resultado": "A las ocho, por fin, un clic, como alguien que aprieta el botón para hablar. No habla. Suelta.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejar el micro colgado",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Lo cuelgo en su gancho. Por primera vez desde que llegué, no tengo a quién dar parte.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Estática uniforme.",
+  "ambiente": "La emisora; el micro en la mano.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_tar_radio_muda",
+  "variantes": []
+}

@@ -1,0 +1,4 @@
+bin/
+obj/
+# Los .csproj de aquí no son de Unity: se suben (la raíz ignora *.csproj).
+!*.csproj

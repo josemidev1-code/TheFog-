@@ -1,0 +1,59 @@
+{
+  "id": "madr_generador",
+  "tipo": "casa",
+  "titulo": "El generador tose",
+  "tipoDecision": "recursos",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "!bandera:torre_sin_corriente",
+    "recurso:gasolina<=1"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Abajo, el generador cambia de ruido. Tose dos veces, se recupera, vuelve a toser.\n\nSi se para, se para la torre.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Bajar con la linterna",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1",
+        "bandera:bajo_generador_noche"
+      ],
+      "resultado": "Bajo en camiseta. El filtro estaba medio tapado. Lo golpeo con la mano hasta que el ruido se endereza.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Taparme la cabeza",
+      "condiciones": [],
+      "efectos": [
+        "bandera:generador_toso",
+        "si(recurso:gasolina<=0):bandera:torre_paro_noche"
+      ],
+      "resultado": "Me tapo. Cuento las toses. A la sexta dejo de contar.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El generador: ronroneo, una tos, silencio de medio segundo, ronroneo.",
+  "ambiente": "Oscuro; desde la ventana, la caseta del generador con su bombilla.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · madr_generador. Con el bidón vacío, taparse deja torre_paro_noche (la usa el guion de la torre)",
+  "variantes": []
+}

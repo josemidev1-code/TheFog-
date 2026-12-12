@@ -48,8 +48,12 @@ namespace TheFog.Muerte
             reloj += Time.unscaledDeltaTime;
             if (cerrando || reloj < Mathf.Max(1f, aviso.segundosMinimos)) return;
             var k = Keyboard.current; var g = Gamepad.current;
-            bool pulsa = (k != null && (k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame))
-                      || (g != null && g.buttonSouth.wasPressedThisFrame);
+            // También Esc, E, clic y B del mando: desde la pausa nadie adivinaba que solo valía la barra (partida del 7/12/2026).
+            var m = Mouse.current;
+            bool pulsa = (k != null && (k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame
+                                        || k.escapeKey.wasPressedThisFrame || k.eKey.wasPressedThisFrame))
+                      || (g != null && (g.buttonSouth.wasPressedThisFrame || g.buttonEast.wasPressedThisFrame))
+                      || (m != null && m.leftButton.wasPressedThisFrame);
             if (!pulsa) return;
             cerrando = true;
             Time.timeScale = escalaAnterior > 0f ? escalaAnterior : 1f;

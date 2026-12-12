@@ -19,6 +19,14 @@
     <Compile Include="../../../Assets/Scripts/Entorno/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Interfaz/**/*.cs" /><!-- Hilo interfaz -->
     <Compile Include="../../../Assets/Scripts/Integracion/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Sonido/**/*.cs" /><!-- BosqueSonido ya llama a TheFog.Sonido -->
+    <Compile Include="../../cabana/ComprobarUnity/EsbozosCabana*.cs" />
+    <Compile Include="../../dialogos_2/ComprobarUnity/EsbozosDialogos2*.cs" />
+    <Compile Include="../../../Assets/Scripts/Valdara/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Cabana/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Pixel/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Vistas/**/*.cs" />
+    <Compile Remove="../../../Assets/Scripts/**/Editor/**/*.cs" />
     <Compile Include="../../../Assets/Tests/BosquePruebaDriver.cs" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,58 @@
+{
+  "id": "e_tar_radio_pilas",
+  "tipo": "casa",
+  "titulo": "La radio de pilas",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 3,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La radio de pilas del cajón, la pequeña, se ha quedado sin voz. Le doy golpes. Le quito y le pongo las pilas.\n\nQuiero oír un partido, un parte, una canción. Lo que sea que no sea esto.",
+  "matices": [
+    {
+      "condiciones": [
+        "vecino:fred:dentro"
+      ],
+      "texto": "Fred me la quita de las manos, le saca las pilas, las calienta un rato con el aliento y vuelve a ponerlas. Funciona. «Truco de cuartel», dice."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Gastar pilas nuevas",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1",
+        "medida:animo+1"
+      ],
+      "resultado": "Sale un locutor de Radio Nacional hablando de fútbol. Nunca me ha gustado el fútbol. Me lo escucho entero.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarla",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "La guardo en el cajón. Tarde de silencio.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Ruido de pilas, golpes, estática.",
+  "ambiente": "La radio Sanyo, la tapa de las pilas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_tar_radio_pilas",
+  "variantes": []
+}

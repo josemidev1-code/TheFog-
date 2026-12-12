@@ -1,0 +1,50 @@
+{
+  "id": "e_mad_galeria",
+  "tipo": "casa",
+  "titulo": "Un sueño con galería",
+  "tipoDecision": "identidad",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Sueño que ando por una galería con la lámpara de carburo de mi abuelo. El techo baja cada vez más. Al final hay una puerta de madera con un número pintado: 7.\n\nMe despierto con el olor del carburo en la nariz.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Apuntarlo antes de que se me olvide",
+      "condiciones": [],
+      "efectos": [
+        "bandera:sueno_siete"
+      ],
+      "resultado": "«Galería. Puerta. 7.» Por la mañana no recuerdo haberlo escrito.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Levantarme a por agua",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "El olor se va con el agua. El número no.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada. Mi respiración.",
+  "ambiente": "Oscuro; el catre; la sábana húmeda.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_mad_galeria. «La siete»: Matías dice que la niebla olía así abajo, en la siete. Sueño, no pieza",
+  "variantes": []
+}

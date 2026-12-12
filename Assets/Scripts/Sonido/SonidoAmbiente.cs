@@ -54,6 +54,7 @@ namespace TheFog.Sonido
                         return true;
                     }
                     case "silencio_largo":
+                        Silencio.HuecoAntes(3f, "silencio_largo");     // Hilo sonido y silencio: el hueco del director
                         s.SilenciarAmbiente(14f, true);
                         return true;
                     case "pasos_falsos":
@@ -87,7 +88,11 @@ namespace TheFog.Sonido
                     }
                     case "perro_lejano":
                         // No se sintetiza (sonaría falso): suena solo si alguien añade Inquietante/Pueblo/perro_lejano_N.wav (ver doc).
-                        return Uno(s, b.Uno(I + "Pueblo", "perro_lejano"), donde, 0.4f, 140f, Random.Range(0.95f, 1.05f));
+                        // Hilo sonido y silencio: si no está en Inquietante/Pueblo, la grabación que sí hay en Audio/Real.
+                    {
+                        var perro = b.Hay(I + "Pueblo", "perro_lejano") ? b.Uno(I + "Pueblo", "perro_lejano") : b.Uno("Audio/Real", "perro_lejano");
+                        return Uno(s, perro, donde, 0.4f, 140f, Random.Range(0.95f, 1.05f));
+                    }
                     case "pasos_esquina":
                     {
                         Vector3 dir = Vector3.Cross(Vector3.up, (s.Pies() - donde).sqrMagnitude > 0.01f ? (s.Pies() - donde).normalized : Vector3.forward);

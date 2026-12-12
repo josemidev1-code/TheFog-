@@ -1,0 +1,51 @@
+{
+  "id": "noc_bombilla",
+  "tipo": "casa",
+  "titulo": "La bombilla",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "!bandera:torre_sin_corriente"
+  ],
+  "peso": 1.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La bombilla del cuartel parpadea. Se queda a media luz un segundo, como si alguien hubiera abierto la puerta de un frigorífico enorme en otra parte, y vuelve.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Apretarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:apreto_bombilla"
+      ],
+      "resultado": "Quema. La aprieto con el trapo. Deja de parpadear. Durante un rato.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarla",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "La dejo. Me acostumbro al parpadeo como uno se acostumbra a todo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El zumbido de la bombilla cambia de tono.",
+  "ambiente": "Luz amarilla que respira.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · noc_bombilla. La luz cálida es refugio (canon): cuando parpadea, el cuarto se queda sin defensa medio segundo",
+  "variantes": []
+}

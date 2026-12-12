@@ -1,0 +1,60 @@
+{
+  "id": "madr_fred",
+  "tipo": "personaje",
+  "titulo": "Fred no duerme",
+  "tipoDecision": "confianza",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "vecino:fred:dentro"
+  ],
+  "peso": 9,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Fred está sentado junto a la estufa, con la gorra puesta, mirando las brasas. No me ha oído levantarme.\n\n—Las noches de antes eran más cortas —dice, sin volverse.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:fred_sabe_juli"
+      ],
+      "texto": "—A Julián le daban miedo las brasas —dice luego—. Decía que se parecían a la galería siete."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Sentarme con él",
+      "condiciones": [],
+      "efectos": [
+        "medida:fred+1",
+        "bandera:madrugada_con_fred"
+      ],
+      "resultado": "No hablamos. A las cinco me pasa la petaca. Bebo. Me la devuelve sin limpiar el gollete.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Hacerme el dormido",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Vuelvo al catre despacio. Le oigo tararear algo muy bajo. Una jota, creo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Brasas. Una respiración ronca.",
+  "ambiente": "Solo la luz de la estufa en la cara de Fred.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · madr_fred",
+  "variantes": []
+}

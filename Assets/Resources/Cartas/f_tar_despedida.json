@@ -1,0 +1,57 @@
+{
+  "id": "f_tar_despedida",
+  "tipo": "casa",
+  "titulo": "Por si acaso",
+  "tipoDecision": "identidad",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Saco una hoja del parte y empiezo a escribir. No un parte: lo que ha pasado de verdad, para quien suba a relevarme. Por si acaso.\n\nMe sale una página. Me sale otra.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:hizo_cronologia"
+      ],
+      "texto": "Copio la cronología de la madrugada. Sigue faltando el viernes. Pongo «viernes: ?» y sigo."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Dejarla en el cajón de la emisora",
+      "condiciones": [],
+      "efectos": [
+        "bandera:escribio_relevo"
+      ],
+      "resultado": "La doblo en tres y la meto debajo del manual de la emisora. Quien lo abra, la encontrará.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Romperla",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "No sé contarlo sin que parezca que estoy loco. La rompo en trozos muy pequeños.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El lápiz; la estufa.",
+  "ambiente": "La mesa de la emisora; las hojas del parte.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_tar_despedida",
+  "variantes": []
+}

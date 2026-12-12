@@ -1,0 +1,68 @@
+{
+  "id": "e_man_carta_sofia",
+  "tipo": "casa",
+  "titulo": "El sobre de la mesa",
+  "tipoDecision": "identidad",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [
+    "!bandera:carta_quemada"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El sobre para Sofía sigue de pie contra el flexo. Con el sello puesto. Sin echar.\n\nLo cojo. Pesa lo mismo que una hoja.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:carta_sofia"
+      ],
+      "texto": "Ahora lleva también la posdata. Por eso pesa un poco más."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Releer lo que puse",
+      "condiciones": [],
+      "efectos": [
+        "bandera:releyo_carta_daniel",
+        "medida:animo-1"
+      ],
+      "resultado": "No la abro. No hace falta: me la sé. La vuelvo a dejar contra el flexo, un poco más torcida.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Meterla en el bolsillo de la chaqueta",
+      "condiciones": [],
+      "efectos": [
+        "bandera:carta_en_bolsillo"
+      ],
+      "resultado": "Si bajo al pueblo, igual alguien sabe cuándo abren el puente.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarla donde está",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Ahí lleva dos semanas. Le queda bien.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La estufa.",
+  "ambiente": "El escritorio, el flexo, el sobre blanco.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_man_carta_sofia",
+  "variantes": []
+}

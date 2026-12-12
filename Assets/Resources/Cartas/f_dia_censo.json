@@ -1,0 +1,69 @@
+{
+  "id": "f_dia_censo",
+  "tipo": "personaje",
+  "titulo": "El censo",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 6,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Dos soldados y un hombre de paisano van casa por casa con una carpeta. Me paran en la plaza.\n\n«Nombre. Domicilio. Si convive con alguien. Si alguien de su domicilio presenta lesiones en las extremidades inferiores.»",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:trato_gobierno"
+      ],
+      "texto": "El de paisano me trata de usted y me llama por mi apellido. Mara Ríos le ha hablado de mí."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Contestar todo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:contesto_censo",
+        "si(dentro:etapa2>=1):testigo:t_echo_a_alguien"
+      ],
+      "resultado": "El de paisano apunta «torre» al lado de mi nombre y subraya dos veces.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Mentir sobre los de dentro",
+      "condiciones": [],
+      "efectos": [
+        "bandera:mintio_censo",
+        "medida:pueblo+1"
+      ],
+      "resultado": "«Nadie.» El de paisano ni levanta la vista. «Nadie», repite, apuntando.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Preguntar para qué es",
+      "condiciones": [],
+      "efectos": [
+        "bandera:pregunto_censo"
+      ],
+      "resultado": "«Para que nadie se quede atrás», dice el de paisano, con una sonrisa que no le sube a los ojos.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Botas; papel; la plaza en silencio.",
+  "ambiente": "Soportales; la carpeta de anillas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_dia_censo",
+  "variantes": []
+}

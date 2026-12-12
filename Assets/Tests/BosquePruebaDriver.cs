@@ -108,6 +108,10 @@ namespace TheFog.EditorTools
         readonly List<Vector3> fredVerts = new List<Vector3>();
         Plane hojaFuera; Bounds hojaLocal; bool hayHoja;
         int golpePorMedir;
+        // El puño en cada golpe: lo que la malla llevaba puesto al pintarse ese fotograma (se lee al empezar el siguiente,
+        // antes de que el Animator vuelva a evaluar: así cuenta lo que se vio, lo ponga quien lo ponga).
+        int punoPorLeer;
+        readonly float[] punoEnGolpe = { float.NaN, float.NaN };
         readonly float[] manoEnGolpe = { float.NaN, float.NaN };
         readonly Vector3[] manoDondeGolpe = new Vector3[2];
         float manoMasDentro = float.MaxValue, cuerpoMasDentro = float.MaxValue, pieMin = float.MaxValue, pieMax = float.MinValue;
@@ -176,6 +180,11 @@ namespace TheFog.EditorTools
 
         void Update()
         {
+            if (punoPorLeer > 0 && juego != null && juego.Fred != null)
+            {
+                punoEnGolpe[Mathf.Clamp(punoPorLeer - 1, 0, 1)] = juego.Fred.PunoEnLaMalla;
+                punoPorLeer = 0;
+            }
             if (ui == null) return;
             // Todo subtítulo y pensamiento que sale en pantalla, una vez cada uno, con la hora de la partida.
             string sub = Campo<string>(ui, "subTexto");
@@ -207,7 +216,19 @@ namespace TheFog.EditorTools
             if (puerta == null) return;
             // La hoja ocupa, en coordenadas de la casa, esta caja; la puerta mira hacia +x local.
             bool primero = true;
-            foreach (var r in puerta.GetComponentsInChildren<Renderer>())
+            // La madera es la caja de la hoja (su BoxCollider). Lo que se pinta puede ser más grueso: la puerta de tablas
+            // lleva manilla y pernios que sobresalen, y la mano de Fred llama en la madera, no en el aire delante de ella.
+            var cajaHoja = puerta.GetComponentInChildren<BoxCollider>();
+            if (cajaHoja != null)
+            {
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector3 esquina = cajaHoja.center + Vector3.Scale(cajaHoja.size * 0.5f, new Vector3((i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f));
+                    Vector3 l = casa.InverseTransformPoint(cajaHoja.transform.TransformPoint(esquina));
+                    if (primero) { hojaLocal = new Bounds(l, Vector3.zero); primero = false; } else hojaLocal.Encapsulate(l);
+                }
+            }
+            else foreach (var r in puerta.GetComponentsInChildren<Renderer>())
             {
                 var lb = r.localBounds;
                 for (int i = 0; i < 8; i++)
@@ -277,6 +298,7 @@ namespace TheFog.EditorTools
             {
                 int i = Mathf.Clamp(golpePorMedir - 1, 0, 1);
                 manoEnGolpe[i] = mano; manoDondeGolpe[i] = punto;
+                punoPorLeer = golpePorMedir;
                 golpePorMedir = 0;
             }
         }
@@ -304,6 +326,23 @@ namespace TheFog.EditorTools
         }
 
         Vector3 EnCasa(float x, float z) { return casa.TransformPoint(new Vector3(x, 0.2f, z)); }
+        // Hilo cabaña, 9/12/2026: por dentro de la casa del guarda se anda con los sitios y recorridos de PlantaCasa.
+        Vector3 EnCasa(Vector2 p) { return EnCasa(p.x, p.y); }
+        Vector3[] PorCasa(Vector2[] recorrido, params Vector2[] luego)
+        {
+            var r = new Vector3[recorrido.Length + luego.Length];
+            for (int i = 0; i < recorrido.Length; i++) r[i] = EnCasa(recorrido[i]);
+            for (int i = 0; i < luego.Length; i++) r[recorrido.Length + i] = EnCasa(luego[i]);
+            return r;
+        }
+        /// <summary>A la puerta de la calle, por dentro, desde el cuarto donde esté Daniel (de noche puede llamar alguien estando él en la cama).</summary>
+        Vector3[] HastaLaEntrada()
+        {
+            var cuarto = PlantaCasa.CuartoDe(casa.InverseTransformPoint(juego.transform.position + Vector3.up * 0.5f));
+            if (cuarto == PlantaCasa.Cuarto.Dormitorio) return PorCasa(PlantaCasa.DeLaCamaAlSalon, PlantaCasa.Entrada);
+            if (cuarto == PlantaCasa.Cuarto.Pasillo) return PorCasa(new[] { PlantaCasa.Paso }, PlantaCasa.Entrada);
+            return new[] { EnCasa(PlantaCasa.Entrada) };
+        }
         Vector3 EnTorre(float x, float y, float z) { return torre.TransformPoint(new Vector3(x, y, z)); }
 
         /// <summary>Anda hasta un punto con la W, mirando hacia él. correr = con Mayús. Si no avanza en 5 s, lo apunta como fallo.</summary>
@@ -351,6 +390,13 @@ namespace TheFog.EditorTools
             if (rotuloEsperado != null && aviso != rotuloEsperado) Fallo("delante de «" + que + "» el rótulo es «" + aviso + "», no «" + rotuloEsperado + "»");
             yield return Pulsar(Key.E);
             Paso("usa «" + que + "» con [E] (rótulo «" + aviso + "»)");
+        }
+
+        /// <summary>Hilo vistas 2: cierra la vista abierta (la primera E completa el texto de Daniel; la siguiente, cierra).</summary>
+        IEnumerator CerrarVista()
+        {
+            for (int i = 0; i < 4 && TheFog.Vistas.VistaFog.Abierta; i++) { yield return Pulsar(Key.E); yield return Esperar(0.6f); }
+            Comprobar(!TheFog.Vistas.VistaFog.Abierta, "la vista se cierra con [E]", "la vista no se cierra con [E]");
         }
 
         IEnumerator Hasta(Func<bool> condicion, float limite, string que)
@@ -444,17 +490,17 @@ namespace TheFog.EditorTools
             yield return Pulsar(Key.T); yield return Esperar(0.6f);
 
             // La tele: se mira con E y se deja de mirar con E. El informativo sigue de fondo.
-            yield return IrA(EnCasa(-1.5f, -0.5f), "delante de la tele");
+            yield return IrA(EnCasa(PlantaCasa.AnteLaTele), "delante de la tele");
             yield return Usar(Unico<Accionable>(a => a.clave == "tele"), "la tele", BosqueGuion.RotTeleMirar);
             yield return Esperar(3f);
             yield return Foto("06_tele");
-            yield return Pulsar(Key.E); yield return Esperar(0.6f);
+            yield return CerrarVista(); yield return Esperar(0.3f);     // Hilo vistas 2: la tele es una vista
             yield return Hasta(() => informe.subtitulos.Any(s => s.Contains("explosión en la mina de Valdara")), 150f, "el informativo da la explosión de la mina (antes de dormir)");
             yield return Esperar(1.2f);     // que el subtítulo acabe de entrar
             yield return Foto("07_noticia_explosion");
             yield return Hasta(() => informe.subtitulos.Any(s => s.Contains("cerrada temporalmente")), 40f, "el informativo dice que la mina queda cerrada temporalmente");
             yield return Hasta(() => Campo<bool>(juego, "puedeDormir"), 60f, "ya se puede acostar");
-            yield return Ruta("ir a la cama", false, EnCasa(-1.6f, -0.72f), EnCasa(-5.0f, -0.72f), EnCasa(-5.6f, 1.05f));
+            yield return Ruta("ir a la cama", false, PorCasa(PlantaCasa.DelSalonALaCama));
             yield return Foto("08_rincon_de_dormir");
             yield return Usar(Unico<Accionable>(a => a.clave == "cama"), "la cama", BosqueGuion.RotCama);
             yield return Hasta(() => juego.FaseActual >= BosqueJuego.Fase.Madrugada && !Campo<bool>(juego, "bloqueado"), 120f, "se duerme y despierta de madrugada");
@@ -465,18 +511,23 @@ namespace TheFog.EditorTools
             Comprobar(!juego.HayCorriente && gen != null && gen.luces.All(l => l == null || !l.enabled), "al despertar no hay corriente: las 10 luces están apagadas (hora " + juego.HoraTexto() + ")", "al despertar queda alguna luz encendida");
             yield return Esperar(4f);
             yield return Foto("09_despertar_apagon");
-            yield return Ruta("ir al interruptor", false, EnCasa(-4.9f, -0.72f), EnCasa(0.1f, -0.72f), EnCasa(0.7f, 0.55f));
+            yield return Ruta("ir al interruptor", false, PorCasa(PlantaCasa.DeLaCamaAlSalon, PlantaCasa.AnteElInterruptor));
             yield return Usar(Unico<Accionable>(a => a.clave == "interruptor"), "el interruptor", BosqueGuion.RotInterruptor);
             yield return Esperar(1.5f);
             yield return Foto("10_interruptor");
-            yield return IrA(EnCasa(-1.15f, 0.85f), "delante de la ventana");
+            yield return IrA(EnCasa(PlantaCasa.AnteLaVentana), "delante de la ventana");
             yield return Usar(Unico<Accionable>(a => a.clave == "ventana"), "la ventana", BosqueGuion.RotVentana);
+            yield return Esperar(2.5f);
+            yield return Foto("10b_ventana");
+            yield return CerrarVista();     // Hilo vistas 2: la ventana es una vista; hasta cerrarla Daniel no anda
             yield return Hasta(() => Campo<bool>(juego, "comprobado"), 30f, "Daniel da el apagón por comprobado (interruptor y ventana)");
-            yield return Ruta("ir a la mesilla", false, EnCasa(-1.6f, -0.72f), EnCasa(-5.0f, -0.72f), EnCasa(-5.35f, 1.35f));
+            yield return IrA(EnCasa(PlantaCasa.AnteLaTele), "rodear la mesa baja");
+            yield return Ruta("ir a la mesilla", false, PorCasa(PlantaCasa.DelSalonALaCama));
+            yield return IrA(EnCasa(PlantaCasa.AnteLaMesilla), "delante de la mesilla");
             yield return Usar(Unico<Recogible>(r => r.clave == "linterna"), "la linterna", BosqueGuion.RotLinterna);
             yield return Esperar(0.5f);
             Comprobar(juego.Tiene("linterna"), "lleva la linterna", "no ha cogido la linterna");
-            yield return Ruta("ir a la puerta", false, EnCasa(-5.0f, -0.72f), EnCasa(0.1f, -0.72f), EnCasa(0.9f, 0.06f));
+            yield return Ruta("ir a la puerta", false, PorCasa(PlantaCasa.DeLaCamaAlSalon, PlantaCasa.Entrada));
             var puerta = casa.GetComponentInChildren<PuertaAbatible>();
             if (puerta != null && !puerta.abierta)
             {
@@ -517,7 +568,7 @@ namespace TheFog.EditorTools
                 Comprobar(gen.Repostado && !juego.Tiene("garrafa"), "el generador queda repostado y el bidón, gastado", "el generador no se ha repostado");
                 for (int i = 0; i < 3 && !gen.enMarcha; i++) { yield return Usar(gen, "el generador (tirón " + (i + 1) + ")", BosqueGuion.RotGenArrancar); yield return Esperar(2.6f); }
                 Comprobar(gen.enMarcha, "el generador arranca al tercer tirón", "el generador no arranca");
-                yield return Hasta(() => Campo<bool>(juego, "lucesHechas"), 100f, "vuelve la luz, poste a poste, y entra el aviso del cabo por el walkie");
+                yield return Hasta(() => Campo<bool>(juego, "lucesHechas"), 100f, "vuelve la luz a la casa y a la torre, y entra el aviso del cabo por el walkie");
                 int enc = gen.luces.Count(l => l != null && l.enabled);
                 Comprobar(enc == gen.luces.Length, "el generador alimenta " + enc + " de " + gen.luces.Length + " luces: " + string.Join(", ", gen.luces.Select(l => l.name)),
                     "solo se encienden " + enc + " de " + gen.luces.Length + " luces");
@@ -527,10 +578,22 @@ namespace TheFog.EditorTools
             // ---------------- El sendero hasta la torre grande, a pie
             float tSendero = Time.time; Vector3 p0 = juego.transform.position;
             yield return Ruta("volver al cruce", true, EnCasa(6.8f, 2.2f), Suelo(0f, 0f));
-            yield return Foto("14_cruce_luces_del_sendero");
-            yield return Ruta("el sendero del tendido", true, Suelo(-22f, 5f), Suelo(-45f, 10f));
-            yield return Foto("15_sendero_medio");
-            yield return Ruta("el sendero del tendido", true, Suelo(-68f, 2.3f), Suelo(-90f, -5f));
+            yield return Foto("14_cruce_entrada_del_sendero");
+            // Hilo sendero, 9/12/2026: el sendero nuevo, sin postes ni luces (los puntos son los de MundoBosque.SenderoTorre).
+            var st = MundoBosque.SenderoTorre;
+            Comprobar(juego.Tiene("linterna"), "lleva la linterna para el sendero", "va al sendero sin linterna");
+            yield return Ruta("el sendero de la torre, primer tramo", true, Suelo(st[1].x, st[1].y));
+            yield return Foto("15_sendero_primer_recodo");
+            Comprobar(BosqueJuego.OscuridadDelBosque > 0.6f, "en el primer recodo el bosque está a oscuras (" + BosqueJuego.OscuridadDelBosque.ToString("0.00") + ")",
+                "en el primer recodo el bosque no está a oscuras (" + BosqueJuego.OscuridadDelBosque.ToString("0.00") + ")");
+            Comprobar(!BosqueJuego.ATientas, "con la linterna encendida Daniel no anda a tientas", "anda a tientas con la linterna encendida");
+            yield return Ruta("el sendero de la torre, tramo del medio", true, Suelo((st[1].x + st[2].x) * 0.5f, (st[1].y + st[2].y) * 0.5f));
+            yield return Foto("15b_sendero_medio_cercado");
+            yield return Ruta("el sendero de la torre, segundo recodo", true, Suelo(st[2].x, st[2].y));
+            yield return Foto("15c_sendero_segundo_recodo");
+            yield return Ruta("el sendero de la torre, llegada", true, Suelo(st[3].x, st[3].y));
+            Comprobar(BosqueJuego.OscuridadDelBosque < 0.2f, "en el claro de la torre vuelve a verse (" + BosqueJuego.OscuridadDelBosque.ToString("0.00") + ")",
+                "el claro de la torre sigue a oscuras (" + BosqueJuego.OscuridadDelBosque.ToString("0.00") + ")");
             yield return Foto("16_torre_desde_el_sendero");
             Paso("del cuartel al pie de la torre: " + (Time.time - tSendero).ToString("0") + " s corriendo; " + Vector3.Distance(p0, juego.transform.position).ToString("0") + " m en línea recta");
             yield return SubirALaTorre();
@@ -556,9 +619,10 @@ namespace TheFog.EditorTools
                 Fallo("Daniel no puede bajar de la torre: se deja la prueba aquí (el resto del recorrido no se ha probado en esta pasada)");
                 yield break;
             }
-            yield return Ruta("el sendero de vuelta", true, Suelo(-90f, -5f), Suelo(-68f, 2.3f), Suelo(-45f, 10f));
-            yield return Foto("24_vuelta_luces_y_niebla");
-            yield return Ruta("el sendero de vuelta", true, Suelo(-22f, 5f), Suelo(0f, 0f), EnCasa(6.8f, 0.06f));
+            var sv = MundoBosque.SenderoTorre;   // hilo sendero: la vuelta, por el sendero nuevo
+            yield return Ruta("el sendero de vuelta", true, Suelo(sv[3].x, sv[3].y), Suelo(sv[2].x, sv[2].y));
+            yield return Foto("24_vuelta_a_oscuras_y_niebla");
+            yield return Ruta("el sendero de vuelta", true, Suelo(sv[1].x, sv[1].y), Suelo(0f, 0f), EnCasa(6.8f, 0.06f));
             yield return Foto("25_cuartel_desde_el_cruce");
             Paso("de la cabina a la puerta del cuartel: " + (Time.time - tVuelta).ToString("0") + " s");
             yield return EntrarYEsperarAFred(puerta);
@@ -797,6 +861,13 @@ namespace TheFog.EditorTools
                 bool llega = !float.IsNaN(manoEnGolpe[0]) && !float.IsNaN(manoEnGolpe[1]) && manoEnGolpe[0] > -0.015f && manoEnGolpe[0] < 0.035f && manoEnGolpe[1] > -0.015f && manoEnGolpe[1] < 0.035f;
                 Comprobar(llega, "la mano de Fred llega a la hoja en los dos golpes (queda a " + Mm(manoEnGolpe[0]) + " y " + Mm(manoEnGolpe[1]) + " de la madera)",
                     "la mano de Fred no da en la hoja al golpear: queda a " + Mm(manoEnGolpe[0]) + " y " + Mm(manoEnGolpe[1]) + " de la madera");
+                if (fred.TienePuno)
+                    Comprobar(punoEnGolpe[0] > 0.9f && punoEnGolpe[1] > 0.9f,
+                        "Fred da los dos golpes con el puño cerrado (la forma «Puno» de su malla, al " + (punoEnGolpe[0] * 100f).ToString("0") + " % y al " + (punoEnGolpe[1] * 100f).ToString("0") + " %)",
+                        "Fred llama con la mano abierta: en los golpes su malla lleva la forma «Puno» al " + (punoEnGolpe[0] * 100f).ToString("0") + " % y al " + (punoEnGolpe[1] * 100f).ToString("0")
+                        + " % (algo la pisa después de FredLlegada.LateUpdate, o el puño no llega a tiempo)");
+                else
+                    Comprobar(false, "", "la malla de Fred no trae la forma «Puno»: llama con la mano abierta (tools/fred_puno.py, tools/fred_exportar.py y THE FOG → Fred → 1)");
                 Comprobar(manoMasDentro > -0.015f, "la mano no atraviesa la hoja (lo más que se arrima: " + Mm(manoMasDentro) + ")", "la mano de Fred atraviesa la hoja: " + Mm(manoMasDentro));
                 Comprobar(cuerpoMasDentro > -0.015f, "ni el brazo ni el cuerpo de Fred se meten en la hoja (lo más: " + Mm(cuerpoMasDentro) + ")", "alguna parte de Fred se mete en la hoja: " + Mm(cuerpoMasDentro));
                 Comprobar(pieMin > -0.03f && pieMax < 0.04f, "esperando, Fred pisa las tablas (su punto más bajo, entre " + (pieMin * 100f).ToString("0.0") + " y " + (pieMax * 100f).ToString("0.0") + " cm)",
@@ -873,7 +944,7 @@ namespace TheFog.EditorTools
                 else
                 {
                     yield return Hasta(() => golpes >= 4 || fred == null, 25f, "Fred vuelve a llamar una vez");
-                    yield return IrA(EnCasa(1.0f, -1.0f), "la radio del escritorio");
+                    yield return Ruta("la radio del escritorio", false, EnCasa(PlantaCasa.AnteElInterruptor), EnCasa(PlantaCasa.AnteElEscritorio));
                     yield return Usar(juego.radioCasa, "la radio de casa");
                     yield return Hasta(() => fred == null || fred.estado == FredLlegada.Estado.Oculto, 60f, "mientras Daniel prueba la radio, Fred se marcha");
                 }
@@ -952,7 +1023,7 @@ namespace TheFog.EditorTools
                 {
                     puertas++;
                     Comprobar(walker != null && !walker.congelado, "llaman a la puerta y Daniel puede ir andando", "llaman a la puerta y Daniel no se puede mover");
-                    yield return Ruta("ir a la puerta, llaman", false, EnCasa(-5.0f, -0.72f), EnCasa(0.1f, -0.72f), EnCasa(0.9f, 0.06f));
+                    yield return Ruta("ir a la puerta, llaman", false, HastaLaEntrada());
                     yield return Usar(puerta, "la puerta, llaman de noche", "abrir");
                     yield return Hasta(() => juego.Pantalla.Abierta || !juego.LlamanALaPuerta, 5f, "al usar la puerta se abre la pantalla de la puerta");
                 }

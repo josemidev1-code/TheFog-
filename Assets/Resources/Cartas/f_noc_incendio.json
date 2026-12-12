@@ -1,0 +1,52 @@
+{
+  "id": "f_noc_incendio",
+  "tipo": "exterior",
+  "titulo": "Valdara arde",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Desde el porche se ve un resplandor naranja en el valle. Valdara. No es una casa: son varias.\n\nNo se oyen sirenas. No hay sirenas que puedan llegar.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Llamar por radio",
+      "condiciones": [],
+      "efectos": [
+        "bandera:llamo_incendio"
+      ],
+      "resultado": "Contesta una voz que no es la de Salcedo. «Recibido. No es asunto suyo. Siga con su servicio.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Mirarlo hasta que se apague",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:vio_arder"
+      ],
+      "resultado": "Tarda tres horas. Por la mañana, sobre el valle, una nube marrón en lugar de niebla.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada. Lejos, algo que podría ser una campana.",
+  "ambiente": "El valle negro; el resplandor naranja.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_noc_incendio",
+  "variantes": []
+}

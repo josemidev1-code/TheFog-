@@ -1,0 +1,53 @@
+{
+  "id": "noc_hacha",
+  "tipo": "casa",
+  "titulo": "Debajo del catre",
+  "tipoDecision": "identidad",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "bandera:hacha_catre"
+  ],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Con la mano colgando del catre toco el mango del hacha. Está ahí.\n\nNo sé si me tranquiliza.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Dejar la mano en el mango",
+      "condiciones": [],
+      "efectos": [
+        "bandera:duerme_con_hacha"
+      ],
+      "resultado": "Me duermo así. Sueño con la galería siete, que no he visto nunca.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Sacarla a la leñera",
+      "condiciones": [],
+      "efectos": [
+        "bandera:!hacha_catre"
+      ],
+      "resultado": "La saco a la leñera en camiseta, a la una de la mañana. Al volver, el catre está frío.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada.",
+  "ambiente": "Oscuridad; el filo, un hilo de luz.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · noc_hacha",
+  "variantes": []
+}

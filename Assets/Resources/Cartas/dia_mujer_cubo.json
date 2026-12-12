@@ -1,0 +1,52 @@
+{
+  "id": "dia_mujer_cubo",
+  "tipo": "exterior",
+  "titulo": "Lejía",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Una mujer friega el escalón de su casa a las doce del mediodía, de rodillas, con un cubo de lejía. Friega el mismo sitio una y otra vez.\n\n—Aquí no ha pasado nada —me dice, antes de que yo diga nada.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Ofrecerme a ayudarla",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo+1",
+        "bandera:ayudo_lejia"
+      ],
+      "resultado": "Me da el cepillo. El escalón está limpio desde hace rato. Friego igual.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Preguntarle qué limpia",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo-1",
+        "bandera:pregunto_lejia"
+      ],
+      "resultado": "Deja de fregar. Me mira como si yo fuera el que ha manchado el escalón. Entra y cierra.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Cepillo de raíces contra piedra. El chapoteo del cubo.",
+  "ambiente": "Olor a lejía en la niebla; una mujer con bata y pañuelo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_mujer_cubo",
+  "variantes": []
+}

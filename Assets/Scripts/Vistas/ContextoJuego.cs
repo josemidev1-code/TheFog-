@@ -18,6 +18,16 @@ namespace TheFog.Vistas
         /// <summary>¿Hay corriente en la cabaña? Lo pone el bosque; sin él, se mira la bandera del motor.</summary>
         public static Func<bool> HayCorriente;
 
+        /// <summary>¿Estamos en el prólogo? Por defecto se pregunta a BosqueJuego (EnDias falso = prólogo).</summary>
+        public static Func<bool> EnPrologo;
+
+        static TheFog.Entorno.BosqueJuego juego;
+        static bool PrologoEnEscena()
+        {
+            if (juego == null) juego = UnityEngine.Object.FindAnyObjectByType<TheFog.Entorno.BosqueJuego>();
+            return juego != null && !juego.EnDias;
+        }
+
         public static EstadoPartida Estado
         {
             get { var m = ArranquePartida.Motor; return m != null ? m.Estado : null; }
@@ -38,6 +48,9 @@ namespace TheFog.Vistas
                 foreach (var kv in e.medidas) ctx.numeros["m_" + kv.Key] = kv.Value;
                 if (InfectadoSuelto(e, 3)) ctx.claves.Add("infectado_suelto");
             }
+            // Hilo ventana: el prólogo (la noche del miércoles 11, antes y durante la explosión) se pregunta como
+            // «contexto:prologo». Ahí no hay infectados ni señales de ellos: solo naturaleza (FAUNA.md 5).
+            if (EnPrologo != null ? Seguro(EnPrologo) : PrologoEnEscena()) ctx.claves.Add("prologo");
             bool corriente = HayCorriente != null ? Seguro(HayCorriente) : (e == null || !e.Bandera("torre_sin_corriente"));
             if (corriente) ctx.claves.Add("corriente");
             var c = Cumple;

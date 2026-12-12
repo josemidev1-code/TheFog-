@@ -1,0 +1,70 @@
+{
+  "id": "furgo_cancion",
+  "tipo": "radio",
+  "titulo": "Una canción",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La radio de la furgoneta, que no coge nada en el valle, coge una canción. Una de cuando yo era niño, de las que ponían en las fiestas.\n\nSe corta a la mitad del estribillo, siempre en el mismo sitio, y vuelve a empezar.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Apagarla",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "La apago. La sigo oyendo en la cabeza hasta Valdara.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:dejo_cancion"
+      ],
+      "resultado": "La dejo. Once veces. Me sé el trozo de memoria y no me acuerdo del resto.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Radio de coche con interferencias.",
+  "ambiente": "Pantalla en negro.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · furgo_cancion. Familia nueva del viaje; cambia con el rasgo radio_noche",
+  "variantes": [
+    {
+      "condiciones": [
+        "rasgo:radio_noche==rosario"
+      ],
+      "texto": "La radio de la furgoneta coge una misa. Un cura joven, con mucho eco, pide por los mineros. Dice nombres. Los dice despacio.\n\nEl último es el de mi abuelo.",
+      "matices": [],
+      "opciones": [
+        {
+          "texto": "Apagarla",
+          "condiciones": [],
+          "efectos": [
+            "bandera:oyo_misa_abuelo"
+          ],
+          "resultado": "La apago. Aparco en el arcén y espero a que me dejen de temblar las manos.",
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    }
+  ]
+}

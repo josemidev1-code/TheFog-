@@ -1,0 +1,49 @@
+{
+  "id": "dia_cabina",
+  "tipo": "exterior",
+  "titulo": "La cabina",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 1.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Cuando paso al lado, suena el teléfono de la cabina de la plaza.\n\nSuena cinco veces. Seis.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Cogerlo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:cogio_cabina"
+      ],
+      "resultado": "Un hombre pregunta por el cuartel de la Guardia Civil de Boñar. Le digo que esto es Valdara.\n—¿Valdara? —dice—. ¿Todavía contesta alguien en Valdara?\nCuelga.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlo sonar",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "A la duodécima, para. El silencio de después lo oye toda la plaza.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Timbre de cabina de Telefónica, muy fuerte en la plaza vacía.",
+  "ambiente": "Cabina con el cristal rajado, el auricular colgando de su cordón.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_cabina",
+  "variantes": []
+}

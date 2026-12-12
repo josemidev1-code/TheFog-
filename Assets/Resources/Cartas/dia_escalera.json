@@ -1,0 +1,50 @@
+{
+  "id": "dia_escalera",
+  "tipo": "exterior",
+  "titulo": "La escalera",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La misma casa. La escalera sigue apoyada en la fachada. Arriba no hay nadie.\n\nEn el tejado, las tejas nuevas, bien puestas. Y una gorra.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Subir a mirar",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1"
+      ],
+      "resultado": "Desde arriba se ve el monte por encima de la niebla. Huele a la boca de una cueva. La gorra está mojada por dentro.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Llamar a la puerta",
+      "condiciones": [],
+      "efectos": [
+        "bandera:llamo_casa_tejado"
+      ],
+      "resultado": "Nadie. En la mirilla, un ojo. Luego, el ojo ya no está.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada. Ni la jota.",
+  "ambiente": "La escalera, la gorra, la niebla más alta que ayer.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_escalera. Encadenada desde dia_tejado",
+  "variantes": []
+}

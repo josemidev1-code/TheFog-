@@ -1,0 +1,58 @@
+{
+  "id": "tar_lista",
+  "tipo": "casa",
+  "titulo": "Los nombres",
+  "tipoDecision": "identidad",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 2,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Escribo en la última hoja del diario los nombres de toda la gente que he visto desde el miércoles. Con la fecha y la hora.\n\nMe salen más de los que creía.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:dejo_fuera_alguien"
+      ],
+      "texto": "Hay uno que escribo y borro dos veces. Le dejé fuera."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Subrayar los que siguen bien",
+      "condiciones": [],
+      "efectos": [
+        "bandera:lista_nombres"
+      ],
+      "resultado": "Subrayo. Me quedo con el bolígrafo encima de algunos, sin decidirme.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Tachar los que no he vuelto a ver",
+      "condiciones": [],
+      "efectos": [
+        "bandera:lista_nombres",
+        "medida:animo-1"
+      ],
+      "resultado": "Tacho. Las rayas me salen rectas, como de contable.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Bolígrafo.",
+  "ambiente": "El diario, la lámpara, una lista que se alarga.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · tar_lista",
+  "variantes": []
+}

@@ -1,0 +1,49 @@
+{
+  "id": "dia_buzon",
+  "tipo": "exterior",
+  "titulo": "El buzón de Correos",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 1.5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El buzón amarillo de la plaza está lleno hasta la boca. Las cartas asoman por la ranura, mojadas de niebla. Desde que cortaron el puente no viene el cartero.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Mirar los remitentes",
+      "condiciones": [],
+      "efectos": [
+        "bandera:miro_buzon"
+      ],
+      "resultado": "Facturas. Una postal de Benidorm. Un sobre con membrete: «Vértice, S. A. — Departamento de Personal». Dirigido a un muerto de la lista del 79.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Empujarlas hacia dentro",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Las empujo con dos dedos. Caen al fondo con un ruido blando.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Papel mojado.",
+  "ambiente": "Buzón amarillo de los de antes, cartas saliendo como lenguas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_buzon. Pista de p_voladura/p_grisu sin cobrarla: el sobre de Vértice a un muerto del 79",
+  "variantes": []
+}

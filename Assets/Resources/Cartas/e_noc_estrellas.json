@@ -1,0 +1,49 @@
+{
+  "id": "e_noc_estrellas",
+  "tipo": "exterior",
+  "titulo": "Estrellas",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1
+  ],
+  "condiciones": [
+    "niebla<=1"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La noche ha salido limpia. Sin niebla, sin nubes. Desde el porche se ve la Vía Láctea entera, como un brochazo de cal.\n\nHace un frío que corta.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Quedarme un rato con la manta",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1"
+      ],
+      "resultado": "Cuento siete estrellas fugaces. No pido nada. No sé a quién.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Entrar",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Echo un último vistazo desde la puerta. El monte, negro, más negro que el cielo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Silencio de helada.",
+  "ambiente": "Cielo inmenso; el aliento en blanco.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_noc_estrellas",
+  "variantes": []
+}

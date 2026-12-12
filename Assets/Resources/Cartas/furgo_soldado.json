@@ -1,0 +1,50 @@
+{
+  "id": "furgo_soldado",
+  "tipo": "personaje",
+  "titulo": "Un soldado",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "En el cruce de la carretera vieja, un soldado de reemplazo hace autostop. Mascarilla bajada, el fusil al hombro, un macuto.\n\nNo será mayor que mi primo.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Pararle",
+      "condiciones": [],
+      "efectos": [
+        "bandera:subio_soldado",
+        "medida:lealtad_gobierno+1"
+      ],
+      "resultado": "Sube. Dice que se ha perdido del camión. Que van a cerrar la carretera del todo el domingo. Que no se lo diga a nadie. Le dejo en la plaza.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Pasar de largo",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Por el retrovisor le veo bajar el brazo despacio.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Motor que frena; una puerta.",
+  "ambiente": "Pantalla en negro.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · furgo_soldado. Familia nueva del viaje. Siembra lo del cierre del domingo (fuera de la demo)",
+  "variantes": []
+}

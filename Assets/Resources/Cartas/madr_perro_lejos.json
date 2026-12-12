@@ -1,0 +1,51 @@
+{
+  "id": "madr_perro_lejos",
+  "tipo": "exterior",
+  "titulo": "Un perro, lejos",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "bandera:perro_dejado|vecino:tomas:ido|bandera:tomas_fuera"
+  ],
+  "peso": 8,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Muy lejos, hacia el pueblo, aúlla un perro. Para. Vuelve a empezar, más cerca de la mina.\n\nPienso en el de Tomás. Pienso que no tengo por qué pensar en el de Tomás.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Seguir escuchando",
+      "condiciones": [],
+      "efectos": [
+        "bandera:oyo_perro_lejos"
+      ],
+      "resultado": "Al cuarto aullido se corta en mitad, como si le hubieran tapado el hocico.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Taparme los oídos",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Me duermo con las manos en las orejas.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Un aullido largo con mucho eco de valle; el último, cortado.",
+  "ambiente": "Nada que ver. Solo oír.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · madr_perro_lejos",
+  "variantes": []
+}

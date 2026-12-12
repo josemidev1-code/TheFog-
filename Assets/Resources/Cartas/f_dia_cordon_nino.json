@@ -1,0 +1,49 @@
+{
+  "id": "f_dia_cordon_nino",
+  "tipo": "exterior",
+  "titulo": "Un niño al otro lado",
+  "tipoDecision": "dilema",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Al otro lado de la cinta del cordón, un niño de seis o siete años me señala algo en el suelo, de este lado. Un coche de juguete, de metal, azul.\n\nLos soldados miran hacia otra parte.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Pasárselo por debajo de la cinta",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:paso_juguete"
+      ],
+      "resultado": "Lo coge sin rozarme. Me mira con unos ojos muy serios. Detrás de él, una mujer lo coge del brazo y se lo lleva sin mirarme.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlo",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "El niño se queda mirando el coche hasta que un soldado lo aparta con el fusil, sin violencia, como a una oveja.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Viento en la cinta de plástico.",
+  "ambiente": "La cinta roja y blanca; el niño; el coche azul.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_dia_cordon_nino",
+  "variantes": []
+}

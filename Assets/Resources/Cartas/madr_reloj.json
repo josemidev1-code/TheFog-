@@ -1,0 +1,61 @@
+{
+  "id": "madr_reloj",
+  "tipo": "casa",
+  "titulo": "Las tres y doce",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "dia>=2"
+  ],
+  "peso": 7,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Me despierto sin saber por qué. El reloj de la muñeca marca las tres y doce.\n\nLo miro un rato. La aguja larga no se mueve.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:daniel_no_fiable"
+      ],
+      "texto": "Tengo la sensación de haberme despertado ya otras veces a esta misma hora. No me acuerdo de ninguna."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Darle cuerda",
+      "condiciones": [],
+      "efectos": [
+        "bandera:reloj_cuerda"
+      ],
+      "resultado": "Doy cuerda hasta que hace tope. Vuelve a andar. A las tres y trece me duermo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlo así",
+      "condiciones": [],
+      "efectos": [
+        "bandera:reloj_parado"
+      ],
+      "resultado": "Que se quede en las tres y doce. Por la mañana sigo sin saber qué hora es.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Nada. Ni siquiera el tic del reloj.",
+  "ambiente": "Oscuro. El quinqué apagado. La esfera, apenas.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · madr_reloj. Siembra reloj_parado (lo lee man_diario)",
+  "variantes": []
+}

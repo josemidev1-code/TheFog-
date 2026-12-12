@@ -1,0 +1,51 @@
+{
+  "id": "m_noc_vela",
+  "tipo": "casa",
+  "titulo": "Una vela en el porche",
+  "tipoDecision": "identidad",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [
+    "niebla>=2|dia==3"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Mi abuela ponía una vela en la ventana las noches de niebla, para los que estaban fuera.\n\nTengo una vela en el cajón.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Ponerla en el porche",
+      "condiciones": [],
+      "efectos": [
+        "bandera:vela_porche",
+        "medida:animo+1"
+      ],
+      "resultado": "La meto en un bote de cristal y la dejo en la barandilla. Desde dentro, la luz amarilla en la niebla parece otra casa.",
+      "abre": "m_mad_vela",
+      "retraso": 0
+    },
+    {
+      "texto": "Guardarla para cuando haga falta",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Cuando haga falta. Como si eso no fuera ya.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Cerilla; la llama pequeña.",
+  "ambiente": "La barandilla; la vela en el bote; la niebla.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_noc_vela. Cadena de la vela: m_noc_vela → m_mad_vela → f_man_cera",
+  "variantes": []
+}

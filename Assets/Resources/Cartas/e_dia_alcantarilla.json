@@ -1,0 +1,50 @@
+{
+  "id": "e_dia_alcantarilla",
+  "tipo": "exterior",
+  "titulo": "Aire caliente",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Tres niños echan piedras por la rejilla de una alcantarilla. De la rejilla sale vaho, en noviembre, como de una boca.\n\nUno acerca la mano y la retira riéndose: «¡Quema!»",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Mandarlos a casa",
+      "condiciones": [],
+      "efectos": [
+        "bandera:echo_ninos_rejilla"
+      ],
+      "resultado": "Se van corriendo y riéndose. Me quedo yo. El vaho huele a carbón mojado.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Acercar la mano yo también",
+      "condiciones": [],
+      "efectos": [
+        "bandera:noto_aire_tibio"
+      ],
+      "resultado": "No quema: templa. Sale con un ritmo lento, como una respiración muy grande.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Piedras que caen lejos, risas.",
+  "ambiente": "Calle empinada; la rejilla echando vapor.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_dia_alcantarilla. Pista de p_niebla sin dar la pieza",
+  "variantes": []
+}

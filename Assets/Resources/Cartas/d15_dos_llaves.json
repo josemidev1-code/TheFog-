@@ -1,0 +1,218 @@
+{
+  "id": "d15_dos_llaves",
+  "tipo": "casa",
+  "titulo": "A la vez",
+  "tipoDecision": "identidad",
+  "fases": [
+    "tarde",
+    "noche"
+  ],
+  "dias": [
+    4
+  ],
+  "condiciones": [
+    "bandera:planos_abuelo|bandera:cuaderno_daniel|bandera:cuaderno_elena|bandera:sotano_abierto"
+  ],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "Extiendo sobre la mesa lo que hay del abuelo. Los números no los entiendo. Los dibujos sí: el extractor de la torre con una flecha, y la misma flecha tachada y vuelta del revés. Al margen, dos cerraduras pequeñas unidas por una raya. Debajo, subrayado dos veces: «A LA VEZ.»\n\nUn hombre solo no llega con los brazos de una a otra. Lo midió él: hay una cota. Dos metros diez.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Llamar a Elena",
+      "condiciones": [],
+      "efectos": [
+        "bandera:plan_purga",
+        "medida:elena-1"
+      ],
+      "resultado": "«¿A la torre, de noche, a girar una llave que dibujó Manuel?» Se ríe sin ganas. «Pídeselo a alguien a quien no le hayas dicho que no.»",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "!bandera:elena_muerta"
+      ],
+      "variantes": [
+        {
+          "condiciones": [
+            "medida:elena>=2"
+          ],
+          "resultado": "Se lo leo por la emisora. Tarda. «En el 79 también me dijeron una hora y un sitio.» Oigo que apunta. «A las diez. Esta vez voy sabiendo a qué.»",
+          "efectos": [
+            "bandera:plan_purga",
+            "bandera:mano_elena",
+            "medida:elena+1"
+          ],
+          "sustituyeEfectos": true,
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "texto": "Aprenderme la válvula de memoria",
+      "condiciones": [],
+      "efectos": [
+        "bandera:plan_purga",
+        "bandera:sabe_valvula"
+      ],
+      "resultado": "La buena está rodeada con un círculo. La de al lado, tachada con tanta fuerza que el lápiz rompió el papel. Me la apunto en la mano, como en el colegio.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "bandera:cuaderno_daniel"
+      ]
+    },
+    {
+      "texto": "«Esto no lo toca nadie»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:plan_purga",
+        "bandera:nego_purga"
+      ],
+      "resultado": "Lo digo en voz alta, en una cocina vacía. Es lo que dijo él durante ocho años.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[Doblarlo todo y guardarlo]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:plan_purga",
+        "cuenta:c_callo+1"
+      ],
+      "resultado": "Doblo los planos por donde estaban doblados. Las dos cerraduras quedan una encima de la otra. Así sí llegaría un hombre solo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 3,
+  "sonido": "Papel viejo. La estufa. Debajo de todo, el generador.",
+  "ambiente": "La mesa de la cocina con los planos abiertos, sujetos con la azucarera y un tazón.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · domingo 15 · d15_dos_llaves. PROPUESTA pendiente de aprobar. El plan de la purga (cinta del abuelo: tiro invertido, caldera de la galería 2, dos llaves a la vez, la válvula de la página 40). Pone plan_purga en todas las salidas: quien no entró en casa del abuelo no ve esta carta y no puede purgar (ruta D1).",
+  "variantes": [
+    {
+      "condiciones": [
+        "!vecino:fred:ido",
+        "!bandera:fred_muerto",
+        "bandera:fred_sabe_sotano|vecino:fred:dentro"
+      ],
+      "texto": "Fred pasa el dedo por el plano sin tocar el papel, como se lee una veta. «Esto no es para sacar aire. Es un tiro. Y a un tiro se le da la vuelta.» Golpea la caldera dibujada en la galería dos. «Con esto encendido lo barres todo hasta el fondo. Lo que haya dentro también.»\n\nSeñala las dos cerraduras del margen. «Dos llaves, a la vez. Tu abuelo no tenía con quién.»",
+      "matices": [],
+      "titulo": "A la vez",
+      "opciones": [
+        {
+          "texto": "«Mañana a las diez. Tú y yo»",
+          "condiciones": [],
+          "efectos": [
+            "bandera:plan_purga",
+            "bandera:mano_fred",
+            "medida:fred+2"
+          ],
+          "resultado": "«A las diez.» Dobla el plano por donde estaba doblado. En la puerta se para. «Si lo de dentro también se quema…» No acaba. Le doy fuego y no lo usa.",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "«¿Y lo que haya dentro?»",
+          "condiciones": [],
+          "efectos": [
+            "bandera:plan_purga",
+            "bandera:mano_fred",
+            "bandera:pregunto_dentro",
+            "medida:animo-1"
+          ],
+          "resultado": "Fred se guarda el mechero. «Lo que haya dentro lleva cinco noches sin subir a cenar.» Se levanta. «Mañana me lo preguntas otra vez. A las diez.»",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "«Esto no lo toca nadie»",
+          "condiciones": [],
+          "efectos": [
+            "bandera:plan_purga",
+            "bandera:nego_purga",
+            "medida:fred-1"
+          ],
+          "resultado": "Fred mira el plano un rato más. «Eso mismo dijo tu abuelo. Ocho años lo estuvo diciendo.»",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "[No decir nada]",
+          "condiciones": [],
+          "efectos": [
+            "bandera:plan_purga",
+            "cuenta:c_callo+1"
+          ],
+          "resultado": "Recojo los planos. Fred no ayuda. Al irse deja la lámpara de carburo en el escalón, encendida. No sé si es un olvido.",
+          "abre": "",
+          "retraso": 0
+        }
+      ],
+      "opcionPorDefecto": 3
+    },
+    {
+      "condiciones": [
+        "bandera:cuaderno_elena",
+        "!bandera:elena_muerta"
+      ],
+      "texto": "Elena, por la emisora, con el cuaderno delante. Oigo pasar las hojas. «Página cuarenta. Hay dos cerraduras dibujadas y pone “a la vez”. Y una válvula rodeada con un círculo; la de al lado está tachada.»\n\nPasa otra hoja. «Daniel, ¿tu abuelo te habló alguna vez de limpiar algo?»",
+      "matices": [],
+      "titulo": "Página cuarenta",
+      "opciones": [
+        {
+          "texto": "«Mañana a las diez, en la torre»",
+          "condiciones": [],
+          "efectos": [
+            "bandera:plan_purga",
+            "bandera:mano_elena",
+            "medida:elena+1"
+          ],
+          "resultado": "«A las diez.» Tarda. «En el 79 también me dijeron una hora. Esta vez voy sabiendo a qué.»",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "«Dime cuál es la válvula buena»",
+          "condiciones": [],
+          "efectos": [
+            "bandera:plan_purga",
+            "bandera:sabe_valvula",
+            "medida:elena-1"
+          ],
+          "resultado": "Me la dice. La apunto en la mano, como en el colegio. «¿Y la otra llave quién la gira, Daniel?» No contesto. «Ya.»",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "«Olvídalo. Guarda el cuaderno»",
+          "condiciones": [],
+          "efectos": [
+            "bandera:plan_purga",
+            "bandera:nego_purga"
+          ],
+          "resultado": "«Ya está guardado. Lleva guardado desde el 79, solo que entonces no tenía tapas.»",
+          "abre": "",
+          "retraso": 0
+        },
+        {
+          "texto": "[No decir nada]",
+          "condiciones": [],
+          "efectos": [
+            "bandera:plan_purga",
+            "cuenta:c_callo+1"
+          ],
+          "resultado": "«¿Daniel?» Oigo cómo cierra el cuaderno. No cuelga. Se queda al otro lado, respirando, hasta que cuelgo yo.",
+          "abre": "",
+          "retraso": 0
+        }
+      ],
+      "opcionPorDefecto": 3
+    }
+  ]
+}

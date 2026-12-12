@@ -1,0 +1,800 @@
+{
+"Inquietante/Agua/gota_1.wav": {
+"dur": 0.9,
+"sr": 22050,
+"ch": 1,
+"rms": -30.7,
+"pico": -9.0
+},
+"Inquietante/Agua/gota_2.wav": {
+"dur": 0.9,
+"sr": 22050,
+"ch": 1,
+"rms": -29.9,
+"pico": -9.0
+},
+"Inquietante/Agua/gota_3.wav": {
+"dur": 0.9,
+"sr": 22050,
+"ch": 1,
+"rms": -30.2,
+"pico": -9.0
+},
+"Inquietante/Agua/gota_4.wav": {
+"dur": 0.9,
+"sr": 22050,
+"ch": 1,
+"rms": -29.7,
+"pico": -9.0
+},
+"Inquietante/Agua/gota_5.wav": {
+"dur": 0.9,
+"sr": 22050,
+"ch": 1,
+"rms": -30.4,
+"pico": -9.0
+},
+"Inquietante/Agua/gota_6.wav": {
+"dur": 0.9,
+"sr": 22050,
+"ch": 1,
+"rms": -31.1,
+"pico": -9.0
+},
+"Inquietante/Agua/goteo_bucle.wav": {
+"dur": 12.0,
+"sr": 22050,
+"ch": 1,
+"rms": -30.0,
+"pico": -4.7
+},
+"Inquietante/Aire/niebla_rendija_bucle.wav": {
+"dur": 8.0,
+"sr": 22050,
+"ch": 1,
+"rms": -26.0,
+"pico": -10.6
+},
+"Inquietante/Crujidos/madera_1.wav": {
+"dur": 2.86,
+"sr": 22050,
+"ch": 1,
+"rms": -25.2,
+"pico": -6.0
+},
+"Inquietante/Crujidos/madera_2.wav": {
+"dur": 3.15,
+"sr": 22050,
+"ch": 1,
+"rms": -25.0,
+"pico": -6.0
+},
+"Inquietante/Crujidos/madera_3.wav": {
+"dur": 2.44,
+"sr": 22050,
+"ch": 1,
+"rms": -26.7,
+"pico": -6.0
+},
+"Inquietante/Crujidos/madera_4.wav": {
+"dur": 2.85,
+"sr": 22050,
+"ch": 1,
+"rms": -24.6,
+"pico": -6.0
+},
+"Inquietante/Crujidos/madera_5.wav": {
+"dur": 3.04,
+"sr": 22050,
+"ch": 1,
+"rms": -26.1,
+"pico": -6.0
+},
+"Inquietante/Crujidos/madera_6.wav": {
+"dur": 2.88,
+"sr": 22050,
+"ch": 1,
+"rms": -25.0,
+"pico": -6.0
+},
+"Inquietante/Crujidos/metal_1.wav": {
+"dur": 4.69,
+"sr": 22050,
+"ch": 1,
+"rms": -26.8,
+"pico": -6.0
+},
+"Inquietante/Crujidos/metal_2.wav": {
+"dur": 4.74,
+"sr": 22050,
+"ch": 1,
+"rms": -27.6,
+"pico": -6.0
+},
+"Inquietante/Crujidos/metal_3.wav": {
+"dur": 5.21,
+"sr": 22050,
+"ch": 1,
+"rms": -26.2,
+"pico": -6.0
+},
+"Inquietante/Crujidos/metal_4.wav": {
+"dur": 5.19,
+"sr": 22050,
+"ch": 1,
+"rms": -26.4,
+"pico": -6.0
+},
+"Inquietante/Crujidos/metal_5.wav": {
+"dur": 4.97,
+"sr": 22050,
+"ch": 1,
+"rms": -26.8,
+"pico": -6.0
+},
+"Inquietante/Crujidos/metal_6.wav": {
+"dur": 5.32,
+"sr": 22050,
+"ch": 1,
+"rms": -24.9,
+"pico": -6.0
+},
+"Inquietante/Cuerpos/respiracion_1.wav": {
+"dur": 4.6,
+"sr": 22050,
+"ch": 1,
+"rms": -26.0,
+"pico": -9.0
+},
+"Inquietante/Cuerpos/respiracion_2.wav": {
+"dur": 4.6,
+"sr": 22050,
+"ch": 1,
+"rms": -25.4,
+"pico": -9.0
+},
+"Inquietante/Cuerpos/respiracion_3.wav": {
+"dur": 4.6,
+"sr": 22050,
+"ch": 1,
+"rms": -26.5,
+"pico": -9.0
+},
+"Inquietante/Cuerpos/respiracion_bucle.wav": {
+"dur": 8.0,
+"sr": 22050,
+"ch": 1,
+"rms": -30.0,
+"pico": -12.7
+},
+"Inquietante/Cuerpos/tarareo_1.wav": {
+"dur": 8.2,
+"sr": 22050,
+"ch": 1,
+"rms": -23.6,
+"pico": -10.0
+},
+"Inquietante/Cuerpos/tarareo_2.wav": {
+"dur": 8.2,
+"sr": 22050,
+"ch": 1,
+"rms": -22.2,
+"pico": -10.0
+},
+"Inquietante/Cuerpos/tarareo_3.wav": {
+"dur": 8.2,
+"sr": 22050,
+"ch": 1,
+"rms": -22.0,
+"pico": -10.0
+},
+"Inquietante/Maquinas/extractores_bucle.wav": {
+"dur": 8.0,
+"sr": 22050,
+"ch": 1,
+"rms": -22.0,
+"pico": -12.8
+},
+"Inquietante/Pasos/arrastre_1.wav": {
+"dur": 1.64,
+"sr": 22050,
+"ch": 1,
+"rms": -28.4,
+"pico": -6.0
+},
+"Inquietante/Pasos/arrastre_2.wav": {
+"dur": 1.69,
+"sr": 22050,
+"ch": 1,
+"rms": -25.5,
+"pico": -6.0
+},
+"Inquietante/Pasos/arrastre_3.wav": {
+"dur": 1.64,
+"sr": 22050,
+"ch": 1,
+"rms": -30.0,
+"pico": -6.0
+},
+"Inquietante/Pasos/arrastre_4.wav": {
+"dur": 1.7,
+"sr": 22050,
+"ch": 1,
+"rms": -26.5,
+"pico": -6.0
+},
+"Inquietante/Pasos/grava_pesada_1.wav": {
+"dur": 0.8,
+"sr": 22050,
+"ch": 1,
+"rms": -23.3,
+"pico": -3.0
+},
+"Inquietante/Pasos/grava_pesada_2.wav": {
+"dur": 0.8,
+"sr": 22050,
+"ch": 1,
+"rms": -21.9,
+"pico": -3.0
+},
+"Inquietante/Pasos/grava_pesada_3.wav": {
+"dur": 0.8,
+"sr": 22050,
+"ch": 1,
+"rms": -24.7,
+"pico": -3.0
+},
+"Inquietante/Pasos/grava_pesada_4.wav": {
+"dur": 0.8,
+"sr": 22050,
+"ch": 1,
+"rms": -23.7,
+"pico": -3.0
+},
+"Inquietante/Pasos/grava_pesada_5.wav": {
+"dur": 0.8,
+"sr": 22050,
+"ch": 1,
+"rms": -23.8,
+"pico": -3.0
+},
+"Inquietante/Pasos/grava_pesada_6.wav": {
+"dur": 0.8,
+"sr": 22050,
+"ch": 1,
+"rms": -25.8,
+"pico": -3.0
+},
+"Inquietante/Pasos/hojas_pesada_1.wav": {
+"dur": 0.85,
+"sr": 22050,
+"ch": 1,
+"rms": -22.3,
+"pico": -3.0
+},
+"Inquietante/Pasos/hojas_pesada_2.wav": {
+"dur": 0.85,
+"sr": 22050,
+"ch": 1,
+"rms": -23.0,
+"pico": -3.0
+},
+"Inquietante/Pasos/hojas_pesada_3.wav": {
+"dur": 0.85,
+"sr": 22050,
+"ch": 1,
+"rms": -21.9,
+"pico": -3.0
+},
+"Inquietante/Pasos/hojas_pesada_4.wav": {
+"dur": 0.85,
+"sr": 22050,
+"ch": 1,
+"rms": -19.6,
+"pico": -3.0
+},
+"Inquietante/Pasos/hojas_pesada_5.wav": {
+"dur": 0.85,
+"sr": 22050,
+"ch": 1,
+"rms": -22.6,
+"pico": -3.0
+},
+"Inquietante/Pasos/hojas_pesada_6.wav": {
+"dur": 0.85,
+"sr": 22050,
+"ch": 1,
+"rms": -22.1,
+"pico": -3.0
+},
+"Inquietante/Pasos/hormigon_pesada_1.wav": {
+"dur": 0.8,
+"sr": 22050,
+"ch": 1,
+"rms": -27.6,
+"pico": -3.0
+},
+"Inquietante/Pasos/hormigon_pesada_2.wav": {
+"dur": 0.8,
+"sr": 22050,
+"ch": 1,
+"rms": -26.0,
+"pico": -3.0
+},
+"Inquietante/Pasos/hormigon_pesada_3.wav": {
+"dur": 0.8,
+"sr": 22050,
+"ch": 1,
+"rms": -25.7,
+"pico": -3.0
+},
+"Inquietante/Pasos/hormigon_pesada_4.wav": {
+"dur": 0.8,
+"sr": 22050,
+"ch": 1,
+"rms": -31.1,
+"pico": -3.0
+},
+"Inquietante/Pasos/hormigon_pesada_5.wav": {
+"dur": 0.8,
+"sr": 22050,
+"ch": 1,
+"rms": -31.7,
+"pico": -3.0
+},
+"Inquietante/Pasos/hormigon_pesada_6.wav": {
+"dur": 0.8,
+"sr": 22050,
+"ch": 1,
+"rms": -26.8,
+"pico": -3.0
+},
+"Inquietante/Pasos/madera_pesada_1.wav": {
+"dur": 0.95,
+"sr": 22050,
+"ch": 1,
+"rms": -25.5,
+"pico": -3.0
+},
+"Inquietante/Pasos/madera_pesada_2.wav": {
+"dur": 0.95,
+"sr": 22050,
+"ch": 1,
+"rms": -23.5,
+"pico": -3.0
+},
+"Inquietante/Pasos/madera_pesada_3.wav": {
+"dur": 0.95,
+"sr": 22050,
+"ch": 1,
+"rms": -23.3,
+"pico": -3.0
+},
+"Inquietante/Pasos/madera_pesada_4.wav": {
+"dur": 0.95,
+"sr": 22050,
+"ch": 1,
+"rms": -24.3,
+"pico": -3.0
+},
+"Inquietante/Pasos/madera_pesada_5.wav": {
+"dur": 0.95,
+"sr": 22050,
+"ch": 1,
+"rms": -24.2,
+"pico": -3.0
+},
+"Inquietante/Pasos/madera_pesada_6.wav": {
+"dur": 0.95,
+"sr": 22050,
+"ch": 1,
+"rms": -25.5,
+"pico": -3.0
+},
+"Inquietante/Pasos/metal_pesada_1.wav": {
+"dur": 1.7,
+"sr": 22050,
+"ch": 1,
+"rms": -21.9,
+"pico": -3.0
+},
+"Inquietante/Pasos/metal_pesada_2.wav": {
+"dur": 1.7,
+"sr": 22050,
+"ch": 1,
+"rms": -22.7,
+"pico": -3.0
+},
+"Inquietante/Pasos/metal_pesada_3.wav": {
+"dur": 1.7,
+"sr": 22050,
+"ch": 1,
+"rms": -24.9,
+"pico": -3.0
+},
+"Inquietante/Pasos/metal_pesada_4.wav": {
+"dur": 1.7,
+"sr": 22050,
+"ch": 1,
+"rms": -22.8,
+"pico": -3.0
+},
+"Inquietante/Pasos/metal_pesada_5.wav": {
+"dur": 1.7,
+"sr": 22050,
+"ch": 1,
+"rms": -24.0,
+"pico": -3.0
+},
+"Inquietante/Pasos/metal_pesada_6.wav": {
+"dur": 1.7,
+"sr": 22050,
+"ch": 1,
+"rms": -22.5,
+"pico": -3.0
+},
+"Inquietante/Pueblo/campana_viento.wav": {
+"dur": 9.0,
+"sr": 22050,
+"ch": 1,
+"rms": -27.4,
+"pico": -8.0
+},
+"Inquietante/Pueblo/persiana_1.wav": {
+"dur": 3.2,
+"sr": 22050,
+"ch": 1,
+"rms": -31.9,
+"pico": -6.0
+},
+"Inquietante/Pueblo/persiana_2.wav": {
+"dur": 3.2,
+"sr": 22050,
+"ch": 1,
+"rms": -30.4,
+"pico": -6.0
+},
+"Inquietante/Puertas/golpe_doble_1.wav": {
+"dur": 2.53,
+"sr": 22050,
+"ch": 1,
+"rms": -28.0,
+"pico": -3.0
+},
+"Inquietante/Puertas/golpe_doble_2.wav": {
+"dur": 2.53,
+"sr": 22050,
+"ch": 1,
+"rms": -26.1,
+"pico": -3.0
+},
+"Inquietante/Puertas/golpe_doble_3.wav": {
+"dur": 2.53,
+"sr": 22050,
+"ch": 1,
+"rms": -25.8,
+"pico": -3.0
+},
+"Inquietante/Ropa/roce_1.wav": {
+"dur": 0.31,
+"sr": 22050,
+"ch": 1,
+"rms": -27.2,
+"pico": -9.0
+},
+"Inquietante/Ropa/roce_2.wav": {
+"dur": 0.31,
+"sr": 22050,
+"ch": 1,
+"rms": -26.8,
+"pico": -9.0
+},
+"Inquietante/Ropa/roce_3.wav": {
+"dur": 0.34,
+"sr": 22050,
+"ch": 1,
+"rms": -24.9,
+"pico": -9.0
+},
+"Inquietante/Ropa/roce_4.wav": {
+"dur": 0.27,
+"sr": 22050,
+"ch": 1,
+"rms": -28.1,
+"pico": -9.0
+},
+"Inquietante/Ropa/roce_5.wav": {
+"dur": 0.28,
+"sr": 22050,
+"ch": 1,
+"rms": -25.1,
+"pico": -9.0
+},
+"Inquietante/Ropa/roce_6.wav": {
+"dur": 0.28,
+"sr": 22050,
+"ch": 1,
+"rms": -25.4,
+"pico": -9.0
+},
+"Inquietante/Ropa/roce_7.wav": {
+"dur": 0.24,
+"sr": 22050,
+"ch": 1,
+"rms": -25.7,
+"pico": -9.0
+},
+"Inquietante/Ropa/roce_8.wav": {
+"dur": 0.4,
+"sr": 22050,
+"ch": 1,
+"rms": -26.9,
+"pico": -9.0
+},
+"Inquietante/Ropa/ropa_humeda_1.wav": {
+"dur": 0.38,
+"sr": 22050,
+"ch": 1,
+"rms": -22.7,
+"pico": -6.0
+},
+"Inquietante/Ropa/ropa_humeda_2.wav": {
+"dur": 0.31,
+"sr": 22050,
+"ch": 1,
+"rms": -24.5,
+"pico": -6.0
+},
+"Inquietante/Ropa/ropa_humeda_3.wav": {
+"dur": 0.25,
+"sr": 22050,
+"ch": 1,
+"rms": -25.5,
+"pico": -6.0
+},
+"Inquietante/Ropa/ropa_humeda_4.wav": {
+"dur": 0.31,
+"sr": 22050,
+"ch": 1,
+"rms": -22.6,
+"pico": -6.0
+},
+"Inquietante/Ropa/ropa_humeda_5.wav": {
+"dur": 0.36,
+"sr": 22050,
+"ch": 1,
+"rms": -23.0,
+"pico": -6.0
+},
+"Inquietante/Ropa/ropa_humeda_6.wav": {
+"dur": 0.34,
+"sr": 22050,
+"ch": 1,
+"rms": -26.0,
+"pico": -6.0
+},
+"Sint/apagon.wav": {
+"dur": 0.9,
+"sr": 22050,
+"ch": 1,
+"rms": -21.1,
+"pico": -3.1
+},
+"Sint/boton_clic.wav": {
+"dur": 0.1,
+"sr": 22050,
+"ch": 1,
+"rms": -27.3,
+"pico": -6.0
+},
+"Sint/brasas_bucle.wav": {
+"dur": 8.0,
+"sr": 22050,
+"ch": 1,
+"rms": -35.0,
+"pico": -3.2
+},
+"Sint/dron_bucle.wav": {
+"dur": 16.0,
+"sr": 22050,
+"ch": 1,
+"rms": -24.0,
+"pico": -12.3
+},
+"Sint/emisora_llamada_bucle.wav": {
+"dur": 3.0,
+"sr": 22050,
+"ch": 1,
+"rms": -13.5,
+"pico": -4.7
+},
+"Sint/estatica_radio_bucle.wav": {
+"dur": 3.0,
+"sr": 22050,
+"ch": 1,
+"rms": -19.8,
+"pico": -4.4
+},
+"Sint/explosion_lejana.wav": {
+"dur": 4.5,
+"sr": 22050,
+"ch": 1,
+"rms": -22.4,
+"pico": -3.0
+},
+"Sint/gasolina.wav": {
+"dur": 2.4,
+"sr": 22050,
+"ch": 1,
+"rms": -20.2,
+"pico": -4.4
+},
+"Sint/generador_bucle.wav": {
+"dur": 4.0,
+"sr": 22050,
+"ch": 1,
+"rms": -19.9,
+"pico": -3.1
+},
+"Sint/generador_tiron.wav": {
+"dur": 0.7,
+"sr": 22050,
+"ch": 1,
+"rms": -18.3,
+"pico": -3.1
+},
+"Sint/golpe_puerta.wav": {
+"dur": 0.42,
+"sr": 22050,
+"ch": 1,
+"rms": -19.5,
+"pico": -3.0
+},
+"Sint/interruptor_clic.wav": {
+"dur": 0.14,
+"sr": 22050,
+"ch": 1,
+"rms": -22.6,
+"pico": -3.1
+},
+"Sint/luz_enciende.wav": {
+"dur": 0.5,
+"sr": 22050,
+"ch": 1,
+"rms": -25.2,
+"pico": -3.0
+},
+"Sint/mision_hecha.wav": {
+"dur": 0.35,
+"sr": 22050,
+"ch": 1,
+"rms": -23.7,
+"pico": -9.0
+},
+"Sint/mision_nueva.wav": {
+"dur": 0.9,
+"sr": 22050,
+"ch": 1,
+"rms": -21.5,
+"pico": -9.0
+},
+"Sint/papel.wav": {
+"dur": 0.35,
+"sr": 22050,
+"ch": 1,
+"rms": -21.9,
+"pico": -6.0
+},
+"Sint/rama_1.wav": {
+"dur": 0.3,
+"sr": 22050,
+"ch": 1,
+"rms": -29.1,
+"pico": -3.0
+},
+"Sint/rama_2.wav": {
+"dur": 0.3,
+"sr": 22050,
+"ch": 1,
+"rms": -27.9,
+"pico": -3.0
+},
+"Sint/reloj_bucle.wav": {
+"dur": 2.0,
+"sr": 22050,
+"ch": 1,
+"rms": -35.5,
+"pico": -3.0
+},
+"Sint/sintonia_informativo.wav": {
+"dur": 3.2,
+"sr": 22050,
+"ch": 1,
+"rms": -15.4,
+"pico": -6.0
+},
+"Sint/subsuelo_bucle.wav": {
+"dur": 8.0,
+"sr": 22050,
+"ch": 1,
+"rms": -24.0,
+"pico": -15.3
+},
+"Sint/tablet_aviso.wav": {
+"dur": 0.35,
+"sr": 44100,
+"ch": 1,
+"rms": -27.0,
+"pico": -16.3
+},
+"Sint/tablet_error.wav": {
+"dur": 0.39,
+"sr": 44100,
+"ch": 1,
+"rms": -27.0,
+"pico": -16.9
+},
+"Sint/tablet_zumbido.wav": {
+"dur": 0.8,
+"sr": 44100,
+"ch": 1,
+"rms": -24.0,
+"pico": -12.6
+},
+"Sint/tele_nieve_bucle.wav": {
+"dur": 2.0,
+"sr": 22050,
+"ch": 1,
+"rms": -16.1,
+"pico": -4.4
+},
+"Sint/tele_zumbido_bucle.wav": {
+"dur": 2.0,
+"sr": 22050,
+"ch": 1,
+"rms": -16.2,
+"pico": -9.1
+},
+"Sint/voz_intrusa_bucle.wav": {
+"dur": 6.0,
+"sr": 22050,
+"ch": 1,
+"rms": -20.0,
+"pico": -2.6
+},
+"Sint/voz_radio_bucle.wav": {
+"dur": 8.0,
+"sr": 22050,
+"ch": 1,
+"rms": -20.0,
+"pico": -6.6
+},
+"Sint/voz_tele_bucle.wav": {
+"dur": 9.0,
+"sr": 22050,
+"ch": 1,
+"rms": -20.0,
+"pico": -3.9
+},
+"Sint/walkie_abrir.wav": {
+"dur": 0.22,
+"sr": 22050,
+"ch": 1,
+"rms": -23.3,
+"pico": -5.2
+},
+"Sint/walkie_pitido.wav": {
+"dur": 0.36,
+"sr": 22050,
+"ch": 1,
+"rms": -15.5,
+"pico": -4.4
+},
+"Sint/zumbido_electrico_bucle.wav": {
+"dur": 2.0,
+"sr": 22050,
+"ch": 1,
+"rms": -13.1,
+"pico": -8.0
+}
+}

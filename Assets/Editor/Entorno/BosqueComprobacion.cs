@@ -21,8 +21,8 @@ namespace TheFog.EditorTools.Entorno
 
         static readonly string[] OrdenLuces =
         {
-            "Luz generador", "Luz interior", "Luz porche", "Luz poste 0", "Luz poste 1", "Luz poste 2", "Luz poste 3", "Luz poste 4",
-            "Luz pie de torre", "Luz cabina",
+            // Hilo sendero, 9/12/2026: sin postes. El sendero no tiene luces; se recorre con la linterna.
+            "Luz generador", "Luz interior", "Luz porche", "Luz pie de torre", "Luz cabina",
         };
 
         // Modelos que Josemi todavía puede no haber hecho: nombre de carpeta y para qué sirve.
@@ -37,7 +37,6 @@ namespace TheFog.EditorTools.Entorno
             new[] { "cuadro_electrico", "el cuadro eléctrico, en la fachada del generador" },
             new[] { "bombilla", "la bombilla del techo de la cabaña" },
             new[] { "aplique", "el aplique del porche" },
-            new[] { "farola_camino", "la farola de cada poste del sendero (sin ella la luz sale del poste)" },
         };
 
         static StringBuilder sb;
@@ -72,13 +71,61 @@ namespace TheFog.EditorTools.Entorno
             ConRecogible(todos, "Garrafa de combustible", "garrafa");
             Con<RadioBosque>(todos, "Radio de casa");
             Con<RadioBosque>(todos, "Emisora de la torre");
-            for (int k = 0; k < 5; k++) Con<Light>(todos, "Luz poste " + k);
+            // El sendero de la torre (hilo sendero, 9/12/2026): sin postes ni luces, cerrado de árboles y con su cercado.
+            var sendero = Buscar(todos, "Sendero de la torre");
+            Linea(sendero != null, "Sendero de la torre (árboles pegados al camino, cercado de piedra, bordes)", "no está (escena sin reconstruir: menú 2)");
+            // Los únicos postes son los de la línea del Collado (muerta): ninguno en el sendero y ninguno con luz.
+            var postes = todos.Where(t => (t.name.StartsWith("Poste ") && t.name.EndsWith(" de la linea"))
+                                         || (t.name.StartsWith("poste_luz") && t.parent != null && t.parent.name == "Postes")).ToArray();   // lo segundo: los de una escena vieja
+            int enElSendero = postes.Count(t => EntornoLayout.SegmentDistance(new Vector2(t.position.x, t.position.z), MundoBosque.SenderoTorre[0], MundoBosque.SenderoTorre[1]) < 5f
+                                                || EntornoLayout.SegmentDistance(new Vector2(t.position.x, t.position.z), MundoBosque.SenderoTorre[1], MundoBosque.SenderoTorre[2]) < 5f
+                                                || EntornoLayout.SegmentDistance(new Vector2(t.position.x, t.position.z), MundoBosque.SenderoTorre[2], MundoBosque.SenderoTorre[3]) < 5f);
+            int conLuz = todos.Count(t => t.name.StartsWith("Luz poste")) + postes.Count(t => t.GetComponentInChildren<Light>(true) != null);
+            Linea(enElSendero == 0, "Ningún poste en el sendero", "hay " + enElSendero + " a menos de 5 m del camino (escena sin reconstruir: menú 2)");
+            Linea(conLuz == 0, "Ningún poste con luz", "quedan " + conLuz + " luces de poste (escena sin reconstruir: menú 2)");
+            Opcional(postes.Length == MundoBosque.LineaDelCollado.Length, "Línea del Collado: " + postes.Length + " postes apagados, fuera del sendero",
+                "hay " + postes.Length + " postes y deberían ser " + MundoBosque.LineaDelCollado.Length + " (falta el modelo poste_luz o la escena está sin reconstruir)");
+            var cuatro = Buscar(todos, "Poste 4 de la linea");
+            Opcional(cuatro != null && Vector2.Distance(new Vector2(cuatro.position.x, cuatro.position.z), MundoBosque.PosteCuatro) < 1f,
+                "El poste cuatro está detrás de la torre, donde dice MundoBosque.PosteCuatro", "no está en su sitio: los bidones de voz_trato no tendrían dónde aparecer");
+            if (sendero != null)
+            {
+                int arboles = sendero.GetComponentsInChildren<LODGroup>(true).Length;
+                Linea(arboles >= 20, "El sendero tiene " + arboles + " árboles, troncos y matas propios", "solo tiene " + arboles + ": falta el kit de vegetación o el bosque ha ocupado el sitio");
+                Opcional(todos.Any(t => t.name == "Muro de piedra"), "Cercado de piedra seca en el tramo del medio", "falta el modelo muro_piedra (Tripo)");
+                Opcional(todos.Any(t => t.name == "Encina del recodo"), "Encina del primer recodo", "falta el modelo encina (Tripo)");
+            }
+            var torreT = Buscar(todos, "TORRE DE DANIEL");
+            var casaT = Buscar(todos, "CASA DE DANIEL");
+            if (torreT != null && casaT != null)
+            {
+                float lejos = Vector2.Distance(new Vector2(torreT.position.x, torreT.position.z), new Vector2(casaT.position.x, casaT.position.z));
+                Linea(lejos < 80f, "La torre está a " + lejos.ToString("0") + " m del cuartel (antes, 111)", "sigue a " + lejos.ToString("0") + " m (escena sin reconstruir: menú 2)");
+                Linea(Vector2.Distance(new Vector2(torreT.position.x, torreT.position.z), MundoBosque.Torre) < 1f, "La torre está donde dice MundoBosque.Torre",
+                    "no coincide con MundoBosque.Torre: el juego mediría mal el pie de la torre");
+            }
+            var silueta = Buscar(todos, "Silueta del sendero");
+            if (silueta != null)
+            {
+                Vector2 sxz = new Vector2(silueta.position.x, silueta.position.z);
+                Linea(MundoBosque.DistanciaAClaro(sxz) > 3f && MundoBosque.DistanciaASendero(sxz) < 12f, "La silueta está en el tramo oscuro del sendero nuevo",
+                    "está fuera del sendero o en un claro (escena sin reconstruir: menú 2)");
+            }
 
             // El cuartel ampliado, las cámaras de la primera vigilancia y la llegada de Fred.
             var hut = todos.FirstOrDefault(t => t.name == "hut" && t.parent != null && t.parent.name == "CASA DE DANIEL");
             var mfHut = hut != null ? hut.GetComponent<MeshFilter>() : null;
             float largo = mfHut != null && mfHut.sharedMesh != null ? Mathf.Max(mfHut.sharedMesh.bounds.size.x, mfHut.sharedMesh.bounds.size.z) : 0f;
-            Linea(largo > 10f, "Cuartel ampliado (la cabaña mide " + largo.ToString("0.0") + " m de fondo)", "es la cabaña corta: falta Edificios/Cabana_Ampliada.fbx (tools/bosque_cuartel.py) o reconstruir (menú 2)");
+            // Hilo cabaña, 9/12/2026: la casa es la del guarda, de planta casi cuadrada (11,4 × 8,6 m con el porche; el
+            // cuartel de antes medía 12,9 × 5,5). Se mide la estructura: de sus tres medidas, la segunda es el ancho.
+            var medidas = mfHut != null && mfHut.sharedMesh != null
+                ? new[] { mfHut.sharedMesh.bounds.size.x, mfHut.sharedMesh.bounds.size.y, mfHut.sharedMesh.bounds.size.z }.OrderByDescending(v => v).ToArray()
+                : new[] { 0f, 0f, 0f };
+            bool esGuarda = medidas[1] > 7f;
+            Linea(esGuarda, "Casa del guarda (" + medidas[0].ToString("0.0") + " × " + medidas[1].ToString("0.0") + " m con el porche)",
+                largo > 10f ? "es el cuartel alargado de antes: falta Edificios/Cabana_Guarda.fbx (tools/cabana_guarda.py) o reconstruir (menú 2)"
+                            : "es la cabaña corta: falta Edificios/Cabana_Guarda.fbx (tools/cabana_guarda.py) o reconstruir (menú 2)");
+            if (esGuarda && casaT != null) CasaDelGuarda(todos, casaT);
             Objeto(todos, "Mesa");
             ConAccionable(todos, "Interruptor", "interruptor");
             var mon = todos.Select(t => t.GetComponent<MonitorCamaras>()).FirstOrDefault(m => m != null);
@@ -151,10 +198,10 @@ namespace TheFog.EditorTools.Entorno
             {
                 var gb = gens[0];
                 var nombres = (gb.luces ?? new Light[0]).Select(l => l != null ? l.name : "(vacía)").ToArray();
-                bool diez = nombres.Length == 10;
-                Linea(diez, "GeneradorBosque en «" + gb.name + "» con 10 luces", "tiene " + nombres.Length + " (escena sin reconstruir: menú 2)");
+                bool diez = nombres.Length == OrdenLuces.Length;
+                Linea(diez, "GeneradorBosque en «" + gb.name + "» con " + OrdenLuces.Length + " luces", "tiene " + nombres.Length + " (escena sin reconstruir: menú 2)");
                 if (diez)
-                    Linea(nombres.SequenceEqual(OrdenLuces), "Orden de encendido: generador, interior, porche, postes 0-4, pie de torre, cabina",
+                    Linea(nombres.SequenceEqual(OrdenLuces), "Orden de encendido: generador, interior, porche, pie de torre, cabina",
                         "el orden es: " + string.Join(", ", nombres));
                 if (casa != null)
                 {
@@ -202,6 +249,81 @@ namespace TheFog.EditorTools.Entorno
             sb.AppendLine(faltan == 0 ? "RESULTADO: todo lo necesario está." : "RESULTADO: faltan " + faltan + " cosas (líneas FALTA).");
             if (faltan == 0) Debug.Log(sb.ToString()); else Debug.LogWarning(sb.ToString());
             sb = null;
+        }
+
+        /// <summary>
+        /// La casa del guarda por dentro (hilo cabaña, 9/12/2026): que estén sus piezas, las luces de cada cuarto y los
+        /// muebles, y que Daniel quepa en los sitios donde lo pone el juego y pueda andar de la puerta a la cama sin
+        /// tropezar con un mueble. Los sitios y recorridos son los de MundoBosque.cs (PlantaCasa), los mismos de la prueba
+        /// automática: si aquí sale un estorbo, la prueba se atascará en ese punto.
+        /// </summary>
+        static void CasaDelGuarda(Transform[] todos, Transform casa)
+        {
+            foreach (var pieza in new[] { "Tabiques", "Techo", "oven_003" })
+                Linea(casa.Find(pieza) != null, "Casa del guarda: pieza «" + pieza + "»", "no está en el modelo (volver a generar Cabana_Guarda.fbx)");
+            foreach (var luz in new[] { "Luz cocina", "Luz dormitorio", "Luz bano", "Luz pasillo" })
+            {
+                var t = casa.Find(luz);
+                Linea(t != null && t.GetComponent<LuzSigue>() != null && t.GetComponent<LuzSigue>().maestra != null, luz + " (sigue a la bombilla del salón)", "no está o no sigue a ninguna");
+            }
+            foreach (var mueble in new[] { "Cocina", "Cocina de gas", "Comoda", "Estanteria de la despensa" })
+                Linea(todos.Any(t => t.name == mueble && t.IsChildOf(casa)), mueble, "no está en la casa");
+            var psx = new[] { "Sofa", "Mesa baja", "Escritorio", "Silla del escritorio", "Radiador", "Nevera", "Cama", "Mesilla", "Armario", "Libreria",
+                              "Banera", "Retrete", "Lavabo", "Espejo", "Puerta del dormitorio", "Puerta del bano", "Puerta de la despensa" };
+            var faltanPsx = psx.Where(m => !todos.Any(t => t.name == m && t.IsChildOf(casa))).ToArray();
+            Opcional(faltanPsx.Length == 0, "Muebles del pack PSX (" + psx.Length + ")", "faltan " + string.Join(", ", faltanPsx) + " (el pack no va en el repositorio: Assets/Models/Retro/PSXInterior)");
+
+            Physics.SyncTransforms();
+            var sitios = new (string, Vector2)[]
+            {
+                ("donde despierta", new Vector2(PlantaCasa.Despertar.x, PlantaCasa.Despertar.z)), ("la entrada", PlantaCasa.Entrada), ("el paso al pasillo", PlantaCasa.Paso),
+                ("ante la tele", PlantaCasa.AnteLaTele), ("ante el escritorio", PlantaCasa.AnteElEscritorio), ("ante la ventana", PlantaCasa.AnteLaVentana),
+                ("ante el interruptor", PlantaCasa.AnteElInterruptor), ("ante la mesilla", PlantaCasa.AnteLaMesilla),
+                ("ante la estufa (Fred)", new Vector2(PlantaCasa.AnteLaEstufa.x, PlantaCasa.AnteLaEstufa.z)), ("tras cruzar la puerta", new Vector2(1.05f, -0.3f)),
+            };
+            var ocupados = new List<string>();
+            foreach (var (nombre, p) in sitios)
+            {
+                string estorbo = Estorbo(casa, p);
+                if (estorbo != null) ocupados.Add(nombre + " (" + estorbo + ")");
+            }
+            Linea(ocupados.Count == 0, "Daniel cabe en los " + sitios.Length + " sitios de la casa donde lo pone el juego o la prueba", "ocupados: " + string.Join("; ", ocupados));
+
+            var recorridos = new (string, Vector2[])[]
+            {
+                ("de la entrada al paso", new[] { PlantaCasa.Entrada, PlantaCasa.Paso }),
+                ("del salón a la cama", PlantaCasa.DelSalonALaCama),
+                ("de donde despierta al salón", new[] { new Vector2(PlantaCasa.Despertar.x, PlantaCasa.Despertar.z) }.Concat(PlantaCasa.DeLaCamaAlSalon).ToArray()),
+                ("del paso a la tele, la ventana y el escritorio", new[] { PlantaCasa.Paso, PlantaCasa.AnteLaTele, PlantaCasa.AnteLaVentana, PlantaCasa.AnteLaTele, PlantaCasa.AnteElEscritorio }),
+                ("del paso al interruptor", new[] { PlantaCasa.Paso, PlantaCasa.AnteElInterruptor }),
+            };
+            foreach (var (nombre, ruta) in recorridos)
+            {
+                string tropieza = null;
+                for (int i = 0; i < ruta.Length - 1 && tropieza == null; i++)
+                {
+                    int pasos = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(ruta[i], ruta[i + 1]) / 0.2f));
+                    for (int k = 0; k <= pasos && tropieza == null; k++)
+                    {
+                        Vector2 p = Vector2.Lerp(ruta[i], ruta[i + 1], k / (float)pasos);
+                        string estorbo = Estorbo(casa, p);
+                        if (estorbo != null) tropieza = estorbo + " en (" + p.x.ToString("0.00") + ", " + p.y.ToString("0.00") + ")";
+                    }
+                }
+                Linea(tropieza == null, "Recorrido libre: " + nombre, "tropieza con " + tropieza + " (coordenadas locales de la casa)");
+            }
+        }
+
+        /// <summary>Lo que estorba a Daniel de pie en un punto de la casa (x, z locales): el nombre del primer collider, o null si cabe.</summary>
+        static string Estorbo(Transform casa, Vector2 p)
+        {
+            Vector3 abajo = casa.TransformPoint(new Vector3(p.x, 0.40f, p.y)), arriba = casa.TransformPoint(new Vector3(p.x, 1.55f, p.y));
+            foreach (var c in Physics.OverlapCapsule(abajo, arriba, 0.3f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                if (c == null || c is CharacterController || c.GetComponentInParent<CharacterController>() != null) continue;
+                return c.transform.parent != null && c.transform.parent != casa && c.name.Length < 12 ? c.transform.parent.name + "/" + c.name : c.name;
+            }
+            return null;
         }
 
         static Transform Buscar(IEnumerable<Transform> todos, string nombre) => todos.FirstOrDefault(t => t.name == nombre);

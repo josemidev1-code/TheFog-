@@ -1,0 +1,49 @@
+{
+  "id": "dia_luz_pregunta",
+  "tipo": "exterior",
+  "titulo": "La luz de la pista",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Un hombre del pueblo carga leña en la puerta del bar. Le pregunto por la luz que vi anoche en la pista de la mina.\n\nDeja de cargar.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Insistir",
+      "condiciones": [],
+      "efectos": [
+        "medida:pueblo-1",
+        "bandera:pregunto_luz"
+      ],
+      "resultado": "—Esa pista está cerrada desde el 79 —dice—. Por ahí no sube nadie con luz.\nEntra en el bar. Cierra la puerta con el pie.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarlo estar",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "—Será un coche —digo yo. Él no dice nada.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Leña que cae al suelo.",
+  "ambiente": "La puerta del bar, un montón de leña.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · dia_luz_pregunta. Encadenada desde madr_luz_monte",
+  "variantes": []
+}

@@ -1,0 +1,58 @@
+{
+  "id": "f_man_calendario",
+  "tipo": "casa",
+  "titulo": "Un día de más",
+  "tipoDecision": "identidad",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Voy a tachar el día en el calendario de la pared, como cada mañana. Ya está tachado. Y el siguiente también.\n\nCon mi lápiz. Con mi aspa.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:daniel_no_fiable"
+      ],
+      "texto": "La letra del aspa es mía. Lo que no es mío es el lápiz: rojo. Yo no tengo lápiz rojo."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Contar los días con los dedos",
+      "condiciones": [],
+      "efectos": [
+        "bandera:conto_dias"
+      ],
+      "resultado": "Miércoles, jueves, viernes, sábado… Me sale un día menos de los que hay tachados.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Arrancar la hoja",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:arranco_calendario"
+      ],
+      "resultado": "Debajo, el mes que viene. En blanco. Me quedo mirándolo como a un hueco.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El lápiz.",
+  "ambiente": "El calendario de una gasolinera con una rubia de los setenta.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_man_calendario",
+  "variantes": []
+}

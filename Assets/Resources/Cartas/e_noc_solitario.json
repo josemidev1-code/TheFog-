@@ -1,0 +1,59 @@
+{
+  "id": "e_noc_solitario",
+  "tipo": "casa",
+  "titulo": "Un solitario",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Saco la baraja española del cajón y hago un solitario en la mesa de la cocina, como hacía mi madre los domingos.\n\nSi sale, mañana será un buen día. Eso decía ella.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Jugar hasta que salga",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "bandera:solitario_salio"
+      ],
+      "resultado": "A la cuarta sale. Lo dejo puesto en la mesa, para que lo vea el que se levante.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Hacer trampa",
+      "condiciones": [],
+      "efectos": [
+        "bandera:solitario_trampa"
+      ],
+      "resultado": "Muevo un caballo donde no va. Sale. No sirve de nada y lo sé.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Recogerlo a medias",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Se queda el as de espadas boca arriba. Lo dejo así.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Cartas sobre la madera; la estufa.",
+  "ambiente": "Mesa de cocina, la baraja gastada, el quinqué.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_noc_solitario",
+  "variantes": []
+}

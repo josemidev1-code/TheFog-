@@ -1,0 +1,110 @@
+THE FOG — banderas sin pareja (auditoría del 9/12/2026, rama claude/desarrollo en 2e03928)
+Hecho con un programa que lee los JSON de Assets/Resources y busca el nombre literal en los .cs.
+No se ha ejecutado el juego: una bandera que el código componga por trozos de una forma no prevista puede salir aquí por error.
+
+A) SE LEEN Y NO LAS PONE NADIE (13). Ni un efecto de los datos, ni _memoria.json, ni el código.
+   Sus hilos ya las apuntaron como «pendiente de que las ponga el motor» (docs/hilos/finales.md, vistas.md, dias-15-16.md).
+
+   bajo_galeria                     Muertes/muertes.json         muerte «galeria_sin_cuaderno»
+   subir_mina                       Muertes/muertes.json         muerte «mina_pista»
+   visitante_etapa3                 Muertes/muertes.json         muerte «abrir_etapa3»
+   puerta_abierta                   Muertes/muertes.json         muerte «abrir_etapa3»
+   puerta_abierta_noche             Muertes/muertes.json         muerte «puerta_abierta»
+   elena_aviso_luz                  Muertes/muertes.json         muerte «luz_apagada»
+   luz_apagada                      Muertes/muertes.json         muerte «luz_apagada»
+   abrio_etapa3_senales_claras      Finales/finales.json         perdición P3 «La puerta»
+   puerta_abierta_tras_aviso        Finales/finales.json         perdición P3 «La puerta»
+   muerte_por_daniel_hoy            Finales/finales.json         disparo «tras_perdida» del umbral
+   voz_callada                      Finales/finales.json         condición del final de la voz
+   muerte_por_su_mano               Vistas/calendario.json       el círculo del día 13 en el calendario
+   hacha_dentro                     Cartas/e_tar_lena.json       matiz de la carta de la leña
+
+B) SE PONEN Y NO LAS LEE NADIE (87). Decisiones que hoy no tienen eco.
+
+   acta_relevo
+   atranco_ventana
+   callo_salcedo
+   cinta_grabada
+   cinta_parada
+   cuaderno_conmigo
+   cuaderno_quemado
+   d_madre
+   d_postales
+   d_puesto
+   d_titulo
+   dejo_fuera_elena
+   dijo_no_salir
+   dosis_a_la_cria
+   dosis_guardada
+   elena_a_oscuras
+   elena_dosis
+   elena_rehuye_luz
+   elena_sabe_padre
+   entro_a_escondidas
+   eusebio_sabe_cosas
+   expediente_falta
+   faros_curva
+   final_me_quedo
+   final_parte_blanco
+   final_parte_gente
+   final_sin_novedad
+   fred_bajo_domingo
+   fred_entro
+   fred_espera_lunes
+   fred_sin_lampara
+   fred_valla_hecho
+   gasolina_elena_d15
+   gato_bufa
+   golpecitos_nina
+   hablo_puerta_elena
+   hablo_puerta_fred
+   hablo_puerta_maruja
+   hablo_puerta_matias
+   hablo_puerta_pilar
+   hablo_puerta_remedios
+   hablo_puerta_tomas
+   leyo_borrador
+   leyo_nombres
+   mano_elena
+   mara_hecho
+   mara_sabe_mentira
+   mara_sabe_todo
+   matias_hablo
+   matias_rehuye_luz
+   matias_repite
+   media_p_voladura
+   nego_expediente_mara
+   nego_fragmento_mara
+   nego_purga
+   nego_torre_mara
+   nego_varela
+   no_pregunto_elena
+   noche_larga_eligio
+   noche_larga_porche
+   oyo_trampilla
+   perro_grunio
+   pilar_rehuye_luz
+   pista_julian_2
+   posdata_abro
+   posdata_callo
+   posdata_casa
+   posdata_esquela
+   posdata_fred
+   posdata_gasolina
+   posdata_llave
+   posdata_no_abro
+   posdata_salcedo
+   posdata_sin_novedad
+   pregunto_dentro
+   pueblo_sabe_torre
+   remedios_rehuye_luz
+   respiracion_rara
+   salcedo_manana_hecho
+   salcedo_sabe_figura
+   tarjeta_varela
+   tomas_rehuye_luz
+   torre_gobierno
+   umbral_hablo
+   ventana_desde_dentro
+   vio_quieto
+   vio_salcedo

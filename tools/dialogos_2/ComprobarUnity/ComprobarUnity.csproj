@@ -24,6 +24,7 @@
     <Compile Include="../../../Assets/Scripts/Sonido/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Valdara/**/*.cs" />
     <Compile Include="../../../Assets/Scripts/Cabana/**/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Pixel/**/*.cs" /><!-- Hilo vistas 2 -->
     <Compile Include="../../../Assets/Scripts/Vistas/**/*.cs" />  <!-- Hilo vistas: los archivos compartidos ya llaman a TheFog.Vistas -->
     <Compile Remove="../../../Assets/Scripts/**/Editor/**/*.cs" />
     <Compile Include="../../../Assets/Tests/BosquePruebaDriver.cs" />

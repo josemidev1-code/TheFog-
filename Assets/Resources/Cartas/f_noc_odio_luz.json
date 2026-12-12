@@ -1,0 +1,64 @@
+{
+  "id": "f_noc_odio_luz",
+  "tipo": "personaje",
+  "titulo": "Que la apague",
+  "tipoDecision": "dilema",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "dentro:etapa2>=1"
+  ],
+  "peso": 7,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El de dentro me pide que apague el quinqué. Por favor. Lo pide sin mirarlo, con la cara vuelta a la pared.\n\nLleva todo el día sin comer.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "No apagarlo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:no_apago_por_el"
+      ],
+      "resultado": "Se queda de cara a la pared toda la noche. Hacia las tres, oigo que llora. O algo que suena como llorar.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Bajarla hasta casi nada",
+      "condiciones": [],
+      "efectos": [
+        "bandera:bajo_luz_por_el",
+        "medida:exposicion+1"
+      ],
+      "resultado": "Suspira. Se da la vuelta. A la luz mínima, sus ojos brillan un poco, como los de un gato.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Pasar la noche fuera, en la torre",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:noche_torre_sola"
+      ],
+      "resultado": "Subo con la manta. Desde arriba, la ventana del cuartel es un cuadrado rojo pequeño. A las cuatro se apaga.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El siseo del quinqué; nada más.",
+  "ambiente": "El quinqué; una espalda.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_noc_odio_luz",
+  "variantes": []
+}

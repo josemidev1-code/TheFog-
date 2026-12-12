@@ -1,0 +1,849 @@
+{
+ "version": 1,
+ "nota": "Hilo sonido y silencio (docs/coordinacion/guion/SONIDO_Y_SILENCIO.md). Lo lee DirectorSilencio. Presupuesto: un inquietante cada intervaloMin–intervaloMax s (nunca menos de intervaloMinimoAbsoluto), multiplicado por la hora, la primera hora, la niebla y los días. Memoria: memoriaSegundos por id. Hueco antes: huecoMin–huecoMax s de bajada, huecoSostener de meseta, huecoVuelta de vuelta, huecoPiso de fondo. Factores de emisores (BosqueSonido) y bucles (SonidoInquietante): volumen relativo y lo que queda en el fondo del hueco (piso; -1 = huecoPiso).",
+ "activo": true,
+ "intervaloMin": 90,
+ "intervaloMax": 180,
+ "intervaloMinimoAbsoluto": 90,
+ "esperaInicial": 150,
+ "cortesia": 4,
+ "cortesiaConPeticiones": 45,
+ "memoriaSegundos": 600,
+ "multDia": 1.5,
+ "multTarde": 1.15,
+ "multNoche": 0.9,
+ "multMadrugada": 0.85,
+ "primeraHora": 3600,
+ "multPrimeraHora": 1.3,
+ "nieblaAlta": 3,
+ "multNieblaAlta": 0.85,
+ "multPorDia": 0.93,
+ "saltarDia": 0.5,
+ "saltarTarde": 0.35,
+ "saltarNoche": 0.25,
+ "saltarMadrugada": 0.2,
+ "saltarPrimeraHora": 0.15,
+ "saltarMenosPorNiebla": 0.04,
+ "saltarMinimo": 0.08,
+ "huecoMin": 2,
+ "huecoMax": 4,
+ "huecoSostener": 3,
+ "huecoVuelta": 6,
+ "huecoPiso": 0.06,
+ "calmaTrasMomento": 40,
+ "calmaTrasNegro": 20,
+ "vientoDia": 0.75,
+ "vientoTarde": 0.6,
+ "vientoNoche": 0.3,
+ "vientoMadrugada": 0.25,
+ "nieblaSinViento": 3,
+ "grillosTarde": 0.6,
+ "grillosNoche": 0.25,
+ "grillosNieblaMax": 1,
+ "dron": 0,
+ "lechoNoche": 0.5,
+ "emisores": [
+  {
+   "id": "reloj",
+   "factor": 0.5,
+   "piso": 0.0,
+   "nota": "El despertador: en el hueco se para (deja de oírse)."
+  },
+  {
+   "id": "brasas",
+   "factor": 1.0,
+   "piso": 0.03,
+   "nota": "La estufa deja de crepitar."
+  },
+  {
+   "id": "zumbido",
+   "factor": 0.7,
+   "piso": -1
+  },
+  {
+   "id": "tele",
+   "factor": 0.7,
+   "piso": -1
+  },
+  {
+   "id": "tele_z",
+   "factor": 0.6,
+   "piso": -1
+  },
+  {
+   "id": "generador",
+   "factor": 0.75,
+   "piso": 0.25,
+   "nota": "El generador se aleja, no se apaga: su ausencia es otra cosa."
+  },
+  {
+   "id": "emisora",
+   "factor": 0.8,
+   "piso": 0.3
+  },
+  {
+   "id": "subsuelo",
+   "factor": 0.35,
+   "piso": 0.1,
+   "nota": "Lo que zumba bajo la torre: muy bajo."
+  },
+  {
+   "id": "llamada",
+   "factor": 1.0,
+   "piso": 0.5
+  },
+  {
+   "id": "walkie",
+   "factor": 1.0,
+   "piso": 1.0
+  },
+  {
+   "id": "voz",
+   "factor": 1.0,
+   "piso": 1.0
+  },
+  {
+   "id": "radio_carta",
+   "factor": 1.0,
+   "piso": 1.0
+  },
+  {
+   "id": "cierre_estatica",
+   "factor": 1.0,
+   "piso": 1.0
+  },
+  {
+   "id": "cierre_voz",
+   "factor": 1.0,
+   "piso": 1.0
+  }
+ ],
+ "bucles": [
+  {
+   "id": "radio_casa",
+   "factor": 0.6,
+   "piso": -1
+  },
+  {
+   "id": "tele_nieve",
+   "factor": 0.6,
+   "piso": -1
+  },
+  {
+   "id": "farola_zumbido",
+   "factor": 0.6,
+   "piso": -1
+  },
+  {
+   "id": "generador_dispensario",
+   "factor": 0.7,
+   "piso": 0.25
+  },
+  {
+   "id": "fuente_goteo",
+   "factor": 0.55,
+   "piso": -1
+  },
+  {
+   "id": "extractores",
+   "factor": 0.7,
+   "piso": 0.3
+  },
+  {
+   "id": "niebla_rendija",
+   "factor": 0.8,
+   "piso": -1
+  },
+  {
+   "id": "tarareo_lejano",
+   "factor": 1.0,
+   "piso": 1.0
+  }
+ ],
+ "respiracionClip": "Audio/Inquietante/Cuerpos/respiracion_bucle",
+ "respiracionMax": 0.12,
+ "respiracionUmbral": 0.3,
+ "respiracionSubida": 1.5,
+ "respiracionBajada": 5,
+ "respiracionEnHueco": 0.45,
+ "animoSinMiedo": 5,
+ "miedoCaida": 0.12,
+ "menuClip": "Audio/Sint/dron_bucle",
+ "menuVolumen": 0.08,
+ "menuCorte": 380,
+ "menuFundido": 4,
+ "cierreVolumen": 0.3,
+ "inquietantes": [
+  {
+   "id": "madera_pared",
+   "tipo": "madera",
+   "nota": "Una tabla de la cabaña que cruje una vez en otro punto de la habitación, no bajo los pies.",
+   "clips": [
+    "Audio/Real/madera_cruje_1",
+    "Audio/Real/madera_cruje_2",
+    "Audio/Real/madera_cruje_3",
+    "Audio/Inquietante/Crujidos/madera_1",
+    "Audio/Inquietante/Crujidos/madera_2",
+    "Audio/Inquietante/Crujidos/madera_3",
+    "Audio/Inquietante/Crujidos/madera_4",
+    "Audio/Inquietante/Crujidos/madera_5",
+    "Audio/Inquietante/Crujidos/madera_6"
+   ],
+   "volumen": {
+    "min": 0.16,
+    "max": 0.28
+   },
+   "tono": {
+    "min": 0.88,
+    "max": 1.06
+   },
+   "distancia": {
+    "min": 2.2,
+    "max": 4.2
+   },
+   "altura": {
+    "min": 0.3,
+    "max": 2.3
+   },
+   "alcance": 14,
+   "donde": "pared",
+   "lugares": [
+    "interior"
+   ],
+   "momentos": [],
+   "nieblaMin": 0,
+   "nieblaMax": 5,
+   "diaMin": 0,
+   "miedoMin": 0,
+   "peso": 3,
+   "vecesMin": 1,
+   "vecesMax": 1,
+   "cada": {
+    "min": 0.5,
+    "max": 0.6
+   },
+   "sala": 1.0
+  },
+  {
+   "id": "tabla_techo",
+   "tipo": "techo",
+   "nota": "Algo de peso en el techo o en la viga, un solo crujido largo. Solo de noche.",
+   "clips": [
+    "Audio/Inquietante/Crujidos/madera_1",
+    "Audio/Inquietante/Crujidos/madera_2",
+    "Audio/Inquietante/Crujidos/madera_3",
+    "Audio/Inquietante/Crujidos/madera_4",
+    "Audio/Inquietante/Crujidos/madera_5",
+    "Audio/Inquietante/Crujidos/madera_6"
+   ],
+   "volumen": {
+    "min": 0.12,
+    "max": 0.22
+   },
+   "tono": {
+    "min": 0.8,
+    "max": 0.92
+   },
+   "distancia": {
+    "min": 0.6,
+    "max": 2.0
+   },
+   "altura": {
+    "min": 2.4,
+    "max": 2.7
+   },
+   "alcance": 12,
+   "donde": "techo",
+   "lugares": [
+    "interior"
+   ],
+   "momentos": [
+    "noche",
+    "madrugada"
+   ],
+   "nieblaMin": 0,
+   "nieblaMax": 5,
+   "diaMin": 1,
+   "miedoMin": 0,
+   "peso": 1.4,
+   "vecesMin": 1,
+   "vecesMax": 1,
+   "cada": {
+    "min": 0.5,
+    "max": 0.6
+   },
+   "sala": 1.0
+  },
+  {
+   "id": "roce_pared",
+   "tipo": "roce",
+   "nota": "Algo que roza la pared de fuera a la altura de la rodilla. Lento, una vez.",
+   "clips": [
+    "Audio/Inquietante/Ropa/roce_1",
+    "Audio/Inquietante/Ropa/roce_2",
+    "Audio/Inquietante/Ropa/roce_3",
+    "Audio/Inquietante/Ropa/roce_4",
+    "Audio/Inquietante/Ropa/roce_5",
+    "Audio/Inquietante/Ropa/roce_6",
+    "Audio/Inquietante/Ropa/roce_7",
+    "Audio/Inquietante/Ropa/roce_8"
+   ],
+   "volumen": {
+    "min": 0.1,
+    "max": 0.18
+   },
+   "tono": {
+    "min": 0.72,
+    "max": 0.86
+   },
+   "distancia": {
+    "min": 3.0,
+    "max": 4.0
+   },
+   "altura": {
+    "min": 0.4,
+    "max": 0.6
+   },
+   "alcance": 8,
+   "donde": "fuera_pared",
+   "lugares": [
+    "interior"
+   ],
+   "momentos": [
+    "tarde",
+    "noche",
+    "madrugada"
+   ],
+   "nieblaMin": 1,
+   "nieblaMax": 5,
+   "diaMin": 1,
+   "miedoMin": 0,
+   "peso": 2,
+   "vecesMin": 1,
+   "vecesMax": 1,
+   "cada": {
+    "min": 0.5,
+    "max": 0.6
+   },
+   "sala": 0.7
+  },
+  {
+   "id": "ropa_humeda_fuera",
+   "tipo": "humedo",
+   "nota": "Tela empapada que se despega, al otro lado de la pared. Con mucha niebla y desde el segundo día.",
+   "clips": [
+    "Audio/Inquietante/Ropa/ropa_humeda_1",
+    "Audio/Inquietante/Ropa/ropa_humeda_2",
+    "Audio/Inquietante/Ropa/ropa_humeda_3",
+    "Audio/Inquietante/Ropa/ropa_humeda_4",
+    "Audio/Inquietante/Ropa/ropa_humeda_5",
+    "Audio/Inquietante/Ropa/ropa_humeda_6"
+   ],
+   "volumen": {
+    "min": 0.1,
+    "max": 0.16
+   },
+   "tono": {
+    "min": 0.82,
+    "max": 0.92
+   },
+   "distancia": {
+    "min": 3.0,
+    "max": 4.0
+   },
+   "altura": {
+    "min": 0.5,
+    "max": 1.0
+   },
+   "alcance": 7,
+   "donde": "fuera_pared",
+   "lugares": [
+    "interior"
+   ],
+   "momentos": [
+    "noche",
+    "madrugada"
+   ],
+   "nieblaMin": 3,
+   "nieblaMax": 5,
+   "diaMin": 2,
+   "miedoMin": 0,
+   "peso": 1,
+   "vecesMin": 1,
+   "vecesMax": 1,
+   "cada": {
+    "min": 0.5,
+    "max": 0.6
+   },
+   "sala": 0.6
+  },
+  {
+   "id": "respiracion_puerta",
+   "tipo": "respiracion",
+   "nota": "Una respiración baja al otro lado de la puerta, a la altura de la rodilla. Muy baja.",
+   "clips": [
+    "Audio/Inquietante/Cuerpos/respiracion_1",
+    "Audio/Inquietante/Cuerpos/respiracion_2",
+    "Audio/Inquietante/Cuerpos/respiracion_3"
+   ],
+   "volumen": {
+    "min": 0.08,
+    "max": 0.14
+   },
+   "tono": {
+    "min": 0.86,
+    "max": 0.95
+   },
+   "distancia": {
+    "min": 0.0,
+    "max": 0.4
+   },
+   "altura": {
+    "min": 0.4,
+    "max": 0.6
+   },
+   "alcance": 7,
+   "donde": "porche",
+   "lugares": [
+    "interior"
+   ],
+   "momentos": [
+    "noche",
+    "madrugada"
+   ],
+   "nieblaMin": 2,
+   "nieblaMax": 5,
+   "diaMin": 2,
+   "miedoMin": 0,
+   "peso": 1,
+   "vecesMin": 1,
+   "vecesMax": 1,
+   "cada": {
+    "min": 0.5,
+    "max": 0.6
+   },
+   "sala": 0.5
+  },
+  {
+   "id": "respiracion_cerca",
+   "tipo": "respiracion",
+   "nota": "Una respiración que puede ser la de Daniel, justo detrás. Solo con miedo.",
+   "clips": [
+    "Audio/Inquietante/Cuerpos/respiracion_1",
+    "Audio/Inquietante/Cuerpos/respiracion_2",
+    "Audio/Inquietante/Cuerpos/respiracion_3"
+   ],
+   "volumen": {
+    "min": 0.05,
+    "max": 0.08
+   },
+   "tono": {
+    "min": 0.95,
+    "max": 1.02
+   },
+   "distancia": {
+    "min": 0.6,
+    "max": 1.0
+   },
+   "altura": {
+    "min": 1.4,
+    "max": 1.6
+   },
+   "alcance": 4,
+   "donde": "detras",
+   "lugares": [],
+   "momentos": [
+    "noche",
+    "madrugada"
+   ],
+   "nieblaMin": 0,
+   "nieblaMax": 5,
+   "diaMin": 0,
+   "miedoMin": 0.35,
+   "peso": 0.8,
+   "vecesMin": 1,
+   "vecesMax": 1,
+   "cada": {
+    "min": 0.5,
+    "max": 0.6
+   },
+   "sala": 0.3
+  },
+  {
+   "id": "gota",
+   "tipo": "goteo",
+   "nota": "Una gota que cae en el suelo de tablas: la humedad entra. Una o dos.",
+   "clips": [
+    "Audio/Inquietante/Agua/gota_1",
+    "Audio/Inquietante/Agua/gota_2",
+    "Audio/Inquietante/Agua/gota_3",
+    "Audio/Inquietante/Agua/gota_4",
+    "Audio/Inquietante/Agua/gota_5",
+    "Audio/Inquietante/Agua/gota_6"
+   ],
+   "volumen": {
+    "min": 0.14,
+    "max": 0.22
+   },
+   "tono": {
+    "min": 0.9,
+    "max": 1.1
+   },
+   "distancia": {
+    "min": 1.5,
+    "max": 3.2
+   },
+   "altura": {
+    "min": 0.0,
+    "max": 0.1
+   },
+   "alcance": 9,
+   "donde": "pared",
+   "lugares": [
+    "interior"
+   ],
+   "momentos": [],
+   "nieblaMin": 1,
+   "nieblaMax": 5,
+   "diaMin": 0,
+   "miedoMin": 0,
+   "peso": 1.2,
+   "vecesMin": 1,
+   "vecesMax": 2,
+   "cada": {
+    "min": 1.6,
+    "max": 3.4
+   },
+   "sala": 0.9
+  },
+  {
+   "id": "pasos_porche",
+   "tipo": "paso",
+   "nota": "Uno o dos pasos sobre las tablas del porche. Nadie llama.",
+   "clips": [
+    "Audio/Real/paso_madera_1",
+    "Audio/Real/paso_madera_2",
+    "Audio/Real/paso_madera_3",
+    "Audio/Real/paso_madera_4",
+    "Audio/Real/paso_madera_5",
+    "Audio/Real/paso_madera_6",
+    "Audio/Real/paso_madera_7",
+    "Audio/Real/paso_madera_8"
+   ],
+   "volumen": {
+    "min": 0.16,
+    "max": 0.26
+   },
+   "tono": {
+    "min": 0.9,
+    "max": 1.0
+   },
+   "distancia": {
+    "min": 0.8,
+    "max": 2.4
+   },
+   "altura": {
+    "min": 0.0,
+    "max": 0.1
+   },
+   "alcance": 14,
+   "donde": "porche",
+   "lugares": [
+    "interior"
+   ],
+   "momentos": [
+    "noche",
+    "madrugada"
+   ],
+   "nieblaMin": 2,
+   "nieblaMax": 5,
+   "diaMin": 1,
+   "miedoMin": 0,
+   "peso": 1.2,
+   "vecesMin": 1,
+   "vecesMax": 2,
+   "cada": {
+    "min": 0.8,
+    "max": 1.2
+   },
+   "sala": 0.9
+  },
+  {
+   "id": "rama_lejos",
+   "tipo": "rama",
+   "nota": "Una rama que se parte entre los árboles, lejos, sin que se vea nada.",
+   "clips": [
+    "Audio/Real/rama_1",
+    "Audio/Real/rama_2",
+    "Audio/Real/rama_3",
+    "Audio/Real/rama_4"
+   ],
+   "volumen": {
+    "min": 0.35,
+    "max": 0.55
+   },
+   "tono": {
+    "min": 0.88,
+    "max": 1.06
+   },
+   "distancia": {
+    "min": 14,
+    "max": 28
+   },
+   "altura": {
+    "min": 0.3,
+    "max": 1.5
+   },
+   "alcance": 40,
+   "donde": "lejos",
+   "lugares": [
+    "exterior"
+   ],
+   "momentos": [
+    "tarde",
+    "noche",
+    "madrugada"
+   ],
+   "nieblaMin": 0,
+   "nieblaMax": 4,
+   "diaMin": 0,
+   "miedoMin": 0,
+   "peso": 2,
+   "vecesMin": 1,
+   "vecesMax": 1,
+   "cada": {
+    "min": 0.5,
+    "max": 0.6
+   },
+   "sala": 1.0
+  },
+  {
+   "id": "arbol",
+   "tipo": "arbol",
+   "nota": "Un árbol que se queja con el viento. Solo si hay viento (poca niebla).",
+   "clips": [
+    "Audio/Real/arbol_cruje_1"
+   ],
+   "volumen": {
+    "min": 0.3,
+    "max": 0.45
+   },
+   "tono": {
+    "min": 0.9,
+    "max": 1.05
+   },
+   "distancia": {
+    "min": 18,
+    "max": 34
+   },
+   "altura": {
+    "min": 3,
+    "max": 6
+   },
+   "alcance": 60,
+   "donde": "lejos",
+   "lugares": [
+    "exterior"
+   ],
+   "momentos": [],
+   "nieblaMin": 0,
+   "nieblaMax": 2,
+   "diaMin": 0,
+   "miedoMin": 0,
+   "peso": 1,
+   "vecesMin": 1,
+   "vecesMax": 1,
+   "cada": {
+    "min": 0.5,
+    "max": 0.6
+   },
+   "sala": 1.0
+  },
+  {
+   "id": "perro_lejano",
+   "tipo": "perro",
+   "nota": "Un perro que ladra muy lejos y se calla. Se oye también desde dentro (apagado).",
+   "clips": [
+    "Audio/Real/perro_lejano_1",
+    "Audio/Real/perro_lejano_2"
+   ],
+   "volumen": {
+    "min": 0.28,
+    "max": 0.42
+   },
+   "tono": {
+    "min": 0.95,
+    "max": 1.05
+   },
+   "distancia": {
+    "min": 60,
+    "max": 110
+   },
+   "altura": {
+    "min": 1,
+    "max": 2
+   },
+   "alcance": 150,
+   "donde": "lejos",
+   "lugares": [
+    "exterior",
+    "interior",
+    "pueblo"
+   ],
+   "momentos": [],
+   "nieblaMin": 0,
+   "nieblaMax": 2,
+   "diaMin": 0,
+   "miedoMin": 0,
+   "peso": 1,
+   "vecesMin": 1,
+   "vecesMax": 1,
+   "cada": {
+    "min": 0.5,
+    "max": 0.6
+   },
+   "sala": 1.0
+  },
+  {
+   "id": "racha",
+   "tipo": "viento",
+   "nota": "Una racha contra los troncos. Solo de día o de tarde, sin niebla espesa.",
+   "clips": [
+    "Audio/Real/racha_1",
+    "Audio/Real/racha_2",
+    "Audio/Real/racha_3"
+   ],
+   "volumen": {
+    "min": 0.14,
+    "max": 0.22
+   },
+   "tono": {
+    "min": 0.95,
+    "max": 1.05
+   },
+   "distancia": {
+    "min": 8,
+    "max": 12
+   },
+   "altura": {
+    "min": 2,
+    "max": 4
+   },
+   "alcance": 30,
+   "donde": "lejos",
+   "lugares": [
+    "exterior",
+    "interior"
+   ],
+   "momentos": [
+    "dia",
+    "tarde"
+   ],
+   "nieblaMin": 0,
+   "nieblaMax": 2,
+   "diaMin": 0,
+   "miedoMin": 0,
+   "peso": 1.5,
+   "vecesMin": 1,
+   "vecesMax": 1,
+   "cada": {
+    "min": 0.5,
+    "max": 0.6
+   },
+   "sala": 1.0
+  },
+  {
+   "id": "metal_torre",
+   "tipo": "metal",
+   "nota": "La chapa de la torre que se dilata o gime, arriba o abajo.",
+   "clips": [
+    "Audio/Inquietante/Crujidos/metal_1",
+    "Audio/Inquietante/Crujidos/metal_2",
+    "Audio/Inquietante/Crujidos/metal_3",
+    "Audio/Inquietante/Crujidos/metal_4",
+    "Audio/Inquietante/Crujidos/metal_5",
+    "Audio/Inquietante/Crujidos/metal_6"
+   ],
+   "volumen": {
+    "min": 0.18,
+    "max": 0.28
+   },
+   "tono": {
+    "min": 0.85,
+    "max": 1.1
+   },
+   "distancia": {
+    "min": 2.0,
+    "max": 5.0
+   },
+   "altura": {
+    "min": -2.0,
+    "max": 3.0
+   },
+   "alcance": 18,
+   "donde": "pared",
+   "lugares": [
+    "torre"
+   ],
+   "momentos": [],
+   "nieblaMin": 0,
+   "nieblaMax": 5,
+   "diaMin": 0,
+   "miedoMin": 0,
+   "peso": 2,
+   "vecesMin": 1,
+   "vecesMax": 1,
+   "cada": {
+    "min": 0.5,
+    "max": 0.6
+   },
+   "sala": 1.0
+  },
+  {
+   "id": "golpe_lejano",
+   "tipo": "golpe",
+   "nota": "Dos golpes en otra puerta, muy lejos. Los dos golpes que ya has oído. Desde el segundo día.",
+   "clips": [
+    "Audio/Inquietante/Puertas/golpe_doble_3"
+   ],
+   "volumen": {
+    "min": 0.16,
+    "max": 0.26
+   },
+   "tono": {
+    "min": 0.97,
+    "max": 1.0
+   },
+   "distancia": {
+    "min": 45,
+    "max": 80
+   },
+   "altura": {
+    "min": 1,
+    "max": 2
+   },
+   "alcance": 110,
+   "donde": "lejos",
+   "lugares": [
+    "exterior",
+    "pueblo"
+   ],
+   "momentos": [
+    "noche",
+    "madrugada"
+   ],
+   "nieblaMin": 0,
+   "nieblaMax": 5,
+   "diaMin": 2,
+   "miedoMin": 0,
+   "peso": 0.6,
+   "vecesMin": 1,
+   "vecesMax": 1,
+   "cada": {
+    "min": 0.5,
+    "max": 0.6
+   },
+   "sala": 1.0
+  }
+ ]
+}

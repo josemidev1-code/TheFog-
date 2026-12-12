@@ -1,10 +1,22 @@
 # RELEVO — dónde está THE FOG ahora mismo
 
-**Última actualización:** 1/12/2026. Integración del Bosque local con el trabajo del equipo.
+**Última actualización:** 4/12/2026. Revisión del trabajo local pendiente antes de subirlo a `main`.
 
 Este archivo es lo primero que tiene que leer quien continúe el proyecto, sea una persona o una IA.
 Se actualiza **al final de cada tanda de trabajo** y se sube a GitHub con el resto de cambios.
 El detalle de cada día está en el diario: [docs/entorno/README.md](docs/entorno/README.md).
+
+## Estado al 4/12/2026: trabajo local pendiente y qué se sube
+
+Revisión hecha en el equipo de Josemi, en la rama local `claude/desarrollo` (`75ea33f`), después de `git fetch origin`.
+
+- **Ramas.** `origin/main` (`3c19e10`, PR #18) ya tiene los cambios del 27/11, tablet de cámaras incluida. `origin/claude/desarrollo` va 3 commits por delante de `main`: arreglos de Unity 6.6 (GetInstanceID y API obsoleta, `75ea33f`), redibujo de la fauna (`b0cbd68`) y los días 15 y 16 con sus 20 finales (`68871f2`, **sin aprobar**). La copia local tiene los dos primeros y le falta `68871f2`: va 0 por delante y 1 por detrás de `origin/claude/desarrollo`, y 2 por delante y 1 por detrás (el commit de merge del PR #18) de `origin/main`.
+- **Cambios locales en archivos seguidos:** ninguno. `git diff` sale vacío.
+- **Trabajo local pendiente: 139 archivos `.meta` sin seguimiento**, que generó Unity al abrir el proyecto. Sus archivos ya están en `main` y en `claude/desarrollo`, pero los `.meta` no están en ninguna de las dos ramas. Sin ellos, cada equipo que abre el proyecto crea GUID distintos y se pierden las referencias entre escenas y recursos.
+  - 131 de cartas de eventos: `Assets/Resources/Cartas/e_*`, `f_*` y `m_*.json.meta` (40, 45 y 46);
+  - 8 de código y datos: `Assets/Editor/Vistas.meta`, `Assets/Editor/Vistas/FotoBaseVentana.cs.meta`, `Assets/Resources/Vistas/mundo_ventana.json.meta`, `Assets/Scripts/Entorno/BosqueJuegoLuz.cs.meta`, `Assets/Scripts/Entorno/CurvaLuz.cs.meta`, `Assets/Scripts/Interfaz/PantallaUnica.cs.meta`, `Assets/Scripts/Sonido/Mezcla.cs.meta` y `Assets/Scripts/Vistas/Nucleo/MundoVentana.cs.meta`.
+- **Comprobado:** pesan 139 KB en total, ninguno pasa de 50 MB y no hay binarios que tengan que ir por LFS. No contienen secretos. Sus GUID no se repiten entre ellos ni con los `.meta` que ya están en el repositorio. `.gitignore` deja fuera `Library/`, `Temp/`, `Logs/`, `obj/` y `UserSettings/`, que existen en local y no tienen ningún archivo seguido. No hay carpeta `.codex/`.
+- **Qué se sube (confirmado por Josemi el 4/12):** un commit en `claude/desarrollo` con esos 139 `.meta` y este RELEVO, después de traer `68871f2`, `aebd45f` y `5669f8d` por avance rápido. Las 17 cartas `d15_*`/`d16_*` de `68871f2` llegarán sin `.meta`. Unity los generará al abrir el proyecto y habrá que subirlos en la tanda siguiente. El PR de `claude/desarrollo` a `main` necesita que Josemi apruebe antes los días 15 y 16.
 
 ## Punto de revisión del 1/12/2026
 

@@ -1,0 +1,59 @@
+{
+  "id": "madr_escarcha",
+  "tipo": "casa",
+  "titulo": "La escarcha",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4",
+    "rasgo:tiempo==escarcha"
+  ],
+  "peso": 9,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El cristal de la ventana se ha llenado de escarcha. Helechos blancos, como siempre.\n\nEn el centro hay un trozo sin helar. Del tamaño de una mano abierta.",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:daniel_no_fiable"
+      ],
+      "texto": "Pongo mi mano encima, por dentro. Es igual que la mía."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Limpiarla con la manga",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Froto. Detrás, el porche vacío. La escarcha vuelve a cerrarse sobre el trozo limpio en un minuto.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dejarla",
+      "condiciones": [],
+      "efectos": [
+        "bandera:dejo_escarcha"
+      ],
+      "resultado": "No la toco. Por la mañana la mano sigue ahí. Más alta, me parece. No puede ser.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El cristal crujiendo al enfriarse.",
+  "ambiente": "Luz azul de antes del alba a través del hielo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_2.md · madr_escarcha",
+  "variantes": []
+}

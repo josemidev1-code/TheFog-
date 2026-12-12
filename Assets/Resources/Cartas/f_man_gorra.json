@@ -1,0 +1,51 @@
+{
+  "id": "f_man_gorra",
+  "tipo": "casa",
+  "titulo": "La gorra",
+  "tipoDecision": "identidad",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "La gorra de Fred se ha secado junto a la estufa. Dentro del forro hay algo doblado: un papel de cuaderno, escrito a lápiz con la letra torcida de Fred.\n\nPone: «No me abras.»",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Guardarla en el cajón con la carta",
+      "condiciones": [],
+      "efectos": [
+        "bandera:guardo_gorra"
+      ],
+      "resultado": "Junto al sobre de Sofía. Las dos cosas que no he sabido devolver.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Quemarla",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1",
+        "bandera:quemo_gorra"
+      ],
+      "resultado": "Arde mal, como arde la lana. Huele a Fred.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La estufa.",
+  "ambiente": "La gorra de Fred en la mano; el papel doblado.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_man_gorra",
+  "variantes": []
+}

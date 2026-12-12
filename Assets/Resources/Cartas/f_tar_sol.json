@@ -1,0 +1,55 @@
+{
+  "id": "f_tar_sol",
+  "tipo": "exterior",
+  "titulo": "El último rato de sol",
+  "tipoDecision": "cotidiana",
+  "fases": [
+    "tarde"
+  ],
+  "dias": [
+    4,
+    5
+  ],
+  "condiciones": [
+    "niebla<=3"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Entre dos nieblas, media hora de sol. Me siento en el banco del porche con los ojos cerrados y la cara levantada.\n\nCalienta. Calienta de verdad.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Quedarme hasta que se vaya",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1"
+      ],
+      "resultado": "Cuando se va, la piel de la cara me sigue caliente un rato. Lo guardo, como el melocotón.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Llamar a los de dentro",
+      "condiciones": [
+        "dentro:alguien>=1"
+      ],
+      "efectos": [
+        "medida:pueblo+1",
+        "medida:animo+1"
+      ],
+      "resultado": "Salen uno a uno, guiñando los ojos. Nos quedamos los cuatro en el banco, sin hablar, como viejos en una plaza.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Pájaros; el banco que cruje.",
+  "ambiente": "El porche; un sol pálido.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_tar_sol",
+  "variantes": []
+}

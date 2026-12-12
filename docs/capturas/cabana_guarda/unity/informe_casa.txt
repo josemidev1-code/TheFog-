@@ -1,0 +1,140 @@
+# CASA DE DANIEL  pos 11.00, 0.21, -8.00  yaw 217.0
+# ruta | centro local | tamano local
+Cube_018 | -1.70, 3.62, 0.00 | 20.68, 2.03, 20.58 | Rooftile
+Cube_024 | 1.84, 1.11, 0.06 | 1.46, 2.34, 1.48 | Wood_04
+Cube_025 | -1.70, 3.49, 0.00 | 20.28, 2.11, 20.17 | Wood_03
+hut | -1.67, 2.12, 0.00 | 19.60, 4.93, 19.49 | Wood_03,Wood_04
+oven_003 | -2.02, 2.25, 3.32 | 1.25, 4.57, 1.31 | oven
+Tabiques | -4.05, 2.26, 0.00 | 13.39, 4.58, 13.47 | Wood_04,Wood_03
+Techo | -4.86, 2.56, 0.00 | 11.77, 0.20, 11.91 | Wood_04,Wood_03
+Windows_Bano_Cerco | -5.60, 1.64, -4.09 | 1.38, 1.28, 1.36 | Wood_04
+Windows_Bano_Cristal | -5.60, 1.64, -4.13 | 0.88, 1.12, 0.85 | Glass
+Windows_Bano_Marco | -5.60, 1.64, -4.13 | 1.01, 1.20, 0.98 | Wood_04
+Windows_Cocina_frente_Cerco | 1.84, 1.64, -2.50 | 1.36, 1.28, 1.38 | Wood_04
+Windows_Cocina_frente_Cristal | 1.88, 1.64, -2.50 | 0.85, 1.12, 0.88 | Glass
+Windows_Cocina_frente_Marco | 1.88, 1.64, -2.50 | 0.98, 1.20, 1.01 | Wood_04
+Windows_Cocina_lado | -0.85, 1.65, -4.06 | 2.05, 1.28, 2.01 | Wood_04,Glass
+Windows_Dormitorio | -4.90, 1.65, 4.06 | 2.05, 1.28, 2.01 | Wood_04,Glass
+Windows_Pasillo_Cerco | -7.18, 1.64, -0.45 | 1.36, 1.28, 1.38 | Wood_04
+Windows_Pasillo_Cristal | -7.22, 1.64, -0.45 | 0.85, 1.12, 0.88 | Glass
+Windows_Pasillo_Marco | -7.22, 1.64, -0.45 | 0.98, 1.20, 1.01 | Wood_04
+Windows_Salon_frente_Cerco | 1.84, 1.64, 2.45 | 1.36, 1.28, 1.38 | Wood_04
+Windows_Salon_frente_Cristal | 1.88, 1.64, 2.45 | 0.85, 1.12, 0.88 | Glass
+Windows_Salon_frente_Marco | 1.88, 1.64, 2.45 | 0.98, 1.20, 1.01 | Wood_04
+Windows_Salon_lado | 0.20, 1.65, 4.06 | 2.05, 1.28, 2.01 | Wood_04,Glass
+Bisagra Door_002/Door_002/ajuste/Door_Tablas | 1.96, 1.11, 0.06 | 1.10, 2.28, 1.13 | Puerta_Guardabosques
+Enseres/Prop_teapot | -1.91, 1.16, 3.21 | 0.54, 0.30, 0.54 | teapot
+Enseres/Prop_firewood_01 | -0.97, 0.12, 3.73 | 1.01, 0.30, 1.00 | firewood_01
+Enseres/Alfombra | -0.75, -0.02, 1.25 | 3.41, 0.00, 3.40 | carpet2
+Enseres/Sofa | -2.12, 0.40, 1.25 | 2.65, 0.85, 2.69 | couchBig
+Enseres/Mesa baja | -0.85, 0.18, 1.25 | 0.96, 0.42, 0.97 | tableSmall
+Enseres/Comoda | 1.35, 0.44, 1.40 | 1.61, 0.94, 1.62 | drawer_01
+Enseres/Escritorio | 1.27, 0.35, 2.75 | 2.13, 0.76, 2.16 | tableSmall2
+Enseres/Silla del escritorio | 0.50, 0.43, 2.75 | 0.87, 0.92, 0.87 | chair3
+Enseres/corcho | 1.60, 1.56, 3.45 | 0.87, 0.81, 0.90 | corcho
+Enseres/Radiador | 0.20, 0.35, 3.78 | 1.00, 0.76, 0.97 | radiator
+Enseres/Ventana | 0.20, 1.65, 3.68 | 2.05, 1.39, 2.00 | ventana_cortinas.001
+Enseres/Televisor | 1.45, 1.18, 1.40 | 1.23, 0.53, 1.23 | tv,tvScreen
+Enseres/Radio de casa | 1.29, 0.85, 2.89 | 0.60, 0.23, 0.60 | radio
+Enseres/Prop_Cup | 1.44, 0.80, 2.45 | 0.26, 0.13, 0.27 | Cup
+Enseres/Lampara de mesa | 1.47, 0.95, 2.17 | 0.52, 0.44, 0.52 | tableLamp
+Enseres/Carta de incorporacion | 1.14, 0.80, 2.55 | 0.68, 0.13, 0.68 | Documents
+Enseres/Cocina | -0.25, 0.43, -3.40 | 3.30, 0.92, 3.24 | Kitchen_table
+Enseres/Cocina de gas | -1.86, 0.48, -3.48 | 1.37, 1.01, 1.37 | Stove
+Enseres/Armario de cocina/Cerrado | 0.50, 1.75, -3.72 | 1.19, 0.60, 1.17 | armario_cocina
+Enseres/Armario de cocina/Abierto | 0.50, 1.75, -3.56 | 1.48, 0.60, 1.47 | armario_cocina_abierto
+Enseres/Armario de cocina/Abierto/Prop_Food | 0.28, 1.53, -3.73 | 0.29, 0.08, 0.29 | Food
+Enseres/Armario de cocina/Abierto/Prop_Food | 0.42, 1.53, -3.75 | 0.27, 0.08, 0.27 | Food
+Enseres/Armario de cocina/Abierto/Prop_Cup | 0.68, 1.56, -3.73 | 0.26, 0.13, 0.27 | Cup
+Enseres/Armario de cocina/Abierto/Prop_dishes | 0.50, 1.78, -3.73 | 0.60, 0.03, 0.60 | dishes
+Enseres/Prop_dishes | -0.42, 0.91, -3.43 | 0.60, 0.03, 0.60 | dishes
+Enseres/Prop_dishes | -0.42, 0.94, -3.43 | 0.58, 0.03, 0.58 | dishes
+Enseres/Prop_Cup | -0.15, 0.96, -3.15 | 0.31, 0.13, 0.31 | Cup
+Enseres/Prop_pot | 0.05, 0.99, -3.58 | 0.54, 0.19, 0.54 | pot
+Enseres/Prop_Food | -0.47, 0.93, -3.13 | 0.29, 0.08, 0.29 | Food
+Enseres/Prop_Food | -0.32, 0.93, -3.10 | 0.25, 0.08, 0.25 | Food
+Enseres/Prop_Food | -0.40, 1.01, -3.12 | 0.27, 0.08, 0.27 | Food
+Enseres/Prop_Water_bottle | 0.70, 1.01, -3.68 | 0.16, 0.24, 0.16 | Water_bottle
+Enseres/Prop_Water_bottle | 0.81, 1.01, -3.63 | 0.12, 0.24, 0.12 | Water_bottle
+Enseres/Prop_canteen | -0.20, 1.03, -3.69 | 0.29, 0.27, 0.29 | canteen
+Enseres/Prop_Matches | 0.80, 0.91, -3.15 | 0.28, 0.04, 0.29 | Matches
+Enseres/Prop_frying_pan | -1.86, 1.01, -3.43 | 0.70, 0.05, 0.72 | frying_pan
+Enseres/Prop_tray | 1.42, 0.14, -3.65 | 0.72, 0.33, 0.72 | tray
+Enseres/Escoba | -2.40, 0.67, -3.70 | 0.59, 1.40, 0.55 | broom
+Enseres/Cubo de basura | -1.62, 0.22, -1.34 | 0.57, 0.50, 0.57 | trashBin
+Enseres/Nevera/Cerrado | -2.25, 0.77, -1.62 | 1.55, 1.60, 1.57 | fridge
+Enseres/Nevera/Cerrado/Object | -1.92, 0.50, -1.62 | 0.96, 0.96, 0.99 | fridge
+Enseres/Nevera/Cerrado/Object.001 | -1.92, 1.23, -1.62 | 0.96, 0.47, 0.99 | fridge
+Enseres/Nevera/Abierto | -2.25, 0.77, -1.62 | 1.55, 1.60, 1.57 | fridge
+Enseres/Nevera/Abierto/Object | -1.54, 0.50, -1.01 | 0.95, 0.96, 0.86 | fridge
+Enseres/Nevera/Abierto/Object.001 | -1.54, 1.23, -1.01 | 0.95, 0.47, 0.86 | fridge
+Enseres/Nevera/Abierto/milkCarton | -2.28, 0.51, -1.79 | 0.10, 0.13, 0.10 | milkCarton
+Enseres/Nevera/Abierto/bottle2 | -2.32, 0.52, -1.59 | 0.10, 0.15, 0.10 | bottle2
+Enseres/Nevera/Abierto/bottle2 | -2.25, 0.52, -1.47 | 0.08, 0.15, 0.08 | bottle2
+Enseres/Nevera/Abierto/pot | -2.29, 0.10, -1.69 | 0.40, 0.12, 0.40 | pot
+Enseres/Nevera/Abierto/egg | -2.26, 0.77, -1.77 | 0.08, 0.06, 0.08 | egg
+Enseres/Nevera/Abierto/egg | -2.30, 0.77, -1.69 | 0.06, 0.06, 0.06 | egg
+Enseres/Nevera/Abierto/apple | -2.28, 0.78, -1.49 | 0.13, 0.07, 0.13 | apple
+Enseres/Mesa | 0.70, 0.35, -1.95 | 2.57, 0.75, 2.57 | table3
+Enseres/Silla de comedor 1 | -0.16, 0.43, -1.95 | 1.05, 0.92, 1.05 | chair
+Enseres/Silla de comedor 2 | 0.70, 0.43, -2.64 | 1.05, 0.92, 1.05 | chair
+Enseres/Prop_dishes | 0.55, 0.74, -2.05 | 0.61, 0.03, 0.61 | dishes
+Enseres/Prop_Cup | 0.90, 0.79, -1.85 | 0.28, 0.13, 0.27 | Cup
+Enseres/Prop_calendar | -2.59, 1.81, -2.62 | 0.45, 0.72, 0.47 | calendar
+Enseres/Cama | -6.01, 0.37, 3.39 | 2.86, 0.80, 2.82 | bed3
+Enseres/Mesilla | -6.71, 0.28, 2.50 | 1.23, 0.61, 1.24 | sideboard4
+Enseres/Mesilla/sideboard4.001 | -6.67, 0.17, 2.50 | 1.18, 0.24, 1.19 | sideboard4
+Enseres/Linterna | -6.65, 0.63, 2.30 | 0.24, 0.09, 0.26 | linterna.001
+Enseres/Armario/Cerrado | -5.59, 0.92, 0.44 | 1.62, 1.90, 1.58 | cabinetBig
+Enseres/Armario/Cerrado/cabinetBig.001 | -5.30, 0.97, 0.66 | 0.65, 1.71, 0.63 | cabinetBig
+Enseres/Armario/Cerrado/cabinetBig.002 | -5.89, 0.97, 0.66 | 0.65, 1.71, 0.63 | cabinetBig
+Enseres/Armario/Abierto | -5.59, 0.92, 0.44 | 1.62, 1.90, 1.58 | cabinetBig
+Enseres/Armario/Abierto/cabinetBig.001 | -4.90, 0.97, 0.89 | 0.65, 1.71, 0.64 | cabinetBig
+Enseres/Armario/Abierto/cabinetBig.002 | -6.29, 0.97, 0.89 | 0.57, 1.71, 0.62 | cabinetBig
+Enseres/Armario/Abierto/bookStack4 | -5.80, 0.81, 0.42 | 0.43, 0.17, 0.43 | bookStack4
+Enseres/Armario/Abierto/box3 | -5.45, 0.17, 0.43 | 0.26, 0.08, 0.26 | box3
+Enseres/Libreria | -2.93, 0.92, 2.60 | 1.60, 1.90, 1.64 | bookshelf
+Enseres/Prop_Backpack | -6.68, 0.42, 0.72 | 0.83, 0.89, 0.84 | Backpack
+Enseres/Prop_Photos | -6.99, 1.68, 2.50 | 0.31, 0.26, 0.33 | Photos
+Enseres/Banera | -6.50, 0.26, -2.98 | 2.73, 0.58, 2.76 | bathtub
+Enseres/Retrete | -5.45, 0.37, -3.50 | 1.19, 0.80, 1.20 | toilet
+Enseres/Retrete/toilet.001 | -5.45, 0.36, -3.63 | 0.86, 0.04, 0.86 | toilet
+Enseres/Lavabo | -4.99, 0.42, -2.60 | 1.08, 0.90, 1.08 | bathroomSink2
+Enseres/Espejo | -4.71, 1.50, -2.60 | 0.66, 0.83, 0.68 | mirror
+Enseres/Papel higienico | -5.02, 0.06, -3.72 | 0.35, 0.17, 0.35 | toiletPaper
+Enseres/Cubo del bano | -4.95, 0.13, -1.45 | 0.53, 0.32, 0.53 | bucket
+Enseres/Jabon | -5.85, 0.09, -2.15 | 0.22, 0.24, 0.23 | product3
+Enseres/Estanteria de la despensa | -4.29, 0.96, -2.85 | 2.43, 1.98, 2.49 | Wood_02
+Enseres/Prop_Food | -4.30, 1.52, -3.50 | 0.29, 0.08, 0.29 | Food
+Enseres/Prop_Food | -4.27, 1.52, -3.33 | 0.25, 0.08, 0.25 | Food
+Enseres/Prop_canteen | -4.30, 1.62, -2.90 | 0.29, 0.27, 0.29 | canteen
+Enseres/Prop_Water_bottle | -4.32, 1.60, -2.30 | 0.16, 0.24, 0.16 | Water_bottle
+Enseres/Prop_Water_bottle | -4.25, 1.60, -2.18 | 0.12, 0.24, 0.12 | Water_bottle
+Enseres/Prop_Food | -4.28, 1.05, -2.20 | 0.29, 0.08, 0.29 | Food
+Enseres/Prop_Food | -4.30, 1.05, -2.03 | 0.27, 0.08, 0.27 | Food
+Enseres/Prop_Food | -4.29, 1.13, -2.12 | 0.27, 0.08, 0.27 | Food
+Enseres/Prop_pot | -4.30, 1.11, -2.75 | 0.54, 0.19, 0.54 | pot
+Enseres/Prop_Matches | -4.28, 1.03, -3.20 | 0.28, 0.04, 0.29 | Matches
+Enseres/Prop_dishes | -4.29, 1.03, -3.60 | 0.60, 0.03, 0.60 | dishes
+Enseres/Prop_toolbox | -4.29, 0.64, -2.40 | 0.64, 0.19, 0.65 | toolbox
+Enseres/Prop_Book | -4.29, 0.63, -3.30 | 0.66, 0.17, 0.66 | Book
+Enseres/Prop_Box | -4.29, 0.23, -3.45 | 0.88, 0.32, 0.88 | Box
+Enseres/Prop_Box | -4.29, 0.23, -2.20 | 0.88, 0.32, 0.88 | Box
+Enseres/Prop_camp_bed | -2.93, 0.14, -2.75 | 0.89, 0.33, 0.90 | camp_bed
+Enseres/Prop_kit | -2.84, 0.25, -3.25 | 0.49, 0.56, 0.50 | kit
+Enseres/Prop_Box | -3.22, 0.13, -3.60 | 0.88, 0.32, 0.88 | Box
+Enseres/Puerta del dormitorio | -3.38, 1.02, 0.15 | 1.17, 2.09, 1.13 | doorWood2
+Enseres/Puerta del dormitorio/doorWood2.001 | -2.83, 1.00, 0.60 | 1.02, 1.98, 1.02 | doorWood2
+Enseres/Puerta del bano | -5.78, 1.02, -1.05 | 1.17, 2.09, 1.13 | doorWood2
+Enseres/Puerta del bano/doorWood2.001 | -6.32, 1.00, -1.50 | 1.02, 1.98, 1.02 | doorWood2
+Enseres/Puerta de la despensa | -3.63, 1.02, -1.05 | 1.17, 2.09, 1.13 | doorWood2
+Enseres/Puerta de la despensa/doorWood2.001 | -3.08, 1.00, -1.50 | 0.94, 1.98, 1.01 | doorWood2
+Enseres/Interruptor | 1.59, 1.25, 0.84 | 0.13, 0.08, 0.13 | Interruptor_Baquelita,Interruptor_Laton
+Enseres/Aplique | 2.14, 2.00, 0.84 | 0.40, 0.43, 0.41 | industrial_wall_lamp,industrial_wall_lamp_glass
+LUZ Luz interior | -0.47, 2.30, 1.20
+LUZ Brasas | -1.70, 0.50, 3.00
+LUZ Luz porche | 2.39, 2.00, 0.84
+LUZ Luz cocina | -0.45, 2.30, -2.45
+LUZ Luz dormitorio | -4.85, 2.25, 2.05
+LUZ Luz bano | -5.80, 2.25, -2.50
+LUZ Luz pasillo | -4.80, 2.30, -0.45

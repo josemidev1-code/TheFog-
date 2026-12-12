@@ -1,0 +1,51 @@
+{
+  "id": "e_via_piedras",
+  "tipo": "exterior",
+  "titulo": "Piedras en la calzada",
+  "tipoDecision": "recursos",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    1,
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Un golpe seco debajo de la furgoneta. Luego otro. Freno. Al bajar, a tientas: la calzada llena de piedras del talud, sueltas desde el miércoles.\n\nAlgunas son del tamaño de una cabeza.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Quitarlas a mano",
+      "condiciones": [],
+      "efectos": [
+        "bandera:quito_piedras",
+        "medida:pueblo+1"
+      ],
+      "resultado": "Tardo un cuarto de hora. Me sangra un nudillo. Si mañana pasa alguien, pasará.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Esquivarlas despacio",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Paso rozando el borde. Algo rasca los bajos. Sigo.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Golpe metálico. Piedras que ruedan.",
+  "ambiente": "Negro. El sonido de las piedras.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_via_piedras",
+  "variantes": []
+}

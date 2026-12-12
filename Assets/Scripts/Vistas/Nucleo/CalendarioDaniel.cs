@@ -106,7 +106,7 @@ namespace TheFog.Vistas
             var l = new List<TrazoCalendario>();
             if (d == null || ctx == null) return l;
             var rj = d.rejilla ?? new RejillaCalendario();
-            int hoy = d.diaMesPartida1 + Math.Max(1, ctx.dia) - 1;
+            int hoy = d.diaMesPartida1 + Math.Max(0, ctx.dia) - 1;     // Hilo vistas 2: día 0 = el prólogo, miércoles 11
             bool yaAnotoHoy = ctx.hora == "tarde" || ctx.hora == "noche" || ctx.hora == "madrugada";
 
             // 1. Los días pasados, tachados.

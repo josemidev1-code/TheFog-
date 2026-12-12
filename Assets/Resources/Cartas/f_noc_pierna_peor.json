@@ -1,0 +1,68 @@
+{
+  "id": "f_noc_pierna_peor",
+  "tipo": "personaje",
+  "titulo": "Peor",
+  "tipoDecision": "dilema",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "dentro:etapa2>=1"
+  ],
+  "peso": 7,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "La pierna de uno de los de dentro ha empeorado. Lo sé porque ya no la esconde. La tiene estirada hacia la estufa, como quien la ofrece.\n\nNo se queja. Sonríe un poco cuando le miro.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Darle mi manta y acercarlo al fuego",
+      "condiciones": [
+        "recurso:mantas>=1",
+        "recurso:lena>=1"
+      ],
+      "efectos": [
+        "recurso:mantas-1",
+        "recurso:lena-1",
+        "bandera:acerco_al_fuego"
+      ],
+      "resultado": "La sonrisa se le va. Respira mejor. Por la mañana, la piel de la pierna está menos gris, o eso quiero ver.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Dormir con la linterna en la mano",
+      "condiciones": [],
+      "efectos": [
+        "bandera:linterna_en_mano"
+      ],
+      "resultado": "No duermo. Él tampoco. A las tres me pregunta, muy amable, si puedo apagar la linterna. No la apago.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Hacer como si no lo viera",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo-1"
+      ],
+      "resultado": "Por la noche oigo un ruido como de arrastrar. Por la mañana su catre está más cerca del mío.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "La estufa; una respiración demasiado tranquila.",
+  "ambiente": "El catre; la pierna gris a la luz roja.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_noc_pierna_peor. Pista hacia p_pierna (el calor la frena) sin dar la pieza",
+  "variantes": []
+}

@@ -1,3 +1,5 @@
+> **Forma de trabajar desde el 1/12/2026 (decisión de Josemi):** una sola rama de trabajo, `claude/desarrollo`, para todos los hilos, con `git pull --rebase` antes de cada push y un único PR a `main` cuando esté probado. Ya no se crean ramas por tema. Este archivo solo lo edita el coordinador. Las ramas `claude/<tema>` de la tabla de abajo son historia: todo su trabajo está en `main`.
+
 # Hilos de trabajo de THE FOG
 
 Estado a 1/12/2026. Las 14 ramas `claude/*` publicadas están incorporadas en `main`, incluidos los commits de los PR #4–#7. El [relevo del proyecto](../../RELEVO.md) recoge la comprobación de la fusión y el orden para probarla en Unity.

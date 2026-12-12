@@ -1,0 +1,52 @@
+{
+  "id": "m_noc_perro_pared",
+  "tipo": "casa",
+  "titulo": "El perro gruñe a la pared",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    2,
+    3,
+    4
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "El perro de Tomás se levanta de la estufa y se queda mirando la pared del norte. Gruñe bajito, con los dientes fuera.\n\nAl otro lado de esa pared está el monte. Y nada más.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Salir con la linterna",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1",
+        "medida:exposicion+1"
+      ],
+      "resultado": "Detrás del cuartel, pisadas en la escarcha, recientes. Llegan hasta la pared y se van. No vuelven al bosque: se van hacia arriba.",
+      "abre": "f_mad_perro",
+      "retraso": 1
+    },
+    {
+      "texto": "Acariciarlo hasta que se calme",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "No se calma. Se tumba otra vez con el hocico apuntando a la pared, sin dormir.",
+      "abre": "f_mad_perro",
+      "retraso": 1
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Gruñido grave, continuo.",
+  "ambiente": "La estufa; el perro rígido mirando la pared.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_noc_perro_pared",
+  "variantes": []
+}

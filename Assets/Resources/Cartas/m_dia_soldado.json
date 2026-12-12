@@ -1,0 +1,57 @@
+{
+  "id": "m_dia_soldado",
+  "tipo": "personaje",
+  "titulo": "Un soldado de reemplazo",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia"
+  ],
+  "dias": [
+    3
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Junto al camión militar, un soldado joven, con la cara llena de granos, me pide un cigarro. Me lo fuma en cuatro caladas.\n\nNo tendrá veinte años. Le tiemblan las manos.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Darle conversación",
+      "condiciones": [],
+      "efectos": [
+        "bandera:hablo_soldado"
+      ],
+      "resultado": "«Nos han dicho que no toquemos a nadie que lleve la pierna vendada», susurra. «Ni aunque nos lo pida.» Luego lo llaman y se va corriendo.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Darle el paquete entero",
+      "condiciones": [],
+      "efectos": [
+        "bandera:dio_tabaco_soldado"
+      ],
+      "resultado": "Se lo guarda en la guerrera. «Si vuelve usted por aquí, no venga de noche», dice.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Seguir",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Me mira irme como si yo pudiera irme a algún sitio.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Motor de camión al ralentí; órdenes lejos.",
+  "ambiente": "Plaza; un camión con lona; el soldado con la mano en el bolsillo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_dia_soldado. Pista hacia p_pierna sin dar la pieza",
+  "variantes": []
+}

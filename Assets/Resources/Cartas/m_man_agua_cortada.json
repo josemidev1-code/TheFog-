@@ -1,0 +1,51 @@
+{
+  "id": "m_man_agua_cortada",
+  "tipo": "casa",
+  "titulo": "El grifo seco",
+  "tipoDecision": "recursos",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    2,
+    3
+  ],
+  "condiciones": [],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El grifo no da agua. Ni turbia ni clara. Tose una vez y se calla.\n\nArriba, en el manantial, alguien ha cerrado la llave. O algo la ha tapado.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Subir al manantial",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:subio_manantial"
+      ],
+      "resultado": "La llave está cerrada. Con un alambre. Nuevo. La abro. Abajo, el grifo vuelve a toser.",
+      "abre": "f_tar_alambre",
+      "retraso": 1
+    },
+    {
+      "texto": "Fundir escarcha en la olla",
+      "condiciones": [],
+      "efectos": [
+        "recurso:lena-1"
+      ],
+      "resultado": "Rasco la escarcha de la barandilla con un cuchillo. Sabe a madera.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "El grifo tosiendo en vacío.",
+  "ambiente": "La pila seca; un hilo de herrumbre.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · mid · m_man_agua_cortada. Cadena del agua: m_man_agua_cortada → f_tar_alambre",
+  "variantes": []
+}

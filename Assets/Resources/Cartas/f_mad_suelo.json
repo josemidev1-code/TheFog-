@@ -1,0 +1,54 @@
+{
+  "id": "f_mad_suelo",
+  "tipo": "casa",
+  "titulo": "Golpes bajo el suelo",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "madrugada"
+  ],
+  "dias": [
+    3,
+    4,
+    5
+  ],
+  "condiciones": [
+    "rasgo:vela==d1&dia==1|rasgo:vela==d12&dia==1|rasgo:vela==d13&dia==1|rasgo:vela==d2&dia==2|rasgo:vela==d12&dia==2|rasgo:vela==d23&dia==2|rasgo:vela==d3&dia==3|rasgo:vela==d23&dia==3|rasgo:vela==d13&dia==3|dia>=4"
+  ],
+  "peso": 4,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Golpes. No en la puerta: abajo, debajo de la torre. Metálicos, espaciados, como alguien que da con un martillo en una tubería muy lejos.\n\nCuento los segundos entre uno y otro: doce.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Bajar a la caseta del generador",
+      "condiciones": [],
+      "efectos": [
+        "medida:exposicion+1",
+        "bandera:bajo_golpes"
+      ],
+      "resultado": "En la caseta los golpes se oyen más. Vienen del suelo de hormigón, de debajo de la placa que nunca he levantado.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Contar hasta que paren",
+      "condiciones": [],
+      "efectos": [
+        "bandera:conto_golpes"
+      ],
+      "resultado": "Paran a los doce minutos. Justo a los doce.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Golpes metálicos lejanos, cada doce segundos.",
+  "ambiente": "Oscuro; el suelo.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_mad_suelo. «Doce minutos»: eco de p_torre sin dar la pieza",
+  "variantes": []
+}

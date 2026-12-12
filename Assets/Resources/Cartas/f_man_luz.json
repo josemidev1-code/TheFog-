@@ -1,0 +1,50 @@
+{
+  "id": "f_man_luz",
+  "tipo": "exterior",
+  "titulo": "Sin niebla",
+  "tipoDecision": "identidad",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [
+    "niebla<=2"
+  ],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "El lunes amanece sin niebla. Por primera vez desde el miércoles se ve todo: el valle, Valdara, la carretera, la mina.\n\nSe ve tan claro que da miedo, como una habitación cuando encienden la luz de golpe.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Subir a la torre a mirarlo todo",
+      "condiciones": [],
+      "efectos": [
+        "medida:animo+1",
+        "bandera:vio_valle_limpio"
+      ],
+      "resultado": "Con los prismáticos: el pueblo, quieto. Ni humo. En la boca de la mina, gente pequeña, en fila, entrando.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Quedarme dentro",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Por la ventana entra un sol que no calienta.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Pájaros. Por primera vez en días.",
+  "ambiente": "El valle limpio, frío, brillante.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · end · f_man_luz",
+  "variantes": []
+}

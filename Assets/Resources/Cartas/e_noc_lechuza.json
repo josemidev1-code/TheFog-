@@ -1,0 +1,57 @@
+{
+  "id": "e_noc_lechuza",
+  "tipo": "exterior",
+  "titulo": "La lechuza",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "noche"
+  ],
+  "dias": [
+    1,
+    2
+  ],
+  "condiciones": [],
+  "peso": 5,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Encima del tejado, un chillido largo, áspero. Una lechuza. Otro, más cerca de la chimenea.\n\nDe crío me dijeron que cuando una lechuza chilla encima de una casa es que alguien dentro se va a morir.",
+  "matices": [
+    {
+      "condiciones": [
+        "dentro:alguien>=1"
+      ],
+      "texto": "Alguien en el cuartel se da la vuelta en el catre y dice, en sueños o no: «Lechuza.» Nada más."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "Salir con la linterna a espantarla",
+      "condiciones": [
+        "recurso:pilas>=1"
+      ],
+      "efectos": [
+        "recurso:pilas-1"
+      ],
+      "resultado": "La veo un segundo, blanca, enorme, en el canalón. Se va sin ruido. Las alas no hacen ningún ruido.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Quedarme dentro",
+      "condiciones": [],
+      "efectos": [],
+      "resultado": "Chilla dos veces más. Luego, se va o se calla.",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 0,
+  "sonido": "Chillido de lechuza en el tejado.",
+  "ambiente": "Techo de troncos; la oscuridad arriba.",
+  "alucinacion": false,
+  "nota": "EVENTOS_3.md · early · e_noc_lechuza",
+  "variantes": []
+}
