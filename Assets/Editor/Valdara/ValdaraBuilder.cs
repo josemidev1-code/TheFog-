@@ -137,6 +137,7 @@ namespace TheFog.EditorTools.Valdara
             Bar(pueblo.transform, Grupo(vida, "Bar"));
             Vehiculos(Grupo(vida, "Vehiculos aparcados"));
             ZonaAcordonada(Grupo(vida, "Zona acordonada"));
+            Ambiente(pueblo.transform);   // monte, paseo, hierba, corrales (ValdaraBuilder.Ambiente.cs)
             faltan.Add("ropa tendida (no hay modelo de tendedero ni de ropa en el proyecto)");
             faltan.Add("bicicleta tirada en la calle (no hay modelo)");
             var puertas = Puertas(pueblo.transform);
@@ -173,7 +174,7 @@ namespace TheFog.EditorTools.Valdara
         static void CopiarDeTorre(Scene dst)
         {
             var src = EditorSceneManager.OpenScene(TorrePath, OpenSceneMode.Additive);
-            foreach (var name in new[] { "TERRENO", "AMBIENTE", "Daniel", "SISTEMAS" })
+            foreach (var name in new[] { "TERRENO", "AMBIENTE", "Daniel", "SISTEMAS", "ENTORNO TRIPO" })   // ENTORNO TRIPO: el monte y los postes que se ven desde la torre
             {
                 var go = src.GetRootGameObjects().FirstOrDefault(g => g.name == name);
                 if (go == null) { Debug.LogWarning("[Valdara] TorreDaniel no tiene " + name); continue; }

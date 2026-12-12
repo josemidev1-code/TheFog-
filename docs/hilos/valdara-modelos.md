@@ -26,6 +26,50 @@ un banco, una papelera, una farola y la «carretera corregida».
 5. **Pisos al final de la calle, sobre la tierra:** ahora van en el tramo empedrado. Empiezan dos casas después de la
    casa reservada de la fila, hacia el fondo, sin llegar al final de la calle.
 
+### Tercera tanda (12/12, tarde): ambientación del pueblo y lo que quedaba de la segunda prueba
+Segunda prueba en el PC (fda87b8): la carretera, las farolas de la plaza, la farola de los pisos y el empedrado,
+bien. Seguían saliendo pocas casas (7 y los 2 bloques), y el bordillo de la carretera hacía escalón. Jose pidió además
+ambientar el pueblo: árboles, fuentes, parques, carreteras, bosque, vegetación, iglesia, cuartel y ayuntamiento.
+**Escrito, sin compilar ni probar.**
+- **Más casas:** ya no se reserva la primera casa de cada fila, solo las cuatro que usa el guion (vecino,
+  dispensario, radio y tele), y se cambian todas las demás habitadas (`ParteDeCasasTripo = 1`). Las abandonadas se
+  quedan de piezas, con sus tablas.
+- **Carretera:** se aplasta en alto al 35 %, así que el bordillo pasa de 30 a 10 cm, y el asfalto queda a ras (1,5 cm).
+- **Cuartel viejo de la Guardia Civil** (plano, 19): las primeras casas de la calle de abajo, lado oeste, pasan a ser
+  una casa grande de Tripo, con el todoterreno delante. No es llamable (está cerrado desde 1980). Le falta el letrero.
+- **Monte alrededor del pueblo** (`ValdaraBuilder.Ambiente.cs`), con el kit del bosque:
+  - Pinos y árboles de hoja en manchas, más secos hacia el sur (la mina). No hay nada a menos de 7 m de las casas,
+    es claro hasta 25 m y espeso más allá, hasta 115 m de la plaza. Nada en caminos ni en la carretera.
+  - Rocas, troncos caídos, tocones, arbustos y una orla de hierba.
+  - Se copia además de TorreDaniel el «ENTORNO TRIPO» (encinas, pinos y postes de luz del camino): es el mismo monte
+    que se ve desde la torre.
+- **Paseo de árboles** a los dos lados de la carretera de entrada (casi todos sin hoja: es noviembre) y **el nogal**
+  donde aparca Daniel. Como no hay modelo de nogal, va un árbol del kit.
+- **Hierba en el pueblo:** malas hierbas al pie de las fachadas, y hierba seca, ortigas y arbustos en los patios y
+  solares de detrás de las casas.
+- **Corrales** con la valla de Josemi: dos detrás de la calle de abajo (plano, 21) y el del abuelo (plano, 16), con
+  leña, bidón, hierba y, en el del abuelo, el gallinero.
+- La iglesia, el ayuntamiento, el bar y la fuente ya los levanta PuebloBuilder con piezas. No hay modelos para
+  cambiarlos (ver la lista).
+
+**Modelos que faltan** (no se ha puesto nada en su lugar; salen también en la consola, en «faltan»):
+| Qué | Tamaño | Para qué |
+|---|---|---|
+| Lavadero cubierto | 8 × 4 m, tejadillo y dos pilas de piedra | Calle de la Fuente (plano, 18) |
+| Surtidor de manivela y caseta | 1,8 m; 3 × 2,5 m | Gasolinera (plano, 1) |
+| Poste de parada con horario de chapa y banco de piedra | 2,4 m; 1,6 m | Parada del coche de línea (plano, 2) |
+| Cabina de Telefónica de los 80 | 1 × 1 × 2,3 m | Calle Mayor (plano, 15) |
+| Jaulas de conejos | 1 × 0,6 × 0,8 m | Corral del abuelo |
+| Letrero «CASA CUARTEL / TODO POR LA PATRIA» | 2,5 × 0,6 m | Cuartel viejo |
+| Nogal | 12 m, copa ancha | Donde aparca Daniel |
+| Chopos o álamos | 15–20 m | Río y entrada |
+| Iglesia, ayuntamiento y bar como modelos | — | Hoy son de piezas (PuebloBuilder) |
+
+**Qué mirar en Unity (tercera tanda):** cuántas casas salen («Puesto:» en la consola), que el monte no tape caminos,
+la carretera ni la furgoneta, que no haya hierba dentro de las casas ni en mitad de la calle, que los corrales no
+pisen casas, el cuartel en la calle de abajo y el rendimiento (unos 500 árboles más, con LOD que los quita de lejos).
+El terreno de Valdara sigue con la textura de tierra de TorreDaniel: es un asset compartido y no se ha tocado.
+
 ## Estado de la primera tanda (antes de la prueba)
 - **Modelos preparados (comprobado aquí):** se prepararon con Blender (bpy 5.3) en la nube. Se renderizaron antes y
   después para comprobar la forma, el tamaño y el color.
@@ -130,7 +174,7 @@ TorreDaniel y el bosque no cambian.
 - La farola de Tripo es de forja, como la de Josemi. Sigue faltando la farola de sodio de los 80.
 
 ## Archivos
-- Nuevos: `Assets/Editor/Valdara/ValdaraBuilder.Tripo.cs`, `Assets/Models/Retro/Tripo/Valdara/**` (19 modelos),
+- Nuevos: `Assets/Editor/Valdara/ValdaraBuilder.Tripo.cs`, `Assets/Editor/Valdara/ValdaraBuilder.Ambiente.cs`, `Assets/Models/Retro/Tripo/Valdara/**` (19 modelos),
   `Assets/Models/Retro/Valdara/carretera/carretera_corregida.glb`, `tools/valdara_preparar.py`,
   `tools/valdara_texturas.py`, `tools/valdara_preparar_tanda.sh`, este informe.
 - Cambiados: `Assets/Editor/Valdara/ValdaraBuilder.cs` (`partial`, la llamada, `Modelo()` conserva el giro y la escala

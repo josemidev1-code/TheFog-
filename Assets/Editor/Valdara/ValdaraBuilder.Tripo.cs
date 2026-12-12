@@ -11,12 +11,12 @@ namespace TheFog.EditorTools.Valdara
     /// (tamaño real, fondo ensanchado en las casas «planas», la grande aligerada de 5 M a 24.000 triángulos y el color
     /// llevado a la paleta). Están en Assets/Models/Retro/Tripo/Valdara/.
     ///
-    /// - Casas: en cada fila de PuebloBuilder, unas tres de cada cuatro casas de piezas se cambian por un modelo de
+    /// - Casas: en cada fila de PuebloBuilder, todas las casas de piezas habitadas se cambian por un modelo de
     ///   ancho parecido (escala 0,85–1,2) o, si el hueco es ancho, por dos modelos adosados. La raíz «Casa N» se queda
     ///   (mismo nombre, sitio y giro), así que siguen funcionando la puerta llamable y su id. La puerta del modelo está
     ///   pintada en la textura: se le pone una «Puerta» sin malla (solo colisión) en el sitio de la puerta pintada. No se
-    ///   tocan las abandonadas (humedad) ni la primera casa habitada de cada fila: ahí están el vecino, el dispensario, la
-    ///   casa de la radio y la de la tele, que necesitan una hoja de puerta de verdad.
+    ///   tocan las abandonadas (tablas en las ventanas, humedad) ni las cuatro casas del guion (vecino, dispensario, radio y
+    ///   tele), que necesitan una hoja de puerta de verdad.
     /// - Pisos: dos bloques en la calle Mayor, uno a cada lado, en el tramo empedrado, como viviendas de la Compañía
     ///   (PROPUESTA sin canon: el lore no habla de pisos; si Josemi no los quiere, poner PisosActivos = false).
     /// - Coches de época, bancos y papeleras de la plaza, farolas de calle (apagadas: hay apagón; nunca delante de una puerta) y la carretera sobre el camino de entrada.
@@ -29,8 +29,8 @@ namespace TheFog.EditorTools.Valdara
 
         /// <summary>Con false no se ponen los dos bloques de pisos (son propuesta, no canon).</summary>
         public const bool PisosActivos = true;
-        /// <summary>Proporción de casas de piezas (no reservadas) que pasan a ser un modelo de Tripo.</summary>
-        const float ParteDeCasasTripo = 0.75f;
+        /// <summary>Proporción de casas de piezas (no reservadas ni abandonadas) que pasan a ser un modelo de Tripo (prueba del 12/12: con 0,6 y 0,75 salían 6–7 casas).</summary>
+        const float ParteDeCasasTripo = 1f;
         /// <summary>
         /// Giro del modelo dentro de la raíz de la casa. La raíz mira con la fachada hacia -Z local; los modelos se
         /// exportan con la fachada hacia +Z (glTF), así que van girados 180°. Si en Play las casas dan la espalda a la
@@ -66,6 +66,7 @@ namespace TheFog.EditorTools.Valdara
                 Pisos(pueblo, "Calles/Calle este, sur", "pisos_portal");
                 Pisos(pueblo, "Calles/Calle este, norte", "pisos_balcones");
             }
+            Cuartel(pueblo);
             CasasDeTripo(pueblo);
             Coches(Grupo(vida, "Coches de epoca"));
             Plaza(Grupo(vida, "Bancos y papeleras"));
@@ -78,6 +79,8 @@ namespace TheFog.EditorTools.Valdara
         // ------------------------------------------------------------------ Casas
 
         static Dictionary<string, float> anchosTripo;
+        /// <summary>Filas donde la primera casa habitada la usa el guion (PrimeraCasa en Puertas y CasaDeLaTele).</summary>
+        static readonly string[] FilasConCasaDeGuion = { "Calle norte, oeste", "Plaza este norte", "Calle oeste, sur", "Calle este, sur" };
 
         /// <summary>Ancho de fachada de cada modelo, medido una vez (los que no están en el proyecto se apuntan y no se usan).</summary>
         static Dictionary<string, float> AnchosTripo()
@@ -114,9 +117,12 @@ namespace TheFog.EditorTools.Valdara
 
             foreach (var fila in pueblo.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("Calle ") || t.name.StartsWith("Plaza ")).ToList())
             {
+                // Solo se reserva la casa con papel en el guion en las cuatro filas que lo tienen (vecino, dispensario,
+                // radio y tele): son la primera habitada de su fila. En las demás filas se cambian todas.
                 Transform reservada = null;
-                foreach (Transform c in fila)
-                    if (c.name.StartsWith("Casa ") && !c.name.Contains("abandonada") && c.Find("Puerta") != null) { reservada = c; break; }
+                if (FilasConCasaDeGuion.Contains(fila.name))
+                    foreach (Transform c in fila)
+                        if (c.name.StartsWith("Casa ") && !c.name.Contains("abandonada") && c.Find("Puerta") != null) { reservada = c; break; }
                 foreach (var casa in fila.Cast<Transform>().ToList())
                 {
                     if (!casa.name.StartsWith("Casa ") || casa == reservada || casa.name.Contains("(pisos)") || casa.name.Contains("abandonada")) continue;   // las abandonadas se quedan: las usa la humedad
@@ -278,6 +284,47 @@ namespace TheFog.EditorTools.Valdara
                 puestos.Add("bloque de pisos " + nombre + " en " + fila + " (propuesta)");
         }
 
+        // ------------------------------------------------------------------ Cuartel viejo
+
+        /// <summary>
+        /// El cuartel viejo de la Guardia Civil (plano, 19; «cerrado en 1980»): las primeras casas de la calle de abajo,
+        /// lado oeste, según se baja de la plaza, pasan a ser una casa grande de Tripo (la de los tejadillos, o la del
+        /// anexo si no cabe). La raíz se llama «Cuartel viejo de la Guardia Civil»: no empieza por «Casa », así que su
+        /// puerta no se puede llamar (está cerrado). Falta el letrero: se apunta en «faltan».
+        /// </summary>
+        static void Cuartel(Transform pueblo)
+        {
+            var f = pueblo.Find("Calles/Calle sur, oeste");
+            var anchos = AnchosTripo();
+            if (f == null || anchos.Count == 0) return;
+            var plaza = new Vector3(EntornoLayout.Plaza.x, 0f, EntornoLayout.Plaza.y);
+            var hijos = f.Cast<Transform>().OrderBy(c => Vector3.Distance(new Vector3(c.position.x, 0f, c.position.z), plaza)).ToList();
+            var eje = f.childCount > 0 ? f.GetChild(0).right : Vector3.right;
+            var tomadas = new List<Transform>();
+            float desde = float.MaxValue, hasta = float.MinValue;
+            foreach (var c in hijos)
+            {
+                var b = LimitesMundo(c.gameObject);
+                float p0 = Vector3.Dot(b.min, eje), p1 = Vector3.Dot(b.max, eje);
+                tomadas.Add(c);
+                desde = Mathf.Min(desde, Mathf.Min(p0, p1)); hasta = Mathf.Max(hasta, Mathf.Max(p0, p1));
+                if (hasta - desde >= 10.5f) break;
+            }
+            float hueco = hasta - desde - 0.7f;   // sin el vuelo del tejado
+            var modelo = new[] { "casa_tejadillos", "casa_anexo", "casa_piedra_grande" }
+                .Where(m => anchos.ContainsKey(m)).OrderBy(m => Mathf.Abs(hueco / anchos[m] - 1f)).FirstOrDefault();
+            if (modelo == null || tomadas.Count == 0) return;
+            float escala = Mathf.Clamp(hueco / anchos[modelo], 0.8f, 1.2f);
+            var raiz = tomadas[0];
+            var centro = raiz.position + eje * ((desde + hasta) / 2f - Vector3.Dot(raiz.position, eje));
+            foreach (var c in tomadas.Skip(1)) UnityEngine.Object.DestroyImmediate(c.gameObject);
+            raiz.position = new Vector3(centro.x, raiz.position.y, centro.z);
+            raiz.name = "Cuartel viejo de la Guardia Civil";
+            var puerta = CasasTripo.FirstOrDefault(m => m.nombre == modelo).puerta;
+            if (CambiarPorModelos(raiz, new List<CasaTripo> { new CasaTripo(modelo, puerta) }, escala))
+                puestos.Add("cuartel viejo de la Guardia Civil (" + modelo + ") en la calle de abajo");
+        }
+
         // ------------------------------------------------------------------ Coches, bancos, farolas
 
         static void Coches(Transform g)
@@ -384,8 +431,12 @@ namespace TheFog.EditorTools.Valdara
         const string RutaCarretera = "Assets/Models/Retro/Valdara/carretera/carretera_corregida.glb";   // de Jose, ya en metros (no es de Tripo)
         /// <summary>Largo útil de cada tramo: el modelo mide 24 m; se solapan 1,5 m para que no se vea la junta en las curvas.</summary>
         const float PasoCarretera = 22.5f;
-        /// <summary>Altura del asfalto sobre la base del modelo (base a 0; asfalto a 0,15 m; bordillos a 0,30 m).</summary>
-        const float AsfaltoSobreBase = 0.15f;
+        /// <summary>
+        /// El modelo tiene la base a 0, el asfalto a 0,15 m y bordillo y arcén a 0,30 m: sobre el terreno hacía un escalón
+        /// de 30 cm (prueba del 12/12). Se aplasta en alto a un 35 % (bordillo de 10 cm) y el asfalto queda a ras.
+        /// </summary>
+        const float AplastarCarretera = 0.35f;
+        const float AsfaltoSobreBase = 0.15f * AplastarCarretera;
 
         /// <summary>
         /// La carretera por la que llega la furgoneta: sigue el camino de tierra que entra en la calle Real
@@ -413,12 +464,13 @@ namespace TheFog.EditorTools.Valdara
                 float per = Mathf.Atan2(Suelo(c + lado * 4.2f).y - Suelo(c - lado * 4.2f).y, 8.4f) * Mathf.Rad2Deg;
                 var t = Modelo(RutaCarretera, g, "Carretera " + (i + 1), Suelo(c), 0f, 0f, false);
                 if (t == null) continue;
+                t.transform.localScale = Vector3.Scale(t.transform.localScale, new Vector3(1f, AplastarCarretera, 1f));
                 // El modelo es largo en su X: Y(-90) lleva su X hacia +Z (el rumbo), X(-pend) la sube con la cuesta y
                 // Z(per) levanta el borde derecho si el terreno sube por ese lado.
                 t.transform.rotation = Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(-pend, 0f, per) * Quaternion.Euler(0f, -90f, 0f) * t.transform.rotation;
                 Physics.SyncTransforms();
-                // Base del modelo en el plano del tramo; se sube lo que haga falta para que el asfalto quede 3 cm por encima
-                // del terreno en 15 puntos (5 a lo largo × 3 a lo ancho).
+                // Base del modelo en el plano del tramo; se sube lo que haga falta para que el asfalto quede por encima
+                // del terreno en 15 puntos (5 a lo largo × 3 a lo ancho), 1,5 cm por encima.
                 var arriba = t.transform.up; var origen = t.transform.position;
                 float subir = float.MinValue;
                 for (int u = 0; u <= 4; u++)
@@ -428,7 +480,7 @@ namespace TheFog.EditorTools.Valdara
                         var enPlano = new Vector3(q.x, 0f, q.y);
                         // Altura del plano de la base en ese punto (plano que pasa por origen con normal «arriba»).
                         float yPlano = origen.y - (arriba.x * (enPlano.x - origen.x) + arriba.z * (enPlano.z - origen.z)) / Mathf.Max(arriba.y, 0.2f);
-                        subir = Mathf.Max(subir, Suelo(q).y + 0.03f - (yPlano + AsfaltoSobreBase));
+                        subir = Mathf.Max(subir, Suelo(q).y + 0.015f - (yPlano + AsfaltoSobreBase));
                     }
                 t.transform.position += Vector3.up * subir;
                 foreach (var mf in t.GetComponentsInChildren<MeshFilter>())
