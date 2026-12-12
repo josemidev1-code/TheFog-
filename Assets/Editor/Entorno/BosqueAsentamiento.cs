@@ -1278,11 +1278,23 @@ namespace TheFog.EditorTools.Entorno
             if (go == null) return null;
             if (go.GetComponentInChildren<Collider>() == null)
             {
-                var b = Limites(go);
                 var c = go.AddComponent<BoxCollider>();
-                c.center = go.transform.InverseTransformPoint(b.center);
-                Vector3 s = go.transform.InverseTransformVector(b.size);
-                c.size = new Vector3(Mathf.Max(0.22f, Mathf.Abs(s.x)), Mathf.Max(0.22f, Mathf.Abs(s.y)), Mathf.Max(0.22f, Mathf.Abs(s.z)));
+                if (go.GetComponentInChildren<MeshFilter>() != null)
+                {
+                    // La caja se mide en los ejes del propio objeto. Antes se tomaba la caja del mundo y se giraba su
+                    // tamaño: con la casa girada (217°) salía una losa atravesada (la de la ventana del salón se metía
+                    // 2 m en el cuarto y Daniel tropezaba con ella; comprobación en Unity del 9/12/2026).
+                    Bounds bl = LimitesEn(go.transform, go);
+                    c.center = bl.center;
+                    c.size = new Vector3(Mathf.Max(0.22f, bl.size.x), Mathf.Max(0.22f, bl.size.y), Mathf.Max(0.22f, bl.size.z));
+                }
+                else
+                {   // modelo ausente: un punto de 0,3 m (Limites)
+                    var b = Limites(go);
+                    c.center = go.transform.InverseTransformPoint(b.center);
+                    Vector3 s = go.transform.InverseTransformVector(b.size);
+                    c.size = new Vector3(Mathf.Max(0.22f, Mathf.Abs(s.x)), Mathf.Max(0.22f, Mathf.Abs(s.y)), Mathf.Max(0.22f, Mathf.Abs(s.z)));
+                }
             }
             var u = go.AddComponent<T>();
             u.rotulo = rotulo;

@@ -192,11 +192,15 @@ namespace TheFog.EditorTools.Entorno
             Dentro(EdifDir + "Prop_tray.fbx", dentro, casa, new Vector3(1.42f, SueloCasa, -3.65f), 0f, false);   // el cubo, en el rincón
             // La escoba, en el hueco entre la cocina de gas y el tabique.
             Pieza(Psx("broom"), dentro, casa, new Vector2(-2.40f, -3.70f), 30f, 1.4f, "Escoba");
-            Pieza(Psx("trashBin"), dentro, casa, new Vector2(-1.62f, -1.34f), 90f, 0.5f, "Cubo de basura");
+            // El cubo de basura, contra el tabique mayor, entre la nevera y la cocina de gas (bajo el calendario). Estaba
+            // en (-1,62, -1,34), delante de la puerta de la nevera (comprobación en Unity del 9/12/2026).
+            Pieza(Psx("trashBin"), dentro, casa, new Vector2(-2.42f, -2.72f), 90f, 0.5f, "Cubo de basura");
 
-            // La nevera, contra el tabique mayor, al lado del murete: mira a la cocina. Se abre, con comida dentro.
+            // La nevera, contra el tabique mayor, a medio metro del murete: mira a la cocina. Se abre, con comida dentro.
             // (Lo guardado solo se pone si el modelo está: del pack PSX se han traído unos pocos.)
-            const float xn = PlantaCasa.XTabique + 0.425f, zn = -1.62f;
+            // La puerta tiene la bisagra del lado del murete y abierta sobresale 0,56 m hacia él: con la nevera pegada
+            // al murete (z = -1,62) la puerta abierta lo atravesaba. En -2,10 la puerta abierta se queda a un palmo.
+            const float xn = PlantaCasa.XTabique + 0.425f, zn = -2.10f;
             var nevera = SeAbrePsx("fridge", dentro, casa, new Vector2(xn, zn), 90f, 1.6f, "Nevera", BosqueGuion.RotNeveraAbrir, BosqueGuion.RotNeveraCerrar);
             Guardado(nevera, Psx("milkCarton"), casa, new Vector3(xn - 0.04f, SueloCasa + 0.47f, zn - 0.17f), 110f, 0.8f);
             Guardado(nevera, Psx("bottle2"), casa, new Vector3(xn - 0.08f, SueloCasa + 0.47f, zn + 0.03f), 90f, 0.8f);
