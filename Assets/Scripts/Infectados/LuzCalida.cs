@@ -73,7 +73,7 @@ namespace TheFog.Infectados
         /// <summary>¿Hay alguna luz encendida (cálida o fría) que alumbre este punto? Para la «oscuridad total».</summary>
         public static bool AlgunaLuzEn(Vector3 p)
         {
-            foreach (var l in UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
+            foreach (var l in UnityEngine.Object.FindObjectsByType<Light>())
             {
                 if (l == null || !l.enabled || !l.gameObject.activeInHierarchy || l.intensity <= 0.05f) continue;
                 if (l.type == LightType.Directional) continue;   // la luna no alumbra dentro
@@ -88,7 +88,7 @@ namespace TheFog.Infectados
             refresco = Time.unscaledTime;
             var l = new List<Light>();
             Transform daniel = Camera.main != null ? Camera.main.transform.root : null;
-            foreach (var x in UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
+            foreach (var x in UnityEngine.Object.FindObjectsByType<Light>())
             {
                 if (x == null || (x.type != LightType.Point && x.type != LightType.Spot)) continue;
                 if (daniel != null && x.transform.IsChildOf(daniel)) continue;   // la linterna de Daniel no frena

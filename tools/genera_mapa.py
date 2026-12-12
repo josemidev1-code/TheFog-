@@ -21,27 +21,31 @@ CAMINO = (0x4A, 0x42, 0x31, 255)
 
 SENDEROS = [
     [(0, -150), (-12, -110), (10, -70), (-5, -30), (0, 0), (25, 35), (62, 62), (70, 105), (40, 150)],
-    [(0, 0), (-45, 10), (-90, -5)],
+    [(0, 0), (-15, 9), (-33, -5), (-48, 3)],                # sendero de la torre (hilo sendero, 9/12/2026)
 ]
-POSTES = [(-9.52, -1.37), (-30.02, 3.19), (-48.58, 5.22), (-68.50, -1.42), (-88.42, -8.06)]
-CLAROS = [(3, -3, 17), (-96, -6, 17), (62, 62, 8)]          # x, z, radio
+POSTES = []                                                 # ya no hay postes con luz en el sendero (Josemi, 9/12/2026)
+# La linea del Collado: tendido viejo, sin servicio, fuera del sendero (MundoBosque.LineaDelCollado). Del cuartel al monte.
+LINEA = [(-9.5, -1.4), (-27.5, -15.5), (-46, -20.5), (-68, -14), (-88.6, -7.9), (-109.2, -1.8)]
+CLAROS = [(3, -3, 17), (-54, 1.5, 12), (62, 62, 8)]         # x, z, radio
 CASA_UV = (136, 108)
-TORRE_UV = (25, 108)
+TORRE_UV = (67, 100)                                        # la torre, en (-58, 0)
 
 # Huecos sin arbolado para que se lean los rotulos que el juego pinta encima (u0, v0, u1, v1), en px del plano.
 # Tienen que corresponder con las posiciones de BosqueInterfaz (tabla de la seccion 6).
 CALVAS = [
     (140, 110, 190, 118),   # CASA DEL GUARDA
-    (4, 130, 52, 138),      # TORRE DE CONTROL
-    (104, 86, 121, 93),     # CRUCE
-    (40, 76, 96, 84),       # SENDERO DEL TENDIDO
+    (2, 90, 52, 98),        # TORRE DE CONTROL (a la izquierda de la torre: debajo pasa la linea del Collado)
+    (112, 79, 130, 87),     # CRUCE
+    (40, 70, 98, 78),       # SENDERO DE LA TORRE
     (148, 22, 186, 30),     # LA CARBONERA
-    (4, 72, 34, 80),        # LAS PENAS
+    (20, 80, 50, 88),       # LAS PENAS
+    (2, 114, 57, 122),      # LINEA DEL COLLADO
+    (2, 121, 42, 129),      # sin servicio
     (130, 188, 186, 196),   # VALDARA (sur) 4 km
     (126, 3, 190, 17),      # PISTA DE LA MINA (norte) / CORTADA
     (138, 15, 192, 22),     # explosion. no subir
-    (14, 93, 34, 100),      # sin luz
-    (56, 106, 100, 113),    # luces: funcionan
+    (58, 126, 82, 133),     # sin luz
+    (58, 133, 104, 140),    # luz: ha vuelto
     (137, 169, 194, 186),   # Valdara: sin luz, sin telefono
 ]
 
@@ -79,6 +83,12 @@ def en_claro(px, py, margen=0.0):
         if math.hypot(px - c[0], py - c[1]) < r + margen:
             return True
     return False
+
+
+def a_linea(px, py):
+    """Distancia, en px del plano, a la linea del Collado."""
+    pts = [uv(*p) for p in LINEA]
+    return min(dist_segmento(px, py, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1])[0] for i in range(len(pts) - 1))
 
 
 def en_calva(px, py):
@@ -120,12 +130,13 @@ def plano():
     # Distancias al sendero (una vez).
     ds = [[a_sendero(x + 0.5, y + 0.5) for x in range(200)] for y in range(200)]
 
-    # Penas: manchas irregulares a 18-21 px de la torre, dejando libre el lado este (por donde llega el sendero).
+    # Penas: manchas irregulares a 13-16 px del centro del claro de la torre, dejando libre el lado este (por donde
+    # llega el sendero).
     penas = []
-    cx, cy = 29, 106
-    for k in range(13):
-        ang = math.radians(55 + k * 250.0 / 12.0)          # de 55 a 305 grados: todo menos el este
-        r = 18 + rnd.random() * 3
+    cx, cy = uv(CLAROS[1][0], CLAROS[1][1])
+    for k in range(11):
+        ang = math.radians(55 + k * 250.0 / 10.0)          # de 55 a 305 grados: todo menos el este
+        r = CLAROS[1][2] + 1 + rnd.random() * 3
         penas.append((cx + math.cos(ang) * r, cy - math.sin(ang) * r, 1.6 + rnd.random() * 1.4))
 
     def en_pena(x, y, margen=0.0):
@@ -144,6 +155,8 @@ def plano():
             if not (3 <= x < 197 and 5 <= y < 197):
                 continue
             if en_claro(x, y, 2.0) or ds[y][x][0] < 5.0 or en_calva(x, y) or en_pena(x, y, 3.0):
+                continue
+            if a_linea(x, y) < 3.0:                          # la calle del tendido
                 continue
             if 4 <= x <= 40 and 180 <= y <= 196:            # sitio de la barra de escala
                 continue
@@ -187,15 +200,15 @@ def plano():
 
     d = ImageDraw.Draw(im)
 
-    # Tendido: linea fina de puntos casa -> postes -> torre, con una crucecita en cada poste.
-    puntos = [CASA_UV] + [uv(*p) for p in POSTES] + [TORRE_UV]
+    # Linea del Collado: linea fina de puntos de poste a poste, con una crucecita en cada poste. No toca el sendero.
+    puntos = [uv(*p) for p in LINEA]
     for i in range(len(puntos) - 1):
         (ax, ay), (bx, by) = puntos[i], puntos[i + 1]
         n = int(math.hypot(bx - ax, by - ay))
         for k in range(0, n + 1, 2):
             t = k / float(max(1, n))
             px[int(round(ax + (bx - ax) * t)), int(round(ay + (by - ay) * t))] = TINTA
-    for p in POSTES:
+    for p in LINEA:
         qx, qy = [int(round(c)) for c in uv(*p)]
         for k in (-1, 0, 1):
             px[qx + k, qy] = TINTA
@@ -209,10 +222,11 @@ def plano():
     for (i, j) in [(0, -1), (-1, 0), (1, 0), (0, 1)]:
         px[124 + i, 110 + j] = TINTA
     # Torre: cuadrado de 5 px con aspa.
-    d.rectangle([23, 106, 27, 110], outline=TINTA, fill=PAPEL)
+    tx, ty = TORRE_UV[0] - 2, TORRE_UV[1] - 2
+    d.rectangle([tx, ty, tx + 4, ty + 4], outline=TINTA, fill=PAPEL)
     for k in range(1, 4):
-        px[23 + k, 106 + k] = TINTA
-        px[27 - k, 106 + k] = TINTA
+        px[tx + k, ty + k] = TINTA
+        px[tx + 4 - k, ty + k] = TINTA
 
     # Rosa de los vientos (lineas), con la N arriba; en el margen derecho.
     rx, ry = 181, 144
@@ -245,14 +259,22 @@ def main():
     kit = sys.argv[1] if len(sys.argv) > 1 else KIT_DEFECTO
     previa = sys.argv[2] if len(sys.argv) > 2 else PREVIA_DEFECTO
     ventana = os.path.join(kit, "themes", "fog", "window.png")
-    if not os.path.isfile(ventana):
+    destino = os.path.join(P, "Assets", "Resources", "UI", "mapa.bytes")
+    if os.path.isfile(ventana):
+        mapa = nueve(Image.open(ventana).convert("RGBA"), 5, 18, 5, 5, 210, 223)
+    elif os.path.isfile(destino):
+        # Sin el kit (en la nube no esta): se conserva el marco del mapa que ya hay y solo se rehace el plano.
+        mapa = Image.open(destino).convert("RGBA")
+        if mapa.size != (210, 223):
+            print("El mapa que hay no mide 210x223: hace falta el kit (" + ventana + ")")
+            return 2
+        print("Sin el kit: se reutiliza el marco de " + destino)
+    else:
         print("No encuentro " + ventana)
         return 2
-    mapa = nueve(Image.open(ventana).convert("RGBA"), 5, 18, 5, 5, 210, 223)
     mapa.paste(plano(), (5, 18))
     rojos = sum(1 for y in range(mapa.height) for x in range(mapa.width)
                 if mapa.getpixel((x, y))[0] > 150 and mapa.getpixel((x, y))[1] < 90 and mapa.getpixel((x, y))[2] < 90)
-    destino = os.path.join(P, "Assets", "Resources", "UI", "mapa.bytes")
     os.makedirs(os.path.dirname(destino), exist_ok=True)
     mapa.save(destino, format="PNG", optimize=True)
     os.makedirs(previa, exist_ok=True)

@@ -103,6 +103,64 @@ namespace TheFog.Sonido
         public float volumen = 0.3f;
     }
 
+    // ---------------------------------------------------------------------------------------------------------------------
+    // Hilo música 2 (9/12/2026, Josemi: «música de tensión, de terror y ambiental, para generar tensión y drama»). Sobre las
+    // tres pistas de juego se añaden tres cosas, todas en musica.json y todas opcionales (si falta el archivo, callan):
+    //   · TENSIÓN: un valor de 0 a 1 que sube con la noche, la niebla, los días, el ánimo bajo, estar a oscuras o fuera, un
+    //     visitante en la puerta y un cazador cerca. Mueve unas CAPAS que suenan encima de la pista (un pulso grave, un
+    //     filo agudo): no avisan del susto (callan en el hueco, como toda la música), sostienen lo de después.
+    //   · ZONAS: un lecho musical muy bajo por sitio (cabaña, bosque, torre, pueblo, mina), con fundido al cambiar.
+    //   · ACENTOS: notas sueltas DESPUÉS de un momento fuerte (los golpes en la puerta, la figura en la pista), nunca antes
+    //     y nunca altas (CALIDAD.md: «la música no avisa», «nunca un susto con volumen alto»). Empujan la tensión un rato.
+    // ---------------------------------------------------------------------------------------------------------------------
+
+    /// <summary>Una capa de tensión (musica.json → capas): un bucle que entra cuando la tensión pasa de «desde».</summary>
+    [Serializable]
+    public class CapaTension
+    {
+        public string id;
+        public string nota;
+        /// <summary>Tensión (0–1) a la que empieza a oírse y a la que llega a su volumen.</summary>
+        public float desde = 0.35f, hasta = 0.8f;
+        /// <summary>Volumen relativo (1 = el general de la música).</summary>
+        public float volumen = 1f;
+    }
+
+    /// <summary>El lecho musical de un sitio (musica.json → zonas). zona: cabana, bosque, torre, pueblo, mina.</summary>
+    [Serializable]
+    public class ZonaMusica
+    {
+        public string zona;
+        public string pista;
+        public string nota;
+        public float volumen = 1f;
+    }
+
+    /// <summary>Un acento (musica.json → acentos): una de sus pistas, una vez, después de un momento fuerte.</summary>
+    [Serializable]
+    public class AcentoMusica
+    {
+        public string id;
+        public string nota;
+        public List<string> pistas = new List<string>();
+        /// <summary>Volumen absoluto (0–1). Nunca alto: el tope está en acentoTope.</summary>
+        public float volumen = 0.2f;
+        /// <summary>Cuánto empuja la tensión al sonar (se va sola en «empujeDura» segundos).</summary>
+        public float empuje = 0.25f;
+        /// <summary>Segundos hasta que este mismo acento puede volver a sonar.</summary>
+        public float enfriamiento = 90f;
+    }
+
+    /// <summary>Qué acento sigue a un hueco del director de silencio, por su motivo (musica.json → trasHueco).</summary>
+    [Serializable]
+    public class AcentoTrasHueco
+    {
+        public string motivo;
+        public string acento;
+        /// <summary>Segundos después del momento (el final de la bajada del hueco) en que suena.</summary>
+        public float demora = 0.8f;
+    }
+
     [Serializable]
     public class ConfigMusica
     {
@@ -187,6 +245,69 @@ namespace TheFog.Sonido
         public TrucoRadio truco = new TrucoRadio();
         public List<ProgramaTele> tele = new List<ProgramaTele>();
 
+        // ---- Hilo música 2: tensión y capas
+        public bool tensionActiva = true;
+        /// <summary>Lo que pone cada cosa en la tensión de ambiente (se suman, con tope en tensionTopeAmbiente).</summary>
+        public float tensionTarde = 0.05f, tensionNoche = 0.18f, tensionMadrugada = 0.25f;
+        /// <summary>Por cada nivel de niebla por encima de 1, y por cada día después del jueves.</summary>
+        public float tensionPorNiebla = 0.05f, tensionPorDia = 0.05f;
+        /// <summary>Con el ánimo en 0, a oscuras (sin corriente) y fuera de casa de noche.</summary>
+        public float tensionAnimoBajo = 0.15f, tensionOscuras = 0.2f, tensionFueraDeNoche = 0.1f;
+        /// <summary>
+        /// El sendero a oscuras (hilo sendero, BosqueJuego.OscuridadDelBosque y ATientas): lo que suma el bosque cerrado
+        /// de noche (por la oscuridad, de 0 a 1) y el mínimo de tensión cuando Daniel anda a tientas, sin ninguna luz.
+        /// </summary>
+        public float tensionBosqueOscuro = 0.2f, tensionATientas = 0.62f;
+        /// <summary>El ambiente solo no pasa de aquí: lo más alto queda para el peligro de verdad.</summary>
+        public float tensionTopeAmbiente = 0.55f;
+        /// <summary>Con alguien en la puerta; y con un cazador cerca, de tensionCazaMin a 1 según el peligro.</summary>
+        public float tensionVisitante = 0.7f, tensionCazaMin = 0.75f;
+        /// <summary>Segundos que tarda en subir entera y en bajar entera (sube deprisa, baja despacio).</summary>
+        public float tensionSube = 5f, tensionBaja = 30f;
+        /// <summary>Segundos que tarda en irse el empujón de un acento.</summary>
+        public float empujeDura = 35f;
+        /// <summary>Volumen de las capas respecto al general de la música.</summary>
+        public float capasVolumen = 1f;
+        public List<CapaTension> capas = new List<CapaTension>();
+
+        // ---- Hilo música 2: zonas
+        public bool zonasActivas = true;
+        public float zonasVolumen = 0.8f;
+        /// <summary>Segundos del fundido entre zonas, y los que hay que llevar en la nueva para que cambie (el umbral de una puerta no cuenta).</summary>
+        public float zonaFundido = 5f, zonaPermanencia = 2.5f;
+        /// <summary>Con la pista del peligro sonando, el lecho de la zona baja a esto.</summary>
+        public float zonaBajoPeligro = 0.5f;
+        public List<ZonaMusica> zonas = new List<ZonaMusica>();
+
+        // ---- Hilo música 2: acentos
+        public bool acentosActivos = true;
+        public float acentosVolumen = 1f;
+        /// <summary>Ningún acento suena por encima de esto, diga lo que diga su volumen.</summary>
+        public float acentoTope = 0.3f;
+        /// <summary>Segundos mínimos entre dos acentos cualesquiera, y factor si suena durante una conversación.</summary>
+        public float acentoSeparacion = 25f, acentoEnConversacion = 0.5f;
+        public List<AcentoMusica> acentos = new List<AcentoMusica>();
+        public List<AcentoTrasHueco> trasHueco = new List<AcentoTrasHueco>();
+
+        public AcentoMusica Acento(string id)
+        {
+            if (acentos != null) foreach (var a in acentos) if (a != null && a.id == id) return a;
+            return null;
+        }
+
+        public ZonaMusica Zona(string zona)
+        {
+            if (zonas != null && !string.IsNullOrEmpty(zona)) foreach (var z in zonas) if (z != null && z.zona == zona) return z;
+            return null;
+        }
+
+        /// <summary>El acento que sigue a un hueco con este motivo (null = ninguno: ese momento se queda en silencio).</summary>
+        public AcentoTrasHueco TrasHueco(string motivo)
+        {
+            if (trasHueco != null && !string.IsNullOrEmpty(motivo)) foreach (var r in trasHueco) if (r != null && r.motivo == motivo) return r;
+            return null;
+        }
+
         public float Compas { get { return Math.Max(1, pulsosPorCompas) * 60f / Math.Max(1f, bpm); } }
 
         public TemaMusica Tema(string id)
@@ -216,6 +337,22 @@ namespace TheFog.Sonido
                                          temaTarde, temaNoche, temaMadrugada, temaPuebloNoche, temaPuerta, temaCaza })
                 if (Tema(m) == null) l.Add("el momento pide «" + m + "», que no está en temas");
             if (radio != null) foreach (var r in radio) if (r == null || string.IsNullOrEmpty(r.pista) || string.IsNullOrEmpty(r.aparato)) l.Add("una regla de radio sin pista o sin aparato");
+            // Hilo música 2
+            if (capas != null) foreach (var c in capas)
+            {
+                if (c == null || string.IsNullOrEmpty(c.id)) l.Add("una capa de tensión sin id");
+                else if (c.hasta <= c.desde) l.Add("la capa «" + c.id + "» tiene «hasta» menor o igual que «desde»");
+            }
+            if (zonas != null) foreach (var z in zonas) if (z == null || string.IsNullOrEmpty(z.zona) || string.IsNullOrEmpty(z.pista)) l.Add("una zona sin nombre o sin pista");
+            if (acentos != null) foreach (var a in acentos)
+            {
+                if (a == null || string.IsNullOrEmpty(a.id)) { l.Add("un acento sin id"); continue; }
+                if (a.pistas == null || a.pistas.Count == 0) l.Add("el acento «" + a.id + "» no tiene pistas");
+                if (a.volumen > acentoTope + 0.0001f) l.Add("el acento «" + a.id + "» pasa del tope (" + a.volumen + " > " + acentoTope + ")");
+            }
+            if (acentoTope > 0.4f) l.Add("acentoTope demasiado alto (" + acentoTope + "): un acento nunca es un susto");
+            if (trasHueco != null) foreach (var r in trasHueco)
+                if (r == null || string.IsNullOrEmpty(r.motivo) || Acento(r.acento) == null) l.Add("una regla de trasHueco sin motivo o con un acento que no existe");
             return l;
         }
     }
@@ -240,6 +377,24 @@ namespace TheFog.Sonido
         public bool hueco;                  // el director de silencio ha pedido el hueco
         public bool inquietante;            // un inquietante cercano acaba de sonar (un pulso)
         public bool apagado;                // negro, muerte, viaje, momento contado
+        // Hilo música 2
+        /// <summary>cabana, bosque, torre, pueblo, mina (vacío = no se sabe: el lecho de zona calla).</summary>
+        public string zona = "";
+        /// <summary>Sin corriente (el apagón): cuenta para la tensión.</summary>
+        public bool oscuras;
+        /// <summary>Lo cerrado y oscuro que está el bosque donde pisa Daniel, de 0 a 1 (BosqueJuego.OscuridadDelBosque).</summary>
+        public float oscuridadBosque;
+        /// <summary>Daniel anda a tientas: en lo oscuro y sin ninguna luz (BosqueJuego.ATientas).</summary>
+        public bool aTientas;
+        /// <summary>Al aire libre (bosque, sendero, calles).</summary>
+        public bool fuera;
+    }
+
+    /// <summary>Hilo música 2: una orden para hacer sonar un acento (una vez, 2D).</summary>
+    public struct OrdenAcento
+    {
+        public string id, pista;
+        public float volumen;
     }
 
     /// <summary>Una orden para quien hace sonar: arranca la pista en esta voz desde este segundo.</summary>
@@ -307,6 +462,27 @@ namespace TheFog.Sonido
         double ultimoT;
         bool empezado;
 
+        // ---- Hilo música 2: tensión, capas, zonas y acentos
+        /// <summary>Archivos que existen de capas, zonas y acentos (id → segundos).</summary>
+        readonly Dictionary<string, float> otros = new Dictionary<string, float>();
+        float tension, empuje, tensionObjetivo;
+        /// <summary>Volumen final (0–1) de cada capa de Config.capas, en su orden. 0 = no hace falta que suene.</summary>
+        public float[] VolCapas { get; private set; }
+        /// <summary>Las dos voces del lecho de zona (fundido cruzado). tema = id de la pista.</summary>
+        public readonly VozMusica[] VocesZona = { new VozMusica(), new VozMusica() };
+        readonly float[] volZona = new float[2];
+        public int ZonaActiva { get; private set; }
+        string zonaCandidata;
+        double zonaDesde = double.NegativeInfinity;
+        bool zonaVista;
+        float fZonaPeligro = 1f;
+        public readonly List<OrdenMusica> OrdenesZona = new List<OrdenMusica>();
+        public readonly List<OrdenAcento> OrdenesAcento = new List<OrdenAcento>();
+        string acentoPendiente;
+        double acentoEn = double.NaN, ultimoAcento = double.NegativeInfinity;
+        readonly Dictionary<string, double> ultimoPorAcento = new Dictionary<string, double>();
+        readonly Dictionary<string, string> ultimaPistaPorAcento = new Dictionary<string, string>();
+
         /// <summary>duracion(id de la pista) = segundos del archivo, o 0 si no existe.</summary>
         public NucleoMusica(ConfigMusica config, int semilla, Func<string, float> duracion)
         {
@@ -319,12 +495,31 @@ namespace TheFog.Sonido
                 float e = Largo(t.id);
                 if (e > 0f) largos[t.id] = e;
             }
+            // Hilo música 2: capas, zonas y acentos que tienen archivo.
+            VolCapas = new float[Config.capas != null ? Config.capas.Count : 0];
+            if (Config.capas != null) foreach (var c in Config.capas) if (c != null) Apuntar(c.id);
+            if (Config.zonas != null) foreach (var z in Config.zonas) if (z != null) Apuntar(z.pista);
+            if (Config.acentos != null) foreach (var a in Config.acentos) if (a != null && a.pistas != null) foreach (string pista in a.pistas) Apuntar(pista);
+        }
+
+        void Apuntar(string id)
+        {
+            if (string.IsNullOrEmpty(id) || otros.ContainsKey(id)) return;
+            float e = Largo(id);
+            if (e > 0f) otros[id] = e;
         }
 
         float Largo(string id) { try { return Math.Max(0f, duracion(id)); } catch (Exception) { return 0f; } }
 
         /// <summary>¿Hay alguna pista de juego con archivo? Si no, el director no hace nada.</summary>
-        public bool HayMusica { get { return Config.activo && largos.Count > 0; } }
+        public bool HayMusica { get { return Config.activo && (largos.Count > 0 || otros.Count > 0); } }
+        /// <summary>Hilo música 2: ¿existe el archivo de esta capa, zona o acento?</summary>
+        public bool ExisteOtro(string id) { return id != null && otros.ContainsKey(id); }
+        public IEnumerable<string> OtrosConArchivo { get { return otros.Keys; } }
+        /// <summary>Hilo música 2: la tensión de ahora, de 0 a 1 (suavizada), y adónde va.</summary>
+        public float Tension { get { return tension; } }
+        public float TensionObjetivo { get { return tensionObjetivo; } }
+        public float Empuje { get { return empuje; } }
         public bool Existe(string tema) { return tema != null && largos.ContainsKey(tema); }
         public IEnumerable<string> TemasConArchivo { get { return largos.Keys; } }
 
@@ -382,6 +577,8 @@ namespace TheFog.Sonido
         public void Actualizar(double t, ContextoMusica c)
         {
             Ordenes.Clear();
+            OrdenesZona.Clear();
+            OrdenesAcento.Clear();
             if (!HayMusica || c == null) return;
             float dt = empezado ? (float)Math.Max(0, Math.Min(0.25, t - ultimoT)) : 0f;
             ultimoT = t;
@@ -474,7 +671,173 @@ namespace TheFog.Sonido
                 voz.corte = corteMomento;
                 voz.eco = ecoMomento;
             }
+
+            // 7–9. Hilo música 2: la tensión con sus capas, el lecho de la zona y los acentos.
+            ActualizarTension(t, c, dt, animo, peligro, factores);
+            ActualizarZona(t, c, dt, dia, factores);
+            ActualizarAcentos(t, c);
         }
+
+        // ================================================================== Hilo música 2: tensión y capas
+
+        void ActualizarTension(double t, ContextoMusica c, float dt, float animo, float peligro, float factores)
+        {
+            var k = Config;
+            if (!k.tensionActiva) { tension = tensionObjetivo = empuje = 0f; for (int i = 0; i < VolCapas.Length; i++) VolCapas[i] = 0f; return; }
+            // El ambiente: lo que hay sin que pase nada. Se suma y tiene tope.
+            float amb = c.fase == "madrugada" ? k.tensionMadrugada : c.fase == "noche" ? k.tensionNoche : c.fase == "tarde" ? k.tensionTarde : 0f;
+            amb += k.tensionPorNiebla * Math.Max(0, c.niebla - 1);
+            amb += k.tensionPorDia * Math.Max(0, c.dia - 1);
+            amb += k.tensionAnimoBajo * (1f - animo);
+            if (c.oscuras) amb += k.tensionOscuras;
+            if (c.fuera && (c.fase == "noche" || c.fase == "madrugada")) amb += k.tensionFueraDeNoche;
+            amb += k.tensionBosqueOscuro * Clamp01(c.oscuridadBosque);
+            float obj = Math.Min(amb, k.tensionTopeAmbiente);
+            // A tientas no es ambiente: no se ve nada. Pasa del tope, como alguien en la puerta, pero menos.
+            if (c.aTientas) obj = Math.Max(obj, k.tensionATientas);
+            // El peligro de verdad: alguien en la puerta, un cazador cerca.
+            if (c.visitante) obj = Math.Max(obj, k.tensionVisitante);
+            if (cazando) obj = Math.Max(obj, Lerp(k.tensionCazaMin, 1f, peligro));
+            // El empujón de un acento se va solo (a los «empujeDura» segundos queda un 5 %).
+            if (empuje > 0f) { empuje *= (float)Math.Exp(-3.0 * dt / Math.Max(1f, k.empujeDura)); if (empuje < 0.005f) empuje = 0f; }
+            obj = Clamp01(obj + empuje);
+            tensionObjetivo = obj;
+            tension = Mover(tension, obj, 1f / Math.Max(0.2f, obj > tension ? k.tensionSube : k.tensionBaja), dt);
+
+            for (int i = 0; i < VolCapas.Length; i++)
+            {
+                var capa = k.capas[i];
+                if (capa == null || !ExisteOtro(capa.id)) { VolCapas[i] = 0f; continue; }
+                float u = Suave((tension - capa.desde) / Math.Max(0.01f, capa.hasta - capa.desde));
+                VolCapas[i] = Clamp01(k.volumenGeneral * k.capasVolumen * capa.volumen * u * factores);
+            }
+        }
+
+        /// <summary>Empuja la tensión (0–1) desde fuera: algo acaba de pasar. Se va sola en «empujeDura» segundos.</summary>
+        public void Empujar(float cuanto)
+        {
+            if (cuanto > 0f) empuje = Clamp01(empuje + cuanto);
+        }
+
+        // ================================================================== Hilo música 2: el lecho de la zona
+
+        void ActualizarZona(double t, ContextoMusica c, float dt, ColorDia dia, float factores)
+        {
+            var k = Config;
+            // Qué lecho pide el sitio (null = ninguno o sin archivo).
+            string quiere = null;
+            float volQuiere = 1f;
+            if (k.zonasActivas)
+            {
+                var z = k.Zona(c.zona);
+                if (z != null && ExisteOtro(z.pista)) { quiere = z.pista; volQuiere = z.volumen; }
+            }
+            // El cambio espera a que el oyente lleve un rato en la zona nueva (cruzar una puerta no lo dispara dos veces).
+            if (!zonaVista || quiere != zonaCandidata) { zonaCandidata = quiere; zonaDesde = t; zonaVista = true; }
+            var activa = VocesZona[ZonaActiva];
+            string suena = activa.objetivoFundido > 0f ? activa.tema : null;
+            if (zonaCandidata != suena && t - zonaDesde >= (suena == null ? Math.Min(1f, k.zonaPermanencia) : k.zonaPermanencia))
+            {
+                float vel = 1f / Math.Max(0.1f, k.zonaFundido);
+                if (activa.tema != null) { activa.objetivoFundido = 0f; activa.velFundido = vel; }
+                if (zonaCandidata != null)
+                {
+                    int nueva = 1 - ZonaActiva;
+                    var v = VocesZona[nueva];
+                    v.tema = zonaCandidata;
+                    v.fundido = 0f; v.objetivoFundido = 1f; v.velFundido = vel;
+                    float largo; otros.TryGetValue(zonaCandidata, out largo);
+                    v.desde = largo > 4f ? (float)(azar.NextDouble() * (largo - 2f)) : 0f;
+                    v.inicio = t;
+                    volZona[nueva] = volQuiere;
+                    ZonaActiva = nueva;
+                    OrdenesZona.Add(new OrdenMusica { voz = nueva, tema = zonaCandidata, desde = v.desde });
+                    Registrar(t, "zona", (c.zona ?? "") + ": " + zonaCandidata);
+                }
+                else Registrar(t, "zona", (string.IsNullOrEmpty(c.zona) ? "sin zona" : c.zona) + ": calla");
+            }
+            // Con la pista del peligro, el lecho se aparta.
+            fZonaPeligro = Mover(fZonaPeligro, Urgente(TemaActual) ? Clamp01(k.zonaBajoPeligro) : 1f, 1f / 4f, dt);
+            for (int i = 0; i < 2; i++)
+            {
+                var v = VocesZona[i];
+                if (v.tema == null) continue;
+                v.fundido = Mover(v.fundido, v.objetivoFundido, v.velFundido, dt);
+                if (v.fundido <= 0.0001f && v.objetivoFundido <= 0f) { v.tema = null; v.volumen = 0f; continue; }
+                float f = (float)Math.Sin(v.fundido * Math.PI * 0.5);
+                v.volumen = Clamp01(k.volumenGeneral * k.zonasVolumen * volZona[i] * dia.volumen * fZonaPeligro * f * factores);
+                v.tono = 1f;
+                v.corte = corteMomento;
+                v.eco = ecoMomento;
+            }
+        }
+
+        /// <summary>El lecho de zona que suena (o entra) ahora; null = ninguno.</summary>
+        public string ZonaSonando { get { var v = VocesZona[ZonaActiva]; return v.objetivoFundido > 0f ? v.tema : null; } }
+        public float TotalZona { get { float s = 0f; foreach (var v in VocesZona) if (v.tema != null) s += v.volumen; return s; } }
+
+        // ================================================================== Hilo música 2: acentos
+
+        /// <summary>
+        /// Pide un acento para dentro de «demora» segundos. Se llama cuando el momento ya ha pasado o está pasando (los golpes,
+        /// la figura): el acento va DESPUÉS, nunca avisa. false si no existe, no tiene archivo, está en su enfriamiento, hay otro
+        /// esperando o sonó uno hace menos de «acentoSeparacion» segundos.
+        /// </summary>
+        public bool PedirAcento(double t, string id, float demora = 0f)
+        {
+            var k = Config;
+            if (!k.activo || !k.acentosActivos) return false;
+            var a = k.Acento(id);
+            if (a == null || PistaDeAcento(a, false) == null) return false;
+            double cuando = t + Math.Max(0f, demora);
+            // El mismo acento pedido otra vez mientras espera (el hueco se alargó): solo se mueve su hora.
+            if (acentoPendiente == id) { acentoEn = cuando; return true; }
+            if (acentoPendiente != null) return false;
+            if (cuando < ultimoAcento + k.acentoSeparacion) { Registrar(t, "acento no", id + ": demasiado pronto tras el anterior"); return false; }
+            double u;
+            if (ultimoPorAcento.TryGetValue(id, out u) && cuando < u + a.enfriamiento) { Registrar(t, "acento no", id + ": en su enfriamiento"); return false; }
+            acentoPendiente = id;
+            acentoEn = cuando;
+            return true;
+        }
+
+        public bool AcentoPendiente { get { return acentoPendiente != null; } }
+
+        string PistaDeAcento(AcentoMusica a, bool elegir)
+        {
+            if (a == null || a.pistas == null) return null;
+            var hay = new List<string>();
+            foreach (string pista in a.pistas) if (ExisteOtro(pista)) hay.Add(pista);
+            if (hay.Count == 0) return null;
+            if (!elegir) return hay[0];
+            // Nunca la misma dos veces seguidas si hay otra.
+            string ultima;
+            if (hay.Count > 1 && ultimaPistaPorAcento.TryGetValue(a.id, out ultima)) hay.Remove(ultima);
+            return hay[azar.Next(0, hay.Count)];
+        }
+
+        void ActualizarAcentos(double t, ContextoMusica c)
+        {
+            if (acentoPendiente == null || t < acentoEn) return;
+            var k = Config;
+            string id = acentoPendiente;
+            acentoPendiente = null; acentoEn = double.NaN;
+            var a = k.Acento(id);
+            if (a == null) return;
+            // Bajo la radio, la tele, un negro o un momento contado, el acento se pierde: no se guarda para luego.
+            if (c.apagado || c.mundo) { Registrar(t, "acento no", id + ": suena algo del mundo o hay negro"); return; }
+            string pista = PistaDeAcento(a, true);
+            if (pista == null) return;
+            float vol = Math.Min(Clamp01(k.acentoTope), a.volumen * k.acentosVolumen) * (c.conversacion ? Clamp01(k.acentoEnConversacion) : 1f);
+            ultimaPistaPorAcento[id] = pista;
+            ultimoAcento = t;
+            ultimoPorAcento[id] = t;
+            Empujar(a.empuje);
+            OrdenesAcento.Add(new OrdenAcento { id = id, pista = pista, volumen = Clamp01(vol) });
+            Registrar(t, "acento", id + " (" + pista + ") a " + vol.ToString("0.00") + ", empuja la tensión +" + a.empuje.ToString("0.00"));
+        }
+
+        static float Suave(float x) { x = Clamp01(x); return x * x * (3f - 2f * x); }
 
         void Arrancar(double t, string tema, float fundido, string que)
         {

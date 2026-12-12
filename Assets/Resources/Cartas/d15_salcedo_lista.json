@@ -1,0 +1,136 @@
+{
+  "id": "d15_salcedo_lista",
+  "tipo": "radio",
+  "titulo": "Diecisiete",
+  "tipoDecision": "confianza",
+  "fases": [
+    "manana"
+  ],
+  "dias": [
+    4
+  ],
+  "condiciones": [
+    "!bandera:salcedo_muerto"
+  ],
+  "peso": 55,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": false,
+  "texto": "Salcedo, a las ocho. Lee despacio, como en misa. «Me faltan diecisiete. Te los digo y tú me dices si alguno ha dormido ahí arriba.» Los nombres salen de dos en dos, por casas.\n\nAl acabar no dice cambio. «Esta noche bajo a la calle sur con la linterna. Casa por casa. A contarlos.»",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:lista_nombres"
+      ],
+      "texto": "Varios los tengo apuntados yo también. No en el mismo orden."
+    },
+    {
+      "condiciones": [
+        "dentro:alguien>=1"
+      ],
+      "texto": "Dos de los suyos le están oyendo desde mi cocina. Ninguno levanta la cabeza."
+    },
+    {
+      "condiciones": [
+        "bandera:mintio_salcedo"
+      ],
+      "texto": "Después de cada nombre espera un segundo de más. A la segunda mentira aprendió a esperar."
+    },
+    {
+      "condiciones": [
+        "bandera:conto_salcedo"
+      ],
+      "texto": "«A ti te lo puedo decir: los de los monos tienen otra lista. Más larga.»"
+    },
+    {
+      "condiciones": [
+        "bandera:copia_nombres"
+      ],
+      "texto": "Cuatro de sus diecisiete tienen los apellidos que copié del expediente del 79. Las mismas casas."
+    },
+    {
+      "condiciones": [
+        "bandera:salcedo_sabe_cajas"
+      ],
+      "texto": "«Lo de las cajas lo subí arriba, como te dije. No me han contestado. Tampoco me han dicho que no.»"
+    },
+    {
+      "condiciones": [
+        "bandera:salcedo_nego_llave"
+      ],
+      "texto": "«Y lo de la llave del archivo, olvídalo. Ya no queda archivo.»"
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "«Espera a que amanezca. Solo no»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:salcedo_espero",
+        "medida:lealtad_pueblo+1",
+        "medida:animo+1"
+      ],
+      "resultado": "«Recibido.» Un silencio. «Mi mujer dice lo mismo.» Es la primera vez que nombra a su mujer.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "«Bajo contigo»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:salcedo_espero",
+        "bandera:bajo_calle_sur",
+        "medida:exposicion+2",
+        "medida:pueblo+1"
+      ],
+      "resultado": "Bajamos a las seis, con la última luz. Once puertas abiertas, ninguna forzada. En la mesa de los Peña, cuatro platos y la sopa con telilla. Salcedo apunta sin mirar lo que escribe.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Decirle quién duerme aquí",
+      "condiciones": [],
+      "efectos": [
+        "bandera:conto_salcedo",
+        "medida:lealtad_pueblo+1",
+        "bandera:salcedo_bajo_solo"
+      ],
+      "resultado": "Se los digo. Los tacha uno a uno; oigo el lápiz. «Quince, entonces.» Parece que le doy una alegría. «A las seis bajo. Corto.»",
+      "abre": "d16_salcedo_canal",
+      "retraso": 1,
+      "visibleSi": [
+        "dentro:alguien>=1"
+      ]
+    },
+    {
+      "texto": "«Recibido»",
+      "condiciones": [],
+      "efectos": [
+        "bandera:salcedo_bajo_solo"
+      ],
+      "resultado": "«Recibido», digo. Es lo que dice él cuando no sabe qué decir. Corta.",
+      "abre": "d16_salcedo_canal",
+      "retraso": 1
+    },
+    {
+      "texto": "[No decir nada]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:salcedo_bajo_solo",
+        "cuenta:c_callo+1",
+        "medida:pueblo-1"
+      ],
+      "resultado": "Dejo que la portadora sople. «Ya.» Corta él.",
+      "abre": "d16_salcedo_canal",
+      "retraso": 1
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 4,
+  "sonido": "La emisora. Un lápiz sobre papel, del otro lado. La estufa.",
+  "ambiente": "Cocina, primera luz. El piloto verde del dial.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · domingo 15 · d15_salcedo_lista. PROPUESTA pendiente de aprobar. Siembra la muerte de Salcedo (d16_salcedo_canal): baja solo si Daniel no se lo impide. Rastreable: «no le dije que no bajara».",
+  "variantes": []
+}

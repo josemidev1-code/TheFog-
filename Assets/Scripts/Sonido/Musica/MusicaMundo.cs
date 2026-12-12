@@ -234,7 +234,7 @@ namespace TheFog.Sonido
             // El radiocasete del abuelo: empieza al ver su cocina y sigue mientras se esté en su casa.
             string img = null;
             bool enCasa = false;
-            foreach (var r in UnityEngine.Object.FindObjectsByType<DialogoReproductor>(FindObjectsSortMode.None))
+            foreach (var r in UnityEngine.Object.FindObjectsByType<DialogoReproductor>())
             {
                 if (r == null || !r.Activo || string.IsNullOrEmpty(r.ImagenActual)) continue;
                 img = r.ImagenActual;

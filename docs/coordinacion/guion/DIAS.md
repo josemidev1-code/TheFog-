@@ -89,7 +89,9 @@ silenciosas (leer o no la carta).
 
 ---
 
-## Domingo 15 y lunes 16 (esquema; se diseñan en la versión 2)
+## Domingo 15 y lunes 16 (esquema)
+
+**Diseñados el 4/12/2026 en `DIAS_15_16.md`** (propuesta pendiente de aprobar): las anclas de los dos días, quién muere y por qué, y qué pide cada salida de la palanca. Lo de abajo es el esquema original.
 
 - **Domingo 15.** Varela se presenta en persona y pone precio a lo que Daniel tenga del abuelo. Los dos bandos se
   disputan la torre. La noche larga: llama más gente que camas hay, y quién llama depende de los tres días anteriores.

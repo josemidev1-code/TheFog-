@@ -72,6 +72,7 @@ static class Programa
         PruebaRespaldo(cfg);
         PruebaContados(cfg, raiz);
         PruebaRadio(cfg);
+        Dinamica.Probar(cfg, raiz, Fallo);     // Hilo música 2: tensión, capas, zonas y acentos
 
         Console.WriteLine();
         if (fallos.Count == 0) { Console.WriteLine("MÚSICA BIEN"); return 0; }

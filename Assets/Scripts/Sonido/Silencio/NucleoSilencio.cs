@@ -452,6 +452,8 @@ namespace TheFog.Sonido
                 huecoSuelta = t + s + Config.huecoSostener;
             }
             huecoMotivo = motivo;
+            HuecosPedidos++;                                    // Hilo música 2
+            momentoHueco = t + s;
             Registrar(t, "hueco", motivo, null, "el ambiente se va en " + s.ToString("0.0") + " s");
             Empujar(huecoSuelta + Config.huecoVuelta + Config.calmaTrasMomento);
         }
@@ -463,6 +465,13 @@ namespace TheFog.Sonido
         }
 
         public bool EnHueco(double t) { return t >= huecoInicio && t < huecoSuelta + Config.huecoVuelta; }
+
+        // Hilo música 2: para que la música ponga su acento DESPUÉS del momento (nunca antes). Cuántos huecos se han pedido,
+        // el motivo del último y el segundo en que llega su momento (el final de la bajada).
+        public int HuecosPedidos { get; private set; }
+        public string MotivoHueco { get { return huecoMotivo; } }
+        public double MomentoHueco { get { return momentoHueco; } }
+        double momentoHueco = double.NegativeInfinity;
 
         /// <summary>1 = ambiente normal; huecoPiso = casi nada. Curva suave de bajada, meseta y vuelta.</summary>
         public float FactorHueco(double t) { return FactorHueco(t, Config.huecoPiso); }

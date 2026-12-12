@@ -1,4 +1,4 @@
-# Fred: el personaje (estado a 27/11/2026)
+# Fred: el personaje (estado a 9/12/2026)
 
 Fred sale del modelo que Josemi hizo en Tripo (25/11). Aquí está cómo se convierte en el personaje del juego y qué se
 ha comprobado. **Está en la escena y probado en Play.** Todo se rehace con guiones, sin pasos a mano.
@@ -6,7 +6,31 @@ ha comprobado. **Está en la escena y probado en Play.** Todo se rehace con guio
 Convención de todos los archivos: Fred en el origen, pies en z = 0, 1,74 m de alto, mira a −Y, su derecha es −X, Z
 arriba (en Unity: local = (−x, z, −y); mira a +Z).
 
-## 27/11: la llamada, rehecha (manda sobre lo que diga más abajo de la llamada)
+## 9/12: por qué no cerraba el puño en el juego, y el pulgar (manda sobre lo que diga más abajo del puño)
+
+Josemi (9/12): «la mano de Fred no tiene rig y no se le cierra el puño al tocar la puerta». La forma «Puno» estaba en la
+malla y el juego la ponía, pero no se veía. La causa, medida importando `Fred.fbx` en Blender: **las cuatro tomas traían
+una curva de la forma «Puno» fijada a 0**. Blender la exporta siempre que la malla tiene formas. En Unity el Animator
+aplica esa curva después de `Update`, y `FredLlegada` ponía el puño en `Update`: se lo borraba en cada fotograma. El
+menú 3 daba «Fred cierra el puño al llamar» porque solo miraba que la forma existiera.
+
+- **Código:** `FredLlegada` aplica el puño en `LateUpdate` (después del Animator) y en todos los fotogramas.
+- **FBX:** `tools/fred_exportar.py` mete el puño de verdad en la toma `Fred_Llamar` (se cierra del fotograma 3 al 12,
+  aguanta los golpes del 20 y el 33, se abre del 45 al 58); las otras tres siguen a 0. Lo hace con una propiedad «puno»
+  del esqueleto y un controlador sin Python. Comprobado reimportando el FBX: huesos idénticos al anterior (840 curvas,
+  diferencia 0) y «Puno» a 1,0 en los dos golpes.
+- **Pulgar:** `tools/fred_puno.py` ahora lo cierra sobre los dedos (`PULGAR_A_PALMA = -18`, `PULGAR_A_DEDOS = 16`);
+  antes quedaba tieso al lado del puño. Con más giro el pulgar pasa a ser lo que toca la hoja y el guion de
+  animaciones saca el codo hacia fuera (probado con -22/16 y -22/10): no subirlo sin mirar la línea «brazo al llamar».
+- **Postura:** la misma del 27/11 (hombro 49,5 y 29,8, codo 66,9; la mano toca a 0,2 mm del contacto).
+- **Prueba de Play:** mide lo que la malla lleva puesto de verdad en cada golpe (`FredLlegada.PunoEnLaMalla`) y falla
+  si no pasa del 90 %.
+- **Huesos en los dedos: no.** La malla de Tripo trae los cuatro dedos pegados en un bloque (324 vértices en toda la
+  mano): con huesos se doblaría igual que con la forma. Para dedos sueltos hace falta otra malla de mano.
+- La cadena se ha pasado en la nube con Blender 5.2.5 como módulo de Python (`pip install bpy==5.2.5`), no en el PC.
+  Fotos: `docs/capturas/fred_puerta/`. **Sin ver en Unity.**
+
+## 27/11: la llamada, rehecha (manda sobre lo que diga más abajo de la llamada, salvo el 9/12)
 
 Josemi pidió que la animación fuera mejor y que Fred «cogiera mejor la puerta». Lo que había: Fred esperaba al lado
 del pomo, con la hoja en diagonal, y daba de revés con la mano abierta a 7 cm del canto. Lo que hay ahora:

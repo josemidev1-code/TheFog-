@@ -72,3 +72,46 @@ del sintético). Cortados con `tools/audio/sustituir_sinteticos.py` (medidas de 
 
 **Siguen sintetizados:** `Sint/sintonia_informativo` (es una sintonía, música, no un efecto) y `Sint/voz_tele_bucle`
 (no hay CC0 de una tele hablando en español que no se entienda; queda pendiente).
+
+## Música de tensión y ambiente (hilo «música 2», 9/12/2026)
+
+Josemi (9/12/2026): «quiero que te encargues de añadir música así de tensión, de terror y ambiental al juego, como en
+un juego de terror, para generar tensión y drama». Mientras no lleguen las cinco pistas de Suno
+(`docs/coordinacion/guion/BANDA_SONORA.md`), el juego suena con estas: **todas CC0** (la licencia está comprobada en la
+página de cada una: enlaza a `creativecommons.org/publicdomain/zero/1.0`), es decir, **uso comercial permitido y sin
+obligación de nombrar al autor**. Formato de origen: la escucha previa en alta calidad de Freesound (OGG; sin cuenta no
+se bajan los originales). Las prepara `tools/musica/preparar_musica.py` (enlace directo de cada una en su tabla
+`FUENTES`; estéreo, 44,1 kHz, paso alto, bucle con fundido cruzado o fundidos, nivel medio fijo y limitador) y quedan
+en `Assets/Resources/Audio/Musica/` como OGG Vorbis.
+
+Aquí hay música hecha con sintetizador o con efectos (no es la norma de «solo grabaciones reales», que es para los
+efectos de sonido): se ha preferido lo tocado o grabado de verdad (pianos, platillos, violonchelo, violines, un
+corazón) y se ha descartado lo generado con IA, lo que citaba canciones conocidas y lo que no era CC0.
+
+| Archivo del juego | Grabación (enlace) | Autor | Licencia | Trozo y tratamiento |
+|---|---|---|---|---|
+| `juego_dia` | [Piano Morte 1](https://freesound.org/people/be-steele/sounds/322976/) — piano preparado y desafinado | be-steele | CC0 | de ~52 s a ~222 s (cortado en los dos silencios más cercanos), bucle con cruce de 6 s |
+| `juego_noche` | [horror_background_atmosphere](https://freesound.org/people/Trebblofang/sounds/178607/) — coro y música de cámara granulados | Trebblofang | CC0 | 12–200 s, graves rebajados 6 dB, bucle con cruce de 8 s |
+| `juego_peligro` | [extremely terrifying drone](https://freesound.org/people/burning-mir/sounds/524852/) | burning-mir | CC0 | 0,5–88 s, graves rebajados 5 dB, nivelado, bucle con cruce de 8 s |
+| `final_bueno` | [Touching Piano Improvisation](https://freesound.org/people/unfa/sounds/342647/) — piano vertical de cien años | unfa | CC0 | de 0 a ~137 s (hasta el silencio que hay tras el pasaje fuerte), fundido final de 7 s |
+| `final_malo` | [Dark Sad Mood Orchestra Strings Piano Choir…](https://freesound.org/people/szegvari/sounds/610532/) y [Abadoned Cave Strings Sad Mood…](https://freesound.org/people/szegvari/sounds/592545/) | szegvari | CC0 | 0–71 s de la primera encadenados (cruce de 7 s) con 0–95 s de la segunda; fundido final de 10 s |
+| `capa_pulso` | [Heartbeat](https://freesound.org/people/BugInTheSYS/sounds/108247/) — un corazón grabado con micrófono dinámico | BugInTheSYS | CC0 | 24 latidos justos (28,5 s) en bucle; saturado para que se oiga en altavoces pequeños |
+| `capa_filo` | [Risset Horror](https://freesound.org/people/MrFossy/sounds/347865/) — tono de Risset con granulador y eco | MrFossy | CC0 | 2–58 s, sin nada por debajo de 180 Hz, bucle con cruce de 5 s |
+| `zona_cabana` | [Dark_Ambient](https://freesound.org/people/Aleks41/sounds/470643/) | Aleks41 | CC0 | 40–152 s, graves rebajados 8 dB, bucle con cruce de 8 s |
+| `zona_bosque` | [Suspense Creepy Ominous Ambience](https://freesound.org/people/RaspberryTickle/sounds/214161/) | RaspberryTickle | CC0 | 18–142 s, bucle con cruce de 8 s |
+| `zona_torre` | [Resonant Metallic Drone](https://freesound.org/people/be-steele/sounds/322979/) | be-steele | CC0 | 10–134 s, bucle con cruce de 8 s |
+| `zona_pueblo` | [Dark Ambience - Abandoned Fields](https://freesound.org/people/Dredile/sounds/164272/) | Dredile | CC0 | 5–101 s, paso alto a 75 Hz y graves rebajados 15 dB (era casi todo subgrave), bucle con cruce de 8 s |
+| `zona_mina` | [Dark Ghostly Mine Fatory Atmo Atmosphere](https://freesound.org/people/szegvari/sounds/593511/) | szegvari | CC0 | 4–128 s, nivelado, bucle con cruce de 8 s |
+| `acento_grave_1` | [Dark Piano Tension](https://freesound.org/people/Werra/sounds/231562/) — golpe en las teclas graves de un piano (el autor lo subió al revés) | Werra | CC0 | vuelto del derecho, 10 s, fundido final de 5 s |
+| `acento_grave_2` | [Upright Piano [B] Dark Low Random](https://freesound.org/people/RutgerMuller/sounds/190500/) | RutgerMuller | CC0 | 0–9 s (dos notas graves y su cola) |
+| `acento_frio_1` | [Asoada eerie movement creaking waterphone](https://freesound.org/people/CawawaC/sounds/378249/) | CawawaC | CC0 | 0–9,5 s |
+| `acento_frio_2` | [BowedCymbal_1](https://freesound.org/people/ceich93/sounds/333064/) — platillo frotado con arco | ceich93 | CC0 | 0–11 s |
+| `acento_resaca_1` | [Cymbal Swell 3](https://freesound.org/people/rubberduckie/sounds/219836/) — platillo con mazas blandas | rubberduckie | CC0 | 2,5–9,6 s al 60 % de velocidad, paso bajo a 2,5 kHz |
+| `acento_resaca_2` | [Cymbal Swish Short](https://freesound.org/people/markgia/sounds/39664/) | markgia | CC0 | 0,3–8,3 s al 66 % de velocidad, ataque fundido |
+| `acento_cuerda_1` | [Celliliililililili](https://freesound.org/people/DeVern/sounds/405612/) — trémolo de violonchelo | DeVern | CC0 | 0–7,6 s |
+| `acento_cuerda_2` | [Wailing Violins](https://freesound.org/people/Gammelsmurfen778/sounds/519083/) | Gammelsmurfen778 | CC0 | 1–9,6 s, entrada de 1 s |
+
+**Descartadas, por si alguien vuelve a buscarlas:** «Horror Atmosphere» de Juhani Junkala en OpenGameArt (CC0, pero da
+un golpe muy fuerte cada diez segundos: un susto de volumen, justo lo que CALIDAD.md prohíbe); Freesound 735080, 855560
+y 854874 (hechas con IA generativa); 274379 y 546072 (cajas de música con melodías ajenas); 408141 (el autor pide que
+solo se use en obras «limpias»); 369017 (derivada del sonido de otro usuario).

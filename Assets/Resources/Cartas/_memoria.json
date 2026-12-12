@@ -370,14 +370,6 @@
       "nota": "Para la escena del umbral (hilo ánimo): no hay nadie en el cuartel ni en la torre."
     },
     {
-      "bandera": "verdad_sale",
-      "condiciones": [
-        "bandera:final_parte_verdad|bandera:entrego_cintas"
-      ],
-      "fija": true,
-      "nota": "Coordinador, 3/12/2026. Los finales (A1, A3, B5… y el epílogo) la pedían y nadie la ponía. La verdad sale si Daniel escribe el parte entero (cierre_parte) o le da las cintas a Mara (mara_llegada)."
-    },
-    {
       "bandera": "vecino_dentro",
       "condiciones": [
         "ocupantes>=1"
@@ -418,14 +410,6 @@
       "nota": "Coordinador, 3/12/2026. Aproximación para el umbral (noche larga): el motor no cuenta noches seguidas sin nadie; vale «solo y ya en el sábado». Si hace falta exacto, un contador en el motor."
     },
     {
-      "bandera": "fiebre",
-      "condiciones": [
-        "bandera:daniel_pierna&dia>=4&!bandera:dosis_para_mi"
-      ],
-      "fija": true,
-      "nota": "Coordinador, 3/12/2026. Para la perdición «La fiebre»: Daniel con la pierna (síntoma del motor) desde el día 4 y sin haberse quedado la dosis."
-    },
-    {
       "bandera": "tarareo_oido",
       "condiciones": [
         "bandera:oyo_tarareo"
@@ -464,6 +448,49 @@
       ],
       "fija": true,
       "nota": "Coordinador, 3/12/2026. Para la muerte golpes_fred: la dosis fue para el crío de los Peña, no para Fred."
+    },
+    {
+      "bandera": "verdad_sale",
+      "condiciones": [
+        "bandera:final_parte_verdad|bandera:entrego_cintas|bandera:conto_emisora|bandera:cuaderno_salcedo"
+      ],
+      "fija": true,
+      "nota": "Coordinador, 3 y 4/12/2026. La verdad sale si Daniel escribe el parte entero (cierre_parte), le da las cintas a Mara (mara_llegada), lo cuenta por el canal de socorro (d16_emisora) o le da el cuaderno a Salcedo (d16_cuaderno)."
+    },
+    {
+      "bandera": "daniel_infectado",
+      "condiciones": [
+        "medida:exposicion>=10&dia>=4",
+        "bandera:entro_galeria|bandera:bajo_calle_sur|bandera:noche_fuera",
+        "!bandera:dosis_ultima_mia"
+      ],
+      "fija": false,
+      "nota": "Coordinador, 4/12/2026. PROPUESTA. Exposición no es infección (canon): arraiga con exposición larga y algo más. Desde el domingo, Daniel está infectado si tiene la exposición al máximo y además bajó a la galería, bajó a la calle sur al anochecer o le pilló la noche fuera. La última ampolla puesta a él (d16_ultima_dosis) lo devuelve. La leen las variantes 3 y 4 de los finales y la perdición P2."
+    },
+    {
+      "bandera": "fiebre",
+      "condiciones": [
+        "bandera:daniel_infectado",
+        "bandera:elena_muerta",
+        "!bandera:dosis_para_mi",
+        "bandera:torre_sin_corriente"
+      ],
+      "fija": false,
+      "nota": "Coordinador, 4/12/2026. PROPUESTA. Para la perdición «La fiebre» (P2: «sin dosis y sin poder bajar al dispensario»): Daniel infectado, Elena muerta, la torre parada alguna noche y ninguna ampolla puesta a él. Antes era «pierna + día 4», que alcanzaba a media partida. Rastreable: dejar a oscuras el dispensario es quedarse sin médica."
+    },
+    {
+      "bandera": "daniel_etapa4",
+      "condiciones": [
+        "bandera:daniel_infectado",
+        "dia>=5",
+        "bandera:entro_galeria",
+        "bandera:torre_sin_corriente",
+        "!bandera:dosis_para_mi",
+        "fase:madrugada",
+        "niebla>=4"
+      ],
+      "fija": true,
+      "nota": "Coordinador, 4/12/2026. PROPUESTA. Para la perdición «Se va al monte» (P1: «solo si es irreversible: exposición sostenida, ninguna dosis puesta a Daniel, noches sin luz»): la madrugada del lunes, infectado, habiendo bajado a la galería, con la torre parada tantas noches que la niebla está en 4, y sin ampolla."
     }
   ]
 }

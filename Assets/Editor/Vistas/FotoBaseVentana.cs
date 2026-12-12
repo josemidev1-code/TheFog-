@@ -97,7 +97,7 @@ namespace TheFog.EditorVistas
             pos = casa.TransformPoint(new Vector3(local.x, 1.52f, local.z)) + normal * 0.32f;
             Vector3 dir = normal;
             Transform furgo = null;
-            foreach (var ex in UnityEngine.Object.FindObjectsByType<TheFog.Entorno.Examinable>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            foreach (var ex in UnityEngine.Object.FindObjectsByType<TheFog.Entorno.Examinable>(FindObjectsInactive.Exclude))
                 if (ex != null && ex.rotulo == "mirar la furgoneta") { furgo = ex.transform; break; }
             if (furgo == null) { var go = GameObject.Find("Coche"); if (go != null) furgo = go.transform; }
             if (furgo != null)

@@ -60,7 +60,7 @@ namespace TheFog.Sonido
         {
             if (e.name == EscenaMenu) return true;
             // Por si la escena se llama de otra manera: ¿hay un MenuPrincipal? (por nombre de tipo, sin depender del hilo menú)
-            var todos = UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None);
+            var todos = UnityEngine.Object.FindObjectsByType<MonoBehaviour>();
             for (int i = 0; i < todos.Length; i++)
                 if (todos[i] != null && todos[i].GetType().Name == "MenuPrincipal") return true;
             return false;

@@ -412,8 +412,10 @@ namespace TheFog.Entorno
                     Seguro(VuelveLaCasa);
                     if (casa != null) sonido.Emisor("zumbido", BosqueSonido.Bucle.ZumbidoElectrico, posBombilla, 0.06f, 5f);
                 }
-                if (nombre == "Luz poste 1") Decir(BosqueGuion.Luces1, 5f);
-                yield return Espera(nombre.StartsWith("Luz poste") ? 0.9f : 0.45f);
+                // Hilo sendero, 9/12/2026: ya no hay luces de poste. Tras la casa hay una pausa (la corriente tiene que
+                // llegar a la torre por el cable enterrado) y Daniel lo dice al encenderse el pie de la torre.
+                if (nombre == "Luz poste 1" || nombre == "Luz pie de torre") Decir(BosqueGuion.Luces1, 5f);
+                yield return Espera(nombre.StartsWith("Luz poste") ? 0.9f : nombre == "Luz porche" ? 1.6f : 0.45f);
             }
             if (!casaVuelta)
             {

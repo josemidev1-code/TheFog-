@@ -12,7 +12,10 @@ namespace TheFog.EditorTools.Entorno
     /// la torre de vigilancia con la cabina de comunicaciones (claro del oeste) y el tendido de postes entre ambas.
     /// Casa, torre y muebles salen del mismo pack que el bosque (Elbolilloduro, CC0), así todo comparte estilo.
     ///
-    /// La casa es el CUARTEL: la misma cabaña de troncos del pack, alargada 4 m por detrás (Edificios/Cabana_Ampliada.fbx,
+    /// Desde el 9/12/2026 la casa es la CASA DEL GUARDA, de planta casi cuadrada (Edificios/Cabana_Guarda.fbx): se amuebla
+    /// en BosqueCabana.cs. Lo que sigue describe el cuartel de antes, que se sigue construyendo si falta ese modelo.
+    ///
+    /// La casa es el CUARTEL: la misma cabaña de troncos del pack, alargada 7 m por detrás (Edificios/Cabana_Ampliada.fbx,
     /// hecha con tools/bosque_cuartel.py; mismas texturas). En la escena se sigue llamando «CASA DE DANIEL». Es a la vez
     /// la caseta donde empieza la partida y el cuartel al que Daniel vuelve desde la torre: un solo edificio, a 110 m de la
     /// torre por el sendero del tendido. Estancia con mesa y sillas, cocina, rincón de dormir al fondo y sitio libre junto
@@ -22,13 +25,23 @@ namespace TheFog.EditorTools.Entorno
     {
         const string TripoDir = "Assets/Models/Retro/Tripo/";
         const string PolyDir = "Assets/Models/Retro/PolyHaven/";
+        /// <summary>
+        /// Muebles del pack «PSX modular house interior pack» de DissonantVoid (itch.io, gratis, uso comercial sin
+        /// atribución; no se puede redistribuir). Josemi (5/12/2026): todos los muebles de la cabaña, de una misma
+        /// familia de pocos polígonos, como la estufa. Pasados a .gltf con tools/psx_a_gltf.py. Con giro 0 el frente
+        /// mira a +z. Vienen un 30 % grandes: se ponen con «Pieza» a la altura que toca.
+        /// </summary>
+        const string PsxDir = "Assets/Models/Retro/PSXInterior/";
+        /// <summary>Versiones de bajo detalle (tools/rebaja_detalle.py) de los modelos de Tripo que no tienen sustituto en el pack.</summary>
+        const string BajoDir = "Assets/Models/Retro/Bajo/";
+        static string Psx(string nombre) => PsxDir + nombre + "/" + nombre + ".gltf";
 
         static readonly Vector2 CasaPos = new Vector2(11f, -8f);
-        static readonly Vector2 TorrePos = new Vector2(-100f, -8f);
+        static readonly Vector2 TorrePos = MundoBosque.Torre;   // hilo sendero, 9/12/2026: la torre se ha acercado (medida en MundoBosque)
         const float TorreYaw = 180f;   // la escalera arranca del lado por donde llega el sendero
         const bool TorreDeMetal = true; // estructura de metal oxidado (la cabina sigue siendo de madera)
         // x, z, radio de la explanada (también zona sin vegetación)
-        static readonly Vector3[] Edificios = { new Vector3(11f, -8f, 6.5f), new Vector3(-100f, -8f, 9f) };
+        static readonly Vector3[] Edificios = { new Vector3(11f, -8f, 6.5f), new Vector3(MundoBosque.Torre.x, MundoBosque.Torre.y, 9f) };
 
         // Lo que el constructor deja preparado para cablear en Daniel (BosqueJuego).
         static readonly List<Light> lucesGenerador = new List<Light>();
@@ -39,7 +52,7 @@ namespace TheFog.EditorTools.Entorno
         static GameObject casaGo;                 // para despejar el bosque de la planta de la ampliación (BosqueBuilder.Build)
 
         /// <summary>Metros que se alarga la cabaña por detrás en el cuartel ampliado (igual que tools/bosque_cuartel.py y MundoBosque.Fondo).</summary>
-        const float FondoCuartel = 4f;
+        const float FondoCuartel = 7f;   // 4 m hasta el 5/12/2026; Josemi pidió la cabaña más grande
         const string CuartelFbx = EdifDir + "Cabana_Ampliada.fbx";
         const string BlenderDir = "Assets/Models/Retro/Blender/";
         /// <summary>El personaje de Fred, cuando exista (malla con huesos, Avatar y animaciones). Sin él se usa la silueta estática.</summary>
@@ -75,11 +88,17 @@ namespace TheFog.EditorTools.Entorno
             despejado.Clear(); derechos.Clear();
             AssetDatabase.DeleteAsset(CorregidosDir);
             // ---------------- Casa de Daniel: el cuartel ampliado (o la cabaña del pack, si falta el modelo alargado)
+            // Hilo cabaña, 9/12/2026: la casa del guarda (planta casi cuadrada, BosqueCabana.cs) si está su modelo.
+            bool guarda = Hay(GuardaFbx);
+            casaGuarda = guarda;
             bool ampliada = Hay(CuartelFbx);
             float f = ampliada ? FondoCuartel : 0f;   // lo que iba contra la pared del fondo queda f metros más atrás
-            var casa = Edificio(ampliada ? "Cabana_Ampliada" : "Cabana", "CASA DE DANIEL", root, CasaPos, 0.25f);
+            var casa = Edificio(guarda ? "Cabana_Guarda" : ampliada ? "Cabana_Ampliada" : "Cabana", "CASA DE DANIEL", root, CasaPos, 0.25f);
             casaGo = casa;
-            if (!ampliada) Debug.LogWarning("[Bosque] Falta " + CuartelFbx + " (tools/bosque_cuartel.py): se usa la cabaña corta.");
+            if (!guarda) Debug.LogWarning("[Bosque] Falta " + GuardaFbx + " (tools/cabana_guarda.py): se usa el cuartel de antes.");
+            if (!guarda && !ampliada) Debug.LogWarning("[Bosque] Falta " + CuartelFbx + " (tools/bosque_cuartel.py): se usa la cabaña corta.");
+            if (!guarda)
+            {
             // El pack trae la estufa de lado, con la boca hacia la pared de la puerta: va en la esquina, mirando a la habitación.
             Recolocar(casa, "oven_003", 45f, new Vector2(1.02f, 1.74f));
             // La silla suelta del pack se quita: las dos sillas se colocan más abajo, cada una mirando a lo suyo.
@@ -90,16 +109,24 @@ namespace TheFog.EditorTools.Entorno
             // Cama, mesilla y cómoda del pack: en su lugar van los muebles que hizo Josemi en Tripo (cama de hierro,
             // mesita con despertador y librería), colocados más abajo.
             foreach (var pieza in new[] { "Bed_003", "drawer_003", "drawer_d_003", "drawer_01_003" }) Quitar(casa, pieza);
+            }
             var puertaCasa = casa.transform.Cast<Transform>().First(t => t.name.StartsWith("Door"));
             Vector3 frente = Vector3.ProjectOnPlane(Limites(puertaCasa.gameObject).center - Limites(casa).center, Vector3.up).normalized;
             Vector3 quiero = new Vector3(-CasaPos.x, 0f, -CasaPos.y).normalized; // la puerta mira al cruce de senderos
             casa.transform.rotation = Quaternion.FromToRotation(frente, quiero);
             Colisiones(casa);
             // 90 grados justos: la hoja llena el hueco sin holgura y, pasando de ahí, se metería en la esquina del muro.
-            Puerta(casa, puertaCasa, 90f, true);
+            // Josemi, 9/12/2026: la hoja del pack tiene la manilla pintada y cuatro huecos por cristales. Se cambia por la
+            // puerta de tablas (BosquePuertas); si falta su modelo, se cuelga la del pack como hasta ahora.
+            if (!BosquePuertas.Colgar(casa, puertaCasa, 90f, true)) Puerta(casa, puertaCasa, 90f, true);
+            if (guarda) InteriorDelGuarda(casa, quiero);
+            else
+            {   // ======== El cuartel de antes (sin sangrar, para no mover sus líneas): hasta el cierre de más abajo.
+            fredDentroLocal = new Vector3(0.35f, SueloCasa, 0.62f); estufaLocal = new Vector3(1.02f, SueloCasa, 1.74f);
             // Una sola bombilla, sobre la mesa: el rincón de dormir del fondo queda en penumbra.
+            // 5/12/2026 (aspecto tipo MOLDRISE): menos alcance y algo más de fuerza, un charco de luz y rincones oscuros.
             var lInterior = Luz("Luz interior", casa.transform, casa.transform.TransformPoint(new Vector3(ampliada ? -2.2f : 0f, 2.3f, 0f)),
-                new Color(1f, 0.70f, 0.40f), ampliada ? 3.9f : 3.4f, ampliada ? 10.5f : 8f, true);
+                new Color(1f, 0.70f, 0.40f), ampliada ? 4.4f : 3.4f, ampliada ? 6.5f : 8f, true);
             Electrica(lInterior);
             // Sin corriente, lo único que alumbra dentro son las brasas de la estufa.
             Luz("Brasas", casa.transform, casa.transform.TransformPoint(new Vector3(0.48f, 0.5f, 1.2f)), new Color(1f, 0.42f, 0.16f), 0.9f, 4.2f, true)
@@ -113,71 +140,119 @@ namespace TheFog.EditorTools.Entorno
             miraDaniel = new Vector2(fuera.x, fuera.z);
             Physics.SyncTransforms();
 
-            // Interior: escritorio con la radio, sillas, la tele sobre la encimera, cosas de vivir ahí.
+            // Interior. Remodelación del 5/12/2026 (pedida por Josemi): la cabaña deja de ser una sola estancia.
+            //   · Fondo (x < -6,9): DORMITORIO (z > -0,3) y BAÑO (z < -0,3), de 3,6 m de hondo, cerrados con tabiques de troncos.
+            //   · Centro (-6,8 … -3): COCINA-COMEDOR. Encimera y gas en la pared z-, mesa con banco y sillas en la z+.
+            //   · Frente (-3 … 1,66): SALA DE ESTAR con la estufa, sofá, mecedora, la tele y el escritorio de la radio.
+            // Cada asiento es un modelo distinto; la silla del pack ya no se usa en la casa.
             var dentro = Group(casa.transform, "Enseres");
-            Dentro(EdifDir + "Prop_Cocina.fbx", dentro, casa, new Vector3(-2.25f, SueloCasa, -1.865f), 0f, true).name = "Cocina";
-            Dentro(EdifDir + "Prop_Cocina_Gas.fbx", dentro, casa, new Vector3(-0.655f, SueloCasa, -1.945f), 90f, true).name = "Cocina de gas";
+            if (ampliada) Tabiques(casa, lInterior);
+            const float kx = -2.6f;    // la cocina entera se corre hacia el fondo para dejar sitio a la sala
+            const float dk = kx + 1.45f; // lo que cuelga de la cocina (armario alto y lo que guarda) va con ella
+            Dentro(EdifDir + "Prop_Cocina.fbx", dentro, casa, new Vector3(-2.25f + kx, SueloCasa, -1.865f), 0f, true).name = "Cocina";
+            Dentro(EdifDir + "Prop_Cocina_Gas.fbx", dentro, casa, new Vector3(-0.655f + kx, SueloCasa, -1.945f), 90f, true).name = "Cocina de gas";
             // Muebles de Josemi (Tripo, preparados con tools/tripo_prepare_usuario.sh). Con giro 0 miran hacia la pared del fondo.
-            // El rincón de dormir, al fondo (f metros más atrás que en la cabaña corta).
-            var cama = Mueble("cama", dentro, casa, new Vector3(-2.84f - f, SueloCasa, 1.36f), 0f, true);    // cabecero contra la pared de la ventana
-            cama.name = "Cama";
+            // El dormitorio, al fondo (f metros más atrás que en la cabaña corta). Cama y mesilla no se mueven: de ellas
+            // dependen MundoBosque.LocalDespertar y LocalMesilla.
+            // La cama del pack mide 1,93 × 0,96 a 0,8 m de alto; con giro 0 el cabecero queda en +x: con -90, contra la pared z+.
+            var cama = Pieza(Psx("bed3"), dentro, casa, new Vector2(-2.84f - f, 1.36f), -90f, 0.8f, "Cama");
             Accion(cama, BosqueGuion.RotCama, "cama");
-            Mueble("mesita_noche", dentro, casa, new Vector3(-1.93f - f, SueloCasa, 2.11f), -90f, true);
-            Mueble("libreria", dentro, casa, new Vector3(-3.28f - f, SueloCasa, -0.75f), 180f, true);      // pared del fondo
-            Mueble("planta_colgante", dentro, casa, new Vector3(-3.24f - f, 1.38f, -0.42f), 0f, false);   // la maceta, sobre la librería
-            Mueble("escritorio", dentro, casa, new Vector3(0.5f, SueloCasa, -1.935f), 90f, true);       // el rincón de la radio
+            // La mesilla: el tablero a 0,61 m, que es donde se apoya la linterna.
+            Pieza(Psx("sideboard4"), dentro, casa, new Vector2(-1.93f - f, 2.11f), 180f, 0.61f, "Mesilla");
+            if (ampliada) Pieza(Psx("bookshelf"), dentro, casa, new Vector2(-7.78f, 2.16f), 180f, 1.9f, "Libreria");   // pared z+, entre la puerta y la mesilla
+            else Pieza(Psx("bookshelf"), dentro, casa, new Vector2(-3.3f, -0.75f), 90f, 1.9f, "Libreria");            // pared del fondo
+            // El rincón de la radio: una mesa del pack hace de escritorio.
+            Pieza(Psx("tableSmall2"), dentro, casa, new Vector2(0.25f, -1.95f), 0f, 0.76f, "Escritorio");
             Mueble("corcho", dentro, casa, new Vector3(0.5f, 1.15f, -2.31f), 90f, false);               // en la pared, sobre el escritorio
-            Mueble("radiador", dentro, casa, new Vector3(-0.8f, SueloCasa, 2.225f), -90f, true);        // bajo la ventana
+            Pieza(Psx("radiator"), dentro, casa, new Vector2(-0.8f, 2.25f), 90f, 0f, "Radiador");        // bajo la ventana
             var ventana = Mueble("ventana_cortinas", dentro, casa, new Vector3(-0.8f, 0.955f, 2.145f), -90f, false); // por dentro, tapando la ventana del pack
             ventana.transform.localScale *= 1.16f;
             PegarALaPared(ventana, casa.transform.forward);      // Josemi, 2/12/2026: la ventana, pegada a la pared, sin hueco
             ventana.name = "Ventana";
             Accion(ventana, BosqueGuion.RotVentana, "ventana");
-            Mueble("alfombra", dentro, casa, new Vector3(-1.0f, SueloCasa, 0.2f), 0f, false);
-            Silla(dentro, casa, new Vector2(0.5f, -1.2f), new Vector2(0.5f, -2.0f));     // sentado a la radio
-            Silla(dentro, casa, new Vector2(-0.25f, 1.05f), new Vector2(0.66f, 1.38f));   // frente a la boca de la estufa
+            Pieza(Psx("chair3"), dentro, casa, new Vector2(0.45f, -1.38f), 180f, 0.92f, "Silla del escritorio"); // arrimada al escritorio
+            // Butaca frente a la boca de la estufa.
+            Pieza(Psx("couchSmall"), dentro, casa, new Vector2(-0.55f, 1.0f), Hacia(new Vector2(-0.55f, 1.0f), new Vector2(0.66f, 1.38f)), 0.85f, "Butaca");
             if (ampliada)
             {
-                // La estancia: mesa de comer (Poly Haven, la misma familia que la tele y la emisora) con tres sillas del pack,
-                // entre la cocina y la ventana. El paso de la puerta al fondo queda libre por el lado de la encimera.
-                var mesa = Dentro(PolyDir + "wooden_table_02/wooden_table_02_1k.gltf", dentro, casa, new Vector3(-3.3f, SueloCasa, 0.95f), 0f, true);
-                mesa.name = "Mesa";
-                Silla(dentro, casa, new Vector2(-3.0f, 0.2f), new Vector2(-3.0f, 0.95f));
-                Silla(dentro, casa, new Vector2(-3.6f, 1.72f), new Vector2(-3.6f, 0.95f));
-                Silla(dentro, casa, new Vector2(-4.27f, 0.95f), new Vector2(-3.3f, 0.95f));
+                // ---- Sala de estar: el sofá de Josemi contra la pared z+, mirando a la tele; mesa baja (de Josemi) y alfombra delante.
+                // 5/12/2026: el conjunto se corre 0,3 m hacia la cocina; antes el brazo del sofá se metía en el radiador.
+                const float sx = -0.3f;
+                Alfombra(dentro, casa, new Vector2(-1.9f + sx, 0.75f));
+                Pieza(Psx("couchBig"), dentro, casa, new Vector2(-2.05f + sx, 1.88f), 180f, 0.85f, "Sofa");
+                Pieza(Psx("tableSmall"), dentro, casa, new Vector2(-2.05f + sx, 0.9f), 0f, 0.42f, "Mesa baja");
                 Physics.SyncTransforms();
-                Encima(EdifDir + "Prop_dishes.fbx", dentro, casa, new Vector3(-3.05f, 1.6f, 0.85f), 10f, null);
-                Encima(EdifDir + "Prop_Cup.fbx", dentro, casa, new Vector3(-3.32f, 1.6f, 1.02f), 70f, null);
+                Encima(Psx("tableLamp"), dentro, casa, new Vector3(-2.3f + sx, 1.2f, 0.92f), 0f, "Lampara de mesa");
+                // La tele va sobre la cómoda del pack (la misma familia que la cabaña), bajo la ventana de la pared z-,
+                // entre la cocina de gas y el escritorio.
+                var comoda = Apoyado(EdifDir + "Prop_drawer_01.fbx", dentro, casa, new Vector3(-1.1f, SueloCasa, -2.03f), 90f, "Comoda");
+                if (comoda != null)
+                    foreach (var mf in comoda.GetComponentsInChildren<MeshFilter>())
+                        if (mf.sharedMesh != null && mf.GetComponent<Collider>() == null) mf.gameObject.AddComponent<BoxCollider>();
 
-                // Muebles para la mitad del fondo con modelos que ya estaban en el proyecto (27/11), los dos contra la pared
-                // de la ventana (z+): el aparador de Poly Haven, entre la mesa y el radiador, y la cómoda del pack, entre la
-                // mesa y la mesilla. La cómoda hace de ropero hasta que exista el armario pedido a Josemi, que va en su sitio.
-                foreach (var mueble in new[]
-                {
-                    Apoyado(PolyDir + "painted_wooden_cabinet/painted_wooden_cabinet_1k.gltf", dentro, casa, new Vector3(-2.50f, SueloCasa, 1.99f), 180f, "Aparador"),
-                    Apoyado(EdifDir + "Prop_drawer_01.fbx", dentro, casa, new Vector3(-4.70f, SueloCasa, 2.02f), 0f, "Comoda"),
-                })
-                    if (mueble != null)
-                        foreach (var mf in mueble.GetComponentsInChildren<MeshFilter>())
-                            if (mf.sharedMesh != null && mf.GetComponent<Collider>() == null) mf.gameObject.AddComponent<BoxCollider>();
+                // ---- Cocina-comedor: la mesa (Poly Haven) contra la pared z+, con el banco del lado de la pared y dos sillas
+                // de comedor de Josemi. La nevera se quitó el 5/12/2026 (Josemi: estorbaba el paso y no pega).
+                Pieza(Psx("table3"), dentro, casa, new Vector2(-4.6f, 1.6f), 0f, 0.75f, "Mesa");   // redonda, de 1,3 m
+                Pieza(Psx("chair"), dentro, casa, new Vector2(-4.6f, 0.75f), 0f, 0.92f, "Silla de comedor 1");
+                Pieza(Psx("chair"), dentro, casa, new Vector2(-3.75f, 1.6f), -90f, 0.92f, "Silla de comedor 2");
+                // La nevera, en la pared z+, pegada al tabique: no estorba ninguna puerta. Se abre, con comida dentro.
+                var nevera = SeAbrePsx("fridge", dentro, casa, new Vector2(-6.33f, 1.98f), 180f, 1.6f, "Nevera", BosqueGuion.RotNeveraAbrir, BosqueGuion.RotNeveraCerrar);
+                Guardado(nevera, Psx("milkCarton"), casa, new Vector3(-6.5f, SueloCasa + 0.47f, 2.02f), 20f, 0.8f);
+                Guardado(nevera, Psx("bottle2"), casa, new Vector3(-6.3f, SueloCasa + 0.47f, 2.06f), 0f, 0.8f);
+                Guardado(nevera, Psx("bottle2"), casa, new Vector3(-6.18f, SueloCasa + 0.47f, 2.0f), 60f, 0.8f);
+                Guardado(nevera, Psx("pot"), casa, new Vector3(-6.4f, SueloCasa + 0.07f, 2.03f), 30f, 0.7f);
+                Guardado(nevera, Psx("egg"), casa, new Vector3(-6.48f, SueloCasa + 0.77f, 2.0f), 0f, 0.8f);
+                Guardado(nevera, Psx("egg"), casa, new Vector3(-6.4f, SueloCasa + 0.77f, 2.04f), 50f, 0.8f);
+                Guardado(nevera, Psx("apple"), casa, new Vector3(-6.2f, SueloCasa + 0.77f, 2.02f), 0f, 0.6f);
+                // El armario alto de cocina de Josemi, colgado sobre la encimera: se abre.
+                var alacena = SeAbre("armario_cocina", "armario_cocina_abierto", dentro, casa, new Vector3(-3.9f + dk, 1.45f, -2.19f), 0f, "Armario de cocina", BosqueGuion.RotAlacenaAbrir, BosqueGuion.RotAlacenaCerrar);
+                // Lo que se ve al abrirlo: latas, una taza y platos del mismo pack, en las dos baldas.
+                Guardado(alacena, EdifDir + "Prop_Food.fbx", casa, new Vector3(-4.12f + dk, 1.49f, -2.2f), 20f);
+                Guardado(alacena, EdifDir + "Prop_Food.fbx", casa, new Vector3(-3.98f + dk, 1.49f, -2.22f), 75f);
+                Guardado(alacena, EdifDir + "Prop_Cup.fbx", casa, new Vector3(-3.72f + dk, 1.49f, -2.2f), 130f);
+                Guardado(alacena, EdifDir + "Prop_dishes.fbx", casa, new Vector3(-3.9f + dk, 1.77f, -2.2f), 0f);
+                Physics.SyncTransforms();
+                Encima(EdifDir + "Prop_dishes.fbx", dentro, casa, new Vector3(-4.75f, 1.6f, 1.5f), 10f, null);
+                Encima(EdifDir + "Prop_Cup.fbx", dentro, casa, new Vector3(-4.4f, 1.6f, 1.7f), 70f, null);
+
+                // ---- Dormitorio: el armario del pack contra el tabique del baño. Se abre; dentro, unos libros y una caja.
+                var armario = SeAbrePsx("cabinetBig", dentro, casa, new Vector2(-8.5f, -0.02f), 0f, 1.9f, "Armario", BosqueGuion.RotArmarioAbrir, BosqueGuion.RotArmarioCerrar);
+                Guardado(armario, Psx("bookStack4"), casa, new Vector3(-8.7f, SueloCasa + 0.75f, -0.05f), 15f, 1f);
+                Guardado(armario, Psx("box3"), casa, new Vector3(-8.35f, SueloCasa + 0.16f, -0.04f), 0f, 0.45f);
+
+                // ---- Baño (3,5 × 2 m): retrete y lavabo en la pared z-, bañera contra la pared del fondo, espejo sobre el lavabo.
+                Pieza(Psx("toilet"), dentro, casa, new Vector2(-8.0f, -1.95f), -90f, 0.8f, "Retrete");       // con giro 0 mira a +x
+                Pieza(Psx("bathroomSink2"), dentro, casa, new Vector2(-9.05f, -2.04f), 0f, 0.9f, "Lavabo");
+                Dentro(Psx("mirror"), dentro, casa, new Vector3(-9.05f, 1.5f, -2.33f), 90f, false).name = "Espejo";
+                Pieza(Psx("bathtub"), dentro, casa, new Vector2(-10.0f, -1.3f), 0f, 0.58f, "Banera");
+                Pieza(Psx("bucket"), dentro, casa, new Vector2(-7.3f, -2.1f), 20f, 0.32f, "Cubo del bano");
+                Pieza(Psx("product3"), dentro, casa, new Vector2(-9.55f, -2.2f), 140f, 0f, "Jabon");
+                // La escoba, en el rincón de la cocina entre la encimera y el tabique (antes estorbaba en el paso a las puertas).
+                Pieza(Psx("broom"), dentro, casa, new Vector2(-6.55f, -2.12f), 30f, 1.4f, "Escoba");
+                // Las dos puertas interiores (del pack), abiertas hacia dentro de cada cuarto, con la hoja del lado del tabique.
+                PuertaInterior(dentro, casa, -6.9f, -1.30f, 1.03f, 2.09f, -0.3f, "Puerta del bano");
+                PuertaInterior(dentro, casa, -6.9f, 0.75f, 1.03f, 2.09f, -0.3f, "Puerta del dormitorio");
             }
+            else Alfombra(dentro, casa, new Vector2(-1.0f, 0.2f));
             Physics.SyncTransforms();
-            // El televisor, sobre el tramo liso de la encimera (el otro tramo es el fregadero). Mientras Josemi no haga
-            // «televisor_80» se usa el de Poly Haven (el mismo modelo que el monitor de la torre). La luz azulada la pone el juego.
+            // El televisor: en el cuartel, sobre la cajonera de la sala (MundoBosque.LocalTele); en la cabaña corta, sobre el
+            // tramo liso de la encimera. Mientras Josemi no haga «televisor_80» se usa el de Poly Haven (el mismo modelo que
+            // el monitor de la torre). La luz azulada la pone el juego.
             // television_02 mira a +z con giro 0; los modelos de Tripo miran a -x con giro 0, por eso 90.
             bool tvPropia = Hay(Tripo("televisor_80"));
-            var tele = Apoyado(tvPropia ? Tripo("televisor_80") : PolyDir + "television_02/television_02_1k.gltf", dentro, casa,
-                new Vector3(-1.60f, SueloCasa + 0.92f, -1.95f), tvPropia ? 90f : 0f, "Televisor");
+            string tvPath = tvPropia ? Tripo("televisor_80") : Hay(Psx("tv")) ? Psx("tv") : PolyDir + "television_02/television_02_1k.gltf";
+            var tele = ampliada
+                ? Encima(tvPath, dentro, casa, new Vector3(-1.1f, 1.6f, -2.0f), tvPropia ? 90f : 0f, "Televisor")
+                : Apoyado(tvPath, dentro, casa, new Vector3(-1.60f, SueloCasa + 0.92f, -1.95f), tvPropia ? 90f : 0f, "Televisor");
             Accion(tele, BosqueGuion.RotTeleMirar, "tele");
-            radioCasa = Usable<RadioBosque>(Encima(TripoDir + "radio_antigua/radio_antigua.gltf", dentro, casa, new Vector3(0.45f, 1.6f, -2.0f), 0f, "Radio de casa"), BosqueGuion.RotRadioEscuchar);
+            radioCasa = Usable<RadioBosque>(Encima(Psx("radio"), dentro, casa, new Vector3(0.45f, 1.6f, -2.0f), 0f, "Radio de casa"), BosqueGuion.RotRadioEscuchar);
             Encima(EdifDir + "Prop_Cup.fbx", dentro, casa, new Vector3(-0.05f, 1.6f, -2.12f), 40f, null);
             // Sobre el escritorio, la carta de incorporación (el mismo modelo de papeles que antes hacía de cuaderno del abuelo).
             // Los cuadernos de Manuel, las cintas y el detector aparecen por primera vez en el sótano de su casa: aquí no hay
             // nada suyo (relevo del 25/11/2026). El modelo del detector sigue en Tripo/detector para entonces.
             var carta = Encima(EdifDir + "Prop_Documents.fbx", dentro, casa, new Vector3(0.05f, 1.6f, -1.82f), 15f, "Carta de incorporacion");
             Tumbar(carta); // el modelo viene de canto; va tumbado sobre el escritorio
-            Nota(carta, "leer la carta", "Carta de incorporación",
-                "SERVICIO FORESTAL · COMARCA DE VALDARA\n\nSe comunica a D. Daniel su incorporación como guarda forestal y vigilante del Puesto Forestal 03, monte de Valdara, con efectos del jueves 12 de noviembre de 1987, a las 06:00 horas.\n\nCon la plaza se le cede el uso del cuartel del guarda y de la torre de control.\n\nEl servicio de vigilancia se presta por cuenta de la contrata de la mina.\n\nAl margen, a lápiz, con tu letra:\n«Primer trabajo. No lo estropees.»", false);
+            Nota(carta, BosqueGuion.RotCartaIncorporacion, BosqueGuion.TituloCartaIncorporacion, BosqueGuion.TextoCartaIncorporacion, false);
             // Modelos de Josemi que aún pueden no existir (diario, walkie, mapa, interruptor, cuadro, bombilla, aplique).
             Physics.SyncTransforms();
             Opcionales(dentro, casa, lInterior, lPorche, quiero, ampliada ? -2.2f : 0f);
@@ -187,42 +262,45 @@ namespace TheFog.EditorTools.Entorno
             Dentro(EdifDir + "Prop_teapot.fbx", dentro, casa, new Vector3(0.91f, 1.01f, 1.63f), 65f, false); // sobre la plancha de la estufa
             // Leña apilada contra la pared, al lado de la estufa; la mochila, apoyada en la pared del fondo, entre la librería y la cama.
             Dentro(EdifDir + "Prop_firewood_01.fbx", dentro, casa, new Vector3(0.30f, SueloCasa, 2.20f), 90f, false);
-            Dentro(EdifDir + "Prop_Backpack.fbx", dentro, casa, new Vector3(-3.30f - f, SueloCasa, 0.08f), 110f, false);
+            Dentro(EdifDir + "Prop_Backpack.fbx", dentro, casa, ampliada ? new Vector3(-10.2f, SueloCasa, 0.06f) : new Vector3(-3.30f, SueloCasa, 0.08f), 110f, false);
             // Sobre la encimera y la cocina: lo de comer y los cacharros, con modelos del mismo pack.
             const float enc = SueloCasa + 0.92f, gas = SueloCasa + 1.01f;
-            Dentro(EdifDir + "Prop_dishes.fbx", dentro, casa, new Vector3(-2.42f, enc, -1.9f), 0f, false);
-            Dentro(EdifDir + "Prop_dishes.fbx", dentro, casa, new Vector3(-2.42f, enc + 0.03f, -1.9f), 25f, false);
-            Dentro(EdifDir + "Prop_Cup.fbx", dentro, casa, new Vector3(-2.15f, enc, -1.62f), 110f, false);
-            Dentro(EdifDir + "Prop_pot.fbx", dentro, casa, new Vector3(-1.95f, enc, -2.05f), 30f, false);
+            Dentro(EdifDir + "Prop_dishes.fbx", dentro, casa, new Vector3(-2.42f + kx, enc, -1.9f), 0f, false);
+            Dentro(EdifDir + "Prop_dishes.fbx", dentro, casa, new Vector3(-2.42f + kx, enc + 0.03f, -1.9f), 25f, false);
+            Dentro(EdifDir + "Prop_Cup.fbx", dentro, casa, new Vector3(-2.15f + kx, enc, -1.62f), 110f, false);
+            Dentro(EdifDir + "Prop_pot.fbx", dentro, casa, new Vector3(-1.95f + kx, enc, -2.05f), 30f, false);
             // Las tres latas, delante de los platos: su sitio de antes es ahora el del televisor.
-            Dentro(EdifDir + "Prop_Food.fbx", dentro, casa, new Vector3(-2.47f, enc, -1.60f), 0f, false);
-            Dentro(EdifDir + "Prop_Food.fbx", dentro, casa, new Vector3(-2.32f, enc, -1.57f), 40f, false);
-            Dentro(EdifDir + "Prop_Food.fbx", dentro, casa, new Vector3(-2.40f, enc + 0.08f, -1.585f), 75f, false);
-            Dentro(EdifDir + "Prop_Water_bottle.fbx", dentro, casa, new Vector3(-1.3f, enc, -2.15f), 0f, false);
-            Dentro(EdifDir + "Prop_Water_bottle.fbx", dentro, casa, new Vector3(-1.19f, enc, -2.1f), 50f, false);
-            Dentro(EdifDir + "Prop_canteen.fbx", dentro, casa, new Vector3(-2.2f, enc, -2.16f), 95f, false);
-            Dentro(EdifDir + "Prop_Matches.fbx", dentro, casa, new Vector3(-1.2f, enc, -1.62f), 25f, false);
-            Dentro(EdifDir + "Prop_frying_pan.fbx", dentro, casa, new Vector3(-0.66f, gas, -1.9f), 35f, false);
+            Dentro(EdifDir + "Prop_Food.fbx", dentro, casa, new Vector3(-2.47f + kx, enc, -1.60f), 0f, false);
+            Dentro(EdifDir + "Prop_Food.fbx", dentro, casa, new Vector3(-2.32f + kx, enc, -1.57f), 40f, false);
+            Dentro(EdifDir + "Prop_Food.fbx", dentro, casa, new Vector3(-2.40f + kx, enc + 0.08f, -1.585f), 75f, false);
+            Dentro(EdifDir + "Prop_Water_bottle.fbx", dentro, casa, new Vector3(-1.3f + kx, enc, -2.15f), 0f, false);
+            Dentro(EdifDir + "Prop_Water_bottle.fbx", dentro, casa, new Vector3(-1.19f + kx, enc, -2.1f), 50f, false);
+            Dentro(EdifDir + "Prop_canteen.fbx", dentro, casa, new Vector3(-2.2f + kx, enc, -2.16f), 95f, false);
+            Dentro(EdifDir + "Prop_Matches.fbx", dentro, casa, new Vector3(-1.2f + kx, enc, -1.62f), 25f, false);
+            Dentro(EdifDir + "Prop_frying_pan.fbx", dentro, casa, new Vector3(-0.66f + kx, gas, -1.9f), 35f, false);
             Dentro(EdifDir + "Prop_tray.fbx", dentro, casa, new Vector3(1.58f, SueloCasa, -2.08f), 0f, false); // el cubo, en el rincón
-            Nota(Dentro(EdifDir + "Prop_calendar.fbx", dentro, casa, new Vector3(-3.52f - f, 1.32f, 0.08f), 0f, false), "mirar el calendario", "Calendario",
-                "Las últimas noches están tachadas. La de hoy, todavía no.", true);
-            Nota(Dentro(EdifDir + "Prop_Photos.fbx", dentro, casa, new Vector3(-3.52f - f, 1.55f, 1.25f), 0f, false), "mirar la foto", "Fotografía",
-                "Mina de Valdara. Nueve hombres en la bocamina, con los cascos en la mano. El abuelo es el segundo por la izquierda.\n\nDetrás, a lápiz:\n«Galería vieja. El último día que bajamos todos.»", false);
+            Nota(Dentro(EdifDir + "Prop_calendar.fbx", dentro, casa, new Vector3(-3.52f - f, ampliada ? 1.45f : 1.32f, ampliada ? 0.1f : 0.08f), 0f, false),
+                BosqueGuion.RotCalendario, BosqueGuion.TituloCalendario, BosqueGuion.TextoCalendario, true);
+            Nota(Dentro(EdifDir + "Prop_Photos.fbx", dentro, casa, new Vector3(-3.52f - f, 1.55f, 1.25f), 0f, false),
+                BosqueGuion.RotFotoMina, BosqueGuion.TituloFotoMina, BosqueGuion.TextoFotoMina, false);
+            }   // ======== fin del cuartel de antes
 
             // Alrededor de la casa: leña, pozo, carro, coche, herramientas.
             Vector3 lado = Vector3.Cross(Vector3.up, quiero);
             var alrededor = Group(root, "Alrededor de la casa");
-            Prop(TripoDir + "lena/lena.gltf", alrededor, En(CasaPos, quiero, lado, -1.5f, 5.6f), Yaw(quiero) + 90f, 1f, true, 1.6f);
+            // Con la casa del guarda, 1,55 m más ancha por cada lado, lo del costado del generador se corre eso hacia fuera.
+            float masAncha = guarda ? MasAncha : 0f;
+            Prop(TripoDir + "lena/lena.gltf", alrededor, En(CasaPos, quiero, lado, -1.5f, 5.6f + masAncha), Yaw(quiero) + 90f, 1f, true, 1.6f);
             Prop(TripoDir + "pozo/pozo.gltf", alrededor, En(CasaPos, quiero, lado, 8.5f, -8.5f), 20f, 1f, true, 2f);
             Prop(TripoDir + "carro/carro.gltf", alrededor, En(CasaPos, quiero, lado, -3f, -8.5f), Yaw(quiero) + 70f, 1f, true, 2.5f);
             Nota(Prop(EdifDir + "Coche.fbx", alrededor, En(CasaPos, quiero, lado, 9.5f, 6.5f), Yaw(quiero) + 160f, 1f, true, 3f), "mirar la furgoneta", "",
-                "No arranca desde el martes. La batería estaba bien.", true);
+                "Se me caló dos veces en la cuesta del puerto. Con este frío, arranca a la segunda.", true);
             // El bidón de gasolina, fuera, junto a la furgoneta (a la vista desde el porche, a 1,5 m de su costado).
             var bidon = Prop(TripoDir + "bidon/bidon.gltf", alrededor, En(CasaPos, quiero, lado, 8.6f, 3.9f), 35f, 1f, true, 0.4f);
             if (bidon != null) { bidon.name = "Garrafa de combustible"; Usable<Recogible>(bidon, BosqueGuion.RotBidon).clave = "garrafa"; }
             // La pala, apoyada en la pared del lado de la leñera (inclinada hasta tocar los troncos).
             {
-                var pala = Prop(EdifDir + "Prop_Shovel.fbx", alrededor, En(CasaPos, quiero, lado, 0.6f, 2.72f + 0.27f), 0f, 1f, false, 0.3f);
+                var pala = Prop(EdifDir + "Prop_Shovel.fbx", alrededor, En(CasaPos, quiero, lado, 0.6f, 2.72f + masAncha + 0.27f), 0f, 1f, false, 0.3f);
                 if (pala != null) pala.transform.rotation = Quaternion.AngleAxis(15f, casa.transform.right) * Quaternion.Euler(0f, casa.transform.eulerAngles.y + 90f, 0f);
             }
             Prop(EdifDir + "Prop_Box.fbx", alrededor, En(CasaPos, quiero, lado, 4.5f, -2.6f), 15f, 1f, true, 0.5f);
@@ -268,7 +346,7 @@ namespace TheFog.EditorTools.Entorno
                 "PUESTO FORESTAL 03\n\nCircuito A: iluminación y vigilancia.\nCircuito B: sensores y equipo auxiliar de captación.\n\nEn caso de avería, mantener la alimentación de emergencia mientras se evalúa el estado de los filtros.\n\nADVERTENCIA: no accionar la purga manual sin autorización del responsable técnico.", false);
             Encima(EdifDir + "Prop_flashlight.fbx", puesto, torre, new Vector3(1.0f, 20.2f, -2.5f), 60f, null);
             var puertaTorre = torre.transform.Cast<Transform>().FirstOrDefault(t => t.name.StartsWith("Door"));
-            if (puertaTorre != null) Puerta(torre, puertaTorre, 100f, true);
+            if (puertaTorre != null && !BosquePuertas.Colgar(torre, puertaTorre, 100f, true)) Puerta(torre, puertaTorre, 100f, true);
             var cabina = torre.transform.Cast<Transform>().First(t => t.name == "Cube_022"); // los cristales de la cabina
             var cb = Limites(cabina.gameObject);
             var lCabina = Luz("Luz cabina", torre.transform, new Vector3(cb.center.x, cb.max.y + 0.2f, cb.center.z), new Color(1f, 0.72f, 0.42f), 7f, 12f, true);
@@ -277,7 +355,7 @@ namespace TheFog.EditorTools.Entorno
             // Generador de la casa del guarda, en el costado de la leñera: da corriente a la casa, al sendero y a la torre.
             // Es el modelo de Josemi (el generador anterior sigue en Tripo/generador por si se quiere volver).
             var gen = Group(root, "Generador");
-            Vector2 g = En(CasaPos, quiero, lado, 1.2f, 4.4f);                       // mundo ≈ (12.62, -3.74), a 1,7 m de la pared
+            Vector2 g = En(CasaPos, quiero, lado, 1.2f, 4.4f + masAncha);            // MundoBosque.Generador: a 1,7 m de la pared
             generadorGo = Prop(TripoDir + "generador_daniel/generador_daniel.gltf", gen, g, Yaw(quiero) + 20f, 1.3f, true, 1.2f);
             if (generadorGo == null)
             {   // sin el modelo no se pone otro: queda un punto usable e invisible para que la partida se pueda acabar
@@ -287,7 +365,7 @@ namespace TheFog.EditorTools.Entorno
                 var caja = generadorGo.AddComponent<BoxCollider>(); caja.center = new Vector3(0f, 0.4f, 0f); caja.size = Vector3.one * 0.8f;
             }
             taken.Add(new Vector3(g.x, g.y, 3f));
-            Prop(EdifDir + "Prop_toolbox.fbx", gen, En(CasaPos, quiero, lado, 0.5f, 5.0f), 12f, 1f, false, 0.3f);
+            Prop(EdifDir + "Prop_toolbox.fbx", gen, En(CasaPos, quiero, lado, 0.5f, 5.0f + masAncha), 12f, 1f, false, 0.3f);
             var lGen = Luz("Luz generador", gen, Suelo(g, 0f) + Vector3.up * 1.6f, new Color(1f, 0.75f, 0.45f), 3f, 7f, false);
             var deCasa = lucesGenerador.ToArray();                                   // Luz interior, Luz porche (las dos únicas apuntadas hasta aquí)
             lCabina.gameObject.AddComponent<LuzParpadeo>().cantidad = 0.08f;
@@ -297,14 +375,16 @@ namespace TheFog.EditorTools.Entorno
 
             // La silueta del sendero del tendido (la del porche, que solo se veía por la cámara de la casa, se ha retirado:
             // quien llega ahora al porche es Fred).
-            zonaSilueta = Suelo(new Vector2(-34f, 7.5f), 0f);
-            figuraSendero = Figura(root, new Vector2(-52f, 10.8f), 0f, "Silueta del sendero");
+            // Hilo sendero, 9/12/2026: con el sendero nuevo queda pasado el segundo recodo, en la prolongación del tramo del
+            // medio: justo donde apunta la linterna de quien viene del cuartel (BosqueSendero.SitioSilueta).
+            zonaSilueta = Suelo(SitioZonaSilueta, 0f);
+            figuraSendero = Figura(root, SitioSilueta, 0f, "Silueta del sendero");
 
             // Cámaras de la tablet: el sendero del tendido, el camino de Valdara (sur), la pista de la mina (norte) y el cuartel.
             // La segunda es el encargo del cabo; en la tercera se ve la niebla cruzar la pista y, parado en ella, a Fred.
             // Sus nombres están en BosqueGuion.CamarasNombres, en este mismo orden.
             var cams = Group(root, "Camaras");
-            var c1 = Camara(cams, "CAM 01", Suelo(new Vector2(-48f, 13.5f), 0f) + Vector3.up * 4.2f, Suelo(new Vector2(-20f, 5f), 0f) + Vector3.up);
+            var c1 = Camara(cams, "CAM 01", Suelo(SitioCamaraSendero, 0f) + Vector3.up * 4.2f, Suelo(MiraCamaraSendero, 0f) + Vector3.up);   // hilo sendero
             var c2 = Camara(cams, "CAM 02", Suelo(new Vector2(1.5f, -9f), 0f) + Vector3.up * 4.4f, Suelo(new Vector2(-4.5f, -34f), 0f) + Vector3.up * 0.8f);
             var c3 = Camara(cams, "CAM 03", Suelo(new Vector2(6f, 14f), 0f) + Vector3.up * 4.4f, Suelo(new Vector2(20f, 28f), 0f) + Vector3.up * 1.0f);
             var c4 = Camara(cams, "CAM 04", casa.transform.position + quiero * 11f + lado * 3.5f + Vector3.up * 3.4f, casa.transform.position + quiero * 3f + Vector3.up * 1.3f);
@@ -340,12 +420,18 @@ namespace TheFog.EditorTools.Entorno
         /// (hueco de la puerta en z de -0,43 a 0,55, ventanas en z de ±1,13 a ±2,11); la fachada del generador tiene la cara
         /// exterior en z ≈ -2,73. Por eso lo de dentro va en x = 1,58, el aplique en x = 2,10 y el cuadro en z = -2,80.
         /// </summary>
-        static void Opcionales(Transform dentro, GameObject casa, Light lInterior, Light lPorche, Vector3 quiero, float xBombilla)
+        /// <remarks>
+        /// Hilo cabaña, 9/12/2026: lo que ha cambiado de sitio con la casa del guarda (diario y walkie sobre el escritorio,
+        /// con el giro del escritorio; el cuadro en el costado, más afuera; la bombilla en el salón) llega por parámetro.
+        /// Sin ellos, todo va donde iba en el cuartel de antes.
+        /// </remarks>
+        static void Opcionales(Transform dentro, GameObject casa, Light lInterior, Light lPorche, Vector3 quiero, float xBombilla,
+            Vector3? diario = null, Vector3? walkie = null, float giroEscritorio = 0f, Vector3? cuadro = null, float zBombilla = 0f)
         {
             if (Hay(Tripo("diario")))        // sobre el escritorio
-                Accion(Encima(Tripo("diario"), dentro, casa, new Vector3(0.62f, 1.6f, -1.68f), 20f, "Diario"), BosqueGuion.RotDiario, "diario");
+                Accion(Encima(Tripo("diario"), dentro, casa, diario ?? new Vector3(0.62f, 1.6f, -1.68f), 20f + giroEscritorio, "Diario"), BosqueGuion.RotDiario, "diario");
             if (Hay(Tripo("walkie")))        // sobre el escritorio
-                Accion(Encima(Tripo("walkie"), dentro, casa, new Vector3(1.08f, 1.6f, -1.66f), 60f, "Walkie"), BosqueGuion.RotWalkie, "walkie");
+                Accion(Encima(Tripo("walkie"), dentro, casa, walkie ?? new Vector3(1.08f, 1.6f, -1.66f), 60f + giroEscritorio, "Walkie"), BosqueGuion.RotWalkie, "walkie");
             if (Hay(Tripo("mapa")))
             {   // pared de la puerta, por dentro, entre la puerta y la ventana
                 var mapa = Dentro(Tripo("mapa"), dentro, casa, new Vector3(1.58f, 1.45f, -0.79f), 0f, false);
@@ -363,13 +449,13 @@ namespace TheFog.EditorTools.Entorno
             }
             if (Hay(Tripo("cuadro_electrico")))
             {   // fachada lateral, por fuera, sobre el generador
-                var cuadro = Dentro(Tripo("cuadro_electrico"), dentro, casa, new Vector3(1.2f, 1.35f, -2.80f), -90f, false);
-                cuadro.name = "Cuadro electrico";
-                Accion(cuadro, BosqueGuion.RotCuadro, "cuadro");
+                var cuadroGo = Dentro(Tripo("cuadro_electrico"), dentro, casa, cuadro ?? new Vector3(1.2f, 1.35f, -2.80f), -90f, false);
+                cuadroGo.name = "Cuadro electrico";
+                Accion(cuadroGo, BosqueGuion.RotCuadro, "cuadro");
             }
             if (Hay(Tripo("bombilla")))
             {   // colgada sobre la mesa de la estancia: la luz de dentro sale de ella
-                var bombilla = Dentro(Tripo("bombilla"), dentro, casa, new Vector3(xBombilla, 2.05f, 0f), 0f, false);
+                var bombilla = Dentro(Tripo("bombilla"), dentro, casa, new Vector3(xBombilla, 2.05f, zBombilla), 0f, false);
                 bombilla.name = "Bombilla";
                 if (lInterior != null) lInterior.transform.position = Limites(bombilla).center;
             }
@@ -502,8 +588,9 @@ namespace TheFog.EditorTools.Entorno
                 if (Physics.Raycast(p + Vector3.up * 1.5f, Vector3.down, out h, 5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) p.y = h.point.y;
                 salida[i] = Referencia(refs, "Fred salida " + (i + 1), p, Quaternion.identity);
             }
-            Vector3 anteLaEstufa = casa.transform.TransformPoint(new Vector3(0.35f, SueloCasa, 0.62f));
-            Vector3 haciaLaEstufa = Vector3.ProjectOnPlane(casa.transform.TransformPoint(new Vector3(1.02f, SueloCasa, 1.74f)) - anteLaEstufa, Vector3.up);
+            // (Los dos sitios los fija quien amuebla la casa: en la del guarda la estufa está en otro rincón.)
+            Vector3 anteLaEstufa = casa.transform.TransformPoint(fredDentroLocal);
+            Vector3 haciaLaEstufa = Vector3.ProjectOnPlane(casa.transform.TransformPoint(estufaLocal) - anteLaEstufa, Vector3.up);
             var tDentro = Referencia(refs, "Fred dentro", anteLaEstufa, Quaternion.LookRotation(haciaLaEstufa));
 
             // Donde se le ve por la cámara 03: en la pista, de cara al cruce, a unos 8 m de la cámara. Más lejos, con la
@@ -637,7 +724,12 @@ namespace TheFog.EditorTools.Entorno
         }
 
         static bool Hay(string path) => AssetDatabase.LoadAssetAtPath<GameObject>(path) != null;
-        static string Tripo(string nombre) => TripoDir + nombre + "/" + nombre + ".gltf";
+        /// <summary>El modelo de Tripo con ese nombre; si existe su versión de bajo detalle (Bajo/), esa.</summary>
+        static string Tripo(string nombre)
+        {
+            string bajo = BajoDir + nombre + "/" + nombre + ".gltf";
+            return Hay(bajo) ? bajo : TripoDir + nombre + "/" + nombre + ".gltf";
+        }
 
         /// <summary>Coloca un modelo con su base a la altura local dada (encimera, pared). null si el modelo no existe.</summary>
         static GameObject Apoyado(string path, Transform parent, GameObject edificio, Vector3 local, float yawLocal, string nombre)
@@ -703,14 +795,235 @@ namespace TheFog.EditorTools.Entorno
 
         static GameObject Mueble(string nombre, Transform parent, GameObject edificio, Vector3 local, float yawLocal, bool caja)
         {
-            return Dentro(TripoDir + nombre + "/" + nombre + ".gltf", parent, edificio, local, yawLocal, caja);
+            return Dentro(Tripo(nombre), parent, edificio, local, yawLocal, caja);
         }
 
-        /// <summary>Una silla del pack en el suelo de un edificio, mirando hacia un punto (coordenadas locales x, z).</summary>
-        static GameObject Silla(Transform parent, GameObject edificio, Vector2 sitio, Vector2 mira)
+        /// <summary>
+        /// Un mueble de Josemi que se abre con la E: la versión cerrada y la abierta (Tripo/&lt;nombre&gt;), una a la vista y la
+        /// otra escondida, bajo un objeto con el componente Abrible y la caja de colisión del mueble cerrado. «local» es el
+        /// centro de la base del mueble cerrado; el frente de estos modelos mira a +z con giro 0. La versión abierta se
+        /// alinea por detrás con la cerrada (las puertas salen hacia delante). Si falta la abierta, se pone solo la
+        /// cerrada, sin Abrible; si falta la cerrada, nada.
+        /// </summary>
+        static GameObject SeAbre(string cerrado, string abierto, Transform parent, GameObject edificio, Vector3 local, float yawLocal,
+            string nombre, string rotAbrir, string rotCerrar)
+        {
+            if (!Hay(Tripo(cerrado))) { Debug.LogWarning("[Bosque] Falta el modelo " + Tripo(cerrado)); return null; }
+            var raiz = new GameObject(nombre);
+            raiz.transform.SetParent(parent, false);
+            raiz.transform.SetPositionAndRotation(edificio.transform.TransformPoint(local), Quaternion.Euler(0f, edificio.transform.eulerAngles.y + yawLocal, 0f));
+            var c = Dentro(Tripo(cerrado), raiz.transform, edificio, local, yawLocal, false);
+            c.name = "Cerrado";
+            Bounds bc = LimitesEn(raiz.transform, c);
+            var caja = raiz.AddComponent<BoxCollider>();
+            caja.center = bc.center; caja.size = bc.size;
+            if (!Hay(Tripo(abierto))) return raiz;
+            var a = Dentro(Tripo(abierto), raiz.transform, edificio, local, yawLocal, false);
+            a.name = "Abierto";
+            Bounds ba = LimitesEn(raiz.transform, a);
+            a.transform.localPosition += new Vector3(bc.center.x - ba.center.x, bc.min.y - ba.min.y, bc.min.z - ba.min.z);
+            a.SetActive(false);
+            var ab = raiz.AddComponent<Abrible>();
+            ab.rotulo = rotAbrir; ab.rotuloCerrar = rotCerrar; ab.cerrado = c; ab.abierto = a;
+            return raiz;
+        }
+
+        /// <summary>Algo guardado dentro de un mueble que se abre: solo se ve con el mueble abierto. «local» es su base, en la casa.</summary>
+        static void Guardado(GameObject mueble, string path, GameObject edificio, Vector3 local, float yawLocal, float escala = 1f)
+        {
+            var abierto = mueble != null ? mueble.transform.Find("Abierto") : null;
+            if (abierto == null || !Hay(path)) return;
+            var go = Dentro(path, abierto, edificio, local, yawLocal, false);
+            go.transform.localScale *= escala;
+            go.transform.position += Vector3.up * (edificio.transform.TransformPoint(local).y - Limites(go).min.y);
+        }
+
+        /// <summary>
+        /// Un mueble del pack PSX que se abre con la E. El pack trae las puertas como mallas hijas con el origen en la
+        /// bisagra: se ponen dos copias, una cerrada y otra con las puertas giradas hacia el frente, y Abrible enseña una
+        /// u otra. La caja de colisión es la del mueble cerrado. «sitio» es el centro (x, z) en la casa.
+        /// </summary>
+        static GameObject SeAbrePsx(string modelo, Transform parent, GameObject edificio, Vector2 sitio, float yawLocal, float alto,
+            string nombre, string rotAbrir, string rotCerrar)
+        {
+            if (!Hay(Psx(modelo))) { Debug.LogWarning("[Bosque] Falta el modelo " + Psx(modelo)); return null; }
+            var raiz = new GameObject(nombre);
+            raiz.transform.SetParent(parent, false);
+            raiz.transform.SetPositionAndRotation(edificio.transform.TransformPoint(new Vector3(sitio.x, SueloCasa, sitio.y)),
+                Quaternion.Euler(0f, edificio.transform.eulerAngles.y + yawLocal, 0f));
+            var c = Pieza(Psx(modelo), raiz.transform, edificio, sitio, yawLocal, alto, "Cerrado");
+            var a = Pieza(Psx(modelo), raiz.transform, edificio, sitio, yawLocal, alto, "Abierto");
+            foreach (var col in raiz.GetComponentsInChildren<Collider>()) UnityEngine.Object.DestroyImmediate(col);
+            Bounds bc = LimitesEn(raiz.transform, c);
+            var caja = raiz.AddComponent<BoxCollider>();
+            caja.center = bc.center; caja.size = bc.size;
+            foreach (var mf in a.GetComponentsInChildren<MeshFilter>())
+            {
+                var t = mf.transform;
+                if (mf.sharedMesh == null || t.parent == null || t.parent.GetComponent<MeshFilter>() == null) continue;
+                Vector3 v = t.TransformPoint(mf.sharedMesh.bounds.center) - t.position;   // de la bisagra al centro de la hoja
+                v.y = 0f;
+                if (v.sqrMagnitude < 0.0001f) continue;
+                t.RotateAround(t.position, Vector3.up, Vector3.Cross(v, raiz.transform.forward).y > 0f ? 105f : -105f);
+            }
+            a.SetActive(false);
+            var ab = raiz.AddComponent<Abrible>();
+            ab.rotulo = rotAbrir; ab.rotuloCerrar = rotCerrar; ab.cerrado = c; ab.abierto = a;
+            return raiz;
+        }
+
+        /// <summary>
+        /// Una puerta interior del pack PSX (marco y hoja) en un hueco del tabique x = «x», centrada en «zCentro», estirada a
+        /// «ancho» × «alto». Va abierta: la hoja, girada hacia dentro del cuarto (x menores) y con la bisagra del lado de
+        /// «zTabique», para que quede arrimada al tabique que separa baño y dormitorio. Solo la hoja lleva colisión.
+        /// </summary>
+        static void PuertaInterior(Transform parent, GameObject casa, float x, float zCentro, float ancho, float alto, float zTabique, string nombre)
+        {
+            string path = Psx("doorWood2");
+            if (!Hay(path)) { Debug.LogWarning("[Bosque] Falta el modelo " + path); return; }
+            GameObject mejor = null; float nota = float.MaxValue;
+            foreach (float yaw in new[] { 90f, 270f })
+                foreach (float giro in new[] { -100f, 100f })
+                {
+                    var go = Dentro(path, parent, casa, new Vector3(x, SueloCasa, zCentro), yaw, false);
+                    Bounds b = LimitesEn(go.transform, go);
+                    float kx = ancho / b.size.x;
+                    go.transform.localScale = Vector3.Scale(go.transform.localScale, new Vector3(kx, alto / b.size.y, kx));
+                    Bounds w = Limites(go);
+                    Vector3 quiero = casa.transform.TransformPoint(new Vector3(x, SueloCasa, zCentro));
+                    go.transform.position += new Vector3(quiero.x - w.center.x, quiero.y - w.min.y, quiero.z - w.center.z);
+                    Transform hoja = null;
+                    foreach (var mf in go.GetComponentsInChildren<MeshFilter>())
+                        if (mf.sharedMesh != null && mf.transform.parent != null && mf.transform.parent.GetComponent<MeshFilter>() != null) { hoja = mf.transform; break; }
+                    float n = float.MaxValue;
+                    if (hoja != null)
+                    {
+                        hoja.RotateAround(hoja.position, Vector3.up, giro);
+                        Vector3 centro = casa.transform.InverseTransformPoint(hoja.TransformPoint(hoja.GetComponent<MeshFilter>().sharedMesh.bounds.center));
+                        n = centro.x < x - 0.2f ? Mathf.Abs(centro.z - zTabique) : 1000f + centro.x;
+                    }
+                    if (mejor == null || n < nota)
+                    {
+                        if (mejor != null) UnityEngine.Object.DestroyImmediate(mejor);
+                        mejor = go; nota = n;
+                    }
+                    else UnityEngine.Object.DestroyImmediate(go);
+                }
+            mejor.name = nombre;
+            foreach (var mf in mejor.GetComponentsInChildren<MeshFilter>())
+                if (mf.sharedMesh != null && mf.transform.parent != null && mf.transform.parent.GetComponent<MeshFilter>() != null && mf.GetComponent<Collider>() == null)
+                    mf.gameObject.AddComponent<BoxCollider>();
+        }
+
+        /// <summary>La alfombra del pack PSX (un plano de 2,2 × 2,4 m): al 75 % y un centímetro por encima del suelo, sin colisión.</summary>
+        static void Alfombra(Transform parent, GameObject casa, Vector2 sitio)
+        {
+            if (!Hay(Psx("carpet2"))) { Debug.LogWarning("[Bosque] Falta el modelo " + Psx("carpet2")); return; }
+            var go = Dentro(Psx("carpet2"), parent, casa, new Vector3(sitio.x, SueloCasa, sitio.y), 90f, false);
+            go.transform.localScale *= 0.75f;
+            Bounds b = Limites(go);
+            Vector3 quiero = casa.transform.TransformPoint(new Vector3(sitio.x, SueloCasa + 0.01f, sitio.y));
+            go.transform.position += new Vector3(quiero.x - b.center.x, quiero.y - b.min.y, quiero.z - b.center.z);
+            go.name = "Alfombra";
+        }
+
+        /// <summary>Caja que ocupa un objeto en las coordenadas locales de otro.</summary>
+        static Bounds LimitesEn(Transform marco, GameObject go)
+        {
+            bool hay = false; var b = new Bounds();
+            foreach (var mf in go.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if (mf.sharedMesh == null) continue;
+                var mb = mf.sharedMesh.bounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector3 p = mb.center + Vector3.Scale(mb.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+                    p = marco.InverseTransformPoint(mf.transform.TransformPoint(p));
+                    if (!hay) { b = new Bounds(p, Vector3.zero); hay = true; } else b.Encapsulate(p);
+                }
+            }
+            return b;
+        }
+
+        /// <summary>Giro local con el que un mueble cuyo frente mira a +z (Poly Haven, glTF) queda mirando de «sitio» a «mira» (x, z locales).</summary>
+        static float Hacia(Vector2 sitio, Vector2 mira)
         {
             Vector2 d = mira - sitio;
-            return Dentro(EdifDir + "Prop_Cube.fbx", parent, edificio, new Vector3(sitio.x, SueloCasa, sitio.y), Mathf.Atan2(-d.y, d.x) * Mathf.Rad2Deg, true);
+            return Mathf.Atan2(d.x, d.y) * Mathf.Rad2Deg;
+        }
+
+        /// <summary>
+        /// Un mueble apoyado en el suelo de la casa, con su centro en (x, z) locales. Si «alto» es mayor que cero se escala
+        /// para que mida eso de alto (los modelos de Josemi sin preparar vienen a 1 m). Lleva una caja de colisión por malla.
+        /// Sin el modelo no se pone nada.
+        /// </summary>
+        static GameObject Pieza(string path, Transform parent, GameObject edificio, Vector2 sitio, float yawLocal, float alto, string nombre)
+        {
+            if (!Hay(path)) { Debug.LogWarning("[Bosque] Falta el modelo " + path); return null; }
+            var go = Dentro(path, parent, edificio, new Vector3(sitio.x, SueloCasa, sitio.y), yawLocal, false);
+            if (alto > 0f)
+            {
+                float h = Limites(go).size.y;
+                if (h > 0.001f) go.transform.localScale *= alto / h;
+            }
+            var b = Limites(go);
+            Vector3 quiero = edificio.transform.TransformPoint(new Vector3(sitio.x, SueloCasa, sitio.y));
+            go.transform.position += new Vector3(quiero.x - b.center.x, quiero.y - b.min.y, quiero.z - b.center.z);
+            foreach (var mf in go.GetComponentsInChildren<MeshFilter>())
+                if (mf.sharedMesh != null && mf.GetComponent<Collider>() == null) mf.gameObject.AddComponent<BoxCollider>();
+            go.name = nombre;
+            return go;
+        }
+
+        /// <summary>
+        /// Los tabiques del cuartel (remodelación del 5/12/2026): uno de lado a lado en x = -6,9, con el hueco de la puerta
+        /// del baño (z de -1,72 a -0,88) y el de la del dormitorio (z de 0,35 a 1,15), y otro de ahí a la pared del fondo en
+        /// z = -0,3, que separa el baño del dormitorio. Son de los mismos troncos que la cabaña (material Wood_03 del pack,
+        /// copiado para darle la repetición en metros; la textura no se toca). Suben hasta el tejado.
+        /// Las puertas interiores (PuertaInterior) son del pack PSX y van abiertas.
+        /// Dormitorio y baño no tienen ventana: cada uno lleva una luz que sigue a la bombilla de la casa (LuzSigue).
+        /// </summary>
+        static void Tabiques(GameObject casa, Light bombilla)
+        {
+            const string matPath = MatDir + "Tabique_Troncos.mat";
+            var origen = AssetDatabase.LoadAssetAtPath<Material>(MatDir + "Wood_03.mat");
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            if (mat == null)
+            {
+                mat = origen != null ? new Material(origen) : new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                AssetDatabase.CreateAsset(mat, matPath);
+            }
+            if (origen != null) mat.CopyPropertiesFromMaterial(origen);
+            mat.SetTextureScale("_BaseMap", new Vector2(0.7f, 0.7f));   // la textura trae siete troncos: 1,4 m de alto
+            EditorUtility.SetDirty(mat);
+
+            ArquiKit.EnsureFolders();
+            var g = Group(casa.transform, "Tabiques");
+            const float xT = -6.9f, zT = -0.3f, grosor = 0.14f, alto = 2.6f, fondo = -3.51f - FondoCuartel;
+            // De lado a lado (el muro mide a lo largo desde z = -2,4): puerta del baño y puerta del dormitorio.
+            ArquiKit.Muro(g, "Tabique", new Vector3(xT, 0f, -2.4f), new Vector3(xT, 0f, 2.4f), grosor, SueloCasa, alto, mat, true,
+                new ArquiKit.Hueco(1.10f, 0.95f, SueloCasa, 2.05f), new ArquiKit.Hueco(3.15f, 0.95f, SueloCasa, 2.05f));
+            // El hastial, hasta la cumbrera.
+            var hastial = new GameObject("Tabique_hastial");
+            hastial.transform.SetParent(g, false);
+            hastial.transform.localPosition = new Vector3(xT, alto, 0f);
+            hastial.AddComponent<MeshFilter>().sharedMesh = ArquiKit.GableMesh(4.8f, 1.0f, grosor);
+            hastial.AddComponent<MeshRenderer>().sharedMaterial = mat;
+            hastial.isStatic = true;
+            // Entre baño y dormitorio, hasta el faldón del tejado.
+            ArquiKit.Muro(g, "Tabique del bano", new Vector3(fondo, 0f, zT), new Vector3(xT - grosor / 2f, 0f, zT), 0.12f, SueloCasa, 3.3f, mat, true);
+
+            foreach (var (nombre, local, fuerza, alcance) in new[]
+            {
+                ("Luz dormitorio", new Vector3(-8.7f, 2.25f, 1.0f), 0.6f, 6f),
+                ("Luz bano", new Vector3(-8.7f, 2.25f, -1.35f), 0.5f, 5f),
+            })
+            {
+                var l = Luz(nombre, casa.transform, casa.transform.TransformPoint(local), new Color(1f, 0.70f, 0.40f), bombilla.intensity * fuerza, alcance, true);
+                l.enabled = false;
+                var sigue = l.gameObject.AddComponent<LuzSigue>();
+                sigue.maestra = bombilla; sigue.proporcion = fuerza;
+            }
         }
 
         static void Quitar(GameObject edificio, string pieza)
@@ -761,7 +1074,7 @@ namespace TheFog.EditorTools.Entorno
                     if (vol < -0.05f)
                     {
                         EnsureFolder(CorregidosDir);
-                        ok = Object.Instantiate(src);
+                        ok = UnityEngine.Object.Instantiate(src);
                         ok.name = src.name + "_derecho";
                         if (vol < -0.3f)
                         {
@@ -826,7 +1139,7 @@ namespace TheFog.EditorTools.Entorno
                         var mats = rend != null ? rend.sharedMaterials : new Material[0];
                         int n0 = src.vertexCount;
                         EnsureFolder(CorregidosDir);
-                        ok = Object.Instantiate(src);
+                        ok = UnityEngine.Object.Instantiate(src);
                         ok.name = src.name + "_doscaras";
                         ok.SetVertices(src.vertices.Concat(src.vertices).ToArray());
                         ok.SetNormals(src.normals.Concat(src.normals.Select(n => -n)).ToArray());
@@ -965,11 +1278,23 @@ namespace TheFog.EditorTools.Entorno
             if (go == null) return null;
             if (go.GetComponentInChildren<Collider>() == null)
             {
-                var b = Limites(go);
                 var c = go.AddComponent<BoxCollider>();
-                c.center = go.transform.InverseTransformPoint(b.center);
-                Vector3 s = go.transform.InverseTransformVector(b.size);
-                c.size = new Vector3(Mathf.Max(0.22f, Mathf.Abs(s.x)), Mathf.Max(0.22f, Mathf.Abs(s.y)), Mathf.Max(0.22f, Mathf.Abs(s.z)));
+                if (go.GetComponentInChildren<MeshFilter>() != null)
+                {
+                    // La caja se mide en los ejes del propio objeto. Antes se tomaba la caja del mundo y se giraba su
+                    // tamaño: con la casa girada (217°) salía una losa atravesada (la de la ventana del salón se metía
+                    // 2 m en el cuarto y Daniel tropezaba con ella; comprobación en Unity del 9/12/2026).
+                    Bounds bl = LimitesEn(go.transform, go);
+                    c.center = bl.center;
+                    c.size = new Vector3(Mathf.Max(0.22f, bl.size.x), Mathf.Max(0.22f, bl.size.y), Mathf.Max(0.22f, bl.size.z));
+                }
+                else
+                {   // modelo ausente: un punto de 0,3 m (Limites)
+                    var b = Limites(go);
+                    c.center = go.transform.InverseTransformPoint(b.center);
+                    Vector3 s = go.transform.InverseTransformVector(b.size);
+                    c.size = new Vector3(Mathf.Max(0.22f, Mathf.Abs(s.x)), Mathf.Max(0.22f, Mathf.Abs(s.y)), Mathf.Max(0.22f, Mathf.Abs(s.z)));
+                }
             }
             var u = go.AddComponent<T>();
             u.rotulo = rotulo;

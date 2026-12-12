@@ -222,7 +222,7 @@ namespace TheFog.Entorno
         /// <summary>El modelo de la silueta que ya hay en la escena (la del sendero), para ponerla en el claro solo para la foto.</summary>
         Transform SiluetaModelo()
         {
-            foreach (var t in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var t in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))
                 if (t != null && t.name == "Silueta del sendero") return t;
             return null;
         }

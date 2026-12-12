@@ -7264,7 +7264,7 @@
   },
   {
    "id": "ambiente_14",
-   "texto": "El tendido zumba hasta la torre. Si se calla, me entero antes por el oído que por la vista.",
+   "texto": "El generador zumba y la torre le contesta. Si se callan, me entero antes por el oído que por la vista.",
    "condiciones": [
     "contexto:corriente"
    ]

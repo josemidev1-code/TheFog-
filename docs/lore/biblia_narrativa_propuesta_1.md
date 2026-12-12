@@ -1,4 +1,5 @@
 <!-- Propuesta escrita por ChatGPT el 19/11/2026 a petición de Josemi (vía Claude). PENDIENTE DE APROBACIÓN: nada de lo marcado como propuesta es canon todavía. -->
+<!-- 4/12/2026: donde choque con el canon (CANON_Y_MOTOR.md), manda el canon. Qué se cambia y qué se salva: docs/lore/CONCILIACION_PROLOGO_BIBLIA.md (año 1987, abuelo muerto, Elena médica de 45–55, Fred ex minero, Mara de Protección Civil y sin OAN, días en vez de actos). -->
 
 # THE FOG
 ## Biblia narrativa — Propuesta 1.0
@@ -505,7 +506,7 @@ Textos originales propuestos. Las ubicaciones pueden variar entre runs siempre q
 
 > La encontramos a unos cuarenta metros de la galería vieja. No parecía una veta. Tampoco parecía una piedra.
 >
-> Julián quiso romper un trozo con el pico. Le dije que esperara.
+> Anselmo quiso romper un trozo con el pico. Le dije que esperara.
 >
 > Esta mañana han cerrado la mina.
 >

@@ -1,0 +1,82 @@
+{
+  "id": "d16_dispensario",
+  "tipo": "exterior",
+  "titulo": "De nueve a una",
+  "tipoDecision": "silenciosa",
+  "fases": [
+    "manana",
+    "dia"
+  ],
+  "dias": [
+    5
+  ],
+  "condiciones": [
+    "!bandera:dio_gasolina_elena|niebla>=4",
+    "niebla>=2"
+  ],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": false,
+  "soloEncadenada": true,
+  "texto": "Lunes. El dispensario tiene la puerta abierta y la persiana a medio bajar. Dentro huele a cera y a butano acabado.\n\nEn la sala de espera, siete sillas vacías, bien arrimadas a la pared. Los cabos de las velas, en el suelo, en fila, hasta la puerta de la consulta. La consulta está cerrada por dentro.",
+  "matices": [],
+  "opciones": [
+    {
+      "texto": "Llamar: dos golpes",
+      "condiciones": [],
+      "efectos": [
+        "bandera:elena_muerta",
+        "medida:animo-2"
+      ],
+      "resultado": "No contesta nadie. Por debajo de la puerta asoma el borde de una bata. Está seca. Lo demás del suelo, no.",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Echar la puerta abajo",
+      "condiciones": [],
+      "efectos": [
+        "bandera:elena_muerta",
+        "bandera:vio_elena",
+        "medida:exposicion+1",
+        "medida:animo-3",
+        "si(bandera:cuaderno_elena):bandera:cuaderno_daniel"
+      ],
+      "resultado": "Está en su mesa, con la cabeza sobre los brazos, como quien echa una cabezada entre dos pacientes. Encima del secante, los certificados del 79, a la vista. La pluma, sin capuchón. Las siete sillas las contó antes de cerrar: está apuntado.",
+      "abre": "",
+      "retraso": 0,
+      "variantes": [
+        {
+          "condiciones": [
+            "bandera:cuaderno_elena"
+          ],
+          "resultado": "Está en su mesa, con la cabeza sobre los brazos y, debajo, el cuaderno del abuelo abierto por la cuarenta. En el margen, con su letra de receta, una sola palabra: «Sí.» Me lo llevo. Me cuesta sacarlo de debajo.",
+          "efectos": [],
+          "sustituyeEfectos": false,
+          "abre": "",
+          "retraso": 0
+        }
+      ]
+    },
+    {
+      "texto": "[Bajar la persiana del todo y volver]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:elena_muerta",
+        "medida:animo-2",
+        "cuenta:c_callo+1"
+      ],
+      "resultado": "La bajo. Es lo que haría ella. En la puerta queda el papel del horario: «Lunes a viernes, de nueve a una. Urgencias, llamar.»",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 2,
+  "sonido": "Una gota. La persiana, que golpea con el aire. Ningún generador.",
+  "ambiente": "La sala de espera en penumbra: sillas de escay contra la pared, cera en las baldosas, la puerta de la consulta.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · lunes 16 · d16_dispensario. PROPUESTA pendiente de aprobar. Con niebla 1 las velas bastan y no pasa nada. Si Daniel le dio gasolina el viernes, su generador aguanta esa noche (salvo con niebla 4 o más): lo que se dio entonces la salva ahora. Pone elena_muerta. Si Elena tenía el cuaderno y Daniel entra, lo recupera (A sigue abierta con Fred vivo).",
+  "variantes": []
+}

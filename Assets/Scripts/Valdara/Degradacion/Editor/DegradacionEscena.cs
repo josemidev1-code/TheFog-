@@ -91,7 +91,7 @@ namespace TheFog.Valdara.Degradacion.EditorTools
 
             // Las hojas de las puertas se abren en Play: no pueden ser estáticas.
             int puertas = 0;
-            foreach (var p in UnityEngine.Object.FindObjectsByType<PuertaLlamable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var p in UnityEngine.Object.FindObjectsByType<PuertaLlamable>(FindObjectsInactive.Include))
             {
                 p.gameObject.isStatic = false;
                 puertas++;
@@ -138,7 +138,7 @@ namespace TheFog.Valdara.Degradacion.EditorTools
             linea(censo.casas.Count >= 10, "censo: " + censo.casas.Count + " casas con puerta llamable");
             foreach (string id in new[] { "vecino", "dispensario" }) linea(censo.Casa(id) != null, "puerta «" + id + "»");
             int estaticas = 0;
-            foreach (var p in UnityEngine.Object.FindObjectsByType<PuertaLlamable>(FindObjectsInactive.Include, FindObjectsSortMode.None)) if (p.gameObject.isStatic) estaticas++;
+            foreach (var p in UnityEngine.Object.FindObjectsByType<PuertaLlamable>(FindObjectsInactive.Include)) if (p.gameObject.isStatic) estaticas++;
             linea(estaticas == 0, "ninguna hoja de puerta es estática" + (estaticas > 0 ? " (" + estaticas + " lo son: no se abrirían)" : ""));
             foreach (var s in Lista.De(datos.sitios))
             {

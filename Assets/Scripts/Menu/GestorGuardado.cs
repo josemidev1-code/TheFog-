@@ -128,12 +128,12 @@ namespace TheFog.Menu
                 g.ahora = PartidaGuardada.Desde(motor.Estado);
                 g.hayAhora = true;
                 g.resumen = LogicaGuardado.Resumen(a.Catalogo, g.ahora);
-                var bosque = UnityEngine.Object.FindFirstObjectByType<BosqueJuego>();
+                var bosque = UnityEngine.Object.FindAnyObjectByType<BosqueJuego>();
                 if (bosque != null) bosque.RellenarGuardado(g);
                 else
                 {
                     BosqueJuego.MemoriaParaGuardar(g.bosque);
-                    var w = UnityEngine.Object.FindFirstObjectByType<EntornoWalker>();
+                    var w = UnityEngine.Object.FindAnyObjectByType<EntornoWalker>();
                     if (w != null) Posicion(g, w.transform.position, w.cam != null ? w.cam.transform.forward : w.transform.forward);
                 }
                 string error;
@@ -278,7 +278,7 @@ namespace TheFog.Menu
             yield return null;
             if (g.hayPosicion)
             {
-                var w = UnityEngine.Object.FindFirstObjectByType<EntornoWalker>();
+                var w = UnityEngine.Object.FindAnyObjectByType<EntornoWalker>();
                 if (w != null) { w.Teleport(Sitio(g)); w.LookAtPoint(Sitio(g) + Mirada(g) * 5f); }
             }
             Cargando = false;

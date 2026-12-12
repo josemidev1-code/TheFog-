@@ -107,31 +107,37 @@ namespace TheFog.Interfaz
             Matrix4x4 antes = GUI.matrix;
             GUIUtility.RotateAroundPivot(-0.7f, tapa.center);
 
-            // ---- La tapa de hule, con su sombra, y la goma colgando por la derecha.
-            PapelFog.Hoja(tapa, TipoPapel.Tapa, 1987, 0f, 1f, Color.white, true, false);
-            float goma = 3 * e;
-            Rect rGoma = new Rect(tapa.xMax - 2 * e, tapa.y + 6 * e, goma, tapa.height + 10 * e);
-            PapelFog.Caja(new Rect(rGoma.x + e, rGoma.y + e, rGoma.width, rGoma.height), new Color(0f, 0f, 0f, 0.5f));
-            PapelFog.Caja(rGoma, PapelFog.Hex(0x1E1D1B));
-            PapelFog.Caja(new Rect(rGoma.x, rGoma.y, e, rGoma.height), PapelFog.Hex(0x3A3834));
+            // ---- Hilo interfaces 2: la libreta abierta es una lámina pintada (tapa de hule, hojas cuadriculadas que caen
+            // hacia el lomo, cosido, cinta y goma). Si falta, se dibuja por piezas como antes.
+            bool pintada = LaminasFog.ConMargen("libreta_abierta", tapa, 1f, 40f);
+            if (!pintada)
+            {
+                // ---- La tapa de hule, con su sombra, y la goma colgando por la derecha.
+                PapelFog.Hoja(tapa, TipoPapel.Tapa, 1987, 0f, 1f, Color.white, true, false);
+                float goma = 3 * e;
+                Rect rGoma = new Rect(tapa.xMax - 2 * e, tapa.y + 6 * e, goma, tapa.height + 10 * e);
+                PapelFog.Caja(new Rect(rGoma.x + e, rGoma.y + e, rGoma.width, rGoma.height), new Color(0f, 0f, 0f, 0.5f));
+                PapelFog.Caja(rGoma, PapelFog.Hex(0x1E1D1B));
+                PapelFog.Caja(new Rect(rGoma.x, rGoma.y, e, rGoma.height), PapelFog.Hex(0x3A3834));
 
-            // ---- Cantos de las hojas: engordan del lado ya leído.
-            int leidas = total > 1 ? Mathf.RoundToInt(3f * i / (total - 1)) : 0;
-            Cantos(izq, true, 1 + leidas, e);
-            Cantos(der, false, 1 + (3 - leidas), e);
+                // ---- Cantos de las hojas: engordan del lado ya leído.
+                int leidas = total > 1 ? Mathf.RoundToInt(3f * i / (total - 1)) : 0;
+                Cantos(izq, true, 1 + leidas, e);
+                Cantos(der, false, 1 + (3 - leidas), e);
 
-            // ---- Las dos hojas (la izquierda, con el lomo a su derecha: la textura volteada).
-            // Cuatro pares de hojas que se turnan: variedad sin generar una textura nueva por página (no hay tirón al pasar).
-            var texIzq = PapelFog.Imagen(TipoPapel.Libreta, pw, ph, 31 + (i % 4) * 2);
-            var texDer = PapelFog.Imagen(TipoPapel.Libreta, pw, ph, 32 + (i % 4) * 2);
-            GUI.color = Color.white;
-            GUI.DrawTextureWithTexCoords(izq, texIzq, new Rect(1f, 0f, -1f, 1f));
-            GUI.DrawTexture(der, texDer, ScaleMode.StretchToFill, true);
-            // El lomo: sombra honda y las puntadas.
-            PapelFog.Caja(new Rect(izq.xMax, izq.y, lomo * e, izq.height), PapelFog.Hex(0x2A2620));
-            PapelFog.Caja(new Rect(izq.xMax + e, izq.y, (lomo - 2) * e, izq.height), PapelFog.Hex(0x1A1814));
-            for (float yy = izq.y + 8 * e; yy < izq.yMax - 6 * e; yy += 14 * e)
-                PapelFog.Caja(new Rect(izq.xMax + e, yy, (lomo - 2) * e, 2 * e), PapelFog.Hex(0x8A8170, 0.8f));
+                // ---- Las dos hojas (la izquierda, con el lomo a su derecha: la textura volteada).
+                // Cuatro pares de hojas que se turnan: variedad sin generar una textura nueva por página (no hay tirón al pasar).
+                var texIzq = PapelFog.Imagen(TipoPapel.Libreta, pw, ph, 31 + (i % 4) * 2);
+                var texDer = PapelFog.Imagen(TipoPapel.Libreta, pw, ph, 32 + (i % 4) * 2);
+                GUI.color = Color.white;
+                GUI.DrawTextureWithTexCoords(izq, texIzq, new Rect(1f, 0f, -1f, 1f));
+                GUI.DrawTexture(der, texDer, ScaleMode.StretchToFill, true);
+                // El lomo: sombra honda y las puntadas.
+                PapelFog.Caja(new Rect(izq.xMax, izq.y, lomo * e, izq.height), PapelFog.Hex(0x2A2620));
+                PapelFog.Caja(new Rect(izq.xMax + e, izq.y, (lomo - 2) * e, izq.height), PapelFog.Hex(0x1A1814));
+                for (float yy = izq.y + 8 * e; yy < izq.yMax - 6 * e; yy += 14 * e)
+                    PapelFog.Caja(new Rect(izq.xMax + e, yy, (lomo - 2) * e, 2 * e), PapelFog.Hex(0x8A8170, 0.8f));
+            }
 
             // ---- Lo escrito.
             if (total > 0)
@@ -148,7 +154,7 @@ namespace TheFog.Interfaz
             else Guarda(izq, e);
 
             // ---- Luz del flexo por la izquierda sobre todo el libro abierto.
-            PapelFog.Luz(new Rect(izq.x, izq.y, der.xMax - izq.x, izq.height), 1f);
+            if (!pintada) PapelFog.Luz(new Rect(izq.x, izq.y, der.xMax - izq.x, izq.height), 1f);   // la lámina ya trae su luz
 
             // ---- Pasar página: la hoja gira sobre el lomo, con un negro corto.
             float tp = (Time.unscaledTime - tCambio) / TPaso;
@@ -249,7 +255,8 @@ namespace TheFog.Interfaz
                 PapelFog.Mancha(new Vector2(r.xMax - 26 * e, r.yMax - 30 * e), 19 * e, cCafe, 0.30f, 909, true);
 
             // El billete del coche de línea, pegado con celo en «Cosas que no cuento».
-            if (titulada && billete) Billete(new Rect(r.xMax - 64 * e, r.y + 3 * e, 50 * e, 21 * e), e);
+            // Hilo interfaces 2: el billete va pegado abajo a la derecha (arriba tapaba el título de la página).
+            if (titulada && billete) Billete(new Rect(r.xMax - 58 * e, r.yMax - 34 * e, 50 * e, 21 * e), e);
         }
 
         /// <summary>«Cosas que no cuento»: un renglón por cosa; lo que aún no sabe, una raya de lápiz en blanco.</summary>
@@ -328,6 +335,9 @@ namespace TheFog.Interfaz
         /// <summary>El resto de una hoja arrancada, pegado al lomo: una tira con el borde roto en dientes.</summary>
         static void Arrancada(Rect der, int e)
         {
+            // Hilo interfaces 2: la tira rasgada pintada (80 × 824 px de lámina, pegada al lomo); si falta, la de píxel.
+            float ka = der.height / 824f;
+            if (LaminasFog.Dibujar("hoja_arrancada", new Rect(der.x - 2f * ka, der.y, 80f * ka, der.height), 1f)) return;
             var rnd = new System.Random(1111);
             Color papel = PapelFog.Hex(0xCDBE94), sombra = PapelFog.Hex(0x0A0908, 0.35f);
             for (float y = der.y + e; y < der.yMax - e; y += 2 * e)
@@ -345,16 +355,21 @@ namespace TheFog.Interfaz
         {
             Matrix4x4 antes = GUI.matrix;
             GUIUtility.RotateAroundPivot(5.5f, r.center);
-            PapelFog.SombraDe(r, 0.6f);
-            PapelFog.Caja(r, PapelFog.Hex(0xCFB49E));
-            PapelFog.Caja(new Rect(r.x, r.y, r.width, e), PapelFog.Hex(0xE0CDBB));
-            PapelFog.Caja(new Rect(r.x + 3 * e, r.y + 3 * e, r.width - 6 * e, e), PapelFog.Hex(0x7A5B4C, 0.6f));
+            // Hilo interfaces 2: el cartón del billete pintado (con su filete, su orla y el picado); si falta, el de rectángulos.
+            bool pintado = LaminasFog.Encajada("billete", r, 24f, 24f, 24f, 24f);
+            if (!pintado)
+            {
+                PapelFog.SombraDe(r, 0.6f);
+                PapelFog.Caja(r, PapelFog.Hex(0xCFB49E));
+                PapelFog.Caja(new Rect(r.x, r.y, r.width, e), PapelFog.Hex(0xE0CDBB));
+                PapelFog.Caja(new Rect(r.x + 3 * e, r.y + 3 * e, r.width - 6 * e, e), PapelFog.Hex(0x7A5B4C, 0.6f));
+            }
             var c = PapelFog.Hex(0x3C2A24);
             float hb = Mathf.Ceil(sBillete.lineHeight);
             PapelFog.Escribir(new Rect(r.x + 3 * e, r.y + 5 * e, r.width - 6 * e, hb), "VALDARA - VALLADOLID", sBillete, Letra.Maquina, c, 0.9f, TextAnchor.UpperLeft, false);
             PapelFog.Escribir(new Rect(r.x + 3 * e, r.y + 5 * e + hb, r.width - 6 * e, hb), "3-IX-1973", sBillete, Letra.Maquina, c, 0.9f, TextAnchor.UpperLeft, false);
             // El picado del revisor.
-            PapelFog.Caja(new Rect(r.xMax - 8 * e, r.y + r.height * 0.5f - e, 3 * e, 3 * e), PapelFog.Hex(0x1A1612));
+            if (!pintado) PapelFog.Caja(new Rect(r.xMax - 8 * e, r.y + r.height * 0.5f - e, 3 * e, 3 * e), PapelFog.Hex(0x1A1612));
             GUI.matrix = antes;
             PapelFog.TiraCelo(new Vector2(r.x + 2 * e, r.y + 4 * e), 14 * e, 5 * e, -38f, 1f);
             PapelFog.TiraCelo(new Vector2(r.xMax - 2 * e, r.yMax - 3 * e), 14 * e, 5 * e, -30f, 1f);

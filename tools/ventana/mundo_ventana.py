@@ -1003,7 +1003,7 @@ AMBIENTE = [
     ("No me aparto del cristal. Me parece que si me aparto, algo se va a mover.", ["fase>=2"]),
     ("Se me ha dormido la mano en el marco. No me había dado cuenta de que lo estaba apretando.", ["fase>=2"]),
     ("Pienso en el abuelo mirando por esta misma ventana. En qué vería él. En si veía esto.", ["fase>=1"]),
-    ("El tendido zumba hasta la torre. Si se calla, me entero antes por el oído que por la vista.", ["contexto:corriente"]),
+    ("El generador zumba y la torre le contesta. Si se callan, me entero antes por el oído que por la vista.", ["contexto:corriente"]),
     ("La luz se va yendo. Lo de fuera pierde el color antes que la forma.", ["contexto:hora:tarde"]),
     ("Amanece sin ganas. El gris de la ventana pasa de oscuro a menos oscuro y ahí se queda.", ["contexto:hora:madrugada|manana"]),
     ("Me tiemblan un poco las manos. Del frío. Digo que del frío.", ["fase>=2", "animo<=-1"]),

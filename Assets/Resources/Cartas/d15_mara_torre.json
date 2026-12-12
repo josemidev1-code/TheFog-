@@ -1,0 +1,130 @@
+{
+  "id": "d15_mara_torre",
+  "tipo": "personaje",
+  "titulo": "Relevo",
+  "tipoDecision": "confianza",
+  "fases": [
+    "dia",
+    "tarde"
+  ],
+  "dias": [
+    4
+  ],
+  "condiciones": [],
+  "peso": 0,
+  "modificadores": [],
+  "unaVez": true,
+  "obligatoria": true,
+  "soloEncadenada": false,
+  "texto": "Al pie de la torre, dos soldados con una cinta métrica y un tercero apuntando. Mara Ríos mira hacia arriba con las carpetas contra el pecho, como quien mira un piso.\n\n«Mañana a las veintidós horas Protección Civil se hace cargo del puesto. Usted firma el relevo, baja al pueblo y duerme. ¿Cuánto hace que no duerme?»",
+  "matices": [
+    {
+      "condiciones": [
+        "bandera:varela_visto"
+      ],
+      "texto": "«Ya ha subido el del coche limpio, me dicen. Él le ofrece dinero. Yo le ofrezco una firma debajo de la suya, para que no sea usted solo.»"
+    },
+    {
+      "condiciones": [
+        "bandera:engano_mara"
+      ],
+      "texto": "«Y esta vez me lo cuenta sin adornos. Ya sé cómo adorna.»"
+    },
+    {
+      "condiciones": [
+        "bandera:nego_cuaderno_mara"
+      ],
+      "texto": "«El cuaderno sigue sin interesarme. Se lo digo para que vea que yo también sé mentir.»"
+    },
+    {
+      "condiciones": [
+        "bandera:soldado_torre"
+      ],
+      "texto": "Uno de los soldados es el de la otra noche. No me saluda. Se mira las botas."
+    },
+    {
+      "condiciones": [
+        "bandera:daniel_pierna"
+      ],
+      "texto": "Me mira la pierna. Solo los ojos."
+    },
+    {
+      "condiciones": [
+        "bandera:rechazo_gobierno"
+      ],
+      "texto": "«El sábado me dijo que la torre era suya. Por eso hoy traigo la cinta métrica.»"
+    },
+    {
+      "condiciones": [
+        "bandera:expediente_entregado"
+      ],
+      "texto": "«El expediente llegó a Madrid. Me encargan que le dé las gracias. No me han dicho por qué.»"
+    },
+    {
+      "condiciones": [
+        "bandera:registro_cabana"
+      ],
+      "texto": "El cajón del escritorio cierra hoy mejor que ayer. Alguien lo ha arreglado al volver a mirarlo."
+    }
+  ],
+  "opciones": [
+    {
+      "texto": "«¿Y Valdara qué gana?»",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_gobierno+1",
+        "bandera:oferta_gobierno"
+      ],
+      "resultado": "«Una valla con médicos al otro lado.» Lo piensa. «Y un nombre para lo que tienen que no sea grisú. Aunque no se va a poder decir en voz alta.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "Contarle todo lo que sé",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_gobierno+2",
+        "bandera:trato_gobierno",
+        "bandera:mara_sabe_todo",
+        "bandera:oferta_gobierno"
+      ],
+      "resultado": "Hablo veinte minutos. Ella no apunta: el soldado sí. Cuando acabo, cierra la carpeta. «Su abuelo lo dejó mejor explicado que mis ingenieros.» No da las gracias. Se le nota que no sabe darlas.",
+      "abre": "",
+      "retraso": 0,
+      "visibleSi": [
+        "medida:verdad>=4"
+      ]
+    },
+    {
+      "texto": "«La torre no se entrega»",
+      "condiciones": [],
+      "efectos": [
+        "medida:lealtad_pueblo+1",
+        "bandera:nego_torre_mara",
+        "bandera:oferta_gobierno"
+      ],
+      "resultado": "«No se la pido. Le aviso de la hora.» Mide con los ojos la escalera, peldaño a peldaño. «A las diez subo yo. Usted verá si subo sola.»",
+      "abre": "",
+      "retraso": 0
+    },
+    {
+      "texto": "[No decir nada]",
+      "condiciones": [],
+      "efectos": [
+        "bandera:acta_relevo",
+        "cuenta:c_callo+1",
+        "bandera:oferta_gobierno"
+      ],
+      "resultado": "Espera. Luego saca un folio con membrete y lo sujeta en la puerta del cuartel con una chincheta suya, de cabeza roja. «Léalo esta noche. Es corto.»",
+      "abre": "",
+      "retraso": 0
+    }
+  ],
+  "presionSegundos": 0,
+  "opcionPorDefecto": 3,
+  "sonido": "La cinta métrica al recogerse. El generador. Un motor diésel al ralentí, abajo.",
+  "ambiente": "El pie de la torre a mediodía sin sol. Uniformes verdes contra la niebla ocre.",
+  "alucinacion": false,
+  "nota": "DIAS_15_16.md · domingo 15 · d15_mara_torre. PROPUESTA pendiente de aprobar. El Gobierno pide la torre (DIAS.md: «los dos bandos se disputan la torre»). Pone oferta_gobierno en todas las salidas: Mara estará el lunes a las diez.",
+  "variantes": []
+}

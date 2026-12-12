@@ -79,7 +79,7 @@ namespace TheFog.Sonido
 
         void Buscar()
         {
-            var todos = UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None);
+            var todos = UnityEngine.Object.FindObjectsByType<MonoBehaviour>();
             for (int i = 0; i < todos.Length; i++)
             {
                 var m = todos[i];

@@ -86,7 +86,7 @@ namespace TheFog.Valdara.Degradacion
         public static CensoPueblo HacerCenso(DatosDegradacion datos)
         {
             var casas = new List<CasaCenso>();
-            foreach (var p in UnityEngine.Object.FindObjectsByType<PuertaLlamable>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            foreach (var p in UnityEngine.Object.FindObjectsByType<PuertaLlamable>(FindObjectsInactive.Exclude))
             {
                 if (p == null || string.IsNullOrEmpty(p.id)) continue;
                 var casa = p.transform.parent;

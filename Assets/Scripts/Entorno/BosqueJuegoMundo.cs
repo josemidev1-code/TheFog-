@@ -76,17 +76,28 @@ namespace TheFog.Entorno
             if (c != null) casa = c.transform;
             var t = GameObject.Find("TORRE DE DANIEL");
             if (t != null) torre = t.transform;
-            // ¿Cabaña del pack o cuartel ampliado? Se mide el fondo de la estructura en la propia escena.
-            MundoBosque.Fondo = 0f;
+            // ¿Casa del guarda, cuartel ampliado o cabaña del pack? Se mide la estructura en la propia escena: la casa del
+            // guarda es la ancha (costados en z local ±4,28; las otras, ±2,73) y, si no lo es, cuenta el fondo.
+            MundoBosque.Fondo = 0f; MundoBosque.Guarda = false;
             if (casa != null)
             {
                 var hut = BuscarHijo(casa, "hut");
                 var mf = hut != null ? hut.GetComponent<MeshFilter>() : null;
                 if (mf != null && mf.sharedMesh != null)
                 {
-                    float atras = 0f;
-                    foreach (var v in mf.sharedMesh.vertices) atras = Mathf.Min(atras, casa.InverseTransformPoint(hut.TransformPoint(v)).x);
-                    MundoBosque.Fondo = Mathf.Max(0f, Mathf.Round((-atras - 3.89f) * 10f) / 10f);
+                    // El modelo no tiene Read/Write: no se pueden leer sus vértices en Play. Se usan las 8 esquinas
+                    // de su caja (bounds), que sí están siempre disponibles.
+                    float atras = 0f, ancho = 0f;
+                    var b = mf.sharedMesh.bounds;
+                    for (int i = 0; i < 8; i++)
+                    {
+                        var v = new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z);
+                        Vector3 l = casa.InverseTransformPoint(hut.TransformPoint(v));
+                        atras = Mathf.Min(atras, l.x);
+                        ancho = Mathf.Max(ancho, Mathf.Abs(l.z));
+                    }
+                    MundoBosque.Guarda = ancho > 3.6f;
+                    MundoBosque.Fondo = MundoBosque.Guarda ? PlantaCasa.Explanada : Mathf.Max(0f, Mathf.Round((-atras - 3.89f) * 10f) / 10f);
                 }
             }
         }
@@ -628,8 +639,10 @@ namespace TheFog.Entorno
                 Vector3 ojos = cam != null ? cam.transform.position : pos + Vector3.up * 1.6f;
                 Vector3 frente = cam != null ? cam.transform.forward : transform.forward;
                 Vector3 a = figuraSendero.transform.position + Vector3.up * 1.2f - ojos;
-                bool alumbrada = linterna != null && linterna.enabled && Vector3.Angle(frente, a) < 7f && a.magnitude < 24f;
-                if (alumbrada || a.magnitude < 10f)
+                // Hilo sendero, 9/12/2026: sin luces en el sendero la silueta solo se ve dentro del haz, recortada contra el
+                // cercado de piedra. Antes se iba al alumbrarla a 24 m (ya no se vería) o al acercarse a 10.
+                bool alumbrada = linterna != null && linterna.enabled && Vector3.Angle(frente, a) < 7f && a.magnitude < 15f;
+                if (alumbrada || a.magnitude < 6.5f)
                 {
                     siluetaVista = true;
                     StartCoroutine(QuitarSilueta());
